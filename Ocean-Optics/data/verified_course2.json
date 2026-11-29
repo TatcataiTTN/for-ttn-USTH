@@ -1,0 +1,435 @@
+{
+ "values": {
+  "planck_300K_10um_W_m2_sr_um": 9.924033330070692,
+  "wien_peak_um_300K": 9.65923985,
+  "wien_peak_um_5778K": 0.5015181645898235,
+  "stefan_M_300K_W_m2": 459.30032795393896,
+  "stefan_sigma": 5.6703744191844314e-08,
+  "isotropic_E_over_L": 3.141592653589793,
+  "isotropic_Eo_over_L": 6.283185307179586,
+  "isotropic_mean_cosine": 0.5,
+  "critical_angle_deg": 48.26818296020623,
+  "fresnel_normal": 0.021111841624662148,
+  "interface_Tr": 0.5451593664375906,
+  "period_705km_min": 98.8776629383017,
+  "speed_705km_km_s": 7.501637377714317,
+  "geo_altitude_km": 35786.03262408609,
+  "kepler_ratio_axis": 1.1109994393154659,
+  "kepler_ratio_if_altitude_used": 2.8284271247461903,
+  "period_500km_min": 94.61630047543098,
+  "period_1000km_min": 105.11865677830745,
+  "gsd_example_m": 1128.0,
+  "levels_8bit": 256,
+  "levels_12bit": 4096,
+  "radar_wavelength_cm_Ku": 2.204356308823529,
+  "radar_wavelength_cm_C": 5.656461471698114,
+  "radar_wavelength_cm_L": 21.413747,
+  "iono_delay_ratio_C_over_Ku": 6.584549661801352,
+  "kd_from_minus_derivative": 0.1,
+  "z_1percent_m": 46.051701859880914,
+  "z_first_optical_depth_m": 10.0,
+  "kd_lee_example": 0.1322092758272908,
+  "kd_lee_term_a": 0.11499999999999999,
+  "kd_lee_term_bb": 0.0172092758272908,
+  "kd_mueller_ratio2": 0.06981807363471747,
+  "rrs_factor_slide19_low": 0.0459,
+  "rrs_factor_slide19_high": 0.054000000000000006,
+  "mors_gamma": 0.0689,
+  "bb_over_a_excess_pct_0.01": 1.0,
+  "bb_over_a_excess_pct_0.1": 10.0,
+  "bb_over_a_excess_pct_0.4": 40.0,
+  "rhow_error_pct": 5.0,
+  "rms_log_factor_0p31": 2.041737944669529,
+  "oc4_coefficients": {
+   "seawifs": [
+    0.32814,
+    -3.20725,
+    3.22969,
+    -1.36769,
+    -0.81739
+   ],
+   "meris": [
+    0.42487,
+    -3.20974,
+    2.89721,
+    -0.75258,
+    -0.98259
+   ],
+   "olci": [
+    0.4254,
+    -3.21679,
+    2.86907,
+    -0.62628,
+    -1.09333
+   ]
+  },
+  "oc4_chl_seawifs_mbr0.5": 41.38919273478646,
+  "oc4_chl_seawifs_mbr1": 2.128825187543757,
+  "oc4_chl_seawifs_mbr2": 0.40861233050473594,
+  "oc4_chl_seawifs_mbr5": 0.10048704929407024,
+  "oc4_chl_seawifs_mbr10": 0.014638615375506168,
+  "oc4v6_counts": {
+   "443": 3060,
+   "490": 1951,
+   "510": 2948
+  },
+  "oc4v6_total": 7959.0,
+  "ndwi_example": 0.4999999999999999,
+  "mndwi_example": 0.8461538461538461,
+  "ssh_example_m": 35.0,
+  "dyn_topo_example_m": 0.7999999999999972,
+  "radar_two_way_ms": 8.912599128827983,
+  "geostrophic_example_m_s": 0.9512647280536516,
+  "coriolis_45N": 0.00010312586718180846,
+  "fresnel_75deg": 0.21455821280574572,
+  "fresnel_60deg": 0.06100485473102447,
+  "period_800km_min": 100.87355915820187,
+  "wien_peak_um_5523K": 0.5246592895358627
+ },
+ "checks": [
+  {
+   "key": "planck_300K_10um_W_m2_sr_um",
+   "method1": 9.924033330070692,
+   "method2": 9.924033330070701,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": "wavelength form vs frequency form times c/lambda^2"
+  },
+  {
+   "key": "wien_peak_um_300K",
+   "method1": 9.65923985,
+   "method2": 9.659239883401506,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": "Wien constant vs numerical maximum of Planck function"
+  },
+  {
+   "key": "wien_peak_um_5778K",
+   "method1": 0.5015181645898235,
+   "method2": 0.501518157301624,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": "Wien constant vs numerical maximum of Planck function"
+  },
+  {
+   "key": "stefan_M_300K_W_m2",
+   "method1": 459.30032795393896,
+   "method2": 459.3000057851451,
+   "rel_tol": 1e-05,
+   "ok": true,
+   "note": "sigma T^4 vs pi times integral of Planck"
+  },
+  {
+   "key": "isotropic_E_over_L",
+   "method1": 3.141592653589793,
+   "method2": 3.141592653589793,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "key": "isotropic_Eo_over_L",
+   "method1": 6.283185307179586,
+   "method2": 6.283185307179585,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "key": "critical_angle_deg",
+   "method1": 48.26818296020623,
+   "method2": 48.26818296021438,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "key": "fresnel_normal",
+   "method1": 0.021111841624662148,
+   "method2": 0.021111841624662137,
+   "rel_tol": 1e-05,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "key": "interface_Tr",
+   "method1": 0.5451593664375906,
+   "method2": 0.5451593664375907,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": "(1-rho)/n^2 and Fresnel power transmission over n^2"
+  },
+  {
+   "key": "period_705km_min",
+   "method1": 98.8776629383017,
+   "method2": 98.87766293845864,
+   "rel_tol": 1e-07,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "key": "speed_705km_km_s",
+   "method1": 7.501637377714317,
+   "method2": 7.501637377714316,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "key": "geo_altitude_km",
+   "method1": 35786.03262408609,
+   "method2": 35786.03262408613,
+   "rel_tol": 1e-08,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "key": "kepler_ratio_axis",
+   "method1": 1.1109994393154659,
+   "method2": 1.1109994393154659,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "key": "gsd_example_m",
+   "method1": 1128.0,
+   "method2": 1128.0002406400617,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": "illustrative IFOV 1.6 mrad at 705 km"
+  },
+  {
+   "key": "radar_wavelength_cm_Ku",
+   "method1": 2.204356308823529,
+   "method2": 2.2043563088235296,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "key": "radar_wavelength_cm_C",
+   "method1": 5.656461471698114,
+   "method2": 5.656461471698114,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "key": "radar_wavelength_cm_L",
+   "method1": 21.413747,
+   "method2": 21.413747,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "key": "iono_delay_ratio_C_over_Ku",
+   "method1": 6.584549661801352,
+   "method2": 6.584549661801354,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "key": "kd_from_minus_derivative",
+   "method1": 0.1,
+   "method2": 0.1000000000016674,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": "sign check: Kd = -(1/Ed) dEd/dz is positive"
+  },
+  {
+   "key": "z_1percent_m",
+   "method1": 46.051701859880914,
+   "method2": 46.05170185988091,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "key": "kd_lee_example",
+   "method1": 0.1322092758272908,
+   "method2": 0.1322092758272908,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "key": "kd_mueller_ratio2",
+   "method1": 0.06981807363471747,
+   "method2": 0.06981807363471747,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "key": "rrs_factor_slide19_low",
+   "method1": 0.0459,
+   "method2": 0.04590000000000001,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": "only a rescaling check"
+  },
+  {
+   "key": "bb_over_a_excess_pct_0.01",
+   "method1": 1.0,
+   "method2": 1.0000000000000009,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": "bb/a exceeds bb/(a+bb) by exactly bb/a"
+  },
+  {
+   "key": "bb_over_a_excess_pct_0.1",
+   "method1": 10.0,
+   "method2": 10.000000000000009,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": "bb/a exceeds bb/(a+bb) by exactly bb/a"
+  },
+  {
+   "key": "bb_over_a_excess_pct_0.4",
+   "method1": 40.0,
+   "method2": 39.99999999999999,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": "bb/a exceeds bb/(a+bb) by exactly bb/a"
+  },
+  {
+   "key": "rhow_error_pct",
+   "method1": 5.0,
+   "method2": 5.000000000000004,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "key": "rms_log_factor_0p31",
+   "method1": 2.041737944669529,
+   "method2": 2.0417379446695296,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "key": "oc4_chl_seawifs_mbr0.5",
+   "method1": 41.38919273478646,
+   "method2": 41.38919273478646,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "key": "oc4_chl_seawifs_mbr1",
+   "method1": 2.128825187543757,
+   "method2": 2.128825187543757,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "key": "oc4_chl_seawifs_mbr2",
+   "method1": 0.40861233050473594,
+   "method2": 0.40861233050473594,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "key": "oc4_chl_seawifs_mbr5",
+   "method1": 0.10048704929407024,
+   "method2": 0.10048704929407024,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "key": "oc4_chl_seawifs_mbr10",
+   "method1": 0.014638615375506168,
+   "method2": 0.014638615375506168,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "key": "oc4v6_total",
+   "method1": 7959.0,
+   "method2": 7959.0,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "key": "ndwi_example",
+   "method1": 0.4999999999999999,
+   "method2": 0.5,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "key": "mndwi_example",
+   "method1": 0.8461538461538461,
+   "method2": 0.8461538461538461,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "key": "ssh_example_m",
+   "method1": 35.0,
+   "method2": 35.0,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "key": "radar_two_way_ms",
+   "method1": 8.912599128827983,
+   "method2": 8.912599128827985,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "key": "geostrophic_example_m_s",
+   "method1": 0.9512647280536516,
+   "method2": 0.9512647280536515,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "key": "fresnel_75deg",
+   "method1": 0.21455821280574572,
+   "method2": 0.21455821280574566,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "key": "fresnel_60deg",
+   "method1": 0.06100485473102447,
+   "method2": 0.06100485473102447,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "key": "period_800km_min",
+   "method1": 100.87355915820187,
+   "method2": 100.87355915836194,
+   "rel_tol": 1e-07,
+   "ok": true,
+   "note": ""
+  },
+  {
+   "key": "wien_peak_um_5523K",
+   "method1": 0.5246592895358627,
+   "method2": 0.5246592962487046,
+   "rel_tol": 1e-06,
+   "ok": true,
+   "note": ""
+  }
+ ]
+}

@@ -76,7 +76,8 @@ ul.lg2 li b{color:#273896;font-family:"STIX Two Text","Times New Roman",Georgia,
 .kcap{font-size:22px;color:#4a5365;text-align:center;margin-top:2px}
 .eqbig.slide .eqgist{font-size:23px;font-weight:700;line-height:1.2;color:#273896;margin:0 0 4px;text-align:left}
 .eqbig.slide .eqkey{display:grid;grid-template-columns:repeat(3,1fr);gap:1px 16px}
-.eqbig.slide .keyc{font-size:20px;line-height:1.25;cursor:pointer;display:flex;align-items:baseline;gap:8px;padding:1px 4px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eqbig.slide .keyc{font-size:20px;line-height:1.25;cursor:pointer;display:flex;align-items:baseline;gap:8px;padding:1px 4px;border-radius:6px}
+.eqbig.slide .keyc .keyname{min-width:0}
 .eqbig.slide .keyc .kx.inl{font-size:30px;flex:0 0 auto;padding:0}.eqbig.slide .keyc small{font-size:20px;color:#4a5365}
 .eqbig.slide .keyc:hover{background:#e8f0fb}
 .eqbig.slide .eqtap{font-size:20px;color:#4a5365;margin-top:3px}

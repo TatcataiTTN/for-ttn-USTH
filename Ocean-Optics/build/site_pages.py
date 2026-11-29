@@ -74,12 +74,12 @@ def exam_page(all_items):
     chips = ''.join(f'<a href="#{pp["id"].lower()}">{pp["title"].split(" — ")[0]} · {pp["title"].split(" — ")[1].split(" (")[0]}</a>' for pp in PP.PAPERS) + '<a href="#mcq">MCQ practice</a>'
     papers = ''.join(_paper_html(pp) for pp in PP.PAPERS)
     body = f'''<p class="crumbs"><a href="index.html">Home</a> › Mock exams</p><h1>Mock exams</h1>
-<p class="lead">Five written papers ({len(PP.PAPERS)*4} questions, {st["n"]} parts) and twelve multiple-choice practice exams (15 questions, 30 minutes). <b>No exam from the lecturer was available</b>: everything here was written for this site from the 120 slides and the textbook.</p>
+<p class="lead">{len(PP.PAPERS)} written papers ({len(PP.PAPERS)*4} questions, {st["n"]} parts) and twelve multiple-choice practice exams (15 questions, 30 minutes). <b>No exam from the lecturer was available</b>: everything here was written for this site from the course slides, the film and the textbook. Papers 1–5 cover the inherent optical properties; papers 6 and 7 cover remote sensing, the light field and the algorithms.</p>
 <div class="paperhd">{chips}</div>
 <div class="callout"><b class="t">How good is the Big 12 as a shortcut? (honest numbers)</b><p>Across the {st["n"]} parts of the five papers: <b>{st["A"]}</b> answerable from the Big 12 alone, <b>{st["B"]}</b> need the Big 12 plus module facts, <b>{st["C"]}</b> are module-specific. The Big 12 gives the frame of <b>{st["skeleton"]*100:.0f}%</b> of the parts. This is my own assessment of my own papers; it says nothing certain about the real exam.</p></div>
 {papers}
 <h2 id="mcq">Multiple-choice practice (15 questions, 30 minutes)</h2>
-<p>Twelve sets, each drawing from all {len(MODULES)-1} modules. Submit to see your score and an explanation for every question.</p><div id="exam"></div>
+<p>Twelve sets, each mixing 15 questions from many of the {len(MODULES)} question banks. Submit to see your score and an explanation for every question.</p><div id="exam"></div>
 <script id="exam-data" type="application/json">{data}</script>'''
     write('exam.html', page('Mock exams', body, 0, desc='Five written mock papers and twelve multiple-choice practice exams', scripts=['theme.js', 'exam.js', 'mock.js', 'gate.js']))
 
@@ -113,15 +113,24 @@ def reference_page():
      ('Diffuse attenuation, euphotic and Secchi depth', 'kd', 'Textbook', '—', 'mg'),
      ('Reflectances', 'refl', 'Textbook', '—', 'mg'),
      ('Reflectance from IOPs (classical)', 'gordon', 'Classical result, not on the crawled pages', '—', 'mg'),
+     ('Emittance and irradiance', 'rad_def', 'RS intro', 'p. 3', 'rs1'), ('Remote-sensing reflectance', 'rrs_def', 'RS intro; IOP–AOP', 'p. 3, 16', 'rs1'), ("Planck's law", 'planck', 'RS intro', 'p. 7', 'rs1'), ('Stefan–Boltzmann and Wien', 'stefan_wien', 'RS intro', 'p. 7', 'rs1'),
+     ("Kepler's third law", 'kepler3', 'RS intro', 'p. 11', 'rs2'), ('Ground resolution', 'gsd', 'RS intro', 'p. 17', 'rs2'), ('Top-of-atmosphere signal', 'atm', 'RS intro', 'p. 21', 'rs3'),
+     ("Malus's law", 'malus', 'Standard physics', 'p. 35', 'rs4'), ('Altimetry geometry', 'ssh', 'RS intro figure', 'p. 44', 'rs4'), ('Radar wavelength', 'radar_wl', 'RS intro', 'p. 45', 'rs4'), ('Geostrophic current', 'geostro', 'Standard physics', 'p. 49', 'rs4'),
+     ('Scalar and plane irradiance', 'irr3', 'IOP–AOP slides', 'p. 9', 'lt1'), ('Average cosines', 'avgcos', 'IOP–AOP slides', 'p. 11–12', 'lt1'), ('Diffuse attenuation coefficient', 'kd_def', 'IOP–AOP slides', 'p. 14', 'lt1'), ('K_d: Sathyendranath and Platt', 'kd_sp', 'IOP–AOP slides', 'p. 14', 'lt1'), ('K_d: Lee et al. 2005', 'kd_lee', 'IOP–AOP slides', 'p. 14', 'lt1'),
+     ('Crossing the sea surface', 'rrs_surf', 'IOP–AOP slides', 'p. 16', 'lt2'), ('Reflectance, compact form', 'rrs_g', 'IOP–AOP slides', 'p. 18', 'lt2'), ('Reflectance, all constituents', 'rrs_full', 'IOP–AOP slides', 'p. 19', 'lt2'),
+     ('OC4 maximum band ratio', 'oc4', "O'Reilly and Werdell 2019", 'Table 6', 'bo1'), ('K_d(490) from a band ratio', 'kd490', 'Bio-optical slides', 'p. 6', 'bo1'), ('Semi-analytical building blocks', 'giop', 'Bio-optical slides', 'p. 7', 'bo1'),
+     ('Log error', 'rmslog', 'Bio-optical slides', 'p. 14', 'bo2'), ('Water indices', 'ndwi', 'Bio-optical slides', 'p. 18', 'bo2'), ('Fresnel reflection', 'fresnel', 'Standard physics; film part 2', '—', 'vf'),
     ]
     ids = {m[0]: m[1] for m in MODULES}
     nav = ''.join(f'<a href="#f-{e}">{t}</a>' for t, e, *_ in R)
     blocks = ''
     for t, e, src, sl, m in R:
-        blocks += (f'<div class="refhead" id="f-{e}"><h2>{t}</h2><span class="tag">{src}</span><span class="tag">slide {sl}</span><a class="tag" href="lessons/{ids[m]}/index.html">{label(m)}</a></div>' + EQ(e))
+        blocks += (f'<div class="refhead" id="f-{e}"><h2>{t}</h2><span class="tag">{src}</span><span class="tag">{sl if sl.startswith(("p.", "Table")) else "slide " + sl}</span><a class="tag" href="lessons/{ids[m]}/index.html">{label(m)}</a></div>' + EQ(e))
     gl = [('IOP', 'Inherent optical property (a, b, β, c, b_b)'), ('AOP', 'Apparent optical property (K_d, R, R_rs)'), ('VSF', 'Volume scattering function β(ψ,λ)'), ('CDOM', 'Coloured dissolved organic matter (yellow substance)'),
           ('NAP', 'Non-algal particles (detritus, minerals)'), ('POC', 'Particulate organic carbon'), ('SPM', 'Suspended particulate matter'), ('DOC', 'Dissolved organic carbon'), ('PSD', 'Particle size distribution'),
-          ('BGC-Argo', 'Biogeochemical Argo floats'), ('OWC', 'Optical water class'), ('Chl', 'Chlorophyll a concentration (mg m⁻³)')]
+          ('BGC-Argo', 'Biogeochemical Argo floats'), ('OWC', 'Optical water class'), ('Chl', 'Chlorophyll a concentration (mg m⁻³)'), ('OCR', 'Ocean colour radiometry'), ('TOA', 'Top of the atmosphere'), ('BRDF', 'Bidirectional reflectance distribution function'),
+          ('IFOV', 'Instantaneous field of view'), ('SSH', 'Sea surface height'), ('MBR', 'Maximum band ratio'), ('OC4', 'Ocean chlorophyll algorithm with four bands'), ('QAA', 'Quasi-analytical algorithm'), ('GIOP', 'Generalised inherent optical property inversion'),
+          ('CDM', 'Coloured detrital matter'), ('SST', 'Sea surface temperature'), ('NIR', 'Near infrared'), ('SWIR', 'Short-wave infrared')]
     g = ''.join(f'<tr><td><b>{a}</b></td><td>{b}</td></tr>' for a, b in gl)
     body = f'''<p class="crumbs"><a href="index.html">Home</a> › Formulas</p><h1>Formulas</h1>
 <p class="lead">{len(R)} formulas, each shown large. <b>Click any coloured symbol</b>: it pops up in a frame, an arrow points to it from a note, and its meaning, unit, implication and the numbers assigned to it appear. Every block carries its source: <b>Lecture</b> (slide number), <b>Textbook</b> (oceanopticsbook.info, CC BY 2.0) or <b>Home-made check</b> (Python).</p>
@@ -131,12 +140,19 @@ def reference_page():
 
 def resources_page():
     d = VERIFIED
+    N2 = len(json.load(open(os.path.join(ROOT, 'data', 'verified_course2.json')))['checks'])
+    PRACT = "" if PUBLIC else (
+        "<h2>Practical Session 1 (Excel model)</h2><ul>\n<li><b>Source:</b> the handout <i>Ocean Color exercises: what drives the R<sub>rs</sub> variability?</i>, its Annex A and the workbook <code>MORS-OCMODEL-v2_TD.xls</code> (README: version 2.1, 12 Feb 2007, K. Ruddick, MUMM/RBINS, HYPERTEACH project, ECOMAMA). Those files are <b>not republished</b> here.</li>\n<li>The web simulator is our own re-implementation of the model written from Annex A and the workbook formulas; it uses the workbook's tabulated a<sub>w</sub> (Buiteveld et al. 1994) and A, B (Bricaud et al. 1995) values. It reproduces the workbook's CALCULATIONS sheet and the four sample spectra to 10⁻¹⁴ (Python) and the JavaScript version to 10⁻⁹ (<code>tests/test_hyperteach.js</code>). The model's README says it must not be used to retrieve constituents from real data.</li>\n<li>Part 2 numbers (sensitivity, multispectral and S<sub>CDOM</sub> experiments) are <b>our own Monte-Carlo computations</b> (2 % and 5 % multiplicative noise), not results given by the handout. The sample answers (counters) are those stored in the workbook (SampleRRS!B3:F5) and were also found independently by an exhaustive search of the slider grid.</li></ul>\n")
     body = f'''<p class="crumbs"><a href="index.html">Home</a> › Sources and limits</p><h1>Sources, checks and limits</h1>
 <h2>Sources</h2><ul>
 <li><b>Lecture:</b> <i>Marine Optics</i>, Hubert Loisel, Laboratoire d’Océanologie et de Géosciences (LOG), file “Optique-marine-English-UBATUBA”, 120 slides. Slide figures shown here are small selected pages with credit to the lecturer; each slide also credits its original authors (Bricaud, Babin, Snyder, Boss, Claustre…).</li>
+<li><b>Lecture:</b> <i>Introduction to remote sensing: principles and applications</i> (file author: Loisel), 50 pages: modules RS1–RS4.</li>
+<li><b>Slides:</b> <i>Link between IOPs and AOPs</i>, 24 slides (modules L1, L2), and <i>Bio-optical models</i>, 18 slides (modules BO1, BO2; the file metadata lists Vincent Vantrepotte as author). Selected pages are shown small, with credit.</li>
+<li><b>Film:</b> <i>The Science of Ocean Colour</i>, five parts, directed and filmed by Roland Doerffer (Geesthacht, 2011), supported by SPICOSA (module V). Not reproduced: the film’s notice allows showing it only as a whole for non-commercial purposes. Summaries are our own, from an automatic transcription.</li>
+<li><b>Papers:</b> O’Reilly, J. E. and Werdell, P. J. (2019), <i>Remote Sensing of Environment</i> 229, 32–47, <a href="https://doi.org/10.1016/j.rse.2019.04.021">doi:10.1016/j.rse.2019.04.021</a> (OC coefficients, Table 6); Gohin, Druon and Lampert (2002), <i>International Journal of Remote Sensing</i> 23, 1639–1661 (the other OC5).</li>
 <li><b>Textbook:</b> <a href="https://oceanopticsbook.info/">Ocean Optics Web Book</a>, footer: “2020 Creative Commons Attribution license” (CC BY 2.0). We cite page titles and URLs and <b>do not copy its images</b>; all curves on this site are our own computations.</li>
-<li><b>Home-made checks:</b> <code>build/verify_numbers.py</code> → <code>data/verified.json</code>: {d["n_checks"]} cross-checks, {d["n_ok"]} passed, discrepancies: {len(d["discrepancies"])}.</li></ul>
-<h2>What was verified, and how</h2><ul>
+<li><b>Home-made checks:</b> <code>build/verify_numbers.py</code> → <code>data/verified.json</code>: {d["n_checks"]} cross-checks, {d["n_ok"]} passed, discrepancies: {len(d["discrepancies"])}; <code>build/verify_course2.py</code> → <code>data/verified_course2.json</code> for modules RS1 to V: {N2} two-method checks passed.</li></ul>
+{PRACT}<h2>What was verified, and how</h2><ul>
 <li>Pure-water b<sub>w</sub>: numerical integration vs closed form; exponent ratios vs numerical integral of the whole VSF.</li>
 <li>Mie computations (Bohren–Huffman series with spherical Bessel functions): Q<sub>sca</sub> by series vs angular quadrature; Rayleigh limit vs closed form; Q<sub>ext</sub> vs anomalous diffraction; Junge ensemble exponents by two fitting methods.</li>
 <li>Exponential laws: log-fit vs nonlinear fit; Beer–Lambert: closed form vs ODE; package effect: closed form vs ray-path quadrature; euphotic/Secchi: closed form vs root finding.</li>
@@ -147,10 +163,19 @@ def resources_page():
 <li><b>Angular term:</b> the slide prints “cos2θ”; we read cos²θ because it reproduces b<sub>w</sub>(500) ≈ 3×10⁻³ m⁻¹ read from slide 24 ({d["bw500_S37_cos_sq"]*1e3:.2f}×10⁻³), while cos(2θ) would give {d["bw500_S37_cos2"]*1e3:.2f}×10⁻³. Evidence, not proof.</li>
 <li><b>Depolarisation:</b> 0.09 (Morel) and 0.051 (Buiteveld) on the slides vs ρ = 0.031 (Zhang et al. 2019) in the textbook.</li>
 <li><b>Junge slope:</b> the lecture uses N(D) ∝ D<sup>−ξ</sup> with ξ = γ + 3; the textbook’s Junge law is dN/dlogD ∝ D<sup>−3</sup> ⇔ n(D) ∝ D<sup>−4</sup>, so the same distribution has ξ = 4 in the lecture notation.</li></ul>
+<h2>Points to watch in the new course slides (kept and flagged)</h2><ul>
+<li><b>Kepler (RS intro p. 11):</b> the third law is written with H; it holds for the semi-major axis, not the altitude. <b>Orbital elements (p. 12):</b> Ω is printed for both the ascending node and the argument of periapsis.</li>
+<li><b>Night observation (p. 15):</b> passive night sensing is attributed to the near infrared; the Earth’s night signal is emitted thermal infrared and microwaves.</li>
+<li><b>Blackbody (p. 7):</b> “Stephan” for Stefan; the exponent of Planck’s law is typeset ambiguously. <b>Absorption (p. 6):</b> re-emission is only a small part of absorbed energy.</li>
+<li><b>K<sub>d</sub> (IOP–AOP p. 14):</b> the definition is printed without the minus sign.</li>
+<li><b>Reflectance constants:</b> three conventions appear (0.54 f/Q with b<sub>b</sub>/a on p. 18; f′/Q 0.085–0.1 with b<sub>b</sub>/(a+b<sub>b</sub>) on p. 19; 0.0689 in the practical workbook). The letter ρ means two different things on p. 16.</li>
+<li><b>Slopes (bio-optical p. 7):</b> the combined detrital and dissolved absorption slope is 0.015 in the QAA drawing and 0.024 in the GIOP-DC drawing.</li>
+<li><b>“OC5”</b> names two different algorithms (Gohin et al. 2002; O’Reilly and Werdell 2019).</li>
+<li><b>Dates:</b> “GRACE 2002–present” (RS intro p. 48) refers to when the slide was written.</li></ul>
 <h2>Honest limits</h2><ul>
-<li><b>No sample exam, no syllabus.</b> The lecturer’s exam is unknown. “Coverage” numbers describe only the five papers I wrote; they are not a prediction.</li>
+<li><b>No sample exam, no syllabus.</b> The lecturer’s exam is unknown. “Coverage” numbers describe only the papers I wrote; they are not a prediction.</li>
 <li><b>All questions are mine.</b> No original questions existed, so every item is labelled “bo_sung” (added) and carries its slide or textbook source.</li>
-<li><b>No AOP slides in the lecture file.</b> Outline slide 9 lists “Link between IOPs and the light field”, but module G is textbook-only and labelled so. The relation R ≈ f b<sub>b</sub>/(a+b<sub>b</sub>) was not found on the crawled textbook pages and is only used qualitatively (classical result, Gordon et al. 1975).</li>
+<li><b>Module G stays textbook-only</b> and labelled so; the course slides on the light field are in modules L1 and L2. The relation R ≈ f b<sub>b</sub>/(a+b<sub>b</sub>) was not found on the crawled textbook pages and is only used qualitatively (classical result, Gordon et al. 1975).</li>
 <li><b>Values read from graphs</b> are approximate (≈ 10–20 %) and always labelled; some slides (s4, 6, 7 images, 73, 78 and the small web-viewer screenshots 116–118) were not read in detail and are used only through their text.</li>
 <li><b>Mie spheres</b> are a model; they are used to check exponents and trends, not to claim measured values. Simple models are illustrations, not data.</li>
 <li>Progress is stored in your browser (localStorage). No Chinese version. Slide images remain the property of their authors.</li></ul>'''
@@ -158,35 +183,47 @@ def resources_page():
 
 def index_page(stats):
     n_s = sum(s['slides'] for s in stats); n_m = sum(s['mcq'] for s in stats); n_e = sum(s['ess'] for s in stats)
-    cards = ''
-    for (mid, slug, title, en), st in zip(MODULES, stats):
+    by = {m[0]: (m, st) for m, st in zip(MODULES, stats)}
+    def card_(mid):
+        (mid_, slug, title, en), st = by[mid]
         hot = ' style="border-color:#ED1C24;border-width:3px"' if mid == 'p0' else ''
-        cards += (f'<a class="mod-card"{hot} href="lessons/{slug}/index.html"><div class="num">{label(mid)}</div><h3>{esc(title)}</h3><p>{esc(en)}</p>'
-                  f'<p class="tag">{st["slides"]} slides</p><p class="tag">{st["mcq"]} MCQ</p><p class="tag">{st["ess"]} essays</p></a>')
+        return (f'<a class="mod-card"{hot} href="lessons/{slug}/index.html"><div class="num">{label(mid)}</div><h3>{esc(title)}</h3><p>{esc(en)}</p>'
+                f'<p class="tag">{st["slides"]} slides</p><p class="tag">{st["mcq"]} MCQ</p><p class="tag">{st["ess"]} essays</p></a>')
+    cards = f'<div class="grid">{card_("p0")}</div>'
+    for code_, title_, src_, mids_ in PARTS:
+        cards += f'<h3 class="parthd" id="{code_.lower().replace(" ", "-")}">{code_} · {title_}</h3><p class="partsrc">{src_}</p><div class="grid">{"".join(card_(m) for m in mids_)}</div>'
+    assert sorted(m for p in PARTS for m in p[3]) == sorted(m[0] for m in MODULES if m[0] != 'p0')
+    plan = hx_table(['Order', 'Study', 'Why'], [['1', '<a href="lessons/start-here/index.html">Start here (Big 12)</a>', 'the core ideas of the inherent optical properties'], ['2', '<a href="#part-i">Part I</a>', 'what a satellite measures and how'],
+        ['3', '<a href="#part-ii">Part II</a>', 'the properties of the water'], ['4', '<a href="#part-iii">Part III</a>', 'how those properties make the light field and the colour'], ['5', '<a href="#part-iv">Part IV</a>', 'how to get the properties back from the colour'], ['6', '<a href="#part-v">Part V</a>', 'how it is all measured at sea']])
     L = LENRANK; d = VERIFIED
     audit = (f'<p>Answer-position audit over {int(L.get("n", 0))} multiple-choice questions: A/B/C/D = ' + ' / '.join(f'{p*100:.0f}%' for p in L.get('pos', [0, 0, 0, 0])) +
              f'; correct answer is the longest option in {L.get("longest", 0)*100:.0f}% and the shortest in {L.get("shortest", 0)*100:.0f}% of cases.</p>') if L else ''
+    PRAC_HOME = '' if PUBLIC else '<div class="callout good"><b class="t">New: Practical Session 1</b>Hướng dẫn từng bước cho bài thực hành Excel “What drives the R<sub>rs</sub> variability?”: <a href="practical1.html"><b>trang hướng dẫn</b></a> · <a href="slides/pr1.html">bộ slide</a> · <a href="simulator.html">trình mô phỏng web</a>.</div>'
     body = f'''<p class="crumbs">Home</p>
-<div class="usth-banner"><img src="assets/images/usth_logo.png" alt="USTH"><div><div class="t">Ocean Optics — self-study and exam practice</div><div class="s">Based on the lecture “Marine Optics” (H. Loisel) and the Ocean Optics Web Book · USTH</div></div></div>
-<p class="lead">Start here plus {len(MODULES)-1} modules, {n_s} slides, {n_m} multiple-choice questions with explanations, {n_e} essay questions, 10 browser calculators, 5 written mock papers and 12 multiple-choice mock exams. Everything is in English; short Vietnamese hints are given as memory aids.</p>
-<div class="callout"><b class="t">Start here</b>Read the <a href="lessons/start-here/index.html"><b>Big 12</b></a> (15 minutes) and pass the 12-question check before the modules. The lecture slides contain many graphs that are explained in words in each module.</div>
-<h2>Modules</h2><div class="grid">{cards}</div>
+<div class="usth-banner"><img src="assets/images/usth_logo.png" alt="USTH"><div><div class="t">Ocean Optics — self-study and exam practice</div><div class="s">Course lectures on remote sensing, marine optics, the IOP–AOP link and bio-optical models, the film “The Science of Ocean Colour” and the Ocean Optics Web Book · USTH</div></div></div>
+<p class="lead">A course in five parts: Start here plus {len(MODULES)-1} modules, {n_s} slides, {n_m} multiple-choice questions with explanations, {n_e} essay questions, 10 browser calculators, {len(PP.PAPERS)} written mock papers and 12 multiple-choice mock exams. Everything is in English; short Vietnamese hints are given as memory aids.</p>
+<div class="callout"><b class="t">Start here</b>Read the <a href="lessons/start-here/index.html"><b>Big 12</b></a> (15 minutes) and pass the 12-question check. The Big 12 summarises the inherent optical properties (Part II); the other parts have their own checklists and question banks.</div>
+{PRAC_HOME}<div class="callout good"><b class="t">New in the course</b>Part I (<a href="lessons/09-rs-physics/index.html">remote sensing</a>), Part III (<a href="lessons/13-light-field-aops/index.html">light field and reflectance</a>), Part IV (<a href="lessons/15-bio-optical-algorithms/index.html">bio-optical algorithms and validation</a>) and a <a href="lessons/17-film-guide/index.html">film guide</a>, plus mock papers 6 and 7.</div>
+<h2>Study plan</h2>{plan}<h2>Course map</h2>{cards}
 <h2>Tools</h2><p><a class="btn" href="calculators.html">Calculators</a> <a class="btn" href="exam.html">Mock exams</a> <a class="btn" href="reference.html">Formulas</a> <a class="btn" href="lecture-slides.html">Lecture slides</a> <a class="btn" href="resources.html">Sources and limits</a></p>
 <h2>Status and limits</h2><ul>
-<li>Sources are only the lecture (120 slides) and the textbook; <b>no sample exam, no syllabus</b>: the coverage numbers refer to the papers written here.</li>
+<li>Sources are the course slides and film listed above and the textbook; <b>no sample exam, no syllabus</b>: the order of the five parts is our own arrangement and the coverage numbers refer to the papers written here.</li>
 <li>Numbers were recomputed in Python with two independent methods ({d["n_ok"]}/{d["n_checks"]} cross-checks passed); simple models (Mie spheres, package sphere) are illustrations, not data.</li>
-<li>Values read from graphs are approximate and labelled; the module on the light field (G) is textbook-only because the lecture file has no slide on it.</li>
-<li>Lecture and textbook differ in a few places (RTE factor 2π, pure-water β values, depolarisation); see <a href="resources.html">Sources and limits</a>.</li>
+<li>Values read from graphs are approximate and labelled; module G is textbook-only; the film summaries come from an automatic transcription.</li>
+<li>Sources differ in a few places (RTE factor 2π, pure-water values, reflectance constants, a missing sign in a slide); see <a href="resources.html">Sources and limits</a>.</li>
 <li>Progress is saved in your browser only. Slide images belong to their authors; the textbook is CC BY 2.0 and its images are not copied.</li></ul>
 {audit}'''
     write('index.html', page('Home', body, 0, desc='Ocean Optics self-study site for USTH', scripts=['theme.js']))
 
 def lecture_gallery_page():
     import lecture_pages as LP
+    import lecture2 as L2
+    chips2 = ' '.join(f'<button class="btn alt" data-g="{k}">{v[1]}</button>' for k, v in L2.DECKS.items())
+    cells2 = ''.join(f'<figure class="ph" data-g="{d}"><a href="assets/images/lecture2/{d}/full/p{p:02d}.jpg" target="_blank" rel="noopener"><img src="assets/images/lecture2/{d}/thumb/p{p:02d}.jpg" loading="lazy" alt="{esc(t)}"></a><figcaption><b>{L2.DECKS[d][1]} p.{p}</b> {esc(t)}</figcaption></figure>' for d, p, m, t in L2.P)
     chips = '<button class="btn" data-g="all">All</button> ' + ' '.join(f'<button class="btn alt" data-g="{k}">{t}</button>' for k, t, m in LP.GROUPS)
     cells = ''.join(f'<figure class="ph" data-g="{g}"><a href="assets/images/lecture/full/p{p:03d}.jpg" target="_blank" rel="noopener"><img src="assets/images/lecture/thumb/p{p:03d}.jpg" loading="lazy" alt="{esc(t)}"></a><figcaption><b>Slide {p}</b> {esc(t)}</figcaption></figure>' for p, g, t in LP.P)
-    body = f'''<p class="crumbs"><a href="index.html">Home</a> › Lecture slides</p><h1>Lecture slides ({len(LP.P)} selected pages)</h1>
-<p class="lead">Selected pages of “Marine Optics” (H. Loisel, LOG), grouped by topic. Click a page to enlarge. Descriptions are ours; the original figures are credited on each slide.</p>
-<div class="row">{chips}</div><div class="phgrid" id="gal">{cells}</div>
+    body = f'''<p class="crumbs"><a href="index.html">Home</a> › Lecture slides</p><h1>Lecture slides ({len(LP.P) + len(L2.P)} selected pages)</h1>
+<p class="lead">Selected pages of the course slides: “Marine Optics” (H. Loisel, LOG) grouped by topic, then “Introduction to remote sensing”, “Link between IOPs and AOPs” and “Bio-optical models”. Click a page to enlarge. Descriptions are ours; the original figures belong to their authors.</p>
+<div class="row">{chips} {chips2}</div><div class="phgrid" id="gal">{cells}{cells2}</div>
 <script>(function(){{var b=document.querySelectorAll('[data-g]');[].forEach.call(document.querySelectorAll('button[data-g]'),function(x){{x.onclick=function(){{var g=x.getAttribute('data-g');[].forEach.call(document.querySelectorAll('figure.ph'),function(f){{f.style.display=(g==='all'||f.getAttribute('data-g')===g)?'':'none'}})}}}})}})();</script>'''
     write('lecture-slides.html', page('Lecture slides', body, 0, desc='Selected lecture slides', scripts=['theme.js']))

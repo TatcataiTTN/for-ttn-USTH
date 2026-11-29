@@ -23,8 +23,8 @@ Bilingual (EN | VI) study notes from the three lecture decks of Space Observatio
 
 Live: **https://tatcataittn.github.io/for-ttn-USTH/Ocean-Optics/**
 
-English-language site built from the lecture *Marine Optics* (H. Loisel, LOG; 120 slides) and the Ocean Optics Web Book (CC BY 2.0). It opens with **the Big 12**, then eight modules (light in water and IOPs, pure water, absorption, particle scattering, measuring IOPs, IOPs and biogeochemistry, light field (textbook only), new platforms): lessons, 1280×720 slide decks, 138 multiple-choice and 20 essay questions with sources, 10 in-browser calculators, 82 selected lecture pages, five written mock papers and twelve multiple-choice mock exams.
-Every number is recomputed in Python by two independent methods (`Ocean-Optics/data/verified.json`, `Ocean-Optics/notebooks/verify_numbers.ipynb`) and the calculators are tested against it (`tests/test_calc.js`). No sample exam from the lecturer was available; see `Ocean-Optics/README.md` and the "Sources and limits" page.
+English-language course site in five parts: I observing the ocean from space (remote-sensing physics, orbits and sensors, atmospheric correction, polarisation and altimetry), II inherent optical properties (lecture *Marine Optics*), III light field and reflectance, IV bio-optical algorithms and validation, V measuring at sea and new platforms (including a guide to the film *The Science of Ocean Colour*). It opens with **the Big 12**, then 17 modules: lessons, 1280×720 slide decks, 274 multiple-choice and 47 essay questions with sources, large interactive equations, 10 in-browser calculators, selected course-slide pages, seven written mock papers and twelve multiple-choice mock exams.
+Computed numbers are checked by two independent methods (`Ocean-Optics/data/verified.json`, `Ocean-Optics/data/verified_course2.json`) and tested in the browser (`Ocean-Optics/tests/`). No sample exam from the lecturer was available; see `Ocean-Optics/README.md` and the "Sources and limits" page.
 
 ## Thesis-M1 — 360-question practice bank
 

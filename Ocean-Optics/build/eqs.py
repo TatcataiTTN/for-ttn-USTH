@@ -365,6 +365,7 @@ subeq('bp_power', 'powerlaw', [0], 'Particle scattering power law (slide 49)', '
 subeq('vsf_main', 'vsf_morel', [0], 'Pure sea-water VSF, Morel 1974 (slide 20)', GIST_VSF)
 subeq('psd', 'powerlaw', [1, 2], 'Size distribution and attenuation slope (slide 68)', 'Particle numbers fall off as a power of diameter; the attenuation spectrum follows a power law whose slope is the size slope minus 3.')
 
+
 # worked-example helper: static big KaTeX lines
 def KL(*lines, cap=''):
     ls = ''.join(f'<div class="kx wex" data-tex="{html.escape(l, quote=True)}">{html.escape(l)}</div>' for l in lines)

@@ -4,6 +4,7 @@ Each part: (text, level A/B/C, [Big-12 ids]). Levels are the author's own assess
 import math, json, os
 _H = os.path.dirname(os.path.abspath(__file__)); _S = os.path.join(_H, '..', 'site')
 V = json.load(open(os.path.join(_S if os.path.isdir(_S) else os.path.join(_H, '..'), 'data', 'verified.json')))
+C2 = json.load(open(os.path.join(_S if os.path.isdir(_S) else os.path.join(_H, '..'), 'data', 'verified_course2.json')))['values']
 BL, cT = V['beer_lambert_T'], V['c_from_T_25cm']
 W = V['pure_water_bw']; b37, b0 = W['morel_500_S37']['b_w'], W['morel_500_S0']['b_w']
 c443 = V['cdom_ratio_443_from_412_S014']; r350 = V['cdom_ratio_350_over_440_S014']; nr350 = V['nap_ratio_350_over_440_S011']
@@ -142,6 +143,62 @@ PAPERS = [
       ('(b) K_d = 0.1, c = 0.2 m⁻¹: compute the Secchi depth with Γ = 8 (textbook formula).', 'B', ['C1']),
       ('(c) Compute Q*_a for ρ = 1 (sphere model) and interpret.', 'B', ['C3'])],
       key=[f'(a) {EU["0.04"]["z1pct"]:.1f} m and {EU["0.04"]["penetration_1_over_Kd"]:.0f} m.', f'(b) {SC["Kd0.1_c0.2"]:.1f} m.', f'(c) {PK["1.0"]:.2f}: about 30 % less absorption than the same pigment dispersed.'])]),
+ dict(id='P6', title='Paper 6 — Remote sensing and the light field (modules RS1–RS4, L1, L2)', minutes=60,
+      intro='Four questions on the new lectures: physics of remote sensing, orbits, atmospheric correction, apparent optical properties and reflectance.', Q=[
+  dict(n=1, ref='rs1', pts=2.5, parts=[
+      ('(a) Define radiance, downwelling irradiance and remote-sensing reflectance with their units.', 'C', []),
+      ('(b) Give the wavelength of maximum emission of a 300 K surface and name the law used.', 'C', []),
+      ('(c) State Kepler’s third law and say what the length in it is.', 'C', [])],
+      key=['(a) Radiance in W m⁻² sr⁻¹ nm⁻¹; downwelling irradiance in W m⁻² nm⁻¹; reflectance is water-leaving radiance over irradiance just above water, per steradian (RS intro page 3).',
+           f'(b) Wien: 2898 divided by 300 gives {C2["wien_peak_um_300K"]:.2f} µm (page 7).',
+           '(c) The square of the period is proportional to the cube of the semi-major axis, the distance from the Earth centre for a circle, not the altitude (page 11).']),
+  dict(n=2, ref='rs3', pts=2.5, parts=[
+      ('(a) Write the top-of-atmosphere reflectance as a sum of terms and say which are unknown.', 'C', []),
+      ('(b) Explain the black pixel assumption and give two cases where it fails.', 'B', ['K2']),
+      ('(c) The water part is 10 % of the signal. What error does a 0.5 % error on the total produce on it?', 'C', [])],
+      key=['(a) Total = Rayleigh + aerosol + Rayleigh–aerosol + transmitted (whitecaps + water + glint). Aerosol, interaction and water terms are unknown (page 21).',
+           '(b) Water signal taken as zero in the near infrared, aerosols estimated there and extrapolated; fails over sediment-laden and eutrophic water, with absorbing aerosols or a bright bottom (page 22).',
+           f'(c) About {C2["rhow_error_pct"]:.0f} % (illustrative).']),
+  dict(n=3, ref='lt1', pts=2.5, parts=[
+      ('(a) Why is the diffuse attenuation coefficient an apparent property?', 'A', ['C1']),
+      ('(b) With K_d = 0.1 m⁻¹, at which depth is 1 % of the surface irradiance left?', 'C', []),
+      ('(c) Write the definition of K_d with the correct sign and explain the sign.', 'C', [])],
+      key=['(a) It depends on the IOPs and on the angular structure of the light, yet is stable enough to describe a water body (IOP–AOP pages 12–14).', f'(b) ln 100 / 0.1 = {C2["z_1percent_m"]:.1f} m.',
+           '(c) Minus one over the irradiance times its derivative with depth; irradiance decreases downward, so the minus sign makes it positive (the slide omits it).']),
+  dict(n=4, ref='lt2', pts=2.5, parts=[
+      ('(a) Explain how the water-leaving radiance is obtained from the upwelling radiance just below the surface.', 'C', []),
+      ('(b) Link the reflectance to absorption and backscattering and explain the colour of clear water.', 'A', ['K1', 'R2']),
+      ('(c) Name the two uses of the symbol ρ on slide 16.', 'C', [])],
+      key=[f'(a) Multiply by the transfer factor (one minus the surface reflectance, divided by the square of the refractive index), about 0.54; computed {C2["interface_Tr"]:.3f}.',
+           '(b) Reflectance grows with backscattering and falls with absorption; water absorbs red and scatters blue back, so clear water is blue (pages 18–19).', '(c) The surface reflectance inside the transfer factor, and π times the remote-sensing reflectance.'])]),
+ dict(id='P7', title='Paper 7 — Bio-optical algorithms and validation (modules BO1, BO2, V)', minutes=60,
+      intro='Four questions on algorithm families, OC4, validation and field measurements.', Q=[
+  dict(n=1, ref='bo1', pts=2.5, parts=[
+      ('(a) Compare empirical and semi-analytical algorithms.', 'B', ['K2']),
+      ('(b) Explain the maximum band ratio of OC4 and why the brightest band changes with chlorophyll.', 'B', ['R2']),
+      ('(c) With the SeaWiFS coefficients, estimate chlorophyll for a maximum ratio of 2.', 'C', [])],
+      key=['(a) Empirical: statistical relation to field data, valid inside its range; semi-analytical: reflectance model with assumed spectral shapes, retrieving IOPs first (bio-optical pages 3–7).',
+           '(b) The largest of the 443, 490 and 510 nm reflectances over 555 nm; chlorophyll absorbs the blue first, so the maximum moves to longer bands (pages 11–12).',
+           f'(c) X = 0.3010, chlorophyll {C2["oc4_chl_seawifs_mbr2"]:.2f} mg m⁻³ (Table 6 of O’Reilly and Werdell, 2019).']),
+  dict(n=2, ref='bo2', pts=2.5, parts=[
+      ('(a) How is a data set used to develop and to validate an algorithm?', 'C', []),
+      ('(b) Give four criteria for an acceptable satellite matchup.', 'C', []),
+      ('(c) Interpret a log10 root-mean-square error of 0.31.', 'C', [])],
+      key=['(a) About 70 % to develop, 30 % to validate, then matchups with satellite data and an uncertainty estimate (page 5).',
+           '(b) Time difference within 3 h, Sun zenith under 75°, satellite zenith under 60°, at least 50 % valid pixels, coefficient of variation under 0.15 (page 17).',
+           f'(c) A typical factor of {C2["rms_log_factor_0p31"]:.1f} between satellite and field values.']),
+  dict(n=3, ref='bo2', pts=2.5, parts=[
+      ('(a) Write NDWI and MNDWI for Landsat-8.', 'C', []),
+      ('(b) Say which one to prefer in turbid coastal water and why.', 'C', []),
+      ('(c) Compute both for green 0.060, near infrared 0.020 and short-wave infrared 0.005.', 'C', [])],
+      key=['(a) Normalised difference of band 3 with band 5, or with band 6 (page 18).', '(b) MNDWI: turbid water still reflects in the near infrared but little in the short-wave infrared.',
+           f'(c) {C2["ndwi_example"]:.2f} and {C2["mndwi_example"]:.2f}.']),
+  dict(n=4, ref='vf', pts=2.5, parts=[
+      ('(a) List the measurements and samples of a bio-optical cruise.', 'C', []),
+      ('(b) Why is the atmosphere the hardest step for satellite ocean colour?', 'C', []),
+      ('(c) Why does a coastal or Baltic water need other methods than a band ratio?', 'A', ['C2'])],
+      key=['(a) CTD, absorption, scattering and backscattering profiles; water samples for pigments, suspended and dissolved matter; light-field radiometry (film part 3).',
+           '(b) It supplies more than 90 % of the blue radiance and aerosols vary (film part 4).', '(c) Several substances change the spectrum independently (Case 2); neural networks or regional algorithms are used (film parts 4 and 5).'])]),
 ]
 
 def all_parts():

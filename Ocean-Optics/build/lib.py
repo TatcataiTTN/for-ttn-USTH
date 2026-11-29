@@ -9,7 +9,10 @@ from eqs import E as EQ, Es as EQS_, KL, Ks, Krows, sci
 from deck_components import img, card, cards, ul as dul, cols as dcols, table as dtable, matrix, CHIP, pipeline_svg
 
 _here = os.path.abspath(os.path.dirname(__file__))
-ROOT = os.path.abspath(os.path.join(_here, '..', 'site')) if os.path.isdir(os.path.join(_here, '..', 'site')) else os.path.abspath(os.path.join(_here, '..'))   # trong repo triển khai, build/ nằm cạnh index.html
+_ROOT_DEFAULT = os.path.abspath(os.path.join(_here, '..', 'site')) if os.path.isdir(os.path.join(_here, '..', 'site')) else os.path.abspath(os.path.join(_here, '..'))
+ROOT = os.path.abspath(os.environ['OO_ROOT']) if os.environ.get('OO_ROOT') else _ROOT_DEFAULT
+# PUBLIC = the version that is published: no practical-session pages, answers, simulator or workbook-derived files
+PUBLIC = os.environ.get('OO_PUBLIC') == '1' or not os.path.exists(os.path.join(_here, 'practical.py'))
 SITE_TITLE = 'Ocean Optics · USTH'
 SITE_URL = 'https://tatcataittn.github.io/for-ttn-USTH/Ocean-Optics/'
 BRAND = 'Ocean Optics'
@@ -22,26 +25,45 @@ class VN(float):
     __mul__ = _w(lambda a, b: a * b); __rmul__ = _w(lambda a, b: b * a); __truediv__ = _w(lambda a, b: a / b); __rtruediv__ = _w(lambda a, b: b / a)
     def __neg__(self): return VN(-float(self))
 VERIFIED = json.load(open(os.path.join(ROOT, 'data', 'verified.json'), encoding='utf-8'), parse_float=VN)
-MODULES = [  # (id, slug, short title, English title)
-    ('p0', 'start-here', 'Start here · The Big 12', 'The 12 ideas to master before the modules: 3 key points, 3 formulas, 3 concepts, 3 principles'),
+MODULES = [  # (id, slug, short title, English title), in course order
+    ('p0', 'start-here', 'Start here · The Big 12', 'The 12 ideas to master before the IOP modules: 3 key points, 3 formulas, 3 concepts, 3 principles'),
+    ('rs1', '09-rs-physics', 'RS1 · Physics of remote sensing', 'Spectrum, geometry, radiometry, BRDF, blackbody laws and the atmosphere (RS intro pages 1–10)'),
+    ('rs2', '10-orbits-sensors', 'RS2 · Orbits and sensors', 'Kepler, orbit types, passive and active sensors, scanners, four resolutions (RS intro pages 11–18)'),
+    ('rs3', '11-ocean-colour-products', 'RS3 · Ocean colour from space', 'Atmospheric correction and the products: chlorophyll, POC, CDM, phytoplankton groups (RS intro pages 19–32)'),
+    ('rs4', '12-polarisation-altimetry', 'RS4 · Polarisation and altimetry', 'POLDER, clouds and aerosols, polarised ocean colour, sea surface height (RS intro pages 33–50)'),
     ('ma', '01-light-in-water', 'A · Light in water & IOPs', 'Radiative transfer, a, b, c, the volume scattering function, additivity, Case 1/Case 2 (slides 2–19)'),
     ('mb', '02-pure-water', 'B · Pure water', 'Pure-water absorption and scattering (slides 20–27)'),
     ('mc', '03-absorption', 'C · Absorption', 'Phytoplankton, non-algal particles, CDOM and a_cdm (slides 28–45)'),
     ('md', '04-particle-scattering', 'D · Particle scattering', 'VSF of particles, b_p, b_bp, spectral shape, size and refractive index (slides 46–58)'),
     ('me', '05-measuring-iops', 'E · Measuring IOPs', 'Transmissometers, ac-type meters, backscattering sensors (slides 59–62)'),
     ('mf', '06-iop-biogeochemistry', 'F · IOPs and biogeochemistry', 'From IOPs to Chl, POC, CDOM–DOC, fluorescence and diel cycles (slides 63–84)'),
-    ('mg', '07-light-field', 'G · Light field (textbook)', 'AOPs, K_d, reflectance, Secchi depth, IOP–AOP link: NOT in the lecture file, from the textbook'),
-    ('mh', '08-new-platforms', 'H · New platforms', 'Floats, gliders, BGC-Argo and other autonomous platforms (slides 85–120)'),
+    ('lt1', '13-light-field-aops', 'L1 · Light field and AOPs', 'From water colour to radiance, irradiance, the apparent optical properties and K_d (IOP–AOP slides 1–15)'),
+    ('lt2', '14-reflectance', 'L2 · Reflectance and the IOP link', 'Remote-sensing reflectance, crossing the surface, forward and inverse models (IOP–AOP slides 16–24)'),
+    ('mg', '07-light-field', 'G · Light field (textbook)', 'AOPs, K_d, reflectance, Secchi depth: textbook companion to modules L1 and L2'),
+    ('bo1', '15-bio-optical-algorithms', 'BO1 · Bio-optical algorithms', 'Algorithm families, OC4 chlorophyll, K_d(490), QAA and GIOP, POC (bio-optical slides 1–13, 15)'),
+    ('bo2', '16-validation', 'BO2 · Validation and practice', 'Development and validation data sets, matchups, flags, in-situ work, water indices (bio-optical slides 5, 14, 16–18)'),
+    ('vf', '17-film-guide', 'V · Film guide: ocean colour', 'Five-part film “The Science of Ocean Colour”: timestamps, key points and questions (about 46 minutes)'),
+    ('mh', '08-new-platforms', 'H · New platforms', 'Floats, gliders, BGC-Argo and other autonomous platforms (Marine Optics slides 85–120)'),
 ]
-SRCLAB = {'p0': 'Course synthesis', 'mg': 'Textbook (oceanopticsbook.info)'}
-LABELS = {'p0': 'Start here', 'ma': 'Part A', 'mb': 'Part B', 'mc': 'Part C', 'md': 'Part D', 'me': 'Part E', 'mf': 'Part F', 'mg': 'Part G', 'mh': 'Part H'}
-NAV = [('Home', '{r}index.html'), ('Start here', '{r}lessons/start-here/index.html'), ('Calculators', '{r}calculators.html'), ('Mock exams', '{r}exam.html'),
-       ('Formulas', '{r}reference.html'), ('Lecture slides', '{r}lecture-slides.html'), ('Sources & limits', '{r}resources.html')]
-FOOT = ('<p><b>Sources:</b> (1) the lecture <i>Marine Optics</i> by Hubert Loisel (LOG; file <code>Optique-marine-English-UBATUBA</code>, 120 slides) — slide numbers are cited as “slide N”; '
-        '(2) the <a href="https://oceanopticsbook.info/">Ocean Optics Web Book</a> (CC BY 2.0), cited by chapter title and URL; (3) home-made checks in Python. '
-        'Every calculated number is recomputed in Python (numpy/scipy) by two independent methods; see <code>data/verified.json</code>. '
-        'Unofficial self-study material by a USTH student; it does not replace the lecturer\'s course and no past exam from the lecturer was available. '
-        'Lecture slides are shown as small selected pages with credit to the lecturer. Official USTH logo; blue #273896 and red #ED1C24 were read from the logo pixels.</p>')
+PARTS = [  # (code, title, source, module ids)
+    ('Part I', 'Observing the ocean from space', 'Lecture “Introduction to remote sensing: principles and applications” (H. Loisel), 50 pages', ['rs1', 'rs2', 'rs3', 'rs4']),
+    ('Part II', 'Inherent optical properties of sea water', 'Lecture “Marine Optics” (H. Loisel), slides 1–84', ['ma', 'mb', 'mc', 'md', 'me', 'mf']),
+    ('Part III', 'The light field and reflectance', 'Slides “Link between IOPs and AOPs” (24 slides) and the textbook', ['lt1', 'lt2', 'mg']),
+    ('Part IV', 'Bio-optical algorithms and validation', 'Slides “Bio-optical models” (18 slides)', ['bo1', 'bo2']),
+    ('Part V', 'Measuring at sea and new platforms', 'Film “The Science of Ocean Colour” (R. Doerffer, 2011) and Marine Optics slides 85–120', ['vf', 'mh']),
+]
+SRCLAB = {'p0': 'Course synthesis', 'mg': 'Textbook (oceanopticsbook.info)',
+          'rs1': 'Lecture: Introduction to remote sensing (Loisel)', 'rs2': 'Lecture: Introduction to remote sensing (Loisel)', 'rs3': 'Lecture: Introduction to remote sensing (Loisel)', 'rs4': 'Lecture: Introduction to remote sensing (Loisel)',
+          'lt1': 'Slides: Link between IOPs and AOPs', 'lt2': 'Slides: Link between IOPs and AOPs', 'bo1': 'Slides: Bio-optical models', 'bo2': 'Slides: Bio-optical models', 'vf': 'Film: The Science of Ocean Colour (R. Doerffer)'}
+LABELS = {'p0': 'Start here', 'rs1': 'Module RS1', 'rs2': 'Module RS2', 'rs3': 'Module RS3', 'rs4': 'Module RS4', 'ma': 'Module A', 'mb': 'Module B', 'mc': 'Module C', 'md': 'Module D', 'me': 'Module E', 'mf': 'Module F',
+          'lt1': 'Module L1', 'lt2': 'Module L2', 'mg': 'Module G', 'bo1': 'Module BO1', 'bo2': 'Module BO2', 'vf': 'Module V', 'mh': 'Module H'}
+NAV = ([('Home', '{r}index.html'), ('Start here', '{r}lessons/start-here/index.html')] + ([] if PUBLIC else [('Practical 1', '{r}practical1.html')]) +
+       [('Calculators', '{r}calculators.html'), ('Mock exams', '{r}exam.html'), ('Formulas', '{r}reference.html'), ('Lecture slides', '{r}lecture-slides.html'), ('Sources & limits', '{r}resources.html')])
+FOOT = ('<p><b>Sources:</b> course material of the USTH Ocean Optics course (lectures <i>Introduction to remote sensing</i> and <i>Marine Optics</i> by Hubert Loisel; slides <i>Link between IOPs and AOPs</i> and <i>Bio-optical models</i>; '
+        'film <i>The Science of Ocean Colour</i> by Roland Doerffer); the <a href="https://oceanopticsbook.info/">Ocean Optics Web Book</a> (CC BY 2.0); home-made checks in Python. '
+        'Slide and page numbers are cited next to each statement. Calculated numbers are recomputed in Python by two independent methods (<code>data/verified.json</code>, <code>data/verified_course2.json</code>). '
+        'Unofficial self-study material by a USTH student; it does not replace the lecturers\' course and no past exam was available. '
+        'Only selected slides are shown, as small pages with credit to their authors. Official USTH logo; blue #273896 and red #ED1C24 were read from the logo pixels.</p>')
 
 def label(mid): return LABELS.get(mid) or f'Chapter {mid[1:]}'
 
@@ -208,6 +230,12 @@ def extras_html(mod):
 def lecture_strip(mid):
     """Thumbnails of the lecture-master pages relevant to a module (click = larger image)."""
     import lecture_pages as LP
+    import lecture2 as L2
+    if mid in L2.MODPAGES:
+        cells = ''.join(f'<figure class="ph"><a href="../../assets/images/lecture2/{d}/full/p{p:02d}.jpg" target="_blank" rel="noopener"><img src="../../assets/images/lecture2/{d}/thumb/p{p:02d}.jpg" loading="lazy" alt="{esc(t)}"></a><figcaption><b>{L2.DECKS[d][1]} p.{p}</b> {esc(t)}</figcaption></figure>' for d, p, t in L2.MODPAGES[mid])
+        src = '; '.join(sorted({L2.DECKS[d][0] for d, p, t in L2.MODPAGES[mid]}))
+        return (f'<h2 id="lecpages">Selected course slides for this module</h2><p style="font-size:.88rem;color:var(--muted)">{len(L2.MODPAGES[mid])} selected pages of: {src}. Click a page to enlarge; '
+                f'<a href="../../lecture-slides.html">browse all selected pages</a>. The figures belong to their authors.</p><div class="phgrid">{cells}</div>')
     pages = LP.MODPAGES.get(mid)
     if not pages: return ''
     T = {p: t for p, g, t in LP.P}

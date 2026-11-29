@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""Module G — The light field: AOPs, K_d, reflectance, Secchi depth. TEXTBOOK CONTENT: the lecture file has no slides on this (outline slide 9, item 3)."""
+"""Module G — The light field: AOPs, K_d, reflectance, Secchi depth. TEXTBOOK CONTENT, companion to modules L1 and L2 (the Marine Optics file itself has no slides on it)."""
 import math
 from lib import *
 from qcore import Bank
 V = VERIFIED
-TB = 'Textbook (oceanopticsbook.info, not in the lecture file)'
+TB = 'Textbook (oceanopticsbook.info)'
 
 def build():
     B = Bank('mg', seed=17); A = B.add
@@ -60,9 +60,9 @@ def build():
             f'Classic: z_SD = Γ/(K_dv + c_v), Γ ≈ 6–9 (8 default), needs iteration because K_dv and c_v are averages to z_SD. Lee et al.: z_SD = γ/(2.5 K_d(λ_min)), with c replaced by 1.5 K_d; K_d(λ_min) can be estimated from satellite multispectral data. Numbers: {V["secchi_range_gamma_6_9_Kd0p1_c0p2"][0]:.1f}, {SC["Kd0.1_c0.2"]:.1f}, {V["secchi_range_gamma_6_9_Kd0p1_c0p2"][1]:.1f} m.',
             3, 'Secchi', origin='bo_sung', src='Textbook: The Secchi Disk')
 
-    NOTE = 'Textbook, not in the lecture'
+    NOTE = 'Textbook'
     sl = [
-        S('Light field: IOPs and AOPs', cards(card('IOPs', 'Absorption, scattering, VSF<br>medium only'), card('AOPs', 'Diffuse attenuation, reflectance<br>medium + light field'), card('Not in the lecture file', 'Outline slide 9 lists “Link between IOPs and the light field” but no slide covers it; this is textbook content'))),
+        S('Light field: IOPs and AOPs', cards(card('IOPs', 'Absorption, scattering, VSF<br>medium only'), card('AOPs', 'Diffuse attenuation, reflectance<br>medium + light field'), card('Companion', 'Textbook depth for modules L1 and L2, which follow the course slides on the IOP–AOP link'))),
         S('K<sub>d</sub>, euphotic and Secchi depth', EQS_('kd')),
         S('Reflectances', EQS_('refl')),
         S('Penetration and euphotic depth', img('euphotic_secchi', 700, cap='Own computation (textbook formulas): 1 % light depth = 4.6/K<sub>d</sub>; Secchi = 8/(K<sub>d</sub>+c)')),
@@ -71,9 +71,9 @@ def build():
         S('Case 1 versus Case 2 reflectance', cards(card('Case 1', 'Blue minimum at 440 nm; maximum shifts to 565–570 nm as Chl rises; fluorescence peak 685 nm'), card('Case 2', 'Higher R, no 440 nm minimum, convex shape, maximum ≈ 560 nm, R rises with turbidity'), cols=2)),
         S('Key points', dul(['AOPs depend on the light field; IOPs do not', 'Diffuse attenuation sets the 1 % light depth (4.6 divided by it)', 'Remote-sensing reflectance: radiance over irradiance (sr⁻¹)', 'Secchi depth: diffuse + beam attenuation, Γ ≈ 8'], xl=True)),
     ]
-    mod = dict(id='mg', slug='07-light-field', title='G · Light field (textbook)', en='AOPs, K_d, reflectance, Secchi depth, IOP–AOP link: NOT in the lecture file, from the textbook',
-               qtitle='Guiding question: how do IOPs become the light field and the signal a satellite sees? (textbook, not in the lecture file)',
-               question='<div class="callout warn"><b class="t">Source label</b>The lecture outline (slide 9) lists “Link between IOPs and the light field”, but the 120-slide file contains no slide on it. This module is built from the Ocean Optics Web Book (oceanopticsbook.info, CC BY 2.0) and is labelled as textbook content throughout.</div><p>AOPs are the radiometric quantities that describe the light field in the water (K_d, reflectance). They depend on the IOPs and on the Sun and sky.</p>',
+    mod = dict(id='mg', slug='07-light-field', title='G · Light field (textbook)', en='AOPs, K_d, reflectance, Secchi depth: textbook companion to modules L1 and L2',
+               qtitle='Guiding question: how do IOPs become the light field and the signal a satellite sees? (textbook companion)',
+               question='<div class="callout info"><b class="t">Source label</b>This module is built from the Ocean Optics Web Book (oceanopticsbook.info, CC BY 2.0) and is labelled as textbook content throughout. The course slides on the same topic are covered in modules L1 and L2; the Marine Optics file lists the topic on outline slide 9 without slides of its own.</div><p>AOPs are the radiometric quantities that describe the light field in the water (K_d, reflectance). They depend on the IOPs and on the Sun and sky.</p>',
                sections=[
                 ('IOP versus AOP', '<p><b>Apparent optical properties</b> depend both on the medium (the IOPs) and on the angular structure of the radiance, and are stable enough to describe a water body. E<sub>d</sub> alone is not stable: a cloud can change it by an order of magnitude within seconds (textbook, <i>Apparent Optical Properties</i>).</p>'),
                 ('K_d, reflectance and penetration', '<p>' + 'The diffuse attenuation coefficient and the profile of downwelling irradiance (textbook, <i>K functions</i>):</p>' + EQ('kd') +
@@ -81,8 +81,8 @@ def build():
                  + f'<p><b>Numbers (Python).</b> 1 % light depth = 4.605/K<sub>d</sub>: {z("0.03"):.0f}, {z("0.04"):.0f}, {z("0.1"):.0f}, {z("0.3"):.1f} m for K<sub>d</sub> = 0.03, 0.04, 0.1, 0.3 m⁻¹.</p>'),
                 ('Secchi depth', '<p>Classic theory z<sub>SD</sub> = Γ/(K<sub>dv</sub> + c<sub>v</sub>) and the Lee et al. (2015) alternative z<sub>SD</sub> = γ/(2.5 K<sub>d</sub>(λ<sub>min</sub>)) are both in the K<sub>d</sub> equation above; the second can be used from satellite imagery (textbook, <i>The Secchi Disk</i>). Example: K<sub>d</sub> = 0.1, c = 0.2 m⁻¹ gives '
                  + f'{SC["Kd0.1_c0.2"]:.1f} m.</p>')],
-               checklist=['Define IOP vs AOP and say why E_d is not an AOP.', 'Write K_d, E_d(z), R and R_rs with units.', 'Compute z_1% = 4.6/K_d and a Secchi depth.', 'Describe Case 1 and Case 2 reflectance spectra.', 'Say clearly that this module is not in the lecture file.'],
-               summary=['AOP phụ thuộc cả môi trường lẫn trường sáng; K_d = −d ln E_d/dz.', 'Độ sâu 1 % = 4,6/K_d; Secchi = Γ/(K_d + c), Γ ≈ 8.', 'Mô-đun này lấy từ giáo trình, KHÔNG có trong file slide.'],
+               checklist=['Define IOP vs AOP and say why E_d is not an AOP.', 'Write K_d, E_d(z), R and R_rs with units.', 'Compute z_1% = 4.6/K_d and a Secchi depth.', 'Describe Case 1 and Case 2 reflectance spectra.', 'Say which statements come from the textbook and which from the course slides (modules L1 and L2).'],
+               summary=['AOP phụ thuộc cả môi trường lẫn trường sáng; K_d = −d ln E_d/dz.', 'Độ sâu 1 % = 4,6/K_d; Secchi = Γ/(K_d + c), Γ ≈ 8.', 'Mô-đun này lấy từ giáo trình, bổ sung cho L1 và L2 (slide liên hệ IOP–AOP).'],
                calcs=[('euphotic', 'Euphotic and Secchi depth')], quiz_n=10,
                v2=dict(we_title='Clear versus turbid', we=KL(r'K_d=0.04\ \mathrm{m^{-1}}:\ \ z_{1\%%}=%.0f\ \mathrm{m}\qquad K_d=0.3\ \mathrm{m^{-1}}:\ \ z_{1\%%}=%.0f\ \mathrm{m}' % (z("0.04"), z("0.3")), cap='Same formula, 7.5 times different depth.'),
                        qa=[('Is K_d an IOP?', 'No, it depends on the Sun angle (textbook).'), ('Which wavelength matters for Secchi depth in the Lee model?', 'The wavelength of minimum K_d.')],
