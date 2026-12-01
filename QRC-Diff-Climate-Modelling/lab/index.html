@@ -1,0 +1,114 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab — Mô phỏng tương tác · QRC-Diff-Climate-Modelling · USTH Phenikaa</title><meta name="description" content="5 mô phỏng tương tác chạy trong trình duyệt: hồi quy SST cổ điển, reservoir computing/QRC-lite, quantile mapping, Drifting toy field, bộ metric đánh giá khí hậu">
+<script>(function(){try{var t=localStorage.getItem('site-theme');if(t&&t!=='light')document.documentElement.setAttribute('data-theme',t);var f=localStorage.getItem('site-font');if(f)document.documentElement.style.fontSize=f}catch(e){}})();</script>
+<link rel="stylesheet" href="../_shared/common.css"><link rel="stylesheet" href="../_shared/usth_theme.css"><link rel="stylesheet" href="lab.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><img src="../assets/logos/usth_logo.png" alt="USTH"> QRC-Diff-Climate-Modelling</a><nav><a href="../index.html">Trang chủ</a><a href="index.html" class="cur">🧪 Lab</a>
+<details class="menu"><summary>🎨 Giao diện</summary><div class="pop"><button data-set-theme="light">Sáng</button><button data-set-theme="dark">Tối</button><button data-set-theme="sepia">Sepia</button><hr><button data-set-font="14px">Chữ nhỏ</button><button data-set-font="16px">Chữ vừa</button><button data-set-font="19px">Chữ lớn</button></div></details></nav></div></header>
+<main class="wrap">
+<div class="usth-banner"><img src="../assets/logos/usth_logo.png"><div><div class="t">🧪 Lab — Mô phỏng tương tác</div><div class="s">5 mô phỏng chạy 100% trong trình duyệt, bám đúng công thức đã verify trong notebook thật của dự án — không backend, không bịa công thức.</div></div></div>
+
+<p class="crumbs"><a href="../index.html">Trang chủ</a> › Lab</p>
+
+<div class="callout info"><b class="t">Nguồn số liệu dùng chung cho Lab</b>
+NOAA OISST v2.1, vùng Biển Đông/SEA (5–25°N, 100–120°E), 12 tháng năm 2020 — đúng dữ liệu thật đã tải
+và verify trong <code>08_The_He_Mo_Hinh_Thoi_Tiet/_data_cache/oisst_SEA_2020_monthly_sample.nc</code>
+(xem M7). Mọi widget dưới đây dùng lại CHÍNH 12 giá trị SST thật này hoặc 1 lát cắt lưới thật (tháng
+7/2020) — không dùng số liệu bịa.</div>
+
+<!-- ============ WIDGET 1 ============ -->
+<section class="lab-card" id="w1">
+<h2>1 · Hồi quy thống kê cổ điển — dự báo SST(t+1) từ SST(t)</h2>
+<p class="src">Nguồn: <code>08_The_He_Mo_Hinh_Thoi_Tiet/01_Thong_Ke_Co_Dien/demo.ipynb</code> (Thế hệ 1 — thống kê/kinh nghiệm, trước NWP). Đây là mô hình hồi quy tuyến tính đơn giản, KHÔNG phải cách tính chỉ số PDO/ENSO chuẩn (vốn cần EOF trên trường SST đa thập kỷ) — ghi rõ để tránh hiểu nhầm.</p>
+<div class="pd-formula"><div class="pd-formula-label">Công thức</div><div class="pd-formula-math">SST(t+1) = a·SST(t) + b &nbsp; (hồi quy tuyến tính bình phương tối thiểu, không phương trình vật lý)</div></div>
+<div class="lab-grid">
+  <div class="lab-ctrl">
+    <label>Chọn SST(t) để dự báo SST(t+1) (°C)<input type="range" id="w1-x" min="24" max="31" step="0.1" value="27"><output id="w1-x-out">27.0°C</output></label>
+    <div class="lab-stats" id="w1-stats"></div>
+  </div>
+  <canvas id="w1-canvas" width="460" height="300" aria-label="Biểu đồ hồi quy SST"></canvas>
+</div>
+<div class="callout warn"><b class="t">⚠️ Giới hạn thế hệ 1</b>Chỉ ngoại suy thống kê từ 11 cặp quan sát — không có phương trình động lực/vật lý, không dự báo được hình thế chưa từng xảy ra trong lịch sử quan trắc.</div>
+</section>
+
+<!-- ============ WIDGET 2 ============ -->
+<section class="lab-card" id="w2">
+<h2>2 · Reservoir Computing / QRC-lite — fixed reservoir + readout tuyến tính</h2>
+<p class="src">Nguồn: <code>08_The_He_Mo_Hinh_Thoi_Tiet/08_QRC_Drifting/demo.ipynb</code>. Echo State Network cổ điển minh hoạ ĐÚNG nguyên lý QRC thật: reservoir KHÔNG huấn luyện gradient (chỉ tiến hoá cố định), chỉ readout tuyến tính được train bằng ridge regression closed-form.</p>
+<div class="pd-formula"><div class="pd-formula-label">Công thức</div><div class="pd-formula-math">state(t) = (1−leak)·state(t−1) + leak·tanh(W_res·state(t−1) + W_in·u(t)) &nbsp;|&nbsp; W_out = (SᵀS + λI)⁻¹Sᵀy</div></div>
+<div class="lab-grid">
+  <div class="lab-ctrl">
+    <label>Số neuron reservoir N<input type="range" id="w2-n" min="10" max="100" step="5" value="50"><output id="w2-n-out">50</output></label>
+    <label>Spectral radius (độ "nhớ")<input type="range" id="w2-sr" min="0.1" max="1.4" step="0.05" value="0.9"><output id="w2-sr-out">0.90</output></label>
+    <label>Leak rate<input type="range" id="w2-leak" min="0.05" max="1" step="0.05" value="0.3"><output id="w2-leak-out">0.30</output></label>
+    <button id="w2-reseed" class="lab-btn">🎲 Random seed khác</button>
+    <div class="lab-stats" id="w2-stats"></div>
+  </div>
+  <canvas id="w2-canvas" width="460" height="300" aria-label="Biểu đồ dự báo reservoir vs thực tế"></canvas>
+</div>
+<div class="callout warn"><b class="t">⚠️ Đơn giản hoá</b>Đây là Echo State Network cổ điển (toán học), không phải mạch lượng tử QRC thật (không dùng qiskit/Hamiltonian) — đúng NGUYÊN LÝ (fixed reservoir + linear readout), khác CƠ CHẾ vật lý sinh ra reservoir.</div>
+</section>
+
+<!-- ============ WIDGET 3 ============ -->
+<section class="lab-card" id="w3">
+<h2>3 · Quantile Mapping — hiệu chỉnh lệch (bias correction)</h2>
+<p class="src">Nguồn: <code>08_The_He_Mo_Hinh_Thoi_Tiet/06_Statistical_Downscaling_BiasCorrection/demo.ipynb</code> (Thế hệ 6). Dùng lưới SST thật tháng 7/2020 (80×80 điểm, đã mask đất liền).</p>
+<div class="pd-formula"><div class="pd-formula-label">Công thức (empirical quantile mapping)</div><div class="pd-formula-math">corrected(x) = ECDF_obs⁻¹( ECDF_model(x) )</div></div>
+<p class="note">⚠️ Widget này dùng <b>bộ lọc trung bình trượt (box-blur)</b> làm "mô hình thô" thay cho đúng bước <code>coarsen().mean().interp_like()</code> của notebook gốc (đổi lưới rồi nội suy lại) — cùng bản chất vật lý (mất chi tiết mịn/làm mượt dữ liệu thật), đơn giản hoá cách dựng lại lưới để chạy mượt trên trình duyệt. Số liệu nền vẫn là SST thật 100%.</p>
+<div class="lab-grid">
+  <div class="lab-ctrl">
+    <label>Bán kính làm mượt (độ "thô" của mô hình giả lập)<input type="range" id="w3-r" min="1" max="10" step="1" value="4"><output id="w3-r-out">4 ô lưới</output></label>
+    <div class="lab-stats" id="w3-stats"></div>
+  </div>
+  <div class="lab-maps">
+    <div><div class="maplbl">Quan trắc thật (fine, tháng 7/2020)</div><canvas id="w3-obs" width="200" height="200"></canvas></div>
+    <div><div class="maplbl">Mô hình thô (trước hiệu chỉnh)</div><canvas id="w3-model" width="200" height="200"></canvas></div>
+    <div><div class="maplbl">Sau Quantile Mapping</div><canvas id="w3-corrected" width="200" height="200"></canvas></div>
+  </div>
+</div>
+</section>
+
+<!-- ============ WIDGET 4 ============ -->
+<section class="lab-card" id="w4">
+<h2>4 · Drifting toy field — pushforward q = f<sub>#</sub>p<sub>ε</sub></h2>
+<p class="src">Nguồn: <code>08_The_He_Mo_Hinh_Thoi_Tiet/08_QRC_Drifting/demo.ipynb</code>, bám công thức pushforward trong <code>2602.04770v2.pdf</code> (M4). Đích đến = phân phối 12 giá trị SST thật đã chuẩn hoá.</p>
+<div class="pd-formula"><div class="pd-formula-label">Công thức (toy drift, Gaussian-kernel)</div><div class="pd-formula-math">x ← x + step·( Σᵢ wᵢ·targetᵢ − x ), &nbsp; wᵢ ∝ exp(−½(x−targetᵢ)²)</div></div>
+<div class="lab-grid">
+  <div class="lab-ctrl">
+    <label>Số bước drift<input type="range" id="w4-steps" min="0" max="5" step="1" value="0"><output id="w4-steps-out">0</output></label>
+    <label>Step size<input type="range" id="w4-step" min="0.1" max="1.5" step="0.1" value="0.8"><output id="w4-step-out">0.80</output></label>
+    <div class="lab-stats" id="w4-stats"></div>
+  </div>
+  <canvas id="w4-canvas" width="460" height="160" aria-label="Dải hạt trôi theo drift field"></canvas>
+</div>
+<div class="callout warn"><b class="t">⚠️ Toy, không phải kiến trúc đầy đủ</b>Drift field ở đây là xấp xỉ Gaussian-kernel tối giản minh hoạ Ý TƯỞNG pushforward — không phải mạng neural học field như paper gốc (hướng tới 1-NFE sinh mẫu thật).</div>
+</section>
+
+<!-- ============ WIDGET 5 ============ -->
+<section class="lab-card" id="w5">
+<h2>5 · Bộ metric đánh giá mô hình khí hậu — POD/FAR/CSI/HSS &amp; KGE</h2>
+<p class="src">Nguồn: <code>12_Thesis_NguyenHuyHoang_Precipitation_DL/Kien_Thuc_Rut_Ra_Cho_Module.md</code> mục 4 (luận văn Nguyễn Huy Hoàng, 2026). Công thức HSS theo chuẩn khí tượng (Heidke Skill Score) — luận văn gốc chỉ mô tả bằng lời, không ghi công thức tường minh ở đoạn đã đọc, nên dùng công thức chuẩn ngành thay vì trích nguyên văn.</p>
+<div class="lab-grid">
+  <div class="lab-ctrl">
+    <h3>Bảng tình huống (sự kiện mưa ≥ ngưỡng)</h3>
+    <label>Hits (dự báo đúng có mưa)<input type="number" id="m-h" min="0" value="18"></label>
+    <label>Misses (bỏ sót)<input type="number" id="m-m" min="0" value="7"></label>
+    <label>False alarms (báo sai)<input type="number" id="m-f" min="0" value="12"></label>
+    <label>Correct negatives (đúng không mưa)<input type="number" id="m-c" min="0" value="63"></label>
+    <div class="lab-stats" id="w5-event-stats"></div>
+  </div>
+  <div class="lab-ctrl">
+    <h3>KGE — khoảng cách tới điểm lý tưởng (1,1,1)</h3>
+    <label>r (tương quan)<input type="range" id="k-r" min="-1" max="1" step="0.01" value="0.75"><output id="k-r-out">0.75</output></label>
+    <label>α (tỉ lệ biến thiên σsim/σobs)<input type="range" id="k-a" min="0" max="2" step="0.01" value="1.1"><output id="k-a-out">1.10</output></label>
+    <label>β (tỉ lệ thiên lệch μsim/μobs)<input type="range" id="k-b" min="0" max="2" step="0.01" value="0.95"><output id="k-b-out">0.95</output></label>
+    <div class="lab-stats" id="w5-kge-stats"></div>
+    <canvas id="w5-kge-canvas" width="220" height="220" aria-label="Khoảng cách KGE tới điểm lý tưởng"></canvas>
+  </div>
+</div>
+</section>
+
+<div class="modnav"><a href="../index.html">← Trang chủ</a></div>
+</main>
+<script src="../_shared/theme.js"></script>
+<script src="lab.js"></script>
+</body></html>
