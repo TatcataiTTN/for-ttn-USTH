@@ -6,7 +6,7 @@ from qcore import Bank, audit, balance_length
 from sitelib import module_page
 
 B=Bank('m4',seed=4)
-SRC='Deng, Li, Li, Du, He (2026), arXiv:2602.04770v2, "Generative Modeling via Drifting" (full-text verify) + lịch sử generative model chuẩn ngành (Kingma&Welling 2013, Goodfellow 2014, Sohl-Dickstein 2015, Lipman 2022)'
+SRC='Deng, Li, Li, Du, He (2026), arXiv:2602.04770v2, "Generative Modeling via Drifting" (full-text verify) + lịch sử generative model chuẩn ngành (Kingma&Welling 2013, Goodfellow 2014, Sohl-Dickstein 2015, Lipman 2022) + 6 bài literature review downscaling khí hậu bằng generative model (Addison 2024 CPMGEM, Schmidt 2024, Watt&Mansfield 2024, Shidqi 2023, Wetherell 2026, Debeire 2026 PCAFM) — full-text verify'
 
 B.add('"Pushforward" trong generative modeling, theo định nghĩa paper Drifting, nghĩa là gì?',
     'q = f#pε — mạng f biến đổi phân phối nguồn (noise) pε thành phân phối q, với mục tiêu q xấp xỉ phân phối dữ liệu p_data',
@@ -43,6 +43,81 @@ B.add('GAN (Goodfellow et al., 2014) khác Drifting Model ở điểm nào về 
     ['GAN và Drifting dùng chung đúng 1 loss function, không có khác biệt','GAN không có khái niệm generator, chỉ có discriminator','Drifting cũng cần 1 discriminator riêng như GAN'],
     'Bài báo Drifting nêu rõ: "unlike GANs, our method does not rely on adversarial optimization" — đây là một trong những điểm khác biệt được paper tự nhấn mạnh khi so sánh với GAN.',level=2,topic='Lineage-GAN')
 
+# ---- CPMGEM (Addison et al. 2024, Bristol, JAMES, full-text verify) ----
+B.add('CPMGEM (Addison et al. 2024, Bristol, JAMES) dùng diffusion model để làm gì?',
+    'Giả lập (emulate) mưa từ mô phỏng khí hậu khu vực độ phân giải km (km-scale UK regional climate simulation) với chi phí tính toán thấp hơn nhiều',
+    ['Dự báo thời tiết thời gian thực (nowcasting) cho 1 giờ tới','Phân loại ảnh vệ tinh mây','Tạo dữ liệu tổng hợp hoàn toàn không liên quan tới mô hình khí hậu thật nào'],
+    'CPMGEM là bộ giả lập (emulator) bằng diffusion model, học tái tạo đầu ra mưa của 1 mô hình khí hậu khu vực (CPM) độ phân giải 2.2km mà không cần chạy lại mô hình vật lý đầy đủ (rất tốn tính toán).',level=1,topic='CPMGEM')
+B.add('CPMGEM (Addison et al. 2024) downscale mưa từ độ phân giải nào xuống độ phân giải nào?',
+    'Từ 60km (độ phân giải GCM điều khiển) xuống 8.8km',['Từ 8.8km xuống 60km (ngược hướng)','Từ 1km xuống 100m','Không có downscale, chỉ emulate cùng 1 độ phân giải'],
+    'CPMGEM nhận input ở độ phân giải 60km (của GCM điều khiển) và downscale xuống 8.8km, độ phân giải thời gian ngày (daily-mean) — giả lập đầu ra mô hình khí hậu khu vực (CPM) gốc 2.2km.',level=1,topic='CPMGEM')
+B.add('Vai trò của CPMGEM trong câu chuyện lineage generative model của M4 là gì?',
+    'Một ví dụ THẬT của việc áp dụng Diffusion Model (nhánh "nhiều bước lúc inference" ở Phần 2) cho đúng bài toán downscaling khí hậu — không phải ảnh tự nhiên/dữ liệu tổng hợp',
+    ['Một ví dụ của chính paper Drifting','Một ví dụ không liên quan gì tới Diffusion Model','Một ví dụ của VAE/GAN, không phải Diffusion'],
+    'CPMGEM minh hoạ cụ thể Diffusion Model (đã học lý thuyết ở Phần 2) áp dụng CHO ĐÚNG lĩnh vực dự án (downscaling mưa khí hậu) — cầu nối giữa lý thuyết generative model trừu tượng và ứng dụng khí hậu thực tế.',level=2,topic='CPMGEM')
+# ---- ScoreBased2024 (Schmidt et al., Tübingen, full-text verify) ----
+B.add('Schmidt et al. (2024/2025, Tübingen) đề xuất khung sinh dữ liệu gì cho downscaling mô phỏng khí hậu?',
+    'Khung sinh xác suất (probabilistic), đảm bảo tính NHẤT QUÁN THEO KHÔNG GIAN-THỜI GIAN (spatiotemporally coherent)',
+    ['Khung xác định (deterministic) duy nhất, không có yếu tố xác suất','Khung chỉ áp dụng cho 1 điểm đơn lẻ, không xử lý được trường không gian','Khung chỉ hoạt động trên dữ liệu đã downscale sẵn, không tự downscale được'],
+    '1 generative framework (score-based diffusion) tạo downscaling PROBABILISTIC (nhiều mẫu khả dĩ) nhưng vẫn nhất quán không gian-thời gian — quan trọng vì downscale "mù" từng điểm/khung hình riêng lẻ dễ tạo chuỗi phi vật lý.',level=2,topic='ScoreBased')
+B.add('"Spatiotemporally coherent" (nhất quán không gian-thời gian) là yêu cầu quan trọng khi dùng generative model cho downscaling vì lý do gì?',
+    'Vì nếu sinh từng khung hình/điểm độc lập, kết quả có thể tạo ra chuỗi thời gian/trường không gian phi vật lý (vd mưa "nhấp nháy" giữa các bước liền kề không có nguyên nhân khí tượng)',
+    ['Vì lý do duy nhất là tiết kiệm bộ nhớ RAM','Vì các mô hình khí hậu không bao giờ có cấu trúc không gian-thời gian','Đây chỉ là yêu cầu thẩm mỹ, không ảnh hưởng tính đúng đắn khoa học'],
+    'Dữ liệu khí hậu có cấu trúc vật lý nội tại theo không gian (mưa lan truyền liên tục qua ô lưới lân cận) và thời gian (hệ thống thời tiết tiến triển mượt) — generative model sinh "mù" từng điểm dễ phá vỡ ràng buộc vật lý ngầm này.',level=2,topic='ScoreBased')
+# ---- WattMansfield2024 (Stanford, full-text verify) ----
+B.add('Watt & Mansfield (2024, Stanford) nghiên cứu ứng dụng nào của diffusion model cho dữ liệu khí hậu?',
+    'Downscaling (super-resolution) dữ liệu khí hậu bằng diffusion model',['Nén dữ liệu khí hậu để lưu trữ','Dịch ngôn ngữ tự nhiên cho báo cáo thời tiết','Phát hiện bất thường trong cảm biến vệ tinh'],
+    'Bài báo thuộc nhóm nghiên cứu downscaling bằng diffusion (cùng dòng CPMGEM, ScoreBased2024) — cung cấp thông tin chi tiết độ phân giải cao cho nhà hoạch định chính sách từ dữ liệu mô hình thô độ phân giải thấp.',level=1,topic='WattMansfield')
+B.add('Điểm chung giữa CPMGEM (Addison 2024), ScoreBased (Schmidt 2024), và WattMansfield (2024) là gì?',
+    'Cả 3 đều dùng họ Diffusion Model (không phải GAN hay VAE) để giải bài toán downscaling khí hậu — cùng 1 "làn sóng" nghiên cứu downscaling-bằng-diffusion giai đoạn 2024',
+    ['Cả 3 đều dùng chính xác kiến trúc Drifting Model','Cả 3 không liên quan gì tới generative model','Cả 3 là cùng 1 nhóm tác giả duy nhất'],
+    '3 nghiên cứu độc lập (Bristol, Tübingen, Stanford) cùng hội tụ về Diffusion Model cho downscaling khí hậu cùng giai đoạn 2024 — xu hướng nghiên cứu mạnh, đúng bối cảnh "Diffusion là phương pháp dẫn đầu hiện tại" mà bài FlowMatching2026 sau này tự nhận định.',level=2,topic='WattMansfield')
+# ---- ConditionalDDPM2023 (Shidqi et al., KAIST/IBS, full-text verify) ----
+B.add('Shidqi et al. (2023, KAIST/IBS) dùng Conditional Diffusion Model sinh dữ liệu mưa khu vực độ phân giải cao, với input điều kiện (condition) lấy từ đâu?',
+    'Từ mô phỏng mô hình khí hậu CESM (Community Earth System Model)',
+    ['Từ ảnh vệ tinh thời gian thực duy nhất, không dùng mô hình khí hậu nào','Từ dữ liệu văn bản báo cáo thời tiết','Không có điều kiện nào, mô hình sinh ngẫu nhiên hoàn toàn không điều kiện'],
+    '"Conditional" nghĩa là quá trình sinh mẫu (denoising) được ĐIỀU KIỆN HOÁ trên đầu ra mô phỏng CESM độ phân giải thô — mô hình "vẽ thêm chi tiết" độ phân giải cao phù hợp điều kiện lớn đã cho, không sinh ngẫu nhiên tự do.',level=2,topic='ConditionalDDPM')
+B.add('Vì sao cả ConditionalDDPM2023 (CESM) VÀ CPMGEM2024 (UK regional model) đều chọn diffusion CÓ ĐIỀU KIỆN thay vì diffusion KHÔNG điều kiện cho downscaling?',
+    'Vì mục tiêu là tái tạo đúng trường mưa độ phân giải cao ỨNG VỚI 1 trạng thái khí hậu lớn cụ thể đã cho — downscaling về bản chất là 1 bài toán có điều kiện',
+    ['Vì diffusion không điều kiện không tồn tại về mặt lý thuyết','Vì diffusion có điều kiện luôn nhanh hơn không điều kiện ở mọi trường hợp','Lý do ngẫu nhiên, không có cơ sở kỹ thuật nào'],
+    'Downscaling là ánh xạ có điều kiện (low-res→high-res cùng 1 thời điểm/trạng thái cụ thể), khác bài toán sinh ảnh tự do (unconditional) — cần mô hình "biết" trạng thái lớn đầu vào để sinh chi tiết PHÙ HỢP, không phải chi tiết "đẹp nhưng sai bối cảnh".',level=3,topic='ConditionalDDPM')
+# ---- FlowMatching2026 (Wetherell, Met Office, full-text verify — bài so sánh trực tiếp quan trọng nhất) ----
+B.add('Wetherell (2026, Met Office) so sánh Flow Matching với phương pháp nào làm baseline cho downscaling mưa đối lưu (convective-scale)?',
+    'CPMGEM — chính bài diffusion model đã học ở phần này (Addison et al. 2024)',['Chỉ so sánh với nội suy tuyến tính đơn giản','Chỉ so sánh với GAN, không so sánh với diffusion nào','Không so sánh với baseline nào, chỉ báo cáo kết quả tuyệt đối'],
+    'Wetherell (2026) benchmark TRỰC TIẾP Flow Matching so với CPMGEM (score-based diffusion, Addison et al. 2024) trên cùng miền dữ liệu (Singapore, downscale 8km→2km) — so sánh công bằng, cùng bài toán, cùng vùng địa lý.',level=2,topic='FlowMatching-vs-CPMGEM')
+B.add('Kết quả CRPS (Continuous Ranked Probability Score, thấp hơn=tốt hơn) của Flow Matching so với CPMGEM trong Wetherell (2026) là bao nhiêu?',
+    'Flow Matching 4,59 mm/ngày so với CPMGEM 4,70 mm/ngày — Flow Matching tốt hơn',
+    ['Flow Matching 47,0 so với CPMGEM 4,59 — CPMGEM tốt hơn nhiều','Cả 2 đạt CRPS bằng nhau tuyệt đối','CRPS không đo được cho bài toán này'],
+    'Table 1 của bài báo: Flow Matching đạt CRPS=4.59 mm/ngày, CPMGEM đạt CRPS=4.70 mm/ngày (tính trên tập test 2050-2059, ensemble 32 thành viên) — Flow Matching nhỉnh hơn.',level=2,topic='FlowMatching-vs-CPMGEM')
+B.add('Ngoài CRPS thấp hơn, Flow Matching còn vượt trội CPMGEM ở khía cạnh chi phí tính toán nào?',
+    'Chi phí lấy mẫu (sampling cost) chỉ bằng 1/3 — 100 lượt tính mạng (network evaluations) so với 300 lượt của CPMGEM, cho mỗi mẫu sinh ra',
+    ['Chi phí huấn luyện (training) rẻ hơn 100 lần','Chi phí lưu trữ dữ liệu rẻ hơn','Không có khác biệt nào về chi phí tính toán, chỉ khác độ chính xác'],
+    'Flow Matching đạt CRPS thấp hơn VỚI chi phí lấy mẫu chỉ 1/3 CPMGEM (100 vs 300 network evaluations/mẫu) — vừa chính xác hơn vừa rẻ hơn, kết quả thuyết phục cho việc cân nhắc Flow Matching/Drifting thay Diffusion thuần.',level=2,topic='FlowMatching-vs-CPMGEM')
+B.add('Vùng địa lý cụ thể được Wetherell (2026) chọn làm miền thử nghiệm downscaling convective-scale là ở đâu?',
+    'Singapore (và vùng lân cận bán đảo Mã Lai/Đông Nam Á), dùng dữ liệu Third National Climate Change Study của Singapore (V3)',
+    ['Vương quốc Anh (giống CPMGEM gốc)','Việt Nam','Toàn bộ bề mặt Trái Đất (global)'],
+    'Bài báo dùng dữ liệu V3 — 6 GCM CMIP6 downscale xuống 8km bao phủ phần lớn Đông Nam Á, rồi xuống 2km cho vùng quanh Singapore — đáng chú ý vì đây là khu vực ĐỊA LÝ GẦN với Việt Nam/Biển Đông của chính dự án này.',level=2,topic='FlowMatching-vs-CPMGEM')
+B.add('Vì sao kết quả Wetherell (2026) — Flow Matching vượt CPMGEM (Diffusion) — có ý nghĩa trực tiếp cho hướng "Drifting Model" (trọng tâm M4) của dự án?',
+    'Vì cho bằng chứng THẬT rằng phương pháp "họ hàng" Flow Matching (ít bước hơn Diffusion truyền thống) có thể VỪA chính xác hơn VỪA rẻ hơn cho đúng bài toán downscaling mưa — củng cố động lực thử Drifting (còn "rẻ" hơn nữa, chỉ 1-NFE) cho bài toán tương tự',
+    ['Không có ý nghĩa gì, Flow Matching và Drifting hoàn toàn không liên quan','Kết quả này chứng minh Diffusion luôn tốt hơn mọi phương pháp khác','Kết quả này chỉ áp dụng được cho ảnh tự nhiên, không áp dụng được cho khí hậu'],
+    'Mảnh ghép nối M4 (lý thuyết Drifting) với ứng dụng khí hậu thật: Flow Matching (ít bước hơn Diffusion) đã THẮNG Diffusion về cả độ chính xác (CRPS) lẫn chi phí (1/3 sampling cost) cho downscaling mưa — xu hướng "ít bước hơn, tốt hơn" đúng hướng Drifting (1-NFE) tiếp tục đẩy xa hơn.',level=3,topic='FlowMatching-vs-CPMGEM')
+# ---- PCAFM2026 (Debeire et al., DLR/TUM/Columbia, full-text verify) ----
+B.add('PCAFM (Physics-Constrained Adaptive Flow Matching, Debeire et al. 2026) bổ sung ràng buộc gì vào Flow Matching cho downscaling khí hậu?',
+    'Ràng buộc bảo toàn (conservation constraints) — đảm bảo đầu ra downscale ở độ phân giải cao, khi tổng hợp lại, phải NHẤT QUÁN với giá trị quy mô lớn ban đầu',
+    ['Ràng buộc về màu sắc hiển thị của bản đồ','Ràng buộc về định dạng file lưu trữ (NetCDF vs HDF5)','Không có ràng buộc nào, chỉ là Flow Matching thuần'],
+    'PCAFM thêm "soft conservation losses" phạt khi việc tổng hợp không gian của dự báo chi tiết không khớp giá trị thô ban đầu — đảm bảo NHẤT QUÁN VẬT LÝ giữa 2 độ phân giải, vấn đề chung của downscaling thống kê/ML thuần tuý.',level=2,topic='PCAFM')
+B.add('PCAFM (2026) báo cáo mức giảm sai số bảo toàn (conservation error) bao nhiêu so với baseline?',
+    'Giảm 41% (và lên tới 52% trong 1 số cấu hình)',['Giảm 4,1% (rất nhỏ, không đáng kể)','Tăng 41% (tệ hơn baseline)','Giảm 100% (loại bỏ hoàn toàn sai số)'],
+    'Bài báo báo cáo PCAFM giảm sai số bảo toàn 41% nói chung, tới 52% trong 1 số thiết lập cụ thể, đồng thời giảm MỘT NỬA (halves) độ lệch ướt (wet bias) của mưa so với baseline Flow Matching thuần không ràng buộc vật lý.',level=2,topic='PCAFM')
+B.add('"ConFIG operator" được PCAFM (2026) dùng để giải quyết vấn đề gì khi kết hợp 2 mục tiêu huấn luyện (loss sinh mẫu + loss bảo toàn vật lý)?',
+    'Đảm bảo tiến triển KHÔNG ÂM (non-negative progress) đồng thời cho CẢ HAI mục tiêu khi chúng xung đột nhau',
+    ['Tăng tốc độ huấn luyện lên gấp 10 lần, không liên quan tới xung đột gradient','Chỉ áp dụng cho giai đoạn inference, không áp dụng lúc huấn luyện','Loại bỏ hoàn toàn 1 trong 2 loss, chỉ giữ lại 1 cái'],
+    'Khi có nhiều mục tiêu (vừa khớp phân phối dữ liệu vừa bảo toàn vật lý), gradient 2 loss có thể xung đột — ConFIG operator tìm hướng cập nhật đảm bảo CẢ HAI mục tiêu đều tiến triển, tránh 1 loss "lấn át" hoàn toàn loss kia.',level=3,topic='PCAFM')
+B.add('PCAFM (2026, Apr) là bước mới nhất trong dòng "Diffusion→Flow Matching→Physics-Constrained Flow Matching" cho downscaling khí hậu — nó cho thấy xu hướng cải tiến nào?',
+    'Xu hướng tích hợp RÀNG BUỘC VẬT LÝ TƯỜNG MINH (không chỉ dựa thuần dữ liệu) vào kiến trúc generative hiện đại — hướng "physics-informed generative modeling" ngày càng quan trọng cho khoa học khí hậu',
+    ['Xu hướng loại bỏ hoàn toàn yếu tố vật lý, chỉ dựa vào dữ liệu thuần tuý','Xu hướng quay lại dùng GAN thay vì Flow Matching','Không có xu hướng rõ rệt nào, mỗi bài báo là 1 hướng ngẫu nhiên riêng lẻ'],
+    'Dòng phát triển CPMGEM/ScoreBased/WattMansfield (Diffusion thuần, 2024) → FlowMatching (ít bước hơn, 2026) → PCAFM (Flow Matching + ràng buộc bảo toàn, 2026): generative model cho khoa học khí hậu ngày càng cần tích hợp vật lý miền, không chỉ tối ưu thống kê thuần — bài học quan trọng nếu dự án tự thiết kế ứng dụng Drifting cho ENSO/downscaling.',level=2,topic='PCAFM')
+
 print('M4 added:',len(B.items))
 balance_length(B.items)
 print('AUDIT (after balance):',audit(B.items))
@@ -76,9 +151,24 @@ parts=[
    sl(diag('../../figures/m4_drifting/fig1_pushforward.png','Fig. 1, Deng, Li, Li, Du & He 2026','q=f#p_prior (cam) tiến dần về p_data (xanh) qua các iteration huấn luyện 0→80; loss (trục y, log-scale) giảm tương ứng'),
     'PHẦN 3 · Drifting','Hình gốc: pushforward tiến hoá theo iteration huấn luyện'),
  ]),
+ dict(title='Generative model cho downscaling khí hậu: 6 bài literature review',bullets=['Diffusion thuần (2024): 4 bài','Flow Matching thắng Diffusion (2026)','Physics-constrained Flow Matching (2026)'],slides=[
+   sl(table(['Bài báo','Phương pháp','Bài toán & phát hiện chính'],
+      [['Addison et al. (2024, CPMGEM)','Diffusion (score-based)','Emulate mưa CPM Anh 2.2km từ GCM 60km→8.8km'],
+       ['Schmidt et al. (2024)','Diffusion (score-based)','Downscaling xác suất, nhất quán không gian-thời gian'],
+       ['Watt & Mansfield (2024)','Diffusion','Downscaling/super-resolution khí hậu, Stanford'],
+       ['Shidqi et al. (2023)','Conditional DDPM','Mưa khu vực độ phân giải cao, điều kiện hoá trên CESM'],
+       ['Wetherell (2026)','Flow Matching vs CPMGEM','CRPS 4.59 vs 4.70 (thắng), 1/3 chi phí lấy mẫu (100 vs 300 NFE), miền Singapore'],
+       ['Debeire et al. (2026, PCAFM)','Physics-Constrained Flow Matching','Giảm 41-52% sai số bảo toàn, giảm 1/2 wet bias, dùng ConFIG operator']]),
+    'PHẦN 3bis · Literature review downscaling','4 bài Diffusion (2023-24) → Flow Matching thắng thế (2026) → thêm ràng buộc vật lý (2026)',
+    explain='Đây chính là bức tranh THẬT của "Phần 2" (Diffusion/Flow Matching, lý thuyết trừu tượng) khi áp dụng cho ĐÚNG bài toán downscaling mưa khí hậu: làn sóng đầu (2023-24) dùng Diffusion thuần; làn sóng sau (2026) chuyển sang Flow Matching vì NHANH HƠN và CHÍNH XÁC HƠN; mới nhất (2026) còn thêm ràng buộc vật lý tường minh. Drifting (trọng tâm M4) tiếp nối đúng xu hướng "ít bước hơn" này, đẩy tới giới hạn 1-NFE.'),
+   sl(callout('good','Vì sao quan trọng cho hướng mở rộng Drifting-climate của dự án','Wetherell (2026) chứng minh bằng SỐ LIỆU THẬT rằng giảm số bước sinh mẫu (Flow Matching ít bước hơn Diffusion) không đánh đổi độ chính xác — thậm chí CẢI THIỆN cả CRPS lẫn chi phí. Đây là bằng chứng thực nghiệm trực tiếp (không chỉ lý thuyết) ủng hộ việc thử Drifting (1-NFE, ít bước nhất có thể) cho bài toán downscaling/dự báo khí hậu của dự án.')
+    +callout('warn','Giới hạn cần nêu rõ khi đề xuất','Cả 6 bài đều downscale KHÔNG GIAN TĨNH (ảnh/trường tại 1 thời điểm hoặc chuỗi ngắn) — CHƯA có bài nào trong 6 bài áp dụng Flow Matching/Drifting cho bài toán CHUỖI DÀI nhiều năm như ENSO/PDO (M1); đây vẫn là khoảng trống nghiên cứu thật, không phải đã có người làm.'),
+    'PHẦN 3bis · Literature review downscaling','Bằng chứng ủng hộ Drifting + 1 khoảng trống nghiên cứu thật'),
+ ]),
  dict(title='References',bullets=['Hình đã dùng trong module này'],slides=[
-   sl(ul(['Fig. 1 — Deng, M., Li, H., Li, T., Du, Y. & He, K. (2026). "Generative Modeling via Drifting." arXiv:2602.04770v2. Trang 1.']),
-    'PHẦN 4 · References','Nguồn hình ảnh'),
+   sl(ul(['Fig. 1 — Deng, M., Li, H., Li, T., Du, Y. & He, K. (2026). "Generative Modeling via Drifting." arXiv:2602.04770v2. Trang 1.',
+      'Addison et al. (2024, JAMES, arXiv:2407.14158); Schmidt et al. (2024/25, arXiv:2412.15361); Watt & Mansfield (2024, arXiv:2404.17752); Shidqi et al. (2023, arXiv:2312.07112); Wetherell (2026, arXiv:2606.00281); Debeire et al. (2026, arXiv:2604.03459) — 6 bài full-text verify, xem `06_Literature_Review_Mo_Rong/Generative_Drifting_Climate/`.']),
+    'PHẦN 4 · References','Nguồn hình ảnh & bài báo'),
  ]),
 ]
 
@@ -88,5 +178,5 @@ module_page('m4','04-generative-model-drifting',
   subtitle='VAE → GAN → Normalizing Flows → Diffusion/Flow Matching → Drifting Model (pushforward train-time, 1-NFE)',
   source=SRC, status=f'HOÀN CHỈNH — {len(quiz)} câu quiz bám full-text paper Drifting + lịch sử generative model chuẩn ngành',
   parts=parts, quiz_items=quiz,
-  notes='<h2>Ghi chú</h2><p>Pushforward q=f#pε, trường drift Vp,q, tính chất anti-symmetric (Prop 3.1), loss với stop-gradient, FID 1.54/1.61 ImageNet: trích trực tiếp từ bản PDF full-text arXiv:2602.04770v2 đã verify. Lịch sử VAE/GAN/Flow là kiến thức chuẩn ngành (Kingma&Welling 2013; Goodfellow 2014; Lipman 2022), không trích số liệu riêng của paper Drifting.</p>')
+  notes='<h2>Ghi chú</h2><p>Pushforward q=f#pε, trường drift Vp,q, tính chất anti-symmetric (Prop 3.1), loss với stop-gradient, FID 1.54/1.61 ImageNet: trích trực tiếp từ bản PDF full-text arXiv:2602.04770v2 đã verify. Lịch sử VAE/GAN/Flow là kiến thức chuẩn ngành (Kingma&Welling 2013; Goodfellow 2014; Lipman 2022), không trích số liệu riêng của paper Drifting. Mục literature review downscaling bổ sung trích từ 6 bài full-text verify khác (CPMGEM, ScoreBased, WattMansfield, ConditionalDDPM, FlowMatching2026, PCAFM2026).</p>')
 print('Module 4 xong.')

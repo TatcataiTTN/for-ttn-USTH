@@ -6,7 +6,7 @@ from qcore import Bank, audit, balance_length
 from sitelib import module_page
 
 B=Bank('m3',seed=3)
-SRC='Jaeger (2001, ESN), Maass et al. (2002, LSM), Fujii & Nakajima (2017, QRC) — lịch sử ngành, đối chiếu kiến trúc spin-chain đã học ở M2 (Ramon-Escandell et al. 2026, arXiv:2608.28440v1)'
+SRC='Jaeger (2001, ESN), Maass et al. (2002, LSM), Fujii & Nakajima (2017, QRC) — lịch sử ngành, đối chiếu kiến trúc spin-chain đã học ở M2 (Ramon-Escandell et al. 2026, arXiv:2608.28440v1) + Zhang et al. (2026, DESN-ENSO), Mujal et al. (2021), Kutvonen et al. (2020) — full-text verify, xem chi tiết ở M1/M2'
 
 B.add('Năm 2001, Herbert Jaeger đề xuất Echo State Network để giải quyết vấn đề gì của RNN?',
     'Vanishing/exploding gradient khi lan truyền ngược qua nhiều bước thời gian (BPTT)',
@@ -55,6 +55,51 @@ B.add('Vì sao ConvLSTM/TrajGRU được gọi là "đối thủ thật" của Q
     'Vì QRC/ESN được thiết kế cho time-series TẠI 1 ĐIỂM, còn ConvLSTM/TrajGRU xử lý được cả cấu trúc KHÔNG GIAN lẫn THỜI GIAN cùng lúc — đúng dạng dữ liệu trường lưới (SST toàn vùng, trường downscaling) mà bài #1/#2 của dự án gặp phải',['Vì ConvLSTM chạy nhanh hơn QRC trên mọi phần cứng','Vì QRC không thể implement được trên máy tính cổ điển','Vì ConvLSTM không cần dữ liệu huấn luyện'],
     'Đây là một phân biệt quan trọng: nếu áp QRC trực tiếp cho dữ liệu khí hậu dạng LƯỚI, phải tự giải bài toán mã hoá không gian vào qubit — một vấn đề CHƯA giải trong paper QRC gốc (vốn benchmark trên NARMA-10/Santa Fe, cả 2 đều là chuỗi 1 chiều). ConvLSTM/TrajGRU đã giải bài toán không gian-thời gian này cho mạng cổ điển từ trước — chuẩn so sánh công bằng hơn khi mở rộng QRC sang dữ liệu trường.',level=3,topic='Nhanh-B-QRC')
 
+# ---- Figure 3.7/3.8 thật của luận văn (page-20/page-21, render ảnh + đọc text verify) ----
+B.add('Theo Figure 3.7b (LSTM) trong luận văn Nguyen Huy Hoang, cổng nào kiểm soát "bao nhiêu thông tin mới được thêm vào" trạng thái cell?',
+    'Input Gate (Iₜ)',['Forget Gate (Fₜ)','Output Gate (Oₜ)','Candidate hidden state'],
+    'Input Gate Iₜ=σ(...) kiểm soát lượng thông tin MỚI được thêm vào cell state; Forget Gate Fₜ kiểm soát thông tin CŨ bị quên; Output Gate Oₜ kiểm soát cell state ảnh hưởng bao nhiêu tới output hiện tại.',level=2,topic='Fig3.7-LSTM')
+B.add('GRU (Chung et al., trích trong luận văn) đơn giản hoá LSTM bằng cách dùng bao nhiêu cổng (gate) thay vì 3?',
+    '2 cổng (Reset gate Rₜ và Update gate Zₜ)',['1 cổng duy nhất','4 cổng (nhiều hơn LSTM)','0 cổng, chỉ dùng tanh thuần'],
+    'GRU dùng 2 gate: Reset gate Rₜ (kiểm soát bao nhiêu trạng thái ẩn CŨ được "nhớ" khi kết hợp input hiện tại) và Update gate Zₜ (kiểm soát trạng thái mới giống trạng thái cũ bao nhiêu) — giảm chi phí tính toán so với 3 cổng của LSTM.',level=1,topic='Fig3.7-GRU')
+B.add('"Dilated Convolution" trong TCN (Figure 3.8b) cho phép receptive field tăng theo quy luật nào khi hệ số dilation d tăng (d=1,2,4,8,...)?',
+    'Tăng theo cấp số NHÂN (exponential) mà KHÔNG cần tăng độ sâu mạng (số lớp)',
+    ['Tăng tuyến tính theo độ sâu mạng, giống convolution thường','Giảm dần theo d','Không thay đổi, receptive field luôn cố định'],
+    'Causal convolution thường chỉ tăng receptive field TUYẾN TÍNH theo số lớp xếp chồng; Dilated convolution (khoảng cách d giữa các phần tử kernel) cho phép tăng theo cấp SỐ NHÂN (d=1,2,4,8,...) mà không cần thêm lớp.',level=2,topic='Fig3.8-TCN')
+B.add('"Causal Convolution" (Figure 3.8a) trong TCN đảm bảo tính chất gì để tránh rò rỉ dữ liệu (data leakage)?',
+    'Chỉ cho phép mô hình "nhìn thấy" các bước thời gian HIỆN TẠI và QUÁ KHỨ, không bao giờ truy cập bước thời gian TƯƠNG LAI',
+    ['Chỉ cho phép nhìn thấy tương lai, không nhìn thấy quá khứ','Cho phép nhìn toàn bộ chuỗi (cả quá khứ lẫn tương lai) cùng lúc','Không liên quan tới thứ tự thời gian'],
+    'Convolution 1 chiều thông thường có thể vô tình dùng thông tin tương lai nếu kernel căn giữa; Causal convolution giới hạn receptive field CHỈ về phía quá khứ — bắt buộc cho bài toán dự báo để không "gian lận" bằng cách nhìn trước đáp án.',level=1,topic='Fig3.8-TCN')
+B.add('Residual Block của TCN (Figure 3.8c) tính output theo công thức nào?',
+    'o = activation(x + F(x)), với x là ánh xạ đồng nhất (skip connection) và F(x) là hàm biến đổi được học',
+    ['o = F(x) thuần, không có thành phần x','o = x thuần, bỏ qua F(x) hoàn toàn','o = F(x) × x (nhân thay vì cộng)'],
+    'o=activation(x+F(x)) — residual/skip connection giúp gradient lan truyền trực tiếp qua phép cộng x, hỗ trợ huấn luyện mạng sâu hơn (quen thuộc từ ResNet, áp dụng vào TCN).',level=2,topic='Fig3.8-TCN')
+B.add('Trong Residual Block TCN (Figure 3.8c), khối "1x1 Conv (optional)" trên đường skip connection được dùng khi nào?',
+    'Khi số kênh (channel) đầu vào x khác số kênh đầu ra của nhánh chính F(x) — cần chiếu x về đúng số chiều để phép cộng x+F(x) hợp lệ',
+    ['Luôn luôn bắt buộc dùng, không có trường hợp ngoại lệ','Chỉ dùng khi muốn làm mạng chạy chậm hơn','Thay thế hoàn toàn cho Dilated Causal Conv'],
+    'Đánh dấu "(optional)" vì chỉ cần khi có sự không khớp số chiều (kênh) giữa input x và output nhánh chính — nếu số chiều đã khớp, phép cộng trực tiếp x+F(x) không cần biến đổi gì thêm.',level=3,topic='Fig3.8-TCN')
+# ---- Zhang2026 DESN như 1 điểm trên lineage ESN (bổ sung góc nhìn khác M1) ----
+B.add('Trong lineage RNN→ESN→QRC của module này, Zhang et al. (2026, DESN cho ENSO, đã học ở M1) đóng vai trò gì?',
+    'Một ví dụ THẬT, hiện đại (2026) của nhánh ESN cổ điển — chứng minh Echo State Network vẫn đang được dùng/cải tiến tích cực cho bài toán khí hậu thật, không phải công nghệ "đã lỗi thời" bị QRC thay thế hoàn toàn',
+    ['Một ví dụ của Nhánh B (ConvLSTM/TrajGRU)','Một ví dụ của chính kiến trúc QRC lượng tử','Không liên quan gì tới lineage của module này'],
+    'DESN vẫn là ESN cổ điển (Jaeger 2001), chỉ "deep" hơn + physics-guided — minh chứng nhánh ESN KHÔNG biến mất sau khi QRC xuất hiện (2017), mà tiếp tục phát triển song song, đạt kết quả thật ấn tượng (16-20 tháng lead time ENSO) ngay năm 2026.',level=2,topic='Lineage-tong-hop')
+B.add('So với ví dụ luận văn Nguyen Huy Hoang (RNN/LSTM/GRU/TCN, train bằng gradient) VÀ Zhang et al. 2026 (DESN, reservoir cố định), 2 ví dụ này minh hoạ sự khác biệt nào trong lineage?',
+    'Nguyen Huy Hoang minh hoạ nhánh "giải vanishing gradient bằng cổng/kiến trúc, vẫn train toàn bộ mạng"; Zhang et al. minh hoạ nhánh "giải vanishing gradient bằng reservoir cố định, chỉ train readout" — đúng 2 nhánh song song của Phần 1-3',
+    ['Cả 2 ví dụ hoàn toàn giống nhau về nguyên tắc huấn luyện','Zhang et al. cũng train bằng gradient giống luận văn Hoàng','Không có sự khác biệt nào đáng chú ý giữa 2 ví dụ'],
+    'Tổng kết trực quan cho Phần 1-4: 2 ví dụ THẬT, cùng áp dụng cho dữ liệu khí hậu/thời tiết, nhưng đại diện đúng 2 triết lý huấn luyện khác nhau đã học — giúp phân biệt rõ 2 nhánh lịch sử dễ nhầm lẫn.',level=3,topic='Lineage-tong-hop')
+B.add('Lịch sử hội tụ độc lập của ESN (Jaeger, kỹ thuật) và LSM (Maass, sinh học) về cùng 1 nguyên lý "reservoir cố định + readout tuyến tính" có điểm gì tương đồng với phát hiện của Mujal et al. (2021, đã học ở M2) về QRC/QELM?',
+    'Cả 2 trường hợp cho thấy nguyên lý "reservoir computing" mang tính PHỔ QUÁT qua nhiều "chất liệu" khác nhau (cổ điển liên tục, xung sinh học, VÀ nhiều nền tảng lượng tử — siêu dẫn/ion bẫy/photonics) — không gắn với 1 công nghệ cụ thể',
+    ['Không có điểm tương đồng nào','Mujal et al. phủ nhận hoàn toàn tính phổ quát của reservoir computing','ESN/LSM chỉ hội tụ tình cờ, không phản ánh nguyên lý toán học nào'],
+    'Mô-típ lặp lại xuyên suốt lịch sử RC: nguyên lý "reservoir cố định + readout tuyến tính" liên tục được tái hiện thực hoá trên NHIỀU chất liệu vật lý khác nhau — từ ESN/LSM tới các nền tảng lượng tử đa dạng (Mujal et al. 2021) — gợi ý đây là 1 nguyên lý tính toán sâu, không phụ thuộc chất liệu.',level=3,topic='Lineage-tong-hop')
+B.add('Vì sao Kutvonen et al. (2020, Ising fully-connected, đã học ở M2) có thể coi là 1 "điểm" khác trên cùng lineage với kiến trúc spin-chain tunable (M2 chính) và QRC gốc Fujii & Nakajima (2017)?',
+    'Cả 3 đều GIỮ nguyên tắc cốt lõi "reservoir lượng tử cố định, chỉ train readout tuyến tính" nhưng khác nhau ở chi tiết CẤU TRÚC Hamiltonian cụ thể — minh hoạ lineage là 1 CÂY phân nhánh các biến thể Hamiltonian, không phải 1 đường thẳng đơn nhất',
+    ['3 bài này hoàn toàn độc lập, không có nguyên tắc chung nào','Chỉ bài Fujii & Nakajima mới là "QRC thật", 2 bài kia không phải QRC','Thứ tự thời gian của 3 bài không quan trọng'],
+    'Fujii & Nakajima (2017, ý tưởng gốc) → Kutvonen et al. (2020, Ising fully-connected + OTOC) → Ramon-Escandell et al. (2026, M2 chính, Ising lân cận gần + tunable memory) — cả 3 đều là QRC THẬT, chỉ khác lựa chọn Hamiltonian cụ thể.',level=3,topic='Lineage-tong-hop')
+B.add('Việc TCN (không thuộc họ RNN/ESN nào) vẫn được luận văn Nguyen Huy Hoang đưa vào so sánh TRỰC TIẾP với RNN/LSTM/GRU gợi ý bài học phương pháp luận nào cho module này?',
+    'Khi đánh giá 1 kiến trúc mới (như QRC) cho 1 bài toán cụ thể, nên so sánh với NHIỀU baseline thuộc nhiều "họ" kiến trúc khác nhau, vì kiến trúc tốt nhất cho 1 bài toán không nhất thiết cùng gốc lịch sử',
+    ['Chỉ nên so sánh các kiến trúc cùng 1 họ lịch sử với nhau','TCN không nên được đưa vào so sánh vì không liên quan','Baseline càng ít càng tốt để đơn giản hoá đánh giá'],
+    'TCN (dòng dõi convolution, không phải RNN/ESN) vẫn là baseline mạnh đáng so sánh trong luận văn — bài học: khi dự án tự đánh giá QRC cho ENSO, nên đặt cạnh baseline đa dạng (LSTM, TCN, cả ESN/DESN) chứ không chỉ "họ hàng" lịch sử gần nhất của QRC.',level=2,topic='Lineage-tong-hop')
+
 print('M3 added:',len(B.items))
 balance_length(B.items)
 print('AUDIT (after balance):',audit(B.items))
@@ -93,6 +138,12 @@ parts=[
        ['TCN','causal dilated conv, kernel=3, 2 layer, residual','Hướng khác hẳn: convolution nhân quả thay vì hồi quy — không thuộc họ RNN/ESN/QRC nhưng là baseline mạnh đáng so sánh']]),
     'PHẦN 4 · Ví dụ thật','Luận văn Nguyen Huy Hoang (2026) — so sánh 4 kiến trúc chuỗi',
     explain='Đây KHÔNG phải QRC — cả 4 kiến trúc này đều là mạng nơ-ron cổ điển train bằng gradient (khác hẳn nguyên tắc "reservoir cố định" của ESN/QRC đã học ở Phần 1-3). Giá trị của ví dụ này là làm RÕ: "lịch sử RNN→LSTM→GRU" (giải vanishing gradient bằng cổng) là một nhánh phát triển SONG SONG, KHÁC với nhánh "giải vanishing gradient bằng reservoir cố định" (ESN→QRC) mà module này tập trung vào.'),
+   sl(diag('../../figures/m3_thesis/fig3_7_rnn_lstm_gru.png','Figure 3.7, Nguyen Huy Hoang (2026), trang 15','Cấu trúc cổng bên trong: RNN (chỉ 1 hàm f thuần), LSTM (Forget/Input/Output gate + Memory Cell), GRU (Reset/Update gate, không có memory cell riêng)'),
+    'PHẦN 4 · Ví dụ thật','Hình gốc: bên trong 3 kiến trúc cổng RNN/LSTM/GRU',
+    explain='So sánh trực quan: RNN chỉ có 1 hàm biến đổi f đơn giản (dễ vanishing gradient nhất); LSTM thêm "memory cell" Cₜ riêng + 3 cổng kiểm soát luồng thông tin (phức tạp nhất, ít vanishing gradient nhất); GRU gộp cell state vào hidden state, chỉ 2 cổng (cân bằng giữa đơn giản và hiệu quả).'),
+   sl(diag('../../figures/m3_thesis/fig3_8_tcn_components.png','Figure 3.8, Nguyen Huy Hoang (2026), trang 16','Causal Convolution (không nhìn tương lai) → Dilated Causal Convolution (receptive field tăng theo cấp số nhân với d=1,2,4,8) → TCN Residual Block (skip connection + 1×1 Conv optional khi số kênh không khớp)'),
+    'PHẦN 4 · Ví dụ thật','Hình gốc: 3 thành phần cốt lõi của TCN — vì sao TCN không cần "reservoir" lẫn "cổng" mà vẫn xử lý được chuỗi dài',
+    explain='TCN đại diện cho 1 hướng giải vanishing-gradient HOÀN TOÀN KHÁC: không dùng gate (như LSTM/GRU) và không dùng reservoir cố định (như ESN/QRC), mà dùng CẤU TRÚC MẠNG (dilated convolution + residual) để vừa có receptive field dài vừa giữ gradient ổn định khi lan truyền ngược qua ít lớp hơn nhiều so với 1 RNN có cùng receptive field.'),
    sl(diag('../../figures/m3_thesis/fig3_9_architecture.png','Figure 3.9, Nguyen Huy Hoang (2026), trang 16','Input (B,7,1,3,3) → flatten+Linear+LeakyReLU → RNN/LSTM/GRU/TCN → feature vector → multi-task head (regression + classification)'),
     'PHẦN 4 · Ví dụ thật','Hình gốc: kiến trúc multi-task dùng chung cho cả 4 mô hình'),
    sl(table(['Dataset','Nguồn','Độ phủ thời gian','Công khai?'],
@@ -122,8 +173,9 @@ parts=[
     'PHẦN 6 · Nhánh B','So sánh với QRC + đối chiếu quy mô (ORBIT-2)'),
  ]),
  dict(title='References',bullets=['Hình đã dùng trong module này'],slides=[
-   sl(ul(['Figure 3.9, Figure 3.3 — Nguyen Huy Hoang (2440040). "Precipitation Estimation by Leveraging Deep Learning Method." Luận văn thạc sĩ USTH, GVHD TS Nguyễn Xuân Thành, 2026. Trang 16 và trang 11. Luận văn thạc sĩ — không có quartile.']),
-    'PHẦN 5 · References','Nguồn hình ảnh'),
+   sl(ul(['Figure 3.7 (trang 15), Figure 3.8 (trang 16), Figure 3.9 (trang 16), Figure 3.3 (trang 11) — Nguyen Huy Hoang (2440040). "Precipitation Estimation by Leveraging Deep Learning Method." Luận văn thạc sĩ USTH, GVHD TS Nguyễn Xuân Thành, 2026. Luận văn thạc sĩ — không có quartile. Tất cả đã verify bằng render ảnh trực tiếp (pdftoppm), không chỉ pdftotext.',
+      'Zhang et al. (2026, DESN-ENSO), Mujal et al. (2021), Kutvonen et al. (2020) — xem chi tiết trích dẫn đầy đủ ở M1/M2, không lặp lại ở đây.']),
+    'PHẦN 5 · References','Nguồn hình ảnh & bài báo'),
  ]),
 ]
 

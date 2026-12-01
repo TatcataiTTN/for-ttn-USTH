@@ -5,7 +5,7 @@ from qcore import Bank, audit, balance_length
 from sitelib import module_page
 
 B=Bank('m2',seed=2)
-SRC='Ramon-Escandell, Riera & Płodzień (2026), arXiv:2608.28440v1, "From quantum reservoirs to quantum extreme learning machines through a nearest-neighbor spin chain with tunable quantum memory" (full-text verify) + lịch sử Reservoir Computing (Jaeger 2001, Maass 2002)'
+SRC='Ramon-Escandell, Riera & Płodzień (2026), arXiv:2608.28440v1, "From quantum reservoirs to quantum extreme learning machines through a nearest-neighbor spin chain with tunable quantum memory" (full-text verify) + lịch sử Reservoir Computing (Jaeger 2001, Maass 2002) + Kutvonen, Fujii & Sagawa (2020, Sci. Rep.), Mujal et al. (2021, Adv. Quantum Technol., arXiv:2102.11831), Innocenti et al. (2023, arXiv:2210.00780), Kornjača et al. (2024, QuEra, arXiv:2407.02553) — 4 bài full-text verify khác'
 
 B.add('Hamiltonian của quantum reservoir trong paper (Mixed-Field Ising Model, Eq.1) có dạng nào?',
     'H = J·Σ XᵢXᵢ₊₁ + h_z·Σ Zᵢ + h_x·Σ Xᵢ (tương tác lân cận gần nhất + 2 trường đồng nhất)',
@@ -47,6 +47,97 @@ B.add('Quantum Extreme Learning Machine (QELM) liên hệ với QRC như thế n
     'QRC và QELM là 2 giới hạn của CÙNG một kiến trúc spin-chain, chỉ khác nhau ở độ dài mã hoá lại (re-encoding length) w',['QELM và QRC là 2 phương pháp hoàn toàn tách biệt, không có liên hệ toán học','QELM chỉ dùng cho bài toán phân loại ảnh, QRC chỉ dùng cho time-series, không thể thống nhất','QELM là phiên bản cổ điển (không lượng tử) của QRC'],
     'Đây là một trong những đóng góp lý thuyết quan trọng của paper: cùng kiến trúc explicit/memory register, khi w=N (reset toàn bộ mỗi bước, không có memory register) hệ trở thành QELM (extreme learning machine lượng tử — không có trí nhớ qua các bước); khi w<N có giữ lại memory register, hệ là QRC đầy đủ.',level=3,topic='Architecture')
 
+# ---- Kutvonen, Fujii & Sagawa (2020, Scientific Reports, full-text verify) ----
+B.add('Kutvonen, Fujii & Sagawa (2020, Scientific Reports) nghiên cứu QRC dựa trên mô hình spin nào?',
+    'Mô hình Ising trường ngang (transverse field Ising) kết nối ĐẦY ĐỦ (fully connected), không giới hạn lân cận gần',
+    ['Mô hình Heisenberg 1 chiều lân cận gần','Mô hình hạt tự do không tương tác','Mô hình mạng nơ-ron cổ điển không lượng tử'],
+    'Khác paper chính M2 (Mixed-Field Ising 1D lân cận gần), Kutvonen et al. nghiên cứu biến thể fully-connected transverse field Ising — khảo sát nhiều dạng tương tác liên spin khác nhau.',level=2,topic='QRC-lit')
+B.add('Kutvonen et al. (2020) phát hiện biến đổi loại tương tác liên-spin ảnh hưởng thế nào tới memory capacity?',
+    'Có thể tăng cường đáng kể — dùng tương tác suy giảm theo luật lũy thừa (Jᵏ) có thể tăng capacity tới 50%',
+    ['Không có ảnh hưởng nào tới memory capacity','Luôn làm giảm memory capacity bất kể cấu hình','Chỉ ảnh hưởng tốc độ tính toán, không ảnh hưởng capacity'],
+    'Bài báo: memory capacity có thể tăng tới 50% bằng cách thiết kế đúng dạng tương tác liên spin (Jᵏ, k trung gian cho capacity cao nhất) — kỹ thuật Hamiltonian ảnh hưởng trực tiếp tới hiệu năng QRC.',level=2,topic='QRC-lit')
+B.add('Out-of-Time-Ordered Correlator (OTOC) được Kutvonen et al. (2020) dùng để làm gì?',
+    'Liên hệ tốc độ "scrambling" thông tin lượng tử (đo bằng OTOC) với độ chính xác trí nhớ (memory accuracy) — OTOC suy giảm nhanh hơn ứng với trí nhớ chính xác hơn',
+    ['Đo nhiệt độ vật lý của hệ','Thay thế hoàn toàn cho readout tuyến tính','Chỉ dùng để debug code, không có ý nghĩa vật lý'],
+    'OTOC là đại lượng chuẩn trong vật lý thống kê lượng tử đo mức độ scrambling; bài báo tìm ra liên hệ giữa tốc độ decay OTOC và độ chính xác memory — cầu nối giữa tính chất vật lý cơ bản và hiệu năng tính toán.',level=3,topic='QRC-lit')
+B.add('Theo Kutvonen et al. (2020), có tồn tại 1 "thời gian tiến hoá tối ưu" (optimal input timescale) duy nhất để tối đa hoá memory capacity không?',
+    'Có — tồn tại 1 timescale tối ưu tại đó memory capacity đạt cực đại, phụ thuộc cấu hình tương tác được chọn',
+    ['Không, memory capacity luôn tăng đơn điệu theo thời gian tiến hoá','Memory capacity không phụ thuộc thời gian tiến hoá','Chỉ có ý nghĩa với hệ trên 100 qubit'],
+    'Memory capacity là hàm KHÔNG đơn điệu của input timescale t, đạt cực đại tại 1 t_opt cụ thể tuỳ cấu hình — bài học thiết kế chung: "chạy nhanh hơn" không phải lúc nào cũng tốt hơn cho QRC.',level=2,topic='QRC-lit')
+B.add('Kutvonen et al. (2020) minh hoạ ứng dụng thực tế của QRC bằng bài toán nào?',
+    'Dự báo giá cổ phiếu (stock value prediction)',['Dự báo nhiệt độ khí hậu','Phân loại ảnh y tế','Nhận diện giọng nói'],
+    'Paper dùng dữ liệu thị trường chứng khoán thật minh hoạ ứng dụng ngoài đời của QRC — không chỉ benchmark tổng hợp (NARMA) mà cả dữ liệu thời gian thực có nhiễu, phi tuyến.',level=1,topic='QRC-lit')
+B.add('Việc Kutvonen et al. (2020) dùng Ising fully-connected thay vì lân cận gần (như paper chính M2) gợi ý điều gì về không gian thiết kế QRC?',
+    'Không có 1 kiến trúc Hamiltonian "chuẩn" duy nhất cho QRC — kết nối (lân cận gần vs đầy đủ) là 1 lựa chọn thiết kế ảnh hưởng memory capacity, cần tối ưu riêng cho từng bài toán',
+    ['2 bài báo mâu thuẫn nhau, chỉ 1 bài đúng','Mô hình fully-connected luôn tốt hơn lân cận gần trong mọi trường hợp','Loại kết nối không ảnh hưởng gì tới hiệu năng'],
+    'QRC là 1 HỌ kiến trúc rộng (đa dạng Hamiltonian/kết nối khả dĩ), không phải 1 công thức cố định — bài học khi tự thiết kế QRC cho ENSO/climate: cần khảo sát không gian thiết kế, không chỉ sao chép 1 cấu hình có sẵn.',level=3,topic='QRC-lit')
+# ---- Mujal et al. (2021, Adv. Quantum Technol., arXiv:2102.11831, full-text verify — review) ----
+B.add('Mujal et al. (2021, Advanced Quantum Technologies) là loại bài báo gì?',
+    'Bài báo tổng quan (review/perspective) về cơ hội trong QRC và QELM, không phải 1 thực nghiệm/mô phỏng cụ thể đơn lẻ',
+    ['Báo cáo thực nghiệm đo đạc trên phần cứng lượng tử thật','Luận văn thạc sĩ','Sách giáo khoa nhập môn'],
+    'Bài báo mang tính review/perspective, tổng hợp bức tranh cơ hội và thách thức của cả QRC lẫn QELM qua nhiều nền tảng vật lý khác nhau (NISQ devices).',level=1,topic='QRC-lit')
+B.add('Theo Mujal et al. (2021), vì sao nền tảng lượng tử NISQ lại phù hợp tự nhiên với vai trò reservoir trong QRC?',
+    'QRC không cần huấn luyện gradient qua reservoir (chỉ cần động lực đủ phức tạp), nên chịu nhiễu tốt hơn nhiều so với thuật toán lượng tử biến phân (VQE/QAOA) cần gradient chính xác',
+    ['NISQ hoàn toàn không phù hợp với QRC, chỉ phù hợp máy tính lượng tử fault-tolerant','QRC yêu cầu độ chính xác cổng lượng tử tuyệt đối 100%','NISQ chỉ phù hợp mô phỏng cổ điển, không liên quan QRC'],
+    'Luận điểm trung tâm: vì readout tuyến tính cổ điển và reservoir không cần "đúng chính xác", QRC ít nhạy cảm với nhiễu/lỗi phần cứng hơn thuật toán lượng tử biến phân cần gradient chính xác — một trong các ứng dụng NISQ-friendly sớm nhất.',level=2,topic='QRC-lit')
+B.add('Mujal et al. (2021) mô tả QRC/QELM có thể hiện thực hoá trên những nền tảng vật lý nào?',
+    'Đa dạng — mạch siêu dẫn, ion bẫy, photonics, hệ spin — không giới hạn ở 1 công nghệ phần cứng duy nhất',
+    ['Chỉ duy nhất mạch siêu dẫn của IBM','Chỉ phần cứng mô phỏng cổ điển, không có phần cứng lượng tử thật nào','Chỉ áp dụng được trên máy tính lượng tử quang học'],
+    'Bài review nhấn mạnh tính "platform-agnostic" của QRC/QELM — áp dụng được trên nhiều nền tảng vật lý miễn hệ có đủ động lực phức tạp, không khoá vào 1 công nghệ phần cứng cụ thể.',level=1,topic='QRC-lit')
+B.add('Theo khung Mujal et al. (2021), QELM khác QRC chủ yếu ở việc có/không có thành phần nào?',
+    'QELM xử lý input KHÔNG có cấu trúc thời gian tuần tự (1 lần, đọc ra ngay), còn QRC xử lý chuỗi thời gian có nhớ qua nhiều bước',
+    ['QELM luôn cần phần cứng lớn hơn QRC','QELM không bao giờ dùng readout tuyến tính','QELM chỉ là tên gọi khác của QRC, không có khác biệt kỹ thuật'],
+    'Nhất quán với kiến trúc paper chính M2 (w=N ⇒ không memory ⇒ QELM): QELM là "extreme learning machine" lượng tử xử lý dữ liệu TĨNH, còn QRC thêm chiều "nhớ qua thời gian".',level=2,topic='QRC-lit')
+B.add('Một thách thức chung Mujal et al. (2021) nêu cho cả QRC và QELM khi mở rộng quy mô (scale up) là gì?',
+    'Đọc (readout/measurement) trạng thái lượng tử đầy đủ của hệ nhiều qubit tốn chi phí tăng theo cấp số nhân với số qubit, giới hạn khả năng mở rộng thực tế',
+    ['Không có thách thức nào, QRC mở rộng tuyến tính hoàn hảo','Chi phí giảm dần theo số qubit','Chỉ có thách thức về phần mềm, không có thách thức phần cứng'],
+    'Dù reservoir không cần huấn luyện, việc TRÍCH XUẤT đủ thông tin hữu ích (qua đo lường) từ không gian Hilbert 2^N tăng theo cấp số nhân là nút thắt cổ chai thực sự khi N lớn.',level=3,topic='QRC-lit')
+# ---- Innocenti et al. (2023, arXiv:2210.00780, full-text verify) ----
+B.add('Innocenti et al. (2023) đóng góp khung lý thuyết gì cho QELM?',
+    'Chỉ ra QELM có thể được mô tả cô đọng bằng 1 phép đo hiệu dụng (single effective measurement) duy nhất, và đặc trưng hoá chính xác thông tin có thể khôi phục từ giao thức này',
+    ['Chứng minh QELM không thể hoạt động trên phần cứng thật','Đề xuất 1 kiến trúc phần cứng QELM hoàn toàn mới','Phủ nhận hoàn toàn các kết quả QRC trước đó'],
+    'Đóng góp chính: mọi QELM đều có thể quy giản về mô tả bằng 1 effective measurement — giúp hiểu rõ GIỚI HẠN thông tin QELM trích xuất được, khung phân tích nền tảng hơn là tối ưu thực nghiệm.',level=3,topic='QRC-lit')
+B.add('Theo Innocenti et al. (2023), quá trình huấn luyện 1 QELM có thể hiểu tương đương với việc gì?',
+    'Tương đương (gần) với việc TÁI TẠO LẠI (reconstructing) phép đo hiệu dụng đặc trưng cho chính thiết bị lượng tử đang dùng',
+    ['Tương đương huấn luyện 1 mạng nơ-ron cổ điển không liên quan gì tới thiết bị','Không có điểm tương đồng nào với bất kỳ bài toán nào khác','Tương đương với việc đo nhiệt độ của thiết bị'],
+    '"Huấn luyện" 1 QELM (tìm trọng số readout tối ưu) có thể hiểu như đang gián tiếp học lại đặc trưng phép đo hiệu dụng của chính thiết bị — liên kết QELM với "system identification"/hiệu chỉnh thiết bị.',level=3,topic='QRC-lit')
+B.add('Ứng dụng tiềm năng nào được Innocenti et al. (2023) đề xuất cho khung QELM của họ, ngoài machine learning thuần tuý?',
+    'Ước lượng trạng thái lượng tử (quantum state estimation) chống nhiễu tốt hơn — dùng QELM như 1 "measurement paradigm" mới',
+    ['Chỉ có ứng dụng duy nhất là nhận diện hình ảnh','Không có ứng dụng thực tế nào được đề xuất','Chỉ dùng để tăng tốc độ clock của CPU cổ điển'],
+    'Đề xuất framework QELM có thể thành 1 "measurement paradigm" mạnh cho ước lượng trạng thái/quá trình lượng tử, chống chịu nhiễu/thiết bị không hiệu chỉnh tốt hơn — mở rộng ứng dụng ra ngoài "ML task" thông thường.',level=3,topic='QRC-lit')
+B.add('Vì sao nên đọc Innocenti et al. (2023) CÙNG với Mujal et al. (2021) và Kutvonen et al. (2020), thay vì chỉ đọc 1 trong 3?',
+    '3 bài bổ sung nhau theo 3 góc nhìn — Kutvonen (thực nghiệm/cơ chế vật lý OTOC), Mujal (tổng quan cơ hội/thách thức đa nền tảng), Innocenti (giới hạn lý thuyết/khung phân tích hình thức) — chỉ đọc 1 bài sẽ phiến diện',
+    ['3 bài hoàn toàn trùng lặp nội dung, chỉ cần đọc 1 bài là đủ','Chỉ bài Innocenti có giá trị, 2 bài kia không liên quan','Thứ tự đọc không quan trọng vì nội dung độc lập hoàn toàn'],
+    'Bài học đọc literature review cân bằng: kết hợp nghiên cứu thực nghiệm cụ thể, tổng quan cơ hội, VÀ phân tích giới hạn/khung lý thuyết cho bức tranh đầy đủ — tránh overclaim hoặc quá bi quan.',level=2,topic='QRC-lit')
+B.add('"Potential and limitations" trong tiêu đề Innocenti et al. (2023) phản ánh cách tiếp cận khoa học nào dự án này nên noi theo khi đánh giá QRC cho ENSO/climate?',
+    'Đánh giá cân bằng cả tiềm năng VÀ giới hạn cụ thể, dựa trên khung lý thuyết rõ ràng — không chỉ quảng bá ưu điểm mà bỏ qua ràng buộc thực tế (đo lường, scale-up, nhiễu)',
+    ['Chỉ cần liệt kê ưu điểm, bỏ qua nhược điểm để thuyết phục hội đồng','Chỉ cần liệt kê nhược điểm để từ bỏ hướng nghiên cứu','Không cần đánh giá gì, chỉ cần chạy thử nghiệm'],
+    'Chuẩn mực tốt cho báo cáo dự án khi đề xuất QRC cho ENSO/Drifting: trình bày cả lý do kỳ vọng phù hợp (time-series, NISQ-friendly) VÀ giới hạn cụ thể (chi phí đo lường mũ, trần predictability vật lý đã học ở M1).',level=2,topic='QRC-lit')
+# ---- Kornjača et al. (2024, QuEra, arXiv:2407.02553, full-text verify) ----
+B.add('Kornjača et al. (2024, QuEra Computing) hiện thực QRC trên nền tảng phần cứng lượng tử nào?',
+    'Máy tính lượng tử tương tự (analog) dùng nguyên tử trung hoà (neutral-atom), không phải mạch số (digital gate-based)',
+    ['Mạch siêu dẫn số (digital superconducting) của IBM','Máy tính lượng tử quang học thuần tuý','Mô phỏng cổ điển thuần tuý trên CPU, không có phần cứng lượng tử thật'],
+    'Điểm khác biệt thú vị: dùng ĐỘNG LỰC TỰ NHIÊN (analog dynamics) của mảng nguyên tử trung hoà làm reservoir trực tiếp, thay vì mô phỏng Hamiltonian bằng cổng lượng tử số rời rạc.',level=2,topic='QRC-lit')
+B.add('Quy mô hệ lượng tử lớn nhất Kornjača et al. (2024) thực nghiệm QRC là bao nhiêu qubit?',
+    '108 qubit — mô tả là thực nghiệm quantum machine learning lớn nhất tính tới thời điểm công bố',
+    ['8 qubit','1024 qubit','Không có giới hạn cụ thể nào được báo cáo'],
+    'Thực nghiệm với hệ thống lên tới 108 qubit — mốc quy mô đáng chú ý; quan trọng hơn: hiệu năng học TĂNG (không suy giảm) khi quy mô hệ tăng, tín hiệu tích cực cho khả năng mở rộng.',level=2,topic='QRC-lit')
+B.add('Thuật toán QRC "gradient-free" của Kornjača et al. (2024) né được vấn đề gì của các phương pháp lượng tử biến phân phổ biến khác?',
+    'Vấn đề "vanishing gradient"/"barren plateaus" khi tối ưu tham số biến phân qua mạch lượng tử sâu bằng gradient descent',
+    ['Vấn đề tốc độ truyền dữ liệu mạng Internet','Không liên quan tới vấn đề gradient, chỉ là tên gọi marketing','Vấn đề làm mát phần cứng (cooling)'],
+    'Bài báo nêu rõ động lực: đa số phương pháp lượng tử hiện tại cần tối ưu biến phân tốn kém và gặp vanishing gradient — QRC gradient-free né hoàn toàn vì reservoir cố định, chỉ readout cổ điển được tối ưu.',level=2,topic='QRC-lit')
+B.add('Kornjača et al. (2024) thử nghiệm QRC trên những loại tác vụ nào?',
+    'Đa dạng — phân loại nhị phân/đa lớp (vd MNIST, bệnh lá cà chua) VÀ dự báo chuỗi thời gian',
+    ['Chỉ duy nhất time-series prediction, không thử classification','Chỉ duy nhất classification ảnh, không thử time-series','Chỉ thử trên dữ liệu văn bản (NLP)'],
+    'Thử QRC trên cả 2 nhóm bài toán — classification (MNIST 3/8 binary, 10-class; bệnh lá cà chua 3-class) và time-series prediction — minh hoạ tính linh hoạt của khung QRC.',level=1,topic='QRC-lit')
+B.add('Trên bài toán phân loại nhị phân chữ số 3/8 từ MNIST, QRC trong Kornjača et al. (2024) đạt độ chính xác test bao nhiêu?',
+    '0,935 (93,5%)',['0,5 (ngang mức đoán ngẫu nhiên)','0,99 (gần như hoàn hảo tuyệt đối)','0,2'],
+    'Kết quả 0.935 — con số cụ thể xác nhận QRC trên phần cứng analog neutral-atom hoạt động tốt cho tác vụ phân loại ảnh cơ bản, không chỉ là mô phỏng lý thuyết.',level=2,topic='QRC-lit')
+B.add('Kornjača et al. (2024) quan sát "quantum kernel advantage" bằng phương pháp nào?',
+    'Xây dựng bộ dữ liệu tổng hợp (synthetic) dựa trên sự khác biệt hình học (geometric difference) giữa kernel lượng tử và kernel cổ điển, rồi so sánh hiệu năng học',
+    ['Chỉ dựa vào tốc độ đồng hồ (clock speed) của phần cứng','Chỉ dựa vào cảm nhận chủ quan của người thực nghiệm','Không có phương pháp cụ thể, chỉ là tuyên bố marketing'],
+    'Xây dựng bộ dữ liệu tổng hợp có chủ đích dựa trên "geometric difference" giữa kernel lượng tử/cổ điển — phương pháp luận chặt chẽ để tách lợi thế thật của tính lượng tử khỏi hiệu năng do kiến trúc/dữ liệu.',level=3,topic='QRC-lit')
+
 print('M2 added:',len(B.items))
 balance_length(B.items)
 print('AUDIT (after balance):',audit(B.items))
@@ -79,6 +170,18 @@ parts=[
    sl(diag('../../figures/m2_qrc/fig1_architecture.png','Fig. 1, Ramon-Escandell, Riera & Płodzień 2026','(a) Kết quả dự báo NARMA-10/Santa Fe; (b) Pipeline 1 bước QRC: encoding → reservoir update → measurement → readout tuyến tính'),
     'PHẦN 3 · Hamiltonian','Hình gốc: kiến trúc spin-chain và kết quả benchmark'),
  ]),
+ dict(title='QRC không phải 1 công thức cố định — 4 bài literature review',bullets=['Kutvonen 2020: kỹ thuật Hamiltonian','Mujal 2021: cơ hội đa nền tảng','Innocenti 2023 & Kornjača 2024: giới hạn & quy mô thật'],slides=[
+   sl(table(['Bài báo','Góc nhìn','Phát hiện chính (số liệu thật)'],
+      [['Kutvonen, Fujii & Sagawa (2020)','Kỹ thuật Hamiltonian (Ising fully-connected)','Tương tác Jᵏ tăng memory capacity tới 50%; OTOC liên hệ scrambling↔độ chính xác trí nhớ; demo thật trên giá cổ phiếu'],
+       ['Mujal et al. (2021)','Tổng quan cơ hội đa nền tảng (review)','QRC "NISQ-friendly" vì không cần gradient qua reservoir; platform-agnostic (siêu dẫn/ion bẫy/photonics/spin); thách thức đo lường tăng mũ theo N'],
+       ['Innocenti et al. (2023)','Giới hạn lý thuyết hình thức','QELM ≡ 1 effective measurement; huấn luyện QELM ≈ tái tạo đặc trưng đo của thiết bị'],
+       ['Kornjača et al. (2024, QuEra)','Thực nghiệm quy mô lớn trên phần cứng thật','108 qubit analog neutral-atom (thí nghiệm QML lớn nhất khi công bố); MNIST 3/8 accuracy=0.935; gradient-free, né barren plateaus']]),
+    'PHẦN 3bis · Literature review QRC/QELM','4 góc nhìn bổ sung nhau: kỹ thuật, cơ hội, giới hạn, quy mô thật',
+    explain='Đọc 1 bài QRC duy nhất dễ cho cái nhìn phiến diện. Bộ 4 bài này cho bức tranh cân bằng: Kutvonen chỉ ra CÁCH tối ưu Hamiltonian; Mujal giải thích TẠI SAO QRC hợp NISQ; Innocenti cảnh báo GIỚI HẠN lý thuyết; Kornjača chứng minh đã chạy THẬT ở quy mô 108 qubit — không chỉ là ý tưởng trên giấy.'),
+   sl(callout('good','Bài học thiết kế cho hướng mở rộng QRC-ENSO của dự án','(1) Loại kết nối Hamiltonian (lân cận gần vs. fully-connected vs. Jᵏ suy giảm) là 1 siêu tham số cần khảo sát, không có công thức "đúng" sẵn (Kutvonen). (2) QRC hợp NISQ vì gradient-free — đúng hướng khả thi gần hạn cho 1 dự án master (Mujal, Kornjača). (3) Chi phí readout tăng mũ theo N là giới hạn thực tế khi mở rộng số qubit mã hoá chuỗi ENSO dài (Mujal, Innocenti).')
+    +callout('warn','Tránh overclaim','108 qubit (Kornjača) là kỷ lục quy mô CHO BÀI TOÁN CLASSIFICATION/benchmark chuẩn — KHÔNG đồng nghĩa QRC đã được chứng minh ở quy mô đó cho bài toán ENSO/climate cụ thể của dự án; đây vẫn là hướng NGHIÊN CỨU MỞ, cần tự thực nghiệm.'),
+    'PHẦN 3bis · Literature review QRC/QELM','Áp dụng vào hướng mở rộng QRC-ENSO: 3 bài học + 1 lời cảnh báo'),
+ ]),
  dict(title='References',bullets=['Hình đã dùng trong module này'],slides=[
    sl(ul(['Fig. 1 — Ramon-Escandell, Riera & Płodzień (2026). "From quantum reservoirs to quantum extreme learning machines through a nearest-neighbor spin chain with tunable quantum memory." arXiv:2608.28440v1. Trang 2.']),
     'PHẦN 4 · References','Nguồn hình ảnh'),
@@ -91,6 +194,6 @@ module_page('m2','02-reservoir-computing-qrc',
   subtitle='Từ vanishing gradient tới spin-chain lượng tử có trí nhớ điều chỉnh được',
   source=SRC, status=f'HOÀN CHỈNH phần lõi — {len(quiz)} câu quiz bám sát nội dung đã đọc full-text',
   parts=parts, quiz_items=quiz,
-  notes='<h2>Ghi chú</h2><p>Hamiltonian Eq.(1), kiến trúc explicit/memory register, 2 benchmark NARMA-10/Santa Fe, phương pháp Bayesian Optimization: trích trực tiếp từ bản PDF full-text đã verify. Phần lịch sử RC (BPTT, ESN, LSM, fading memory) là kiến thức chuẩn ngành (Jaeger 2001; Maass 2002), không trích số liệu riêng của paper.</p>',
+  notes='<h2>Ghi chú</h2><p>Hamiltonian Eq.(1), kiến trúc explicit/memory register, 2 benchmark NARMA-10/Santa Fe, phương pháp Bayesian Optimization: trích trực tiếp từ bản PDF full-text đã verify. Phần lịch sử RC (BPTT, ESN, LSM, fading memory) là kiến thức chuẩn ngành (Jaeger 2001; Maass 2002), không trích số liệu riêng của paper. Mục literature review QRC/QELM bổ sung trích từ 4 bài full-text verify khác (Kutvonen 2020, Mujal 2021, Innocenti 2023, Kornjača 2024).</p>',
   notebook_links=[('m2_verify_rc_narma10.ipynb (ESN cổ điển train thật trên NARMA-10, đã chạy 0 lỗi)','../../notebooks/m2_verify_rc_narma10.ipynb')])
 print('Module 2 xong.')

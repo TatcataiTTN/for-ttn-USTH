@@ -5,7 +5,7 @@ from qcore import Bank, audit, balance_length
 from sitelib import module_page
 
 B=Bank('m1',seed=1)
-SRC='Nguyen-Le & Ngo-Duc (2025), "Modulation of PDO and the Victoria Mode on the ENSO-EASM relationship", J. Climate 38(20):5655-5670, DOI 10.1175/JCLI-D-24-0626.1 (bài #1, full-text verify) + Hartmann, Global Physical Climatology; Ding (1994), Monsoon over China'
+SRC='Nguyen-Le & Ngo-Duc (2025), "Modulation of PDO and the Victoria Mode on the ENSO-EASM relationship", J. Climate 38(20):5655-5670, DOI 10.1175/JCLI-D-24-0626.1 (bài #1, full-text verify) + Hartmann, Global Physical Climatology; Ding (1994), Monsoon over China + Ji et al. (2024, npj Clim Atmos Sci, DOI 10.1038/s41612-024-00599-0), Xiao & Ren (2022, Front. Earth Sci., DOI 10.3389/feart.2022.987349), Zhang et al. (2026, npj Clim Atmos Sci, DOI 10.1038/s41612-026-01360-5), Tziperman (2001) GFD Lecture Notes L1-L2 (full-text verify, cả 4 bài)'
 
 # ---- câu hỏi gốc (bám trực tiếp nội dung paper #1 đã đọc full-text) ----
 B.add('EASMI (Wang and Fan 1999) được định nghĩa dựa trên đại lượng nào?',
@@ -81,6 +81,82 @@ B.add('Theo nghiên cứu của Nguyen-Duc et al. (LSTM + chỉ số khí hậu 
     'Chỉ số khí hậu (climate indices, kiểu ENSO/PDO) hiệu quả hơn dữ liệu trạm lân cận',['Dữ liệu trạm lân cận luôn hiệu quả hơn ở mọi lead time','Ảnh vệ tinh độ phân giải cao, không liên quan chỉ số khí hậu hay trạm','Không có input nào cải thiện được dự báo ở lead time dài'],
     'Phát hiện của Nguyen-Duc et al.: lead time ngắn (1-3 tháng) → dữ liệu trạm lân cận tốt hơn; lead time dài (4-6 tháng) → chỉ số khí hậu (ENSO/PDO) hiệu quả hơn hẳn — bằng chứng thực tiễn trực tiếp cho giá trị của việc học chuỗi PDO/ENSO/VM ở module này, không chỉ là bài toán học thuật.',level=2,topic='Lien-he-thuc-tien')
 
+# ---- Victoria Mode đang tăng cường (Ji et al. 2024, npj Clim Atmos Sci, full-text verify) ----
+B.add('Theo Ji et al. (2024), trong giai đoạn quan trắc 1920-2021, biến động tần số thấp (>8 năm) của Victoria Mode (VM) biến đổi ra sao so với PDO?',
+    'VM có xu hướng TĂNG có ý nghĩa thống kê còn PDO có xu hướng GIẢM — tỉ lệ RMS(VM)/RMS(PDO) vượt ngưỡng 1.0 kể từ đầu thập niên 1990',
+    ['Cả VM và PDO đều tăng với tốc độ như nhau','PDO tăng còn VM giảm','Không có xu hướng rõ rệt nào ở cả hai'],
+    'Fig. 1 của Ji et al. 2024 cho thấy xu hướng tăng có ý nghĩa (p<0.01, Mann-Kendall test) của biến động tần số thấp VM, trong khi PDO giảm — tỉ lệ RMS VM/PDO vượt 1.0 sau đầu thập niên 1990, nghĩa là VM nay biến động MẠNH HƠN PDO ở Bắc Thái Bình Dương.',level=2,topic='VM-tang-cuong')
+B.add('Cơ chế vật lý chính Ji et al. (2024) đề xuất để giải thích sự tăng cường biến động VM là gì?',
+    'Biến động SST vùng Trung tâm Thái Bình Dương (CP) tăng cường → khuếch đại biến động áp suất mực biển (SLP) vùng Hawaii → tăng cường biến động VM qua liên kết khí quyển',
+    ['Băng tan ở Bắc Cực tác động trực tiếp','Chỉ do thay đổi độ phân giải dữ liệu vệ tinh theo thời gian','Hoàn toàn độc lập với SST nhiệt đới'],
+    'Cơ chế: tăng CP SST variability → tăng Hawaii SLP variability (qua liên kết khí quyển) → VM variability tăng; hệ số tương quan R=0.58 (p<0.01) giữa độ mạnh tăng CP SST và độ mạnh tăng VM trong các thành viên ensemble CESM-LE.',level=2,topic='VM-tang-cuong')
+B.add('Dự phóng tương lai (2020-2100) dùng CESM1 Large Ensemble (30 thành viên) trong Ji et al. (2024) cho kết quả gì về VM?',
+    '24/30 thành viên (80%) dự phóng biến động VM tăng, ensemble mean tăng 10.1% — vượt ngưỡng tin cậy 95%',
+    ['Chỉ 5/30 thành viên dự phóng tăng','Toàn bộ 30/30 thành viên dự phóng giảm','Không model nào cho xu hướng rõ rệt'],
+    'Theo Fig. 4a của bài báo, 24/30 (80%) thành viên CESM1-LE dự phóng VM variability tăng tới 2100, ensemble mean tăng 10.1% — vượt ngưỡng tin cậy thống kê 95%.',level=2,topic='VM-tang-cuong')
+B.add('Theo Ji et al. (2024), mối liên hệ giữa VM/NPGO và các hệ thống khí hậu khác (sóng nhiệt biển MHW, ITCZ, bão TC, mưa Nam Trung Quốc) biến đổi ra sao theo thời gian gần đây?',
+    'Các mối liên kết này đang MẠNH LÊN, cho thấy VM ngày càng có vai trò quan trọng hơn với khí hậu toàn vùng Bắc Thái Bình Dương',
+    ['Các liên kết đang yếu đi hoàn toàn','Không có thay đổi nào được ghi nhận','Chỉ liên kết với TC, không liên kết với MHW/ITCZ/rainfall'],
+    'Bài báo nhấn mạnh "noticeable strengthening of the connections between VM and various climate systems" — gồm MHW Đông Bắc TBD, SAT Bắc Mỹ, ITCZ mùa hè, SSS vùng Kuroshio-Oyashio, tần suất TC, và mưa Nam Trung Quốc mùa đông.',level=2,topic='VM-tang-cuong')
+B.add('Victoria Mode là mode EOF thứ mấy của biến động SST Bắc Thái Bình Dương?',
+    'EOF2 (mode thứ 2, sau PDO là EOF1)',['EOF1 (mode chính, giống PDO)','EOF3','Không liên quan khái niệm EOF'],
+    'VM truyền thống là mode SST nổi bật thứ hai (EOF2) ở Bắc Thái Bình Dương, "chưa nhận được sự chú ý tương xứng" so với PDO (EOF1) — nhưng nay biến động của nó đã vượt PDO.',level=1,topic='VM-tang-cuong')
+# ---- Regime shift 2013/14 (Xiao & Ren 2022, Frontiers in Earth Science, full-text verify) ----
+B.add('Xiao & Ren (2022) phát hiện 1 sự chuyển pha (regime shift) MỚI trong SST trung bình năm Bắc Thái Bình Dương xảy ra vào năm nào?',
+    '2013/14',['1976/77 (đã biết từ trước, không phải phát hiện mới)','1988/89','1998/99'],
+    'Bài báo phát hiện 1 regime shift MỚI (khác regime shift PDO kinh điển năm 1976/77) xảy ra năm 2013/14, robust trên nhiều bộ dữ liệu SST khác nhau.',level=2,topic='Regime-shift')
+B.add('Mô hình không gian (spatial pattern) của regime shift 2013/14 trong Xiao & Ren (2022) được mô tả là dạng gì?',
+    'Dạng "móng ngựa" (horseshoe) — SST ấm lên dọc bờ biển Tây Bắc Mỹ và hướng về Trung tâm Thái Bình Dương',
+    ['Dạng dải đồng nhất xuyên suốt toàn bộ Bắc Thái Bình Dương','Chỉ giới hạn ở vùng cực','Dạng vòng tròn khép kín quanh xích đạo'],
+    'Regime shift 2013/14 thể hiện pattern "horseshoe" đặc trưng — ấm lên dọc bờ Tây Bắc Mỹ và vùng Trung tâm Thái Bình Dương, khác biệt với pattern PDO 1976/77.',level=2,topic='Regime-shift')
+B.add('Theo Xiao & Ren (2022), SST vùng Xích đạo Trung-Đông Thái Bình Dương và cường độ/vị trí Aleutian Low có chuyển pha đồng thời với regime shift 2013/14 không?',
+    'KHÔNG — bài báo không tìm thấy regime shift tương ứng ở SST xích đạo CE Pacific hay ở Aleutian Low quanh 2013/14',
+    ['Có, cả 2 đều thay đổi đồng thời và mạnh mẽ','Chỉ Aleutian Low thay đổi, SST xích đạo giữ nguyên','Chỉ SST xích đạo thay đổi, Aleutian Low giữ nguyên'],
+    'Phát hiện quan trọng: "không có regime shift ở SST Xích đạo Trung-Đông TBD và cường độ/vị trí Aleutian Low quanh 2013/14" — gợi ý regime shift 2013/14 có thể KHÔNG bắt nguồn từ biến động decadal ENSO/Aleutian Low kinh điển.',level=3,topic='Regime-shift')
+# ---- Echo State Network thật áp cho ENSO (Zhang et al. 2026, npj Clim Atmos Sci, full-text verify — cầu nối trực tiếp sang M3) ----
+B.add('Zhang et al. (2026) xây dựng mô hình Deep Echo State Network (DESN) "physics-guided" hoạt động trên loại input nào?',
+    'Một tập nhỏ 10 chỉ số khí hậu có thể diễn giải vật lý, chọn từ khung Extended Recharge Oscillator (XRO) — KHÔNG phải dữ liệu lưới thô',
+    ['Ảnh vệ tinh SST độ phân giải cao dạng lưới 2D thô','Dữ liệu văn bản tin tức thời tiết','Âm thanh đại dương (hydrophone)'],
+    'DESN của Zhang et al. hoạt động trên 10 chỉ số khí hậu chọn từ khung XRO (Niño3.4, warm water volume WWV, NPMM/SPMM, IOB,...) — thiết kế "physics-guided" có thể diễn giải được, khác cách tiếp cận end-to-end trên lưới thô.',level=2,topic='ESN-ENSO')
+B.add('DESN (physics-guided Deep Echo State Network) trong Zhang et al. (2026) đạt kỹ năng dự báo Niño3.4 có ý nghĩa (ACC>0.5) tới lead time bao xa?',
+    '16-20 tháng',['Chỉ 3-6 tháng','1-2 tháng (ngắn hơn cả mùa)','Trên 5 năm (60 tháng)'],
+    'Bài báo báo cáo DESN đạt hệ số tương quan (ACC) vượt 0.5 ở lead time 16-20 tháng — vượt xa "spring predictability barrier" kinh điển (thường giới hạn dự báo ENSO ở khoảng 6-12 tháng).',level=2,topic='ESN-ENSO')
+B.add('Theo phân tích error-growth trong Zhang et al. (2026), giới hạn khả năng dự báo (predictability horizon) hữu hạn của ENSO được ước tính khoảng bao nhiêu?',
+    'Khoảng 30 tháng',['Vô hạn, không có giới hạn','Khoảng 6 tháng','Khoảng 100 năm'],
+    'Phân tích error-growth chỉ ra giới hạn predictability hữu hạn của ENSO xấp xỉ 30 tháng — "trần" lý thuyết mà bất kỳ mô hình nào (kể cả DESN, kể cả QRC tương lai) khó vượt qua xa hơn nhiều.',level=3,topic='ESN-ENSO')
+B.add('So với 1 Echo State Network (ESN) "trơn" (minimal, không physics-guided), DESN trong Zhang et al. (2026) vượt trội ra sao khi dự báo mục tiêu tháng 6?',
+    'DESN đạt lead time khả dụng 10 tháng, trong khi ESN trơn chỉ đạt 6 tháng cho cùng mục tiêu',
+    ['Cả 2 cho kết quả giống hệt nhau','ESN trơn vượt trội hơn DESN','DESN chỉ tốt hơn về tốc độ tính toán, không tốt hơn về độ chính xác'],
+    'Fig. 2e của bài báo: dự báo nhắm mục tiêu tháng 6, DESN đạt 10-month skillful lead so với chỉ 6 tháng của ESN minimal — bằng chứng cụ thể cho giá trị gia tăng của "physics-guided" so với reservoir thuần kinh nghiệm.',level=2,topic='ESN-ENSO')
+B.add('Ngoài ENSO, DESN trong Zhang et al. (2026) còn dự báo dài hạn có kỹ năng cho các mode khí hậu khác không?',
+    'Có — DESN cho kỹ năng dự báo có ý nghĩa (lead time 9-20 tháng) cho 9 mode khí hậu khác ngoài ENSO',
+    ['Không, chỉ áp dụng được cho ENSO','Có nhưng chỉ cho 1 mode khác (PDO)','Có cho tất cả mode khí hậu đã biết (trên 50 mode)'],
+    'Bài báo báo cáo DESN cho kỹ năng dự báo dài hạn có ý nghĩa cho 9 mode khí hậu khác (ngoài Niño3.4), lead time 9-20 tháng (Fig. S3) — cho thấy kiến trúc reservoir physics-guided khái quát hoá tốt.',level=2,topic='ESN-ENSO')
+B.add('Zhang et al. (2026, DESN) thuộc nhánh kiến trúc nào trong lịch sử Reservoir Computing học ở M3?',
+    'Echo State Network (ESN) — cùng gốc Jaeger (2001) với nhánh dẫn tới QRC, nhưng "deep" (nhiều lớp) và được dẫn hướng vật lý (physics-guided)',
+    ['Convolutional Neural Network (CNN) thuần','Transformer/attention thuần','Không liên quan tới Reservoir Computing'],
+    'DESN = Deep Echo State Network, vẫn thuộc họ ESN (Jaeger 2001) — cùng gốc lịch sử với lineage RNN→ESN→QRC học ở M3, mở rộng theo hướng "deep" + "physics-guided".',level=2,topic='ESN-ENSO')
+# ---- Lý thuyết sóng xích đạo & delayed oscillator (Tziperman 2001, GFD Lecture Notes L1-L2, full-text verify) ----
+B.add('Theo Tziperman (2001), thời gian sóng Kelvin xích đạo truyền ngang qua bề rộng lưu vực Thái Bình Dương (~15.000km) là khoảng bao lâu?',
+    'Khoảng 2,5 tháng',['Khoảng 2,5 ngày','Khoảng 2,5 năm','Tức thời, không có độ trễ truyền sóng'],
+    'Dựa trên tốc độ sóng Kelvin xích đạo, thời gian truyền ngang qua lưu vực Thái Bình Dương rộng 15.000km là khoảng 2,5 tháng — độ trễ truyền sóng này là 1 thành phần cơ học cốt lõi trong cơ chế "delayed oscillator" của ENSO.',level=2,topic='Wave-theory')
+B.add('Sóng Rossby bậc 1 (n=1) truyền với tốc độ bằng bao nhiêu so với sóng Kelvin, theo Tziperman (2001)?',
+    'Khoảng 1/3 tốc độ sóng Kelvin, dẫn tới thời gian truyền ngang qua lưu vực khoảng 8 tháng',
+    ['Cùng tốc độ với sóng Kelvin','Nhanh gấp 3 lần sóng Kelvin','Sóng Rossby không có hướng truyền xác định'],
+    'Sóng Rossby bậc 1 truyền chậm hơn Kelvin khoảng 3 lần, nên với cùng bề rộng lưu vực 15.000km, thời gian truyền mất khoảng 8 tháng — độ trễ Rossby dài hơn Kelvin đáng kể, là nguồn gốc độ trễ trong "delayed oscillator".',level=2,topic='Wave-theory')
+B.add('Vị trí nhiễu động/cưỡng bức ảnh hưởng thế nào tới việc kích thích sóng Kelvin so với sóng Rossby xích đạo, theo Tziperman (2001)?',
+    'Nhiễu động tập trung TẠI xích đạo thiên về kích thích Kelvin; nhiễu động có thành phần LỆCH khỏi xích đạo thiên về kích thích Rossby',
+    ['Cả 2 loại sóng luôn được kích thích như nhau bất kể vị trí nhiễu động','Chỉ sóng Rossby được kích thích tại xích đạo','Vị trí nhiễu động không ảnh hưởng gì tới loại sóng được kích thích'],
+    'Vì cấu trúc ngang của Kelvin wave có cực đại tại xích đạo còn Rossby có cấu trúc lệch khỏi xích đạo, nhiễu động định xứ tại xích đạo thiên về kích thích Kelvin, còn nhiễu động off-equator thiên về kích thích Rossby.',level=3,topic='Wave-theory')
+B.add('Trong mô hình "delayed oscillator" (Suarez & Schopf) Tziperman (2001) trình bày, nếu lấy độ trễ Rossby ~8 tháng, chu kỳ lý thuyết (16-24 tháng) so với chu kỳ ENSO quan trắc (~48 tháng) ra sao?',
+    'Chu kỳ lý thuyết NHỎ HƠN ĐÁNG KỂ so với chu kỳ quan trắc — một hạn chế đã biết của mô hình delayed-oscillator đơn giản hoá',
+    ['Chu kỳ lý thuyết khớp hoàn hảo với quan trắc','Chu kỳ lý thuyết LỚN HƠN quan trắc gấp đôi','Mô hình không dự đoán được chu kỳ nào cả'],
+    'Tziperman chỉ rõ: với delay time ~8 tháng, chu kỳ không ổn định thu được nằm trong khoảng 2-3 lần delay time (16-24 tháng), nhỏ hơn đáng kể so với chu kỳ quan trắc 48 tháng — bài học về hạn chế của mô hình lý thuyết đơn giản hoá quá mức.',level=3,topic='Wave-theory')
+B.add('"Recharge oscillator" (Jin, 1997), được Tziperman (2001) giới thiệu như cơ chế thay thế/bổ sung cho delayed oscillator, liên hệ trực tiếp thế nào với 1 bài báo khác đã học trong module này?',
+    'Là tiền thân trực tiếp của khung "Extended Recharge Oscillator" (XRO) mà Zhang et al. (2026) dùng làm cơ sở chọn input vật lý cho DESN',
+    ['Không có liên hệ gì với các bài báo khác trong module','Là phiên bản cũ hơn của chính delayed oscillator, không có gì mới','Chỉ áp dụng được cho PDO, không áp dụng được cho ENSO'],
+    'Liên kết lịch sử: Recharge Oscillator (Jin 1997) — mô hình thay thế delayed oscillator, dùng warm water volume/thermocline recharge thay vì chỉ độ trễ sóng Rossby — được MỞ RỘNG thành Extended Recharge Oscillator (XRO), nền tảng chọn 10 chỉ số khí hậu input cho DESN trong Zhang et al. (2026).',level=3,topic='Wave-theory')
+
 print('M1 added:',len(B.items))
 balance_length(B.items)
 a=audit(B.items)
@@ -137,6 +213,38 @@ parts=[
     +callout('warn','Việc còn phải làm (chưa chạy thật)','Thiết kế này mới ở mức ý tưởng/giấy — chưa code, chưa chạy benchmark, chưa so sánh với baseline LSTM/ARIMA. Đây là input cho Module 4 (ứng dụng paper #1 + mở rộng QRC).'),
     'PHẦN 4 · Liên hệ QRC','Ánh xạ kiến trúc QRC sang bài toán ENSO-EASM'),
  ]),
+ dict(title='Victoria Mode đang "vượt mặt" PDO trong khí hậu ấm lên',bullets=['Ji et al. 2024: xu hướng 1920-2021','Cơ chế CP SST→Hawaii SLP→VM','Dự phóng CESM1-LE tới 2100'],slides=[
+   sl(table(['Thống kê (Ji et al. 2024)','Giá trị','Ý nghĩa'],
+      [['Tỉ lệ RMS(VM)/RMS(PDO), 1920-2021','Vượt 1.0 từ đầu 1990s','VM nay biến động mạnh hơn PDO'],
+       ['Tương quan CP SST tăng ↔ VM tăng (CESM-LE)','R=0.58 (p<0.01)','Cơ chế vật lý: CP SST→Hawaii SLP→VM'],
+       ['Dự phóng CESM1 Large Ensemble tới 2100','24/30 thành viên (80%) tăng, mean +10.1%','Vượt ngưỡng tin cậy 95%']]),
+    'PHẦN 3bis · Victoria Mode tăng cường','Phát hiện mới: VM đã vượt PDO về cường độ biến động',
+    explain='Trong 100 năm qua, "ngôi sao" truyền thống của khí hậu Bắc Thái Bình Dương là PDO — nhưng Ji et al. (2024) cho thấy "người anh em" ít được chú ý hơn của nó, Victoria Mode, nay đã biến động MẠNH HƠN PDO, và xu hướng này được dự báo còn tăng tiếp khi Trái Đất ấm lên.'),
+   sl(callout('warn','Một regime shift khác: 2013/14 (Xiao & Ren 2022)','Phát hiện độc lập: 1 sự chuyển pha SST Bắc Thái Bình Dương dạng "móng ngựa" (horseshoe) xảy ra năm 2013/14 — KHÔNG đi kèm chuyển pha tương ứng ở SST xích đạo Trung-Đông TBD hay Aleutian Low, gợi ý nguồn gốc khác với regime shift PDO 1976/77 kinh điển.')
+    +callout('info','Vì sao đáng chú ý cho module này','Cả 2 phát hiện (VM tăng cường + regime shift 2013/14 độc lập với ENSO/Aleutian Low) cho thấy bức tranh teleconnection Bắc Thái Bình Dương phức tạp hơn khung PDO-ENSO cổ điển — đúng là bối cảnh nhiều thang thời gian/nhiều mode chồng lấp mà kiến trúc QRC multi-register hướng tới mô phỏng.'),
+    'PHẦN 3bis · Victoria Mode tăng cường','2013/14: một regime shift chưa rõ nguồn gốc'),
+ ]),
+ dict(title='Giới hạn dự báo ENSO & tiền lệ Echo State Network thật',bullets=['DESN physics-guided (Zhang 2026)','16-20 tháng lead time','Trần predictability ~30 tháng'],slides=[
+   sl(ul(['Input: 10 chỉ số khí hậu diễn giải được từ khung Extended Recharge Oscillator (XRO) — Niño3.4, warm water volume (WWV), NPMM/SPMM, IOB...',
+      'Kiến trúc: Deep Echo State Network (DESN) — nhiều lớp reservoir, cùng họ ESN (Jaeger 2001) với lineage học ở M3',
+      'Kỹ năng: ACC>0.5 tới lead time 16-20 tháng (vượt "spring predictability barrier" ~6-12 tháng kinh điển)',
+      'So với ESN trơn (không physics-guided): dự báo mục tiêu tháng 6 — DESN 10 tháng vs ESN 6 tháng']),
+    'PHẦN 3ter · Liên hệ ESN thật','DESN (Zhang et al. 2026): Echo State Network thật cho ENSO',
+    explain='Đây KHÔNG phải QRC — là Echo State Network cổ điển (phiên bản "deep"), nhưng cùng gốc lineage sẽ học ở M3. Giá trị lớn nhất: đây là bằng chứng THẬT rằng kiến trúc reservoir (không cần backprop-through-time) đã đạt kỹ năng dự báo ENSO vượt trội khi được "mớm" đúng input vật lý — đúng hướng mà thiết kế QRC cho M1/M4 muốn hướng tới.'),
+   sl(callout('bad','Trần lý thuyết: predictability horizon ~30 tháng','Phân tích error-growth trong Zhang et al. (2026) ước tính giới hạn khả năng dự báo hữu hạn của ENSO khoảng 30 tháng — đây là "trần" vật lý, không phải hạn chế của riêng 1 kiến trúc học máy.')
+    +callout('info','Ý nghĩa cho hướng QRC của dự án','Nếu DESN cổ điển đã đạt 16-20 tháng và trần lý thuyết chỉ ~30 tháng, "biên độ cải thiện" khả dĩ cho QRC là HẸP (tối đa thêm ~10-14 tháng) chứ không phải vô hạn — một kỳ vọng thực tế cần nêu rõ khi đề xuất hướng mở rộng QRC cho bài toán ENSO, tránh overclaim.'),
+    'PHẦN 3ter · Liên hệ ESN thật','Đặt kỳ vọng đúng mức: QRC không thể vượt trần vật lý'),
+ ]),
+ dict(title='Nền tảng sóng xích đạo: vì sao ENSO có chu kỳ 3-7 năm',bullets=['Kelvin vs Rossby: tốc độ & kích thích','Delayed oscillator (Suarez & Schopf)','Recharge oscillator (Jin 1997) → XRO'],slides=[
+   sl(table(['Loại sóng','Tốc độ tương đối','Thời gian truyền qua lưu vực (~15.000km)','Vị trí kích thích ưu tiên'],
+      [['Kelvin (xích đạo)','Chuẩn (1×)','~2,5 tháng','Nhiễu động TẠI xích đạo'],
+       ['Rossby bậc 1 (n=1)','~1/3 tốc độ Kelvin','~8 tháng','Nhiễu động LỆCH khỏi xích đạo']]),
+    'PHẦN 1bis · Sóng xích đạo','Kelvin & Rossby: 2 "nhịp" cơ học của ENSO (Tziperman 2001)',
+    explain='Hình dung lưu vực Thái Bình Dương như 1 sợi dây đàn: sóng Kelvin "gảy" nhanh (2,5 tháng để truyền hết chiều ngang), sóng Rossby "gảy" chậm hơn 3 lần (8 tháng) — chính sự chênh lệch tốc độ + thời gian truyền 2 chiều (đi rồi phản xạ) tạo ra ĐỘ TRỄ đặc trưng khiến ENSO dao động theo chu kỳ nhiều năm thay vì tắt dần ngay.'),
+   sl(callout('warn','Mô hình delayed oscillator đơn giản DƯỚI-ước lượng chu kỳ thật','Suarez & Schopf: lấy delay time Rossby ~8 tháng, chu kỳ lý thuyết thu được chỉ 16-24 tháng — nhỏ hơn đáng kể so với chu kỳ ENSO quan trắc thực tế ~48 tháng. Đây là hạn chế ĐÃ ĐƯỢC CHÍNH TÁC GIẢ nêu rõ, không phải điểm yếu bị bỏ sót.')
+    +callout('good','Recharge oscillator (Jin 1997) → cầu nối tới Zhang et al. (2026)','Mô hình thay thế dùng warm water volume/thermocline recharge thay vì chỉ độ trễ sóng — được MỞ RỘNG thành khung Extended Recharge Oscillator (XRO), chính là cơ sở chọn 10 chỉ số khí hậu input cho DESN đã học ở phần trên. Một đường thẳng lịch sử từ lý thuyết sóng thuần tuý (2001) tới thiết kế input cho reservoir computing thật (2026).'),
+    'PHẦN 1bis · Sóng xích đạo','Vì sao mô hình lý thuyết đơn giản "đoán sai" chu kỳ — và di sản 1997→2026'),
+ ]),
  dict(title='References',bullets=['Hình đã dùng trong module này'],slides=[
    sl(ul(['Fig. 2 — Nguyen-Le, D. & Ngo-Duc, T. (2025). "Modulation of PDO and the Victoria Mode on the ENSO–East Asian Summer Monsoon Relationship." <i>Journal of Climate</i>, 38(20), 5655–5670. DOI: 10.1175/JCLI-D-24-0626.1. Trang 5657 (trang 3 của file PDF).']),
     'PHẦN 5 · References','Nguồn hình ảnh'),
@@ -149,6 +257,6 @@ module_page('m1','01-nen-tang-enso-pdo-easm',
   subtitle='Teleconnection ENSO-gió mùa hè Đông Á, cơ sở cho thiết kế QRC mở rộng paper #1',
   source=SRC, status=f'HOÀN CHỈNH — {len(quiz)} câu quiz bám sát nội dung đã đọc full-text',
   parts=parts, quiz_items=quiz,
-  notes='<h2>Ghi chú</h2><p>Toàn bộ số liệu (tương quan, ngưỡng, định nghĩa EASMI, dataset) trích trực tiếp từ bản PDF full-text paper #1 đã verify (không suy diễn từ abstract). Phần lý thuyết nền (Bjerknes, Walker, Matsuno-Gill, WNPAAC, IPOC, WES) là kiến thức khí hậu học chuẩn (Hartmann; các review ENSO kinh điển), không trích số liệu riêng của paper #1.</p>',
+  notes='<h2>Ghi chú</h2><p>Toàn bộ số liệu (tương quan, ngưỡng, định nghĩa EASMI, dataset) trích trực tiếp từ bản PDF full-text paper #1 đã verify (không suy diễn từ abstract). Phần lý thuyết nền (Bjerknes, Walker, Matsuno-Gill, WNPAAC, IPOC, WES) là kiến thức khí hậu học chuẩn (Hartmann; các review ENSO kinh điển), không trích số liệu riêng của paper #1. Mục Victoria Mode/ESN/sóng xích đạo bổ sung trích từ 4 bài báo Q1 full-text verify khác (Ji 2024, Xiao & Ren 2022, Zhang 2026, Tziperman 2001 lecture notes) — đọc bằng cả pdftotext và render ảnh trang Fig. 1 (Ji 2024) để xác nhận số liệu khớp hình gốc.</p>',
   notebook_links=[('m1_verify_enso_easm.ipynb (verify N_eff Bretherton 1999 + công thức EASMI, đã chạy thật 0 lỗi)','../../notebooks/m1_verify_enso_easm.ipynb')])
 print('Module 1 xong.')
