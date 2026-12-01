@@ -17,10 +17,10 @@ for mid,slug,title in MODULES:
     st,desc=STATUS[mid]
     cards+=f'<a class="mod-card" href="vi/{slug}/index.html"><div class="num">{mid.upper()}</div><h3>{esc(title)}</h3><p>{esc(desc)}</p><p class="tag" data-mod-tag="{mid}">{esc(st)}</p></a>'
 
-tool_cards=''.join(f'<a class="mod-card" href="vi/{slug}/index.html"><div class="num">{icon}</div><h3>{esc(title)}</h3><p>{esc(desc)}</p></a>' for slug,title,icon,desc in [
- ('practice-bank','Ngân hàng câu hỏi tổng hợp','📝','111 câu cả 7 module, lọc theo module/chủ đề/mức độ, lưu tiến độ trình duyệt'),
- ('lab','Lab mô phỏng tương tác','🧪','4 mô phỏng chạy thật trong trình duyệt: ESN, Quantile Mapping, Toy Drifting, POD/FAR/CSI/HSS/KGE'),
- ('mock-exam','Luyện đề có đồng hồ','⏱️','2 đề 15 câu/30 phút — đề tổng hợp và đề chuyên sâu QRC/Drifting'),
+tool_cards=''.join(f'<a class="mod-card" href="{slug}/index.html"><div class="num">{icon}</div><h3>{esc(title)}</h3><p>{esc(desc)}</p></a>' for slug,title,icon,desc in [
+ ('bank','Ngân hàng câu hỏi tổng hợp','📝','103 câu cả 7 module, lọc theo module/nguồn/mức độ/chủ đề, không mất câu nào khi gom'),
+ ('lab','Lab mô phỏng tương tác','🧪','5 mô phỏng chạy thật trong trình duyệt trên dữ liệu OISST thật: hồi quy SST, ESN/QRC-lite, Quantile Mapping, toy Drifting field, POD/FAR/CSI/HSS/KGE'),
+ ('exam','Luyện đề có đồng hồ','⏱️','Đề tổng hợp 42 câu/60 phút, chấm điểm + giải thích từng câu khi nộp bài'),
  ('sources','Nguồn & Errata','📚','Toàn bộ nguồn đã dùng + trạng thái verify + nhật ký tự sửa lỗi'),
 ])
 
