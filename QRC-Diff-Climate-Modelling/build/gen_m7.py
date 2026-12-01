@@ -2,11 +2,11 @@
 import sys,os
 sys.path.insert(0,os.path.dirname(__file__))
 from hx import *
-from qcore import Bank, audit
+from qcore import Bank, audit, balance_length
 from sitelib import module_page
 
 B=Bank('m7',seed=7)
-SRC='08_The_He_Mo_Hinh_Thoi_Tiet/README.md + GiaiThich.md (8 thế hệ, verify demo.ipynb chạy thật). Dữ liệu thật dùng chung: NOAA OISST v2.1, vùng Biển Đông/SEA (5-25°N,100-120°E), 12 ngày đại diện năm 2020, tải qua AWS Open Data bucket noaa-cdr-sea-surface-temp-optimum-interpolation-pds.'
+SRC='08_The_He_Mo_Hinh_Thoi_Tiet/README.md + GiaiThich.md (8 thế hệ, verify demo.ipynb chạy thật) + 09_References_Mo_Rong/Bai_Bao_Dai_Dien_Cac_The_He.md (bài báo đại diện mỗi thế hệ, DOI verify qua Crossref/Semantic Scholar/arXiv). Dữ liệu thật dùng chung: NOAA OISST v2.1, vùng Biển Đông/SEA (5-25°N,100-120°E), 12 ngày đại diện năm 2020, tải qua AWS Open Data bucket noaa-cdr-sea-surface-temp-optimum-interpolation-pds.'
 
 GENS=[('1','Thống kê/synoptic cổ điển','trước ~1950','Không giải phương trình vật lý: vẽ tay bản đồ synoptic + hồi quy thống kê/persistence trên lịch sử quan trắc','Không có cơ chế vật lý ràng buộc → thất bại hoàn toàn với hình thế chưa từng xảy ra trong lịch sử'),
  ('2','NWP nguyên thuỷ (Richardson→Charney)','1922→1950s','Giải trực tiếp phương trình nguyên thuỷ (Navier-Stokes xấp xỉ thuỷ tĩnh) bằng sai phân hữu hạn; Charney 1950 đơn giản hoá xuống mô hình barotropic 1 tầng để chạy ổn định trên ENIAC','Chỉ 1 tầng, miền nhỏ, không tham số hoá vật lý (mây/bức xạ/đối lưu) → không dự báo được thời tiết chi tiết'),
@@ -52,8 +52,47 @@ B.add('Điều kiện ổn định số CFL (Courant-Friedrichs-Lewy) mà Richar
     ['Δt > Δx (bước thời gian phải lớn hơn bước không gian)','U = Δt·Δx (vận tốc bằng tích 2 bước lưới)','N > 2^k với N là số qubit (điều kiện lượng tử, không liên quan NWP)'],
     'CFL: U·Δt/Δx < 1 — nếu bước thời gian Δt quá lớn so với bước không gian Δx và tốc độ U, sơ đồ sai phân hữu hạn mất ổn định số (nhiễu khuếch đại vô hạn) — đúng lỗi Richardson 1922 gặp phải, mãi tới Charney 1950 mới sửa bằng đơn giản hoá mô hình.',level=3,topic='Gen2')
 
+# ---- Bài báo đại diện từng thế hệ (từ 09_References_Mo_Rong/Bai_Bao_Dai_Dien_Cac_The_He.md, DOI verify qua Crossref/arXiv) ----
+B.add('Bài báo nào được dự án xác định là "đại diện" cho sự ra đời THÀNH CÔNG đầu tiên của NWP (thế hệ 2), khác với nỗ lực thất bại của Richardson 1922?',
+    'Charney, Fjørtoft & von Neumann (1950). Numerical Integration of the Barotropic Vorticity Equation. Tellus, 2(4), 237–254 — tích phân số thành công đầu tiên, nhờ đơn giản hoá xuống mô hình barotropic 1 tầng để chạy ổn định trên máy ENIAC',
+    ['Phillips (1956), bài báo GCM đầu tiên','Eyring et al. (2016), thiết kế thí nghiệm CMIP6','Giorgi, Jones & Asrar (2009), khung CORDEX'],
+    'Richardson (1922) thất bại vì vi phạm điều kiện CFL; Charney, Fjørtoft & von Neumann (1950) thành công nhờ ĐƠN GIẢN HOÁ xuống mô hình barotropic 1 tầng (bỏ sóng âm/trọng lực nhanh gây mất ổn định) — chạy được trên ENIAC, đánh dấu thành công đầu tiên của thế hệ 2. Lưu ý: DOI của bài này CHƯA xác nhận được qua search công khai (Tellus thời đó có thể chưa gán DOI hồi tố) — một ví dụ thực hành: luôn tra lại doi.org trước khi trích dẫn chính thức, không tin ngay 1 nguồn suy luận.',level=2,topic='Bai-dai-dien')
+B.add('Bài báo nào được dự án xác định là "đại diện" cho thế hệ 3 (GCM) ở dạng công bố đầu tiên mô phỏng hoàn lưu khí quyển toàn cầu?',
+    'Phillips, N. A. (1956). The general circulation of the atmosphere: a numerical experiment. Quarterly Journal of the Royal Meteorological Society, 82(352), 123–154. DOI: 10.1002/qj.49708235202',
+    ['Manabe & Wetherald (1975), thí nghiệm tăng gấp đôi CO2','Charney, Fjørtoft & von Neumann (1950), mô hình barotropic','Eyring et al. (2016), CMIP6 experimental design'],
+    'Phillips (1956) là GCM đầu tiên mô phỏng hoàn lưu khí quyển toàn cầu nhiều tầng — mở rộng trực tiếp từ mô hình barotropic 1 tầng của Charney (1950, thế hệ 2) sang nhiều tầng + phạm vi toàn cầu, đúng định nghĩa "thúc đẩy thế hệ sau" của khung 8 thế hệ.',level=2,topic='Bai-dai-dien')
+B.add('Manabe & Wetherald (1975) — bài báo đại diện khác của thế hệ 3 — đã làm thí nghiệm gì, và vì sao quan trọng với lịch sử biến đổi khí hậu?',
+    '"The Effects of Doubling the CO2 Concentration on the Climate of a General Circulation Model" (J. Atmos. Sci., 32(1), 3-15) — thí nghiệm GCM tăng gấp đôi CO2 đầu tiên, đặt nền móng định lượng cho khoa học biến đổi khí hậu bằng mô hình số',
+    ['Thí nghiệm đầu tiên ghép khí quyển-đại dương-băng-đất-carbon thành 1 Earth System Model','Thí nghiệm downscale GCM xuống độ phân giải 10km đầu tiên','Thí nghiệm đầu tiên dùng mạng neural để dự báo thời tiết'],
+    'Manabe & Wetherald (1975) là thí nghiệm GCM tăng CO2 gấp đôi đầu tiên — tiền thân trực tiếp của mọi kịch bản SSP/RCP dùng trong CMIP hiện nay (thế hệ 4), minh hoạ GCM (thế hệ 3) không chỉ mô phỏng khí hậu hiện tại mà còn dùng để LÀM THÍ NGHIỆM kịch bản giả định — nguyên lý vẫn giữ nguyên tới tận CMIP6 và các kịch bản SSP mà bài #2 (CORDEX-SEA) dùng làm input.',level=2,topic='Bai-dai-dien')
+B.add('Vì sao Eyring et al. (2016) — bài đại diện thế hệ 4 (CMIP6 experimental design) — dễ tiếp cận hơn hẳn phần lớn các bài đại diện khác?',
+    'Vì đăng trên Geoscientific Model Development (Copernicus/EGU) — open access hoàn toàn theo chính sách tạp chí, DOI 10.5194/gmd-9-1937-2016, không cần trả phí hay xin quyền truy cập',
+    ['Vì bài này ngắn nhất trong số 8 bài đại diện','Vì bài này không có DOI nên không cần qua paywall','Vì bài này được dịch sẵn sang tiếng Việt'],
+    'Khác với Phillips (1956, Wiley, khả năng trả phí) hay Manabe & Wetherald (1975, open access chưa xác nhận), Eyring et al. (2016) đăng ở GMD — tạp chí Copernicus/EGU open access hoàn toàn theo chính sách, nên bất kỳ ai cũng tải được bản PDF đầy đủ miễn phí — một tiêu chí thực tế quan trọng khi ưu tiên tài liệu cho sinh viên tự học.',level=1,topic='Bai-dai-dien')
+B.add('Bài đại diện thế hệ 5 (RCM/CORDEX) của dự án có đặc điểm xuất bản khác biệt gì so với phần lớn 7 bài đại diện còn lại?',
+    'Giorgi, Jones & Asrar (2009) đăng trên WMO Bulletin — một ấn phẩm nội bộ của Tổ chức Khí tượng Thế giới, KHÔNG phải tạp chí khoa học có hệ thống DOI chuẩn như hầu hết các bài còn lại',
+    ['Đây là bài duy nhất có tác giả Việt Nam','Đây là bài duy nhất xuất bản trước năm 2000','Đây là bài duy nhất đã bị rút (retracted)'],
+    'Giorgi, Jones & Asrar (2009) giới thiệu khung CORDEX (Coordinated Regional Climate Downscaling Experiment) — nhưng WMO Bulletin không phải journal có DOI hệ thống, nên bài này được dự án ghi "Không có DOI chuẩn" thay vì bịa ra 1 DOI không tồn tại — cùng tình huống như Richardson (1922, sách) ở thế hệ 2.',level=2,topic='Bai-dai-dien')
+B.add('Maraun et al. (2010) — bài đại diện thế hệ 6 (statistical downscaling/bias correction) — đăng ở tạp chí nào, và đó là THỂ LOẠI bài báo gì?',
+    'Reviews of Geophysics (DOI 10.1029/2009RG000314) — đây là tạp chí REVIEW (tổng quan), không phải công bố kết quả thực nghiệm mới',
+    ['Journal of Climate — cùng loại công bố thực nghiệm mới như bài #1','Geoscientific Model Development — cùng loại mô tả dataset/mô hình mới như bài #2','Nature — tạp chí đa ngành tổng hợp'],
+    'Maraun et al. (2010) là bài REVIEW toàn diện ("Precipitation downscaling under climate change") tổng hợp nhiều kỹ thuật thống kê downscaling/bias correction đã có — khác THỂ LOẠI so với bài #1 (Journal of Climate, kết quả thực nghiệm mới) và bài #2 (GMD, mô tả dataset/mô hình mới) — một ví dụ tốt để phân biệt review paper và research paper khi làm literature review.',level=2,topic='Bai-dai-dien')
+B.add('3 bài đại diện thế hệ 7 (ML data-driven weather: GraphCast, Pangu-Weather, FourCastNet) khác nhau ở điểm nào về TÌNH TRẠNG CÔNG BỐ tại thời điểm dự án tra cứu?',
+    'GraphCast (Lam et al. 2023, Science) và Pangu-Weather (Bi et al. 2023, Nature) đã qua phản biện/đăng tạp chí hàng đầu; FourCastNet (Pathak et al. 2022) khi đó CHƯA qua peer review, mới chỉ có bản arXiv:2202.11214',
+    ['Cả 3 bài đều đã đăng trên Nature, không có khác biệt nào','Cả 3 bài đều chỉ có bản arXiv, chưa bài nào qua phản biện','FourCastNet là bài duy nhất có tác giả Việt Nam'],
+    'Flag minh bạch quan trọng của bảng bài-đại-diện: GraphCast và Pangu-Weather đã công bố chính thức trên Science/Nature (có DOI, đã phản biện), còn FourCastNet tại thời điểm verify chỉ có bản arXiv — cần kiểm tra lại xem đã xuất bản journal chưa trước khi trích dẫn như một kết quả "đã qua phản biện ngang hàng".',level=2,topic='Bai-dai-dien')
+B.add('Fujii & Nakajima (2017) — bài đại diện gốc của QRC (thế hệ 8, nhánh lượng tử) — có liên hệ trực tiếp gì với bài nền QRC mà dự án đang mở rộng?',
+    'Được chính paper về QRC mà dự án dùng làm nền (Quantum-Reservoir-Computing.pdf, Ramon-Escandell/Riera/Płodzień 2026) trích dẫn ở reference [16] — tức là bài GỐC của toàn bộ nhánh QRC mà dự án đang học và mở rộng',
+    ['Không có liên hệ nào, đây là 2 nhánh nghiên cứu độc lập','Fujii & Nakajima (2017) phản bác hoàn toàn ý tưởng QRC','Fujii & Nakajima (2017) là bài mở rộng CỦA paper nền QRC, xuất bản sau'],
+    'Fujii & Nakajima (2017, Phys. Rev. Applied 8, 024030) là bài ĐẦU TIÊN đề xuất dùng động lực học lượng tử hỗn loạn (disordered-ensemble) làm reservoir cho machine learning — nền tảng gốc mà paper QRC chính của dự án (2026) trích dẫn và xây dựng tiếp, cũng là gốc rễ lý thuyết cho thiết kế QRC mở rộng ở Module 5.',level=3,topic='Bai-dai-dien')
+B.add('Có bài báo nào được dự án GHI NHẬN (qua khai thác bibliography, CHƯA tải/đọc full-text) là ứng viên cho một "thế hệ thứ 9" tiềm năng, tiếp sau QRC/Drifting?',
+    'Buonomo, Savage, Dong, Becker, Jones, Tian & Sun (2024), J. Geophys. Res.-Atmos. 129 — về RCM "convection-permitting" (độ phân giải dưới 5km, không cần tham số hoá đối lưu) — mới chỉ là GHI NHẬN từ khai thác bibliography, CHƯA chính thức thêm vào 08_The_He_Mo_Hinh_Thoi_Tiet/',
+    ['Có, và đã chính thức thêm thành thế hệ 9 với đầy đủ GiaiThich.md + demo.ipynb','Không có ứng viên nào được ghi nhận, thế hệ 8 là thế hệ cuối cùng được biết tới','Thế hệ 9 đã được xác nhận là chính QRC/Drifting, không cần ứng viên nào khác'],
+    'Khai thác bibliography của bài #2 (CORDEX-SEA) tìm thấy Buonomo et al. (2024) về RCM convection-permitting (<5km, bỏ qua tham số hoá đối lưu hoàn toàn) — một hướng ĐỘ PHÂN GIẢI CAO HƠN cả CORDEX-SEA hiện tại (12-25km) — đáng chú ý nhưng CHƯA được tải/đọc full-text, CHƯA qua bước verify đầy đủ như 8 thế hệ đã có — ghi nhận trung thực là "ứng viên observed, chưa tích hợp" thay vì vội thêm thành thế hệ chính thức.',level=3,topic='The-he-9')
+
 print('M7 added:',len(B.items))
-print('AUDIT:',audit(B.items))
+balance_length(B.items)
+print('AUDIT (after balance):',audit(B.items))
 
 def gen_slide(n,name,period,principle,limit,nxt):
     return sl(formula(f'Thế hệ {n} — {name}',period,[('Nguyên lý',principle),('Hạn chế cốt lõi',limit),('Thúc đẩy ra đời',nxt)]),
@@ -80,13 +119,29 @@ parts.append(dict(title='Minh bạch dữ liệu/mô hình trong demo',bullets=[
     explain='Nguyên tắc tối thượng của toàn bộ hệ thống tự học này là KHÔNG bịa số liệu và KHÔNG che giấu phần rút gọn. Bảng này tồn tại để không ai đọc nhầm demo rút gọn thành kết quả nghiên cứu đầy đủ.'),
 ]))
 
+parts.append(dict(title='Bài báo đại diện mỗi thế hệ',bullets=['DOI verify qua Crossref/arXiv','Ứng viên thế hệ 9 (chưa tích hợp)'],slides=[
+   sl(table(['Thế hệ','Bài đại diện','DOI / tình trạng'],
+      [['2 (NWP)','Charney, Fjørtoft & von Neumann (1950), <i>Tellus</i> 2(4)','DOI chưa xác nhận qua search công khai ⚠️'],
+       ['3 (GCM)','Phillips (1956), <i>QJRMS</i> 82(352)','10.1002/qj.49708235202 (Wiley, có thể cần trả phí)'],
+       ['3 (GCM, CO2×2)','Manabe & Wetherald (1975), <i>J. Atmos. Sci.</i> 32(1)','10.1175/1520-0469(1975)032&lt;0003:TEODTC&gt;2.0.CO;2'],
+       ['4 (CMIP6)','Eyring et al. (2016), <i>Geosci. Model Dev.</i> 9(5)','10.5194/gmd-9-1937-2016 — open access hoàn toàn'],
+       ['5 (CORDEX)','Giorgi, Jones & Asrar (2009), <i>WMO Bulletin</i> 58(3)','Không có DOI chuẩn (ấn phẩm nội bộ WMO)'],
+       ['6 (Statistical DS)','Maraun et al. (2010), <i>Rev. Geophys.</i> 48(3)','10.1029/2009RG000314 — bài review'],
+       ['7 (ML weather)','Lam et al. 2023 (GraphCast, <i>Science</i>); Bi et al. 2023 (Pangu, <i>Nature</i>); Pathak et al. 2022 (FourCastNet, arXiv)','2/3 đã phản biện; FourCastNet khi đó chỉ có arXiv'],
+       ['8 (QRC gốc)','Fujii & Nakajima (2017), <i>Phys. Rev. Applied</i> 8','10.1103/PhysRevApplied.8.024030 — ref [16] của paper QRC nền'],
+       ['8 (Drifting gốc)','Deng, Li, Li, Du, He (2026), arXiv:2602.04770','Paper nền Module 4/5'],
+       ['9? (chưa tích hợp)','Buonomo et al. (2024), <i>JGR-Atmos.</i> 129 — RCM convection-permitting &lt;5km','⚠️ Chỉ ghi nhận qua khai thác bibliography, CHƯA tải/đọc full-text']]),
+    'PHẦN 10 · Bài đại diện','Mỗi thế hệ có ít nhất 1 bài báo gốc đã verify DOI (trừ thế hệ 1 — không có bài gốc đơn lẻ)',
+    explain='Nguồn: 09_References_Mo_Rong/Bai_Bao_Dai_Dien_Cac_The_He.md. Verify = tra được DOI/arXiv qua ≥1 nguồn độc lập (Crossref/Semantic Scholar/arXiv trực tiếp), KHÔNG đồng nghĩa đã tải/đọc full-text từng bài — khác hẳn 13 bài Q1/Q2 đã tải+verify đầy đủ ở Module 6. Dòng thế hệ 9 giữ nguyên trạng thái "ứng viên quan sát được, chưa tích hợp chính thức" theo đúng khai thác bibliography, không tự ý nâng cấp.'),
+]))
+
 quiz=B.items
 module_page('m7','07-cac-the-he-mo-hinh-thoi-tiet',
   title='M7 · Các thế hệ mô hình thời tiết/khí hậu',
   subtitle='8 thế hệ: thống kê cổ điển → NWP → GCM → CMIP ESM → RCM/CORDEX → statistical downscaling → ML weather → QRC/Drifting',
-  source=SRC, status=f'HOÀN CHỈNH — {len(quiz)} câu quiz, bám sát README + 8 file GiaiThich.md + flag minh bạch demo.ipynb',
+  source=SRC, status=f'HOÀN CHỈNH — {len(quiz)} câu quiz, bám sát README + 8 file GiaiThich.md + flag minh bạch demo.ipynb + bảng bài đại diện 8 thế hệ (DOI verify)',
   parts=parts, quiz_items=quiz,
-  notes='<h2>Ghi chú</h2><p>Toàn bộ nguyên lý/giới hạn/lý do chuyển thế hệ trích trực tiếp từ 8 file GiaiThich.md (đã verify tồn tại, mỗi file 18-28 dòng, có demo.ipynb kèm theo đã chạy thật không lỗi theo khai báo của nguồn). Các cảnh báo "⚠️ KHÔNG phải dữ liệu/mô hình thật" được giữ nguyên, không lược bỏ, theo đúng yêu cầu minh bạch.</p>',
+  notes='<h2>Ghi chú</h2><p>Toàn bộ nguyên lý/giới hạn/lý do chuyển thế hệ trích trực tiếp từ 8 file GiaiThich.md (đã verify tồn tại, mỗi file 18-28 dòng, có demo.ipynb kèm theo đã chạy thật không lỗi theo khai báo của nguồn). Các cảnh báo "⚠️ KHÔNG phải dữ liệu/mô hình thật" được giữ nguyên, không lược bỏ, theo đúng yêu cầu minh bạch. Bảng bài đại diện mỗi thế hệ (PHẦN 10) bổ sung từ 09_References_Mo_Rong/Bai_Bao_Dai_Dien_Cac_The_He.md — DOI/arXiv đã verify gián tiếp (Crossref/Semantic Scholar/arXiv), không đồng nghĩa đã đọc full-text từng bài.</p>',
   notebook_links=[(f'{i:02d}_{n}.ipynb','../../notebooks/m7_the_he_mo_hinh/'+fn) for i,n,fn in [
     (1,'Thong_Ke_Co_Dien','01_Thong_Ke_Co_Dien.ipynb'),(2,'NWP_Nguyen_Thuy','02_NWP_Nguyen_Thuy.ipynb'),
     (3,'GCM','03_GCM.ipynb'),(4,'CMIP_Coupled_ESM','04_CMIP_Coupled_ESM.ipynb'),

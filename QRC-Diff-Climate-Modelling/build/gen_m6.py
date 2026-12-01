@@ -59,6 +59,36 @@ B.add('CMIP6-VN cung cấp bao nhiêu biến khí hậu đầu ra, và đó là 
     '4 biến: pr (mưa ngày), tas (nhiệt độ trung bình ngày), tasmax (nhiệt độ cao nhất ngày), tasmin (nhiệt độ thấp nhất ngày)',['Chỉ 1 biến duy nhất: lượng mưa','7 biến, mỗi biến ứng với 1 trong 7 vùng khí hậu','2 biến: áp suất và độ ẩm, không có nhiệt độ hay mưa'],
     'Theo bài gốc, CMIP6-VN downscale 4 biến hàng ngày: pr, tas, tasmax, tasmin, cho cả giai đoạn lịch sử (1980-2014) và tương lai (2015-2099) — đủ để tính các chỉ số cực đoan như TXx, TX90p, TN10p đã thấy ở Figure 2 (tran_anh-218.png).',level=1,topic='CMIP6-VN')
 
+# ---- Đào sâu từng bài đã tải trong 2 nhóm literature review (ENSO/VM + Generative/Diffusion) ----
+B.add('Innocenti et al. (2023), "Potential and limitations of quantum extreme learning machines" (arXiv:2210.00780) — phát hiện lý thuyết nào về bản chất "phi tuyến" của QELM khác biệt căn bản với ELM/reservoir cổ điển?',
+    'Khác với ELM cổ điển (reservoir là 1 phép biến đổi PHI TUYẾN nội tại), xác suất đo được của 1 QELM luôn TUYẾN TÍNH theo ma trận mật độ đầu vào (qua phép đo POVM) — bản thân "reservoir lượng tử" luôn có thể mô hình hoá như 1 phép đo tuyến tính duy nhất',
+    ['QELM luôn phi tuyến mạnh hơn hẳn ELM cổ điển, không có ngoại lệ','QELM và ELM cổ điển có chính xác cùng 1 cơ chế toán học, không khác biệt gì','QELM không thể dùng để xử lý bất kỳ dữ liệu lượng tử nào'],
+    'Phát hiện LÝ THUYẾT quan trọng (không phải số liệu thực nghiệm): bài chứng minh huấn luyện QELM tương đương hồi quy TUYẾN TÍNH trên xác suất đo (POVM) — khác căn bản so với ELM cổ điển nơi reservoir vốn PHI TUYẾN. Hiểu đúng điểm này quan trọng khi so sánh công bằng QELM/QRC với ESN cổ điển (yêu cầu baseline bắt buộc đã nêu ở Module 5).',level=3,topic='Nhom-QRC-deep')
+B.add('Ji et al. (2024), "Enhanced North Pacific Victoria mode in a warming climate" (npj Clim. Atmos. Sci.) — phát hiện chính về biến thiên dài hạn của Victoria Mode (VM) là gì?',
+    'Biến thiên tần số thấp của VM (chu kỳ >8 năm) đã TĂNG MẠNH qua 1 thế kỷ, và nay VƯỢT QUA biến thiên của chính PDO trong các thập kỷ gần đây',
+    ['VM đã hoàn toàn biến mất trong khí hậu hiện tại, không còn quan sát được','VM và PDO luôn có biến thiên bằng nhau tuyệt đối ở mọi thời điểm lịch sử','Bài báo kết luận VM không liên quan gì tới sự nóng lên toàn cầu'],
+    'Phát hiện cốt lõi: VM (SST pattern thứ 2 ở Bắc Thái Bình Dương, ít được chú ý hơn PDO) nay có biến thiên tần số thấp VƯỢT QUA PDO — quy cho biến thiên khí quyển khuếch đại ở vùng Hawaii, bắt nguồn từ SST Thái Bình Dương Trung tâm nhiệt đới (CP) tăng cường; ấm lên toàn cầu có thể làm biến thiên VM tăng thêm nữa — củng cố lý do paper #1 (M1) coi VM là kênh input NGANG HÀNG với PDO, không phải phụ.',level=2,topic='Nhom-ENSO-deep')
+B.add('Xiao & Ren (2023, Frontiers in Earth Science), "A regime shift in North Pacific annual mean SST in 2013/14" — phát hiện nào cho thấy VM là MỘT MODE THỰC SỰ ĐỘC LẬP, không chỉ là biến thể phụ của PDO?',
+    'Regime shift SST năm 2013/14 (dạng móng ngựa, gợi ý đảo pha VM) được phát hiện KHÔNG đi kèm bất kỳ regime shift nào ở SST Thái Bình Dương Xích đạo-Đông hay cường độ/vị trí Aleutian Low — tức VM có thể dịch chuyển pha ĐỘC LẬP với PDO/IPO',
+    ['Regime shift 2013/14 luôn xảy ra ĐỒNG THỜI với mọi shift của PDO, không thể tách rời','Bài báo kết luận VM và PDO là cùng 1 hiện tượng duy nhất, chỉ đặt 2 tên khác nhau','Không có regime shift nào được phát hiện trong bài báo này'],
+    'Bằng chứng THỰC NGHIỆM cho việc tách VM khỏi PDO: nếu VM chỉ là "phần phụ" của PDO, 2 mode phải luôn dịch chuyển đồng thời — nhưng Xiao & Ren (2023) tìm thấy 1 regime shift SST 2013/14 rõ ràng (ảnh hưởng cả nhiệt độ mặt đất, lượng mưa gió mùa) mà KHÔNG kèm shift tương ứng ở PDO/IPO — củng cố trực tiếp quyết định của paper #1 dùng VM như 1 kênh/chỉ số ĐỘC LẬP, không gộp chung với PDO.',level=3,topic='Nhom-ENSO-deep')
+B.add('Wetherell (2026), "Flow Matching for Convective-Scale Precipitation Downscaling" (arXiv:2606.00281) — so sánh trực tiếp Flow Matching với CPMGEM (diffusion) cho downscaling mưa 8km→2km vùng Singapore, kết quả chính là gì?',
+    'Flow matching đạt kỹ năng KHÔNG GIAN tốt hơn ở MỌI ngưỡng mưa/tỉ lệ lân cận (fraction skill score cao hơn, cấu trúc SAL chặt hơn) — nhưng lại ĐÁNH GIÁ THẤP đuôi phân phối mưa cực lớn, gây dry bias trong khí hậu trung bình',
+    ['Flow matching thua kém diffusion ở mọi mặt, không có ưu điểm nào','Flow matching và diffusion cho kết quả giống hệt nhau ở mọi chỉ số','Flow matching chỉ hoạt động được với dữ liệu nhiệt độ, không áp dụng được mưa'],
+    'Bằng chứng THỰC NGHIỆM trực tiếp cho đúng loại đánh đổi Module 5 đã cảnh báo (bài học IDW làm mượt cực đoan, HSS≈random cho sự kiện cực đoan trong luận văn Hoang): flow matching (cùng họ lý thuyết với Drifting Model) giỏi cấu trúc không gian NHƯNG có xu hướng đánh giá thấp mưa cực đoan — cảnh báo thực tế khi mở rộng Drifting cho CORDEX-SEA, không chỉ là rủi ro lý thuyết.',level=3,topic='Nhom-Generative-deep')
+B.add('CPMGEM (Addison et al., JAMES) — vai trò của mô hình emulator diffusion này đối với bộ dữ liệu UKCP Local độ phân giải km của Met Office là gì?',
+    'BỔ SUNG (complement), KHÔNG THAY THẾ — CPMGEM cho phép lấy mẫu mưa ngày thực tế, rẻ hơn về tính toán, để mở rộng/lấp khoảng trống của UKCP Local, chứ không nhằm thay thế hoàn toàn mô hình khí hậu vùng km-scale gốc',
+    ['CPMGEM thay thế hoàn toàn RCM, UKCP Local bị ngừng phát triển','CPMGEM chỉ dùng để trực quan hoá, không tạo ra dữ liệu mưa nào','CPMGEM yêu cầu chạy lại RCM UK mỗi lần cần 1 mẫu mới, không nhanh hơn'],
+    'Đúng tinh thần "lợi ích chi phí tính toán" đã nêu cho Drifting ở Phần 3 (M5): CPMGEM không thay thế RCM UK km-scale đắt đỏ, mà bổ sung khả năng sinh mẫu mưa ngày rẻ hơn, điều kiện trên biến khí hậu thô — cùng triết lý "huấn luyện 1 lần, sinh mẫu nhiều lần rẻ" mà thiết kế Drifting-CORDEX ở M5 hướng tới.',level=2,topic='Nhom-Generative-deep')
+B.add('Shidqi et al. (2023, KAIST/IBS/PNU), conditional DDPM cho downscaling mưa vùng (đánh giá trên dữ liệu mô phỏng CESM) — vì sao nhóm tác giả nhấn mạnh mô hình học sâu cho downscaling "có thể không tối ưu" ở hệ số phóng đại CAO (4x, 8x)?',
+    'Vì mô hình học sâu downscaling nói chung có khả năng hạn chế trong việc nắm bắt chi tiết tinh vi cần thiết để sinh dữ liệu độ phân giải cao khi hệ số phóng đại lớn — và dữ liệu khí hậu có đặc tính thống kê khác hẳn ảnh tự nhiên, cần cách tiếp cận riêng',
+    ['Vì hệ số phóng đại không ảnh hưởng gì tới chất lượng mô hình downscaling','Vì mô hình học sâu chỉ hoạt động được với hệ số phóng đại đúng bằng 2x','Vì CESM không cung cấp đủ dữ liệu ở bất kỳ hệ số phóng đại nào'],
+    'Bài báo (đánh giá trên dữ liệu MÔ PHỎNG CESM v1.2.2, không phải quan trắc thật — thí nghiệm model-to-model có kiểm soát) nêu hạn chế chung của deep learning downscaling ở hệ số phóng đại cao — liên quan trực tiếp bài #2/Drifting (M5): bài #2 downscale từ ~100-200km GCM xuống 12-25km RCM (hệ số ~5-15x), nên hạn chế "khó nắm chi tiết tinh vi ở hệ số cao" này là rủi ro cần lưu ý khi Drifting học ánh xạ tương tự.',level=2,topic='Nhom-Generative-deep')
+B.add('Schmidt et al. (Tübingen, npj Clim. Atmos. Sci.) — đóng góp mới của khung score-based diffusion này so với phương pháp statistical downscaling trước đó là gì?',
+    'Tạo ra động lực thời tiết CÓ TÍNH KẾT HỢP KHÔNG GIAN-THỜI GIAN (spatio-temporally coherent) qua NHIỀU biến cùng lúc trên khoảng thời gian dài — khác phương pháp trước chỉ suy luận hiện tượng quy mô nhỏ như các mảnh không gian TÁCH RỜI theo thời gian',
+    ['Đóng góp chính là tốc độ tính toán nhanh hơn 1000 lần, không liên quan tính kết hợp dữ liệu','Đóng góp chính là độ phân giải không gian cao nhất từng đạt được, không liên quan thời gian','Đóng góp chính là loại bỏ hoàn toàn nhu cầu dữ liệu tái phân tích để huấn luyện'],
+    'Nhiều phương pháp thống kê downscaling cũ xử lý từng mảnh không gian ĐỘC LẬP theo thời gian (temporally decoupled) — mất tính liên tục vật lý thực. Khung của Schmidt et al. huấn luyện trên dữ liệu tái phân tích độ phân giải cao để giữ TÍNH KẾT HỢP không gian-thời gian qua nhiều biến — đúng yêu cầu vật lý mà bài #2/Drifting (M5) cũng cần khi sinh trường nhiều biến (nhiệt độ, mưa) đồng thời, không chỉ từng biến riêng lẻ.',level=3,topic='Nhom-Generative-deep')
+
 print('M6 added:',len(B.items))
 balance_length(B.items)
 print('AUDIT (after balance):',audit(B.items))
@@ -80,6 +110,16 @@ parts=[
        '<b>Kornjača, Hu et al. (2024)</b>, QuEra, arXiv:2407.02553 — Quantum reservoir learning trên MÁY TÍNH LƯỢNG TỬ ANALOG THẬT (neutral-atom, 108 qubit) — bằng chứng khả thi phần cứng, không chỉ mô phỏng.',
        '<b>Debeire et al. (2026)</b>, arXiv:2604.03459 — Physics-Constrained Adaptive Flow Matching: thêm ràng buộc bảo toàn vật lý vào flow matching cho downscaling — hướng rất gần với ý tưởng "Drifting có ràng buộc vật lý" ở Module 5.']),
     'PHẦN 2 · Bài nổi bật','3 bài có liên hệ trực tiếp nhất tới thiết kế mở rộng của dự án'),
+   sl(table(['Nhóm','Bài đã tải (đọc sâu hơn bài nổi bật)','Phát hiện chính'],
+      [['1. ENSO/VM','Ji et al. (2024), npj Clim. Atmos. Sci.','Biến thiên VM (>8 năm) nay VƯỢT QUA PDO — thay đổi đáng kể trong khí hậu ấm lên'],
+       ['1. ENSO/VM','Xiao & Ren (2023), Front. Earth Sci.','Regime shift SST 2013/14 KHÔNG kèm shift PDO/IPO — VM là mode độc lập thật'],
+       ['3. QRC/QELM','Innocenti et al. (2023), arXiv:2210.00780','QELM luôn mô hình hoá được như phép đo TUYẾN TÍNH (POVM) — khác ELM cổ điển (phi tuyến)'],
+       ['4. Generative','Wetherell (2026), arXiv:2606.00281','Flow matching > diffusion về cấu trúc không gian, nhưng dry bias ở mưa cực lớn'],
+       ['4. Generative','Addison et al. (CPMGEM), JAMES','Emulator BỔ SUNG (không thay thế) RCM km-scale — cùng triết lý chi phí như Drifting'],
+       ['4. Generative','Shidqi et al. (2023), KAIST/IBS','DL downscaling có hạn chế ở hệ số phóng đại CAO (4x, 8x) — cảnh báo cho bài #2 (~5-15x)'],
+       ['4. Generative','Schmidt et al., npj Clim. Atmos. Sci.','Đóng góp cốt lõi: coherence KHÔNG GIAN-THỜI GIAN qua nhiều biến, không chỉ tốc độ']]),
+    'PHẦN 2 · Bài nổi bật','7 bài khác trong 13 bài đã tải — đọc sâu hơn ngoài phần "bài nổi bật nhất" ở trên',
+    explain='3 bài ở bảng trên (Zhang/Kornjača/Debeire) được chọn vì liên hệ TRỰC TIẾP nhất tới thiết kế M5; 7 bài này cũng đã tải+verify đầy đủ nhưng liên hệ gián tiếp hơn — vẫn đáng đọc kỹ vì mỗi bài có 1 phát hiện cụ thể hữu ích (không chỉ liệt kê tên cho đủ số lượng).'),
  ]),
  dict(title='5 textbook/tài liệu nền tảng',bullets=['Hartmann','Ding 1994','Hayhoe 2021','Page 2022 (slide, không phải sách)'],slides=[
    sl(table(['Tài liệu','Loại','Vai trò trong hệ thống'],
