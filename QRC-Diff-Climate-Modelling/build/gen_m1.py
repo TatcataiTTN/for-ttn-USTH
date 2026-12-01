@@ -74,6 +74,9 @@ B.add('Trong bối cảnh dự án này, vì sao chuỗi PDO/ENSO/EASMI 165 năm
 B.add('"Composite analysis" theo 4 tổ hợp pha PDO×VM trong paper #1 có thể gợi ý cấu trúc nào khi thiết kế reservoir QRC cho chuỗi ENSO-EASM?',
     'Có thể dùng cấu trúc "explicit register" mã hoá pha PDO/VM hiện tại (ngắn hạn, hay thay đổi) và "quantum memory register" lưu lịch sử ENSO dài hạn hơn — tương tự phân chia explicit/memory register trong paper QRC spin-chain',['Không có liên hệ nào giữa 2 bài báo','Phải bỏ hoàn toàn thông tin PDO/VM khi đưa vào QRC','Chỉ dùng được nếu chuyển toàn bộ dữ liệu sang ảnh vệ tinh'],
     'Đây là ý tưởng thiết kế mở rộng (ghi trong NOTE_hieu_va_mo_rong_QRC.md): vì paper #1 đã chứng minh quan hệ ENSO-EASM bị điều biến bởi pha PDO/VM (thang thời gian khác nhau), kiến trúc QRC có explicit register (ngắn hạn) + quantum memory register (dài hạn, không reset) của paper QRC là một ẩn dụ tự nhiên để mã hoá đúng cấu trúc đa thang thời gian này.',level=3,topic='Lien-he-QRC')
+B.add('Nghiên cứu "Two Centuries of Regional Climate Extremes" (iVCEES 2025, Tam Nguyen Ngoc-Minh, Thang Luong, Thanh Ngo-Duc) dùng dataset nào của paper #1 làm boundary forcing cho mô hình WRF?',
+    '20CRv3 — chính dataset tái phân tích dùng trong paper #1',['ERA5, không liên quan 20CRv3','Dữ liệu trạm quan trắc Việt Nam duy nhất','CMIP6 thô, chưa qua downscale'],
+    'Nghiên cứu này dùng 20CRv3 (đúng dataset 165 năm của paper #1 trong module này) làm điều kiện biên cho WRF, chạy liên tục 200 năm ở 25km toàn SEA — một cầu nối trực tiếp giữa cách tiếp cận của paper #1 (phân tích 20CRv3 thô) và kỹ thuật dynamical downscaling của paper #2 (M5).',level=2,topic='Lien-he-hoi-nghi')
 
 print('M1 added:',len(B.items))
 balance_length(B.items)
@@ -113,6 +116,10 @@ parts=[
     explain='Đây là danh sách những gì cần nếu muốn tự tái tạo lại composite analysis của bài báo bằng Python, bước đầu tiên của lộ trình phát triển QRC.'),
    sl(diag('../../figures/m1_m5_enso/fig2_composite_pdo_vm.png','Fig. 2, Nguyen-Le & Ngo-Duc 2025, J. Climate','4 tổ hợp pha PDO×VM: pPDO_pVM, pPDO_nVM, nPDO_pVM, nPDO_nVM — hồi quy SSTA/gió MAM(0) theo Niño-3.4 NDJ(−1/0)'),
     'PHẦN 3 · Kết quả chính','Bản đồ gốc: phản hồi SST/gió theo 4 tổ hợp pha PDO×VM'),
+   sl(callout('info','Cầu nối mới: "Two Centuries of Regional Climate Extremes" (iVCEES 2025)','Tam Nguyen Ngoc-Minh, Thang M. Luong (KAUST), Thanh Ngo-Duc* — dùng CHÍNH 20CRv3 (dataset của paper #1 này) làm boundary forcing cho WRF, chạy liên tục 200 năm ở 25km toàn Đông Nam Á + nested 4km convection-permitting cho sự kiện cực đoan (bão). Mục tiêu: tái tạo lịch sử bão SEA chính xác hơn 20CRv3 thô.')
+    +callout('warn','Vì sao đáng chú ý cho hướng QRC','Nếu bộ 200 năm/25km này công khai, có thể dùng làm chuỗi huấn luyện DÀI HƠN cho QRC thay vì chỉ 165 năm 20CRv3 gốc. ⚠️ CHƯA xác nhận bộ dữ liệu này công khai hay chỉ nội bộ nhóm — cần hỏi tác giả. Đây cũng là cầu nối trực tiếp giữa M1 (ENSO-EASM, 20CRv3) và M5 (dynamical downscaling, kiểu bài #2) — cùng 1 nhóm REMOSAT áp kỹ thuật bài #2 lên chính dữ liệu bài #1.'),
+    'PHẦN 3 · Kết quả chính','Phát triển mới từ nhóm nghiên cứu: nối dài 20CRv3 bằng WRF 200 năm',
+    explain='Abstract hội nghị (iVCEES 2025, ICISE Quy Nhơn) — KHÔNG phải journal, không gán quartile. Verify: đã đọc full-text abstract, xác nhận trang này không có hình/bảng kèm theo (chỉ 1 trang text).'),
  ]),
  dict(title='Vì sao chuỗi ENSO-EASM hợp với QRC',bullets=['Time-series chaotic vs spatial','Explicit vs memory register','Hướng mở rộng cụ thể'],slides=[
    sl(table(['Dạng bài toán','Ví dụ','Method quantum phù hợp'],

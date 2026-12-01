@@ -55,6 +55,15 @@ B.add('Việc cần làm "trước khi code" được NOTE liệt kê cho hướ
     'Trích xuất bộ 62 (hoặc 15 đã qua benchmark) mô phỏng từ Zenodo records công bố kèm bài, và xác định đúng cặp input-output theo config đã benchmark (tránh trộn lẫn các RCM có bias khác hệ thống)',
     ['Không cần làm gì thêm, có thể code ngay lập tức mà không cần dữ liệu','Phải tự chạy lại toàn bộ 62 mô phỏng RCM từ đầu trên máy cá nhân','Phải chờ paper #2 công bố phiên bản mới trước khi bắt đầu'],
     'NOTE liệt kê rõ các bước chuẩn bị: lấy dữ liệu từ Zenodo (đã công bố kèm bài, không cần tự chạy RCM), xác định đúng cặp dữ liệu theo config đã benchmark, và trao đổi với đồng tác giả (thầy Thành) về khả năng tiếp cận dữ liệu/code gốc trước khi downscale lại.',level=1,topic='Viec-can-lam')
+B.add('Case-study WBGT (iVCEES 2025, Nguyen-Le et al.) dùng nguồn dữ liệu đầu vào nào?',
+    'CHÍNH dữ liệu CORDEX-SEA/CMIP6 downscaled — cùng nguồn với bài #2 của dự án',['Dữ liệu trạm quan trắc nhiệt độ duy nhất, không liên quan CORDEX','ERA5 toàn cầu, độc lập hoàn toàn với bài #2','Dữ liệu vệ tinh MODIS độ phân giải 1km'],
+    'Case-study này dùng chính dữ liệu CORDEX-SEA/CMIP6 downscaled (cùng nguồn với bài #2 trong dự án) kết hợp mô hình WBGT vật lý — một ví dụ thật cho thấy nhóm nghiên cứu đã tự mở rộng downscaling sang biến dẫn xuất khác ngoài nhiệt độ/mưa thô.',level=1,topic='Case-study-WBGT')
+B.add('Theo case-study WBGT, dưới kịch bản SSP5-8.5 ở far-future, vùng Đồng bằng sông Hồng/Mekong có thể cần bao nhiêu ngày/năm nghỉ 75%/giờ lao động ngoài trời?',
+    '240–270 ngày/năm',['24–27 ngày/năm','2–3 ngày/năm','365 ngày/năm (toàn bộ năm)'],
+    'Kết quả thật được báo cáo trong abstract: 240-270 ngày/năm dưới SSP5-8.5 ở far-future — một con số minh hoạ mức độ nghiêm trọng của heat stress chiếu theo downscaling CMIP6, đã verify qua cả text lẫn render hình Figure 1 (10 bản đồ con a-j).',level=2,topic='Case-study-WBGT')
+B.add('Vì sao luận văn Nguyen Huy Hoang (dự báo mưa 3 điểm) KHÔNG thể so sánh trực tiếp 1-1 với bài toán downscaling trường lưới của bài #2?',
+    'Vì khác quy mô không gian: luận văn dự báo mưa tại 3 ĐIỂM cố định (point-based), còn bài #2/thiết kế Drifting nhắm tới downscaling toàn TRƯỜNG LƯỚI không gian',['Vì luận văn dùng ngôn ngữ lập trình khác (R thay vì Python)','Vì luận văn không dùng dữ liệu Việt Nam','Vì luận văn chỉ dự báo 1 bước thời gian duy nhất'],
+    'Luận văn Hoang dự báo mưa tại 3 điểm/patch 3×3 cố định — khác hẳn quy mô "toàn trường không gian SEA" mà bài #2/Drifting nhắm tới. Vai trò của nó trong module này là BASELINE tham khảo (cùng trường, cùng thầy hướng dẫn, dữ liệu Việt Nam thật), không phải đối thủ so sánh trực tiếp.',level=2,topic='Thesis-baseline')
 
 print('M5 added:',len(B.items))
 balance_length(B.items)
@@ -94,6 +103,21 @@ parts=[
     +callout('warn','Việc chưa xong (trung thực)','Chưa trích xuất dữ liệu 62 mô phỏng từ Zenodo, chưa xác định cặp input-output đúng theo config benchmark, chưa liên hệ thầy Thành về khả năng tiếp cận dữ liệu/code gốc.'),
     'PHẦN 3 · Thiết kế Drifting','Kiến trúc cụ thể + checklist chưa hoàn thành'),
  ]),
+ dict(title='Case-study thật #2: WBGT heat stress từ chính dữ liệu bài #2',bullets=['Cùng nguồn CORDEX-SEA/CMIP6','Biến dẫn xuất, không chỉ nhiệt độ/mưa thô','Baseline DL cần vượt qua'],slides=[
+   sl('<p>Nguyen-Le, Trinh-Tuan, Nguyen-Xuan, Nguyen-Duy, Ngo-Duc (iVCEES 2025) — "Assessing Future Heat Stress in Vietnam using physically-based Wet-Bulb Globe Temperature..." — dùng <b>CHÍNH dữ liệu CORDEX-SEA/CMIP6 downscaled của bài #2</b>, kết hợp với mô hình WBGT vật lý để đánh giá heat stress tới 2100 theo 3 kịch bản SSP × 4 mức GWL.</p>'
+    +callout('good','Kết quả thật','Đồng bằng sông Hồng/Mekong có thể lên tới 240–270 ngày/năm cần nghỉ 75%/giờ lao động ngoài trời dưới SSP5-8.5 ở far-future.'),
+    'PHẦN 3bis · Case-study WBGT','Nhóm nghiên cứu đã tự mở rộng downscaling sang 1 biến dẫn xuất',
+    explain='Đây gần như là một ví dụ ỨNG DỤNG THẬT của chính ý tưởng module này đang đề xuất: lấy output downscaling (nhiệt độ, độ ẩm) rồi tính tiếp 1 biến dẫn xuất khác (ở đây: WBGT, một chỉ số stress nhiệt vật lý) — đúng tinh thần "Drifting có thể sinh thêm biến khác ngoài nhiệt độ/mưa thô" mà thiết kế ở Phần 3 hướng tới, chỉ khác là ở đây họ dùng RCM dynamical thật, chưa phải Drifting.'),
+   sl(callout('warn','Vẫn là abstract hội nghị, không phải journal','iVCEES 2025 (ICISE Quy Nhơn) — proceedings hội nghị, KHÔNG gán quartile. Đã verify bằng cả text abstract lẫn render hình thật (Figure 1, 10 bản đồ con a-j) — khớp hoàn toàn với mô tả text, không phát hiện chi tiết lệch.')
+    +callout('info','Gợi ý mở rộng cho Drifting','Nếu Drifting Model huấn luyện xong trên cặp CMIP6↔RCM, có thể thử sinh TRỰC TIẾP trường WBGT (thay vì chỉ nhiệt độ/mưa rồi tính WBGT riêng) — kiểm tra xem pushforward có giữ đúng quan hệ vật lý phi tuyến giữa nhiệt độ-độ ẩm-WBGT hay không, một bài kiểm tra khó hơn cho tính "physically-constrained" của Drifting.'),
+    'PHẦN 3bis · Case-study WBGT','Ý nghĩa với hướng Drifting + nguồn trích dẫn'),
+ ]),
+ dict(title='Baseline Deep Learning cần vượt qua (nếu áp QRC/Drifting cho mưa)',bullets=['RNN/LSTM/GRU/TCN đã có kết quả thật','macro-F1 ≈ 0.25-0.33'],slides=[
+   sl(callout('info','Luận văn Nguyen Huy Hoang (2026, USTH, GVHD Nguyễn Xuân Thành)','Đã so sánh RNN/LSTM/GRU/TCN cho dự báo mưa Việt Nam (VnGAD/VnCHIRPS/VnCMORPH, 3 điểm/vùng) — xem chi tiết đầy đủ ở Module 3. Macro-F1 ≈ 0.25-0.33, TCN nhỉnh hơn nhưng sát sao.')
+    +callout('warn','Vai trò ở đây: baseline, không phải đối thủ trực tiếp','Luận văn này dự báo mưa tại 3 ĐIỂM cố định (point-based), khác quy mô không gian với bài toán downscaling trường lưới của bài #2 (M5) — KHÔNG so sánh trực tiếp 1-1 được. Nhưng nếu một ngày QRC/Drifting được áp dụng cho bài toán dự báo mưa ĐIỂM tương tự (không chỉ downscaling trường), đây là baseline DL cổ điển thật, cùng trường, cùng thầy hướng dẫn, cần vượt qua hoặc giải thích được vì sao không so sánh được.'),
+    'PHẦN 3ter · Baseline cần vượt qua','Vì sao nhắc tới luận văn Nguyen Huy Hoang ở đây',
+    explain='Đây là một baseline "hàng xóm" hữu ích hơn vì có hoàn cảnh giống dự án hiện tại (sinh viên USTH, dữ liệu Việt Nam, cùng nhóm nghiên cứu) — tốt hơn so với chỉ so GraphCast/Pangu-Weather (thế hệ 7, M7) vốn ở quy mô hoàn toàn khác.'),
+ ]),
  dict(title='Sơ đồ pipeline tổng hợp',bullets=['QRC-ENSO','Drifting-CORDEX'],slides=[
    sl(diag('../../diagrams/m5_pipeline.svg','Sơ đồ tự vẽ, tổng hợp từ 2 NOTE thiết kế','5 bước mỗi hướng — xem chi tiết từng bước ở Phần 2 (QRC) và Phần 3 (Drifting) phía trên'),
     'PHẦN 4 · Pipeline','2 luồng thiết kế song song: QRC cho ENSO-EASM, Drifting cho CORDEX-SEA'),
@@ -101,7 +125,9 @@ parts=[
  dict(title='References',bullets=['Hình đã dùng trong module này'],slides=[
    sl(ul(['Fig. 2 — Nguyen-Le, D. & Ngo-Duc, T. (2025). <i>Journal of Climate</i>, 38(20), 5655–5670. DOI: 10.1175/JCLI-D-24-0626.1. Trang 5657.',
           'Fig. 1 & Table 1 — Nguyen, P. L. et al. (2026). "The CMIP6-downscaled CORDEX-Southeast Asia (SEA) ensemble." <i>Geoscientific Model Development</i>, 19(16), 7653–7685. DOI: 10.5194/gmd-19-7653-2026. Trang 7655–7656.',
-          'Sơ đồ pipeline (M5): tự vẽ, tổng hợp 2 thiết kế từ NOTE_hieu_va_mo_rong_QRC.md và NOTE_hieu_va_mo_rong_Drifting.md — không phải hình trích từ paper.']),
+          'Sơ đồ pipeline (M5): tự vẽ, tổng hợp 2 thiết kế từ NOTE_hieu_va_mo_rong_QRC.md và NOTE_hieu_va_mo_rong_Drifting.md — không phải hình trích từ paper.',
+          'Case-study WBGT — Nguyen-Le, D., Trinh-Tuan, L., Nguyen-Xuan, T., Nguyen-Duy, T., Ngo-Duc, T. "Assessing Future Heat Stress in Vietnam using physically-based Wet-Bulb Globe Temperature..." iVCEES 2025 (ICISE Quy Nhơn). Abstract hội nghị — không có quartile.',
+          'Baseline DL — Nguyen Huy Hoang (2440040). "Precipitation Estimation by Leveraging Deep Learning Method." Luận văn thạc sĩ USTH, GVHD TS Nguyễn Xuân Thành, 2026. Luận văn — không có quartile.']),
     'PHẦN 5 · References','Nguồn hình ảnh'),
  ]),
 ]

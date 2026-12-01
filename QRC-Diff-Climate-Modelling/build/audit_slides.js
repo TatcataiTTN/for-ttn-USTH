@@ -1,9 +1,9 @@
 // Quet moi slide cua moi module bang Chrome that (puppeteer-core), kiem tra:
 // tran chu (overflow), tieu de dang cau hoi, anh vo. Chay: node audit_slides.js
 const puppeteer = require('/opt/homebrew/lib/node_modules/@mermaid-js/mermaid-cli/node_modules/puppeteer-core');
-const MODULES = ['01-nen-tang-enso-pdo-easm','02-reservoir-computing-qrc','03-reservoir-computing-lineage',
+const MODULES = (process.env.AUDIT_MODULES ? process.env.AUDIT_MODULES.split(',') : ['01-nen-tang-enso-pdo-easm','02-reservoir-computing-qrc','03-reservoir-computing-lineage',
   '04-generative-model-drifting','05-ung-dung-mo-rong-2-bai-bao','06-literature-textbook',
-  '07-cac-the-he-mo-hinh-thoi-tiet'];
+  '07-cac-the-he-mo-hinh-thoi-tiet']);
 const BASE = 'http://localhost:8930';
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 

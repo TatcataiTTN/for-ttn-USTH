@@ -4,12 +4,12 @@ from hx import *
 from sitelib import page, write, MODULES
 
 STATUS={
- 'm1':('HOÀN CHỈNH (phần lõi)','13 slide, 21 câu quiz, bám full-text paper #1 + nền tảng khí hậu'),
+ 'm1':('HOÀN CHỈNH (phần lõi)','14 slide, 22 câu quiz, bám full-text paper #1 + nền tảng khí hậu + cầu nối iVCEES (20CRv3→WRF 200 năm)'),
  'm2':('HOÀN CHỈNH (phần lõi)','13 slide, 12 câu quiz, bám full-text paper QRC + lịch sử Reservoir Computing'),
- 'm3':('HOÀN CHỈNH (phần lõi)','5 slide + 1 sơ đồ lineage SVG, 7 câu quiz, lịch sử RC đầy đủ nối tiếp M2'),
+ 'm3':('HOÀN CHỈNH (phần lõi)','8 slide + 1 sơ đồ lineage SVG, 10 câu quiz, lịch sử RC đầy đủ + ví dụ thật (luận văn RNN/LSTM/GRU/TCN mưa VN)'),
  'm4':('HOÀN CHỈNH (phần lõi)','5 slide + 1 sơ đồ lineage SVG, 9 câu quiz, bám full-text paper Drifting + lịch sử generative model'),
- 'm5':('HOÀN CHỈNH (phần lõi)','5 slide, 11 câu quiz, dựng từ 2 NOTE thiết kế mở rộng đã có sẵn'),
- 'm6':('HOÀN CHỈNH (phần lõi)','3 phần, 8 câu quiz, bám bảng đánh giá Q1/Q2 thật + 5 textbook đã verify'),
+ 'm5':('HOÀN CHỈNH (phần lõi)','8 slide, 14 câu quiz, 2 NOTE thiết kế + case-study WBGT thật (iVCEES) + baseline DL cùng nhóm'),
+ 'm6':('HOÀN CHỈNH (phần lõi)','4 phần, 11 câu quiz, bám bảng Q1/Q2 + 5 textbook + dataset CMIP6-VN/khung R1-R7 mới phát hiện (iVCEES)'),
  'm7':('HOÀN CHỈNH','9 phần (8 thế hệ + bảng minh bạch), 22 câu quiz, bám sát README + 8 GiaiThich.md + flag minh bạch demo.ipynb'),
 }
 cards=''

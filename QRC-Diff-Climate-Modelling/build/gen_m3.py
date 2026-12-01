@@ -36,6 +36,15 @@ B.add('Dạng bài toán vật lý cổ điển nào đã dùng Reservoir Comput
     'Dự báo chuỗi thời gian hỗn loạn (chaotic time-series), ví dụ hệ Lorenz-63, dao động phi tuyến',
     ['Phân loại ảnh y tế 2 chiều tĩnh','Giải phương trình đại số tuyến tính thuần','Mô phỏng Monte Carlo cho bài toán tổ hợp rời rạc'],
     'RC cổ điển (ESN) được áp dụng rộng cho các hệ động lực hỗn loạn/phi tuyến (Lorenz-63, laser chaotic...) từ trước khi QRC ra đời — đây chính là lý do RC (cả cổ điển và lượng tử) phù hợp tự nhiên với chuỗi khí hậu ENSO/PDO có đặc tính chaotic tương tự.',level=2,topic='RC-physics')
+B.add('Luận văn Nguyen Huy Hoang (2026, USTH, GVHD Nguyễn Xuân Thành) so sánh RNN/LSTM/GRU/TCN cho bài toán mưa Việt Nam — 4 kiến trúc này có cùng nguyên tắc huấn luyện với ESN/QRC không?',
+    'Không — cả 4 đều train bằng gradient descent (backpropagation), khác hẳn nguyên tắc "reservoir cố định, chỉ train readout" của ESN/QRC',['Có — cả 4 đều dùng reservoir cố định giống hệt ESN','Có — TCN cụ thể dùng đúng kiến trúc spin-chain của QRC','Không thể so sánh vì TCN không xử lý được dữ liệu chuỗi thời gian'],
+    'RNN/LSTM/GRU/TCN trong luận văn này đại diện cho nhánh "giải vanishing gradient bằng kiến trúc/cổng, vẫn train toàn bộ mạng bằng gradient" — khác hẳn nhánh ESN→QRC mà module này tập trung dạy, vốn giải vấn đề đó bằng cách KHÔNG train phần reservoir. Đây là lý do ví dụ này có giá trị: nó làm rõ ranh giới giữa 2 cách tiếp cận.',level=2,topic='Thesis-Hoang')
+B.add('Kết quả macro-F1 (phân loại 5 mức mưa) của cả 4 kiến trúc trong luận văn Nguyen Huy Hoang nằm trong khoảng nào?',
+    '≈ 0.25–0.33, TCN nhỉnh hơn nhưng sát sao',['≈ 0.85–0.95, gần như hoàn hảo','≈ 0.01–0.05, gần như ngẫu nhiên hoàn toàn','Không đo được macro-F1 vì bài toán chỉ có hồi quy, không có phân loại'],
+    'Kết quả thật ghi trong luận văn: macro-F1 khoảng 0.25-0.33 trên cả 4 kiến trúc, nhất quán với quy mô model nhỏ (hidden=32) và dữ liệu ít (chỉ 3 điểm/patch 3×3) — không phải dấu hiệu lỗi, mà phản ánh đúng giới hạn thiết kế.',level=1,topic='Thesis-Hoang')
+B.add('Vì sao dataset "VnGAD" dùng trong luận văn Nguyen Huy Hoang được đánh dấu cảnh báo (⚠️) khác với VnCHIRPS/VnCMORPH?',
+    'VnGAD không có bất kỳ trích dẫn nguồn nào trong toàn văn luận văn — khác hẳn VnCHIRPS/VnCMORPH (có nguồn gốc rõ từ CHIRPS/CMORPH công khai) và khác cả dataset VNPu cùng luận văn (có trích dẫn [17])',['VnGAD có độ phân giải thấp hơn hẳn 2 dataset còn lại','VnGAD chỉ phủ 1 tỉnh duy nhất, không phủ toàn Việt Nam','VnGAD là dataset duy nhất có code công khai kèm theo'],
+    'Đây là một suy luận gián tiếp (absence of evidence), không phải xác nhận chắc chắn "không công khai" — nhưng việc THIẾU trích dẫn trong khi mọi dataset khác đều có số tham chiếu [n] là một tín hiệu đáng chú ý, được giữ nguyên làm flag trung thực khi đưa vào hệ thống này.',level=2,topic='Thesis-Hoang')
 
 print('M3 added:',len(B.items))
 balance_length(B.items)
@@ -65,6 +74,26 @@ parts=[
    sl(diag('../../diagrams/rc_lineage.svg','Dòng lịch sử Reservoir Computing','RNN/BPTT (vấn đề) → ESN/LSM (2001-02) → fading memory (lý thuyết) → QRC (2017) → spin-chain tunable (2026, Module 2)')
     +callout('info','Nối tiếp Module 2','Kiến trúc spin-chain explicit/memory register đã học ở M2 (Ramon-Escandell 2026) là điểm MỚI NHẤT của dòng lịch sử này: thống nhất QRC và QELM vào 1 kiến trúc tunable — không lặp lại chi tiết Hamiltonian ở đây, xem lại M2.'),
     'PHẦN 3 · QRC','Sơ đồ dòng lịch sử đầy đủ (xem M2 để biết chi tiết Hamiltonian)'),
+ ]),
+ dict(title='Ví dụ thật cùng trường: 4 kiến trúc trên bài toán mưa Việt Nam',bullets=['RNN vs LSTM vs GRU vs TCN','Kết quả thật, cùng thầy hướng dẫn','Hạn chế trung thực'],slides=[
+   sl('<p>Luận văn thạc sĩ USTH "Precipitation Estimation by Leveraging Deep Learning Method" (Nguyen Huy Hoang, 2440040, 2026) — <b>giảng viên hướng dẫn: TS Nguyễn Xuân Thành</b> (1 trong 3 thầy của dự án) — so sánh TRỰC TIẾP 4 kiến trúc chuỗi mà phần lịch sử trên vừa trình bày (RNN, LSTM, GRU) cộng thêm TCN, trên cùng 1 bài toán dự báo mưa Việt Nam.</p>'
+    +table(['Kiến trúc','Cấu hình','Vai trò trong dòng lịch sử M3'],
+      [['RNN','hidden=32, 1 layer','Điểm xuất phát — gặp vanishing gradient khi chuỗi dài'],
+       ['LSTM','hidden=32, 1 layer','Giải pháp cổng (gate) cho vanishing gradient, KHÁC hướng ESN/QRC (vẫn train bằng gradient)'],
+       ['GRU','hidden=32, 1 layer','Biến thể gọn hơn LSTM, cùng họ "giải bằng gate" chứ không phải "giải bằng reservoir cố định"'],
+       ['TCN','causal dilated conv, kernel=3, 2 layer, residual','Hướng khác hẳn: convolution nhân quả thay vì hồi quy — không thuộc họ RNN/ESN/QRC nhưng là baseline mạnh đáng so sánh']]),
+    'PHẦN 4 · Ví dụ thật','Luận văn Nguyen Huy Hoang (2026) — so sánh 4 kiến trúc chuỗi',
+    explain='Đây KHÔNG phải QRC — cả 4 kiến trúc này đều là mạng nơ-ron cổ điển train bằng gradient (khác hẳn nguyên tắc "reservoir cố định" của ESN/QRC đã học ở Phần 1-3). Giá trị của ví dụ này là làm RÕ: "lịch sử RNN→LSTM→GRU" (giải vanishing gradient bằng cổng) là một nhánh phát triển SONG SONG, KHÁC với nhánh "giải vanishing gradient bằng reservoir cố định" (ESN→QRC) mà module này tập trung vào.'),
+   sl(table(['Dataset','Nguồn','Độ phủ thời gian','Công khai?'],
+      [['VnGAD','Nội bộ nhóm REMOSAT/USTH (nghi vấn)','1961-2023, lưới 0.25°, 61×31 điểm','⚠️ KHÔNG thấy trích dẫn nguồn trong luận văn — khác hẳn các dataset khác đều có số tham chiếu'],
+       ['VnCHIRPS','Crop+regrid từ CHIRPS (UCSB Climate Hazards Center)','1981-2025, 0.25°','✅ Công khai (CHIRPS gốc)'],
+       ['VnCMORPH','Crop+regrid từ CMORPH (NOAA CPC)','1998-2025, 0.25°','✅ Công khai (CMORPH gốc)']]),
+    'PHẦN 4 · Ví dụ thật','3 dataset mưa lưới Việt Nam dùng trong luận văn',
+    explain='Flag quan trọng được giữ nguyên từ đánh giá gốc: VnGAD không có trích dẫn nào trong toàn văn — nhiều khả năng là sản phẩm nội bộ nhóm, CHƯA xác nhận công khai hay không (suy luận gián tiếp từ việc thiếu trích dẫn, không phải xác nhận chắc chắn).'),
+   sl(callout('info','Kết quả thật (macro-F1, phân loại 5 mức mưa)','macro-F1 ≈ 0.25–0.33 trên cả 4 kiến trúc — TCN nhỉnh hơn nhưng SÁT SAO với RNN/LSTM/GRU, không có khoảng cách lớn. Model rất nhỏ (hidden=32), CPU-only (Intel i5 Gen 12, 16GB RAM, KHÔNG dùng GPU), chỉ 3 điểm/patch 3×3 (không mô hình hoá toàn lưới Việt Nam dù dữ liệu gốc có đủ).')
+    +callout('good','Điểm hợp lý được ghi nhận','Chia tập theo thời gian (không xáo trộn) + chuẩn hoá chỉ từ tập train (đúng thực hành chống rò rỉ dữ liệu cho time-series); tự nhận định trung thực trong Abstract rằng loss có trọng số vẫn KHÔNG đủ bắt sự kiện mưa cực đoan hiếm.'),
+    'PHẦN 4 · Ví dụ thật','Kết quả và đánh giá công nghệ (không thổi phồng)',
+    explain='Lưu ý: đây là luận văn thạc sĩ, KHÔNG phải bài báo tạp chí — không gán quartile. macro-F1 thấp không có nghĩa phương pháp sai, mà phản ánh đúng quy mô model nhỏ + lượng dữ liệu ít (chỉ 1 điểm/vùng) — một bài học thiết kế hữu ích khi so sánh với QRC sau này: QRC cũng cần baseline đủ công bằng (cùng quy mô dữ liệu) mới so sánh có ý nghĩa.'),
  ]),
 ]
 
