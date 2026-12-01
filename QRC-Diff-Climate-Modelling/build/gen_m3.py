@@ -84,16 +84,24 @@ parts=[
        ['TCN','causal dilated conv, kernel=3, 2 layer, residual','Hướng khác hẳn: convolution nhân quả thay vì hồi quy — không thuộc họ RNN/ESN/QRC nhưng là baseline mạnh đáng so sánh']]),
     'PHẦN 4 · Ví dụ thật','Luận văn Nguyen Huy Hoang (2026) — so sánh 4 kiến trúc chuỗi',
     explain='Đây KHÔNG phải QRC — cả 4 kiến trúc này đều là mạng nơ-ron cổ điển train bằng gradient (khác hẳn nguyên tắc "reservoir cố định" của ESN/QRC đã học ở Phần 1-3). Giá trị của ví dụ này là làm RÕ: "lịch sử RNN→LSTM→GRU" (giải vanishing gradient bằng cổng) là một nhánh phát triển SONG SONG, KHÁC với nhánh "giải vanishing gradient bằng reservoir cố định" (ESN→QRC) mà module này tập trung vào.'),
+   sl(diag('../../figures/m3_thesis/fig3_9_architecture.png','Figure 3.9, Nguyen Huy Hoang (2026), trang 16','Input (B,7,1,3,3) → flatten+Linear+LeakyReLU → RNN/LSTM/GRU/TCN → feature vector → multi-task head (regression + classification)'),
+    'PHẦN 4 · Ví dụ thật','Hình gốc: kiến trúc multi-task dùng chung cho cả 4 mô hình'),
    sl(table(['Dataset','Nguồn','Độ phủ thời gian','Công khai?'],
       [['VnGAD','Nội bộ nhóm REMOSAT/USTH (nghi vấn)','1961-2023, lưới 0.25°, 61×31 điểm','⚠️ KHÔNG thấy trích dẫn nguồn trong luận văn — khác hẳn các dataset khác đều có số tham chiếu'],
        ['VnCHIRPS','Crop+regrid từ CHIRPS (UCSB Climate Hazards Center)','1981-2025, 0.25°','✅ Công khai (CHIRPS gốc)'],
        ['VnCMORPH','Crop+regrid từ CMORPH (NOAA CPC)','1998-2025, 0.25°','✅ Công khai (CMORPH gốc)']]),
     'PHẦN 4 · Ví dụ thật','3 dataset mưa lưới Việt Nam dùng trong luận văn',
     explain='Flag quan trọng được giữ nguyên từ đánh giá gốc: VnGAD không có trích dẫn nào trong toàn văn — nhiều khả năng là sản phẩm nội bộ nhóm, CHƯA xác nhận công khai hay không (suy luận gián tiếp từ việc thiếu trích dẫn, không phải xác nhận chắc chắn).'),
+   sl(diag('../../figures/m3_thesis/fig3_3_dataset_map.png','Figure 3.3, Nguyen Huy Hoang (2026), trang 11','Phân bố không gian lượng mưa trung bình ngày — 3 vùng được chọn: Đồng bằng sông Hồng (Hà Nội), Bắc Trung Bộ, Nam Trung Bộ, mỗi vùng trích patch 3×3'),
+    'PHẦN 4 · Ví dụ thật','Hình gốc: bản đồ 3 dataset mưa + 3 vùng được chọn'),
    sl(callout('info','Kết quả thật (macro-F1, phân loại 5 mức mưa)','macro-F1 ≈ 0.25–0.33 trên cả 4 kiến trúc — TCN nhỉnh hơn nhưng SÁT SAO với RNN/LSTM/GRU, không có khoảng cách lớn. Model rất nhỏ (hidden=32), CPU-only (Intel i5 Gen 12, 16GB RAM, KHÔNG dùng GPU), chỉ 3 điểm/patch 3×3 (không mô hình hoá toàn lưới Việt Nam dù dữ liệu gốc có đủ).')
     +callout('good','Điểm hợp lý được ghi nhận','Chia tập theo thời gian (không xáo trộn) + chuẩn hoá chỉ từ tập train (đúng thực hành chống rò rỉ dữ liệu cho time-series); tự nhận định trung thực trong Abstract rằng loss có trọng số vẫn KHÔNG đủ bắt sự kiện mưa cực đoan hiếm.'),
     'PHẦN 4 · Ví dụ thật','Kết quả và đánh giá công nghệ (không thổi phồng)',
     explain='Lưu ý: đây là luận văn thạc sĩ, KHÔNG phải bài báo tạp chí — không gán quartile. macro-F1 thấp không có nghĩa phương pháp sai, mà phản ánh đúng quy mô model nhỏ + lượng dữ liệu ít (chỉ 1 điểm/vùng) — một bài học thiết kế hữu ích khi so sánh với QRC sau này: QRC cũng cần baseline đủ công bằng (cùng quy mô dữ liệu) mới so sánh có ý nghĩa.'),
+ ]),
+ dict(title='References',bullets=['Hình đã dùng trong module này'],slides=[
+   sl(ul(['Figure 3.9, Figure 3.3 — Nguyen Huy Hoang (2440040). "Precipitation Estimation by Leveraging Deep Learning Method." Luận văn thạc sĩ USTH, GVHD TS Nguyễn Xuân Thành, 2026. Trang 16 và trang 11. Luận văn thạc sĩ — không có quartile.']),
+    'PHẦN 5 · References','Nguồn hình ảnh'),
  ]),
 ]
 

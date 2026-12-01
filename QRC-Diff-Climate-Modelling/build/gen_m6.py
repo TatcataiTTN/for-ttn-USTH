@@ -40,15 +40,24 @@ B.add('File "Page2022_Statistical_Downscaling_BiasCorrection_LectureSlides_IS-EN
     'Slide bài giảng (lecture slides) từ trường thu IS-ENES3 Autumn School 2022, KHÔNG phải sách Maraun & Widmann (2017) như đề xuất ban đầu',
     ['Đúng là bản PDF đầy đủ của sách Maraun & Widmann (2017)','Một bài báo tạp chí Q1 về bias correction','Mã nguồn Python cho thuật toán Quantile Mapping'],
     'Khi verify nội dung thật (pdftotext), file này là slide bài giảng của Christian Pagé tại IS-ENES3 Central&Eastern Europe Autumn School (Prague, 2022), không phải sách đã đề xuất — một trường hợp minh bạch đã ghi lại: "tải lộn tài liệu khác nhưng cùng chủ đề", không phải tài liệu đã yêu cầu ban đầu.',level=2,topic='Flag-minh-bach')
-B.add('Dataset "CMIP6-VN" mới phát hiện từ iVCEES khác bài #2 (CORDEX-SEA) ở điểm phương pháp nào?',
-    'CMIP6-VN dùng statistical downscaling (thống kê); bài #2 dùng dynamical downscaling (giải lại phương trình động lực bằng RCM)',['CMIP6-VN chỉ có 1 kịch bản SSP duy nhất, bài #2 có 5 kịch bản','CMIP6-VN không dùng mô hình CMIP6 nào, chỉ dùng CMIP5','CMIP6-VN và bài #2 dùng chung chính xác 1 phương pháp downscaling'],
-    'Khác biệt cốt lõi: CMIP6-VN (Tran-Anh et al.) downscale 33 GCM bằng phương pháp THỐNG KÊ (statistical downscaling, rẻ hơn), còn bài #2 (Nguyen et al. 2026, GMD) downscale bằng 3 RCM động lực học (dynamical downscaling, tốn HPC) — 2 hướng khác nhau trong cùng "thế hệ 5 vs thế hệ 6" đã học ở M7.',level=2,topic='CMIP6-VN')
-B.add('Hai con số "33 mô hình" và "96 lượt mô phỏng" trong abstract CMIP6-VN có mâu thuẫn nhau không?',
-    'Không mâu thuẫn — chỉ đếm 2 đơn vị khác nhau: 33 là số GCM gốc duy nhất (unique), 96 là tổng tổ hợp mô hình×kịch bản SSP',['Có mâu thuẫn — 1 trong 2 con số chắc chắn sai','Không mâu thuẫn vì 96 = 33 × 3 đúng theo công thức cố định','Chỉ có 33 là đúng, 96 là lỗi đánh máy trong abstract'],
-    'Đây là phát hiện khi đối chiếu text abstract với hình Figure 1 thật: 96 = 10(SSP1-1.9)+23(SSP1-2.6)+22(SSP2-4.5)+18(SSP3-7.0)+23(SSP5-8.5), tổng số LƯỢT mô phỏng qua 5 kịch bản, trong khi 33 đếm số GCM GỐC duy nhất (nhiều GCM chạy nhiều hơn 1 kịch bản) — 2 cách đếm hợp lệ, không mâu thuẫn.',level=3,topic='CMIP6-VN')
-B.add('Khung "7 vùng khí hậu phụ R1-R7" xuất hiện trong bao nhiêu abstract khác nhau tại iVCEES, và điều đó xác nhận điều gì?',
-    'Xuất hiện trong ít nhất 2 abstract khác nhau (CMIP6-VN và "Compound Drought-Heatwave") — xác nhận đây là khung phân vùng khí hậu CHUNG của cả nhóm nghiên cứu, không phải cách chia riêng của 1 bài',['Chỉ xuất hiện đúng 1 lần, chưa xác nhận được gì','Xuất hiện trong mọi abstract của hội nghị, kể cả các bài không liên quan khí hậu','Đây là khung chia vùng hành chính chính thức của Chính phủ Việt Nam'],
-    'Việc cùng 1 khung R1-R7 xuất hiện ở 2 abstract độc lập (khác tác giả chính) là bằng chứng đây là chuẩn phân vùng khí hậu dùng CHUNG trong nhóm REMOSAT/USTH — hữu ích nếu dự án cần chia vùng Việt Nam sau này, dù hiện tại M1/M5 chưa cần dùng tới (M1 là teleconnection toàn Thái Bình Dương, M5 dùng miền CORDEX-SEA toàn khu vực).',level=2,topic='R1-R7')
+B.add('Dataset "CMIP6-VN" khác bài #2 (CORDEX-SEA) ở điểm phương pháp nào?',
+    'CMIP6-VN dùng BCSD — statistical downscaling (thống kê); bài #2 dùng dynamical downscaling (giải lại phương trình động lực bằng RCM)',['CMIP6-VN chỉ có 1 kịch bản SSP duy nhất, bài #2 có 5 kịch bản','CMIP6-VN không dùng mô hình CMIP6 nào, chỉ dùng CMIP5','CMIP6-VN và bài #2 dùng chung chính xác 1 phương pháp downscaling'],
+    'Khác biệt cốt lõi: CMIP6-VN (Tran-Anh et al. 2023, Scientific Data) downscale 35 GCM bằng BCSD (Bias Correction and Spatial Disaggregation — statistical, rẻ hơn), còn bài #2 (Nguyen et al. 2026, GMD) downscale bằng 3 RCM động lực học (dynamical, tốn HPC) — 2 hướng khác nhau trong cùng "thế hệ 5 vs thế hệ 6" đã học ở M7.',level=2,topic='CMIP6-VN')
+B.add('Dataset CMIP6-VN được công bố chính thức ở đâu, và thuộc quartile nào?',
+    'Scientific Data (Nature portfolio), DOI 10.1038/s41597-023-02159-2 — Q1 (nguồn gián tiếp Resurchify/SJR, chưa confirm trực tiếp Scimago)',['Chỉ có abstract hội nghị iVCEES, chưa từng có bài journal nào','Tạp chí Journal of Climate — cùng tạp chí với bài #1','Một preprint arXiv chưa qua phản biện'],
+    'Bài gốc: Tran-Anh, Ngo-Duc, Espagne, Trinh-Tuan (2023), Scientific Data 10:257, DOI 10.1038/s41597-023-02159-2 — đã tải và verify đầy đủ (gold OA, Crossref+Unpaywall khớp). Đây là một ví dụ thực hành tốt trong dự án: ban đầu chỉ biết qua abstract hội nghị (không quartile), sau đó truy tìm ra đúng bài journal gốc để nâng cấp trích dẫn.',level=1,topic='CMIP6-VN')
+B.add('Vì sao số GCM của CMIP6-VN được trích dẫn khác nhau (35, 33, hay 22) ở các tài liệu khác nhau trong dự án?',
+    'Bài gốc 2023 dùng 35 GCM; các báo cáo/abstract SAU chỉ dùng subset 33 hoặc 22 mô hình tuỳ mục đích phân tích cụ thể — 3 cách đếm hợp lệ trên cùng 1 dataset nền, không phải sai số liệu',['Vì bài báo gốc có lỗi đánh máy chưa được đính chính','Vì đây là 3 dataset hoàn toàn khác nhau, không liên quan nhau','Vì nhóm nghiên cứu đổi tên dataset 3 lần'],
+    'Đây là flag minh bạch quan trọng: 35 là số GCM GỐC trong bài Scientific Data 2023; các công bố sau (bao gồm abstract CMIP6-VN tại iVCEES) chỉ dùng một SUBSET (33 hoặc 22) phù hợp với câu hỏi nghiên cứu cụ thể của từng bài — khi trích dẫn, luôn ghi rõ đang nói con số nào, không làm tròn về 1 số duy nhất.',level=2,topic='CMIP6-VN')
+B.add('Phương pháp BCSD (dùng trong CMIP6-VN) gồm 2 bước nào?',
+    'Bias Correction (sửa lệch thống kê so với quan trắc) rồi Spatial Disaggregation (phân giải không gian chi tiết hơn)',['Bootstrap rồi Cross-Spectral Decomposition','Binary Classification rồi Supervised Deep-learning','Backward Compatibility rồi Schema Design — không liên quan khí hậu'],
+    'BCSD = Bias Correction and Spatial Disaggregation: trước tiên sửa lệch (bias correction) dữ liệu GCM thô so với quan trắc trạm thật (481 trạm mưa, 147 trạm nhiệt độ của VMHA), sau đó phân giải không gian (spatial disaggregation) xuống lưới 0.1°×0.1° (~10km) — đúng quy trình statistical downscaling kinh điển đã học ở M7 (thế hệ 6).',level=2,topic='CMIP6-VN')
+B.add('Khung "7 vùng khí hậu phụ R1-R7" xuất hiện trong bao nhiêu công bố khác nhau của nhóm, và điều đó xác nhận điều gì?',
+    'Xuất hiện trong cả bài gốc CMIP6-VN (Tran-Anh et al. 2023, Scientific Data) VÀ ít nhất 1 abstract hội nghị khác — xác nhận đây là khung phân vùng khí hậu CHUNG của cả nhóm nghiên cứu, không phải cách chia riêng của 1 bài',['Chỉ xuất hiện đúng 1 lần, chưa xác nhận được gì','Xuất hiện trong mọi bài báo khí hậu toàn thế giới, không riêng nhóm này','Đây là khung chia vùng hành chính chính thức của Chính phủ Việt Nam'],
+    'Bài gốc Scientific Data 2023 định nghĩa chính thức 7 vùng (R1 Tây Bắc, R2 Đông Bắc, R3 Đồng bằng sông Hồng, R4 Bắc Trung Bộ, R5 Nam Trung Bộ, R6 Tây Nguyên, R7 Nam Bộ) dựa trên tiêu chí bức xạ/nhiệt độ/mưa — cùng khung này tái sử dụng ở các abstract hội nghị sau, xác nhận đây là chuẩn chung của nhóm REMOSAT/USTH.',level=2,topic='R1-R7')
+B.add('CMIP6-VN cung cấp bao nhiêu biến khí hậu đầu ra, và đó là những biến nào?',
+    '4 biến: pr (mưa ngày), tas (nhiệt độ trung bình ngày), tasmax (nhiệt độ cao nhất ngày), tasmin (nhiệt độ thấp nhất ngày)',['Chỉ 1 biến duy nhất: lượng mưa','7 biến, mỗi biến ứng với 1 trong 7 vùng khí hậu','2 biến: áp suất và độ ẩm, không có nhiệt độ hay mưa'],
+    'Theo bài gốc, CMIP6-VN downscale 4 biến hàng ngày: pr, tas, tasmax, tasmin, cho cả giai đoạn lịch sử (1980-2014) và tương lai (2015-2099) — đủ để tính các chỉ số cực đoan như TXx, TX90p, TN10p đã thấy ở Figure 2 (tran_anh-218.png).',level=1,topic='CMIP6-VN')
 
 print('M6 added:',len(B.items))
 balance_length(B.items)
@@ -81,20 +90,37 @@ parts=[
     'PHẦN 3 · Textbook nền tảng','Bảng tổng hợp (đã verify nội dung thật từng file bằng pdftotext)',
     explain='Lưu ý quan trọng: khi tải tài liệu ngoài, LUÔN verify nội dung thật trang đầu — trường hợp Page (2022) cho thấy tên file có thể không khớp đúng cuốn sách dự kiến, cần đọc để biết chính xác.'),
  ]),
- dict(title='Phát hiện mới: hội nghị iVCEES + luận văn cùng nhóm',bullets=['Dataset CMIP6-VN','Khung 7 vùng R1-R7','Luận văn baseline DL'],slides=[
-   sl('<p>Báo cáo hội nghị <b>iVCEES 2025/2026</b> (ICISE Quy Nhơn) — nơi cả 3 thầy đều có vai trò tác giả/tổ chức (thầy Thành là Chair Special Session S9 "Atmospheric Sciences and Regional Climate") — phát hiện 1 dataset chưa có trong literature review trước đó.</p>'
-    +table(['Dataset','Quy mô','Phương pháp','Trạng thái trong dự án'],
-      [['CMIP6-VN (Tran-Anh, Ngo-Duc, Nguyen-Xuan, Woillez)','96 lượt mô phỏng = 33 GCM gốc × 5 kịch bản SSP (SSP1-1.9:10, SSP1-2.6:23, SSP2-4.5:22, SSP3-7.0:18, SSP5-8.5:23)','Statistical downscaling (KHÁC dynamical downscaling 62-sim của bài #2)','Mới phát hiện — CHƯA có trong Dataset_Catalog.md hay Bang_Danh_Gia_Q1_Q2.md trước đây']]),
-    'PHẦN 4 · Phát hiện mới','Dataset CMIP6-VN — 96 mô phỏng statistical downscaling',
-    explain='Lưu ý số liệu: "33 mô hình" (abstract text) và "96 lượt mô phỏng" (đếm từ Figure 1 thật) KHÔNG mâu thuẫn — chỉ đếm 2 đơn vị khác nhau (số GCM gốc duy nhất vs. tổng tổ hợp mô hình×kịch bản). Cả 2 số liệu đều đúng, cần nói rõ cả 2 để tránh hiểu lầm — xác nhận bằng cách đọc lại hình Figure 1 thật (tran_anh-218.png), không chỉ tin vào text abstract.'),
-   sl(callout('info','Khung 7 vùng khí hậu phụ R1-R7 + toàn quốc "VN"','Xuất hiện trong CẢ 2 abstract khác nhau (CMIP6-VN và "Compound Drought-Heatwave") — xác nhận đây là khung phân vùng khí hậu CHUNG của nhóm nghiên cứu Việt Nam (REMOSAT/USTH), không phải cách chia riêng của 1 bài.')
-    +callout('warn','Áp dụng cho dự án này','Các module M1/M5 hiện KHÔNG tự chia Việt Nam thành tiểu vùng (M1 là teleconnection quy mô Thái Bình Dương, M5/bài #2 dùng miền CORDEX-SEA toàn khu vực) — nên hiện tại KHÔNG có xung đột cần thay thế. Nhưng nếu dự án sau này mở rộng sang phân tích cấp tiểu vùng Việt Nam, nên DÙNG khung R1-R7 có sẵn của nhóm thay vì tự nghĩ cách chia khác, để nhất quán với các nghiên cứu khác của chính 3 thầy.'),
-    'PHẦN 4 · Phát hiện mới','Khung 7 vùng khí hậu R1-R7 — chuẩn chung của nhóm, chưa cần áp dụng ngay'),
+ dict(title='Phát hiện mới: hội nghị iVCEES + luận văn cùng nhóm',bullets=['Dataset CMIP6-VN (nay đã nâng cấp lên bài Q1)','Khung 7 vùng R1-R7','Luận văn baseline DL'],slides=[
+   sl('<p>Báo cáo hội nghị <b>iVCEES 2025/2026</b> (ICISE Quy Nhơn) — nơi cả 3 thầy đều có vai trò tác giả/tổ chức (thầy Thành là Chair Special Session S9 "Atmospheric Sciences and Regional Climate") — dẫn tới phát hiện dataset "CMIP6-VN", sau đó tìm được đúng bài báo GỐC công bố chính thức.</p>'
+    +table(['Mục','Chi tiết (từ full-text bài gốc, không phải abstract hội nghị nữa)'],
+      [['Bài báo','Tran-Anh, Ngo-Duc, Espagne, Trinh-Tuan (2023). "A 10-km CMIP6 downscaled dataset of temperature and precipitation for historical and future Vietnam climate." <i>Scientific Data</i> (Nature portfolio) 10:257.'],
+       ['DOI / Quartile','10.1038/s41597-023-02159-2 — <b>Q1</b> (nguồn gián tiếp Resurchify/SJR 1.867, 2024 — Scimago trực tiếp bị chặn fetch, CHƯA confirm trực tiếp)'],
+       ['Phương pháp','BCSD (Bias Correction and Spatial Disaggregation) — statistical downscaling, KHÁC dynamical downscaling (3 RCM) của bài #2'],
+       ['Độ phân giải & giai đoạn','0.1°×0.1° (~10km); lịch sử 1980-2014; tương lai 2015-2099'],
+       ['Số GCM gốc','35 GCM CMIP6, 8 kịch bản SSP (tier-1: SSP1-2.6/2-4.5/3-7.0/5-8.5; tier-2: SSP1-1.9/4-3.4/4-6.0)'],
+       ['4 biến đầu ra','pr (mưa ngày), tas/tasmax/tasmin (nhiệt độ TB/cao nhất/thấp nhất ngày)']]),
+    'PHẦN 4 · Phát hiện mới','Dataset CMIP6-VN — ĐÃ nâng cấp từ abstract hội nghị lên bài Q1 đầy đủ',
+    explain='Trước đó module này dẫn CMIP6-VN qua abstract hội nghị iVCEES (không quartile). Sau khi tìm được đúng bài báo gốc (Scientific Data, Nature portfolio), nội dung ở đây đã CẬP NHẬT sang bài Q1 đã tải+verify đầy đủ — một ví dụ thực hành tốt: luôn ưu tiên truy tìm bài gốc thay vì dừng lại ở abstract hội nghị khi có thể.'),
+   sl(callout('warn','Số GCM lệch nhau giữa các công bố — KHÔNG phải sai số liệu','Bài gốc 2023 dùng 35 GCM; các báo cáo/abstract SAU dùng subset 33 hoặc 22 mô hình tuỳ mục đích phân tích — đây là 3 cách đếm khác nhau trên cùng 1 dataset nền, không phải mâu thuẫn dữ liệu. Khi trích dẫn, luôn ghi rõ đang nói tới con số nào (35 gốc / 33 hoặc 22 subset).'),
+    'PHẦN 4 · Phát hiện mới','Minh bạch: vì sao bạn có thể thấy nhiều con số GCM khác nhau'),
+   sl(callout('info','Khung 7 vùng khí hậu — tên chính thức xác nhận từ bài gốc','R1 Tây Bắc (Northwest) · R2 Đông Bắc (Northeast) · R3 Đồng bằng sông Hồng (Red River Delta) · R4 Bắc Trung Bộ (North Central) · R5 Nam Trung Bộ (South Central) · R6 Tây Nguyên (Central Highland) · R7 Nam Bộ (South) — phân vùng dựa trên tiêu chí bức xạ/nhiệt độ/lượng mưa, dùng CHUNG cho cả bài CMIP6-VN gốc lẫn các abstract hội nghị sau này của nhóm.')
+    +callout('warn','Áp dụng cho dự án này','Các module M1/M5 hiện KHÔNG tự chia Việt Nam thành tiểu vùng (M1 là teleconnection quy mô Thái Bình Dương, M5/bài #2 dùng miền CORDEX-SEA toàn khu vực) — nên hiện tại KHÔNG có xung đột cần thay thế. Nhưng nếu dự án sau này mở rộng sang phân tích cấp tiểu vùng Việt Nam, nên DÙNG khung R1-R7 chính thức này thay vì tự nghĩ cách chia khác.'),
+    'PHẦN 4 · Phát hiện mới','Khung 7 vùng khí hậu R1-R7 — tên đầy đủ, chuẩn chung của nhóm'),
+   sl(diag('../../figures/m6_cmip6vn/fig1_temp_projection.png','Figure 1, Tran-Anh et al. (2023)... minh hoạ qua abstract iVCEES phái sinh','Chuỗi MME nhiệt độ Việt Nam theo 5 kịch bản SSP, mốc GWL 1.5-4°C — minh hoạ trực tiếp cho bảng dữ liệu CMIP6-VN ở trên'),
+    'PHẦN 4 · Phát hiện mới','Hình minh hoạ: chuỗi nhiệt độ dự báo CMIP6-VN theo kịch bản SSP'),
+   sl(diag('../../figures/m6_cmip6vn/fig2_boxplot_r1r7.png','Figure 2, abstract iVCEES phái sinh từ CMIP6-VN','Boxplot thay đổi TXx/TX90p/TN10p theo 7 vùng R1-R7 + toàn quốc VN, tại 4 mốc GWL — minh hoạ khung phân vùng R1-R7 áp dụng thực tế'),
+    'PHẦN 4 · Phát hiện mới','Hình minh hoạ: boxplot cực đoan nhiệt theo khung 7 vùng R1-R7'),
    sl(callout('info','"CORDEX-Southeast Asia: From CMIP5 Downscaling to a Fit-for-Purpose CMIP6" (iVCEES2026, Ngo Duc Thanh)','Tên bài RẤT giống bài #2 đang dùng trong dự án (GMD 2026) — khả năng cao là thầy trình bày lại/mở rộng bài #2. ⚠️ CHƯA xác nhận được nội dung — agenda 2026 chỉ có tên bài, CHƯA có abstract đầy đủ.')
     +callout('info','"Interdecadal Pacific Oscillation Modulation of ... Winter ENSO" (iVCEES2026, Nguyen-Le Dzung)','Rất có thể là bài theo sau/mở rộng trực tiếp bài #1 (PDO modulation of ENSO). ⚠️ Cùng tình trạng: chỉ có tên bài, chưa có abstract — KHÔNG suy diễn nội dung chi tiết.'),
     'PHẦN 4 · Phát hiện mới','Theo dõi: 2 bài iVCEES2026 có thể là phần nối tiếp bài #1/#2'),
    sl(callout('good','Luận văn Nguyen Huy Hoang (2026) — baseline DL thật cùng nhóm','RNN/LSTM/GRU/TCN cho dự báo mưa Việt Nam, GVHD TS Nguyễn Xuân Thành — xem đầy đủ ở M3 (lịch sử RC) và M5 (vai trò baseline). Thêm vào literature review như tài liệu tham khảo, KHÔNG gán quartile (luận văn thạc sĩ, không phải journal).'),
     'PHẦN 4 · Phát hiện mới','Luận văn thạc sĩ làm tài liệu tham khảo bổ sung'),
+ ]),
+ dict(title='References',bullets=['Hình đã dùng trong module này'],slides=[
+   sl(ul(['Fig.1/Fig.2 minh hoạ — phái sinh từ Tran-Anh, Ngo-Duc, Nguyen-Xuan, Woillez, "Changes in Temperature and Rainfall Extremes in Vietnam under Progressive GWLs", abstract iVCEES 2025 (ICISE Quy Nhơn), trang 40 của abstract book.',
+          'Dataset gốc CMIP6-VN — Tran-Anh, Q., Ngo-Duc, T., Espagne, E. & Trinh-Tuan, L. (2023). "A 10-km CMIP6 downscaled dataset of temperature and precipitation for historical and future Vietnam climate." <i>Scientific Data</i> 10:257. DOI: 10.1038/s41597-023-02159-2. Q1 (nguồn gián tiếp, chưa confirm trực tiếp Scimago).',
+          'Luận văn Nguyen Huy Hoang (2440040), USTH 2026, GVHD TS Nguyễn Xuân Thành — không có quartile (luận văn thạc sĩ).']),
+    'PHẦN 5 · References','Nguồn hình ảnh & trích dẫn'),
  ]),
 ]
 

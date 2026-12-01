@@ -108,6 +108,8 @@ parts=[
     +callout('good','Kết quả thật','Đồng bằng sông Hồng/Mekong có thể lên tới 240–270 ngày/năm cần nghỉ 75%/giờ lao động ngoài trời dưới SSP5-8.5 ở far-future.'),
     'PHẦN 3bis · Case-study WBGT','Nhóm nghiên cứu đã tự mở rộng downscaling sang 1 biến dẫn xuất',
     explain='Đây gần như là một ví dụ ỨNG DỤNG THẬT của chính ý tưởng module này đang đề xuất: lấy output downscaling (nhiệt độ, độ ẩm) rồi tính tiếp 1 biến dẫn xuất khác (ở đây: WBGT, một chỉ số stress nhiệt vật lý) — đúng tinh thần "Drifting có thể sinh thêm biến khác ngoài nhiệt độ/mưa thô" mà thiết kế ở Phần 3 hướng tới, chỉ khác là ở đây họ dùng RCM dynamical thật, chưa phải Drifting.'),
+   sl(diag('../../figures/m5_wbgt/fig1_wbgt_maps.png','Figure 1, Nguyen-Le et al., iVCEES 2025','(a) WBGT nền 1995-2014; (b-j) thay đổi dự báo theo NF/MF/FF × SSP1-2.6/2-4.5/5-8.5 — chỉ vẽ nơi khác biệt có ý nghĩa (p<0.05)'),
+    'PHẦN 3bis · Case-study WBGT','Hình gốc: 10 bản đồ WBGT nền và dự báo'),
    sl(callout('warn','Vẫn là abstract hội nghị, không phải journal','iVCEES 2025 (ICISE Quy Nhơn) — proceedings hội nghị, KHÔNG gán quartile. Đã verify bằng cả text abstract lẫn render hình thật (Figure 1, 10 bản đồ con a-j) — khớp hoàn toàn với mô tả text, không phát hiện chi tiết lệch.')
     +callout('info','Gợi ý mở rộng cho Drifting','Nếu Drifting Model huấn luyện xong trên cặp CMIP6↔RCM, có thể thử sinh TRỰC TIẾP trường WBGT (thay vì chỉ nhiệt độ/mưa rồi tính WBGT riêng) — kiểm tra xem pushforward có giữ đúng quan hệ vật lý phi tuyến giữa nhiệt độ-độ ẩm-WBGT hay không, một bài kiểm tra khó hơn cho tính "physically-constrained" của Drifting.'),
     'PHẦN 3bis · Case-study WBGT','Ý nghĩa với hướng Drifting + nguồn trích dẫn'),
