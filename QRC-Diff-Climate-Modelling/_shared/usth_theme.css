@@ -5,6 +5,10 @@
 :root{--accent:#ED1C24;--accent2:#273896;--usth-navy:#273896;--usth-red:#ED1C24;--dses-cyan:#15AFF0}
 :root[data-theme="dark"]{--accent:#ff5a60;--accent2:#7f93e8}
 header.top{border-bottom:3px solid var(--usth-red)}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:14px 0 22px}
+.stat-tile{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 8px;text-align:center;box-shadow:var(--shadow)}
+.stat-tile .v{font-size:1.5rem;font-weight:800;color:var(--usth-red)}
+.stat-tile .l{font-size:.74rem;color:var(--muted);margin-top:2px}
 header.top .brand{display:flex;align-items:center;gap:8px}
 header.top .brand img{height:28px;width:auto}
 .usth-banner{display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,var(--usth-navy),var(--usth-red));

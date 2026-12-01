@@ -64,6 +64,18 @@ B.add('Theo case-study WBGT, dưới kịch bản SSP5-8.5 ở far-future, vùng
 B.add('Vì sao luận văn Nguyen Huy Hoang (dự báo mưa 3 điểm) KHÔNG thể so sánh trực tiếp 1-1 với bài toán downscaling trường lưới của bài #2?',
     'Vì khác quy mô không gian: luận văn dự báo mưa tại 3 ĐIỂM cố định (point-based), còn bài #2/thiết kế Drifting nhắm tới downscaling toàn TRƯỜNG LƯỚI không gian',['Vì luận văn dùng ngôn ngữ lập trình khác (R thay vì Python)','Vì luận văn không dùng dữ liệu Việt Nam','Vì luận văn chỉ dự báo 1 bước thời gian duy nhất'],
     'Luận văn Hoang dự báo mưa tại 3 điểm/patch 3×3 cố định — khác hẳn quy mô "toàn trường không gian SEA" mà bài #2/Drifting nhắm tới. Vai trò của nó trong module này là BASELINE tham khảo (cùng trường, cùng thầy hướng dẫn, dữ liệu Việt Nam thật), không phải đối thủ so sánh trực tiếp.',level=2,topic='Thesis-baseline')
+B.add('Vì sao loss B-MSE/B-MAE dùng trọng số TĂNG DẦN theo ngưỡng mưa (1, 2.5, 10, 50) thay vì trọng số đều?',
+    'Vì dữ liệu mưa lệch phân phối nặng (đa số ngày không mưa/mưa nhẹ) — nếu trọng số đều, MSE trần sẽ bị chi phối bởi đa số "dễ đoán", bỏ qua đúng sự kiện cực đoan hiếm nhưng quan trọng',['Vì trọng số cao hơn luôn làm mô hình train nhanh hơn','Vì đây là yêu cầu bắt buộc của framework PyTorch','Vì trọng số đều sẽ gây lỗi runtime khi tính gradient'],
+    'Trọng số tăng dần theo ngưỡng mưa (w=1,2.5,10,50) ép mô hình chú ý nhiều hơn tới các mức mưa hiếm/cực đoan — nếu không, MSE trần chủ yếu tối ưu cho đa số "ngày không mưa", một bài học thiết kế loss áp dụng được cho mọi mô hình khí hậu lệch phân phối, kể cả QRC/Drifting.',level=2,topic='Loss-Metrics')
+B.add('Trong tổng loss đa nhiệm L = λ_cls·L_cls + λ_reg·L_reg của luận văn Hoang, vì sao λ_cls (800) lớn hơn rất nhiều λ_reg (0.1)?',
+    'Vì 2 loss khác thang đo hoàn toàn (L_reg tính trên mm thật, L_cls tính trên log-probability) — nếu không cân bằng, loss hồi quy sẽ lấn át hoàn toàn, mô hình bỏ qua nhiệm vụ phân loại',['Vì phân loại luôn quan trọng hơn hồi quy trong mọi bài toán','Vì đây là giá trị mặc định của PyTorch, không thể đổi','Vì λ_cls phải luôn lớn hơn 1000 lần λ_reg theo quy ước chuẩn'],
+    'Hai nhánh loss (hồi quy mm thật vs. phân loại log-probability) có thang giá trị rất khác nhau — λ_cls=800/λ_reg=0.1 được DÒ BẰNG THỰC NGHIỆM để cân bằng đóng góp gradient từ cả 2 nhánh, không phải một con số tuỳ ý hay quy ước cố định.',level=3,topic='Loss-Metrics')
+B.add('CSI (Critical Success Index) khác gì so với chỉ dùng riêng POD hoặc riêng FAR?',
+    'CSI gộp CẢ 3 loại kết quả (Hit, Miss, False Alarm) vào 1 công thức duy nhất: Hit/(Hit+Miss+FalseAlarm) — tổng hợp cả khả năng phát hiện lẫn khả năng tránh báo nhầm',['CSI chỉ là tên gọi khác của POD, giá trị luôn bằng nhau','CSI chỉ đo tốc độ tính toán của mô hình, không liên quan độ chính xác','CSI chỉ áp dụng được cho bài toán hồi quy, không áp dụng phân loại sự kiện'],
+    'POD chỉ nhìn Hit/Miss (bỏ qua báo nhầm); FAR chỉ nhìn Hit/FalseAlarm (bỏ qua bỏ sót) — CSI gộp cả 3 thành phần Hit, Miss, FalseAlarm vào 1 số duy nhất, nên phản ánh toàn diện hơn khi đánh giá một mô hình dự báo sự kiện (mưa/không mưa, cực đoan/không cực đoan).',level=2,topic='Loss-Metrics')
+B.add('"Composite ranking" (luận văn Hoang dùng để chọn TCN là kiến trúc ổn định nhất) là phương pháp gì?',
+    'Xếp hạng tổng hợp một mô hình qua NHIỀU metric cùng lúc (không chỉ dựa vào 1 con số duy nhất) để đưa ra kết luận công bằng hơn',['Chỉ dùng đúng 1 metric duy nhất là RMSE để xếp hạng','Xếp hạng dựa trên thời gian huấn luyện nhanh nhất','Xếp hạng theo thứ tự bảng chữ cái tên kiến trúc'],
+    'Composite ranking là một PHƯƠNG PHÁP so sánh model công bằng: tổng hợp xếp hạng qua nhiều metric (RMSE, macro-F1, POD, CSI...) cùng lúc thay vì chỉ nhìn 1 con số — áp dụng được khi so sánh QRC/Drifting với baseline cổ điển sau này, tránh kết luận vội dựa trên 1 metric có thể gây hiểu lầm (xem bài học Macro-F1 ở trên).',level=2,topic='Loss-Metrics')
 
 print('M5 added:',len(B.items))
 balance_length(B.items)
@@ -120,9 +132,31 @@ parts=[
     'PHẦN 3ter · Baseline cần vượt qua','Vì sao nhắc tới luận văn Nguyen Huy Hoang ở đây',
     explain='Đây là một baseline "hàng xóm" hữu ích hơn vì có hoàn cảnh giống dự án hiện tại (sinh viên USTH, dữ liệu Việt Nam, cùng nhóm nghiên cứu) — tốt hơn so với chỉ so GraphCast/Pangu-Weather (thế hệ 7, M7) vốn ở quy mô hoàn toàn khác.'),
  ]),
+ dict(title='Đánh giá mô hình khí hậu dùng chung (cho cả QRC và Drifting)',bullets=['Loss xử lý mất cân bằng cực trị','POD/FAR/CSI/HSS, KGE','Bài học phương pháp luận'],slides=[
+   sl('<p>Kiến thức NỀN TẢNG, không riêng 1 luận văn — rút ra từ phần Loss Function + Evaluation Metrics của Nguyen Huy Hoang (mục 3.1.6-3.1.7), áp dụng được cho MỌI mô hình dự báo khí hậu kể cả QRC/Drifting sau này.</p>'
+    +formula('Loss có trọng số cho cực trị hiếm (B-MSE/B-MAE)','w = 1 (y&lt;2.5) | 2.5 (2.5≤y&lt;10) | 10 (10≤y&lt;50) | 50 (y≥50) [mm/ngày]<br>B-MSE = (1/N)Σ wₙ(ŷₙ−yₙ)² , &nbsp; B-MAE = (1/N)Σ wₙ|ŷₙ−yₙ|',
+      [('wₙ','trọng số tăng dần theo ngưỡng mưa — ép mô hình chú ý sự kiện cực đoan hiếm'),('Tính trên mm thật','qua exp(ŷ_norm·σ+μ)−1, nghịch đảo phép biến đổi ln(1+x) lúc tiền xử lý')]),
+    'PHẦN 4 · Đánh giá mô hình','Vì sao không thể dùng MSE trần cho dữ liệu khí hậu',
+    explain='Dữ liệu khí hậu (mưa, cực đoan nhiệt...) lệch phân phối rất nặng: đa số ngày "không mưa/mưa nhẹ", sự kiện cực đoan hiếm nhưng quan trọng nhất. MSE trần sẽ bị chi phối bởi đa số "dễ đoán", bỏ qua đúng phần khó/quan trọng — bài học trực tiếp cho thiết kế loss khi huấn luyện QRC/Drifting trên dữ liệu khí hậu.'),
+   sl(formula('Tổng loss đa nhiệm vụ (multi-task)','L = λ_cls·L_cls + λ_reg·L_reg , với λ_cls=800, λ_reg=0.1 (dò bằng thực nghiệm)',
+      [('L_cls','cross-entropy có trọng số nghịch tần suất lớp: ωₖ = (Σⱼnⱼ)/(K·nₖ)'),('λ_cls ≫ λ_reg','bắt buộc vì 2 loss khác thang đo hoàn toàn (mm thật vs. log-probability) — không cân bằng thì loss hồi quy sẽ lấn át, mô hình bỏ qua nhiệm vụ phân loại')]),
+    'PHẦN 4 · Đánh giá mô hình','Cân bằng multi-task loss — một chi tiết dễ bỏ sót'),
+   sl(formula('Metric dạng sự kiện (nhị phân hoá theo ngưỡng τ)','POD = Hit/(Hit+Miss) &nbsp; FAR = FalseAlarm/(Hit+FalseAlarm) &nbsp; CSI = Hit/(Hit+Miss+FalseAlarm)',
+      [('POD','Probability of Detection — phát hiện được bao nhiêu % sự kiện thật'),('FAR','False Alarm Ratio — bao nhiêu % cảnh báo là sai'),('CSI','Critical Success Index — gộp cả 2 loại lỗi thành 1 số'),('HSS','Heidke Skill Score — đo mức tốt hơn dự báo NGẪU NHIÊN bao nhiêu, không chỉ hơn 0')]),
+    'PHẦN 4 · Đánh giá mô hình','Bộ metric dạng sự kiện: POD/FAR/CSI/HSS'),
+   sl(formula('KGE (Kling-Gupta Efficiency) — metric hồi quy dùng rộng rãi trong thuỷ văn','KGE = 1 − √((r−1)² + (α−1)² + (β−1)²)',
+      [('r','hệ số tương quan tuyến tính (hình dạng)'),('α','tỉ lệ độ biến thiên σ_model/σ_obs (biên độ dao động đúng không)'),('β','tỉ lệ thiên lệch μ_model/μ_obs (trung bình có lệch không)'),('Diễn giải hình học','khoảng cách Euclid (âm) từ điểm thực tế (r,α,β) tới điểm LÝ TƯỞNG (1,1,1) trong không gian 3 chiều')])
+    +'<p>→ Thử trực tiếp cả 5 chỉ số này với số liệu của bạn ở <a href="../lab/index.html">trang Lab</a>, mục 4 "Bộ chỉ số đánh giá mô hình khí hậu".</p>',
+    'PHẦN 4 · Đánh giá mô hình','KGE — một số đo, ba thành phần, một hình học trực quan'),
+   sl(callout('warn','Bài học 1: Macro-F1 có thể GÂY HIỂU LẦM khi lớp mất cân bằng nặng','Trong luận văn, VnCMORPH "thắng" Macro-F1 ở vùng mưa nhiều không phải vì giỏi dự báo cực đoan, mà vì dự báo tốt lớp "không mưa" (lớp đa số, dễ đoán) — không bao giờ chỉ nhìn 1 con số tổng hợp mà không kiểm tra từng lớp riêng.')
+    +callout('warn','Bài học 2: KGE âm = dấu hiệu thiên lệch hệ thống','Trong luận văn, KGE âm phản ánh đúng thực tế mô hình phóng đại mưa nhỏ, đánh giá thấp mưa cực đoan — một con số âm không chỉ là "điểm kém", mà CHỈ RÕ loại lỗi cụ thể qua việc tách r/α/β.'),
+    'PHẦN 4 · Đánh giá mô hình','2 bài học phương pháp luận (giữ nguyên từ Discussion của luận văn)'),
+   sl(callout('bad','Bài học 3: nội suy IDW khi đồng bộ lưới có thể làm MƯỢT dữ liệu — liên quan trực tiếp bài #2','Luận văn ghi nhận: nội suy IDW khi đồng bộ lưới CHIRPS/CMORPH về lưới VnGAD góp phần khiến 2 dataset vệ tinh kém hơn ở phát hiện cực đoan (làm mượt, mất chi tiết). Cảnh báo trực tiếp cho bài #2 (CORDEX-SEA, M5 Phần 3): MỌI bước hài hoà lưới (regrid) giữa các RCM/GCM đều có rủi ro tương tự — cần kiểm tra riêng ảnh hưởng tới các chỉ số cực đoan, không chỉ trung bình.'),
+    'PHẦN 4 · Đánh giá mô hình','Bài học 3: rủi ro của bước regrid/nội suy lưới'),
+ ]),
  dict(title='Sơ đồ pipeline tổng hợp',bullets=['QRC-ENSO','Drifting-CORDEX'],slides=[
    sl(diag('../../diagrams/m5_pipeline.svg','Sơ đồ tự vẽ, tổng hợp từ 2 NOTE thiết kế','5 bước mỗi hướng — xem chi tiết từng bước ở Phần 2 (QRC) và Phần 3 (Drifting) phía trên'),
-    'PHẦN 4 · Pipeline','2 luồng thiết kế song song: QRC cho ENSO-EASM, Drifting cho CORDEX-SEA'),
+    'PHẦN 5 · Pipeline','2 luồng thiết kế song song: QRC cho ENSO-EASM, Drifting cho CORDEX-SEA'),
  ]),
  dict(title='References',bullets=['Hình đã dùng trong module này'],slides=[
    sl(ul(['Fig. 2 — Nguyen-Le, D. & Ngo-Duc, T. (2025). <i>Journal of Climate</i>, 38(20), 5655–5670. DOI: 10.1175/JCLI-D-24-0626.1. Trang 5657.',
@@ -130,7 +164,7 @@ parts=[
           'Sơ đồ pipeline (M5): tự vẽ, tổng hợp 2 thiết kế từ NOTE_hieu_va_mo_rong_QRC.md và NOTE_hieu_va_mo_rong_Drifting.md — không phải hình trích từ paper.',
           'Case-study WBGT — Nguyen-Le, D., Trinh-Tuan, L., Nguyen-Xuan, T., Nguyen-Duy, T., Ngo-Duc, T. "Assessing Future Heat Stress in Vietnam using physically-based Wet-Bulb Globe Temperature..." iVCEES 2025 (ICISE Quy Nhơn). Abstract hội nghị — không có quartile.',
           'Baseline DL — Nguyen Huy Hoang (2440040). "Precipitation Estimation by Leveraging Deep Learning Method." Luận văn thạc sĩ USTH, GVHD TS Nguyễn Xuân Thành, 2026. Luận văn — không có quartile.']),
-    'PHẦN 5 · References','Nguồn hình ảnh'),
+    'PHẦN 6 · References','Nguồn hình ảnh'),
  ]),
 ]
 

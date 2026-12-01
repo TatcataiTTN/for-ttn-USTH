@@ -11,7 +11,9 @@ MODULES=[
  ('m6','06-literature-textbook','M6 · Literature review & Textbook'),
  ('m7','07-cac-the-he-mo-hinh-thoi-tiet','M7 · Các thế hệ mô hình thời tiết'),
 ]
-NAV=[('Trang chủ','{r}index.html')]
+NAV=[('Trang chủ','{r}index.html'),('Ngân hàng câu hỏi','{r}vi/practice-bank/index.html'),
+     ('Lab mô phỏng','{r}vi/lab/index.html'),('Luyện đề','{r}vi/mock-exam/index.html'),
+     ('Nguồn & Errata','{r}vi/sources/index.html')]
 def logo_img(cls=''): return f'<img src="{{r}}../assets/logos/usth_logo.png" alt="USTH" class="{cls}">'
 def page(title,body,depth,desc='',scripts=(),extra_head=''):
     r='../'*depth

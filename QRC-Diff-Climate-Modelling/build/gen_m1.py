@@ -77,6 +77,9 @@ B.add('"Composite analysis" theo 4 tổ hợp pha PDO×VM trong paper #1 có th�
 B.add('Nghiên cứu "Two Centuries of Regional Climate Extremes" (iVCEES 2025, Tam Nguyen Ngoc-Minh, Thang Luong, Thanh Ngo-Duc) dùng dataset nào của paper #1 làm boundary forcing cho mô hình WRF?',
     '20CRv3 — chính dataset tái phân tích dùng trong paper #1',['ERA5, không liên quan 20CRv3','Dữ liệu trạm quan trắc Việt Nam duy nhất','CMIP6 thô, chưa qua downscale'],
     'Nghiên cứu này dùng 20CRv3 (đúng dataset 165 năm của paper #1 trong module này) làm điều kiện biên cho WRF, chạy liên tục 200 năm ở 25km toàn SEA — một cầu nối trực tiếp giữa cách tiếp cận của paper #1 (phân tích 20CRv3 thô) và kỹ thuật dynamical downscaling của paper #2 (M5).',level=2,topic='Lien-he-hoi-nghi')
+B.add('Theo nghiên cứu của Nguyen-Duc et al. (LSTM + chỉ số khí hậu cho dự báo mưa Việt Nam), ở lead time DÀI (4-6 tháng), nguồn input nào hiệu quả hơn?',
+    'Chỉ số khí hậu (climate indices, kiểu ENSO/PDO) hiệu quả hơn dữ liệu trạm lân cận',['Dữ liệu trạm lân cận luôn hiệu quả hơn ở mọi lead time','Ảnh vệ tinh độ phân giải cao, không liên quan chỉ số khí hậu hay trạm','Không có input nào cải thiện được dự báo ở lead time dài'],
+    'Phát hiện của Nguyen-Duc et al.: lead time ngắn (1-3 tháng) → dữ liệu trạm lân cận tốt hơn; lead time dài (4-6 tháng) → chỉ số khí hậu (ENSO/PDO) hiệu quả hơn hẳn — bằng chứng thực tiễn trực tiếp cho giá trị của việc học chuỗi PDO/ENSO/VM ở module này, không chỉ là bài toán học thuật.',level=2,topic='Lien-he-thuc-tien')
 
 print('M1 added:',len(B.items))
 balance_length(B.items)
@@ -127,6 +130,9 @@ parts=[
        ['Phân loại không gian tĩnh','Bản đồ nguy cơ lũ/sạt lở từ ảnh vệ tinh','QNN/hybrid CNN-QNN (không phải QRC)']]),
     'PHẦN 4 · Liên hệ QRC','Heuristic phân loại: vì sao chọn QRC cho bài toán này',
     explain='Nguyên tắc chung: nếu bài toán là "dự đoán số tiếp theo trong 1 chuỗi có trí nhớ" thì QRC phù hợp; nếu là "phân loại 1 bức ảnh/bản đồ tĩnh" thì QRC không có gì để khai thác (không có chiều thời gian), nên cần quantum method khác.'),
+   sl(callout('good','Tiền lệ thực tiễn Việt Nam: chỉ số khí hậu THẬT SỰ cải thiện dự báo mưa dài hạn','Nguyen-Duc et al. — dùng LSTM dự báo mưa toàn Việt Nam kết hợp CHỈ SỐ KHÍ HẬU (climate indices, kiểu ENSO/PDO) + dữ liệu trạm lân cận, lead time tới 6 tháng. Phát hiện: lead time NGẮN (1-3 tháng) → dữ liệu trạm lân cận tốt hơn; lead time DÀI (4-6 tháng) → chỉ số khí hậu (ENSO/PDO) hiệu quả hơn hẳn.')
+    +callout('info','Vì sao quan trọng cho hướng QRC ở đây','Đây là bằng chứng THẬT (không chỉ suy luận lý thuyết) cho thấy việc học chuỗi PDO/ENSO/VM không chỉ là bài toán học thuật thuần tuý — nó có giá trị thực tiễn trực tiếp cho dự báo mưa dài hạn Việt Nam. Nếu QRC (vốn có "trí nhớ dài hạn" tự nhiên qua quantum memory register) cải thiện được dự báo ở đúng khoảng lead-time dài này, đó sẽ là một đóng góp có ý nghĩa thực tiễn rõ ràng, không chỉ lý thuyết.'),
+    'PHẦN 4 · Liên hệ QRC','Vì sao PDO/ENSO không chỉ là bài toán học thuật'),
    sl(callout('info','Ý tưởng thiết kế (NOTE_hieu_va_mo_rong_QRC.md)','Explicit register ↔ pha PDO/VM hiện tại (thay đổi thập kỷ-niên, "làm mới" theo từng điểm thời gian lớn); Quantum memory register ↔ lịch sử ENSO tích lũy nhiều mùa trước, không bị reset — ánh xạ trực tiếp từ kiến trúc 2 vùng qubit của paper QRC spin-chain sang cấu trúc đa thang thời gian PDO/VM/ENSO.')
     +callout('warn','Việc còn phải làm (chưa chạy thật)','Thiết kế này mới ở mức ý tưởng/giấy — chưa code, chưa chạy benchmark, chưa so sánh với baseline LSTM/ARIMA. Đây là input cho Module 4 (ứng dụng paper #1 + mở rộng QRC).'),
     'PHẦN 4 · Liên hệ QRC','Ánh xạ kiến trúc QRC sang bài toán ENSO-EASM'),

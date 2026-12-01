@@ -1,26 +1,72 @@
-import sys,os
+import sys,os,json
 sys.path.insert(0,os.path.dirname(__file__))
 from hx import *
 from sitelib import page, write, MODULES
 
 STATUS={
- 'm1':('HOÀN CHỈNH (phần lõi)','14 slide, 22 câu quiz, bám full-text paper #1 + nền tảng khí hậu + cầu nối iVCEES (20CRv3→WRF 200 năm)'),
+ 'm1':('HOÀN CHỈNH (phần lõi)','14 slide, 23 câu quiz, bám full-text paper #1 + nền tảng khí hậu + cầu nối iVCEES (20CRv3→WRF 200 năm) + tiền lệ LSTM+chỉ số khí hậu VN'),
  'm2':('HOÀN CHỈNH (phần lõi)','13 slide, 12 câu quiz, bám full-text paper QRC + lịch sử Reservoir Computing'),
- 'm3':('HOÀN CHỈNH (phần lõi)','8 slide + 1 sơ đồ lineage SVG, 10 câu quiz, lịch sử RC đầy đủ + ví dụ thật (luận văn RNN/LSTM/GRU/TCN mưa VN)'),
+ 'm3':('HOÀN CHỈNH (phần lõi)','10 slide + 1 sơ đồ lineage SVG, 13 câu quiz, lịch sử RC + ví dụ thật (luận văn RNN/LSTM/GRU/TCN) + Nhánh B ConvLSTM/TrajGRU'),
  'm4':('HOÀN CHỈNH (phần lõi)','5 slide + 1 sơ đồ lineage SVG, 9 câu quiz, bám full-text paper Drifting + lịch sử generative model'),
- 'm5':('HOÀN CHỈNH (phần lõi)','8 slide, 14 câu quiz, 2 NOTE thiết kế + case-study WBGT thật (iVCEES) + baseline DL cùng nhóm'),
- 'm6':('HOÀN CHỈNH (phần lõi)','4 phần, 11 câu quiz, bám bảng Q1/Q2 + 5 textbook + dataset CMIP6-VN/khung R1-R7 mới phát hiện (iVCEES)'),
+ 'm5':('HOÀN CHỈNH (phần lõi)','11 slide, 19 câu quiz, 2 NOTE thiết kế + case-study WBGT thật + baseline DL + Đánh giá mô hình khí hậu dùng chung (loss/POD/FAR/CSI/HSS/KGE)'),
+ 'm6':('HOÀN CHỈNH (phần lõi)','4 phần, 11 câu quiz, bám bảng Q1/Q2 + 5 textbook + dataset CMIP6-VN (nay là bài Q1 đầy đủ) + khung R1-R7'),
  'm7':('HOÀN CHỈNH','9 phần (8 thế hệ + bảng minh bạch), 22 câu quiz, bám sát README + 8 GiaiThich.md + flag minh bạch demo.ipynb'),
 }
 cards=''
 for mid,slug,title in MODULES:
     st,desc=STATUS[mid]
-    cards+=f'<a class="mod-card" href="vi/{slug}/index.html"><div class="num">{mid.upper()}</div><h3>{esc(title)}</h3><p>{esc(desc)}</p><p class="tag">{esc(st)}</p></a>'
+    cards+=f'<a class="mod-card" href="vi/{slug}/index.html"><div class="num">{mid.upper()}</div><h3>{esc(title)}</h3><p>{esc(desc)}</p><p class="tag" data-mod-tag="{mid}">{esc(st)}</p></a>'
+
+tool_cards=''.join(f'<a class="mod-card" href="vi/{slug}/index.html"><div class="num">{icon}</div><h3>{esc(title)}</h3><p>{esc(desc)}</p></a>' for slug,title,icon,desc in [
+ ('practice-bank','Ngân hàng câu hỏi tổng hợp','📝','111 câu cả 7 module, lọc theo module/chủ đề/mức độ, lưu tiến độ trình duyệt'),
+ ('lab','Lab mô phỏng tương tác','🧪','4 mô phỏng chạy thật trong trình duyệt: ESN, Quantile Mapping, Toy Drifting, POD/FAR/CSI/HSS/KGE'),
+ ('mock-exam','Luyện đề có đồng hồ','⏱️','2 đề 15 câu/30 phút — đề tổng hợp và đề chuyên sâu QRC/Drifting'),
+ ('sources','Nguồn & Errata','📚','Toàn bộ nguồn đã dùng + trạng thái verify + nhật ký tự sửa lỗi'),
+])
+
+stat_tiles=''.join(f'<div class="stat-tile"><div class="v">{v}</div><div class="l">{l}</div></div>' for v,l in [
+ ('7','module'),('111','câu quiz'),('10','hình gốc đã cắt'),('4','mô phỏng Lab'),('2','đề luyện thi'),('13+','bài Q1/Q2 literature review'),
+])
+
 body=f'''<div class="usth-banner"><img src="assets/logos/usth_logo.png"><div><div class="t">QRC-Diff-Climate-Modelling</div><div class="s">Quantum Reservoir Computing &amp; Drifting Generative Model — mở rộng nghiên cứu khí hậu USTH Phenikaa</div></div></div>
-<p class="lead">Hệ thống tự học mở, 7 module theo dòng lịch sử kiến thức: nền tảng khí hậu (M1) → QRC + lịch sử Reservoir Computing (M2-M3) → Generative model + Drifting (M4) → ứng dụng mở rộng 2 bài báo chính (M5) → literature review + textbook (M6) → 8 thế hệ mô hình thời tiết/khí hậu (M7).</p>
+<div class="stat-row">{stat_tiles}</div>
+
+<div id="progressPanel" class="callout info" style="display:none"><b class="t">📊 Tiến độ của bạn (lưu trong trình duyệt này)</b><div id="progressBody"></div></div>
+
+<h2>7 module học (theo dòng lịch sử kiến thức)</h2>
+<p class="lead">Nền tảng khí hậu (M1) → QRC + lịch sử Reservoir Computing (M2-M3) → Generative model + Drifting (M4) → ứng dụng mở rộng 2 bài báo chính (M5) → literature review + textbook (M6) → 8 thế hệ mô hình thời tiết/khí hậu (M7).</p>
 <div class="grid">{cards}</div>
+
+<h2>Công cụ luyện tập</h2>
+<div class="grid">{tool_cards}</div>
+
+<h2>Cách luyện tập với site này</h2>
+{table(['Bước','Việc cần làm'],[
+ ['1. Học theo thứ tự M1→M7','Mỗi module: đọc slide-deck (có thể bật Toàn màn hình), làm 10 câu tự kiểm tra nhanh ngay trong trang'],
+ ['2. Luyện sâu từng chủ đề','Mở "Ngân hàng câu hỏi tổng hợp", lọc theo module/mức độ, làm lại các câu đã sai'],
+ ['3. Thực hành công thức','Qua trang "Lab mô phỏng" — chỉnh tham số thật, xem kết quả thay đổi theo công thức đã học'],
+ ['4. Tự kiểm tra có giới hạn giờ','Làm 1-2 đề ở "Luyện đề" (15 câu/30 phút) để mô phỏng áp lực thi thật'],
+ ['5. Tra cứu nguồn gốc','Xem "Nguồn & Errata" khi cần trích dẫn chính xác hoặc muốn đọc bản gốc đầy đủ'],
+])}
+
 <h2>Trạng thái dự án (trung thực, không che giấu phần chưa xong)</h2>
-<p>Cả 7 module đã có nội dung THẬT bám nguồn (paper full-text, NOTE thiết kế có sẵn, bảng literature review, GiaiThich.md) — không còn module nào ở dạng khung/placeholder. <b>Số câu quiz mỗi module (7-22 câu) vẫn CHƯA đạt mục tiêu ban đầu ~150 câu/module</b> — ưu tiên câu có nguồn thật, không nhồi câu filler. Quiz-bias audit: M1 (0.81) và M2 (0.92) có length-bias cần sửa (việc đang làm tiếp); M3-M7 ở mức 0.59-1.0, một số module nhỏ (M3: 7 câu) chưa đủ mẫu để audit ổn định. Notebook verify: M1, M2 (chạy thật, 0 lỗi), M7 (8 notebook demo đã verify từ nguồn). 2 sơ đồ lineage SVG cho M3, M4.</p>
+<p>Cả 7 module có nội dung THẬT bám nguồn (paper full-text, NOTE thiết kế, literature review, GiaiThich.md, luận văn, abstract hội nghị). <b>Số câu quiz/module (9-23 câu) vẫn chưa đạt mốc ~150/module ban đầu</b> — ưu tiên câu có nguồn thật, không nhồi filler. Quiz-bias (correct-longest-ratio) đã hiệu chỉnh về khoảng 0-0.33 cho M1-M6 (mục tiêu ~0.25, ngẫu nhiên 1/4) bằng thuật toán đệm độ dài có kiểm soát; M7 ở 0.59 (chưa áp dụng thuật toán mới). 4 trang công cụ mới (Ngân hàng, Lab, Luyện đề, Nguồn) vừa xây, đã verify chạy được bằng Chrome headless thật nhưng CHƯA được người dùng thật sử dụng thử.</p>
+<script>(function(){{try{{
+  var raw=localStorage.getItem('bank:all');
+  if(!raw)return;
+  var d=JSON.parse(raw), ans=d.ans||{{}};
+  var byMod={{}};
+  Object.keys(ans).forEach(function(id){{var m=id.split('-')[0];byMod[m]=byMod[m]||{{done:0}};byMod[m].done++}});
+  var totalDone=Object.keys(ans).length;
+  if(!totalDone)return;
+  var rows='';
+  document.querySelectorAll('[data-mod-tag]').forEach(function(t){{
+    var m=t.getAttribute('data-mod-tag'); var n=(byMod[m]||{{done:0}}).done;
+    if(n>0) rows+='<div>'+m.toUpperCase()+': đã làm '+n+' câu</div>';
+  }});
+  document.getElementById('progressBody').innerHTML='Tổng: đã làm '+totalDone+' câu trong Ngân hàng câu hỏi tổng hợp.<br>'+rows;
+  document.getElementById('progressPanel').style.display='block';
+}}catch(e){{}}}})();</script>
 '''
 write('index.html',page('Trang chủ',body,0,desc='Hệ thống tự học QRC-Diff-Climate-Modelling, USTH Phenikaa',scripts=['theme.js']))
-print('Index cập nhật — không còn module placeholder/stub.')
+print('Index cập nhật — thêm stat tiles, progress panel, 4 trang công cụ mới.')
