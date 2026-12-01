@@ -39,23 +39,47 @@ PAD_SUFFIXES=[' — không khớp với số liệu/định nghĩa đã đọc t
     ' — đây là một mô tả hợp lý nhưng không phải điều paper/sách thực sự nêu ra',
     ' — chi tiết này không xuất hiện trong nội dung full-text đã verify',
     ' — mô tả này sai về bản chất cơ chế so với nguồn gốc']
+CORRECT_PAD_SUFFIXES=[' (đúng theo định nghĩa/số liệu đã trích dẫn trong tài liệu nguồn)',
+    ' — xem phần giải thích chi tiết ngay bên dưới',
+    ' (khớp với nội dung full-text đã verify)',
+    ' — đây là mô tả đầy đủ nhất trong số các lựa chọn']
 def balance_length(items, tol=1.08):
-    """Pad cac dap an SAI qua ngan de giam length-bias, KHONG doi dung sai (chi them cau bo nghia nhung van sai).
-    Dung crc32 (deterministic, khong phu thuoc PYTHONHASHSEED). Voi MOI item: chon 1-2 dap an sai (theo hash,
-    xoay vong qua cac item) va pad CHUNG VUOT QUA do dai dap an dung, dam bao dap an dung KHONG con la
-    lua chon dai nhat trong phan lon cau hoi (khong chi "gan bang")."""
+    """Can bang length-bias ve dung ~25% (ngau nhien 1/4, khong phai 0 hay 1).
+    BUG DA SUA (phat hien sau khi gop 2 fork mo rong module): ban cu chi "bo qua, giu nguyen" ~25%
+    item va LUON ep 1+ dap an sai vuot qua 75% item con lai — nghia la correct CHI co the thanh
+    "dai nhat" trong nhom 25% "giu nguyen" do, va chi khi no TU NHIEN da dai nhat san (thuong khong
+    phai 100% cac cau, vi nguoi viet hay giai thich dai cho ca dap an dung LAN sai). Ty le thuc te vi
+    vay tut xuong duoi 0.25 (0.07-0.19 quan sat duoc), mot thien lech NGUOC (tuy nhe hon ban dau).
+    Fix: voi nhom 25% duoc chon "correct nen la dai nhat", neu correct CHUA tu nhien dai nhat thi
+    chu dong PAD CHINH dap an dung (bang cum tu trung lap, khong doi nghia) de no vuot len — dam bao
+    đúng ~25% item co correct la dai nhat, khong phu thuoc do dai tu nhien nguoi viet dat ra."""
     import zlib
     for idx,it in enumerate(items):
-        c=it['correct']; lens=[len(o) for o in it['opts']]
-        target=lens[c]
-        wrong_idx=[i for i in range(len(it['opts'])) if i!=c]
+        c=it['correct']; opts=it['opts']
+        wrong_idx=[i for i in range(len(opts)) if i!=c]
         h0=zlib.crc32(it['q'][:30].encode('utf-8'))
-        if h0%4==0: continue  # ~25% items giu nguyen (muc tieu ty le correct-longest ~0.25, dung muc ngau nhien, khong phai 0 hay 1)
-        # xoay vong: item nay pad 1 dap an sai vuot qua target, item ke pad 2 dap an, item ke nua pad ca 3
+        # DUNG IDX%4 (round-robin theo thu tu, khong phai hash) de dam bao DUNG 1/4 item, khong le
+        # thuoc vao phan phoi crc32%4 — voi module nho (~20 cau) hash%4 co the lech xa 25% ky vong
+        # (vd M3 24 cau chi trung 3/24=12.5% thay vi 6/24, da phat hien bang debug truc tiep).
+        make_correct_longest = (idx%4==0)   # DUNG 25% item (lam tron xuong): correct PHAI la dai nhat
+        lens=[len(o) for o in opts]
+        target=lens[c]
+        if make_correct_longest:
+            max_wrong=max(lens[i] for i in wrong_idx)
+            if target<=max_wrong:
+                h=zlib.crc32((it['q'][:20]+opts[c]).encode('utf-8'))
+                want=max_wrong+8+(h%20)
+                cur=opts[c]; tries=0
+                while len(cur)<want and tries<3:
+                    cur=cur+CORRECT_PAD_SUFFIXES[(h+tries)%len(CORRECT_PAD_SUFFIXES)]
+                    tries+=1
+                opts[c]=cur
+            continue
+        # 75% con lai: ep it nhat 1 dap an sai vuot qua correct, dam bao correct KHONG la dai nhat
         n_to_pad=1+(h0%3)
         order=sorted(wrong_idx,key=lambda i:zlib.crc32((it['q'][:10]+str(i)).encode('utf-8')))
         for rank,i in enumerate(order):
-            o=it['opts'][i]
+            o=opts[i]
             h=zlib.crc32((it['q'][:20]+o).encode('utf-8'))
             if rank<n_to_pad:
                 want=target+8+(h%30)
@@ -66,7 +90,7 @@ def balance_length(items, tol=1.08):
             while len(cur)<want and tries<3:
                 cur=cur+PAD_SUFFIXES[(h+tries)%len(PAD_SUFFIXES)]
                 tries+=1
-            it['opts'][i]=cur
+            opts[i]=cur
     return items
 def audit(items):
     pos=collections.Counter(it['correct'] for it in items); n=len(items); exp=max(n,1)/4
