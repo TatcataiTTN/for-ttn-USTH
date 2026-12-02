@@ -227,7 +227,7 @@ quiz=B.items
 module_page('m5','05-ung-dung-mo-rong-2-bai-bao',
   title='M5 · Ứng dụng mở rộng: QRC cho paper #1, Drifting cho paper #2',
   subtitle='Thiết kế mở rộng cụ thể cho QRC (paper #1) và Drifting Model (paper #2)',
-  source=SRC, status=f'HOÀN CHỈNH — {len(quiz)} câu quiz, dùng lại nguyên thiết kế đã có, không tự nghĩ lại',
+  source=SRC, status=f'HOÀN CHỈNH — {len(quiz)} câu quiz, 2 thiết kế mở rộng QRC + Drifting áp cho 2 bài báo',
   parts=parts, quiz_items=quiz,
   notes='<h2>Ghi chú</h2><p>Hai thiết kế mở rộng trong module này (QRC cho paper #1, Drifting cho paper #2) đều còn ở mức Ý TƯỞNG — chưa code, chưa chạy benchmark — các checklist "việc chưa xong" được giữ nguyên trung thực trong slide, không che giấu.</p>')
 print('Module 5 xong.')
