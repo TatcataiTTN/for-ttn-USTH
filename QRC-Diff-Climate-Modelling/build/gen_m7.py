@@ -6,7 +6,7 @@ from qcore import Bank, audit, balance_length
 from sitelib import module_page
 
 B=Bank('m7',seed=7)
-SRC='08_The_He_Mo_Hinh_Thoi_Tiet/README.md + GiaiThich.md (8 thế hệ, verify demo.ipynb chạy thật) + 09_References_Mo_Rong/Bai_Bao_Dai_Dien_Cac_The_He.md (bài báo đại diện mỗi thế hệ, DOI verify qua Crossref/Semantic Scholar/arXiv). Dữ liệu thật dùng chung: NOAA OISST v2.1, vùng Biển Đông/SEA (5-25°N,100-120°E), 12 ngày đại diện năm 2020, tải qua AWS Open Data bucket noaa-cdr-sea-surface-temp-optimum-interpolation-pds.'
+SRC='8 thế hệ mô hình thời tiết/khí hậu, minh hoạ bằng notebook Python chạy thật + 1 bài báo đại diện mỗi thế hệ (DOI verify qua Crossref/Semantic Scholar/arXiv). Dữ liệu thật dùng chung: NOAA OISST v2.1, vùng Biển Đông/SEA (5-25°N,100-120°E), 12 ngày đại diện năm 2020, tải qua AWS Open Data bucket noaa-cdr-sea-surface-temp-optimum-interpolation-pds.'
 
 GENS=[('1','Thống kê/synoptic cổ điển','trước ~1950','Không giải phương trình vật lý: vẽ tay bản đồ synoptic + hồi quy thống kê/persistence trên lịch sử quan trắc','Không có cơ chế vật lý ràng buộc → thất bại hoàn toàn với hình thế chưa từng xảy ra trong lịch sử'),
  ('2','NWP nguyên thuỷ (Richardson→Charney)','1922→1950s','Giải trực tiếp phương trình nguyên thuỷ (Navier-Stokes xấp xỉ thuỷ tĩnh) bằng sai phân hữu hạn; Charney 1950 đơn giản hoá xuống mô hình barotropic 1 tầng để chạy ổn định trên ENIAC','Chỉ 1 tầng, miền nhỏ, không tham số hoá vật lý (mây/bức xạ/đối lưu) → không dự báo được thời tiết chi tiết'),
@@ -34,15 +34,15 @@ B.add('Dữ liệu SST thật dùng chung cho demo của 8 thế hệ là bộ n
 B.add('Vì sao demo thế hệ 4 (CMIP Coupled ESM) KHÔNG dùng dữ liệu CMIP6 thật?',
     'Vì ESGF (nơi phân phối CMIP6) cần đăng ký/API phức tạp, không khả thi trong phạm vi demo nhanh — notebook dùng nhiễu thống kê (bootstrap+Gaussian) trên nền SST thật để minh hoạ khái niệm ensemble spread, có ghi rõ cảnh báo ⚠️',
     ['Vì CMIP6 không tồn tại dữ liệu công khai nào','Vì CMIP6 chỉ có dữ liệu cho Bắc Mỹ','Vì notebook không cho phép dùng dữ liệu NetCDF'],
-    'Đây là một flag minh bạch quan trọng ghi trong GiaiThich.md thế hệ 4: KHÔNG phải dữ liệu CMIP6 thật, chỉ là minh hoạ khái niệm ensemble bằng nhiễu thống kê giả lập trên nền 1 chuỗi SST thật.',level=2,topic='Flag-minh-bach')
+    'Đây là một flag minh bạch quan trọng của thế hệ 4: KHÔNG phải dữ liệu CMIP6 thật, chỉ là minh hoạ khái niệm ensemble bằng nhiễu thống kê giả lập trên nền 1 chuỗi SST thật.',level=2,topic='Flag-minh-bach')
 B.add('Vì sao demo thế hệ 5 (RCM/CORDEX) không chạy lại RegCM4/CCAM/HadREM3 thật?',
     'Vì chạy RCM thật cần tài nguyên siêu tính toán (HPC) rất lớn — minh hoạ sư phạm bằng nội suy + cấu trúc small-scale lấy từ OISST độ phân giải cao thật thay thế',
     ['Vì RegCM4/CCAM/HadREM3 là phần mềm đóng, không thể cài đặt','Vì RCM chỉ chạy được trên Windows','Vì bài báo #2 không công bố mã nguồn nào'],
-    'GiaiThich.md thế hệ 5 ghi rõ: không chạy lại 3 mô hình RCM thật (cần HPC); thay vào đó minh hoạ bằng coarsen+nội suy+thêm cấu trúc small-scale từ OISST thật, đo RMSE để minh hoạ hiệu quả của downscaling.',level=2,topic='Flag-minh-bach')
+    'Thế hệ 5 không chạy lại 3 mô hình RCM thật (cần HPC); thay vào đó minh hoạ bằng coarsen+nội suy+thêm cấu trúc small-scale từ OISST thật, đo RMSE để minh hoạ hiệu quả của downscaling.',level=2,topic='Flag-minh-bach')
 B.add('Vì sao demo thế hệ 8 (QRC) dùng Echo State Network cổ điển thay vì mạch lượng tử qiskit thật?',
     'Vì cần nhiều thời gian hơn để debug đúng kiến trúc spin-chain lượng tử theo paper — ESN minh hoạ đúng NGUYÊN LÝ chung của reservoir computing (fixed reservoir + readout tuyến tính train bằng ridge regression closed-form), không mô phỏng mạch lượng tử thật',
     ['Vì qiskit không tồn tại trên Python','Vì ESN cho kết quả tốt hơn QRC thật nên được ưu tiên dùng luôn','Vì paper QRC gốc cũng chỉ dùng ESN, không có mạch lượng tử nào'],
-    'GiaiThich.md thế hệ 8 nêu rõ: demo dùng ESN cổ điển (fixed random reservoir, spectral radius <1, readout ridge regression) để minh hoạ nguyên lý RC chung — đây là một sự đơn giản hoá có chủ đích, có ghi flag, KHÔNG phải mạch lượng tử qiskit theo đúng Hamiltonian MFIM của paper QRC.',level=2,topic='Flag-minh-bach')
+    'Thế hệ 8 dùng ESN cổ điển (fixed random reservoir, spectral radius <1, readout ridge regression) để minh hoạ nguyên lý RC chung — đây là một sự đơn giản hoá có chủ đích, có ghi flag, KHÔNG phải mạch lượng tử qiskit theo đúng Hamiltonian MFIM của paper QRC.',level=2,topic='Flag-minh-bach')
 B.add('Quantile Mapping (thế hệ 6) hoạt động theo nguyên tắc nào?',
     'Map từng giá trị mô hình theo đúng quantile của nó trong phân phối mô hình, sang giá trị tương ứng ở quantile đó trong phân phối quan trắc — dùng hàm phân phối tích luỹ thực nghiệm, không giả định dạng phân phối tham số',
     ['Cộng thêm 1 hằng số bias trung bình cố định vào mọi giá trị mô hình','Nhân mọi giá trị mô hình với 1 hệ số khuếch đại cố định duy nhất','Thay toàn bộ giá trị mô hình bằng trung bình của quan trắc'],
@@ -86,8 +86,8 @@ B.add('Fujii & Nakajima (2017) — bài đại diện gốc của QRC (thế h�
     ['Không có liên hệ nào, đây là 2 nhánh nghiên cứu độc lập','Fujii & Nakajima (2017) phản bác hoàn toàn ý tưởng QRC','Fujii & Nakajima (2017) là bài mở rộng CỦA paper nền QRC, xuất bản sau'],
     'Fujii & Nakajima (2017, Phys. Rev. Applied 8, 024030) là bài ĐẦU TIÊN đề xuất dùng động lực học lượng tử hỗn loạn (disordered-ensemble) làm reservoir cho machine learning — nền tảng gốc mà paper QRC chính của dự án (2026) trích dẫn và xây dựng tiếp, cũng là gốc rễ lý thuyết cho thiết kế QRC mở rộng ở Module 5.',level=3,topic='Bai-dai-dien')
 B.add('Có bài báo nào được dự án GHI NHẬN (qua khai thác bibliography, CHƯA tải/đọc full-text) là ứng viên cho một "thế hệ thứ 9" tiềm năng, tiếp sau QRC/Drifting?',
-    'Buonomo, Savage, Dong, Becker, Jones, Tian & Sun (2024), J. Geophys. Res.-Atmos. 129 — về RCM "convection-permitting" (độ phân giải dưới 5km, không cần tham số hoá đối lưu) — mới chỉ là GHI NHẬN từ khai thác bibliography, CHƯA chính thức thêm vào 08_The_He_Mo_Hinh_Thoi_Tiet/',
-    ['Có, và đã chính thức thêm thành thế hệ 9 với đầy đủ GiaiThich.md + demo.ipynb','Không có ứng viên nào được ghi nhận, thế hệ 8 là thế hệ cuối cùng được biết tới','Thế hệ 9 đã được xác nhận là chính QRC/Drifting, không cần ứng viên nào khác'],
+    'Buonomo, Savage, Dong, Becker, Jones, Tian & Sun (2024), J. Geophys. Res.-Atmos. 129 — về RCM "convection-permitting" (độ phân giải dưới 5km, không cần tham số hoá đối lưu) — mới chỉ là GHI NHẬN từ khai thác bibliography, CHƯA chính thức thêm vào hệ thống 8 thế hệ này',
+    ['Có, và đã chính thức thêm thành thế hệ 9 với đầy đủ nội dung giải thích + notebook minh hoạ','Không có ứng viên nào được ghi nhận, thế hệ 8 là thế hệ cuối cùng được biết tới','Thế hệ 9 đã được xác nhận là chính QRC/Drifting, không cần ứng viên nào khác'],
     'Khai thác bibliography của bài #2 (CORDEX-SEA) tìm thấy Buonomo et al. (2024) về RCM convection-permitting (<5km, bỏ qua tham số hoá đối lưu hoàn toàn) — một hướng ĐỘ PHÂN GIẢI CAO HƠN cả CORDEX-SEA hiện tại (12-25km) — đáng chú ý nhưng CHƯA được tải/đọc full-text, CHƯA qua bước verify đầy đủ như 8 thế hệ đã có — ghi nhận trung thực là "ứng viên observed, chưa tích hợp" thay vì vội thêm thành thế hệ chính thức.',level=3,topic='The-he-9')
 
 print('M7 added:',len(B.items))
@@ -132,16 +132,16 @@ parts.append(dict(title='Bài báo đại diện mỗi thế hệ',bullets=['DOI
        ['8 (Drifting gốc)','Deng, Li, Li, Du, He (2026), arXiv:2602.04770','Paper nền Module 4/5'],
        ['9? (chưa tích hợp)','Buonomo et al. (2024), <i>JGR-Atmos.</i> 129 — RCM convection-permitting &lt;5km','⚠️ Chỉ ghi nhận qua khai thác bibliography, CHƯA tải/đọc full-text']]),
     'PHẦN 10 · Bài đại diện','Mỗi thế hệ có ít nhất 1 bài báo gốc đã verify DOI (trừ thế hệ 1 — không có bài gốc đơn lẻ)',
-    explain='Nguồn: 09_References_Mo_Rong/Bai_Bao_Dai_Dien_Cac_The_He.md. Verify = tra được DOI/arXiv qua ≥1 nguồn độc lập (Crossref/Semantic Scholar/arXiv trực tiếp), KHÔNG đồng nghĩa đã tải/đọc full-text từng bài — khác hẳn 13 bài Q1/Q2 đã tải+verify đầy đủ ở Module 6. Dòng thế hệ 9 giữ nguyên trạng thái "ứng viên quan sát được, chưa tích hợp chính thức" theo đúng khai thác bibliography, không tự ý nâng cấp.'),
+    explain='Verify = tra được DOI/arXiv qua ≥1 nguồn độc lập (Crossref/Semantic Scholar/arXiv trực tiếp), KHÔNG đồng nghĩa đã tải/đọc full-text từng bài — khác hẳn 13 bài Q1/Q2 đã tải+verify đầy đủ ở Module 6. Dòng thế hệ 9 giữ nguyên trạng thái "ứng viên quan sát được, chưa tích hợp chính thức" theo đúng khai thác bibliography, không tự ý nâng cấp.'),
 ]))
 
 quiz=B.items
 module_page('m7','07-cac-the-he-mo-hinh-thoi-tiet',
   title='M7 · Các thế hệ mô hình thời tiết/khí hậu',
   subtitle='8 thế hệ: thống kê cổ điển → NWP → GCM → CMIP ESM → RCM/CORDEX → statistical downscaling → ML weather → QRC/Drifting',
-  source=SRC, status=f'HOÀN CHỈNH — {len(quiz)} câu quiz, bám sát README + 8 file GiaiThich.md + flag minh bạch demo.ipynb + bảng bài đại diện 8 thế hệ (DOI verify)',
+  source=SRC, status=f'HOÀN CHỈNH — {len(quiz)} câu quiz, mỗi thế hệ có nguyên lý/giới hạn + notebook minh hoạ chạy thật + bài báo đại diện (DOI verify)',
   parts=parts, quiz_items=quiz,
-  notes='<h2>Ghi chú</h2><p>Toàn bộ nguyên lý/giới hạn/lý do chuyển thế hệ trích trực tiếp từ 8 file GiaiThich.md (đã verify tồn tại, mỗi file 18-28 dòng, có demo.ipynb kèm theo đã chạy thật không lỗi theo khai báo của nguồn). Các cảnh báo "⚠️ KHÔNG phải dữ liệu/mô hình thật" được giữ nguyên, không lược bỏ, theo đúng yêu cầu minh bạch. Bảng bài đại diện mỗi thế hệ (PHẦN 10) bổ sung từ 09_References_Mo_Rong/Bai_Bao_Dai_Dien_Cac_The_He.md — DOI/arXiv đã verify gián tiếp (Crossref/Semantic Scholar/arXiv), không đồng nghĩa đã đọc full-text từng bài.</p>',
+  notes='<h2>Ghi chú</h2><p>Toàn bộ nguyên lý/giới hạn/lý do chuyển thế hệ đi kèm 1 notebook Python minh hoạ đã chạy thật không lỗi cho từng thế hệ. Các cảnh báo "⚠️ KHÔNG phải dữ liệu/mô hình thật" được giữ nguyên, không lược bỏ, theo đúng yêu cầu minh bạch. Bảng bài đại diện mỗi thế hệ (PHẦN 10) có DOI/arXiv đã verify gián tiếp (Crossref/Semantic Scholar/arXiv), không đồng nghĩa đã đọc full-text từng bài.</p>',
   notebook_links=[(f'{i:02d}_{n}.ipynb','../../notebooks/m7_the_he_mo_hinh/'+fn) for i,n,fn in [
     (1,'Thong_Ke_Co_Dien','01_Thong_Ke_Co_Dien.ipynb'),(2,'NWP_Nguyen_Thuy','02_NWP_Nguyen_Thuy.ipynb'),
     (3,'GCM','03_GCM.ipynb'),(4,'CMIP_Coupled_ESM','04_CMIP_Coupled_ESM.ipynb'),

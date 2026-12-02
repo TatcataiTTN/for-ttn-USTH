@@ -22,9 +22,9 @@ STATUS={
  'm2':('HOÀN CHỈNH (phần lõi)',f'13 slide, {QUIZ_COUNT["m2"]} câu quiz, bám full-text paper QRC + lịch sử Reservoir Computing'),
  'm3':('HOÀN CHỈNH (phần lõi)',f'10 slide + 1 sơ đồ lineage SVG, {QUIZ_COUNT["m3"]} câu quiz, lịch sử RC + ví dụ thật (luận văn RNN/LSTM/GRU/TCN) + Nhánh B ConvLSTM/TrajGRU'),
  'm4':('HOÀN CHỈNH (phần lõi)',f'5 slide + 1 sơ đồ lineage SVG, {QUIZ_COUNT["m4"]} câu quiz, bám full-text paper Drifting + lịch sử generative model'),
- 'm5':('HOÀN CHỈNH (phần lõi)',f'11 slide, {QUIZ_COUNT["m5"]} câu quiz, 2 NOTE thiết kế + case-study WBGT thật + baseline DL + Đánh giá mô hình khí hậu dùng chung (loss/POD/FAR/CSI/HSS/KGE)'),
+ 'm5':('HOÀN CHỈNH (phần lõi)',f'11 slide, {QUIZ_COUNT["m5"]} câu quiz, 2 thiết kế mở rộng (QRC + Drifting) + case-study WBGT thật + baseline DL + Đánh giá mô hình khí hậu dùng chung (loss/POD/FAR/CSI/HSS/KGE)'),
  'm6':('HOÀN CHỈNH (phần lõi)',f'4 phần, {QUIZ_COUNT["m6"]} câu quiz, bám bảng Q1/Q2 + 5 textbook + dataset CMIP6-VN (nay là bài Q1 đầy đủ) + khung R1-R7'),
- 'm7':('HOÀN CHỈNH','9 phần (8 thế hệ + bảng minh bạch), 22 câu quiz, bám sát README + 8 GiaiThich.md + flag minh bạch demo.ipynb'),
+ 'm7':('HOÀN CHỈNH',f'9 phần (8 thế hệ + bảng minh bạch), {QUIZ_COUNT["m7"]} câu quiz, mỗi thế hệ có nguyên lý/giới hạn + notebook minh hoạ chạy thật + bài báo đại diện (DOI verify)'),
 }
 cards=''
 for mid,slug,title in MODULES:
@@ -64,7 +64,7 @@ body=f'''<div class="usth-banner"><img src="assets/logos/usth_logo.png"><div><di
 ])}
 
 <h2>Trạng thái dự án (trung thực, không che giấu phần chưa xong)</h2>
-<p>Cả 7 module có nội dung THẬT bám nguồn (paper full-text, NOTE thiết kế, literature review, GiaiThich.md, luận văn, abstract hội nghị). <b>Số câu quiz/module ({min(QUIZ_COUNT.values())}-{max(QUIZ_COUNT.values())} câu, tổng {QUIZ_TOTAL} câu) vẫn chưa đạt mốc ~150/module ban đầu</b> — ưu tiên câu có nguồn thật, không nhồi filler. Quiz-bias (correct-longest-ratio) đã hiệu chỉnh về khoảng 0-0.33 cho M1-M6 (mục tiêu ~0.25, ngẫu nhiên 1/4) bằng thuật toán đệm độ dài có kiểm soát; M7 ở 0.59 (chưa áp dụng thuật toán mới). 4 trang công cụ (Ngân hàng, Lab, Luyện đề, Nguồn) đã verify chạy được bằng Chrome headless thật nhưng CHƯA được người dùng thật sử dụng thử.</p>
+<p>Cả 7 module có nội dung THẬT bám nguồn (paper full-text, thiết kế mở rộng, literature review, textbook/giáo trình, luận văn, abstract hội nghị). <b>Số câu quiz/module ({min(QUIZ_COUNT.values())}-{max(QUIZ_COUNT.values())} câu, tổng {QUIZ_TOTAL} câu) vẫn chưa đạt mốc ~150/module ban đầu</b> — ưu tiên câu có nguồn thật, không nhồi filler. Quiz-bias (correct-longest-ratio) đã hiệu chỉnh về khoảng 0-0.33 cho M1-M6 (mục tiêu ~0.25, ngẫu nhiên 1/4) bằng thuật toán đệm độ dài có kiểm soát; M7 ở 0.59 (chưa áp dụng thuật toán mới). 4 trang công cụ (Ngân hàng, Lab, Luyện đề, Nguồn) đã verify chạy được bằng Chrome headless thật nhưng CHƯA được người dùng thật sử dụng thử.</p>
 <script>(function(){{try{{
   var raw=localStorage.getItem('bank:all');
   if(!raw)return;

@@ -6,7 +6,7 @@ from qcore import Bank, audit, balance_length
 from sitelib import module_page
 
 B=Bank('m6',seed=6)
-SRC='06_Literature_Review_Mo_Rong/Bang_Danh_Gia_Q1_Q2.md (16 bài xét, 13 tải thành công) + 07_Giao_Trinh_Nen_Tang/ (Hartmann, Ding 1994, Hayhoe 2021, slide Page 2022)'
+SRC='Literature review mở rộng: 16 bài xét duyệt Q1/Q2, 13 tải full-text thành công + 5 tài liệu nền tảng (Hartmann; Ding 1994, Monsoon over China; Hayhoe et al. 2021; Page 2022, IS-ENES3 lecture slides)'
 
 B.add('Trong literature review mở rộng, nhóm "ENSO/PDO/Victoria Mode/EASM Teleconnection" tải thành công bao nhiêu bài, và bài nào được đánh giá "quan trọng nhất" vì dùng đúng kiến trúc reservoir computing?',
     '4 bài tải thành công trong nhóm; quan trọng nhất là Zhang, Meng, Qiu et al. (2026) "Enhancing predictability limits of ENSO with physics-guided Deep Echo State Networks" (npj Climate and Atmospheric Science)',
@@ -28,15 +28,15 @@ B.add('Tổng kết số liệu literature review mở rộng: bao nhiêu bài �
     '16 bài xét kỹ, 13 tải thành công & verify, 3 bài thất bại (có lý do cụ thể, không bịa)',
     ['50 bài xét kỹ, 50 bài tải thành công, không có bài thất bại nào','16 bài xét kỹ, 16 bài tải thành công, không có thất bại','13 bài xét kỹ, 3 bài tải thành công, 10 bài thất bại'],
     'Mục Tổng kết của bảng đánh giá ghi rõ: 16 bài xét, 13 tải & verify thành công, 3 thất bại có lý do cụ thể (Wiley chặn dù Unpaywall báo gold OA; IOPscience chặn CAPTCHA; 1 bài chưa kịp xử lý do giới hạn thời gian) — không đạt mốc 40-50 bài ban đầu nhưng ưu tiên chất lượng.',level=1,topic='Tong-ket')
-B.add('Textbook nào trong 07_Giao_Trinh_Nen_Tang/ là nguồn kinh điển cho East Asian Summer Monsoon (EASM), dùng trong cả paper #1 và module M1?',
+B.add('Textbook nào là nguồn kinh điển cho East Asian Summer Monsoon (EASM), dùng trong cả paper #1 và module M1?',
     'Ding Yihui (1994), "Monsoon over China", Kluwer Academic Publishers',
     ['Hartmann, "Global Physical Climatology"','Hayhoe et al. (2021), "Downscaling Techniques for High-Resolution Climate Projections"','Maraun & Widmann (2017), "Statistical Downscaling and Bias Correction"'],
-    'Ding (1994) "Monsoon over China" là textbook kinh điển về EASM đã tải và verify (file `Ding1994_Monsoon_over_China.pdf`, 07_Giao_Trinh_Nen_Tang/EASM_Monsoon/) — nguồn nền cho phần lý thuyết gió mùa cổ điển trong Module 1.',level=1,topic='Textbook')
+    'Ding (1994) "Monsoon over China" là textbook kinh điển về EASM đã tải và verify đầy đủ — nguồn nền cho phần lý thuyết gió mùa cổ điển trong Module 1.',level=1,topic='Textbook')
 B.add('Hartmann, "Global Physical Climatology" được dùng trong hệ thống này để cung cấp nền tảng gì?',
     'Nền tảng vật lý khí quyển-đại dương chung (hoàn lưu Hadley/Walker, cân bằng năng lượng, động lực khí hậu cơ bản) — không đặc thù riêng cho ENSO hay downscaling',
     ['Chỉ cung cấp số liệu thống kê về Victoria Mode, không liên quan gì khác','Chỉ là sách hướng dẫn dùng phần mềm thống kê SPSS','Chỉ liên quan tới Reservoir Computing, không liên quan khí hậu học'],
     'Hartmann cung cấp kiến thức nền chung (atmospheric & ocean general circulation) — dùng trong Module 1 để giải thích Bjerknes feedback, hoàn lưu Walker, và cơ chế đối lưu nhiệt đới làm nền cho cả 2 hướng QRC (ENSO) và Drifting (downscaling).',level=1,topic='Textbook')
-B.add('File "Page2022_Statistical_Downscaling_BiasCorrection_LectureSlides_IS-ENES3.pdf" trong 07_Giao_Trinh_Nen_Tang/Downscaling/ thực chất là loại tài liệu gì?',
+B.add('Tài liệu "Page (2022)" tìm được qua IS-ENES3 Autumn School thực chất là loại tài liệu gì (khác gì so với dự kiến ban đầu)?',
     'Slide bài giảng (lecture slides) từ trường thu IS-ENES3 Autumn School 2022, KHÔNG phải sách Maraun & Widmann (2017) như đề xuất ban đầu',
     ['Đúng là bản PDF đầy đủ của sách Maraun & Widmann (2017)','Một bài báo tạp chí Q1 về bias correction','Mã nguồn Python cho thuật toán Quantile Mapping'],
     'Khi verify nội dung thật (pdftotext), file này là slide bài giảng của Christian Pagé tại IS-ENES3 Central&Eastern Europe Autumn School (Prague, 2022), không phải sách đã đề xuất — một trường hợp minh bạch đã ghi lại: "tải lộn tài liệu khác nhưng cùng chủ đề", không phải tài liệu đã yêu cầu ban đầu.',level=2,topic='Flag-minh-bach')
@@ -100,10 +100,10 @@ parts=[
        ['2. CORDEX/CMIP6 SEA Downscaling','—','0 (không có bài mới)','Không nhồi bài yếu — khoảng trống search thật'],
        ['3. Quantum Reservoir Computing/QELM','5','4','Kornjača et al. 2024 — QRC phần cứng thật 108 qubit (neutral-atom)'],
        ['4. Generative/Diffusion/Flow/Drifting khí hậu','6','6','Debeire et al. 2026 — Physics-Constrained Flow Matching (PC-AFM)']]),
-    'PHẦN 1 · Tổng quan','4 nhóm từ khoá, 16 bài xét, 13 tải thành công (số liệu thật từ Bang_Danh_Gia_Q1_Q2.md)',
+    'PHẦN 1 · Tổng quan','4 nhóm từ khoá, 16 bài xét, 13 tải thành công (số liệu thật từ bảng đánh giá literature review)',
     explain='Nhóm 2 (CORDEX-SEA) không có bài mới không phải vì bỏ sót mà vì search thật sự không ra kết quả — nguyên tắc "chất lượng hơn số lượng" được áp dụng xuyên suốt, không nhồi bài không liên quan.'),
    sl(callout('warn','Flags minh bạch quan trọng','Quartile CHƯA verify trực tiếp qua Scimago (chỉ dựa uy tín tạp chí đã biết); 3 bài thất bại có lý do cụ thể (Wiley chặn dù Unpaywall báo gold OA; IOPscience CAPTCHA; 1 bài chưa kịp xử lý) — không bịa, không che giấu các điểm chưa chắc.'),
-    'PHẦN 1 · Tổng quan','Flags trung thực (giữ nguyên từ Bang_Danh_Gia_Q1_Q2.md)'),
+    'PHẦN 1 · Tổng quan','Flags trung thực (giữ nguyên từ bảng đánh giá gốc)'),
  ]),
  dict(title='Bài nổi bật từng nhóm',bullets=['Deep ESN cho ENSO','QRC phần cứng thật','PC-AFM'],slides=[
    sl(ul(['<b>Zhang, Meng, Qiu et al. (2026)</b>, npj Climate and Atmospheric Science — Deep Echo State Network áp dụng TRỰC TIẾP cho dự báo ENSO/Niño-3.4 — baseline reservoir computing cổ điển quan trọng nhất để so sánh với thiết kế QRC ở Module 5.',
@@ -170,5 +170,5 @@ module_page('m6','06-literature-textbook',
   subtitle='13 bài Q1/Q2 (2020-2026) tải thành công + 5 tài liệu nền tảng (Hartmann, Ding 1994, Hayhoe 2021, slide Page 2022)',
   source=SRC, status=f'HOÀN CHỈNH — {len(quiz)} câu quiz bám sát bảng đánh giá thật + nội dung textbook đã verify',
   parts=parts, quiz_items=quiz,
-  notes='<h2>Ghi chú</h2><p>Toàn bộ số liệu (16 bài xét, 13 tải thành công, lý do 3 bài thất bại, flag quartile chưa verify Scimago) trích trực tiếp từ Bang_Danh_Gia_Q1_Q2.md. Vai trò từng textbook xác nhận bằng cách đọc trang đầu PDF thật (pdftotext) ở phiên tải trước — phát hiện Page (2022) là slide bài giảng, không phải sách Maraun&Widmann như dự định ban đầu, được giữ nguyên minh bạch trong bảng.</p>')
+  notes='<h2>Ghi chú</h2><p>Toàn bộ số liệu (16 bài xét, 13 tải thành công, lý do 3 bài thất bại, flag quartile chưa verify Scimago) lấy từ bảng đánh giá literature review gốc của dự án. Vai trò từng textbook xác nhận bằng cách đọc trực tiếp nội dung PDF thật — phát hiện Page (2022) là slide bài giảng, không phải sách Maraun&Widmann như dự định ban đầu, được giữ nguyên minh bạch trong bảng.</p>')
 print('Module 6 xong.')

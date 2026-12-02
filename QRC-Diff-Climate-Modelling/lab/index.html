@@ -11,14 +11,13 @@
 
 <div class="callout info"><b class="t">Nguồn số liệu dùng chung cho Lab</b>
 NOAA OISST v2.1, vùng Biển Đông/SEA (5–25°N, 100–120°E), 12 tháng năm 2020 — đúng dữ liệu thật đã tải
-và verify trong <code>08_The_He_Mo_Hinh_Thoi_Tiet/_data_cache/oisst_SEA_2020_monthly_sample.nc</code>
-(xem M7). Mọi widget dưới đây dùng lại CHÍNH 12 giá trị SST thật này hoặc 1 lát cắt lưới thật (tháng
+và verify (xem M7, Phần nguồn dữ liệu). Mọi widget dưới đây dùng lại CHÍNH 12 giá trị SST thật này hoặc 1 lát cắt lưới thật (tháng
 7/2020) — không dùng số liệu bịa.</div>
 
 <!-- ============ WIDGET 1 ============ -->
 <section class="lab-card" id="w1">
 <h2>1 · Hồi quy thống kê cổ điển — dự báo SST(t+1) từ SST(t)</h2>
-<p class="src">Nguồn: <code>08_The_He_Mo_Hinh_Thoi_Tiet/01_Thong_Ke_Co_Dien/demo.ipynb</code> (Thế hệ 1 — thống kê/kinh nghiệm, trước NWP). Đây là mô hình hồi quy tuyến tính đơn giản, KHÔNG phải cách tính chỉ số PDO/ENSO chuẩn (vốn cần EOF trên trường SST đa thập kỷ) — ghi rõ để tránh hiểu nhầm.</p>
+<p class="src">Minh hoạ cho <b>Thế hệ 1 — thống kê/kinh nghiệm, trước NWP</b> (xem M7). Đây là mô hình hồi quy tuyến tính đơn giản, KHÔNG phải cách tính chỉ số PDO/ENSO chuẩn (vốn cần EOF trên trường SST đa thập kỷ) — ghi rõ để tránh hiểu nhầm.</p>
 <div class="pd-formula"><div class="pd-formula-label">Công thức</div><div class="pd-formula-math">SST(t+1) = a·SST(t) + b &nbsp; (hồi quy tuyến tính bình phương tối thiểu, không phương trình vật lý)</div></div>
 <div class="lab-grid">
   <div class="lab-ctrl">
@@ -33,7 +32,7 @@ và verify trong <code>08_The_He_Mo_Hinh_Thoi_Tiet/_data_cache/oisst_SEA_2020_mo
 <!-- ============ WIDGET 2 ============ -->
 <section class="lab-card" id="w2">
 <h2>2 · Reservoir Computing / QRC-lite — fixed reservoir + readout tuyến tính</h2>
-<p class="src">Nguồn: <code>08_The_He_Mo_Hinh_Thoi_Tiet/08_QRC_Drifting/demo.ipynb</code>. Echo State Network cổ điển minh hoạ ĐÚNG nguyên lý QRC thật: reservoir KHÔNG huấn luyện gradient (chỉ tiến hoá cố định), chỉ readout tuyến tính được train bằng ridge regression closed-form.</p>
+<p class="src">Minh hoạ cho <b>Thế hệ 8 — QRC/Drifting</b> (xem M7, M2). Echo State Network cổ điển minh hoạ ĐÚNG nguyên lý QRC thật: reservoir KHÔNG huấn luyện gradient (chỉ tiến hoá cố định), chỉ readout tuyến tính được train bằng ridge regression closed-form.</p>
 <div class="pd-formula"><div class="pd-formula-label">Công thức</div><div class="pd-formula-math">state(t) = (1−leak)·state(t−1) + leak·tanh(W_res·state(t−1) + W_in·u(t)) &nbsp;|&nbsp; W_out = (SᵀS + λI)⁻¹Sᵀy</div></div>
 <div class="lab-grid">
   <div class="lab-ctrl">
@@ -51,7 +50,7 @@ và verify trong <code>08_The_He_Mo_Hinh_Thoi_Tiet/_data_cache/oisst_SEA_2020_mo
 <!-- ============ WIDGET 3 ============ -->
 <section class="lab-card" id="w3">
 <h2>3 · Quantile Mapping — hiệu chỉnh lệch (bias correction)</h2>
-<p class="src">Nguồn: <code>08_The_He_Mo_Hinh_Thoi_Tiet/06_Statistical_Downscaling_BiasCorrection/demo.ipynb</code> (Thế hệ 6). Dùng lưới SST thật tháng 7/2020 (80×80 điểm, đã mask đất liền).</p>
+<p class="src">Minh hoạ cho <b>Thế hệ 6 — Statistical Downscaling/Bias Correction</b> (xem M7). Dùng lưới SST thật tháng 7/2020 (80×80 điểm, đã mask đất liền).</p>
 <div class="pd-formula"><div class="pd-formula-label">Công thức (empirical quantile mapping)</div><div class="pd-formula-math">corrected(x) = ECDF_obs⁻¹( ECDF_model(x) )</div></div>
 <p class="note">⚠️ Widget này dùng <b>bộ lọc trung bình trượt (box-blur)</b> làm "mô hình thô" thay cho đúng bước <code>coarsen().mean().interp_like()</code> của notebook gốc (đổi lưới rồi nội suy lại) — cùng bản chất vật lý (mất chi tiết mịn/làm mượt dữ liệu thật), đơn giản hoá cách dựng lại lưới để chạy mượt trên trình duyệt. Số liệu nền vẫn là SST thật 100%.</p>
 <div class="lab-grid">
@@ -70,7 +69,7 @@ và verify trong <code>08_The_He_Mo_Hinh_Thoi_Tiet/_data_cache/oisst_SEA_2020_mo
 <!-- ============ WIDGET 4 ============ -->
 <section class="lab-card" id="w4">
 <h2>4 · Drifting toy field — pushforward q = f<sub>#</sub>p<sub>ε</sub></h2>
-<p class="src">Nguồn: <code>08_The_He_Mo_Hinh_Thoi_Tiet/08_QRC_Drifting/demo.ipynb</code>, bám công thức pushforward trong <code>2602.04770v2.pdf</code> (M4). Đích đến = phân phối 12 giá trị SST thật đã chuẩn hoá.</p>
+<p class="src">Minh hoạ cho <b>Thế hệ 8 — Drifting</b>, bám công thức pushforward của paper gốc Drifting Model (trích dẫn đầy đủ ở M4). Đích đến = phân phối 12 giá trị SST thật đã chuẩn hoá.</p>
 <div class="pd-formula"><div class="pd-formula-label">Công thức (toy drift, Gaussian-kernel)</div><div class="pd-formula-math">x ← x + step·( Σᵢ wᵢ·targetᵢ − x ), &nbsp; wᵢ ∝ exp(−½(x−targetᵢ)²)</div></div>
 <div class="lab-grid">
   <div class="lab-ctrl">
@@ -86,7 +85,7 @@ và verify trong <code>08_The_He_Mo_Hinh_Thoi_Tiet/_data_cache/oisst_SEA_2020_mo
 <!-- ============ WIDGET 5 ============ -->
 <section class="lab-card" id="w5">
 <h2>5 · Bộ metric đánh giá mô hình khí hậu — POD/FAR/CSI/HSS &amp; KGE</h2>
-<p class="src">Nguồn: <code>12_Thesis_NguyenHuyHoang_Precipitation_DL/Kien_Thuc_Rut_Ra_Cho_Module.md</code> mục 4 (luận văn Nguyễn Huy Hoàng, 2026). Công thức HSS theo chuẩn khí tượng (Heidke Skill Score) — luận văn gốc chỉ mô tả bằng lời, không ghi công thức tường minh ở đoạn đã đọc, nên dùng công thức chuẩn ngành thay vì trích nguyên văn.</p>
+<p class="src">Nguồn: Luận văn thạc sĩ Nguyễn Huy Hoàng (2026), USTH, GVHD TS Nguyễn Xuân Thành (xem M3, M5). Công thức HSS theo chuẩn khí tượng (Heidke Skill Score) — luận văn gốc chỉ mô tả bằng lời, không ghi công thức tường minh ở đoạn đã đọc, nên dùng công thức chuẩn ngành thay vì trích nguyên văn.</p>
 <div class="lab-grid">
   <div class="lab-ctrl">
     <h3>Bảng tình huống (sự kiện mưa ≥ ngưỡng)</h3>

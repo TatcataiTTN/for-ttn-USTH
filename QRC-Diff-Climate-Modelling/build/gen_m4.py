@@ -167,7 +167,7 @@ parts=[
  ]),
  dict(title='References',bullets=['Hình đã dùng trong module này'],slides=[
    sl(ul(['Fig. 1 — Deng, M., Li, H., Li, T., Du, Y. & He, K. (2026). "Generative Modeling via Drifting." arXiv:2602.04770v2. Trang 1.',
-      'Addison et al. (2024, JAMES, arXiv:2407.14158); Schmidt et al. (2024/25, arXiv:2412.15361); Watt & Mansfield (2024, arXiv:2404.17752); Shidqi et al. (2023, arXiv:2312.07112); Wetherell (2026, arXiv:2606.00281); Debeire et al. (2026, arXiv:2604.03459) — 6 bài full-text verify, xem `06_Literature_Review_Mo_Rong/Generative_Drifting_Climate/`.']),
+      'Addison et al. (2024, JAMES, arXiv:2407.14158); Schmidt et al. (2024/25, arXiv:2412.15361); Watt & Mansfield (2024, arXiv:2404.17752); Shidqi et al. (2023, arXiv:2312.07112); Wetherell (2026, arXiv:2606.00281); Debeire et al. (2026, arXiv:2604.03459) — 6 bài full-text verify.']),
     'PHẦN 4 · References','Nguồn hình ảnh & bài báo'),
  ]),
 ]
