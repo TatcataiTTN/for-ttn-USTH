@@ -28,5 +28,8 @@ for it in all_items:
 n_ = len(all_items); SP.LENRANK = dict(longest=rk[0] / n_, shortest=rk[3] / n_, n=n_, pos=[ps[i] / n_ for i in range(4)])
 report['_summary'] = SP.LENRANK
 SP.gallery_page(); SP.lecture_gallery_page(); SP.calculators_page(); SP.exam_page(all_items); SP.reference_page(); SP.resources_page(); SP.index_page(stats)
+import lecture_walkthrough as LW
+LWN = LW.build()
+print('LECTURE WALKTHROUGH lectures', LWN[0], 'exercises checked', LWN[1], 'conceptual', LWN[2])
 json.dump(report, open(os.path.join(ROOT, 'data', 'build_report.json'), 'w'), ensure_ascii=False, indent=1)
 print('TOTAL slides', sum(s['slides'] for s in stats), 'mcq', sum(s['mcq'] for s in stats), 'essays', sum(s['ess'] for s in stats))

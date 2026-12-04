@@ -17,6 +17,7 @@ Live site: https://tatcataittn.github.io/for-ttn-USTH/Atmospheric-Remote-Sensing
 | `lessons/NN-slug/bank.html` | Question bank: multiple choice with explanations + essays with solutions; filters, retry, saved progress |
 | `slides/<id>.html` | Module slides (1280×720 canvas, ← → keys, full screen) |
 | `calculators.html` | 16 in-browser calculators (added: lidar equation, DIAL, hydrostatic pressure, sink shares) |
+| `lectures/index.html`, `lectures/W1.html … W10.html` | **Lecture walkthrough**: all 233 pages of the lecture master in ten lectures that follow the modules; each slide card has the image, an English and Vietnamese script, a value level (★★★/★★/★), a “why it matters” note and exercises with hidden solutions checked by computer. EN / EN + VI / VI switch, slide viewer (← → F Esc, swipe), printable PDF “slide left, script right” (`lectures/pdf/W*-Lecture-script.pdf`) and the original deck PDF. Built by `build/lecture_walkthrough.py` from `build/lectures/ars_W*.py`; checked by `build/check_lecture.py` and `tests/lectures_test.py` |
 | `lecture-slides.html` | 137 selected pages of the lecture master (assets/images/lecture/), grouped by topic, filterable |
 | `slides-gallery.html` | The 11 class photos (slides and blackboard), full resolution on click |
 | `exam.html` | Five written papers (Paper 1 official, Papers 2–5 new: 44 questions, 122 parts, each part tagged A/B/C and with its Big-12 items) and twelve 15-question MCQ exams |

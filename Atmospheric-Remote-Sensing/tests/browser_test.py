@@ -17,7 +17,7 @@ def errs():
 def broken(): return d.execute_script("return [].filter.call(document.images,function(i){return i.complete&&i.naturalWidth===0&&i.loading!=='lazy'||(i.complete&&i.naturalWidth===0)}).map(function(i){return i.src})")
 slugs = ['start-here', '00-core-knowledge', 'atmosphere-ozone', '01-sinks-lifetime', '02-light-matter', '03-passive-trace-gas', '04-pointing-geometries', '05-averaging-kernels', '06-passive-aerosol', '07-scattering-regimes', '08-aerosol-altitude', 'satellite-case-studies', 'lidar']
 mids = ['p0', 'pa', 'pb', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'pc', 'pl']
-pages = ['index.html', 'calculators.html', 'exam.html', 'reference.html', 'resources.html', 'slides-gallery.html', 'lecture-slides.html'] + [f'lessons/{s_}/index.html' for s_ in slugs] + [f'lessons/{s_}/bank.html' for s_ in slugs] + [f'slides/{m}.html' for m in mids]
+pages = ['index.html', 'calculators.html', 'exam.html', 'reference.html', 'resources.html', 'slides-gallery.html', 'lecture-slides.html', 'lectures/index.html'] + [f'lectures/W{i}.html' for i in range(1, 11)] + [f'lessons/{s_}/index.html' for s_ in slugs] + [f'lessons/{s_}/bank.html' for s_ in slugs] + [f'slides/{m}.html' for m in mids]
 for p in pages:
     go(p); d.execute_script('window.scrollTo(0,document.body.scrollHeight)'); time.sleep(0.1)
     e = errs(); b = broken()

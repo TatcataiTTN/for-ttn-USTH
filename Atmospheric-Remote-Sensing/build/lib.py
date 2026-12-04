@@ -37,7 +37,7 @@ MODULES = [  # (id, slug, short title, English title)
 SRCLAB = {'p0': 'Course synthesis', 'pb': 'Lecture master (Cuesta)', 'pc': 'Lecture master (Cuesta)', 'pl': 'Lecture master (Cuesta)'}
 LABELS = {'p0': 'Start here', 'pa': 'Part A', 'pb': 'Part B', 'pc': 'Part C', 'pl': 'Part D'}
 NAV = [('Home', '{r}index.html'), ('Start here', '{r}lessons/start-here/index.html'), ('Calculators', '{r}calculators.html'), ('Mock exam', '{r}exam.html'),
-       ('Formulas & acronyms', '{r}reference.html'), ('Lecture pages', '{r}lecture-slides.html'), ('Lecture photos', '{r}slides-gallery.html'), ('Resources', '{r}resources.html')]
+       ('Formulas & acronyms', '{r}reference.html'), ('Lecture walkthrough', '{r}lectures/index.html'), ('Lecture pages', '{r}lecture-slides.html'), ('Lecture photos', '{r}slides-gallery.html'), ('Resources', '{r}resources.html')]
 FOOT = ('<p><b>Source:</b> the study pack <i>Satellite Remote Sensing of Atmospheric Composition — Study Guide</i> (8 theory questions with model answers, a mock exam, figures and the code that draws them) supplied by the student. '
         'Every calculated number on this site is recomputed in Python (numpy/scipy) and cross-checked with a second, independent method; see <code>notebooks/</code> and <code>data/verified.json</code>. '
         'This is unofficial self-study material by a USTH student and does not replace the lecturer\'s course. Official USTH logo; blue #273896 and red #ED1C24 were read from the logo pixels.</p>')
@@ -221,6 +221,12 @@ def extras_html(mod):
     return out
 
 
+def walkthrough_strip(pages):
+    """Links from a module page to the cards of the lecture walkthrough (script, why it matters, exercises) for the same lecture pages."""
+    import lecture_walkthrough as LW
+    return LW.walkthrough_links(None, pages)
+
+
 def lecture_strip(mid):
     """Thumbnails of the lecture-master pages relevant to a module (click = larger image)."""
     import lecture_pages as LP
@@ -229,4 +235,4 @@ def lecture_strip(mid):
     T = {p: t for p, g, t in LP.P}
     cells = ''.join(f'<figure class="ph"><a href="../../assets/images/lecture/full/p{p:03d}.jpg" target="_blank" rel="noopener"><img src="../../assets/images/lecture/thumb/p{p:03d}.jpg" loading="lazy" alt="{esc(T[p])}"></a><figcaption><b>p.{p}</b> {esc(T[p])}</figcaption></figure>' for p in pages if p in T)
     return ('<h2 id="lecpages">Lecture slides for this module (Cuesta master course)</h2><p style="font-size:.88rem;color:var(--muted)">'
-            f'{len(pages)} pages of the lecture “Remote Sensing of the Atmosphere: a focus on air composition” (J. Cuesta, UPEC). Page numbers refer to the lecture PDF. Click a page to enlarge; <a href="../../lecture-slides.html">browse all pages</a>.</p><div class="phgrid">{cells}</div>')
+            f'{len(pages)} pages of the lecture “Remote Sensing of the Atmosphere: a focus on air composition” (J. Cuesta, UPEC). Page numbers refer to the lecture PDF. Click a page to enlarge; <a href="../../lecture-slides.html">browse all pages</a>.</p><div class="phgrid">{cells}</div>' + walkthrough_strip(pages))
