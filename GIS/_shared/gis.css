@@ -1,0 +1,26 @@
+.hero{border-left:6px solid #ED1C24}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:14px 0}
+.mod-card{display:flex;flex-direction:column;gap:5px;border:1px solid var(--border);border-radius:10px;padding:14px;text-decoration:none;color:inherit;background:var(--card)}
+.mod-card:hover{border-color:#273896}
+.kpis{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.kpi{border:1px solid var(--border);border-radius:10px;padding:10px 18px;text-align:center}.kpi b{display:block;font-size:1.5rem}
+.panel{border:1px solid var(--border);border-radius:10px;padding:16px;margin:14px 0}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.controls select,.controls input{padding:6px 8px;border-radius:6px;border:1px solid var(--border);background:var(--bg);color:inherit}
+button.btn,.btn{cursor:pointer}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:transparent;color:inherit;font:inherit;cursor:pointer}
+.opt:hover{border-color:#273896}
+.opt.right{border-color:#1a7f37;background:rgba(26,127,55,.12)}
+.opt.wrong{border-color:#c62828;background:rgba(198,40,40,.12)}
+.opt.sel{border-color:#273896;background:rgba(39,56,150,.12)}
+.qpic{max-width:100%;max-height:70vh;display:block;margin:8px auto;border-radius:6px;cursor:zoom-in}
+.qpic.zoom{max-height:none;cursor:zoom-out}
+.expl{border-left:4px solid #273896;padding:8px 12px;margin:10px 0}
+.vi{opacity:.85}
+.muted{opacity:.65;font-size:.9em}
+figure.wide{margin:14px 0}figure.wide img{width:100%;height:auto;border-radius:6px}figure.wide figcaption{font-size:.92em;opacity:.8}
+.tbl{width:100%;border-collapse:collapse;margin:10px 0}.tbl th,.tbl td{border:1px solid var(--border);padding:5px 8px;vertical-align:top;text-align:left}
+.scroll{overflow-x:auto}
+textarea.ans{width:100%;min-height:130px;border-radius:8px;border:1px solid var(--border);background:transparent;color:inherit;padding:10px;font:inherit}
+#timer{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0;font-weight:bold}
+details.ans{margin:8px 0}details.ans summary{cursor:pointer;font-weight:600}
+img{max-width:100%}
