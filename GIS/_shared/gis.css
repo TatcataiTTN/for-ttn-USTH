@@ -24,3 +24,8 @@ textarea.ans{width:100%;min-height:130px;border-radius:8px;border:1px solid var(
 #timer{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0;font-weight:bold}
 details.ans{margin:8px 0}details.ans summary{cursor:pointer;font-weight:600}
 img{max-width:100%}
+
+.fillin{font-size:1.1rem;padding:.45rem .6rem;min-width:14rem;border:2px solid #9aa;border-radius:8px}.fillin.right{border-color:#1a8f3a;background:#e9f8ee}.fillin.wrong{border-color:#c62828;background:#fdecec}
+.blank{display:inline-block;border-bottom:2px solid #7a8794;min-width:5rem;color:transparent;margin:0 .15rem}
+.fillq{font-size:1.12rem}
+table.cheat td,table.cheat th{padding:.25rem .5rem;font-size:.92rem}
