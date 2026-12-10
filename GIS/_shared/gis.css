@@ -29,3 +29,5 @@ img{max-width:100%}
 .blank{display:inline-block;border-bottom:2px solid #7a8794;min-width:5rem;color:transparent;margin:0 .15rem}
 .fillq{font-size:1.12rem}
 table.cheat td,table.cheat th{padding:.25rem .5rem;font-size:.92rem}
+.swatches{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin:.3rem 0 .8rem}.sw{display:inline-flex;align-items:center;gap:.35rem;font-size:.92rem}.sw i{display:inline-block;width:1.6rem;height:1.1rem;border:1px solid #888;border-radius:3px}
+select.right{border:2px solid #1a8f3a;background:#e9f8ee}select.wrong{border:2px solid #c62828;background:#fdecec}select.near{border:2px solid #d08a00;background:#fff6e0}
