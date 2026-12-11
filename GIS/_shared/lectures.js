@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', function(){
   });
   var all = document.getElementById('solall');
   if(all) all.addEventListener('click', function(){ openAll(sols().some(function(d){ return !d.open; })); });
-  if(location.hash){ var t = document.getElementById(location.hash.slice(1)); if(t) setTimeout(function(){ t.scrollIntoView(); }, 300); }
+  if(location.hash){ var t = document.getElementById(location.hash.slice(1)); if(t){ t.classList.add('hit'); var go=function(){ t.scrollIntoView(); }; setTimeout(go,300); setTimeout(go,1200); window.addEventListener('load',go); } }
 });
 window.addEventListener('beforeprint', function(){ openAll(true); });
 })();

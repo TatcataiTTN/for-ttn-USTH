@@ -11,6 +11,12 @@ function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()
 function langBar(redraw){var s=h("select",{onchange:function(){LANG=this.value;localStorage.setItem("gis:qlang",LANG);redraw()}},[["en","English"],["both","English + Việt"],["vi","Tiếng Việt"]].map(function(o){var op=h("option",{value:o[0]},[o[1]]);if(o[0]===LANG)op.selected=true;return op}));return h("label",{},["Language ",s])}
 function mark(math){ if(window.renderMathInElement) renderMathInElement(math,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false}) }
 
+var LECMAP=[];
+function srcLine(src){ var span=h("span",{},["Source: "+src]); var seen={}, links=[], re=/\b(SS|RA|CC|GE)\s*(\d+)/g, m;
+  while((m=re.exec(src))){ var d=m[1], n=+m[2], lid=null; LECMAP.forEach(function(r){if(r[0]===d&&n>=r[1]&&n<=r[2])lid=r[3]}); var k=d+n; if(lid&&!seen[k]){seen[k]=1; links.push(h("a",{href:"lectures/"+lid+".html#s"+n,"class":"studylink"},[d+" "+n]))} }
+  if(links.length){ span.append("  ·  Study this: "); links.forEach(function(l,i){if(i)span.append(", "); span.append(l)}); span.append(" · Học kỹ ở slide") }
+  return span }
+
 function picture(q){ if(!q.img) return null; var im=h("img",{"class":"qpic",src:q.img,alt:"Image to interpret"}); im.addEventListener("click",function(){im.classList.toggle("zoom")}); return im; }
 
 /* ---------- practice (quiz + blind) ---------- */
@@ -38,7 +44,7 @@ function practice(items){
       var b=h("button",{"class":"opt",onclick:function(){
         if(answered) return; answered=true; done++; var ok=k===q.c; if(ok){score++} seen[q.id]=ok?1:0; store.set("gis:"+MODE,seen);
         box.querySelectorAll("button.opt").forEach(function(x){if(+x.dataset.k===q.c)x.classList.add("right")}); if(!ok) b.classList.add("wrong");
-        box.append(h("div",{"class":"expl"},[h("b",{},[ok?"Correct. ":"Not correct. "]),pair(q.why),h("div",{"class":"muted"},["Source: "+q.src])]));
+        box.append(h("div",{"class":"expl"},[h("b",{},[ok?"Correct. ":"Not correct. "]),pair(q.why),h("div",{"class":"muted"},[srcLine(q.src)])]));
         box.append(h("button",{"class":"btn",onclick:function(){i++; if(i<queue.length) show(); else end()}},[i+1<queue.length?"Next":"See result"])); mark(box);
       }},[pair(q.o[k])]); b.dataset.k=k; box.append(b);
     });
@@ -79,10 +85,10 @@ function mock(bank){
       s1.concat(s2e).forEach(function(d){var e=d._e,pts=d._pts,per=pts/e.rubric.length,got={};
         var det=h("details",{"class":"ans",open:""},[h("summary",{},["Model answer and marking"]),pair(e.model,"model")]);
         e.rubric.forEach(function(r,j){var c=h("input",{type:"checkbox",onchange:function(){got[j]=this.checked?per:0;ticks[d.dataset.key]=Object.values(got).reduce(function(a,b){return a+b},0);update()}});det.append(h("label",{},[c," ",pair(r)]),document.createElement("br"))});
-        det.append(h("div",{"class":"muted"},["Source: "+e.src])); d.append(det); mark(d)});
+        det.append(h("div",{"class":"muted"},[srcLine(e.src)])); d.append(det); mark(d)});
       root.insertBefore(total,root.children[1]); update(); window.scrollTo({top:0});
     }
-    function reveal(d,q,a){d.querySelectorAll(".opt").forEach(function(x){var k=+x.dataset.k;if(k===q.c)x.classList.add("right");else if(k===a)x.classList.add("wrong")});d.append(h("div",{"class":"expl"},[pair(q.why),h("div",{"class":"muted"},["Source: "+q.src])]));mark(d)}
+    function reveal(d,q,a){d.querySelectorAll(".opt").forEach(function(x){var k=+x.dataset.k;if(k===q.c)x.classList.add("right");else if(k===a)x.classList.add("wrong")});d.append(h("div",{"class":"expl"},[pair(q.why),h("div",{"class":"muted"},[srcLine(q.src)])]));mark(d)}
   }
   setup();
 }
@@ -111,7 +117,7 @@ function fillPractice(items){
     var box=h("div",{"class":"panel"},[h("p",{"class":"muted"},["Item "+(i+1)+" / "+queue.length+" · score "+score+" / "+done]),h("p",{"class":"fillq"},[pair(blankText(q.q))])]);
     function check(give){ if(answered) return; answered=true; done++; var ok=!give&&fillOK(q,inp.value); if(ok)score++; seen[q.id]=ok?1:0; store.set("gis:fill",seen);
       inp.disabled=true; inp.classList.add(ok?"right":"wrong");
-      box.append(h("div",{"class":"expl"},[h("b",{},[ok?"Correct. ":(give?"Answer: ":"Not correct. Answer: ")]),ok?null:pair(q.show),h("div",{},[pair(q.why)]),h("div",{"class":"muted"},["Source: "+q.src])]));
+      box.append(h("div",{"class":"expl"},[h("b",{},[ok?"Correct. ":(give?"Answer: ":"Not correct. Answer: ")]),ok?null:pair(q.show),h("div",{},[pair(q.why)]),h("div",{"class":"muted"},[srcLine(q.src)])]));
       var nx=h("button",{"class":"btn",onclick:next},[i+1<queue.length?"Next":"See result"]); box.append(nx); nx.focus(); mark(box) }
     function next(){ i++; if(i<queue.length) show(); else end() }
     inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault(); if(!answered) check(false)}});
@@ -122,6 +128,7 @@ function fillPractice(items){
 }
 
 fetch("data/bank.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(b){
+  LECMAP=b.lecmap||[];
   if(MODE==="quiz") practice(b.mcq); else if(MODE==="blind") practice(b.blind); else if(MODE==="mock") mock(b); else if(MODE==="fill") fillPractice(b.fill);
 }).catch(function(e){root.innerHTML='<div class="panel">The question bank could not be loaded ('+e.message+'). Reload the page, or open the site through a web server.</div>'});
 })();

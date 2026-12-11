@@ -66,3 +66,6 @@ details.toc summary{cursor:pointer;font-weight:700;color:var(--accent)}
 @media (max-width:640px){.lbx-stage{padding:0 4px 8px}.lbx-nav{width:40px;height:56px;font-size:2rem;background:rgba(0,0,0,.45)}.lbx-prev{left:4px}.lbx-next{right:4px}}
 @media print{.lbx{display:none!important}.lpic img{max-height:150mm;width:auto;max-width:100%;display:block;margin:0 auto}}
 
+
+.lslide.hit{outline:3px solid #ED1C24;outline-offset:6px;border-radius:6px;animation:hitfade 4s ease-out 1}@keyframes hitfade{0%{background:#fff3c4}100%{background:transparent}}
+.lslide{scroll-margin-top:80px}
