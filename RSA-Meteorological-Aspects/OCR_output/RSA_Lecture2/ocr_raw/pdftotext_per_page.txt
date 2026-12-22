@@ -1,0 +1,711 @@
+Remote sensing of the atmosphere
+        Meteorological Aspects
+
+        Thanh Ngo-Duc
+        Department of Space and Earth Sciences
+
+
+                                                 1
+=====PAGE 1 END=====
+                                   RSA: Meteorological Aspects
+
+
+                     Outline
+1. Satellite meteorology; Conventional Atmospheric
+   soundings
+2. Cloud classification & Basic interpretation of
+   satellite images for operational weather analysis
+3. Enhancement of Meteorological satellite images
+4. Precipitation & Tropical cyclones
+5. Satellite soundings
+
+
+
+
+                                                                 2
+=====PAGE 2 END=====
+                             Clouds
+ WMO Definition: “An aggregate of minute, suspended particles
+  of water or ice, or both, that are in sufficient concentrations to
+  be visible”
+
+ Cloud formation:
+    90% by adiabatic cooling
+    10% by isobaric cooling or addition of water vapor
+ linked to the degree of air instability
+    stability = stratiform aspect
+    instability = cumuliform aspect
+
+
+
+                                                                  3
+=====PAGE 3 END=====
+                Q1: Role of cloud?
+
+ regulate Earth's energy balance
+    radiation processes
+    redistribution of heat
+ required for precipitation
+ indicate what type of atmospheric processes
+
+
+
+
+                                                4
+=====PAGE 4 END=====
+             Cloud observations
+                                  satellite
+ceilometer
+
+
+
+
+                   human observation
+
+
+
+
+                                              5
+=====PAGE 5 END=====
+                Cloud classification
+ 3 basic cloud types:
+   • Cirrus (Latin: hair) – fibrous
+   • Stratus (Latin: flat) – sheet-like laminar clouds
+   • Cumulus (Latin: heaped up) - strong vertical architecture
+
+
+ based on altitude level
+   • High clouds:      cloud top > 400 hPa (~8-18 km)
+   • Mid-level clouds: b.w. 600hPa and 400 hPa (4-8 km)
+   • Low clouds:       cloud top < 600 hPa (<4 km)
+
+
+
+
+                                                                 6
+=====PAGE 6 END=====
+=====PAGE 7 END=====
+                               Cloud classification
+
+
+
+
+Clouds that allow most of the sunlight hitting them to pass through  optically thin
+Clouds that reflect most of the sunlight hitting them  optically thick         8
+=====PAGE 8 END=====
+Cloud Atlas (http://www.clouds-online.com)
+
+                                             9
+=====PAGE 9 END=====
+Cloud Atlas (http://www.clouds-online.com)
+
+                                         10
+=====PAGE 10 END=====
+                                             11
+Cloud Atlas (http://www.clouds-online.com)
+=====PAGE 11 END=====
+                                             12
+Cloud Atlas (http://www.clouds-online.com)
+=====PAGE 12 END=====
+                                  Cloud Atlas (http://www.clouds-online.com)
+
+
+Q2: What is today’s cloud type?
+                                                                      13
+=====PAGE 13 END=====
+                                  Cloud Atlas (http://www.clouds-online.com)
+
+
+Q2: What is today’s cloud type?
+                                                                      14
+=====PAGE 14 END=====
+Cloud classification
+
+
+
+
+                       15
+=====PAGE 15 END=====
+Cloud classification
+
+
+
+
+                       16
+=====PAGE 16 END=====
+          Identification of cloud types
+1. by forms
+   St
+   Ci
+   Convective clouds
+
+2. by texture
+   Stratiform cloud  smooth & even cloud surface
+   Convective cloud  uneven and ragged cloud surface
+
+3. by movement
+   Stronger wind in the upper atm.  upper-level clouds move faster
+       St, Sc, Cu: slower than Ci
+       Tall, thick clouds such as Cb move with the average wind speed  slower than Ci
+
+4. by changes with time
+   Convective cloud has a short lifetime  its form & top height change quickly
+   Stratiform cloud shows little changes
+   Ci shows less change with time compared to Cb
+                                                                                17
+=====PAGE 17 END=====
+Identification of cloud types by VIS and IR imageries
+
+
+
+
+                                                        18
+=====PAGE 18 END=====
+Q3: Which cloud type?
+
+
+
+
+ Cumulonimbus Cb
+                        19
+=====PAGE 19 END=====
+Q4: Which cloud type?
+
+
+
+
+        Altostratus As
+                         20
+=====PAGE 20 END=====
+            Q5: Which cloud type?
+
+
+
+
+Cirrus Ci
+
+
+
+                                    21
+=====PAGE 21 END=====
+                  Q6: Which cloud type?
+
+
+
+
+Cirrostratus Cs
+=====PAGE 22 END=====
+         Q7: Which cloud type?
+
+
+
+
+Altocumulus Ac
+
+                                 23
+=====PAGE 23 END=====
+         Q8: Which cloud type?
+
+
+
+
+Stratocumulus Sc
+
+
+                                 24
+=====PAGE 24 END=====
+             Q9: Which cloud type?
+
+
+
+
+Stratus St
+=====PAGE 25 END=====
+             Q10: Which cloud type?
+
+
+
+
+Cumulus Cu
+=====PAGE 26 END=====
+                  Q11: Which cloud type?
+
+
+
+
+Nimbostratus Nb
+=====PAGE 27 END=====
+          Q12: Which cloud type?
+
+
+
+
+Cumulus
+=====PAGE 28 END=====
+               Q13: Which cloud type?
+
+
+
+
+Stratocumulu
+s
+=====PAGE 29 END=====
+               Q14: Which cloud type?
+
+
+
+
+Cumulonimbus
+=====PAGE 30 END=====
+             Q15: Which cloud type?
+
+
+
+
+Altostratu
+s
+=====PAGE 31 END=====
+             Q16: Which cloud type?
+
+
+
+
+Altocumulu
+s
+=====PAGE 32 END=====
+                    Q17: Which cloud type?
+
+
+
+
+Altocumulus (lenticular
+clouds)
+=====PAGE 33 END=====
+        Q18: Which cloud type?
+
+
+
+
+Cirru
+s
+=====PAGE 34 END=====
+                     Q19: Which cloud type?
+
+
+
+
+Cirrotratus covering the whole
+sky
+=====PAGE 35 END=====
+              Q20: Which cloud type?
+
+
+
+
+Cirrocumulu
+s
+=====PAGE 36 END=====
+      4. Basic interpretation of satellite images for
+              operational weather analysis
+Q: Channels for meteorological purposes?
+
+
+
+
+                                                        37
+=====PAGE 37 END=====
+                                 VIS
+• VIS characteristics
+   – wavelength
+   – intensity of reflected sunlight
+   – daytime
+   – High/low reflectance  bright/dark
+Q: What time in Vietnam?                  Q: What time in Vietnam?
+
+
+
+
+      MTSAT, 7am VNT                        MTSAT, 4pm VNT           38
+         29/11/2011
+=====PAGE 38 END=====
+VIS
+
+
+
+
+      39
+=====PAGE 39 END=====
+                                        VIS
+ Bright: high reflectance  Cb, other thick clouds, snow, …
+ Gray: thin cloud ….
+ Dark: water, vegetation
+
+
+
+
+                                  11:00JST,
+Damrey Tropical Cyclone at 08:10 UTC on Nov 3, 29/11/2011
+                                                   Damrey Tropical Cyclone on Nov 3,
+                                                                                  40
+      2017. VIS from JMA/Himawari-8                2017. VIS from MODIS (METOP-B)
+=====PAGE 40 END=====
+                            VIS
+• Some principles in VIS:
+
+          Q: Which one has a higher albedo?
+
+
+
+
+                                              Thin cloud
+
+             Thick cloud
+
+
+                                                           41
+=====PAGE 41 END=====
+                               VIS
+• Some principles in VIS:
+
+          Q: Which one has a higher albedo?
+
+
+
+
+            Smaller droplets
+                                              Bigger droplets
+
+
+
+                cloud                             cloud
+
+
+
+
+                                                                42
+=====PAGE 42 END=====
+                            VIS
+• Some principles in VIS:
+
+          Q: Which one has a higher albedo?
+
+
+
+
+              More water
+               droplets                       Ice droplets
+
+
+
+                cloud                            cloud
+
+
+
+
+                                                             43
+=====PAGE 43 END=====
+• Some principles in VIS:
+   Convective & stratiform types can be identified from the texture
+   of the cloud top surface
+
+
+
+                                                     Stratiform:
+                                                      smooth & uniform
+                                                     Convective:
+                                                      Rough & uneven
+
+
+
+
+  Q: Can we see thin cirrus well on VIS imagery?
+=====PAGE 44 END=====
+                     VIS
+      vertical structure in the
+Q?     clouds?
+
+
+
+
+                           45
+=====PAGE 45 END=====
+                                VIS
+
+ Q: Fog and St cloud are not as thick as some other types of
+  cloud, however why are their albedos relatively high?
+
+
+
+
+ Q: Cb is strongly vertically developed  bright in VIS. Cu in
+  some cases has albedo higher than that of Cb  why?
+
+
+
+
+ Q: With VIS imagery, low clouds and snow are difficult to
+  separate. So what should we do to separate them?
+                                                                  46
+=====PAGE 46 END=====
+                                 IR
+• Thermal InfraRed (IR): 10.5-12.5μm
+• International convention: use the negative version of IR images
+  for comparison with the traditional VIS ones
+
+Q: Advantage?
+
+
+Q: In IR, high cloud should be bright or dark? And low cloud?
+
+
+Q. Fog can be seen in VIS but can not be clearly seen in IR. Why?
+
+
+
+                                                                    47
+=====PAGE 47 END=====
+                                IR
+  Q: Which one is VIS, which one is IR?
+
+
+
+
+  MTSAT, 7am                           MTSAT, 4pm
+IR MTSAT,
+     VNT11:00JST, 29/11/2011         VIS MTSAT,
+                                           VNT 11:00JST, 29/11/2011
+   29/11/2011                            29/11/2011
+   Q: Show the common & different points?                      48
+=====PAGE 48 END=====
+                   Recall: Some Physics
+• T: real physical temperature
+• Tb: brightness temperature
+• Tb can be estimated using the Planck function:
+
+
+
+
+                                                       cloud top
+                                                   T     height
+
+
+
+
+                                                               49
+=====PAGE 49 END=====
+                               IR
+ Warm T (0-30ºC)  land or ocean with cloud-free
+ T decreases cloud develop higher
+ Very cold T a possibility of very strong convective activities
+
+
+
+
+ Typhoon Kammuri
+ 30/11/2019
+
+
+
+
+                                      https://www.metoffice.gov.uk/
+=====PAGE 50 END=====
+                                      VIS vs. IR
+A comma-shaped pattern of clouds associated with a strong low-pressure system centered
+over Ohio at 18Z on 30/4/1996
+VIS                                            IR
+
+
+
+
+                     C                                            C
+
+
+                             A    B                                      A     B
+
+
+
+
+                                          NOAA                                       NOAA
+ A: indicates thick clouds                       A: indicates cold cloud tops  Cb
+B: indicates relatively thin clouds              B: appears white  cold tops  cirrus
+C: fairly bright  Modestly thick cloud          C: low cloud  Sc                       51
+=====PAGE 51 END=====
+              IR              VIS
+Q: Which types of E clouds?
+
+                                    52
+=====PAGE 52 END=====
+            Water vapor channel
+
+
+
+
+6.2-7.3μm
+
+
+
+
+                                  53
+=====PAGE 53 END=====
+                       Water vapor
+• Low/high temperature 
+  bright/dark
+
+• brightness of an image
+  corresponds to the
+  amount of water vapor in
+  the atm. column
+
+
+
+
+                               MTSAT, 4pm VNT
+                                  29/11/2011
+=====PAGE 54 END=====
+                        Water vapor
+• Little a & b can reach satellite
+• In dry conditions, little water
+  vapor content in the upper and
+  middle layer (700mb to 300mb)
+   dark image
+• In wet portions  bright
+
+
+
+
+                                      55
+=====PAGE 55 END=====
+                           Water Vapor
+• Dry atm. part of radiation can come from the lower level ~ 800hPa
+• Lower water vapor in polar areas the height of the atm. layer containing
+  water is lower at polar
+• More water vapor in tropical regions
+
+
+
+
+                Comparison between 6.2 μm (left) & 7.3μm (right) at
+                               (1342 12/02/2003)
+=====PAGE 56 END=====
+                         Water vapor
+• Q: Can WP images be used for surface analysis?
+   – No, can not be used for surface analysis
+
+
+• Q: Can WP images be used for clouds lower than 850hPa?
+   – No, WP images rarely are used for lower 850hPa
+
+
+
+
+                                                           57
+=====PAGE 57 END=====
+             Water vapor
+MTSAT, 4pm VNT
+   29/11/2011
+                       Vertical motions:
+                       - Moist air ascends, dry
+                          air descends
+                        Determine
+                       updraft/downdraft regions
+=====PAGE 58 END=====
+Upper level stream:
+                    Water vapor
+- WV moves with wind  from WP we can identify jet stream
+
+
+
+
+                                              MTSAT, 4pm VNT
+                                                    29/11/2011
+=====PAGE 59 END=====
+WV image from MTSAT-1R, 9z,18/8/2011
+
+
+
+
+                                       Q: What
+                                       can you
+                                       see?
+                                             60
+=====PAGE 60 END=====
+ Q: Identify the respective
+channels?
+
+
+
+
+MTSAT 11:00JST, 29/11/201161
+=====PAGE 61 END=====
+                             NIR 3.7μm image
+
+• Near infrared (NIR)
+   – Has both characteristics of VIS
+     & IR
+
+
+
+
+                                               62
+=====PAGE 62 END=====
+                                 NIR 3.7μm image
+
+
+                                              Q: Tell an application of NIR
+                                              3.7 μm?
+
+
+
+
+Temperature increases from 300 K to
+780 K  radiation emissivity in 3.7
+μm increases 880 times, whereas in
+10.8μm, it is multiplied by 8.8 times
+    Identify hot spots: forest fires,
+   volcano, etc.
+
+ NOAA 3.7μm, 1437, 20/8/84. Hot spots                                   63
+=====PAGE 63 END=====
+   NIR 3.7μm image
+
+
+Himawari-8 hyperspectral image
+of a wildfire in Australia
+ the smoke plume in the visible
+   channels (blue, green, and
+   red), &
+ the ring indicating the current
+   burn area in the 3.85μm band
+
+
+
+
+                                    https://blog.research.google/2023/02/real-time-tracking-of-wildfire.html
+
+                                                                                                      64
+=====PAGE 64 END=====
+                               NIR 3.7μm image
+
+
+
+
+                                        MTSAT,
+3,7 µm Image of the GONI TC at 11z30 (i.e., 18h304pm
+                                                 local time), 4/8/2009
+=====PAGE 65 END=====
+                               Practice #2
+http://ds.data.jma.go.jp/mscweb/data/himawari/sat_img.php?area=se1
+
+Download some images from VIS & IR and display them using python
+
+
+
+img= Image.open(’20171122_himawari.png')
+nx, ny= np.size(img)
+pix= img.load()
+
+
+
+
+                                           MTSAT, 4pm
+=====PAGE 66 END=====

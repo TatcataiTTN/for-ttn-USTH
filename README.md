@@ -2,6 +2,13 @@
 
 Static, browser-only study material (no backend). Hosted on GitHub Pages.
 
+## RSA-Meteorological-Aspects — lecture walkthrough and exam-prep system (USTH)
+
+Live: **https://tatcataittn.github.io/for-ttn-USTH/RSA-Meteorological-Aspects/**
+
+English-language self-study site for "RSA: Meteorological Aspects" (Remote Sensing of the Atmosphere, Thanh Ngo-Duc, Department of Space and Earth Sciences, USTH; 15h, 60-minute writing exam), built incrementally as the lecturer supplies each of the 5 lectures. So far: Lecture 1 (satellite-meteorology history 1959-1977, orbit types, humidity, Skew-T soundings, CAPE/CIN, adiabatic lifting) and Lecture 2 (cloud classification, ISCCP diagram, VIS/IR/water-vapor/NIR 3.7µm channels, the Planck function and brightness temperature) — 123 slides in all, each with a bilingual (EN/VI) lecture-walkthrough card, a value rating and worked exercises; a 75-question multiple-choice quiz and 10 written exam-style questions with model answers and a self-marking rubric, all linked back to their source slide; and real, actually-run "Practice" exercises from the lecturer's own slides (a real Hanoi Skew-T sounding fetched from the University of Wyoming archive, and real Himawari VIS/IR images fetched live from JMA).
+Every quantitative claim is solved and cross-checked by two independent methods (a hand-written formula plus MetPy and/or astropy) — see `RSA-Meteorological-Aspects/data/verify/verify_lecture1.py` and `verify_lecture2.py`; one genuine, unresolved discrepancy on the source slides (a radiance-ratio figure for hot-spot detection) is reported rather than silently corrected. See `RSA-Meteorological-Aspects/sources.html`.
+
 ## Atmospheric-Remote-Sensing — study and exam-prep system (USTH)
 
 Live: **https://tatcataittn.github.io/for-ttn-USTH/Atmospheric-Remote-Sensing/**

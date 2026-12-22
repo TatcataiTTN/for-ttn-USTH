@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home · RSA: Meteorological Aspects</title><meta name="description" content="Self-study for RSA: Meteorological Aspects (Remote Sensing of the Atmosphere) at USTH"><meta name="robots" content="noindex">
+<link rel="icon" href="assets/images/usth_logo.png">
+<script>(function(){try{var t=localStorage.getItem('site-theme');if(t&&t!=='light')document.documentElement.setAttribute('data-theme',t);var f=localStorage.getItem('site-font');if(f)document.documentElement.style.fontSize=f}catch(e){}})();</script>
+<link rel="stylesheet" href="_shared/common.css"><link rel="stylesheet" href="_shared/usth_theme.css"><link rel="stylesheet" href="_shared/rsa.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="assets/images/usth_logo.png" alt="USTH"> RSA: Meteorological Aspects</a><nav><a href="index.html">Home</a><a href="lectures/index.html">Lectures</a><a href="quiz.html">Quiz</a><a href="written.html">Written</a><a href="sources.html">Sources</a>
+<details class="menu"><summary>Appearance</summary><div class="pop"><button data-set-theme="light">Light</button><button data-set-theme="dark">Dark</button><button data-set-theme="sepia">Sepia</button><hr><button data-set-font="14px">Small text</button><button data-set-font="16px">Medium text</button><button data-set-font="19px">Large text</button></div></details></nav></div></header>
+<main class="wrap"><h1>RSA: Meteorological Aspects</h1><div class="callout hero"><b class="t">How to study</b><p>1. Read a lecture walkthrough, slide by slide. 2. Do the multiple-choice quiz (filter by topic). 3. Write out a model exam answer, then self-mark it against the rubric. 4. Run the lecturer's own "Practice" exercises in Python with real data.</p></div>
+<div class="kpis"><div class="kpi"><b>2 / 5</b>lectures</div><div class="kpi"><b>123</b>slides</div><div class="kpi"><b id="kpi-mcq">...</b>quiz questions</div><div class="kpi"><b id="kpi-essay">...</b>written questions</div></div>
+<div class="cards">
+<a class="mod-card" href="lectures/index.html"><b>Lecture walkthrough</b><span>Every slide, in order, with bilingual (EN/VI) explanation, a value rating and worked exercises.</span></a>
+<a class="mod-card" href="quiz.html"><b>Multiple-choice quiz</b><span>Questions with explanations and a link back to the slide they come from.</span></a>
+<a class="mod-card" href="written.html"><b>Written questions</b><span>Essay-style questions in the format of the 60-minute writing exam, with model answers and a self-marking rubric.</span></a>
+<a class="mod-card" href="practice/index.html"><b>Practice (hands-on)</b><span>The lecturer's own Python practice exercises, actually run on real data (Hanoi soundings, Himawari satellite images).</span></a>
+<a class="mod-card" href="sources.html"><b>Sources</b><span>What this site is built from, and how the numbers were verified.</span></a>
+</div>
+</main>
+<footer class="foot"><div class="wrap">Self-study site for RSA: Meteorological Aspects (Remote Sensing of the Atmosphere), Thanh Ngo-Duc, USTH, Department of Space and Earth Sciences. Slides belong to the lecturer and are shown here for study. Progress is stored only in this browser.</div></footer>
+<script src="_shared/theme.js"></script>
+<script>fetch("data/bank.json").then(function(r){return r.json()}).then(function(b){document.getElementById("kpi-mcq").textContent=(b.mcq||[]).length;document.getElementById("kpi-essay").textContent=(b.essay||[]).length}).catch(function(){})</script>
+</body></html>

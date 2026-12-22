@@ -1,0 +1,46 @@
+==============================================================================
+1. Slide 49: Planck-function radiation constants c1, c2
+   Slide: B(lambda,Tb) = c1 / [lambda^5 (exp(c2/(lambda*Tb)) - 1)]
+   Slide prints: c1 = 1.191044e-5 mW/(m^2 sr cm^-4), c2 = 1.438769e-5 (cm K) <- suspected typo
+==============================================================================
+Method A (SI constants, c in cm/s): c2 = h*c/k_B = 1.4387769 cm*K
+Method B (astropy CODATA + unit conversion):      c2 = 1.4387769 cm*K
+Slide prints c2 = 1.438769 (if the '*10^-5' suffix is dropped) -> matches to 0.0005% -- CONFIRMS the '*10^-5' on the slide is a typo: c2 should read 1.438769 cm*K, not 1.438769e-5 cm*K (which would be 5 orders of magnitude off this unambiguous, unit-convention-independent value).
+
+Method A (manual SI->target-unit conversion): c1 = 2hc^2 = 1.191043e-05 mW/(m^2 sr cm^-4)
+Method B (astropy unit conversion):            c1 = 2hc^2 = 1.191043e-05 mW/(m^2 sr cm^-4)
+Slide prints c1 = 1.191044e-5 -> matches to 0.0001% (Method A) / 0.0001% (Method B).
+-> These are exactly the standard NOAA/NESDIS AVHRR radiance-calibration constants (published as c1=1.1910427e-5 mW/(m^2 sr cm^-4), c2=1.4387752 cm K): the slide's c1 is printed correctly, only its c2 has the stray '*10^-5'.
+
+==============================================================================
+2. Slide 63: 'Temperature increases from 300K to 780K -> emissivity multiplies by
+   880 times at 3.7 um, 8.8 times at 10.8 um' (Planck radiance ratio, c1 cancels out)
+==============================================================================
+  3.7 um: Method A (wavelength-space Planck ratio) = 2932.0x
+  3.7 um: Method B (wavenumber-space Planck ratio) = 2932.0x
+  slide states: 880x -> relative difference 233.2% -- does NOT match
+  10.8 um: Method A (wavelength-space Planck ratio) = 18.6x
+  10.8 um: Method B (wavenumber-space Planck ratio) = 18.6x
+  slide states: 8.8x -> relative difference 110.9% -- does NOT match
+
+-> Both the wavelength-space and wavenumber-space forms of Planck's law (using the
+   slide's OWN, independently-verified c1/c2 radiation constants from section 1) agree
+   with each other, but NEITHER matches the slide's printed 880x / 8.8x figures -- this
+   is a genuine, unresolved discrepancy, not an arithmetic slip on our side (two distinct
+   formulations of the same physical law give the same answer). What DOES survive: the
+   qualitative/pedagogical point and its ORDER OF MAGNITUDE -- our own numbers (2932x vs
+   18.6x) still show the 3.7 um channel is roughly two orders of magnitude MORE sensitive
+   to a 300K->780K temperature jump than the 10.8 um channel is (ratio of ratios ~= 158),
+   consistent with the slide's own qualitative claim and its real-world use for hot-spot
+   detection. Report the exact 880x/8.8x figures as 'printed on the slide, not reproduced
+   by our from-first-principles Planck calculation' rather than silently correcting or
+   repeating them as verified.
+
+==============================================================================
+3. Slide 5: ceilometer light-travel-time figure -- 0.8 km / 13.3 us and 1.4 km / 23.3 us
+==============================================================================
+  total path 0.8 km: Method A (path/c) = 2.669 us, Method B (2*height/c) = 2.669 us -- slide prints 13.3 us (off by a factor of 4.98x)
+  total path 1.4 km: Method A (path/c) = 4.670 us, Method B (2*height/c) = 4.670 us -- slide prints 23.3 us (off by a factor of 4.99x)
+-> confirms the slide's ceilometer figure is NOT dimensionally consistent with the real speed of light (off by ~5x on both readings, though self-consistent in ratio: 23.3/13.3 = 1.752 vs 1.4/0.8 = 1.750) -- report this as 'a schematic illustration of the ceilometer PRINCIPLE, not an accurately scaled timing figure', not as verified data.
+
+All checks complete.

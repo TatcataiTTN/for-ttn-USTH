@@ -1,0 +1,817 @@
+Remote sensing of the atmosphere
+        Meteorological Aspects
+
+        Thanh Ngo-Duc
+        Department of Space and Earth Sciences
+
+
+                                                 1
+=====PAGE 1 END=====
+                    Class schedule
+• 15h
+
+Final mark: writing exam (60 min.)
+
+
+
+
+                                     2
+=====PAGE 2 END=====
+                                   RSA: Meteorological Aspects
+
+
+                     Outline
+1. Satellite meteorology; Conventional Atmospheric
+   soundings
+2. Cloud classification & Basic interpretation of
+   satellite images for operational weather analysis
+3. Enhancement of Meteorological satellite images
+4. Precipitation & Tropical cyclones
+5. Satellite soundings
+
+
+
+
+                                                                 3
+=====PAGE 3 END=====
+                  Satellite meteorology
+ Q: When was the first satellite launched?
+
+ 1959: Vanguard 2 (USA)
+ cloud-cover distribution
+ information on the density of the upper atmosphere
+
+                           Vanguard 2 (50.8cm,10.8kg)
+
+
+
+
+                                                        4
+=====PAGE 4 END=====
+                   Satellite meteorology
+ Oct 13, 1959: Explorer VII (NASA, 76 cm, 41.5 kg)
+    the first Earth radiation budget measurements from space
+    Initiation of Global Climate Studies
+
+            Explorer VII
+
+
+
+
+                                                                5
+=====PAGE 5 END=====
+• 1960: TIROS-1 (NASA), the first successful low-Earth orbital
+  weather satellite (78 days in operation; 22952 images)
+
+
+
+
+   inclination 48.38º;
+   period 98.76 minutes;
+   631-665km;
+   launch mass 122.5kg
+                                  Tropical Cyclones from TIROS-1
+TIROS-1 (0.48x1.1m, 120kg)
+                                                                   6
+=====PAGE 6 END=====
+First Mosaic of Global Weather Patterns
+         (from 450 TIROS Images)
+
+
+
+
+                               (source: Menzel, 2019)
+
+                                                        7
+=====PAGE 7 END=====
+1964: Nimbus 1 (with VIS and IR radiometers)
+
+
+
+
+First day and night feature mapping was achieved in Aug 1964   8
+=====PAGE 8 END=====
+ 1966: ATS-1 (1st GEO Met Sat on 6 Dec 1966) shows cloud
+                          motions
+
+
+
+
+        “the weather moves - not the satellite” - Verner Suomi
+
+LEO – where are the clouds
+GEO – where are the clouds going
+                                                                 9
+=====PAGE 9 END=====
+1969: The first temperature profile retrievals were accomplished
+with the Satellite Infrared Spectrometer (SIRS) abroad NIMBUS-3
+in 1969.
+
+
+
+
+      NIMBUS-3                         Smith et al., MWR, 1970     10
+=====PAGE 10 END=====
+1972: NIMBUS-5, the first microwave sounding device
+
+
+
+
+                                           inclination 99º;
+                                           period 102.7 minutes;
+                                           770 kg
+
+                                       NIMBUS-5 (3.7x1.5m)
+
+
+(NOAA, 30832 DS1, 1974                                          11
+=====PAGE 11 END=====
+1977: Meteosat-1
+
+ the first GEO satellite
+  with water vapor
+  imaging capability
+
+
+
+
+ Wavelength channel?
+
+
+
+
+                            Nov 1977   Water vapor imaging
+                                       with Meteosat
+                                                             12
+=====PAGE 12 END=====
+  Q: Types of Orbits of weather satellites?
+
+
+
+
+http://scobbers.blogspot.com
+                                           HEO
+                               Q. Where on the HEO orbit the
+                               speed is the slowest/fastest?
+
+                                                         13
+=====PAGE 13 END=====
+14
+=====PAGE 14 END=====
+Composite image
+
+
+
+
+        22/09/2005 12:00 UTC (Meteo-France)
+=====PAGE 15 END=====
+                   Polar orbit
+
+
+
+
+Satellite makes one orbit (360º) in about 100 min
+
+                                                    16
+=====PAGE 16 END=====
+          Role of satellite meteorology
+
+
+Example of extra observations assimilated
+in a single continuous data assimilation
+cycle …
+
+
+
+
+                                                                        ECMWF
+
+
+                                            https://www.ecmwf.int/en/about/media-
+                                            centre/news/2019/continuous-data-
+                                            assimilation-ecmwf-idea-operational-reality
+                                                                                          17
+=====PAGE 17 END=====
+Improvement of numerical models
+    Eg. Satellite data used in the NCEP’ operational data assimilation systems
+                                                AQUA AIRS 1b radiances
+     MODIS IR and water vapor winds
+                                                NOAA-15, NOAA-16, NOAA-18 and
+     GMS, Meteosat, and GOES cloud drift        AQUA AMSU-A 1b radiance
+      IR and visible winds
+                                                NOAA-15, -16, and -17 AMSU-B 1b
+     GOES water vapor cloud top winds           radiances
+     SSM/I wind speeds                         GOES-12 5x5 cloud cleared radiances
+     SSM/I precipitation estimates             NOAA-16 and -17 SBUV ozone
+     TRMM TMI precipitation estimates           profiles
+     NOAA-17 HIRS 1b radiances
+
+
+
+
+                                                                                       18
+=====PAGE 18 END=====
+Role of satellite meteorology
+
+
+
+
+                                19
+=====PAGE 19 END=====
+2. Conventional Atmospheric soundings
+
+                                     Recall: The
+                                   Atmosphere (by
+                                    temperature)
+=====PAGE 20 END=====
+               Water in the atmosphere
+                      Buoyancy Effects
+
+ Water in the atmosphere has important effects on dynamics,
+  primarily convective processes
+ ? Is humid air heavier than dry air?
+                     water vapour = 0.62 air
+
+ Q. Compare in terms of density between a mixture of humid
+air and dry (or less humid) air, at the same temperature and
+pressure
+
+
+
+
+                                                               21
+=====PAGE 21 END=====
+            Humidity: some basic definitions
+ Q: Absolute humidity?
+      mass of water vapor in a fixed volume of air
+
+ Q: Specific humidity?
+        mass of water vapor in a fixed total mass of air
+
+
+Q: 2m3 air parcel with mass 2kg, mass of water vapor is 10g.
+ ? Absolute humidity
+ ? Specific humidity
+
+
+
+
+                                                               22
+=====PAGE 22 END=====
+                   Annual mean: Specific humidity
+
+                                             https://ocw.mit.edu/courses/
+
+
+
+
+ Q. Discuss two characteristics of specific humidity in this figure
+
+
+
+
+                                                                            23
+=====PAGE 23 END=====
+          Humidity: some basic definitions (cont.)
+ Q: Relative humidity?
+    ratio of water vapor actually in the air to the maximum amount of
+     water required for saturation at a particular temperature and pressure
+
+  If greater than 100 % RH  supersaturated air
+
+
+
+
+Supersaturation in the
+condensation trails
+                                                                              24
+=====PAGE 24 END=====
+             Relative Humidity: global distribution
+
+
+
+
+Q: Why relative humidity is ~100% in the high latitude areas where specific humidity is low?
+                                                                                         25
+=====PAGE 25 END=====
+                          Mixing ratio
+ mass of water vapor in a fixed mass of dry air
+
+
+
+ mv: water vapor mass; ma: dry mass for a given volume of air
+
+ Temperate regions: e~ 15 hPa (r~ 10g/kg)
+ Very cold continental regions: e~1.5 hPa (r~ 1g/kg)
+ Equatorial regions: e~ 30 hPa (r~ 20g/kg)
+
+
+
+
+                                                                 26
+=====PAGE 26 END=====
+             Humidity: some basic definitions
+ Q: Dew point?
+    Temperature to which air would have to be cooled (same air
+     pressure or moisture) for saturation to occur
+
+      Q: High dew point indicates high or low water vapor?
+
+                                                 Cooling air to its dew point
+                                             
+                                               At constant pressure and
+                                               water-vapor mixing ratio,
+                                               actual vapor pressure stays
+                                               fixed until saturation
+                                             
+                                                 Q. What happens to relative
+                                                 humidity as the air cools from
+                                                 28°C to 20°C?
+
+
+
+                                                                                27
+=====PAGE 27 END=====
+                       Dew point
+
+
+                  T1             T2     T3
+
+                DT1            DT2    DT3
+
+
+
+ Compare DT1, DT2, and DT3?
+
+
+
+
+                                            28
+=====PAGE 28 END=====
+                    RH & dew point
+
+
+                             4ºC
+                              ?
+                                ?
+
+
+
+                               21ºC
+                                ?
+                                 ?
+
+
+
+
+Inside the cloud?
+At the surface?
+                                      29
+=====PAGE 29 END=====
+@Jin-Yi Yu
+
+
+
+
+             30
+=====PAGE 30 END=====
+        Conventional Atmospheric soundings
+
+
+• Rawinsonde
+
+• The balloons can rise ~20-30km before
+  they burst
+
+• Hanoi: Lang station (62 Nguyen Chi
+  Thanh): before 7pm, 7am
+
+
+
+
+                                             31
+=====PAGE 31 END=====
+Sounding and Stuve diagram
+                • The Sounding
+
+                • Usually plotted on a Stuve Diagram
+                  (1927 by Georg Stuve)  used in
+                  weather analysis and forecasting
+
+
+                 • Variables:
+                    • temperature,
+                    • dewpoint temperature,
+                    • wind speed and direction
+
+
+
+
+                                              32
+=====PAGE 32 END=====
+                Example: what we can see
+                                                          • Q. Where Temperature equals
+                                                            dewpoint temperature
+                                                          •
+                                                          • Q. Where is located the
+                                                            inversion layer?
+                                                          •
+                                                          • Q. Where is the cloud layer?
+                                                          •
+                                                          • Q. Where is the tropopause?
+                                                          •
+                                                          • Q. Where is the Jetstream?
+
+
+
+
+   Because temperature decreases quickly with height, the isotherms are “skewed” 45 deg. to
+    make the chart easily readable --> skew-T name; spacing 10 deg.
+   incredibly useful for quickly and accurately viewing the structure of the atmosphere (since
+    1947)                                                                                       33
+=====PAGE 33 END=====
+Skew-T chart   • The Skew-T chart:
+                 the most common
+                 diagram used to plot
+                 sounding
+
+               • Lines of constant
+                 temperature are not
+                 vertical but skewed
+                 on this diagram
+
+
+
+
+                               34
+=====PAGE 34 END=====
+35
+=====PAGE 35 END=====
+        Hanoi
+
+Stuve           Skew-T
+
+
+
+
+                         36
+=====PAGE 36 END=====
+                  How to read a skew-T log-p chart           Wind barbs
+
+ Skew-T charts:
+  temperature (B),
+  dew point (A),            D
+  wind (speed &                            B
+  direction)
+                            C
+
+5 lines on a Skew-T                    A
+1. isobars (C)
+2. isotherms (D)
+3. saturation mixing                             EL
+   ratio (E)            G
+4. dry adiabats (F)
+                        F                             CAPE
+5. moist adiabats (G)
+
+
+                        E                            LFC
+                                                       CIN
+                                               LCL
+
+
+
+                                                                37
+=====PAGE 37 END=====
+                       How to read a skew-T log-p chart           Wind barbs
+
+Read the sounding:
+
+
+    Follow one isobar to           D
+    compare temperature                         B
+    and dew point. A small         C
+    gap indicates air near
+    saturation
+                                            A
+
+    Dry and moist adiabats
+    trace parcel temperature
+                                                      EL
+                               G
+                               F                           CAPE
+
+
+                               E                          LFC
+                                                            CIN
+                                                    LCL
+
+
+
+                                                                     38
+=====PAGE 38 END=====
+                     How to read a skew-T log-p chart           Wind barbs
+
+CAPE: Convective Available
+Potential Energy
+CIN: Convective Inhibition D
+EL: Equilibrium level                         B
+                           C
+LCL: Lifted Condensation Level
+LFC: Level of Free Convection             A
+
+
+                                                    EL
+                          G
+                          F                              CAPE
+
+
+                          E                             LFC
+                                                          CIN
+                                                  LCL
+
+
+
+                                                                   39
+=====PAGE 39 END=====
+skew-T chart                           Wind barbs
+
+                                                    Q: A parcel of air at
+                                                    500hPa with a
+                                                    temperature of
+                                                    -30ºC
+                                                     What is its
+                                                    saturation mixing
+                                                    ratio?
+
+
+
+
+   0.4   1   2   4   7 10 16   24 32     g/kg
+=====PAGE 40 END=====
+skew-T chart                           Wind barbs
+                                                Q: Air at 1000hPa
+                                                and 28ºC has a
+                                                mixing ratio of
+                                                16g/kg.
+
+                                                1) What is the
+                                                relative humidity of
+                                                the air?
+
+                                                2) What is the dew
+                                                point of the air?
+
+
+
+
+   0.4   1   2   4   7 10 16   24 32     g/kg
+=====PAGE 41 END=====
+                                           Adiabatic Lifting
+   Adiabatic
+   Dry adiabatic lapse rate.
+   Saturation mixing ratio
+   Lifting condensation level.
+                                                Saturation mixing ratio
+                                                  equal to actual water
+                                           vapour mixing ratio of parcel
+
+
+
+
+                                            Lifting
+                                      condensation
+                                              level
+
+
+                                  Dew point
+                                  at surface
+=====PAGE 42 END=====
+                         Adiabatic Lifting
+
+ saturated (or wet)
+  adiabatic lapse rate
+
+
+
+
+                                             43
+=====PAGE 43 END=====
+                                  Water vapor in air
+
+ Lifting condensation level
+  (LCL)
+
+
+ Air parcel rises in the atm 
+  T decreases with altitude at
+  the dry adiabatic lapse rate
+  until the air becomes
+  saturated with water vapor
+
+  Further lifting 
+  condensation of liquid water
+   release latent heat 
+  The rate of decrease in T is
+  reduced  following the
+  wet adiabatic lapse rate                  LCL
+=====PAGE 44 END=====
+                       Water vapor in air
+
+The saturated adiabatic lapse rate
+
+• Dry adiabatic lapse rate Γd constant (9.8ºC/km)
+• Saturated adiabatic lapse rate Γs varies with T and p
+
+• Γs ranges from 4ºC/km near the ground in warm, humid air
+  masses to typical values of 6-7ºC/km in the middle troposphere
+
+• Near the tropopause  Γs is only slightly less than Γd because
+  the saturation vapor pressure of the air is so small that the
+  effect of condensation is negligible
+=====PAGE 45 END=====
+ The term “slope” in         Atmospheric stability
+  reference to the Skew-T
+  chart is the angle from
+  the isobars
+  counterclockwise to a
+  section of the T curve
+
+ the smaller the angle,
+  the greater stability
+  there will be. The larger
+  this angle, the more
+  instability there will be
+
+
+
+
+                                                      46
+=====PAGE 46 END=====
+Absolutely Stable: If the      Atmospheric stability
+slope of the T curve is less
+than the slope of the
+saturation adiabat  the
+layer is considered
+absolutely stable
+
+
+
+
+Q: which area below 500 hPa
+is an absolutely stable?
+ between 650 and
+  600mb; 800 & 750 mb
+
+                                                       47
+=====PAGE 47 END=====
+Absolutely Unstable: If     Atmospheric stability
+the slope of the T curve
+is greater than the slope
+of the dry adiabat 
+the layer is considered
+absolutely unstable.
+
+
+
+
+Q: which area below 400
+hPa is an absolutely
+unstable?
+
+ between 1000 and
+  950mb
+                                                    48
+=====PAGE 48 END=====
+                       Forecasting severe weather
+ LFC - Level of Free Convection: level at which the rising air is warmer than the
+  environment around it  the air continue to rise
+                                                                              Wind
+ CIN - Convection                                                            barbs
+  Inhibition: Measure of a
+  level where the air can
+  not rise  the
+  environment
+  temperature are warmer
+  than the rising air ;
+
+ Larger CIN  the
+  more inhibited the air
+  from rising
+
+
+
+
+                                                                                     49
+                                        0.4   1    2    4      7 10 16         g/
+=====PAGE 49 END=====
+                     Forecasting severe weather
+  CAPE - Convective Available Potential Energy: opposite of CIN.
+  Larger areas of CAPE good potential for strong storm.
+                                                                     Wind
+                                                                     barbs
+ EL - Equilibrium
+  Level: the height
+  where the air rising
+  along the moist
+  adiabats will again
+  intersect with the
+  environment
+  temperature trace;
+ higher EL  the taller
+  the storm clouds can
+  rise
+
+
+
+
+                                                                           50
+                                     0.4   1    2    4     7 10 16    g/
+=====PAGE 50 END=====
+Q: At what pressure level are clouds likely to form ?
+
+   Upper
+troposphere
+
+
+
+
+    Air pressure in millibars (mb)
+
+
+
+
+ Surface
+=====PAGE 51 END=====
+Q: What should be the weather ?            https://www.weather.gov/
+
+
+
+
+            Severe weather sounding (large CAPE), strong low-level jet
+=====PAGE 52 END=====
+Q: What should be the weather ?              https://www.weather.gov/
+               Hanoi, 26/9/2023, 19:00 LT
+
+
+
+
+                                                           https://kenh14.vn/mua-gio-tan-tam
+                                                           -duong-pho-ha-noi-un-tac-khong-lo
+                                                           -thoat-20230926202949418.chn
+
+   Temperature is near dewpoint in all layers  rain
+=====PAGE 53 END=====
+Q: What should be the weather ?              https://www.weather.gov/
+
+
+
+
+ Large dewpoint depression throughout lower and middle troposphere.
+ Precipitation not likely since uplift will have difficulty saturating the air
+ Diurnal temperature range at surface will be large due to maximum night time radiation
+  loss and maximum day time solar energy (converted directly to sensible heat)
+=====PAGE 54 END=====
+Q: What should be the weather ?
+
+
+
+
+                                  Noi Bai airport, morning of Feb 2, 2024
+
+
+
+
+                                  Hanoi, morning of Feb 2, 2024
+=====PAGE 55 END=====
+Q: A parcel of air
+with an initial T of
+15ºC and dew point
+2ºC is lifted
+adiabatically from
+the 1000hPa level.
+Determine its LCL
+and T at that level.
+If the air parcel is
+lifted to 620hPa,
+what is it final T and
+how much liquid
+water is condensed
+during this rise.
+=====PAGE 56 END=====
+                 Practice #1 with Python
+  Plot the skewT chart for Hanoi station (48820) with the data from
+  the University of Wyoming
+
+
+
+ Code example https://unidata.github.i
+ o/python-training/gallery/skewt_exam
+ ple/
+
+
+• Identify 3 to 5 extreme weather
+  cases in Hanoi and plot the SkewT
+  chart for those days
+• Comment on the figures obtained
+=====PAGE 57 END=====

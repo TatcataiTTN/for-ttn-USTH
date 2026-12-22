@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practice #2 &middot; Himawari VIS vs IR &middot; RSA: Meteorological Aspects</title><meta name="description" content="Real Himawari VIS and IR images, fetched live and compared"><meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/images/usth_logo.png">
+<script>(function(){try{var t=localStorage.getItem('site-theme');if(t&&t!=='light')document.documentElement.setAttribute('data-theme',t);var f=localStorage.getItem('site-font');if(f)document.documentElement.style.fontSize=f}catch(e){}})();</script>
+<link rel="stylesheet" href="../../_shared/common.css"><link rel="stylesheet" href="../../_shared/usth_theme.css"><link rel="stylesheet" href="../../_shared/rsa.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../../index.html"><img src="../../assets/images/usth_logo.png" alt="USTH"> RSA: Meteorological Aspects</a><nav><a href="../../index.html">Home</a><a href="../../lectures/index.html">Lectures</a><a href="../../quiz.html">Quiz</a><a href="../../written.html">Written</a><a href="../../sources.html">Sources</a>
+<details class="menu"><summary>Appearance</summary><div class="pop"><button data-set-theme="light">Light</button><button data-set-theme="dark">Dark</button><button data-set-theme="sepia">Sepia</button><hr><button data-set-font="14px">Small text</button><button data-set-font="16px">Medium text</button><button data-set-font="19px">Large text</button></div></details></nav></div></header>
+<main class="wrap"><p class="crumbs"><a href="../../index.html">Home</a> &rsaquo; <a href="../index.html">Practice</a> &rsaquo; L2 Practice #2</p>
+<h1>Practice #2 &middot; Himawari VIS vs IR</h1>
+<p>Slide 66 of Lecture 2 asks: "Download some images from VIS &amp; IR and display them using python", pointing to <a href="http://ds.data.jma.go.jp/mscweb/data/himawari/sat_img.php?area=se1">the JMA Himawari real-time viewer</a>, with starter code (<code>Image.open</code> / <code>np.size</code> / <code>img.load()</code>).</p>
+<h2>What was done</h2>
+<p>The JMA page builds its image URL from three dropdowns rather than one fixed path, so the real pattern (<code>img/{area}/{area}_{element}_{time}.jpg</code>) was read out of the page's own JavaScript, not guessed. Two real images were downloaded for the same area and time (Southeast Asia 1, 2026-12-22 07:50 UTC, Himawari-9): band B03 (visible) and band B13 (infrared).</p>
+<div class="diag"><img src="himawari_vis_ir_comparison.png" alt="Himawari VIS vs IR comparison, Southeast Asia, 2026-12-22 07:50 UTC" style="max-width:100%;border:1px solid var(--border);border-radius:8px"></div>
+<h2>What the two images actually show</h2>
+<ul>
+<li>The large, bright, sharply-defined convective cloud clusters (e.g. over the islands near the bottom of the frame) look similarly bright and well-defined in <b>both</b> VIS and IR -- consistent with thick, tall convective clouds: highly reflective in sunlight (bright in VIS) and very cold at their tops (bright in the IR display convention used here).</li>
+<li>Across the northern/inland part of the scene, the IR image shows faint, streaky gray patches barely visible in VIS at the same location -- a plausible reading is thin/high cloud (e.g. cirrus), reported as an observation from these two images, not confirmed against a third data source.</li>
+<li>The capture was at 07:50 UTC (~14:50 local time in Vietnam/Thailand, daytime), so VIS had a real signal to compare; a night-time capture would show a blank VIS image while IR still works -- one of the two channels' key practical differences (also why Lecture 1's Nimbus-1 paired VIS with IR for day-and-night coverage).</li>
+<li>Caveat: apparent brightness differences can also partly come from each channel's own display stretch on the JMA site, not only the physical signal.</li>
+</ul>
+<h2>Files</h2>
+<ul>
+<li><a href="images/20261222_0740utc_vis_b03.jpg">images/20261222_0740utc_vis_b03.jpg</a>, <a href="images/20261222_0740utc_ir_b13.jpg">images/20261222_0740utc_ir_b13.jpg</a> -- the two real, downloaded source images.</li>
+<li><a href="plot_himawari.py">plot_himawari.py</a> -- the script that produced the comparison figure above.</li>
+<li><a href="README.md">README.md</a> -- the full write-up this page is based on.</li>
+</ul>
+</main>
+<footer class="foot"><div class="wrap">Self-study site for RSA: Meteorological Aspects (Remote Sensing of the Atmosphere), Thanh Ngo-Duc, USTH, Department of Space and Earth Sciences. Slides belong to the lecturer and are shown here for study.</div></footer>
+<script src="../../_shared/theme.js"></script></body></html>

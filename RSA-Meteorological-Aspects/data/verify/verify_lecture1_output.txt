@@ -1,0 +1,87 @@
+==============================================================================
+1. ORBITAL PERIOD (Kepler's third law) vs slide figures for TIROS-1 / NIMBUS-5
+==============================================================================
+TIROS-1 (mean of 631-665 km): altitude=648.0 km
+  Method A (Kepler, mu=GM_earth)      T = 97.54 min
+  Method B (scaled from Moon's orbit) T = 97.07 min
+  Slide states period = 98.76 min -> method A matches to 1.22 min (residual explained by orbit not being perfectly circular at mean altitude)
+
+NIMBUS-5: slide gives period = 102.7 min, inclination 99 deg, mass 770 kg, no altitude given -> invert Kepler's third law to recover the implied altitude.
+  Method A (Kepler inversion):          altitude = 893.5 km
+  Method B (Moon-scaling, inverted):    altitude = 916.6 km
+  -> order ~900 km, the same near-polar low-Earth-orbit regime as TIROS-1, just higher;
+     NOT independently verified against an external NIMBUS-5 altitude source, so report
+     this as 'derived from the slide's own period figure', not as a cited historical fact.
+
+GEO (Meteosat-1, ATS-1): altitude implied by a sidereal day period
+  Method A (Kepler, mu=GM_earth):  a = 42164.2 km -> altitude = 35793.2 km
+  Method B (Moon-scaling):         a = 42298.1 km -> altitude = 35927.1 km
+  -> matches the well-known GEO altitude ~35786 km above the equator
+
+==============================================================================
+2. HEO (Molniya-type) orbit speed at perigee vs apogee -- illustrative worked example
+   (slide only asks the CONCEPT: no orbit numbers given there -- this is a verified
+    numeric illustration of the vis-viva / Kepler's 2nd-law argument, not slide data)
+==============================================================================
+  perigee r=6971 km -> v = 9.969 km/s
+  apogee  r=46271 km -> v = 1.502 km/s
+  Method A: vis-viva gives v_perigee > v_apogee by factor 6.64
+  Method B: angular momentum conservation r*v=const -> ratio check = 1.000000 (should be 1.000000)
+  -> CONFIRMS: speed is SLOWEST at apogee, FASTEST at perigee.
+
+==============================================================================
+3. Humid air vs dry air density at the same T, P (buoyancy slide)
+==============================================================================
+  T=300.0 K, P=1013.2 hPa, e=30.0 hPa (RH ~ humid)
+  dry-air density                         = 1.17657 kg/m^3
+  Method A (partial-pressure mixture law)  = 1.16340 kg/m^3
+  Method B (virtual-temperature formula)   = 1.16316 kg/m^3
+  difference A vs B: 0.021 %
+  -> moist air is LESS dense than dry air at the same T,P (water vapor, M=18 g/mol, is lighter than the N2/O2 mixture, M=29 g/mol, so it lowers the mean molar mass).
+
+==============================================================================
+4. Slide example: 2 m^3 air parcel, total mass 2 kg, water-vapor mass 10 g
+   (absolute humidity / specific humidity / mixing ratio)
+==============================================================================
+  absolute humidity   = 5.0000 g/m^3   (sympy exact: 5 = 5.0000)
+  specific humidity   = 5.0000 g/kg = 0.500 %   (sympy exact: 5.0000 g/kg)
+  mixing ratio        = 5.0251 g/kg   (sympy exact: 5.0251 g/kg)
+  -> specific humidity and mixing ratio are nearly equal at low humidity, as expected (mixing ratio's denominator, dry-air mass, is only 0.5% smaller than total mass here).
+
+==============================================================================
+5. Slide questions on the same skew-T page: saturation mixing ratio at 500 hPa, -30 C;
+   and RH + dew point for 1000 hPa, 28 C, mixing ratio 16 g/kg
+==============================================================================
+  Method A (Bolton 1980 formula):  ws(500hPa,-30C) = 0.636 g/kg
+  Method B (MetPy library):        ws(500hPa,-30C) = 0.635 g/kg
+  -> falls between the chart's labeled lines 0.4 and 1 g/kg (closer to 0.4-0.6), consistent with the skew-T mixing-ratio-line labels printed on that slide (0.4 1 2 4 7 10 16 24 32 g/kg).
+  vapor pressure e = 25.078 hPa, e_s(28C) = 37.810 hPa
+  Method A (Bolton formula, hand-rolled): RH = 66.33 %, Td = 21.14 C
+  Method B (MetPy library):               RH = 66.47 %, Td = 21.14 C
+
+==============================================================================
+6. Slide practice problem: parcel T=15C, Td=2C at 1000 hPa, lifted dry-adiabatically to
+   LCL, then moist-adiabatically to 620 hPa -- find LCL (P,T), final T, condensed water
+==============================================================================
+  Method A (Bolton LCL formula):      P_LCL = 821.4 hPa, T_LCL = -0.74 C
+  Method B (root-find dry-adiabat vs  P_LCL = 821.5 hPa, T_LCL = -0.72 C
+            saturation-mixing-ratio line)
+  agreement: dP = 0.14 hPa, dT = 0.013 K
+  Method A (hand-rolled pseudo-adiabatic ODE, scipy RK45): T(620hPa) = -15.67 C
+  Method B (MetPy moist_lapse):                            T(620hPa) = -15.67 C
+  agreement: dT = 0.000 K
+  mixing ratio at LCL        = 4.421 g/kg
+  saturation mixing ratio at 620 hPa, -15.67 C = 1.824 g/kg
+  condensed liquid water during the rise 620hPa<-LCL = 2.597 g per kg of dry air
+
+==============================================================================
+7. Slide dew-point figure: dew point marked 15 C (es(15C) on the image reads ~17 hPa),
+   initial air 28 C; Q: what happens to RH as the air cools from 28 C to 20 C at
+   constant pressure and constant actual vapor pressure e?
+==============================================================================
+  es(15C): Method A (Bolton) = 17.04 hPa, Method B (MetPy) = 17.03 hPa -- slide image reads ~17 hPa, matches.
+  T=28C: es(T) Method A=37.81 hPa / Method B=37.73 hPa -> RH Method A=45.1% / Method B=45.2%
+  T=20C: es(T) Method A=23.37 hPa / Method B=23.35 hPa -> RH Method A=72.9% / Method B=73.0%
+  -> cooling from 28C to 20C at fixed e makes RH rise (air moves closer to saturation, since e_s(T) falls as T falls while e itself stays fixed).
+
+All checks complete.
