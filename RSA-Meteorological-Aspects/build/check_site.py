@@ -6,10 +6,10 @@ from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 
 PAGES = [
-    "index.html", "lectures/index.html", "lectures/L1.html", "lectures/L2.html",
+    "index.html", "lectures/index.html", "lectures/L1.html", "lectures/L2.html", "lectures/L3.html",
     "quiz.html", "written.html", "sources.html",
     "practice/index.html", "practice/L1-01-skewt-hanoi-wyoming/index.html",
-    "practice/L2-02-himawari-vis-ir/index.html",
+    "practice/L2-02-himawari-vis-ir/index.html", "practice/L2-03-image-enhancement/index.html",
 ]
 
 opts = Options()

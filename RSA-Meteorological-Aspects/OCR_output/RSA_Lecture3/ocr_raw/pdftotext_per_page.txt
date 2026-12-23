@@ -1,0 +1,634 @@
+=====PAGE 1 START=====
+Remote sensing of the atmosphere
+        Meteorological Aspects
+
+        Thanh Ngo-Duc
+        Department of Space and Earth Sciences
+
+
+                                                 1
+=====PAGE 1 END=====
+=====PAGE 2 START=====
+                                   RSA: Meteorological Aspects
+
+
+                     Outline
+1. Satellite meteorology; Conventional Atmospheric
+   soundings
+2. Cloud classification & Basic interpretation of
+   satellite images for operational weather analysis
+3. Enhancement of Meteorological satellite images
+4. Precipitation & Tropical cyclones
+5. Satellite soundings
+
+
+
+
+                                                                 2
+=====PAGE 2 END=====
+=====PAGE 3 START=====
+Image Enhancement
+=====PAGE 3 END=====
+=====PAGE 4 START=====
+              Digital twin of the Earth
+
+
+
+
+https://sa.catapult.org.uk/blogs/digital-twin-showcase-mission-control-for-earth/
+                                                                                    4
+=====PAGE 4 END=====
+=====PAGE 5 START=====
+Meteorological satellite image
+- digital image: e.g. image acquired using electronic sensors.
+
+
+
+                                          Analog image
+
+
+
+
+                                  Digital image
+=====PAGE 5 END=====
+=====PAGE 6 START=====
+2 bits imager:
+4 shades
+
+ darkest  00,
+ dark gray 01,
+ light gray 10,
+ brightest  11
+
+
+
+
+ Q: 8-bits imager  how many gray shades?
+ Q: 16-bits  ?
+ Q: 24 bits  ?
+=====PAGE 6 END=====
+=====PAGE 7 START=====
+  Meteorological satellite image analysis
+• Human eyes can distinguish how many grey shades?
+=====PAGE 7 END=====
+=====PAGE 8 START=====
+                             Radiometric resolution
+An n-bit digital number (DN) can represent up to 2ⁿ values.
+
+     8-bit display               AHI B03 (11 bits)             AHI B13 (12 bits)   AHI B07 (14 bits)
+        256 levels                   2,048 levels                   4,096 levels     16,384 levels
+
+
+
+
+   In practice, the eye distinguishes only a limited number of adjacent
+   gray steps. Luminance and viewing conditions matter.
+
+
+
+Source JMA, Himawari Standard Data User’s Guide, AHI: Advanced Himawari Imager
+                                                                                                       8
+=====PAGE 8 END=====
+=====PAGE 9 START=====
+                        Reading a histogram
+A histogram counts pixels in each interval of display DN.
+
+                                                 Pixel count
+                                         14000
+
+
+
+
+                                          7000
+
+
+
+
+                                             0
+                                                 0                128              255
+                                                               Display DN
+     Himawari-8 B13, grayscale display
+                                                               pixels localtions are absent
+  Toward 0 or 255 indicates a mostly dark or bright display.
+  A narrow cluster indicates a small range of displayed contrast.
+
+                                                                                     9
+=====PAGE 9 END=====
+=====PAGE 10 START=====
+                                 Quizz
+Q1. Match images A–C to histograms 1–3.
+        Image A                   Image B                    Image C
+
+
+
+
+      Histogram 1                Histogram 2               Histogram 3
+
+
+
+
+ 0         128       255   0         128       255    0        128         255
+        Display DN                Display DN                Display DN
+
+Q2. A raw 12-bit IR scene shows clear ocean beside a developing typhoon.
+Which area could lose the most detail in a full-range 8-bit conversion?
+                                                                            10
+=====PAGE 10 END=====
+=====PAGE 11 START=====
+   Image enhancement in Remote Sensing
+
+Purposes
+- Make images more interpretable for a particular application
+    Typical enhancements:
+        Contrast enhancement
+        Highlight features
+        Reduce noise
+- Need to well define your objective/expectation first
+
+
+
+
+                                                                11
+=====PAGE 11 END=====
+=====PAGE 12 START=====
+                   Enhancement curve
+• An enhancement curve: a graphical representation of the
+  transformation applied to pixel values in an image to improve
+  its visual interpretability
+
+
+
+
+                                             Output values [0-255]
+                                                                                   (8-bit data)
+
+
+
+A simple example:
+Linear stretch enhancement curve
+
+                                                                     Input values [50-200]
+
+Q. Derive the linear transformation associated with the above enhancement curve?
+
+
+                                                                                                  12
+=====PAGE 12 END=====
+=====PAGE 13 START=====
+                   Linear stretch exercise
+
+      Output DN                           1. Write f(DN) for the three
+255
+                                          intervals split at 50 and
+                                          200.
+                                          2. Find the outputs for
+128                                       input DN 30, 125, 180 and
+                                          220.
+                                          3. What detail disappears
+                                          at either end of the
+  0
+      0       50     125      200   255
+                                          stretch?
+                   Input DN
+
+
+
+                                                                      13
+=====PAGE 13 END=====
+=====PAGE 14 START=====
+                       Piecewise linear stretch
+Increasing the slope magnitude gives more display levels to a
+temperature interval.
+
+255
+      Display DN                                      Cold cloud tops
+                                                      −80 to −30 °C
+192                                                   4 DN per °C
+
+128                                                   Warmer background
+                                                      −30 to +40 °C
+ 64
+                                                      About 0.64 DN per °C
+
+  0
+   −90 −80                  −30           0      40
+                   Brightness temperature (°C)
+
+
+
+                                                                             14
+=====PAGE 14 END=====
+=====PAGE 15 START=====
+                                     Gamma correction
+s = c × rγ, 0 ≤ r ≤ 1 (c = 1 here)
+
+       Normalized output s
+  1
+
+
+
+
+0.75
+
+
+                                                        γ = 0.45     γ=1         γ = 2.2
+ 0.5
+
+                                                        γ < 1 brightens the image and
+                                                        expands dark tones.
+0.25
+
+                                                        γ > 1 darkens the image and
+  0
+                                                        expands bright tones.
+       0         0.25          0.5           0.75   1
+                        Normalized input r
+
+
+                                                                                           15
+=====PAGE 15 END=====
+=====PAGE 16 START=====
+                       Histogram equalization
+The cumulative distribution F(r)
+       F(r) = fraction of pixels with a display count no greater than r
+        Fmin is its first nonzero value
+s = round[255 × (F(r) − Fmin) / (1 − Fmin)]
+                                                                            Input CDF
+      Low-contrast input             Equalized output
+                                                                    Fraction of pixels
+                                                               1
+
+
+
+
+                                                              0.5
+
+
+
+
+                                                               0
+                                                                    0            128     255
+                                                                             Input DN
+
+  0          128           255   0         128          255
+          Display DN                    Display DN
+
+                                                                                          16
+=====PAGE 16 END=====
+=====PAGE 17 START=====
+  Some enhancement techniques
+• Linear shifting
+• Linear stretch
+• User-defined enhancement curve
+   – ZA
+   – BD (Brightness and Darkness)
+   – MB
+   – Etc.
+• Color enhancement
+
+
+
+
+                                    17
+=====PAGE 17 END=====
+=====PAGE 18 START=====
+Linear enhancement
+             Temperature
+
+
+
+
+                     HIMAWARI IR (B13), 0430, 22112017
+=====PAGE 18 END=====
+=====PAGE 19 START=====
+   Linear enhancement
+• Temperature in meteorological sens is almost in between [-80ºC: 40°C].
+=====PAGE 19 END=====
+=====PAGE 20 START=====
+=====PAGE 20 END=====
+=====PAGE 21 START=====
+ User-defined enhancement curve
+  (ZA)
+• The warm areas are darken
+• The cold areas are brightnen 
+  better identify cold cloud related
+  to deep convection
+=====PAGE 21 END=====
+=====PAGE 22 START=====
+User-defined enhancement curve: BD (Brightness and Darkness)
+ also called "Dvorak Hurricane Curve for Tropical Cyclone Classification"
+
+   IR image enhancement
+   BD curve enhances the contrast between the dark (warm) eye and the bright
+    (cold) cloud tops  making the TC eyes more visible
+                                                           https://tropic.ssec.wisc.edu
+=====PAGE 22 END=====
+=====PAGE 23 START=====
+   File: contains the brightness or brightness temperature (IR4 only)
+   breakpoints in "Brightness-Blue-Green-Red" format
+BD - breakpoint text files
+
+
+
+
+   https://ospo.noaa.gov/products/imagery/enhancements.html         23
+=====PAGE 23 END=====
+=====PAGE 24 START=====
+                Read the BD lookup table
+What RGB triplet does each brightness interval receive?
+
+EU TABLE BD (excerpt)
+
+   Brightness    Blue   Green     Red
+
+    199–208      160     160      160
+
+    209–214       0       0        0
+
+    215–220      255     255      255
+
+    221–225      136     136      136
+
+                                             BD-enhanced tropical cyclone
+
+
+
+
+                                                                            24
+=====PAGE 24 END=====
+=====PAGE 25 START=====
+ User-defined enhancement curve (MB)
+• MB: Modified Brightness
+• MB curve for IR enhancement  user-defined
+  values for brightness temperature less than -35ºC
+   show cold cloud top  preferred by
+  meteorologists
+• Particularly for tropical cyclone monitoring
+=====PAGE 25 END=====
+=====PAGE 26 START=====
+     ZA, MB and BD curves
+ZA           MB             BD
+
+
+
+
+                                 26
+=====PAGE 26 END=====
+=====PAGE 27 START=====
+                     Satellite images: Color enhancement
+
+   RGB imagery:
+     – Red (R), green (G) & blue (B)
+
+                                           RGB from 1 chanel
+                                           RGB composite imagery from
+                                            images of 2 or 3 channels
+
+
+
+
+http://www.jma.go.jp/jma/jma-eng/satellite/VLab/Outline_RGB_composite.pdf   27
+=====PAGE 27 END=====
+=====PAGE 28 START=====
+  Color enhancement
+
+
+1 chanel: Gray inputs are converted to
+RGB image
+=====PAGE 28 END=====
+=====PAGE 29 START=====
+                IR
+IR with color
+enhancement
+=====PAGE 29 END=====
+=====PAGE 30 START=====
+                            Color enhancement
+  16 bands Images by Himawari-8/AHI (Advanced Himawari Imager)
+
+
+
+
+Himawari-8 data provided by the Australian Bureau of Meteorology:                    30
+ http://dapds00.nci.org.au/thredds/catalog/rr5/satellite/obs/himawari8/FLDK/catalog.html
+=====PAGE 30 END=====
+=====PAGE 31 START=====
+Combination of the channels       VIS + IR, 28/10/2020, 07UTC
+
+
+
+
+VIS                                                            IR
+
+
+
+
+                        Can quickly differentiate cloud thicknesses
+                        • VIS appears in yellow
+                        • IR appears in blue
+                        • Overlay the two images:
+                            – Yellow-gray: warm, low cloud
+                            – White to gray: thick/cold cloud
+                            – Gray-blue: Cirrus
+                            – Blue: ocean
+=====PAGE 31 END=====
+=====PAGE 32 START=====
+Combination of the channels   VIS + IR, 28/10/2020, 07UTC
+
+
+
+
+VIS                                                   IR
+
+
+
+
+yellow                                             blue
+=====PAGE 32 END=====
+=====PAGE 33 START=====
+Combination of channels
+Eg. 2VIS & 1 IR
+                          VIS1: 0,7μm, in red,
+                          VIS2: 0,95μm in green
+                          IR: 11μm in blue
+
+                          Overlay 
+
+
+                          -   Green/yellow: land
+                          -   Dark blue: ocean
+                          -   White: thick & high cloud
+                          -   Yellow: low cloud or snow
+                          -   Purple/blue: Cirrus
+=====PAGE 33 END=====
+=====PAGE 34 START=====
+                            Band math for Dust RGB
+Brightness temperature difference (BTD) subtracts two colocated IR
+bands.
+EUMETSAT SEVIRI (μm)
+R      BT(12.0) − BT(10.8)
+G      BT(10.8) − BT(8.7)
+B      BT(10.8)
+
+Himawari AHI
+R      BT(B15) − BT(B13)
+G      BT(B13) − BT(B11)
+B      BT(B13)
+                                                                  A–A Asian dust, 01:20 UTC, 30 Apr 2017
+
+
+
+
+Sources JMA HimawariCast Newsletter No. 11, Fig. 6, and EUMETSAT RGB best practices
+                                                                                                           34
+=====PAGE 34 END=====
+=====PAGE 35 START=====
+                      Nighttime fog and low cloud
+At night, BT(B13) − BT(B07) can highlight small water droplets.
+
+
+
+
+               JMA BTD display (B07 − B13)           Night Microphysics RGB
+                                                   R = BT(B15) − BT(B13)
+                                                   G = BT(B13) − BT(B07)
+                                                    B = BT(B13)
+Source JMA, western Japan, 21:00 UTC, 3 Jan 2016
+                                                                              35
+=====PAGE 35 END=====
+=====PAGE 36 START=====
+                 Looping techniques
+• For monitoring one meteorological events
+=====PAGE 36 END=====
+=====PAGE 37 START=====
+            Point and spatial operations
+       Point operation                  Spatial operation
+
+                                           1      2     3
+
+               p                           4      5     6
+
+                                           7      8     9
+
+Only the center pixel enters the   A 3 × 3 neighborhood enters
+           mapping.                  the output at the center.
+
+      Example linear stretch       Examples mean, median, Laplacian
+
+
+                                                                      37
+=====PAGE 37 END=====
+=====PAGE 38 START=====
+                          Low-pass filters
+Mean averages nine pixels. Median selects the fifth of the nine sorted
+values.
+
+    Added impulse noise         3 × 3 mean              3 × 3 median
+
+
+
+
+   Mean smooths random noise and can blur cloud boundaries.
+   Median suppresses isolated spikes and often preserves sharper edges.
+
+Himawari-8 IR
+                                                                          38
+=====PAGE 38 END=====
+=====PAGE 39 START=====
+                  Filter a 3 × 3 IR window
+The center is an isolated warm error.
+
+
+
+                                 1. What is the new center value
+     −40      −42      −41       after the mean filter?
+
+     −43      −10      −42       2. What is the new center value
+                                 after the median filter?
+     −41      −40      −43
+                                 3. Which estimate is closer to the
+   Brightness temperature (°C)   neighboring values? Why?
+
+
+
+                                                                      39
+=====PAGE 39 END=====
+=====PAGE 40 START=====
+                   Load a Himawari image in Python
+
+from PIL import Image
+import numpy as np
+
+img = Image.open("practice.jpg").convert("RGB")
+nx, ny = img.size
+rgb = np.asarray(img)
+
+Pillow size is (width, height).
+
+
+NumPy shape is (height, width, 3).
+
+
+Save this image as practice.jpg to run
+the example.
+
+
+                                                     40
+=====PAGE 40 END=====
+=====PAGE 41 START=====
+         Practice #2 with Python
+2.1. Satellite images: Color enhancement
+http://ds.data.jma.go.jp/mscweb/data/himawari/sat_img.php?area=se1
+
+ Overview of the HIMAWARI mission
+ Select a specific time
+ Download respective HIMAWARI images for Southeast Asia 1
+  or 2 (with the ocean): VIS, IR, WV
+ Open the images and display using Python
+ 1. Practicing color enhancements (IR yellow + VIS blue)
+ 2. Cloud convection: VIS (R &G) + IR (B)
+ 3. Homework: read the JMA document, find satellite data for
+  applying a different composition
+    http://www.jma.go.jp/jma/jma-eng/satellite/VLab/Outline_RGB_composite.pdf
+                                                                            41
+=====PAGE 41 END=====
+=====PAGE 42 START=====
+                   Practice #2.2 Enhancement
+   http://ds.data.jma.go.jp/mscweb/data/himawari/sat_img.php?area=se1
+
+ Download respective HIMAWARI images for Southeast Asia 1 or 2
+ Practicing image enhancements:
+    linear shift
+    linear contrast (high/low)
+    ZA curve
+    MB curve
+    BD curve
+    Color enhancement
+
+
+
+
+                                                                  42
+=====PAGE 42 END=====
+=====PAGE 43 START=====
+               Image enhancement
+               (breakpoint text files)
+• NOAA OSPO Imagery Enhancement Tables
+
+
+
+
+ After class: Do image enhancement for at least 5 curves (water
+ vapor, visible, IR, ...)
+
+
+
+                                                              43
+=====PAGE 43 END=====
+=====PAGE 44 START=====
+Example of a Python code to do linear shifting
+
+
+
+
+                                                 44
+=====PAGE 44 END=====

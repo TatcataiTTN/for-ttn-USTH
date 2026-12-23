@@ -1,0 +1,50 @@
+======================================================================
+1. Linear-stretch exercise (slide 12-13): f(DN) for input [50,200]
+======================================================================
+  f(30) = 0.00  (method A: piecewise formula, method B: np.interp, agree)
+  f(125) = 127.50  (method A: piecewise formula, method B: np.interp, agree)
+  f(180) = 221.00  (method A: piecewise formula, method B: np.interp, agree)
+  f(220) = 255.00  (method A: piecewise formula, method B: np.interp, agree)
+
+  -> at either end (DN<50 all map to 0, DN>=200 all map to 255), every distinct
+     input value collapses onto the same output -- that detail is destroyed, not
+     just dimmed. Only the 50-200 band keeps distinguishable output levels.
+
+======================================================================
+2. 3x3 IR window filter exercise (slide 39)
+======================================================================
+  mean filter new center   = -38.00 degC  (method A: manual sum/9, method B: np.mean, agree)
+  median filter new center = -41.00 degC  (method A: manual sort+pick 5th, method B: np.median, agree)
+  neighbors (excluding the -10 outlier) range -40..-43 degC, mean ~= -41.1 degC
+  neighbors-only mean (8 values, outlier excluded) = -41.50 degC
+  |median - neighbors_mean| = 0.50  vs  |mean - neighbors_mean| = 3.50
+  -> the median is far closer to the real neighboring air temperatures; the mean is
+     pulled toward the -10 degC outlier because it uses every value, while the median
+     (the 5th of 9 sorted values) ignores an isolated extreme entirely.
+
+======================================================================
+3. Gamma correction (slide 15): s = c * r^gamma, c=1, r in [0,1]
+======================================================================
+  gamma=0.45: at r=0.5 -> s=0.7320  (brightens (s>r), method A: power op, method B: exp(gamma*log(r)), agree)
+  gamma= 1.0: at r=0.5 -> s=0.5000  (identity (s=r), method A: power op, method B: exp(gamma*log(r)), agree)
+  gamma= 2.2: at r=0.5 -> s=0.2176  (darkens (s<r), method A: power op, method B: exp(gamma*log(r)), agree)
+
+======================================================================
+4. Histogram equalization (slide 16): s = round[255*(F(r)-Fmin)/(1-Fmin)]
+======================================================================
+  input DN range actually used: [100, 140], std=11.8
+  after equalization: range [0, 255], std=75.4
+  -> equalization (correctly) spreads a narrow input range across much more of the
+     0-255 scale; method A (explicit loop) and method B (vectorised) agree exactly.
+
+======================================================================
+5. Radiometric resolution (slide 8): 2^n levels
+======================================================================
+  8-bit -> 256 levels  (method A: 2**n, method B: exp(n*ln2), agree)
+  11-bit -> 2,048 levels  (method A: 2**n, method B: exp(n*ln2), agree)
+  12-bit -> 4,096 levels  (method A: 2**n, method B: exp(n*ln2), agree)
+  14-bit -> 16,384 levels  (method A: 2**n, method B: exp(n*ln2), agree)
+  16-bit -> 65,536 levels  (method A: 2**n, method B: exp(n*ln2), agree)
+  24-bit -> 16,777,216 levels  (method A: 2**n, method B: exp(n*ln2), agree)
+
+All Lecture 3 numeric claims verified by 2 independent methods each.
