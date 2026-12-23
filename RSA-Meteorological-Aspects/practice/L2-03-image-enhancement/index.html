@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practical 2 &middot; Colour composite + DN image enhancement &middot; RSA: Meteorological Aspects</title><meta name="description" content="Real Himawari VIS/IR colour composite and a piecewise-linear DN contrast stretch, verified 3 independent ways"><meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/images/usth_logo.png">
+<script>(function(){try{var t=localStorage.getItem('site-theme');if(t&&t!=='light')document.documentElement.setAttribute('data-theme',t);var f=localStorage.getItem('site-font');if(f)document.documentElement.style.fontSize=f}catch(e){}})();</script>
+<link rel="stylesheet" href="../../_shared/common.css"><link rel="stylesheet" href="../../_shared/usth_theme.css"><link rel="stylesheet" href="../../_shared/rsa.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../../index.html"><img src="../../assets/images/usth_logo.png" alt="USTH"> RSA: Meteorological Aspects</a><nav><a href="../../index.html">Home</a><a href="../../lectures/index.html">Lectures</a><a href="../../quiz.html">Quiz</a><a href="../../written.html">Written</a><a href="../../sources.html">Sources</a>
+<details class="menu"><summary>Appearance</summary><div class="pop"><button data-set-theme="light">Light</button><button data-set-theme="dark">Dark</button><button data-set-theme="sepia">Sepia</button><hr><button data-set-font="14px">Small text</button><button data-set-font="16px">Medium text</button><button data-set-font="19px">Large text</button></div></details></nav></div></header>
+<main class="wrap"><p class="crumbs"><a href="../../index.html">Home</a> &rsaquo; <a href="../index.html">Practice</a> &rsaquo; Practical 2</p>
+<h1>Practical 2 &middot; Colour composite + DN image enhancement</h1>
+<p>Reproduces, on real data, a two-part exercise shown live in class (notebook title seen on screen: <code>2_3_M2_RSA_ImageEnhancement.ipynb</code>) plus a piecewise-linear contrast-stretch formula written on the blackboard at the same time:</p>
+<p style="font-family:ui-monospace,monospace;background:var(--panel-2,#f4f4f4);padding:.8em 1em;border-radius:8px;white-space:pre">Out = &phi;(Input)
+&phi;(DN) = 0                      for   0 &le; DN &lt;  50
+&phi;(DN) = (255/150) &middot; (DN&minus;50)  for  50 &le; DN &lt; 200
+&phi;(DN) = 255                    for  DN &ge; 200</p>
+<p><b>What is real here and what is not:</b> the lecturer's own input files (<code>pic2024/se2_b03_20241225_0230.jpg</code> etc.) were only ever visible in a classroom photo and were never shared with this project. Instead, two <b>real</b>, freshly-downloaded Himawari-9 images for the same area code (<code>se2</code>, "Southeast Asia 2") were fetched for this exercise at <b>2026-12-23 07:50 UTC</b>, the most recent slot the JMA viewer offered when this was run -- same method, different satellite pass.</p>
+<h2>Where the images come from (found directly, not guessed)</h2>
+<p>The JMA real-time viewer (<code>sat_img.php?area=se2</code>) builds its image from three dropdowns, and its own <code>sat_img.js</code> contains the literal line <code>imgName = "img/" + area + "/" + area + "_" + element + "_" + time + ".jpg"</code>, so the working URLs for band B03 (visible) and B13 (infrared) were:</p>
+<p style="font-family:ui-monospace,monospace;font-size:.92em">https://www.data.jma.go.jp/mscweb/data/himawari/img/se2/se2_b03_0740.jpg<br>https://www.data.jma.go.jp/mscweb/data/himawari/img/se2/se2_b13_0740.jpg</p>
+<h2>I. Colour enhancement</h2>
+<div class="diag"><img src="figs/part1_color_enhancement.png" alt="VIS in yellow, IR in blue, and the composite" style="max-width:100%;border:1px solid var(--border);border-radius:8px"></div>
+<h2>II. Image enhancement &mdash; &phi;(DN) verified 3 independent ways</h2>
+<p><code>phi_piecewise</code> (literal branch translation), <code>phi_clip_formula</code> (single closed-form <code>clip((DN-50)&middot;255/150, 0, 255)</code>), and <code>phi_interp</code> (generic piecewise-linear interpolation on only the 3 breakpoints) all agreed exactly on every integer DN from 0 to 255 before anything was plotted.</p>
+<div class="diag"><img src="figs/part2_phi_curve_and_histogram.png" alt="phi(DN) curve and this scene's real VIS histogram" style="max-width:100%;border:1px solid var(--border);border-radius:8px"></div>
+<div class="diag"><img src="figs/part2_before_after.png" alt="VIS and IR, before and after phi(DN)" style="max-width:100%;border:1px solid var(--border);border-radius:8px"></div>
+<table class="tbl"><thead><tr><th>Band</th><th>Before (mean, std)</th><th>After &phi;(DN) (mean, std)</th></tr></thead>
+<tbody><tr><td>VIS (B03)</td><td>26.5, 33.5</td><td>9.6, 33.1</td></tr>
+<tr><td>IR (B13)</td><td>68.3, 40.4</td><td>39.8, 59.6</td></tr></tbody></table>
+<p>This scene's VIS channel is dominated by dark ocean pixels sitting below DN=50, so the stretch pushes most of the ocean to pure black (mean drops) while the brighter convective clusters inside the 50&ndash;200 window are stretched out and visibly crisper. For IR, the cold/bright cloud tops (mostly already above DN=50) get pushed much harder toward 255, sharpening the cloud edges (std rises 40.4 &rarr; 59.6).</p>
+<h2>Files</h2>
+<ul>
+<li><a href="Practical2_ImageEnhancement.ipynb">Practical2_ImageEnhancement.ipynb</a> &mdash; the full notebook, run for real (<code>jupyter nbconvert --execute</code>, 0 errors in 7 code cells), outputs embedded.</li>
+<li><a href="image_enhancement.py">image_enhancement.py</a> &mdash; the same exercise as a plain script.</li>
+<li><a href="images/se2_b03_20261223_0740.jpg">images/se2_b03_20261223_0740.jpg</a>, <a href="images/se2_b13_20261223_0740.jpg">images/se2_b13_20261223_0740.jpg</a> &mdash; the two real, downloaded source images.</li>
+<li><a href="README.md">README.md</a> &mdash; the full write-up this page is based on.</li>
+</ul>
+</main>
+<footer class="foot"><div class="wrap">Self-study site for RSA: Meteorological Aspects (Remote Sensing of the Atmosphere), Thanh Ngo-Duc, USTH, Department of Space and Earth Sciences. Slides belong to the lecturer and are shown here for study.</div></footer>
+<script src="../../_shared/theme.js"></script></body></html>
