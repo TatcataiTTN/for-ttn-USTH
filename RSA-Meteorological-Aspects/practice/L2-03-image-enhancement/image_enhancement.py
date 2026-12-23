@@ -33,6 +33,18 @@ import matplotlib.pyplot as plt
 VIS_FILE = "images/se2_b03_20261223_0740.jpg"
 IR_FILE = "images/se2_b13_20261223_0740.jpg"
 
+
+def framed(ax, lw=1.4, color="black"):
+    """Keep a visible outer border/frame around an image panel, but hide the
+    ticks (axis('off') would also remove the frame, leaving the image panel
+    with no visible outline at all)."""
+    ax.set_xticks([])
+    ax.set_yticks([])
+    for spine in ax.spines.values():
+        spine.set_visible(True)
+        spine.set_edgecolor(color)
+        spine.set_linewidth(lw)
+
 # ---------------------------------------------------------------------------
 # Part I: Color enhancement (VIS -> yellow, IR -> blue, composite)
 # ---------------------------------------------------------------------------
@@ -69,9 +81,9 @@ Image.fromarray(rgb).save("figs/1.4_composite.png")
 print("1.2-1.4 saved: figs/1.2_vis_yellow.png, 1.3_ir_blue.png, 1.4_composite.png")
 
 fig, axes = plt.subplots(1, 3, figsize=(15, 5.4))
-axes[0].imshow(yellow); axes[0].set_title("1.2 VIS in yellow"); axes[0].axis("off")
-axes[1].imshow(blue); axes[1].set_title("1.3 IR in blue"); axes[1].axis("off")
-axes[2].imshow(rgb); axes[2].set_title("1.4 Composite"); axes[2].axis("off")
+axes[0].imshow(yellow); axes[0].set_title("1.2 VIS in yellow"); framed(axes[0])
+axes[1].imshow(blue); axes[1].set_title("1.3 IR in blue"); framed(axes[1])
+axes[2].imshow(rgb); axes[2].set_title("1.4 Composite"); framed(axes[2])
 fig.suptitle("Part I: Color enhancement -- Himawari-9 B03/B13, SE Asia 2, 2026-12-23 07:50 UTC")
 fig.tight_layout(rect=(0, 0, 1, 0.93))
 fig.savefig("figs/part1_color_enhancement.png", dpi=150)
@@ -138,16 +150,16 @@ print(f"   IR  before: mean={pix_ir.mean():.1f}, std={pix_ir.std():.1f}  "
 fig, axes = plt.subplots(2, 2, figsize=(11, 10.5))
 axes[0, 0].imshow(pix_vs, cmap="gray", vmin=0, vmax=255)
 axes[0, 0].set_title(f"VIS (B03), before\nmean={pix_vs.mean():.1f}, std={pix_vs.std():.1f}")
-axes[0, 0].axis("off")
+framed(axes[0, 0])
 axes[0, 1].imshow(vis_enhanced, cmap="gray", vmin=0, vmax=255)
 axes[0, 1].set_title(f"VIS (B03), after phi(DN)\nmean={vis_enhanced.mean():.1f}, std={vis_enhanced.std():.1f}")
-axes[0, 1].axis("off")
+framed(axes[0, 1])
 axes[1, 0].imshow(pix_ir, cmap="gray", vmin=0, vmax=255)
 axes[1, 0].set_title(f"IR (B13), before\nmean={pix_ir.mean():.1f}, std={pix_ir.std():.1f}")
-axes[1, 0].axis("off")
+framed(axes[1, 0])
 axes[1, 1].imshow(ir_enhanced, cmap="gray", vmin=0, vmax=255)
 axes[1, 1].set_title(f"IR (B13), after phi(DN)\nmean={ir_enhanced.mean():.1f}, std={ir_enhanced.std():.1f}")
-axes[1, 1].axis("off")
+framed(axes[1, 1])
 fig.suptitle("Part II: Image enhancement -- phi(DN): 0 (DN<50) / linear ramp (50<=DN<200) / 255 (DN>=200)",
              fontsize=11)
 fig.tight_layout(rect=(0, 0, 1, 0.95))
