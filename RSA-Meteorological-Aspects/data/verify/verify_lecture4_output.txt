@@ -1,0 +1,37 @@
+======================================================================
+1. Radar range equation (slide 11): r = c*dt/2, echo after 200 microseconds
+======================================================================
+  r = c*dt/2 = 29.98 km  (method A: SI formula, method B: km/ms unit path, agree)
+
+======================================================================
+2. Z-R power law (slide 12): Z = a*R^b, at 40 dBZ, Marshall-Palmer vs WSR-88D
+======================================================================
+  Z at 40.0 dBZ = 10000 mm^6/m^3
+  Marshall-Palmer: R = (Z/a)^(1/b) = 11.53 mm/h  (method A: direct power, method B: via logs, agree)
+  WSR-88D example: R = (Z/a)^(1/b) = 12.24 mm/h  (method A: direct power, method B: via logs, agree)
+
+======================================================================
+3. Himawari full-disk revisit (slide 26): storm at 15 m/s, scans every 10 min
+======================================================================
+  distance = speed*interval = 9.0 km in 10 min (method A: m/s*s, method B: km/h*h, agree)
+
+======================================================================
+4. Single-layer microwave brightness temperature (slide 41): Tb_cloudy = t*Tb_clear + (1-t)*T_layer
+======================================================================
+  Ocean: Tb_clear=150 K -> Tb_cloudy=200.0 K, change=+50.0 K  (method A: combined formula, method B: emitted+transmitted terms summed separately, agree)
+  Land: Tb_clear=285 K -> Tb_cloudy=281.0 K, change=-4.0 K  (method A: combined formula, method B: emitted+transmitted terms summed separately, agree)
+  -> the brightness-temperature change from rain-bearing cloud is far larger over the
+     cold ocean background (+50 K) than over the already-warm land background (-4 K),
+     which is exactly why warm rain over ocean is easier to detect by microwave.
+
+======================================================================
+5. Rainfall algorithm formulas used in Practical #3 (slides 25, 32-33) -- sanity check
+======================================================================
+  GPI: a fully-cold (Tb<235K) pixel over 1 hour -> 3.0 mm (method A: function call, method B: hand expansion, agree)
+  Autoestimator at Tc=180 K -> R=1031.18 mm/h  (method A: function, method B: manual expansion, agree)
+  Autoestimator at Tc=200 K -> R=85.19 mm/h  (method A: function, method B: manual expansion, agree)
+  Autoestimator at Tc=220 K -> R=6.69 mm/h  (method A: function, method B: manual expansion, agree)
+  Autoestimator at Tc=235 K -> R=0.96 mm/h  (method A: function, method B: manual expansion, agree)
+  Autoestimator at Tc=260 K -> R=0.04 mm/h  (method A: function, method B: manual expansion, agree)
+
+All Lecture 4 / Practical 3 numeric claims verified by 2 independent methods each.

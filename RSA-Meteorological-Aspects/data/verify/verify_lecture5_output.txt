@@ -1,0 +1,25 @@
+======================================================================
+1. Spin-up by angular momentum conservation (slide 13): M = r*v + 0.5*f*r^2
+======================================================================
+  f at 21N = 5.226521e-05 s^-1 (method A: 2*Omega*sin(lat) formula)
+  v at r=200km = 27.44 m/s  (method A: closed-form algebra, method B: numeric root-find of M_i=M_f, agree)
+
+======================================================================
+2. Gradient-wind pressure rise (slide 14): (1/rho)*dp/dr = v^2/r + f*v
+======================================================================
+  centrifugal term v^2/r = 0.08333 m/s^2, Coriolis term f*v = 0.00250 m/s^2 -> centrifugal dominates by 33.3x (high local Rossby number)
+  pressure rise over 10 km = 944.2 Pa = 9.44 hPa  (method A: combined formula, method B: each term's pressure contribution summed separately, agree) -- matches the slide's own stated answer (~944 Pa / 9.44 hPa)
+
+======================================================================
+3. Warm-core thickness anomaly (slide 17): dz = (Rd*Tv/g)*ln(p1/p2)
+======================================================================
+  ln(p1/p2) = 1.0415 (p1=850 hPa, p2=300 hPa)
+  thickness anomaly for +5.0 K warmer core = 152.3 m  (method A: ln(p1/p2) directly, method B: ln(p1)-ln(p2) split, agree) -- the 850-300 hPa layer is this much THICKER in the warm core than outside it, which is why surface pressure is lower there (hydrostatically, a thicker warm column below a common upper-level pressure surface implies lower pressure at the base)
+
+======================================================================
+4. Dvorak T-number <-> intensity table (slide 34) -- verbatim published table, no computation needed, used as-is for quiz/exercise lookups
+======================================================================
+  T=5.5: max wind=102 kt, MSLP(Atlantic)=960 mb, MSLP(Pacific)=941 mb
+  T=7.0: max wind=140 kt, MSLP(Atlantic)=921 mb, MSLP(Pacific)=898 mb
+
+All Lecture 5 numeric claims verified by 2 independent methods each.

@@ -12,21 +12,26 @@ import bias_audit
 import gen_bank
 import gen_bank2
 import gen_bank3
+import gen_bank4
+import gen_bank5
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "data", "bank.json")
 
-mcq = copy.deepcopy(gen_bank.MCQ) + copy.deepcopy(gen_bank2.MCQ) + copy.deepcopy(gen_bank3.MCQ)
+mcq = (copy.deepcopy(gen_bank.MCQ) + copy.deepcopy(gen_bank2.MCQ) + copy.deepcopy(gen_bank3.MCQ)
+       + copy.deepcopy(gen_bank4.MCQ) + copy.deepcopy(gen_bank5.MCQ))
 bias_audit.audit_and_fix(mcq)
 
 bank = {
     "mcq": mcq,
-    "essay": gen_bank.ESSAY + gen_bank2.ESSAY + gen_bank3.ESSAY,
-    "lecmap": gen_bank.LECMAP + gen_bank2.LECMAP + gen_bank3.LECMAP,
+    "essay": gen_bank.ESSAY + gen_bank2.ESSAY + gen_bank3.ESSAY + gen_bank4.ESSAY + gen_bank5.ESSAY,
+    "lecmap": gen_bank.LECMAP + gen_bank2.LECMAP + gen_bank3.LECMAP + gen_bank4.LECMAP + gen_bank5.LECMAP,
 }
 
 with open(OUT, "w", encoding="utf-8") as f:
     json.dump(bank, f, ensure_ascii=False, separators=(",", ":"))
 
-n_essay = len(gen_bank.ESSAY) + len(gen_bank2.ESSAY) + len(gen_bank3.ESSAY)
-n_lecmap = len(gen_bank.LECMAP) + len(gen_bank2.LECMAP) + len(gen_bank3.LECMAP)
+n_essay = (len(gen_bank.ESSAY) + len(gen_bank2.ESSAY) + len(gen_bank3.ESSAY) + len(gen_bank4.ESSAY)
+           + len(gen_bank5.ESSAY))
+n_lecmap = (len(gen_bank.LECMAP) + len(gen_bank2.LECMAP) + len(gen_bank3.LECMAP) + len(gen_bank4.LECMAP)
+            + len(gen_bank5.LECMAP))
 print(f"Wrote {OUT}: {len(mcq)} mcq, {n_essay} essay, {n_lecmap} lecmap rows.")

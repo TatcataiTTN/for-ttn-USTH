@@ -1,0 +1,852 @@
+Remote sensing of the atmosphere
+            Precipitation
+
+
+
+
+                               1
+                                       RSA: Meteorological Aspects
+
+
+                         Outline
+1. Satellite meteorology and conventional atmospheric
+   soundings
+2. Cloud classification and basic interpretation of satellite
+   images for weather analysis
+3. Enhancement of meteorological satellite images
+4. Precipitation and tropical cyclones
+5. Satellite soundings
+
+
+
+                                                                     2
+                 Hanoi in October 2008
+      24-hour rainfall (mm) ending at 19:00 local time on 31 October
+
+600
+
+500
+
+400
+
+300
+
+200
+
+100
+
+  0
+      Hà Đông    Đông Anh      Láng     Thượng Cát   Sóc Sơn     Kim Anh
+
+
+
+A satellite gives one value for the region. Which station should we use to
+                                  check it?
+
+                                                                           3
+               Can an image settle the question?
+
+
+
+
+                                                  Paracel Is.
+
+
+
+
+                                                 Spratly is.
+
+
+
+
+    This map spans 25 Oct to 2 Nov. Can the dark blue area confirm the daily
+                               total at Hà Đông?
+
+TRMM estimates, 25 October to 2 November 2008.
+                                                                               4
+    Cloud to precipitation
+
+
+
+
+Condensation           Typical cloud droplet
+nucleus (0.2 μm)       (20 μm)
+                                                   Typical raindrop
+ Cloud droplet  water vapor condensates on the     (2000 μm)
+  condensation nuclei
+
+
+
+
+                                                                      5
+                      Growth of Cloud droplets
+    Droplets with different sizes fall down with different fall speeds collision and coalescence
+    Large droplets growth in capturing the small ones
+    Large droplets can only form in clouds with large vertical extent
+    Collision efficiency is small for small droplets
+
+
+
+
+    Collision efficiency for collector drops of
+    radius r1 with droplets of radius r2                                                     6
+           Formation of rain drop
+Q: the needed conditions so that the formation of warm rain is
+more efficient?
+
+     Large particle size  large droplets capture the small ones
+     Large cloud vertical extent  increase the probability of
+      collision
+     Fast atmospheric vertical motions
+
+
+
+
+                                                                 7
+    Formation of rain in warm clouds
+
+
+
+
+Large drops fall faster
+
+
+
+
+                                       8
+ The importance of precipitation data
+• Flood and Drought forecasting & mitigating
+• Water resource management
+   – Agriculture & food security
+   – Water supply for domestic, industrial, & municipal use
+• Urban planning: e.g. drainage system, transportation, infrastructures
+• Energy Sector
+• Research
+    – Climate/meteorological studies
+    – Hydrological studies: runoff, watershed management, designing dams,
+      bridges, drainage system
+    – Public health: e.g. water-borne diseases
+• Etc.
+
+                                                                          9
+                     Types of precipitation data?
+•   Rain-gauge observations
+•   Radar estimations
+•   Satellite derived-products
+•   Models’ outputs
+•   Combined products                                  Radar-based products
+                                 APHRODITE gauges      e.g. http://amo.gov.vn
+
+
+
+
+Satellite-derived products(eg.                           Combined products
+           GSMaP)                ECMWF precipitation        (eg. GPCP)
+Radar measures distance and echo strength
+
+                                   c Δt
+                                r=
+                                     2
+
+                     ▪ A pulse travels to the target and back.
+                       Its delay gives range. Echo power
+                       helps determine reflectivity.
+
+                     ▪ The Doppler shift gives motion along
+                       the radar beam.
+
+                      Q. An echo returns after 200 µs. How
+                             far away is the target?
+
+
+
+                                                           11
+                   Rain rate and reflectivity
+ Let N(D) dD be the number of drops per cubic metre in a diameter interval
+                             dD. Use D in mm
+
+
+
+▪ Z is the Rayleigh reflectivity factor for liquid drops in mm⁶/m³.
+▪ As Z varies largely, ZdBZ is often used instead:
+
+
+
+
+▪ Converting dBZ into rain rate
+                                                Example relation       a    b
+
+                                                Marshall–Palmer       200   1.6
+
+Q. At 40 dBZ, calculate R with both            WSR-88D example        300   1.4
+            relations.
+
+                                                                              12
+                        Sensitivity to the choice of relation:
+                Estimated rain rate (mm/h) at five reflectivities (dBZ)
+
+
+
+                             Marshall–Palmer        WSR-88D example
+70
+60
+50
+40
+30
+20
+10
+0
+           30               35                 40               45        50
+
+
+
+
+        Without reference measurements we cannot tell which curve is more
+         accurate.
+                                                                               13
+Radar mosaic
+                          Weather radar
+
+
+                                Rainfall
+
+
+
+
+http://hymetnet.gov.vn/radar/
+      Rain-gauge observations
+– Vietnam: > 1000 stations
+
+
+
+
+             KhamDuc,
+             QuangNam, Oct
+             2010,
+
+                             I installed this rain-gauge on the top of
+                             the BachMa Mountain, Hue, Oct 2010
+                 The choice of data sources
+Source             What it measures or predicts      Main sampling issue
+
+
+Gauge              Water collected at a site         A storm may miss the site.
+
+                                                     The beam can overshoot
+Ground radar       Backscatter in a volume of air
+                                                     shallow rain.
+
+
+                                                                  Q?
+                                                     Clouds, footprint and revisit
+Satellite          Radiance or a radar echo
+                                                     matter.
+                                                     Storm location and timing can
+Weather model      A forecast on a grid
+                                                     shift.
+
+Merged product     An estimate from several inputs   Inputs may share errors.
+
+
+
+
+                                                                                     16
+                 The choice of data sources
+Source             What it measures or predicts      Main sampling issue
+
+
+Gauge              Water collected at a site         A storm may miss the site.
+
+                                                     The beam can overshoot
+Ground radar       Backscatter in a volume of air
+                                                     shallow rain.
+                                                     Clouds, footprint and revisit
+Satellite          Radiance or a radar echo
+                                                     matter.
+                                                     Storm location and timing can
+Weather model      A forecast on a grid
+                                                     shift.
+
+Merged product     An estimate from several inputs   Inputs may share errors.
+
+
+Q. Choose one source for a station total and another for a moving rainband
+                               over the sea?
+
+                                                                                     17
+   Precipitation measurement from space?
+
+
+
+
+                         https://www.space4water.org/news/monitoring-precipitation-space
+
+Q. Advantages compared to other precipitation data sources?
+ Precipitation Measurement from Satellite
+• Traditional methods
+    VIS & IR techniques
+    Passive microwave
+  Precipitation Measurement from Satellite
+
+• New methods
+   Active Microwave
+     • Radar
+     • Combined Radar/Passive Microwave
+   Merged/Blended Techniques
+     • E.g. Combined geostationary & microwave rainfall (Q: Advantage?)
+   Future
+     • e.g. Constellations of Passive MW Satellites
+    VIS/IR from geostationary satellite
+• Advantages:
+   – Good space & time resolution
+   – Near-real time
+   – Can observe oceans & remote regions
+• Disadvantages
+   – Measure cloud-top  rain
+      • Could mistake cirrus for rain clouds            Himawari-9
+
+      • Could not be able to capture rain from warm clouds
+
+
+ Q. Can two equally bright clouds produce different rainfall at the ground?
+
+                                                                              21
+Example       Temporal and spatial resolution!
+               • ¼ to ½ hour frequency & 2-4 Km pixel resolution
+               • Himawari-8/9?      - 10 mins, 2.5 mins over Japan;
+                                     - down to 500 m resolution
+              Easily accessible
+ GOES 10 -- 135°W                  GOES 12 -- 75°W
+                                Himawari
+•   Himawari (sunflower, ひまわり )
+•   Originally named GMS (Geostationary Meteorological Satellite)
+•   Three generations: GMS, MTSAT, Himawari 8/9
+
+                                                                         GMS (Himawari-1)
+                            Launch date                  Retirement
+GMS-1 (Himawari 1)            14-Jul-77                   30-Jun-89
+GMS-2 (Himawari 2)           11-Aug-81                    20-Nov-87
+GMS-3 (Himawari 3)            3-Aug-84                    23-Jun-95
+GMS-4 (Himawari 4)            6-Sep-89                    24-Feb-00
+GMS-5 (Himawari 5)           18-Mar-95                     21-Jul-05
+ MTSAT-1 (Mirai 1)           15-Nov-99                  Launch failure
+MTSAT-1R (Himawari
+                              26-Feb-05                   4-Dec-15
+         6)
+MTSAT-2 (Himawari 7)          18-Feb-06                  10-Mar-17
+    Himawari 8                 7-Oct-14                   Stand-by
+    Himawari 9                2-Nov-16                   Operational
+   Himawari 10                   2028                       2045                   23
+                        Himawari-8
+•   Launched on 7 Oct 2014
+•   Entered service on 7 July 2015
+•   Mission duration: 8 years
+•   Launch mass: 3500 kg
+•   Dry mass: 1300 kg
+•   Longitude: 140.7ºE
+
+
+
+
+                                     24
+                          Himawari-9
+•   Launched on 2 Nov 2016
+•   Entered service on 13 Dec 2022
+•   Mission duration: 8 years
+•   Design life: 15 years
+•   Launch mass: 3500 kg
+•   Dry mass: 1300 kg
+•   Longitude: 140.7ºE
+
+
+
+
+                                     The first true-color image from Himawari 9
+
+
+
+
+                                                                           25
+   How often does Himawari see Vietnam?
+
+
+
+
+▪ Himawari-8/9 AHI scans the full disk every 10 minutes. Selected areas
+  receive more frequent scans.
+
+Q. How a fast-moving storm (15 m/s) can travel between two images?
+
+
+                                                                          26
+                                Himawari-8/9
+  16 bands Images by Himawari-8/9 AHI (Advanced Himawari Imager)
+
+
+
+
+Himawari-8 data provided by the Australian Bureau of Meteorology:
+• http://dapds00.nci.org.au/thredds/catalog/rr5/satellite/obs/himawari8/FLDK/catalog.html
+
+      Q. Pick one band for cloud-top temperature and one for moisture aloft?        27
+               VIS/IR brightness vs. rainfall
+VIS images?
+    Brighter (thicker clouds)  heavier rainfall
+    Dark  no cloud            no rain
+
+IR images?
+    Colder (deeper clouds)  heavier rainfall                 RR
+                                                                   C TT
+
+
+
+    Warm  no cloud         no rain
+
+     Failures to capture some warm cloud processes such as coastal
+    rainfall and orographic rainfall
+NIR images?
+    |TNIR-TIR|~0  large droplets or ice  rain more likely
+    |TNIR-TIR|>0 small water droplets  no rain
+      Rainfall algorithm (1): Simple threshold Arkin method
+• Principle: In the tropics  high-level cloud is well correlated with precipitation
+
+ Cloud Top Temperatures (IR) used as a proxy to derive rainfall
+
+            Precipitation (mm) = FRAC x RATE x TIME
+            • FRAC: fractional coverage of IR pixels < 235K over a reasonably
+              large domain (50 km x 50 km and larger)
+            • RATE: 3 mm/hour
+            • TIME: number of hours over which "FRAC" was compiled
+
+
+
+
+                                                                        Tb  235o K  3mm 
+                                                                GPI                   
+                                                                                               # hrs 
+                                                                        Total Tb counts  1hr 
+
+
+
+http://research.jisao.washington.edu/data/gpi/
+Global annual rainfall from GPI (GOES Precipitation Index)
+      Rainfall algorithm (1): Simple threshold Arkin method
+
+
+                                                                     Tb  235o K  3mm 
+                                                             GPI                   
+                                                                                            # hrs 
+                                                                     Total Tb counts  1hr 
+
+
+
+http://research.jisao.washington.edu/data/gpi/
+Global annual rainfall from GPI (GOES Precipitation Index)
+ Characteristics
+  The longer a cloud has temperatures below a threshold, the greater the rainfall
+  Works better over large areas and long times (i.e., monthly)
+  Works best in tropics and warm season extra-tropics, dominated by convection
+  GPI is poor in mid and higher latitudes
+   Rainfall algorithm (2): Cloud Indexing Methods
+ Assigns a rainfall rate to each cloud type
+
+
+
+
+       where ri : the rainfall rate assigned to cloud type i
+             fi : the fraction of time that the point is covered with cloud i
+
+            Cloud type          Prob. Of rainfall    Intensity of rainfall
+                                (relative scale)     (relative scale)
+            Cumulonimbus                0.9                   0.8
+            Stratiform                  0.5                   0.5
+            Cumuliform                  0.1                   0.2
+            Stratocumuliform            0.1                  0.01
+            Cirriform                   0.1                  0.01
+                Rainfall algorithm (3):
+          NAW (Negri-Adler-Wesley) technique
+
+ More complex than the Arkin method
+
+ All adjacent pixels colder than Tc =235K constitute a cloud
+
+ NAW defines 3 areas with different rain rates, it assigned
+   • 8 mm/h to the coldest 10% of the pixels in the cloud
+   • 2 mm/h to the next coldest 40% of the pixels
+   • No rain is assigned to the remaining 50%
+
+
+
+
+                                                                32
+             Rainfall algorithm (4):
+      Autoestimator (Power-law) technique
+                              R=A exp(-bTc)
+    where      R is the rainfall in mm/h;
+               T is the cloud top temperature in K;
+               A, b, c are empirical constants.
+In the original equation, A=1.1183 x 1011 mm/h; b=3.6382 x10-2; c=1.2
+Vicente et al. (1998, BAMS)       Challenge: a cold non-raining anvil can receive an
+                                  unrealistically high value
+
+
+
+
+                                                                                  33
+   IR image                          Rain rate
+                 Rainfall algorithm (5): GMSRA
+
+ GMSRA=GOES Multi-Spectral Rainfall Algorithm
+                                https://doi.org/10.1175/1520-0450(2001)040<1500:GMRAG>2.0.CO;2
+
+
+
+
+ Using Data from 5 Channels:
+   – VIS (0.69 μm)—discriminate b.w. thin (non-raining) & thicker (raining) clouds
+
+   – NIR (3.9-μm)—to identify warm clouds producing rain
+
+   – WV (6.7-μm)—atmospheric moisture
+
+   – IR (11 and 12 μm)—texture screening of Ci clouds and rain rate calculation
+               VIS/IR  Microwaves
+
+
+
+
+ Passive microwave
+ Active microwave
+                                     35
+Passive Microwave
+ – Low frequency (LF) channel or “emissions channel”
+ – High frequency (HF) channel or “scattering channel”
+             WARM                                        COLD
+
+
+
+
+                                  water                                       ice
+
+
+
+
+    Q. How can one storm appear warm in one channel and cold in another?
+▪ Liquid drops emit microwave radiation. Large ice particles scatter radiation out of
+  the upward path.                                                                      36
+   Passive Microwave          WARM      COL
+                                        D
+
+
+
+
+                                water                        ic
+                                                             e
+
+
+LF (emission) channels - ocean only      HF (scattering) channels
+
+ Warm: many raindrops, heavy rain       Cold: scattering from large ice
+ Cool: no rain                          particles  heavy rain
+                                        Warm: no rain
+
+
+
+
+ TRMM Microwave Imager (TMI): 10.7, 19.4, 21.3, 37, 85.5 GHz
+ Higher Tb    Lower Tb     Lower Tb     Higher Tb
+  above      above clear    above      above clear
+   cloud         air        cloud          air
+
+
+
+
+Ocean (Emission)              (Scattering)
+Passive Microwave
+ LF (emission) channels
+
+  Q: Strength & Weakness?
+
+
+  • Strength: Sensitive to clouds
+    with little or no ice
+  • Weakness: must know
+    terrestrial radiances without
+    cloud beforehand; generally
+    applicable over oceans but
+    not land
+
+                                    LF (Emission)
+
+
+
+                                                    39
+Passive Microwave
+
+HF (scattering) channels
+    Q: Strength & Weakness?
+
+  • Strength: works over both
+    land and ocean
+  • Weakness: poor at
+    detecting precipitation
+    clouds with little or no ice
+    (e.g. warm orographic clouds
+    in the tropics)
+
+                                   HF (scattering)
+
+
+
+
+                                                     40
+Why is warm rain easier to see over ocean?
+        Consider one absorbing layer at 275 K. Ignore scattering …
+
+
+
+
+Background                          Clear sky (K)             Transmission t
+
+Ocean                                        150                         0.6
+
+Land                                         285                         0.6
+
+
+Q. Calculate the cloudy brightness temperature and its change over each
+                                surface.
+
+                                                                          41
+ Passive Microwave
+
+Q: Negative aspects?
+• Coarse spatial and temporal resolution
+• Though predictable, satellite tracks are not consistent
+   between observations
+• Can not capture rain from warm clouds over land
+
+
+Q: Positive aspects?
+• Samples remote regions
+• Consistent measurement system
+• More physically based, more accurate than VIS/IR estimates
+
+
+
+
+                                                               42
+ Special Sensor Microwave Imager (SSM/I)
+The SSM/I is flown aboard Defense Meteorological Satellite
+Program (DMSP) satellites F8, F10, F11, F12, F13 & F15
+
+
+
+
+NOAA rainfall algorithm:
+SI = a0 + a1T19V + a2T22V + a3T22V2 - T85V    Q: Explain about the
+R = a SIb                                     sign of the coeff?
+              TRMM
+Tropical Rainfall Measuring Mission
+  (NASA & JAXA joint mission)
+   •   1997
+   •   Launch mass: 3524kg
+   •   Inclination: ~35 º
+   •   Period: 92.5 min
+   •   TMI swath: 750 km
+   •   PR swath: 220 km
+   •   16 orbits per day
+   •   Desactivate 9 April 2015
+  Instruments
+  • Precipitation radar (PR) –res. 4.3 km
+  • TRMM Microwave Imager (TMI)
+  • Visible & Infrared Scanner (VIRS) –
+     resolution 2.1+ km
+  • Clouds and the Earth’s Radiant
+     Energy Sensor (CERES)
+  • Lightning Imaging Sensor (LIS)
+    Tropical Rain Measuring Mission (TRMM)
+TRMM Microwave Imager (TMI), 780 km swath
+  Band    Frequency Polarization     Horiz. Resol.
+              (GHz)                         (km)
+      1       10.7          V, H            38.3
+      2       19.4          V, H            18.4
+      3       21.3          H               16.5
+      4       37.0          V, H             9.7
+      5       85.5          V, H             4.4
+
+Precipitation Radar, 220 km swath
+ Horizontal resolution of 4 km
+ Frequency 13.6 GHz
+ Profile of rain and snow from surface to ~20 km altitude
+ Use precipitation radar to tune TMI rain
+Tropical Rain Measuring Mission (TRMM)
+
+          “Instantaneous” rain rate
+
+
+
+
+                                      http://trmm.gsfc.nasa.gov/
+                                      trmmreal/
+                      TRMM
+
+
+
+
+TRMM data
+https://disc.gsfc.nasa.gov/datasets?keywords=TRMM
+From TRMM to GPM:
+      GPM: Global Precipitation Measurement Mission
+  Core Satellite
+     Dual Frequency Radar
+     Multi-frequency Radiometer
+     H2-A Launch
+     TRMM-like Spacecraft
+     Non-Sun Synchronous Orbit
+     ~65° Inclination
+     ~400 - 500 km Altitude
+     ~4 km Horizontal Resolution
+     250 m Vertical Resolution
+
+
+  Sensors
+     GMI (GPM Microwave Imager)
+     DPR (Dual Frequency Precipitation
+      Radar)
+
+https://pmm.nasa.gov/data-access/downloads/gpm
+                       Source: Tomomi Nio (NASDA/EORC)
+
+  Observation by a fleet of satellites with
+         microwave radiometer
+                                         １
+Observation area with
+MWRs in 3 hours
+(1, 2, 4 and 8 satellites
+from top to bottom)                      ２
+
+       Coverages by
+     TRMM PR and GPM                     ４
+        DPR in a day
+
+
+                                         ８
+Constellation Satellites
+ Small Satellites with Microwave Radiometers
+ Aggregate Revisit Time, 3 Hour goal
+ Sun-Synchronous Polar Orbits: ~600 km altitude
+                                                   50
+GPM Microwave Imager (GMI)
+
+Spatial Coverage and Resolution:
+– Coverage: 65°S - 65°N
+– Swath: 885 km
+– Spatial Resolution: 4.4-32 km
+– Vertical Resolution:
+     0.5 km from surface – 4 km
+     1.0 km from 4-6 km
+     2.0 km from 6-10 km
+     4.0 km from 10-18 km
+                                  Channel Frequencies:
+                                  • 10.6, 18.7, 23.8, 36.5, 89, 166, 183 GHz
+
+
+TRMM Microwave Imager (TMI): 10.7, 19.4, 21.3, 37, 85.5 GHz                    51
+ Dual Precipitation Radar (DPR)
+
+
+Frequency:
+   Ku 13.6 and Ka 35.5 GHz
+
+Swath: 120km (Ka) & 245km (Ku)
+– Spatial Resolution: 5.2km
+– Vertical Resolution: 250m
+(from 0- 20km)
+
+
+
+
+                                  52
+                                    Practice #3
+ Globally Gridded Satellite (GridSat) B1 data
+
+  The International Satellite Cloud Climatology Project
+   (ISCCP)  archiving the “B1” subset of the full
+   resolution geostationary data at ~10 km resolution at 3
+   hourly intervals since 1983.
+
+The GridSat-B1 Dataset
+The Gridsat-B1 is a superset of the ISCCP B1 data, featuring:
+ all available geosynchronous satellites,
+ available channels: IR, Visible, Water Vapor
+ gridded at 0.07ºx0.07º lat./lon. (~10 km) for the band
+  70ºN-S; 3 hourly since 1983
+ NetCDF format.
+
+
+Knapp et al. 2011: Globally Gridded Satellite Observations
+for Climate Studies. Bull. Amer. Meteor. Soc., 92, 893–907,
+                                                                53
+https://doi.org/10.1175/2011BAMS3039.1
+         Globally Gridded Satellite (GridSat) B1 data
+A) Time series of ISCCP B1
+    geostationary observational
+    coverage at the Equator
+    (shading limited to a view
+    zenith angle of 60° for
+    illustrative purposes).
+B) Typical two-satellite coverage
+    with only GOES-East and
+    -West in 1980.
+C) Typical four-satellite coverage
+    that is typical of most of the
+    period from 1982 through
+    1998.
+D) Typical three-satellite coverage
+    when the U.S. was operating
+    only one satellite (e.g., 1985-
+    1987 or 1989-1992).
+E) Typical five-satellite coverage
+    that is typical of the current
+    era (1998 to present).                              54
+        Globally Gridded Satellite (GridSat) B1 data
+
+
+
+
+Merged GridSat IR image (left) from 1 Jan. 2008 with satellite identification (right). Top
+row is the nadir-most observations, followed by the second-most and third-most nadir
+observations (second and third rows, respectively). The satellites FY-2C, GOES-11,
+GOES-12, Meteosat-7, Meteosat-9, MTSAT-1R are color-coded as red, orange,
+yellow, green, blue, and violet. Black regions denote missing data.
+                                                                                    55
+        Globally Gridded Satellite (GridSat) B1 data
+
+
+
+
+   Example of Infrared Window Channel on November 13, 1999 18:00 UTC
+
+Knapp et al. 2011: Globally Gridded Satellite Observations
+for Climate Studies. Bull. Amer. Meteor. Soc., 92, 893–907,
+                                                                  56
+https://doi.org/10.1175/2011BAMS3039.1
+                        Practice #3
+Download GRIDSAT B1 data for a heavy rainfall case, e.g. Hanoi Nov,
+2008
+https://www.ncei.noaa.gov/thredds/catalog/cdr/gridsat/catalo
+g.html
+
+1. Read & plot datasets in three channels: VIS, water vapor (WV),
+   and IR
+
+2. Estimate rainfall from the IR data over a specific region, such as
+   Vietnam or Southeast Asia, using the Power Law, the GPI
+   algorithm or another suitable method
+
+
+
+                                                                        57
+58
+59
+
