@@ -34,11 +34,15 @@
     <b>Điểm không khớp đã phát hiện (ghi lại trung thực, không tự chọn một bên):</b> bảng Aper Corr trên
     slide liệt kê F115W=1.10, nhưng mảng <code>Aper_corr</code> 9 phần tử trong <code>code.txt</code> của
     chính khoá học lại KHÔNG có F115W — xem JPH-18/JPH-E6.<br><br>
-    <b>Công thức chưa xác minh được bằng số (không dùng để chấm điểm):</b> 3 công thức SFR(UV) dạng
-    Calzetti+13 trên slide (<code>SFR=3.0×10⁻⁴⁷ λ L_UV(λ)</code> và 2 công thức tương tự) cho kết quả
-    nhỏ hơn ~2500 lần so với con số Tacchella+23 nêu trên chính slide đó (~30 M☉/năm), dưới mọi cách diễn
-    giải đơn vị đã thử. Chỉ công thức thứ 4 trên cùng slide (Theios+19, dạng log) cho kết quả hợp lý
-    (~13.5 M☉/năm) — xem JPH-34/JPH-E9 để biết toàn bộ lý luận, không có số nào bị đoán mò để "khớp".
+    <b>Đã giải quyết (12/2026):</b> bản trước của ngân hàng này gắn cờ 3 công thức SFR(UV) dạng
+    Calzetti+13 trên slide là "chưa xác minh được, lệch ~2500 lần" so với SFR~30 M☉/năm mà chính
+    slide trích từ Tacchella+23. Đó là LỖI CỦA DỰ ÁN này (dùng nhầm F200W thay vì F182M làm proxy
+    1600Å, và đoán sai công thức đổi đơn vị L_UV(λ)), không phải lỗi slide — phát hiện qua
+    <code>code4.txt</code> (code thực hành thật tiếp theo của giảng viên). Dùng đúng F182M và chuỗi
+    đổi đơn vị thật của <code>code4.txt</code>: cả 4 công thức SFR (Calzetti+13 100/10/2 năm →
+    17.8/25.6/59.5 M☉/năm, Theios+19 → 12.9 M☉/năm) đều nằm trong khoảng ~2-5 lần so với 30 — mức
+    chênh lệch bình thường giữa các hiệu chỉnh SFR khác nhau. Xem JPH-30/JPH-34/JPH-E7/JPH-E9 để
+    biết toàn bộ câu chuyện 2 giai đoạn (sai → sửa), không giấu lỗi cũ.
   </div>
 
   <div class="bank-tabs"></div>
@@ -63,8 +67,8 @@
         <td>Y hệt công thức Pogson ở Module 05</td></tr>
     <tr><td>6</td><td>UV Luminosity & M_UV</td><td>L_ν=F_ν·4πD_L²/(1+z); M=m−5log10(D_L/10pc)</td>
         <td>astropy.cosmology.Planck18</td></tr>
-    <tr><td>7</td><td>Star Formation Rate (SFR)</td><td>Theios+19 log-form xác minh được; Calzetti+13 thì KHÔNG</td>
-        <td>Flag trung thực, không đoán số</td></tr>
+    <tr><td>7</td><td>Star Formation Rate (SFR)</td><td>Cả 4 công thức (Calzetti+13×3 + Theios+19) nay đều khớp bậc độ lớn với ~30 M☉/năm</td>
+        <td>code4.txt — F182M, không phải F200W</td></tr>
     <tr><td>8</td><td>GNz11: nghiên cứu điển hình</td><td>z: HST 11.1 (Oesch+16) → JWST 10.6 (Tacchella+23)</td>
         <td>MIRI (Álvarez-Márquez+25)</td></tr>
   </table>

@@ -48,10 +48,14 @@
   <div class="pending-note">
     ⚠️ <b>Phạm vi &amp; nguồn gốc:</b> Cùng mức thu hẹp phạm vi như Part 1-3 (không có hạ tầng chấm sympy
     <code>chk</code>). 5 bài tập dưới được giải tay, đối chiếu với
-    <code>data/verify/verify_part4_jwst_photometry.py</code>. MỘT điểm không khớp của chính tài liệu
-    gốc (slide 22: 3 công thức SFR Calzetti+13 không tái tạo được SFR~30 mà chính slide 4 trích dẫn — lệch
-    ~3 bậc độ lớn) được giữ nguyên văn và gắn cờ ngay tại slide đó, không tự ý sửa số mũ. Một lỗi đơn vị
-    khả dĩ khác (slide 4: "68 kpc" có lẽ nên là "68 pc") cũng được gắn cờ tương tự.
+    <code>data/verify/verify_part4_jwst_photometry.py</code>. Một lỗi đơn vị khả dĩ của chính tài liệu
+    gốc (slide 4: "68 kpc" có lẽ nên là "68 pc") được giữ nguyên văn và gắn cờ tại slide đó, không tự ý
+    sửa. <b>Đã sửa (12/2026):</b> slide 23 (SFR) từng gắn cờ "3 công thức Calzetti+13 lệch ~3 bậc độ
+    lớn so với SFR~30 mà slide 4 trích" — đối chiếu lại bằng <code>code4.txt</code> (code thật tiếp
+    theo của giảng viên) cho thấy đó là lỗi của chính dự án này (dùng nhầm F200W thay vì F182M làm
+    proxy bước sóng nghỉ 1600 Å), không phải lỗi slide gốc; cả 4 công thức SFR nay đều cho kết quả
+    cùng bậc độ lớn với 30. Trang này từng bị lệch thứ tự slide 17-23 so với ảnh gốc (một slide gộp 2
+    trang làm lệch mọi slide sau đó 1 bậc) — đã sửa, mỗi slide nay khớp đúng 1-1 với ảnh của nó.
   </div>
 
   <nav class="toc card">
@@ -189,7 +193,7 @@
           
         <div class="why">
           <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
-          <span class="l-en">This is the master figure this entire lecture's hands-on exercise reconstructs by hand: the flat-ish ~100-150 nJy continuum from F150W to F444W is exactly what this project's own notebook (GNz11_Photom_allbands.ipynb) re-measured from scratch and matched to within ~1 nJy per band — see slide 17's narration for the side-by-side numbers.</span><span class="l-vi">Đây là hình chủ đạo mà toàn bộ bài thực hành của lecture này tái dựng lại bằng tay: continuum gần phẳng ~100-150 nJy từ F150W tới F444W chính là thứ notebook của dự án này (GNz11_Photom_allbands.ipynb) đã tự đo lại từ đầu và khớp trong vòng ~1 nJy mỗi band — xem lời giảng slide 17 để so số trực tiếp.</span>
+          <span class="l-en">This is the master figure this entire lecture's hands-on exercise reconstructs by hand: the flat-ish ~100-150 nJy continuum from F150W to F444W is exactly what this project's own notebook (GNz11_Photom_allbands.ipynb) re-measured from scratch and matched to within ~1 nJy per band — see slide 18's narration for the side-by-side numbers.</span><span class="l-vi">Đây là hình chủ đạo mà toàn bộ bài thực hành của lecture này tái dựng lại bằng tay: continuum gần phẳng ~100-150 nJy từ F150W tới F444W chính là thứ notebook của dự án này (GNz11_Photom_allbands.ipynb) đã tự đo lại từ đầu và khớp trong vòng ~1 nJy mỗi band — xem lời giảng slide 18 để so số trực tiếp.</span>
         </div>
         </div>
       </div>
@@ -255,7 +259,7 @@
           
         <div class="why">
           <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
-          <span class="l-en">Compare this honest 'some lines solid, some marginal' picture with the clean, confident-looking flux table coming up in slides 17-21 — real measurement always has this much visible uncertainty, even when a summary table later reports a single clean number with an error bar.</span><span class="l-vi">So bức tranh trung thực 'vài vạch chắc, vài vạch mờ' này với bảng flux gọn gàng, tự tin sắp tới ở slide 17-21 — đo đạc thật luôn có mức bất định nhìn thấy được này, kể cả khi bảng tổng hợp sau đó chỉ báo một con số gọn kèm sai số.</span>
+          <span class="l-en">Compare this honest 'some lines solid, some marginal' picture with the clean, confident-looking flux table coming up in slides 17-21 (now correctly split one reveal stage per real slide) — real measurement always has this much visible uncertainty, even when a summary table later reports a single clean number with an error bar.</span><span class="l-vi">So bức tranh trung thực 'vài vạch chắc, vài vạch mờ' này với bảng flux gọn gàng, tự tin sắp tới ở slide 17-21 (nay đã tách đúng mỗi nhịp hé lộ một slide thật) — đo đạc thật luôn có mức bất định nhìn thấy được này, kể cả khi bảng tổng hợp sau đó chỉ báo một con số gọn kèm sai số.</span>
         </div>
         </div>
       </div>
@@ -415,23 +419,23 @@
       </div>
     </article>
 
-    <article class="slide-card lvl-core" id="s17">
+    <article class="slide-card lvl-context" id="s17">
       <div class="slide-card-head">
         <span class="slide-num">#17</span>
-        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
       </div>
       <div class="slide-card-body">
         <button class="slide-img-btn" data-n="17" title="Click to enlarge / Bấm để phóng to">
           <img src="../assets/slides-part4/slide-17.webp" alt="Slide 17" loading="eager">
         </button>
         <div class="slide-narration">
-          <h3><span class="l-en">Aperture photometry: fluxes — the question, then the real numbers</span><span class="l-vi">Trắc quang khẩu độ: dòng quang thông — câu hỏi, rồi số liệu thật</span></h3>
-          <p class="l-en">First a blank question ("What is the flux of GNz11 in the following NIRCam filters?", table headers only), then the real published answer appears: F150W=68±3, F200W=157±3, F277W=135±2, F356W=131±2, F444W=141±2 (all in nJy, Tacchella+23). This project's own GNz11_Photom_allbands.ipynb — using the real course code (code2.txt/code3.txt: r=0.35″ aperture, r_in/r_out=0.40″/0.80″ annulus, plain median/std background) — independently re-measured F150W=68.3, F200W=157.3, F277W=135.2, F356W=131.1, F444W=141.2 nJy: matching every single published value to within ~1 nJy.</p>
-          <p class="l-vi">Trước tiên là câu hỏi để trống ("GNz11 có dòng quang thông bao nhiêu ở các filter NIRCam sau?", chỉ có tiêu đề bảng), rồi số liệu công bố thật xuất hiện: F150W=68±3, F200W=157±3, F277W=135±2, F356W=131±2, F444W=141±2 (đơn vị nJy, Tacchella+23). Chính notebook GNz11_Photom_allbands.ipynb của dự án này — dùng đúng code khoá học thật (code2.txt/code3.txt: aperture r=0.35″, annulus r_in/r_out=0.40″/0.80″, nền tính bằng median/std thường) — đã tự đo lại độc lập F150W=68.3, F200W=157.3, F277W=135.2, F356W=131.1, F444W=141.2 nJy: khớp mọi giá trị công bố trong khoảng ~1 nJy.</p>
+          <h3><span class="l-en">Aperture photometry: fluxes — the blank question</span><span class="l-vi">Trắc quang khẩu độ: dòng quang thông — câu hỏi để trống</span></h3>
+          <p class="l-en">A blank question: "What is the flux of GNz11 in the following NIRCam filters?" — table headers only (Filter / Flux [nJy] / AB Mag), no values yet. Same hands-on pause pattern as the AB-mag build on the next few slides: an audience with a working notebook is meant to try computing this themselves before the answer is revealed.</p>
+          <p class="l-vi">Một câu hỏi để trống: "GNz11 có dòng quang thông bao nhiêu ở các filter NIRCam sau?" — chỉ có tiêu đề bảng (Filter / Flux [nJy] / AB Mag), chưa có số liệu. Cùng kiểu khoảng dừng thực hành như phần xây dựng AB magnitude ở các slide sau: người học có notebook đang chạy được mời tự tính trước khi đáp án được hé lộ.</p>
           
         <div class="why">
           <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
-          <span class="l-en">This is the single strongest piece of validation in this entire project's GNz11 work: an independent from-scratch re-measurement, following only the method (not the published answer), reproduced a real peer-reviewed literature result on every single band. That's what 'verified' is supposed to mean.</span><span class="l-vi">Đây là bằng chứng xác thực mạnh nhất trong toàn bộ công việc GNz11 của dự án này: một phép đo lại từ đầu, độc lập, chỉ theo đúng phương pháp (không theo đáp số công bố), đã tái tạo đúng một kết quả trong tài liệu khoa học bình duyệt ở MỌI band. Đó mới là ý nghĩa thật của từ 'đã kiểm chứng'.</span>
+          <span class="l-en">Fixed note (2026-12): an earlier build of this page merged this blank-question slide together with the next slide's revealed numbers into one card, which pushed every following slide's caption one slot out of sync with its own image all the way to the end of the deck. Each of slides 17-23 now maps 1:1 to its own real page again.</span><span class="l-vi">Ghi chú đã sửa (12/2026): một bản dựng trang này trước đây gộp slide câu hỏi để trống này với số liệu hé lộ ở slide sau vào chung một thẻ, khiến chú thích của mọi slide sau đó lệch mất một ô so với đúng ảnh của nó, lệch tới tận cuối bộ slide. Slide 17-23 nay đã khớp đúng 1-1 với từng trang thật.</span>
         </div>
         </div>
       </div>
@@ -447,26 +451,48 @@
           <img src="../assets/slides-part4/slide-18.webp" alt="Slide 18" loading="eager">
         </button>
         <div class="slide-narration">
+          <h3><span class="l-en">Aperture photometry: fluxes — the real numbers</span><span class="l-vi">Trắc quang khẩu độ: dòng quang thông — số liệu thật</span></h3>
+          <p class="l-en">The real published answer appears: F150W=68±3, F200W=157±3, F277W=135±2, F356W=131±2, F444W=141±2 (all in nJy, Tacchella+23). This project's own GNz11_Photom_allbands.ipynb — using the real course code (code2.txt/code3.txt: r=0.35″ aperture, r_in/r_out=0.40″/0.80″ annulus, plain median/std background) — independently re-measured F150W=68.3, F200W=157.3, F277W=135.2, F356W=131.1, F444W=141.2 nJy: matching every single published value to within ~1 nJy.</p>
+          <p class="l-vi">Số liệu công bố thật xuất hiện: F150W=68±3, F200W=157±3, F277W=135±2, F356W=131±2, F444W=141±2 (đơn vị nJy, Tacchella+23). Chính notebook GNz11_Photom_allbands.ipynb của dự án này — dùng đúng code khoá học thật (code2.txt/code3.txt: aperture r=0.35″, annulus r_in/r_out=0.40″/0.80″, nền tính bằng median/std thường) — đã tự đo lại độc lập F150W=68.3, F200W=157.3, F277W=135.2, F356W=131.1, F444W=141.2 nJy: khớp mọi giá trị công bố trong khoảng ~1 nJy.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the single strongest piece of validation in this entire project's GNz11 work: an independent from-scratch re-measurement, following only the method (not the published answer), reproduced a real peer-reviewed literature result on every single band. That's what 'verified' is supposed to mean.</span><span class="l-vi">Đây là bằng chứng xác thực mạnh nhất trong toàn bộ công việc GNz11 của dự án này: một phép đo lại từ đầu, độc lập, chỉ theo đúng phương pháp (không theo đáp số công bố), đã tái tạo đúng một kết quả trong tài liệu khoa học bình duyệt ở MỌI band. Đó mới là ý nghĩa thật của từ 'đã kiểm chứng'.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s19">
+      <div class="slide-card-head">
+        <span class="slide-num">#19</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="19" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part4/slide-19.webp" alt="Slide 19" loading="eager">
+        </button>
+        <div class="slide-narration">
           <h3><span class="l-en">AB Magnitude (1) — definition</span><span class="l-vi">Độ sáng biểu kiến AB (1) — định nghĩa</span></h3>
           <p class="l-en">AB magnitude is defined from an absolute flux calibration (no reference star like Vega needed), zero-pointed at 3631 Jy: m_AB ≈ −2.5·log₁₀(f_ν/3631 Jy), equivalently −2.5·log₁₀(f_ν[Jy]) + 8.90, or −2.5·log₁₀(f_ν[erg s⁻¹cm⁻²Hz⁻¹]) − 48.60 in cgs units — three equivalent forms of the same formula, just absorbing the zero-point constant differently depending on the input flux unit.</p>
           <p class="l-vi">Độ sáng AB định nghĩa từ hiệu chuẩn dòng quang thông tuyệt đối (không cần sao chuẩn như Vega), điểm 0 tại 3631 Jy: m_AB ≈ −2.5·log₁₀(f_ν/3631 Jy), tương đương −2.5·log₁₀(f_ν[Jy]) + 8.90, hoặc −2.5·log₁₀(f_ν[erg s⁻¹cm⁻²Hz⁻¹]) − 48.60 ở đơn vị cgs — ba dạng tương đương của cùng một công thức, chỉ gộp hằng số điểm 0 khác nhau tuỳ đơn vị dòng quang thông đầu vào.</p>
           
         <div class="why">
           <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
-          <span class="l-en">This formula is what Exercise 1 below checks against all 5 published fluxes from slide 17 — every single one reproduces the slide's own quoted AB magnitude to within rounding, confirming both the formula and the flux table are mutually self-consistent.</span><span class="l-vi">Công thức này là thứ Bài tập 1 bên dưới đối chiếu với cả 5 giá trị dòng quang thông công bố ở slide 17 — mọi giá trị đều tái tạo đúng độ sáng AB mà chính slide công bố trong sai số làm tròn, xác nhận cả công thức lẫn bảng dòng quang thông đều nhất quán với nhau.</span>
+          <span class="l-en">This formula is what Exercise 1 below checks against all 5 published fluxes from slide 18 — every single one reproduces the slide's own quoted AB magnitude to within rounding, confirming both the formula and the flux table are mutually self-consistent.</span><span class="l-vi">Công thức này là thứ Bài tập 1 bên dưới đối chiếu với cả 5 giá trị dòng quang thông công bố ở slide 18 — mọi giá trị đều tái tạo đúng độ sáng AB mà chính slide công bố trong sai số làm tròn, xác nhận cả công thức lẫn bảng dòng quang thông đều nhất quán với nhau.</span>
         </div>
         </div>
       </div>
     </article>
 
-    <article class="slide-card lvl-context" id="s19">
+    <article class="slide-card lvl-context" id="s20">
       <div class="slide-card-head">
-        <span class="slide-num">#19</span>
+        <span class="slide-num">#20</span>
         <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
       </div>
       <div class="slide-card-body">
-        <button class="slide-img-btn" data-n="19" title="Click to enlarge / Bấm để phóng to">
-          <img src="../assets/slides-part4/slide-19.webp" alt="Slide 19" loading="eager">
+        <button class="slide-img-btn" data-n="20" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part4/slide-20.webp" alt="Slide 20" loading="eager">
         </button>
         <div class="slide-narration">
           <h3><span class="l-en">AB Magnitude (2) — the question</span><span class="l-vi">Độ sáng biểu kiến AB (2) — câu hỏi</span></h3>
@@ -481,14 +507,14 @@
       </div>
     </article>
 
-    <article class="slide-card lvl-important" id="s20">
+    <article class="slide-card lvl-important" id="s21">
       <div class="slide-card-head">
-        <span class="slide-num">#20</span>
+        <span class="slide-num">#21</span>
         <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
       </div>
       <div class="slide-card-body">
-        <button class="slide-img-btn" data-n="20" title="Click to enlarge / Bấm để phóng to">
-          <img src="../assets/slides-part4/slide-20.webp" alt="Slide 20" loading="eager">
+        <button class="slide-img-btn" data-n="21" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part4/slide-21.webp" alt="Slide 21" loading="eager">
         </button>
         <div class="slide-narration">
           <h3><span class="l-en">AB Magnitude (3) — the answer</span><span class="l-vi">Độ sáng biểu kiến AB (3) — đáp án</span></h3>
@@ -497,20 +523,20 @@
           
         <div class="why">
           <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
-          <span class="l-en">This F150W-faintness is a SMALLER, partial version of the full F115W dropout from slides 6/17 — the break is sitting right at the blue edge of F150W's own bandpass, partially suppressing it too, not just fully killing the bluer bands.</span><span class="l-vi">Độ mờ của F150W này là một phiên bản NHỎ HƠN, một phần của dropout F115W đầy đủ ở slide 6/17 — ngưỡng break nằm ngay rìa xanh của chính dải thông F150W, làm suy giảm một phần nó, không chỉ triệt tiêu hoàn toàn các band xanh hơn.</span>
+          <span class="l-en">This F150W-faintness is a SMALLER, partial version of the full F115W dropout from slides 6/18 — the break is sitting right at the blue edge of F150W's own bandpass, partially suppressing it too, not just fully killing the bluer bands.</span><span class="l-vi">Độ mờ của F150W này là một phiên bản NHỎ HƠN, một phần của dropout F115W đầy đủ ở slide 6/18 — ngưỡng break nằm ngay rìa xanh của chính dải thông F150W, làm suy giảm một phần nó, không chỉ triệt tiêu hoàn toàn các band xanh hơn.</span>
         </div>
         </div>
       </div>
     </article>
 
-    <article class="slide-card lvl-core" id="s21">
+    <article class="slide-card lvl-core" id="s22">
       <div class="slide-card-head">
-        <span class="slide-num">#21</span>
+        <span class="slide-num">#22</span>
         <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
       </div>
       <div class="slide-card-body">
-        <button class="slide-img-btn" data-n="21" title="Click to enlarge / Bấm để phóng to">
-          <img src="../assets/slides-part4/slide-21.webp" alt="Slide 21" loading="eager">
+        <button class="slide-img-btn" data-n="22" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part4/slide-22.webp" alt="Slide 22" loading="eager">
         </button>
         <div class="slide-narration">
           <h3><span class="l-en">UV luminosities and absolute magnitudes</span><span class="l-vi">Độ trưng tử ngoại và độ sáng tuyệt đối</span></h3>
@@ -519,62 +545,47 @@
           
         <div class="why">
           <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
-          <span class="l-en">Plugging in F200W's AB=25.9 (nearest band to rest-1600 Å at z=10.603) and astropy's Planck18 D_L≈113.3 Gpc gives M_UV≈−21.7 — verified two independent ways (via the m-and-D_L formula here, and directly from L_ν via the AB-system zero point) and they agree to 0.02 mag; see Exercise 3.</span><span class="l-vi">Thay AB=25.9 của F200W (band gần nhất với bước sóng nghỉ 1600 Å ở z=10.603) và D_L≈113.3 Gpc của astropy Planck18 cho M_UV≈−21.7 — đã kiểm chứng hai cách độc lập (qua công thức m và D_L ở đây, và trực tiếp từ L_ν qua điểm 0 hệ AB) và chúng khớp nhau trong 0.02 mag; xem Bài tập 3.</span>
+          <span class="l-en">Fixed note (2026-12): plugging in F182M's AB=26.0 (the REAL nearest band to rest-1600 Å at z=10.603 — pivot 1.845 µm vs F200W's 1.990 µm; this project's own code4.txt, the lecturer's real follow-on notebook code, explicitly says to use F182M, not F200W) and astropy's Planck18 D_L≈113.3 Gpc gives M_UV≈−21.65 — verified two independent ways and matching code4.txt run against the real FITS data exactly (−21.649); see Exercise 3. An earlier version of this page used F200W here, which was wrong — see Exercise 3's note for why that choice also silently broke the SFR calculation on the next slide.</span><span class="l-vi">Ghi chú đã sửa (12/2026): thay AB=26.0 của F182M (band gần nhất THẬT SỰ với bước sóng nghỉ 1600 Å ở z=10.603 — pivot 1.845 µm so với 1.990 µm của F200W; chính `code4.txt` của dự án này, code thực hành tiếp theo thật của giảng viên, nói rõ dùng F182M chứ không phải F200W) và D_L≈113.3 Gpc của astropy Planck18 cho M_UV≈−21.65 — đã kiểm chứng hai cách độc lập và khớp đúng khi chạy `code4.txt` trên dữ liệu FITS thật (−21.649); xem Bài tập 3. Một bản trước của trang này dùng F200W ở đây, SAI — xem ghi chú ở Bài tập 3 để biết vì sao lựa chọn đó cũng âm thầm làm hỏng luôn phép tính SFR ở slide sau.</span>
         </div>
         </div>
       </div>
     </article>
 
-    <article class="slide-card lvl-important" id="s22">
-      <div class="slide-card-head">
-        <span class="slide-num">#22</span>
-        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
-      </div>
-      <div class="slide-card-body">
-        <button class="slide-img-btn" data-n="22" title="Click to enlarge / Bấm để phóng to">
-          <img src="../assets/slides-part4/slide-22.webp" alt="Slide 22" loading="eager">
-        </button>
-        <div class="slide-narration">
-          <h3><span class="l-en">Star formation rates from UV — ⚠️ one formula flagged, not silently used</span><span class="l-vi">Tốc độ hình thành sao từ tử ngoại — ⚠️ một công thức bị gắn cờ, không âm thầm dùng</span></h3>
-          <p class="l-en">UV emission from massive OB stars traces star formation over the last ~100 Myr. Four calibrations are given: three from Calzetti+13 (constant SFH over 100/10/2 Myr, solar metallicity) of the form SFR(UV) = C·λ·L_UV(λ) with C = 3.0×10⁻⁴⁷, 4.3×10⁻⁴⁷, 1.0×10⁻⁴⁶ respectively, and one from Theios+19 (100 Myr, 0.1 Z☉): log(SFR(UV)) = log(L_UV(λ)) − 43.46.</p>
-          <p class="l-vi">Phát xạ tử ngoại từ sao OB nặng phản ánh hình thành sao trong ~100 triệu năm gần nhất. Bốn công thức hiệu chỉnh được đưa ra: ba từ Calzetti+13 (lịch sử hình thành sao hằng số qua 100/10/2 triệu năm, độ kim loại Mặt Trời) dạng SFR(UV) = C·λ·L_UV(λ) với C = 3.0×10⁻⁴⁷, 4.3×10⁻⁴⁷, 1.0×10⁻⁴⁶ tương ứng, và một từ Theios+19 (100 triệu năm, 0.1 Z☉): log(SFR(UV)) = log(L_UV(λ)) − 43.46.</p>
-          
-        <div class="why">
-          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
-          <span class="l-en">⚠️ CHƯA XÁC MINH BẰNG SỐ cho 3 công thức Calzetti+13: dùng λL_λ≡νL_ν≈3.9×10⁴⁴ erg/s tính được từ L_ν của slide 21, cả ba công thức này cho SFR≈0.01-0.04 M☉/năm — lệch khoảng 3 bậc độ lớn so với SFR~30 M☉/năm mà chính slide 4 trích từ Tacchella+23, dù thử mọi cách hiểu đơn vị hợp lý. Ngược lại, công thức Theios+19 (cùng đại lượng λL_λ) cho SFR≈13-17 M☉/năm — cùng bậc độ lớn với 30 (chênh lệch thường gặp giữa các hiệu chỉnh SFR khác nhau, không đáng lo). KHÔNG dùng 3 công thức Calzetti+13 làm bài tập có đáp số cho tới khi đối chiếu được với bản gốc Calzetti+13 — có thể số mũ trên slide đã bị ghi lệch so với ý gốc. Xem Bài tập 4 và verify_part4_jwst_photometry.py để xem đúng phép thử đã làm.</span><span class="l-vi">⚠️ NOT NUMERICALLY VERIFIED for the three Calzetti+13 formulas: using λL_λ≡νL_ν≈3.9×10⁴⁴ erg/s computed from slide 21's L_ν, all three give SFR≈0.01-0.04 M☉/yr — off by about 3 orders of magnitude from the SFR~30 M☉/yr that slide 4 itself quotes from Tacchella+23, under every reasonable unit interpretation tried. By contrast, the Theios+19 formula (same λL_λ quantity) gives SFR≈13-17 M☉/yr — same order of magnitude as 30 (a normal spread between different SFR calibrations, not alarming). Do NOT use the three Calzetti+13 formulas for a graded numeric exercise until checked against the real Calzetti+13 source — the exponent as printed on the slide may not match the original. See Exercise 4 and verify_part4_jwst_photometry.py for the exact test run.</span>
-        </div>
-        </div>
-      </div>
-    </article>
-
-    <article class="slide-card lvl-context" id="s23">
+    <article class="slide-card lvl-important" id="s23">
       <div class="slide-card-head">
         <span class="slide-num">#23</span>
-        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
       </div>
       <div class="slide-card-body">
         <button class="slide-img-btn" data-n="23" title="Click to enlarge / Bấm để phóng to">
           <img src="../assets/slides-part4/slide-23.webp" alt="Slide 23" loading="eager">
         </button>
         <div class="slide-narration">
-          <h3><span class="l-en">Summary — what this lecture actually taught, end to end</span><span class="l-vi">Tổng kết — bài giảng này thực sự dạy gì, từ đầu tới cuối</span></h3>
-          <p class="l-en">Across 23 slides: identify a real z=10.6 galaxy from a dropout signature (slides 2-9); visually inspect FITS data in DS9 before coding (slide 10); measure its flux with a circular aperture and background annulus, correcting for the PSF's wavelength-dependent width (slides 11-17); convert flux to AB magnitude (slides 18-20); and push the physics further to UV luminosity, absolute magnitude, and (with one flagged exception) star-formation rate (slides 21-23). Every quantitative step was independently reproduced in this project's own code, not just read and trusted.</p>
-          <p class="l-vi">Qua 23 slide: nhận diện một thiên hà z=10.6 thật từ dấu hiệu dropout (slide 2-9); xem trực tiếp dữ liệu FITS bằng DS9 trước khi viết code (slide 10); đo dòng quang thông bằng aperture tròn và annulus nền, hiệu chỉnh độ rộng PSF phụ thuộc bước sóng (slide 11-17); đổi dòng quang thông sang độ sáng AB (slide 18-20); và đẩy vật lý xa hơn tới độ trưng tử ngoại, độ sáng tuyệt đối, và (trừ một ngoại lệ đã gắn cờ) tốc độ hình thành sao (slide 21-23). Mọi bước định lượng đều được tái tạo độc lập bằng code của dự án này, không chỉ đọc rồi tin.</p>
+          <h3><span class="l-en">Star formation rates from UV — resolved: wrong proxy band, not a broken formula</span><span class="l-vi">Tốc độ hình thành sao từ tử ngoại — đã giải quyết: sai band proxy, không phải công thức hỏng</span></h3>
+          <p class="l-en">UV emission from massive OB stars traces star formation over the last ~100 Myr. Four calibrations are given: three from Calzetti+13 (constant SFH over 100/10/2 Myr, solar metallicity) of the form SFR(UV) = C·λ·L_UV(λ) with C = 3.0×10⁻⁴⁷, 4.3×10⁻⁴⁷, 1.0×10⁻⁴⁶ respectively, and one from Theios+19 (100 Myr, 0.1 Z☉): log(SFR(UV)) = log(L_UV(λ)) − 43.46.</p>
+          <p class="l-vi">Phát xạ tử ngoại từ sao OB nặng phản ánh hình thành sao trong ~100 triệu năm gần nhất. Bốn công thức hiệu chỉnh được đưa ra: ba từ Calzetti+13 (lịch sử hình thành sao hằng số qua 100/10/2 triệu năm, độ kim loại Mặt Trời) dạng SFR(UV) = C·λ·L_UV(λ) với C = 3.0×10⁻⁴⁷, 4.3×10⁻⁴⁷, 1.0×10⁻⁴⁶ tương ứng, và một từ Theios+19 (100 triệu năm, 0.1 Z☉): log(SFR(UV)) = log(L_UV(λ)) − 43.46.</p>
           
         <div class="why">
           <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
-          <span class="l-en">This closing slide is this project's own addition (the source deck has no explicit summary slide) to make the walkthrough's arc explicit for a reader going through it without a live instructor.</span><span class="l-vi">Slide kết này là phần tự thêm của dự án (bộ slide gốc không có slide tổng kết rõ ràng) để làm rõ mạch bài giảng cho người đọc tự học, không có giảng viên trực tiếp.</span>
+          <span class="l-en">RESOLVED (2026-12), reader of an earlier version of this page please note: the "≈3 orders of magnitude" discrepancy flagged earlier was THIS PROJECT'S OWN bug, not a slide error — it came from (a) using F200W instead of F182M for the rest-1600 Å proxy, and (b) guessing λL_λ≡νL_ν as the quantity to plug into "L_UV(λ)", when code4.txt's real unit-conversion chain (F_ν→F_λ via c/λ², λ in the exact scheme the code uses) gives a different numeric value. Running code4.txt for real against the FITS data gives: Calzetti+13 100 Myr → SFR=17.8 M☉/yr, 10 Myr → 25.6 M☉/yr, 2 Myr → 59.5 M☉/yr, Theios+19 → 12.9 M☉/yr — ALL four now land within a factor of ~2-5 of the SFR~30 M☉/yr that slide 4 quotes from Tacchella+23's own SED-fit, which is the normal, expected spread between different SFR calibrations/timescale assumptions. See Exercise 4 and verify_part4_jwst_photometry.py for the exact numbers.</span><span class="l-vi">ĐÃ GIẢI QUYẾT (12/2026), người đọc bản trước của trang này lưu ý: chênh lệch "~3 bậc độ lớn" gắn cờ trước đây là LỖI CỦA CHÍNH DỰ ÁN NÀY, không phải lỗi slide — do (a) dùng nhầm F200W thay vì F182M làm proxy bước sóng nghỉ 1600 Å, và (b) đoán nhầm λL_λ≡νL_ν là đại lượng cần thay vào "L_UV(λ)", trong khi chuỗi đổi đơn vị thật trong code4.txt (F_ν→F_λ qua c/λ², đúng cách code viết) cho một giá trị số khác. Chạy thật `code4.txt` trên dữ liệu FITS cho: Calzetti+13 100 triệu năm → SFR=17.8 M☉/năm, 10 triệu năm → 25.6 M☉/năm, 2 triệu năm → 59.5 M☉/năm, Theios+19 → 12.9 M☉/năm — CẢ 4 công thức giờ đều nằm trong khoảng ~2-5 lần so với SFR~30 M☉/năm mà slide 4 trích từ chính SED-fit của Tacchella+23 — đúng mức chênh lệch bình thường, dự kiến giữa các hiệu chỉnh SFR/giả định thời gian khác nhau. Xem Bài tập 4 và verify_part4_jwst_photometry.py để xem số liệu chính xác.</span>
         </div>
         </div>
       </div>
     </article>
 
+  <div class="card">
+    <h3 style="margin-top:0"><span class="l-en">Summary — what this lecture actually taught, end to end</span>
+      <span class="l-vi">Tổng kết — bài giảng này thực sự dạy gì, từ đầu tới cuối</span></h3>
+    <p class="l-en">Across 23 real slides (each now mapped 1:1 to its own slide-card, no merged or invented ones): identify a real z=10.6 galaxy from a dropout signature (slides 2-9); visually inspect FITS data in DS9 before coding (slide 10); measure its flux with a circular aperture and background annulus, correcting for the PSF's wavelength-dependent width (slides 11-16); convert flux to AB magnitude (slides 17-21); and push the physics further to UV luminosity, absolute magnitude, and star-formation rate (slides 22-23, resolved — see slide 23). Every quantitative step was independently reproduced in this project's own code, not just read and trusted. This closing paragraph is this project's own addition (the source deck has no explicit summary slide), kept as plain text rather than a fake 24th slide card so it is never confused with real slide content.</p>
+    <p class="l-vi">Qua 23 slide thật (mỗi slide nay khớp đúng 1-1 với đúng 1 thẻ, không còn thẻ gộp hay thẻ bịa): nhận diện một thiên hà z=10.6 thật từ dấu hiệu dropout (slide 2-9); xem trực tiếp dữ liệu FITS bằng DS9 trước khi viết code (slide 10); đo dòng quang thông bằng aperture tròn và annulus nền, hiệu chỉnh độ rộng PSF phụ thuộc bước sóng (slide 11-16); đổi dòng quang thông sang độ sáng AB (slide 17-21); và đẩy vật lý xa hơn tới độ trưng tử ngoại, độ sáng tuyệt đối, và tốc độ hình thành sao (slide 22-23, đã giải quyết — xem slide 23). Mọi bước định lượng đều được tái tạo độc lập bằng code của dự án này, không chỉ đọc rồi tin. Đoạn tổng kết này là phần tự thêm của dự án (bộ slide gốc không có slide tổng kết rõ ràng), giữ dạng văn bản thường thay vì một thẻ slide thứ 24 bịa ra, để không ai nhầm nó với nội dung slide thật.</p>
+  </div>
+
   <h2 id="exercises">Bài tập / Exercises (5 bài, dựa trên các slide định lượng)</h2>
   
     <div class="ex-card">
-      <p><b>Bài 1</b> <span class="ex-ref">(dựa trên slide 20)</span></p>
-      <p class="l-en">Verify slide 20's AB magnitudes from slide 17's published fluxes using m_AB = -2.5*log10(f_nu[Jy]) + 8.90. Check F150W (68 nJy) and F200W (157 nJy).</p>
-      <p class="l-vi">Kiểm chứng độ sáng AB ở slide 20 từ dòng quang thông công bố ở slide 17, dùng m_AB = -2.5*log10(f_nu[Jy]) + 8.90. Kiểm tra F150W (68 nJy) và F200W (157 nJy).</p>
+      <p><b>Bài 1</b> <span class="ex-ref">(dựa trên slide 21)</span></p>
+      <p class="l-en">Verify slide 21's AB magnitudes from slide 18's published fluxes using m_AB = -2.5*log10(f_nu[Jy]) + 8.90. Check F150W (68 nJy) and F200W (157 nJy).</p>
+      <p class="l-vi">Kiểm chứng độ sáng AB ở slide 21 từ dòng quang thông công bố ở slide 18, dùng m_AB = -2.5*log10(f_nu[Jy]) + 8.90. Kiểm tra F150W (68 nJy) và F200W (157 nJy).</p>
       <details>
         <summary>Xem lời giải / Show solution</summary>
         <p class="l-en" style="white-space:pre-line">Step 1 (units): 68 nJy = 68e-9 Jy = 6.8e-8 Jy; 157 nJy = 1.57e-7 Jy.<br>Step 2 (F150W): m = -2.5*log10(6.8e-8) + 8.90 = -2.5*(-7.1675) + 8.90 = 17.919+8.90 = 26.82 -&gt; rounds to 26.8, matching the slide exactly.<br>Step 3 (F200W): m = -2.5*log10(1.57e-7) + 8.90 = -2.5*(-6.8041) + 8.90 = 17.010+8.90 = 25.91 -&gt; rounds to 25.9, matching the slide exactly.<br>Both reproduce the slide's own stated AB magnitudes, confirming the flux table and the AB-mag table are mutually consistent.</p>
@@ -586,7 +597,7 @@
     </div>
 
     <div class="ex-card">
-      <p><b>Bài 2</b> <span class="ex-ref">(dựa trên slide 17)</span></p>
+      <p><b>Bài 2</b> <span class="ex-ref">(dựa trên slide 18)</span></p>
       <p class="l-en">This project's own notebook (GNz11_Photom_allbands.ipynb) independently re-measured F277W = 135.2 nJy from the real FITS cutout. Compute its % difference from the slide's published Tacchella+23 value of 135±2 nJy.</p>
       <p class="l-vi">Notebook của dự án này (GNz11_Photom_allbands.ipynb) tự đo lại độc lập F277W = 135.2 nJy từ ảnh cắt FITS thật. Tính % chênh lệch so với giá trị công bố Tacchella+23 ở slide là 135±2 nJy.</p>
       <details>
@@ -600,29 +611,29 @@
     </div>
 
     <div class="ex-card">
-      <p><b>Bài 3</b> <span class="ex-ref">(dựa trên slide 21)</span></p>
-      <p class="l-en">Using F200W's AB magnitude (25.9, nearest band to rest-1600A at z=10.603) and astropy Planck18's D_L(10.603)=113.27 Gpc, compute GNz11's UV absolute magnitude M_UV via M = (m + 2.5*log10(1+z)) - 5*log10(D_L/10pc).</p>
-      <p class="l-vi">Dùng độ sáng AB của F200W (25.9, band gần nhất với bước sóng nghỉ 1600A ở z=10.603) và D_L(10.603)=113.27 Gpc của astropy Planck18, tính độ sáng tuyệt đối tử ngoại M_UV của GNz11 qua M = (m + 2.5*log10(1+z)) - 5*log10(D_L/10pc).</p>
+      <p><b>Bài 3</b> <span class="ex-ref">(dựa trên slide 22)</span></p>
+      <p class="l-en">(Fixed 2026-12: this exercise used F200W before, which was wrong.) Using F182M's AB magnitude (26.0, the REAL nearest band to rest-1600A at z=10.603 per this project's code4.txt) and astropy Planck18's D_L(10.603)=113.3 Gpc, compute GNz11's UV absolute magnitude M_UV via M = (m + 2.5*log10(1+z)) - 5*log10(D_L/10pc).</p>
+      <p class="l-vi">(Đã sửa 12/2026: bài này trước dùng F200W, SAI.) Dùng độ sáng AB của F182M (26.0, band gần nhất THẬT SỰ với bước sóng nghỉ 1600A ở z=10.603 theo code4.txt của dự án) và D_L(10.603)=113.3 Gpc của astropy Planck18, tính độ sáng tuyệt đối tử ngoại M_UV của GNz11 qua M = (m + 2.5*log10(1+z)) - 5*log10(D_L/10pc).</p>
       <details>
         <summary>Xem lời giải / Show solution</summary>
-        <p class="l-en" style="white-space:pre-line">Step 1 (K-correct the apparent magnitude): m_intrinsic = 25.9 + 2.5*log10(11.603) = 25.9 + 2.661 = 28.561.<br>Step 2 (D_L in pc): 113.27 Gpc = 1.1327e11 pc, so D_L/10pc = 1.1327e10.<br>Step 3: 5*log10(1.1327e10) = 5*10.054 = 50.27.<br>Step 4: M_UV = 28.561 - 50.27 = -21.71.<br>Cross-check: using M = -2.5*log10(L_nu) + 51.60 (AB-system zero point) with L_nu=2.08e29 erg/s/Hz gives M = -21.69 -- consistent to 0.02 mag.</p>
-        <p class="l-vi" style="white-space:pre-line">Bước 1 (hiệu chỉnh-K độ sáng biểu kiến): m_intrinsic = 25.9 + 2.5*log10(11.603) = 25.9+2.661 = 28.561.<br>Bước 2 (D_L theo pc): 113.27 Gpc = 1.1327e11 pc, nên D_L/10pc = 1.1327e10.<br>Bước 3: 5*log10(1.1327e10) = 50.27.<br>Bước 4: M_UV = 28.561 - 50.27 = -21.71.<br>Đối chiếu: dùng M = -2.5*log10(L_nu) + 51.60 (điểm 0 hệ AB) với L_nu=2.08e29 erg/s/Hz cho M = -21.69 -- khớp trong 0.02 mag.</p>
-        <p><b>Đáp số:</b> M_UV ≈ -21.7 (two independent methods agree to 0.02 mag)
+        <p class="l-en" style="white-space:pre-line">Step 1 (K-correct the apparent magnitude): m_intrinsic = 26.0 + 2.5*log10(11.603) = 26.0 + 2.661 = 28.661.<br>Step 2 (D_L in pc): 113.3 Gpc = 1.133e11 pc, so D_L/10pc = 1.133e10.<br>Step 3: 5*log10(1.133e10) = 5*10.054 = 50.27.<br>Step 4: M_UV = 28.661 - 50.27 = -21.61, close to code4.txt's exact run on the real FITS data (-21.649; the small gap is from rounding AB mag to 1 decimal here).<br>Cross-check: code4.txt's own run gives UV luminosity L_nu=1.984e29 erg/s/Hz from F182M's exact (unrounded) flux -- using M = -2.5*log10(L_nu) + 51.60 (AB-system zero point) gives M = -21.65, matching code4.txt's printed -21.649 almost exactly.<br>Why F200W (the earlier, wrong choice) matters: at z=10.603, rest-1600A is observed at 1600x11.603=1.857um -- F182M's pivot (1.845um) is much closer to that than F200W's (1.990um), so F182M is the correct proxy band, not F200W.</p>
+        <p class="l-vi" style="white-space:pre-line">Bước 1 (hiệu chỉnh-K độ sáng biểu kiến): m_intrinsic = 26.0 + 2.5*log10(11.603) = 26.0+2.661 = 28.661.<br>Bước 2 (D_L theo pc): 113.3 Gpc = 1.133e11 pc, nên D_L/10pc = 1.133e10.<br>Bước 3: 5*log10(1.133e10) = 50.27.<br>Bước 4: M_UV = 28.661 - 50.27 = -21.61, gần với số code4.txt chạy thật trên dữ liệu FITS (-21.649; chênh lệch nhỏ do làm tròn AB mag về 1 chữ số thập phân ở đây).<br>Đối chiếu: code4.txt tự chạy cho L_nu=1.984e29 erg/s/Hz từ flux F182M chính xác (chưa làm tròn) -- dùng M = -2.5*log10(L_nu) + 51.60 (điểm 0 hệ AB) cho M = -21.65, khớp gần đúng với -21.649 mà code4.txt in ra.<br>Vì sao F200W (lựa chọn sai trước đây) quan trọng: ở z=10.603, 1600A nghỉ quan sát ở 1600x11.603=1.857um -- pivot của F182M (1.845um) gần giá trị đó hơn NHIỀU so với F200W (1.990um), nên F182M mới đúng là band proxy, không phải F200W.</p>
+        <p><b>Đáp số:</b> M_UV ≈ -21.65 (code4.txt's exact run on real FITS data: -21.649)
           <span class="chk-badge">✓ đã kiểm tra bằng máy (verify_part4_jwst_photometry.py)</span>
         </p>
       </details>
     </div>
 
     <div class="ex-card">
-      <p><b>Bài 4</b> <span class="ex-ref">(dựa trên slide 22)</span></p>
-      <p class="l-en">(Concept, NOT a verified numeric exercise -- see slide 22's warning) Why can't this page present a graded answer for the three Calzetti+13 SFR formulas the way it does for every other formula on this page?</p>
-      <p class="l-vi">(Khái niệm, KHÔNG phải bài có đáp số đã kiểm chứng -- xem cảnh báo ở slide 22) Vì sao trang này không thể đưa ra đáp số đã chấm cho 3 công thức SFR Calzetti+13 như mọi công thức khác trên trang?</p>
+      <p><b>Bài 4</b> <span class="ex-ref">(dựa trên slide 23)</span></p>
+      <p class="l-en">(Fixed 2026-12: this exercise used to say no graded answer was possible -- that was wrong too.) Using code4.txt's real unit-conversion chain and F182M's flux, compute the Calzetti+13 100 Myr SFR(UV) and compare it to the SFR~30 Msun/yr Tacchella+23 quote (slide 6).</p>
+      <p class="l-vi">(Đã sửa 12/2026: bài này trước nói không thể có đáp số đã chấm -- điều đó CŨNG sai.) Dùng đúng chuỗi đổi đơn vị thật của code4.txt và flux F182M, tính SFR(UV) theo Calzetti+13 100 triệu năm rồi so với SFR~30 M☉/năm mà Tacchella+23 trích dẫn (slide 6).</p>
       <details>
         <summary>Xem lời giải / Show solution</summary>
-        <p class="l-en" style="white-space:pre-line">Because plugging in this project's own independently-computed lambda*L_lambda (~3.9e44 erg/s, from the same L_nu already verified in Exercise 3) into all three Calzetti+13 formulas gives SFR values about 1000x smaller than the SFR~30 Msun/yr that the SAME slide deck quotes from Tacchella+23 (slide 4) -- a discrepancy far larger than any reasonable unit-convention ambiguity. Rather than silently pick a unit interpretation that happens to produce a plausible-looking number (which would be fabricating a result), this page states the discrepancy honestly and only uses the one formula (Theios+19) that genuinely reproduces the right order of magnitude. This is the project's own stated rule: flag unresolved inconsistencies, never guess.</p>
-        <p class="l-vi" style="white-space:pre-line">Vì khi thay lambda*L_lambda tự tính độc lập của dự án này (~3.9e44 erg/s, từ đúng L_nu đã kiểm chứng ở Bài 3) vào cả 3 công thức Calzetti+13, kết quả SFR nhỏ hơn khoảng 1000 lần so với SFR~30 M☉/năm mà CHÍNH bộ slide này trích từ Tacchella+23 (slide 4) -- một chênh lệch lớn hơn nhiều so với bất kỳ sự mơ hồ đơn vị hợp lý nào. Thay vì âm thầm chọn một cách hiểu đơn vị tình cờ ra số hợp lý (tức là bịa kết quả), trang này nói rõ sự chênh lệch và chỉ dùng công thức duy nhất (Theios+19) thực sự tái tạo đúng bậc độ lớn. Đây đúng quy tắc của dự án: gắn cờ chỗ chưa khớp, không đoán bừa.</p>
-        <p><b>Đáp số:</b> Không đoán — gắn cờ chênh lệch ~1000x, chỉ dùng công thức Theios+19 đã khớp bậc độ lớn
-          
+        <p class="l-en" style="white-space:pre-line">Step 1 (L_nu from code4.txt, F182M): L_nu = 1.984e29 erg/s/Hz (Exercise 3).<br>Step 2 (convert to code4.txt's lambda*L_lambda-like quantity): UV_Lum_lambda = L_nu * c[km/s]*1e13/1600 = 1.984e29 * 2.99792458e5*1e13/1600 = 3.717e44.<br>Step 3 (Calzetti+13, 100 Myr, solar metallicity): SFR = 3.0e-47 * 1600 * UV_Lum_lambda = 3.0e-47 * 1600 * 3.717e44 = 17.8 Msun/yr.<br>Step 4 (compare): 30/17.8 = 1.7x -- well within the normal spread between different SFR calibrations/timescale assumptions, NOT the ~3-orders-of-magnitude mismatch an earlier version of this page wrongly flagged (that used F200W instead of F182M, and guessed lambda*L_lambda = nu*L_nu directly instead of code4.txt's real conversion). The other two Calzetti+13 timescales: 10 Myr -&gt; 25.6 Msun/yr, 2 Myr -&gt; 59.5 Msun/yr; Theios+19 -&gt; 12.9 Msun/yr -- all four now land within a factor of ~2-5 of 30.</p>
+        <p class="l-vi" style="white-space:pre-line">Bước 1 (L_nu từ code4.txt, F182M): L_nu = 1.984e29 erg/s/Hz (Bài 3).<br>Bước 2 (đổi sang đại lượng kiểu lambda*L_lambda của code4.txt): UV_Lum_lambda = L_nu * c[km/s]*1e13/1600 = 1.984e29 * 2.99792458e5*1e13/1600 = 3.717e44.<br>Bước 3 (Calzetti+13, 100 triệu năm, độ kim loại Mặt Trời): SFR = 3.0e-47 * 1600 * UV_Lum_lambda = 3.0e-47 * 1600 * 3.717e44 = 17.8 M☉/năm.<br>Bước 4 (so sánh): 30/17.8 = 1.7 lần -- nằm trong mức chênh lệch bình thường giữa các hiệu chỉnh SFR/giả định thời gian khác nhau, KHÔNG phải chênh lệch ~3 bậc độ lớn mà một bản trước của trang này từng gắn cờ sai (bản đó dùng nhầm F200W thay vì F182M, và đoán lambda*L_lambda = nu*L_nu trực tiếp thay vì đúng chuỗi đổi của code4.txt). Hai mốc thời gian Calzetti+13 còn lại: 10 triệu năm -&gt; 25.6 M☉/năm, 2 triệu năm -&gt; 59.5 M☉/năm; Theios+19 -&gt; 12.9 M☉/năm -- cả 4 công thức nay đều nằm trong khoảng ~2-5 lần so với 30.</p>
+        <p><b>Đáp số:</b> SFR(100 Myr) ≈ 17.8 M☉/yr -- 1.7x below the quoted ~30, a normal calibration spread
+          <span class="chk-badge">✓ đã kiểm tra bằng máy (verify_part4_jwst_photometry.py)</span>
         </p>
       </details>
     </div>

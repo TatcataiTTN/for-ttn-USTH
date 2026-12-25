@@ -15,64 +15,39 @@ const BANK_DATA = {
     {
       id: "DOA-01", topic: "Cửa sổ khí quyển & bước sóng", level: 1, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Khí quyển Trái Đất gần như trong suốt với sóng vô tuyến trong khoảng tần số nào?",
-      opts: [
-      "Khoảng 5 Hz đến 300 MHz",
-      "Khoảng 5 MHz đến 300 GHz",
-      "Khoảng 5 GHz đến 300 THz",
-      "Toàn bộ dải tần số vô tuyến, không giới hạn"
-      ],
-      correct: 1,
+      opts: ["Khoảng 5 Hz đến 300 MHz", "Khoảng 5 GHz đến 300 THz", "Khoảng 5 MHz đến 300 GHz", "Toàn bộ dải tần số vô tuyến, không giới hạn"],
+      correct: 2,
       explain: "Giới hạn dưới (~5 MHz) do tầng điện ly phản xạ ngược sóng dài hơn; giới hạn trên (~300 GHz) do hơi nước khí quyển hấp thụ mạnh dần. Đây là 'cửa sổ vô tuyến', một trong hai cửa sổ lớn nhất cho quan sát mặt đất (slide 10, 12 Part 1).",
       src: "ptanh_part1_introduction.pdf slide 12 (Cửa sổ vô tuyến).",
     },
     {
       id: "DOA-02", topic: "Cửa sổ khí quyển & bước sóng", level: 1, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Cửa sổ quang học (ánh sáng khả kiến + lân cận) cho quan sát mặt đất trải trên khoảng bước sóng nào?",
-      opts: [
-      "≈10–400 nm (tử ngoại)",
-      "≈1–100 μm (hồng ngoại)",
-      "≈300–1100 nm (gần tử ngoại tới gần hồng ngoại)",
-      "≈1 mm – 10 m (vô tuyến)"
-      ],
-      correct: 2,
+      opts: ["≈10–400 nm (tử ngoại)", "≈300–1100 nm (gần tử ngoại tới gần hồng ngoại)", "≈1–100 μm (hồng ngoại)", "≈1 mm – 10 m (vô tuyến)"],
+      correct: 1,
       explain: "Khoảng 300-1100nm trùng khớp (không ngẫu nhiên) với dải nhạy của chính mắt người — đây là lý do lịch sử thiên văn quang học phát triển trước các ngành khác.",
       src: "ptanh_part1_introduction.pdf slide 23 (Cửa sổ quang học).",
     },
     {
       id: "DOA-03", topic: "Cửa sổ khí quyển & bước sóng", level: 2, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Vì sao kính thiên văn tia X hầu như LUÔN phải đặt trên vệ tinh, không thể đặt ở mặt đất dù là núi cao?",
-      opts: [
-      "Vì tia X bị các nguyên tử trong khí quyển hấp thụ gần như hoàn toàn, ngay cả ở độ cao núi cao nhất",
-      "Vì tia X di chuyển quá nhanh để kính mặt đất bắt kịp",
-      "Vì tia X chỉ phát ra vào ban đêm",
-      "Vì kính thiên văn tia X quá nặng để đặt trên núi"
-      ],
-      correct: 0,
+      opts: ["Vì tia X di chuyển quá nhanh để kính mặt đất bắt kịp", "Vì tia X bị các nguyên tử trong khí quyển hấp thụ gần như hoàn toàn, ngay cả ở độ cao núi cao nhất", "Vì tia X chỉ phát ra vào ban đêm", "Vì kính thiên văn tia X quá nặng để đặt trên núi"],
+      correct: 1,
       explain: "Khác với hấp thụ phân tử chọn lọc (như ozone với UV), hấp thụ photon tia X bởi khí quyển gần như không chọn lọc và cực mạnh — gần như không có tia X đến được mặt đất ở bất kỳ độ cao thực tế nào.",
       src: "ptanh_part1_introduction.pdf slide 'X-ray' (~slide 30-31).",
     },
     {
       id: "DOA-04", topic: "Cửa sổ khí quyển & bước sóng", level: 1, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Tầng khí quyển nào chịu trách nhiệm chính trong việc hấp thụ tia tử ngoại (UV), buộc các quan sát UV phải thực hiện từ vệ tinh hoặc độ cao rất lớn?",
-      opts: [
-      "Tầng đối lưu (troposphere) ở độ cao 0-10 km",
-      "Tầng điện ly ở độ cao >80 km",
-      "Không tầng nào hấp thụ UV đáng kể",
-      "Tầng ozone ở độ cao 20-30 km"
-      ],
-      correct: 3,
+      opts: ["Tầng ozone ở độ cao 20-30 km", "Tầng đối lưu (troposphere) ở độ cao 0-10 km", "Tầng điện ly ở độ cao >80 km", "Không tầng nào hấp thụ UV đáng kể"],
+      correct: 0,
       explain: "Ozone hấp thụ UV rất hiệu quả ở độ cao 20-30km — đây cũng chính là lớp ozone bảo vệ sự sống trên Trái Đất khỏi UV có hại.",
       src: "ptanh_part1_introduction.pdf slide 'Ultraviolet' (~slide 29).",
     },
     {
       id: "DOA-05", topic: "Cửa sổ khí quyển & bước sóng", level: 2, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Vì sao tia gamma năng lượng rất cao (trên khoảng 50 GeV) lại CÓ THỂ quan sát được từ mặt đất, dù khí quyển hấp thụ gần hết tia gamma năng lượng thấp hơn?",
-      opts: [
-      "Vì tia gamma năng lượng cao xuyên qua khí quyển dễ dàng hơn tia gamma năng lượng thấp",
-      "Vì ở năng lượng rất cao, khí quyển tạo ra các 'trận mưa' hạt thứ cấp (secondary particle showers) mà kính thiên văn Cherenkov trên mặt đất có thể phát hiện gián tiếp",
-      "Vì tia gamma năng lượng cao chỉ xuất hiện vào ban đêm khi khí quyển mỏng hơn",
-      "Vì các vệ tinh không thể phát hiện tia gamma năng lượng cao"
-      ],
+      opts: ["Vì tia gamma năng lượng cao xuyên qua khí quyển dễ dàng hơn tia gamma năng lượng thấp", "Vì ở năng lượng rất cao, khí quyển tạo ra các 'trận mưa' hạt thứ cấp (secondary particle showers) mà kính thiên văn Cherenkov trên mặt đất có thể phát hiện gián tiếp", "Vì tia gamma năng lượng cao chỉ xuất hiện vào ban đêm khi khí quyển mỏng hơn", "Vì các vệ tinh không thể phát hiện tia gamma năng lượng cao"],
       correct: 1,
       explain: "Đây là nguyên lý của kính thiên văn Cherenkov khí quyển (Atmospheric Cherenkov Telescopes) — khí quyển, dù 'chặn' tia gamma trực tiếp, lại trở thành một phần của detector gián tiếp ở chế độ năng lượng cao này.",
       src: "ptanh_part1_introduction.pdf slide 'Gamma-ray' (~slide 34-35).",
@@ -80,12 +55,7 @@ const BANK_DATA = {
     {
       id: "DOA-06", topic: "Cửa sổ khí quyển & bước sóng", level: 2, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Giới hạn TẦN SỐ THẤP (~5 MHz) của cửa sổ vô tuyến do đâu?",
-      opts: [
-      "Hơi nước trong khí quyển hấp thụ mạnh sóng tần số thấp",
-      "Bụi liên hành tinh chặn sóng tần số thấp",
-      "Tầng điện ly (ionosphere) phản xạ ngược sóng có tần số thấp hơn ngưỡng này",
-      "Từ trường Trái Đất bẻ cong sóng tần số thấp ra khỏi mặt đất"
-      ],
+      opts: ["Hơi nước trong khí quyển hấp thụ mạnh sóng tần số thấp", "Bụi liên hành tinh chặn sóng tần số thấp", "Tầng điện ly (ionosphere) phản xạ ngược sóng có tần số thấp hơn ngưỡng này", "Từ trường Trái Đất bẻ cong sóng tần số thấp ra khỏi mặt đất"],
       correct: 2,
       explain: "Tầng điện ly hoạt động như một tấm gương phản xạ với sóng vô tuyến tần số dưới ngưỡng plasma của nó (~5-10 MHz tuỳ điều kiện) — đây cũng là nguyên lý giúp sóng radio AM truyền đi xa trên mặt đất.",
       src: "ptanh_part1_introduction.pdf slide 12.",
@@ -93,12 +63,7 @@ const BANK_DATA = {
     {
       id: "DOA-07", topic: "Cửa sổ khí quyển & bước sóng", level: 2, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Giới hạn TẦN SỐ CAO (~300 GHz) của cửa sổ vô tuyến/vi sóng chủ yếu do đâu?",
-      opts: [
-      "Hơi nước và các phân tử khí trong khí quyển hấp thụ ngày càng mạnh khi tần số tăng",
-      "Tầng điện ly phản xạ ngược sóng tần số cao",
-      "Mật độ electron tự do trong vũ trụ chặn sóng",
-      "Từ trường liên hành tinh chặn sóng tần số cao"
-      ],
+      opts: ["Hơi nước và các phân tử khí trong khí quyển hấp thụ ngày càng mạnh khi tần số tăng", "Tầng điện ly phản xạ ngược sóng tần số cao", "Mật độ electron tự do trong vũ trụ chặn sóng", "Từ trường liên hành tinh chặn sóng tần số cao"],
       correct: 0,
       explain: "Đây là lý do các đài quan sát sub-mm (như ALMA) phải đặt ở nơi cực kỳ khô và cao (Atacama, Chile, ~5000m) để giảm thiểu hấp thụ hơi nước.",
       src: "ptanh_part1_introduction.pdf slide 12-13.",
@@ -106,12 +71,7 @@ const BANK_DATA = {
     {
       id: "DOA-08", topic: "Cửa sổ khí quyển & bước sóng", level: 2, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Tần số 300 GHz (giới hạn trên cửa sổ vô tuyến) tương ứng với bước sóng xấp xỉ bao nhiêu? (dùng λ=c/f)",
-      opts: [
-      "1 cm",
-      "1 m",
-      "1 μm",
-      "1 mm"
-      ],
+      opts: ["1 cm", "1 m", "1 μm", "1 mm"],
       correct: 3,
       explain: "λ = c/f = 3×10⁸/3×10¹¹ = 10⁻³ m = 1mm. Đây là ranh giới giữa 'vi sóng' và 'hồng ngoại xa' theo quy ước.",
       src: "Tính trực tiếp; kiểm chứng bằng verify_detectors_optics_bank.py.",
@@ -119,25 +79,15 @@ const BANK_DATA = {
     {
       id: "DOA-09", topic: "Cửa sổ khí quyển & bước sóng", level: 2, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Tần số 5 MHz (giới hạn dưới cửa sổ vô tuyến) tương ứng với bước sóng xấp xỉ bao nhiêu?",
-      opts: [
-      "6 m",
-      "60 m",
-      "600 m",
-      "6 km"
-      ],
-      correct: 1,
+      opts: ["6 m", "600 m", "60 m", "6 km"],
+      correct: 2,
       explain: "λ=c/f=3×10⁸/5×10⁶=60m — đây là lý do các ăng-ten radio thiên văn tần số thấp (như LOFAR) cần kích thước vật lý rất lớn (hàng chục đến hàng trăm mét) để thu được bước sóng cỡ này.",
       src: "Tính trực tiếp; kiểm chứng bằng verify_detectors_optics_bank.py.",
     },
     {
       id: "DOA-10", topic: "Quang học & độ phân giải", level: 1, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Theo tiêu chuẩn Rayleigh θ≈1.22λ/D, nếu giữ nguyên bước sóng λ và tăng gấp đôi đường kính khẩu độ D, độ phân giải góc θ (tính bằng arcsec) sẽ:",
-      opts: [
-      "Tăng gấp đôi (ảnh mờ hơn)",
-      "Không đổi",
-      "Giảm còn một nửa (ảnh sắc nét hơn)",
-      "Giảm còn một phần tư"
-      ],
+      opts: ["Tăng gấp đôi (ảnh mờ hơn)", "Không đổi", "Giảm còn một nửa (ảnh sắc nét hơn)", "Giảm còn một phần tư"],
       correct: 2,
       explain: "θ tỉ lệ nghịch với D — kính lớn hơn cho góc phân giải nhỏ hơn, nghĩa là phân biệt được các chi tiết gần nhau hơn (sắc nét hơn). Xác nhận bằng số: D=1m→θ=0.138″; D=2m→θ=0.069″ (giảm đúng một nửa).",
       src: "Module 02 (Rayleigh); kiểm chứng verify_detectors_optics_bank.py.",
@@ -145,103 +95,63 @@ const BANK_DATA = {
     {
       id: "DOA-11", topic: "Quang học & độ phân giải", level: 2, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Nếu kéo dài tiêu cự F của kính thiên văn (giữ nguyên D), thì plate scale S=206265/F (arcsec/mm) sẽ:",
-      opts: [
-      "Giảm (mỗi mm trên ảnh ứng với góc trời nhỏ hơn — ảnh 'phóng to' hơn)",
-      "Tăng (mỗi mm ứng với góc trời lớn hơn)",
-      "Không đổi vì plate scale không phụ thuộc F",
-      "Tăng gấp đôi nếu F tăng gấp đôi"
-      ],
-      correct: 0,
+      opts: ["Tăng (mỗi mm ứng với góc trời lớn hơn)", "Giảm (mỗi mm trên ảnh ứng với góc trời nhỏ hơn — ảnh 'phóng to' hơn)", "Không đổi vì plate scale không phụ thuộc F", "Tăng gấp đôi nếu F tăng gấp đôi"],
+      correct: 1,
       explain: "S tỉ lệ nghịch với F — tiêu cự dài hơn 'trải' cùng một vùng trời lên diện tích cảm biến lớn hơn (phóng đại hơn), nên mỗi mm vật lý ứng với góc trời nhỏ hơn.",
       src: "Module 02 (Plate scale).",
     },
     {
       id: "DOA-12", topic: "Quang học & độ phân giải", level: 1, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Tỉ số tiêu cự (f-ratio) của một kính thiên văn được định nghĩa là:",
-      opts: [
-      "D/F (đường kính chia tiêu cự)",
-      "F×D (tiêu cự nhân đường kính)",
-      "F²/D",
-      "F/D (tiêu cự chia đường kính khẩu độ)"
-      ],
-      correct: 3,
+      opts: ["D/F (đường kính chia tiêu cự)", "F/D (tiêu cự chia đường kính khẩu độ)", "F×D (tiêu cự nhân đường kính)", "F²/D"],
+      correct: 1,
       explain: "f-ratio=F/D, giống hệt khái niệm 'f-number' trong nhiếp ảnh — f-ratio nhỏ nghĩa là ảnh 'sáng' hơn trên mỗi đơn vị diện tích cảm biến (trường nhìn rộng), còn f-ratio lớn cho ảnh phóng đại nhiều hơn nhưng tối hơn.",
       src: "Module 02 (f-ratio).",
     },
     {
       id: "DOA-13", topic: "Quang học & độ phân giải", level: 1, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Một kính D=8m so với kính D=4m (cùng hiệu suất quang học), thu được công suất ánh sáng gấp bao nhiêu lần?",
-      opts: [
-      "2 lần",
-      "4 lần",
-      "8 lần",
-      "16 lần"
-      ],
-      correct: 1,
+      opts: ["2 lần", "8 lần", "16 lần", "4 lần"],
+      correct: 3,
       explain: "Công suất gom ánh sáng ∝ D² (diện tích khẩu độ) → (8/4)²=4 lần. Đây chính là lý do các kính khổng lồ (GMT, ELT) được xây — không phải (chỉ) vì độ phân giải, mà vì khả năng thu ánh sáng cho vật thể mờ.",
       src: "Module 02 (công suất gom ánh sáng); kiểm chứng verify_detectors_optics_bank.py.",
     },
     {
       id: "DOA-14", topic: "Quang học & độ phân giải", level: 2, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Với cùng một đường kính D, ánh sáng bước sóng ngắn hơn (vd tia X so với ánh sáng quang học) sẽ cho giới hạn nhiễu xạ θ=1.22λ/D:",
-      opts: [
-      "Lớn hơn (phân giải lý thuyết kém hơn)",
-      "Không đổi, θ không phụ thuộc λ",
-      "Nhỏ hơn (phân giải lý thuyết tốt hơn)",
-      "Chỉ phụ thuộc D, không phụ thuộc λ"
-      ],
-      correct: 2,
+      opts: ["Lớn hơn (phân giải lý thuyết kém hơn)", "Không đổi, θ không phụ thuộc λ", "Chỉ phụ thuộc D, không phụ thuộc λ", "Nhỏ hơn (phân giải lý thuyết tốt hơn)"],
+      correct: 3,
       explain: "θ tỉ lệ thuận với λ — bước sóng ngắn hơn cho θ nhỏ hơn (sắc nét hơn) về mặt lý thuyết. Tuy nhiên trong thực tế, chế tạo gương/thấu kính chính xác đủ cho tia X khó hơn nhiều, nên kính tia X thường nhỏ và dùng kỹ thuật tụ quang khác (grazing incidence) thay vì gương thông thường.",
       src: "Hệ quả trực tiếp công thức Rayleigh; liên hệ Bradt Problem 5.42c.",
     },
     {
       id: "DOA-15", topic: "Quang học & độ phân giải", level: 2, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Trong thực tế, độ phân giải của hầu hết kính thiên văn quang học lớn đặt trên mặt đất (không dùng AO) bị giới hạn chủ yếu bởi:",
-      opts: [
-      "Seeing khí quyển (~0.4-1″), không phải giới hạn nhiễu xạ lý thuyết của kính",
-      "Giới hạn nhiễu xạ 1.22λ/D của chính kính đó",
-      "Độ nhạy của đầu dò CCD",
-      "Màu sắc của ánh sáng quan sát"
-      ],
-      correct: 0,
+      opts: ["Giới hạn nhiễu xạ 1.22λ/D của chính kính đó", "Seeing khí quyển (~0.4-1″), không phải giới hạn nhiễu xạ lý thuyết của kính", "Độ nhạy của đầu dò CCD", "Màu sắc của ánh sáng quan sát"],
+      correct: 1,
       explain: "Với D lớn (vd 8-10m), giới hạn nhiễu xạ lý thuyết (cỡ 0.01-0.05″) nhỏ hơn nhiều so với seeing khí quyển điển hình (0.4-1″) — nên ảnh thực tế bị 'seeing-limited', không phải 'diffraction-limited', trừ khi dùng AO.",
       src: "Module 01 (Seeing) + Module 02 (Rayleigh); liên hệ Bradt Problem 5.41.",
     },
     {
       id: "DOA-16", topic: "Quang học & độ phân giải", level: 2, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Theo Bradt Problem 5.42, nếu hai kính vô tuyến cùng bước sóng được đặt cách xa nhau một 'baseline' B thay vì dùng một đĩa đơn, độ phân giải góc (θ=1.22λ/B) sẽ:",
-      opts: [
-      "Không đổi so với dùng một đĩa đơn cùng đường kính B",
-      "Luôn kém hơn dùng một đĩa đơn liền khối",
-      "Chỉ phụ thuộc vào B nếu bước sóng λ cũng thay đổi theo",
-      "Tốt hơn (θ nhỏ hơn) khi B càng lớn — đây là nguyên lý VLBI"
-      ],
-      correct: 3,
+      opts: ["Không đổi so với dùng một đĩa đơn cùng đường kính B", "Tốt hơn (θ nhỏ hơn) khi B càng lớn — đây là nguyên lý VLBI", "Luôn kém hơn dùng một đĩa đơn liền khối", "Chỉ phụ thuộc vào B nếu bước sóng λ cũng thay đổi theo"],
+      correct: 1,
       explain: "VLBI (Very Long Baseline Interferometry) dùng chính nguyên lý này: hai đĩa Arecibo cách nhau 10km cho θ≈0.5″, nhưng cách nhau 7500km (khác lục địa) cho θ≈0.0007″ — tốt hơn ~700 lần so với một đĩa Arecibo đơn (300m, θ≈17″).",
       src: "Bradt, Astronomy Methods, Problem 5.42 (câu gốc, xem bài tự luận liên quan).",
     },
     {
       id: "DOA-17", topic: "Quang học & độ phân giải", level: 2, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Tỉ số Strehl S=I_thực tế/I_lý thuyết đo lường điều gì?",
-      opts: [
-      "Tỉ lệ ánh sáng bị mất do hấp thụ khí quyển",
-      "Mức độ ảnh thực tế (có nhiễu loạn/quang sai) đạt gần tới giới hạn nhiễu xạ lý thuyết hoàn hảo đến đâu",
-      "Tỉ lệ phóng đại của kính thiên văn",
-      "Tỉ số tín hiệu trên nhiễu (S/N) của phép đo trắc quang"
-      ],
-      correct: 1,
+      opts: ["Tỉ lệ ánh sáng bị mất do hấp thụ khí quyển", "Tỉ lệ phóng đại của kính thiên văn", "Mức độ ảnh thực tế (có nhiễu loạn/quang sai) đạt gần tới giới hạn nhiễu xạ lý thuyết hoàn hảo đến đâu", "Tỉ số tín hiệu trên nhiễu (S/N) của phép đo trắc quang"],
+      correct: 2,
       explain: "Strehl=1 nghĩa là ảnh đạt đúng giới hạn nhiễu xạ lý thuyết (hoàn hảo); Strehl càng nhỏ hơn 1 nghĩa là quang sai/nhiễu loạn khí quyển làm giảm chất lượng ảnh càng nhiều. Đây là thước đo hiệu quả của hệ AO.",
       src: "Module 02 (Tỉ số Strehl).",
     },
     {
       id: "DOA-18", topic: "Quang học & độ phân giải", level: 3, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Theo Bradt Problem 5.41, đường kính khẩu độ ~0.40m thường được nhắc tới là 'tốt nhất có thể' cho một kính thiên văn truyền thống (không AO) vì lý do gì?",
-      opts: [
-      "Vì không thể chế tạo gương lớn hơn 0.40m về mặt kỹ thuật",
-      "Vì luật quốc tế giới hạn kích thước kính thiên văn nghiệp dư",
-      "Đó là đường kính mà giới hạn nhiễu xạ đã nhỏ hơn seeing khí quyển điển hình, nên tăng D thêm không cải thiện độ phân giải thực tế nữa (dù vẫn cải thiện khả năng thu ánh sáng)",
-      "Vì khẩu độ 0.40m luôn cho ảnh sắc nét tuyệt đối, không cần cải thiện gì thêm"
-      ],
+      opts: ["Vì không thể chế tạo gương lớn hơn 0.40m về mặt kỹ thuật", "Vì luật quốc tế giới hạn kích thước kính thiên văn nghiệp dư", "Đó là đường kính mà giới hạn nhiễu xạ đã nhỏ hơn seeing khí quyển điển hình, nên tăng D thêm không cải thiện độ phân giải thực tế nữa (dù vẫn cải thiện khả năng thu ánh sáng)", "Vì khẩu độ 0.40m luôn cho ảnh sắc nét tuyệt đối, không cần cải thiện gì thêm"],
       correct: 2,
       explain: "Đây chính là điểm mấu chốt của bài: một khi giới hạn nhiễu xạ (giảm theo D) đã nhỏ hơn giới hạn seeing (cố định, không phụ thuộc D), tăng D thêm không giúp ảnh sắc nét hơn nữa — nhưng vẫn giúp thu được nhiều ánh sáng hơn (∝D²), nên kính lớn hơn vẫn rất đáng xây cho các mục tiêu mờ.",
       src: "Bradt, Astronomy Methods, Problem 5.41 (câu gốc, xem bài tự luận liên quan).",
@@ -249,64 +159,39 @@ const BANK_DATA = {
     {
       id: "DOA-19", topic: "Đầu dò & CCD", level: 1, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Silicon có band gap Eg=1.11 eV. Dùng công thức λ_max(μm)=1.24/Eg(eV), bước sóng tối đa mà một CCD silicon có thể phát hiện được xấp xỉ:",
-      opts: [
-      "1.12 μm (gần hồng ngoại)",
-      "0.55 μm (ánh sáng xanh lục)",
-      "2.24 μm (hồng ngoại trung)",
-      "11.2 μm (hồng ngoại xa)"
-      ],
-      correct: 0,
+      opts: ["0.55 μm (ánh sáng xanh lục)", "2.24 μm (hồng ngoại trung)", "11.2 μm (hồng ngoại xa)", "1.12 μm (gần hồng ngoại)"],
+      correct: 3,
       explain: "λ_max=1.24/1.11≈1.12μm — đây là lý do CCD silicon tiêu chuẩn 'mù' với ánh sáng hồng ngoại xa hơn ~1.1μm, buộc phải dùng vật liệu band-gap nhỏ hơn (vd InSb, HgCdTe) cho quan sát hồng ngoại sâu hơn.",
       src: "Module 03 (band gap); đã kiểm chứng trong verify_part2_and_classic_formulas.py.",
     },
     {
       id: "DOA-20", topic: "Đầu dò & CCD", level: 1, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Gain của một CCD (đơn vị e⁻/ADU) cho biết điều gì?",
-      opts: [
-      "Số photon tới tương ứng với mỗi electron sinh ra",
-      "Hiệu suất lượng tử (quantum efficiency) của CCD",
-      "Nhiệt độ hoạt động tối ưu của CCD",
-      "Số electron thực tương ứng với mỗi đơn vị ADU khi đọc ra"
-      ],
-      correct: 3,
+      opts: ["Số electron thực tương ứng với mỗi đơn vị ADU khi đọc ra", "Số photon tới tương ứng với mỗi electron sinh ra", "Hiệu suất lượng tử (quantum efficiency) của CCD", "Nhiệt độ hoạt động tối ưu của CCD"],
+      correct: 0,
       explain: "Gain chuyển đổi đơn vị đọc ra thô (ADU, digital) sang số electron vật lý thật — cần thiết để tính đúng nhiễu shot-noise (vốn tuân theo thống kê Poisson trên số ELECTRON, không phải số ADU).",
       src: "Module 03 (Noise); công thức gain=e⁻/ADU.",
     },
     {
       id: "DOA-21", topic: "Đầu dò & CCD", level: 2, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Một ảnh zero (bias) đơn có readout noise 3.6 electron. Sau khi co-add (lấy trung bình) 25 ảnh như vậy, nhiễu còn lại xấp xỉ bao nhiêu?",
-      opts: [
-      "3.6 electron (không đổi)",
-      "0.72 electron",
-      "0.144 electron",
-      "18 electron"
-      ],
-      correct: 1,
+      opts: ["3.6 electron (không đổi)", "0.144 electron", "18 electron", "0.72 electron"],
+      correct: 3,
       explain: "noise=3.6/√25=3.6/5=0.72 electron. Đây là lý do các đài quan sát luôn chụp nhiều ảnh bias/dark/flat rồi lấy trung bình, thay vì chỉ dùng một ảnh — giảm nhiễu đáng kể với chi phí thời gian chụp thêm.",
       src: "Module 03 (Noise); công thức co-add; đã kiểm chứng trong verify_part2_and_classic_formulas.py.",
     },
     {
       id: "DOA-22", topic: "Đầu dò & CCD", level: 2, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Theo công thức hiệu chỉnh ảnh CCD cuối cùng của Module 03, thứ tự đúng để xử lý một ảnh thô là:",
-      opts: [
-      "Chia cho Flat trước, sau đó mới trừ Pedestal và Zero",
-      "Chỉ cần trừ Dark, không cần Flat hay Zero",
-      "Trừ Pedestal, trừ Master Zero (và Dark nếu cần), rồi chia cho Flat",
-      "Nhân với Flat, sau đó cộng Pedestal"
-      ],
-      correct: 2,
+      opts: ["Chia cho Flat trước, sau đó mới trừ Pedestal và Zero", "Chỉ cần trừ Dark, không cần Flat hay Zero", "Nhân với Flat, sau đó cộng Pedestal", "Trừ Pedestal, trừ Master Zero (và Dark nếu cần), rồi chia cho Flat"],
+      correct: 3,
       explain: "Công thức: Ảnh hiệu chỉnh = (Ảnh thô − Pedestal − Master Zero [− Dark]) / Flat. Các bước trừ phải làm trước (loại nhiễu nền cộng tính), phép chia cho Flat làm sau cùng (hiệu chỉnh độ nhạy pixel-to-pixel, nhân tính).",
       src: "Module 03 (Công thức hiệu chỉnh ảnh CCD cuối cùng).",
     },
     {
       id: "DOA-23", topic: "Đầu dò & CCD", level: 1, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Hiệu suất lượng tử (Quantum Efficiency, QE) của một đầu dò đo lường điều gì?",
-      opts: [
-      "Tỉ lệ phần trăm số photon tới được chuyển thành tín hiệu điện (electron) đo được",
-      "Tỉ lệ phần trăm ánh sáng bị khí quyển hấp thụ trước khi tới đầu dò",
-      "Độ phóng đại của kính thiên văn gắn với đầu dò",
-      "Tỉ số tín hiệu trên nhiễu của một phép đo đơn lẻ"
-      ],
+      opts: ["Tỉ lệ phần trăm số photon tới được chuyển thành tín hiệu điện (electron) đo được", "Tỉ lệ phần trăm ánh sáng bị khí quyển hấp thụ trước khi tới đầu dò", "Độ phóng đại của kính thiên văn gắn với đầu dò", "Tỉ số tín hiệu trên nhiễu của một phép đo đơn lẻ"],
       correct: 0,
       explain: "QE=100% nghĩa là mọi photon tới đều tạo ra tín hiệu — CCD hiện đại có QE đỉnh thường 80-95% (rất cao so với mắt người ~1-2% hay phim ảnh ~2-4%), đây là lý do CCD thay thế hoàn toàn phim ảnh trong thiên văn hiện đại.",
       src: "Module 03 (giới thiệu CCD).",
@@ -314,103 +199,63 @@ const BANK_DATA = {
     {
       id: "DOA-24", topic: "Đầu dò & CCD", level: 2, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Sự khác biệt cơ bản giữa 'readout noise' và 'shot noise (nhiễu photon)' của một CCD là gì?",
-      opts: [
-      "Readout noise chỉ xảy ra ban ngày, shot noise chỉ xảy ra ban đêm",
-      "Readout noise do khí quyển gây ra, shot noise do chính CCD gây ra",
-      "Cả hai hoàn toàn giống nhau, chỉ khác tên gọi",
-      "Readout noise cố định (không phụ thuộc tín hiệu), còn shot noise tăng theo căn bậc hai của tín hiệu (do bản chất thống kê Poisson của việc đếm photon)"
-      ],
-      correct: 3,
+      opts: ["Readout noise cố định (không phụ thuộc tín hiệu), còn shot noise tăng theo căn bậc hai của tín hiệu (do bản chất thống kê Poisson của việc đếm photon)", "Readout noise chỉ xảy ra ban ngày, shot noise chỉ xảy ra ban đêm", "Readout noise do khí quyển gây ra, shot noise do chính CCD gây ra", "Cả hai hoàn toàn giống nhau, chỉ khác tên gọi"],
+      correct: 0,
       explain: "Readout noise (từ mạch điện tử đọc) là một hằng số cho mỗi lần đọc; shot noise (từ bản chất lượng tử của ánh sáng) tăng theo √N với N là số photon/electron tín hiệu — với tín hiệu đủ mạnh, shot noise luôn thắng thế (gọi là chế độ 'photon-limited').",
       src: "Module 03 (Noise); Module 05 (S/N=√N).",
     },
     {
       id: "DOA-25", topic: "Đầu dò & CCD", level: 2, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Vì sao nhiều CCD thiên văn (đặc biệt cho ánh sáng yếu hoặc hồng ngoại) cần được làm lạnh sâu (cryostat, tới nhiệt độ nitơ lỏng hoặc thấp hơn)?",
-      opts: [
-      "Để tăng hiệu suất lượng tử lên trên 100%",
-      "Để giảm dòng tối (dark current) — tín hiệu điện sinh ra do nhiệt, không phải do ánh sáng thật, vốn tăng theo nhiệt độ",
-      "Để kính thiên văn di chuyển nhanh hơn",
-      "Để tránh CCD bị từ hoá bởi từ trường Trái Đất"
-      ],
-      correct: 1,
+      opts: ["Để tăng hiệu suất lượng tử lên trên 100%", "Để kính thiên văn di chuyển nhanh hơn", "Để giảm dòng tối (dark current) — tín hiệu điện sinh ra do nhiệt, không phải do ánh sáng thật, vốn tăng theo nhiệt độ", "Để tránh CCD bị từ hoá bởi từ trường Trái Đất"],
+      correct: 2,
       explain: "Dòng tối sinh ra từ dao động nhiệt của electron trong chất bán dẫn, tăng theo cấp số nhân với nhiệt độ — làm lạnh sâu giảm dòng tối xuống mức không đáng kể, cho phép CCD phát hiện tín hiệu ánh sáng cực yếu mà không bị 'chôn vùi' trong nhiễu nhiệt.",
       src: "Module 03 (Cryostats).",
     },
     {
       id: "DOA-26", topic: "Khí quyển & tiêu tán", level: 1, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Airmass X tại góc thiên đỉnh z=60° (dùng xấp xỉ phẳng song song X=sec z) là:",
-      opts: [
-      "1.5",
-      "1.0",
-      "2.0",
-      "0.5"
-      ],
-      correct: 2,
+      opts: ["1.5", "2.0", "1.0", "0.5"],
+      correct: 1,
       explain: "X=sec(60°)=1/cos(60°)=1/0.5=2.0 — nghĩa là ánh sáng xuyên qua gấp đôi lượng khí quyển so với quan sát ở thiên đỉnh (z=0°, X=1).",
       src: "Module 01 (Airmass); đã kiểm chứng trong verify_part2_and_classic_formulas.py.",
     },
     {
       id: "DOA-27", topic: "Khí quyển & tiêu tán", level: 2, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Theo công thức hiệu chỉnh tiêu tán m_true=m_obs−k·X, nếu airmass X tăng (quan sát gần chân trời hơn) thì cấp sao QUAN SÁT ĐƯỢC (m_obs, trước hiệu chỉnh) sẽ:",
-      opts: [
-      "Lớn hơn (sao có vẻ mờ hơn so với cấp sao thật ở đỉnh khí quyển)",
-      "Nhỏ hơn (sao có vẻ sáng hơn)",
-      "Không đổi, vì tiêu tán không ảnh hưởng tới m_obs",
-      "Luôn bằng đúng m_true"
-      ],
-      correct: 0,
+      opts: ["Nhỏ hơn (sao có vẻ sáng hơn)", "Không đổi, vì tiêu tán không ảnh hưởng tới m_obs", "Lớn hơn (sao có vẻ mờ hơn so với cấp sao thật ở đỉnh khí quyển)", "Luôn bằng đúng m_true"],
+      correct: 2,
       explain: "Vì m_true=m_obs−kX ⟺ m_obs=m_true+kX — khi X tăng, m_obs tăng (nhớ: cấp sao lớn hơn = sao mờ hơn). Đây là lý do các sao gần chân trời luôn có vẻ mờ hơn (và đỏ hơn) so với khi chúng ở gần thiên đỉnh.",
       src: "Module 01 (Hiệu chỉnh tiêu tán khí quyển).",
     },
     {
       id: "DOA-28", topic: "Khí quyển & tiêu tán", level: 2, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Công thức airmass xấp xỉ phẳng song song X=sec(z) chỉ còn chính xác tốt trong khoảng góc thiên đỉnh nào?",
-      opts: [
-      "z ≥ 80° (gần chân trời)",
-      "Chính xác ở mọi góc z, kể cả z=90°",
-      "Chỉ chính xác đúng ở z=45°",
-      "z ≤ 60° (gần đỉnh, xa chân trời)"
-      ],
-      correct: 3,
+      opts: ["z ≤ 60° (gần đỉnh, xa chân trời)", "z ≥ 80° (gần chân trời)", "Chính xác ở mọi góc z, kể cả z=90°", "Chỉ chính xác đúng ở z=45°"],
+      correct: 0,
       explain: "Ở z gần 90° (chân trời), sec(z) phân kỳ về vô cực — một kết quả vô lý về mặt vật lý (khí quyển có bề dày hữu hạn). Cần công thức vỏ cầu (spherical-shell) phức tạp hơn gần chân trời — Module 01 đã nêu rõ ví dụ thực: ở z=90°, airmass thật khoảng 38 (không phải vô cực).",
       src: "Module 01 (Airmass); Lecture Walkthrough Part 2 slide 68.",
     },
     {
       id: "DOA-29", topic: "Khí quyển & tiêu tán", level: 2, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Quang học thích nghi (Adaptive Optics, AO) hoạt động bằng cách nào để cải thiện ảnh bị nhiễu loạn khí quyển?",
-      opts: [
-      "Làm nóng khí quyển phía trên kính để giảm nhiễu loạn",
-      "Dùng gương biến dạng (deformable mirror) điều chỉnh liên tục, rất nhanh, để bù trừ méo mặt sóng do khí quyển gây ra, đo bằng một cảm biến mặt sóng",
-      "Chỉ đơn giản phơi sáng lâu hơn để trung bình hoá nhiễu loạn",
-      "Di chuyển kính thiên văn ra ngoài vũ trụ"
-      ],
-      correct: 1,
+      opts: ["Làm nóng khí quyển phía trên kính để giảm nhiễu loạn", "Chỉ đơn giản phơi sáng lâu hơn để trung bình hoá nhiễu loạn", "Dùng gương biến dạng (deformable mirror) điều chỉnh liên tục, rất nhanh, để bù trừ méo mặt sóng do khí quyển gây ra, đo bằng một cảm biến mặt sóng", "Di chuyển kính thiên văn ra ngoài vũ trụ"],
+      correct: 2,
       explain: "AO cần một vòng lặp đo-sửa cực nhanh (cỡ mili-giây, nhanh hơn thời gian biến đổi của khí quyển τ0) để 'theo kịp' nhiễu loạn khí quyển đang thay đổi liên tục — khác hoàn toàn với việc chỉ 'phơi sáng lâu hơn' (sẽ làm ảnh mờ hơn, không rõ hơn).",
       src: "Module 01 (Real-Time Atmospheric Compensation).",
     },
     {
       id: "DOA-30", topic: "Khí quyển & tiêu tán", level: 2, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Vì sao chất lượng ảnh (seeing) thường XẤU ĐI khi quan sát một thiên thể gần chân trời so với khi nó ở gần thiên đỉnh?",
-      opts: [
-      "Vì các ngôi sao gần chân trời vốn dĩ mờ hơn về bản chất vật lý",
-      "Vì Trái Đất quay nhanh hơn gần chân trời",
-      "Vì ánh sáng phải xuyên qua lượng khí quyển nhiều hơn (airmass X lớn hơn), tích luỹ nhiều nhiễu loạn hơn trên đường truyền",
-      "Vì kính thiên văn không thể lấy nét đúng gần chân trời"
-      ],
-      correct: 2,
+      opts: ["Vì các ngôi sao gần chân trời vốn dĩ mờ hơn về bản chất vật lý", "Vì ánh sáng phải xuyên qua lượng khí quyển nhiều hơn (airmass X lớn hơn), tích luỹ nhiều nhiễu loạn hơn trên đường truyền", "Vì Trái Đất quay nhanh hơn gần chân trời", "Vì kính thiên văn không thể lấy nét đúng gần chân trời"],
+      correct: 1,
       explain: "Airmass tăng (X=sec z) có nghĩa đường truyền ánh sáng dài hơn qua khí quyển nhiễu loạn — tích luỹ nhiều biến dạng mặt sóng hơn, vừa làm tăng seeing (ảnh mờ hơn) vừa làm tăng tiêu tán (ảnh tối hơn).",
       src: "Module 01 (Seeing, Airmass).",
     },
     {
       id: "DOA-31", topic: "Khí quyển & tiêu tán", level: 3, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Tham số Fried r0 trong lý thuyết seeing khí quyển đại diện cho điều gì?",
-      opts: [
-      "Kích thước đặc trưng (đường kính) của một 'ô' khí quyển trong đó mặt sóng ánh sáng còn tương đối mạch lạc (coherent), gần như không méo",
-      "Đường kính của chính kính thiên văn",
-      "Khoảng cách từ kính thiên văn tới lớp khí quyển gây nhiễu loạn",
-      "Tốc độ gió trung bình trên đỉnh núi đặt kính thiên văn"
-      ],
+      opts: ["Kích thước đặc trưng (đường kính) của một 'ô' khí quyển trong đó mặt sóng ánh sáng còn tương đối mạch lạc (coherent), gần như không méo", "Đường kính của chính kính thiên văn", "Khoảng cách từ kính thiên văn tới lớp khí quyển gây nhiễu loạn", "Tốc độ gió trung bình trên đỉnh núi đặt kính thiên văn"],
       correct: 0,
       explain: "r0 càng lớn nghĩa là khí quyển càng 'yên tĩnh' (ít nhiễu loạn) — một kính thiên văn có D≤r0 về cơ bản vẫn đạt gần giới hạn nhiễu xạ lý thuyết của nó mà không cần AO; kính có D>r0 (hầu hết kính lớn hiện đại) bị giới hạn bởi khí quyển trừ khi dùng AO.",
       src: "Module 01 (Tham số Fried r0).",
@@ -418,12 +263,7 @@ const BANK_DATA = {
     {
       id: "DOA-32", topic: "Khí quyển & tiêu tán", level: 3, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Thời gian kết hợp khí quyển (coherence time, τ0) cho biết điều gì, và tại sao nó quan trọng với thiết kế hệ AO?",
-      opts: [
-      "Thời gian cần để ánh sáng từ một ngôi sao đi tới Trái Đất",
-      "Thời gian phơi sáng tối ưu cho một bức ảnh thiên văn bất kỳ",
-      "Tuổi thọ trung bình của một gương biến dạng AO",
-      "Khoảng thời gian mà hình thái nhiễu loạn khí quyển còn gần như không đổi — hệ AO phải đo và sửa mặt sóng nhanh hơn τ0 để theo kịp khí quyển đang biến đổi"
-      ],
+      opts: ["Thời gian cần để ánh sáng từ một ngôi sao đi tới Trái Đất", "Thời gian phơi sáng tối ưu cho một bức ảnh thiên văn bất kỳ", "Tuổi thọ trung bình của một gương biến dạng AO", "Khoảng thời gian mà hình thái nhiễu loạn khí quyển còn gần như không đổi — hệ AO phải đo và sửa mặt sóng nhanh hơn τ0 để theo kịp khí quyển đang biến đổi"],
       correct: 3,
       explain: "τ0 thường chỉ cỡ vài đến vài chục mili-giây — đây là lý do hệ AO cần vòng lặp đo-sửa với tần số hàng trăm tới hàng nghìn Hz, một thách thức kỹ thuật lớn (cảm biến, máy tính, gương biến dạng đều phải đủ nhanh).",
       src: "Module 01 (Thời gian kết hợp khí quyển).",
@@ -431,12 +271,7 @@ const BANK_DATA = {
     {
       id: "DOA-33", topic: "Khí quyển & tiêu tán", level: 2, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Một sao có xích vĩ δ=0° (nằm trên xích đạo trời) được quan sát từ Hà Nội (vĩ độ φ=21°N). Độ cao của sao khi nó qua kinh tuyến trời (culmination) là bao nhiêu?",
-      opts: [
-      "21°",
-      "69°",
-      "90°",
-      "42°"
-      ],
+      opts: ["21°", "69°", "90°", "42°"],
       correct: 1,
       explain: "a_max=90°−|φ−δ|=90°−|21−0|=69°. Quy tắc chung: một sao trên xích đạo trời luôn đạt độ cao culmination bằng (90°−vĩ độ nơi quan sát).",
       src: "Module 01 (Culmination); đã kiểm chứng trong verify_detectors_optics_bank.py.",
@@ -444,38 +279,23 @@ const BANK_DATA = {
     {
       id: "DOA-34", topic: "Trắc quang", level: 1, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Hai sao có chênh lệch cấp sao Δm=5 (vd sao A sáng hơn sao B 5 cấp). Theo phương trình Pogson, tỉ số độ sáng (flux) giữa chúng là:",
-      opts: [
-      "5 lần",
-      "10 lần",
-      "2.5 lần",
-      "100 lần"
-      ],
-      correct: 3,
+      opts: ["100 lần", "5 lần", "10 lần", "2.5 lần"],
+      correct: 0,
       explain: "Theo định nghĩa của thang cấp sao: chênh lệch đúng 5 cấp luôn tương ứng tỉ lệ flux đúng 100 lần — đây là cách thang cấp sao hiện đại được chuẩn hoá (định nghĩa, không phải suy ra).",
       src: "Module 05 (phương trình Pogson); đã kiểm chứng trong verify_detectors_optics_bank.py.",
     },
     {
       id: "DOA-35", topic: "Trắc quang", level: 2, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Chênh lệch chính xác 1 cấp sao (Δm=1) tương ứng với tỉ số flux xấp xỉ bao nhiêu? (hệ số Pogson nổi tiếng)",
-      opts: [
-      "≈2.512 lần",
-      "Đúng 2.5 lần",
-      "Đúng 10 lần",
-      "≈1.26 lần"
-      ],
-      correct: 0,
+      opts: ["Đúng 2.5 lần", "Đúng 10 lần", "≈1.26 lần", "≈2.512 lần"],
+      correct: 3,
       explain: "2.512=10^(1/2.5) — đây là hằng số Pogson nổi tiếng (thường bị nhầm làm tròn thành 2.5, một sai số nhỏ nhưng đáng chú ý: 2.512^5=100.0 chính xác, còn 2.5^5=97.66, không đúng 100).",
       src: "Module 05; đã kiểm chứng trong verify_detectors_optics_bank.py.",
     },
     {
       id: "DOA-36", topic: "Trắc quang", level: 2, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Một sao có cấp sao biểu kiến m=10 và cấp sao tuyệt đối M=0. Dùng công thức mô đun khoảng cách m−M=5log₁₀(d/10pc), khoảng cách d là:",
-      opts: [
-      "100 pc",
-      "10 pc",
-      "1000 pc",
-      "10.000 pc"
-      ],
+      opts: ["100 pc", "10 pc", "1000 pc", "10.000 pc"],
       correct: 2,
       explain: "m−M=10 ⟹ log₁₀(d/10)=2 ⟹ d/10=100 ⟹ d=1000 pc. Mẹo nhớ nhanh: mỗi 5 đơn vị tăng của (m−M) tương ứng khoảng cách tăng gấp 10 lần.",
       src: "Module 05 (mô đun khoảng cách); đã kiểm chứng trong verify_detectors_optics_bank.py.",
@@ -483,25 +303,15 @@ const BANK_DATA = {
     {
       id: "DOA-37", topic: "Trắc quang", level: 2, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Chỉ số màu B−V ÂM (vd B−V=−0.2) cho biết ngôi sao đó có xu hướng:",
-      opts: [
-      "Lạnh hơn, có màu đỏ",
-      "Nóng hơn, có màu xanh lam (sáng hơn ở dải B so với dải V)",
-      "Không có thông tin gì về nhiệt độ",
-      "Luôn là một sao biến quang"
-      ],
-      correct: 1,
+      opts: ["Nóng hơn, có màu xanh lam (sáng hơn ở dải B so với dải V)", "Lạnh hơn, có màu đỏ", "Không có thông tin gì về nhiệt độ", "Luôn là một sao biến quang"],
+      correct: 0,
       explain: "B−V âm nghĩa là cấp sao ở dải B nhỏ hơn (tức sáng hơn) so với dải V — ngôi sao phát xạ mạnh hơn ở bước sóng ngắn (xanh lam), đặc trưng của sao nóng (lớp phổ O, B).",
       src: "Module 05 (chỉ số màu B−V).",
     },
     {
       id: "DOA-38", topic: "Trắc quang", level: 2, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Một phép đo trắc quang thu được N=10.000 photon (chỉ tính nhiễu photon/shot-noise, bỏ qua các nguồn nhiễu khác). Tỉ số tín hiệu trên nhiễu S/N xấp xỉ bao nhiêu?",
-      opts: [
-      "10.000",
-      "1",
-      "√10.000.000",
-      "100"
-      ],
+      opts: ["10.000", "1", "√10.000.000", "100"],
       correct: 3,
       explain: "S/N=N/√N=√N=√10.000=100. Đây là lý do muốn tăng gấp đôi S/N, cần thu gấp bốn lần số photon (tức phơi sáng lâu gấp 4 lần, ở cùng điều kiện) — quy luật 'lợi ích giảm dần' nổi tiếng của trắc quang photon-limited.",
       src: "Module 05 (shot noise, S/N=√N).",
@@ -509,29 +319,19 @@ const BANK_DATA = {
     {
       id: "DOA-39", topic: "Trắc quang", level: 1, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Theo định nghĩa chuẩn cho các sao (không áp dụng cho vật thể Hệ Mặt Trời), cấp sao tuyệt đối M được định nghĩa là cấp sao biểu kiến mà ngôi sao đó sẽ có nếu đặt ở khoảng cách:",
-      opts: [
-      "Đúng 10 pc",
-      "Đúng 1 AU",
-      "Đúng 1 pc",
-      "Đúng 1 ly"
-      ],
-      correct: 0,
+      opts: ["Đúng 1 AU", "Đúng 1 pc", "Đúng 1 ly", "Đúng 10 pc"],
+      correct: 3,
       explain: "Đây là định nghĩa chuẩn của cấp sao tuyệt đối trong thiên văn SAO — khác với định nghĩa 'cấp sao tuyệt đối H' dùng cho vật thể Hệ Mặt Trời (ở khoảng cách 1 AU từ cả Mặt Trời và người quan sát) — xem bài tự luận về nghịch lý cấp sao của Sao Mộc.",
       src: "Module 05 (mô đun khoảng cách, định nghĩa M).",
     },
     {
       id: "DOA-40", topic: "Trắc quang", level: 2, origin: "bo_sung", mon: "Kitchin & Bradt: Detectors, Optics, Atmosphere, Photometry",
       q: "Công thức S(ν)=S₀(ν)×10^(−0.4m) dùng để chuyển đổi điều gì?",
-      opts: [
-      "Từ mật độ thông lượng sang khoảng cách",
-      "Từ chỉ số màu sang nhiệt độ sao",
-      "Từ cấp sao m sang mật độ thông lượng vật lý (đơn vị SI, vd W/m²/Hz)",
-      "Từ airmass sang hệ số tiêu tán"
-      ],
-      correct: 2,
+      opts: ["Từ cấp sao m sang mật độ thông lượng vật lý (đơn vị SI, vd W/m²/Hz)", "Từ mật độ thông lượng sang khoảng cách", "Từ chỉ số màu sang nhiệt độ sao", "Từ airmass sang hệ số tiêu tán"],
+      correct: 0,
       explain: "S₀(ν) là mật độ thông lượng chuẩn ứng với m=0 (điểm 'không' của thang cấp sao, khác nhau giữa các hệ trắc quang/filter) — công thức này là cầu nối giữa thang cấp sao (logarit, lịch sử) và các đơn vị vật lý SI thường dùng trong tính toán.",
       src: "Module 05 (cấp sao → mật độ thông lượng SI).",
-    }
+    },
   ],
   essay: [
     {

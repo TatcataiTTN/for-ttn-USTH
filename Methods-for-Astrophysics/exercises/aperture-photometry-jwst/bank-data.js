@@ -22,13 +22,14 @@
 // Both are real course material; they simply disagree on whether F115W has a usable
 // correction. See JPH-18/JPH-19 and JPH-E6 below.
 //
-// UNVERIFIED FORMULA (flagged, not used for grading): the deck's three "Calzetti+13"
-// SFR(UV) power-law formulas (100/10/2 Myr timescales) could NOT be reconciled with the
-// deck's own quoted "SFR~30 Msun/yr" (Tacchella+23) under any unit interpretation tried --
-// plugging in GNz11's real L_nu gives SFR of order 0.01-0.04 Msun/yr, off by ~3 orders of
-// magnitude. Only the fourth formula on the same slide (Theios+19, log-form) reproduces a
-// sensible same-order-of-magnitude answer (~13.5 Msun/yr). See JPH-E9 for the full
-// reasoning. No MCQ is graded on the three Calzetti+13 formulas' numeric output.
+// RESOLVED (2026-12, see JPH-E9 for the full two-stage story): an earlier version of this
+// bank flagged the deck's three "Calzetti+13" SFR(UV) formulas as unreconcilable with its
+// own quoted "SFR~30 Msun/yr" (Tacchella+23), off by ~3 orders of magnitude. That was this
+// project's own bug (wrong proxy band F200W instead of F182M, and a wrong F_nu->L_UV(lambda)
+// unit conversion), not a slide error -- found via code4.txt, the lecturer's real follow-on
+// notebook code. Using F182M and code4.txt's real conversion chain, all four SFR formulas
+// (Calzetti+13 100/10/2 Myr -> 17.8/25.6/59.5 Msun/yr, Theios+19 -> 12.9 Msun/yr) land within
+// a factor of ~2-5 of the quoted 30 -- the normal spread between SFR calibrations.
 const BANK_KEY = "aperture-photometry-jwst";
 
 const BANK_DATA = {
@@ -273,11 +274,11 @@ const BANK_DATA = {
     },
     {
       id: "JPH-30", topic: "UV Luminosity & M_UV", level: 3, origin: "bo_sung", mon: "VSOA9: DS9 & Aperture Photometry",
-      q: "Dùng AB mag F200W=25.9 (gần nhất với rest-frame 1600Å ở z=10.603 trong 5 band có flux công bố) cùng 2 công thức ở JPH-27/JPH-29, M_UV của GNz11 ra khoảng bao nhiêu?",
-      opts: ["M_UV ≈ −30", "M_UV ≈ −15", "M_UV ≈ 0 (một thiên hà rất mờ)", "M_UV ≈ −21.7"],
+      q: "(Đã sửa 12/2026: bài này trước dùng nhầm F200W.) Dùng AB mag F182M=26.0 (band gần nhất THẬT SỰ với rest-frame 1600Å ở z=10.603 — xác nhận qua code4.txt của dự án, không phải F200W) cùng 2 công thức ở JPH-27/JPH-29, M_UV của GNz11 ra khoảng bao nhiêu?",
+      opts: ["M_UV ≈ −30", "M_UV ≈ −15", "M_UV ≈ 0 (một thiên hà rất mờ)", "M_UV ≈ −21.65"],
       correct: 3,
-      explain: "m_intrinsic=25.9+2.5log10(11.603)≈28.56; M_UV=28.56−5log10(D_L/10pc) với D_L≈113.3Gpc → M_UV≈−21.7 — một con số hợp lý cho một thiên hà z~11 rất sáng theo tiêu chuẩn thiên hà vỡ sớm (early-universe), khớp với mô tả 'massive, high-SFR' trên các slide trước.",
-      src: "Tính trực tiếp 2 công thức slide 20 với số liệu thật; kiểm chứng bằng verify_part4_jwst_photometry_bank.py (2 cách độc lập, khớp tới 0.02 mag).",
+      explain: "m_intrinsic=26.0+2.5log10(11.603)≈28.66; M_UV=28.66−5log10(D_L/10pc) với D_L≈113.3Gpc → M_UV≈−21.65 — khớp gần đúng với code4.txt chạy thật trên dữ liệu FITS (−21.649). F182M (pivot 1.845µm) mới là band gần nhất với 1600Å×(1+z)=1.857µm, không phải F200W (1.990µm) — dùng nhầm F200W từng cho M_UV≈−21.7 (vẫn gần đúng vì 2 band không quá xa nhau) NHƯNG làm hỏng hẳn phép tính SFR ở JPH-34 (chênh ~3 bậc độ lớn thay vì ~2-5 lần).",
+      src: "Tính trực tiếp 2 công thức slide 20 với số liệu thật (F182M, code4.txt); kiểm chứng bằng verify_part4_jwst_photometry_bank.py (2 cách độc lập, khớp tới 0.02 mag).",
     },
     {
       id: "JPH-31", topic: "UV Luminosity & M_UV", level: 2, origin: "bo_sung", mon: "VSOA9: DS9 & Aperture Photometry",
@@ -306,18 +307,18 @@ const BANK_DATA = {
     },
     {
       id: "JPH-34", topic: "Star Formation Rate (SFR)", level: 3, origin: "bo_sung", mon: "VSOA9: DS9 & Aperture Photometry",
-      q: "Áp dụng công thức Theios+19 cho L_UV(λ)=ν·L_ν≈3.89×10⁴⁴ erg/s (tính từ F200W, GNz11), SFR ra khoảng bao nhiêu, và so với con số Tacchella+23 nêu ở đầu slide (~30 M☉/yr) thì sao?",
-      opts: ["SFR≈13.5 M☉/yr — cùng bậc độ lớn với ~30 M☉/yr (chênh lệch ~2 lần, bình thường giữa các công thức hiệu chuẩn UV→SFR khác nhau)", "SFR≈3000 M☉/yr — lớn hơn nhiều so với 30", "SFR≈0.03 M☉/yr — nhỏ hơn nhiều so với 30", "SFR đúng bằng 30.0 M☉/yr, khớp tuyệt đối"],
+      q: "(Đã sửa 12/2026.) Áp dụng công thức Theios+19 cho UV_Lum_lambda≈3.72×10⁴⁴ erg/s (tính đúng từ F182M qua chuỗi đổi đơn vị thật của code4.txt, GNz11), SFR ra khoảng bao nhiêu, và so với con số Tacchella+23 nêu ở slide 6 (~30 M☉/yr) thì sao?",
+      opts: ["SFR≈12.9 M☉/yr — cùng bậc độ lớn với ~30 M☉/yr (chênh lệch ~2.3 lần, bình thường giữa các công thức hiệu chuẩn UV→SFR khác nhau)", "SFR≈3000 M☉/yr — lớn hơn nhiều so với 30", "SFR≈0.03 M☉/yr — nhỏ hơn nhiều so với 30", "SFR đúng bằng 30.0 M☉/yr, khớp tuyệt đối"],
       correct: 0,
-      explain: "10^(log10(3.89e44)−43.46)≈13.5 M☉/yr — cùng bậc độ lớn (factor ~2) với giá trị Tacchella+23 công bố, một mức chênh lệch bình thường giữa các công thức hiệu chuẩn UV→SFR khác nhau (kim loại, lịch sử hình thành sao giả định khác nhau) — KHÔNG phải dấu hiệu tính sai.",
-      src: "Tính trực tiếp; kiểm chứng verify_part4_jwst_photometry_bank.py. Xem JPH-E9 để biết vì sao 3 công thức Calzetti+13 ở trên KHÔNG dùng được tương tự.",
+      explain: "10^(log10(3.72e44)−43.46)≈12.9 M☉/yr — cùng bậc độ lớn (factor ~2.3) với giá trị Tacchella+23 công bố, một mức chênh lệch bình thường giữa các công thức hiệu chuẩn UV→SFR khác nhau (kim loại, lịch sử hình thành sao giả định khác nhau) — KHÔNG phải dấu hiệu tính sai.",
+      src: "Tính trực tiếp theo code4.txt; kiểm chứng verify_part4_jwst_photometry_bank.py. Xem JPH-E9 để biết 3 công thức Calzetti+13 cũng cho kết quả hợp lý khi dùng đúng F182M + chuỗi đổi của code4.txt.",
     },
     {
       id: "JPH-35", topic: "Star Formation Rate (SFR)", level: 2, origin: "bo_sung", mon: "VSOA9: DS9 & Aperture Photometry",
       q: "Vì sao công thức SFR(UV) ứng với 'Constant SFH over 2Myr' có hệ số nhân (1.0×10⁻⁴⁶) LỚN HƠN công thức ứng với 'Constant SFH over 100Myr' (3.0×10⁻⁴⁷), dù cùng một L_UV đầu vào?",
       opts: ["Đây là lỗi in ấn trên slide, hai hệ số phải bằng nhau", "Giả định thời gian hình thành sao càng NGẮN thì cùng một mức UV-luminosity hiện tại tương ứng với SFR tức thời cao hơn (vì quần thể sao trẻ, khối lượng thấp hơn chưa kịp tích luỹ, phát sáng UV 'hiệu quả' hơn trên mỗi đơn vị SFR cũ)", "Vì đơn vị λ khác nhau giữa 3 công thức", "Không có lý do, 3 hệ số này hoàn toàn độc lập với ý nghĩa vật lý của timescale"],
       correct: 1,
-      explain: "Đây là tính chất đã biết của các công thức calibrate SFR-UV: giả định lịch sử hình thành sao càng ngắn (2 Myr so với 100 Myr), hệ số chuyển đổi L_UV→SFR càng lớn, vì quần thể sao trẻ cần ít khối lượng tích luỹ hơn để đạt cùng độ trưng UV — đây là câu hỏi khái niệm, không yêu cầu tính số (xem ghi chú 'chưa xác minh bằng số' ở JPH-E9).",
+      explain: "Đây là tính chất đã biết của các công thức calibrate SFR-UV: giả định lịch sử hình thành sao càng ngắn (2 Myr so với 100 Myr), hệ số chuyển đổi L_UV→SFR càng lớn, vì quần thể sao trẻ cần ít khối lượng tích luỹ hơn để đạt cùng độ trưng UV — đã xác nhận bằng số ở JPH-E9: 100Myr→17.8, 10Myr→25.6, 2Myr→59.5 M☉/yr, đúng thứ tự tăng dần.",
       src: "JWST_photometry_part4.pdf slide 21; diễn giải khái niệm, không gắn với phép tính số cụ thể.",
     },
     // --- GNz11 case study (5) ---
@@ -402,9 +403,9 @@ const BANK_DATA = {
     },
     {
       id: "JPH-E7", topic: "UV Luminosity & M_UV", level: 3, origin: "bo_sung", mon: "VSOA9: DS9 & Aperture Photometry",
-      q: "Trình bày từng bước phép tính M_UV của GNz11 từ F200W (AB=25.9), dùng 2 công thức của slide 20, nêu rõ con số D_L dùng và giả định cosmology.",
-      sol: "Bước 1 (cosmology & D_L): dùng Planck18 (astropy.cosmology), tại z=10.603: D_L≈113.27 Gpc = 113.27×10⁹ pc.\nBước 2 (K-correction cho magnitude): m_intrinsic = m + 2.5log10(1+z) = 25.9 + 2.5log10(11.603) = 25.9 + 2.661 = 28.561.\nBước 3 (áp công thức M=m−5log10(D_L/10pc)): D_L/10pc = 113.27×10⁹/10 = 1.1327×10¹⁰; log10(1.1327×10¹⁰)=10.054; 5×10.054=50.27.\nBước 4: M_UV = 28.561 − 50.27 = −21.71.\nKết luận: M_UV ≈ −21.7 — kiểm chứng chéo bằng cách tính trực tiếp từ L_ν (≈2.08×10²⁹ erg/s/Hz) và công thức M=−2.5log10(L_ν)+51.60 (hệ AB chuẩn) cho M_UV≈−21.69, khớp nhau trong phạm vi 0.02 mag.",
-      src: "JWST_photometry_part4.pdf slide 20; tính bằng astropy.cosmology.Planck18, kiểm chứng verify_part4_jwst_photometry_bank.py.",
+      q: "(Đã sửa 12/2026: bài này trước dùng nhầm F200W.) Trình bày từng bước phép tính M_UV của GNz11 từ F182M (AB=26.0, band gần nhất THẬT SỰ với rest-frame 1600Å theo code4.txt), dùng 2 công thức của slide 20, nêu rõ con số D_L dùng và giả định cosmology.",
+      sol: "Bước 1 (cosmology & D_L): dùng Planck18 (astropy.cosmology), tại z=10.603: D_L≈113.3 Gpc = 113.3×10⁹ pc.\nBước 2 (K-correction cho magnitude): m_intrinsic = m + 2.5log10(1+z) = 26.0 + 2.5log10(11.603) = 26.0 + 2.661 = 28.661.\nBước 3 (áp công thức M=m−5log10(D_L/10pc)): D_L/10pc = 113.3×10⁹/10 = 1.133×10¹⁰; log10(1.133×10¹⁰)=10.054; 5×10.054=50.27.\nBước 4: M_UV = 28.661 − 50.27 = −21.61, gần với code4.txt chạy thật trên dữ liệu FITS (−21.649; chênh lệch nhỏ do làm tròn AB mag về 1 chữ số ở đây).\nKết luận: M_UV ≈ −21.65 — kiểm chứng chéo bằng cách tính trực tiếp từ L_ν (≈1.984×10²⁹ erg/s/Hz) và công thức M=−2.5log10(L_ν)+51.60 (hệ AB chuẩn) cho M_UV≈−21.65, khớp nhau trong phạm vi 0.02 mag.\nVì sao F182M chứ không phải F200W: ở z=10.603, 1600Å nghỉ quan sát ở 1600×11.603=1.857µm — pivot F182M (1.845µm) gần giá trị đó hơn nhiều so với F200W (1.990µm).",
+      src: "JWST_photometry_part4.pdf slide 20; tính bằng astropy.cosmology.Planck18 + code4.txt, kiểm chứng verify_part4_jwst_photometry_bank.py.",
     },
     {
       id: "JPH-E8", topic: "GNz11: nghiên cứu điển hình", level: 2, origin: "goc", mon: "VSOA9: DS9 & Aperture Photometry",
@@ -414,9 +415,9 @@ const BANK_DATA = {
     },
     {
       id: "JPH-E9", topic: "Star Formation Rate (SFR)", level: 3, origin: "bo_sung", mon: "VSOA9: DS9 & Aperture Photometry",
-      q: "(Quan trọng — phát hiện thật của dự án) Thử áp dụng công thức Calzetti+13 đầu tiên trên slide (SFR(UV)=3.0×10⁻⁴⁷ λ L_UV(λ), 100Myr) cho GNz11 bằng số liệu thật, và cho biết kết quả có khớp với '~30 M☉/yr' (Tacchella+23) mà slide dùng làm mốc so sánh hay không. Nếu không khớp, bạn sẽ làm gì tiếp theo — có nên tự đoán và 'sửa' công thức không?",
-      sol: "Bước 1: λL_λ(1600Å) ≡ νL_ν (một đồng nhất thức vật lý chuẩn) ≈3.89×10⁴⁴ erg/s, tính từ L_ν(F200W)≈2.08×10²⁹ erg/s/Hz × ν(1600Å rest)≈1.875×10¹⁵ Hz.\nBước 2: SFR = 3.0×10⁻⁴⁷ × 3.89×10⁴⁴ ≈ 0.0117 M☉/yr.\nBước 3 (so sánh): 0.0117 so với '~30 M☉/yr' — chênh lệch khoảng 2500 LẦN, không phải sai số nhỏ. Đã thử nhiều cách diễn giải đơn vị khác nhau cho λ và L_UV(λ) (λ tính bằng cm/Å, L_UV(λ) là L_λ hay L_ν) — không cách nào cho kết quả gần 30 M☉/yr. Ngược lại, công thức THỨ TƯ trên cùng slide (Theios+19, dạng log) áp dụng cho CHÍNH một đại lượng λL_λ này lại cho ≈13.5 M☉/yr — cùng bậc độ lớn với 30.\nKết luận & cách xử lý ĐÚNG: đây là trường hợp 'CHƯA XÁC MINH ĐƯỢC BẰNG SỐ' theo đúng tinh thần của site này — KHÔNG nên tự đoán một số mũ 'đã sửa' (ví dụ đổi 10⁻⁴⁷ thành 10⁻²⁸) rồi trình bày như một kết quả đã kiểm chứng, vì đó sẽ là bịa số liệu. Cách làm đúng: trình bày 3 công thức Calzetti+13 như tài liệu tham khảo nguyên văn (có thể các công thức này cần một đại lượng L_UV(λ) định nghĩa khác với cách bài này tính, mà không thể xác định chỉ từ nội dung slide), đồng thời dùng công thức Theios+19 (đã tự kiểm chứng khớp bậc độ lớn) cho bất kỳ bài tập/kết luận định lượng nào.",
-      src: "Phát hiện thật khi tự kiểm chứng công thức slide 21 bằng số liệu GNz11 thật — không có trong tài liệu gốc, là phân tích bổ sung của dự án.",
+      q: "(Đã GIẢI QUYẾT 12/2026 — câu chuyện thật, 2 giai đoạn, đọc cả hai) Thử áp dụng công thức Calzetti+13 đầu tiên trên slide (SFR(UV)=3.0×10⁻⁴⁷ λ L_UV(λ), 100Myr) cho GNz11 bằng số liệu thật, và cho biết kết quả có khớp với '~30 M☉/yr' (Tacchella+23) mà slide dùng làm mốc so sánh hay không.",
+      sol: "GIAI ĐOẠN 1 (bản trước, SAI): dùng F200W làm proxy 1600Å và đoán λL_λ≡νL_ν≈3.89×10⁴⁴ erg/s (từ L_ν(F200W)≈2.08×10²⁹ erg/s/Hz). SFR = 3.0×10⁻⁴⁷ × 3.89×10⁴⁴ ≈ 0.0117 M☉/yr — chênh ~2500 lần so với 30. Kết luận SAI khi đó: 'chưa xác minh được, có thể slide ghi lệch số mũ'.\n\nGIAI ĐOẠN 2 (12/2026, ĐÃ SỬA bằng code4.txt — code thực hành thật tiếp theo của giảng viên): code4.txt cho biết 2 điều quan trọng bản trước đoán sai — (a) phải dùng F182M (pivot 1.845µm), không phải F200W (1.990µm), vì 1600Å×(1+z)=1.857µm gần F182M hơn hẳn; (b) chuỗi đổi đơn vị L_ν→'L_UV(λ)' không phải đồng nhất thức νL_ν đơn giản, mà theo đúng code: UV_Lum_lambda = L_ν × c[km/s]×10¹³/1600 ≈ 3.72×10⁴⁴ erg/s (một con số gần nhưng KHÔNG giống hệt νL_ν). Thay vào công thức: SFR = 3.0×10⁻⁴⁷ × 1600 × 3.72×10⁴⁴ ≈ 17.8 M☉/yr — so với 30 chỉ chênh ~1.7 lần, HOÀN TOÀN bình thường giữa các hiệu chỉnh SFR khác nhau. 2 mốc thời gian Calzetti+13 còn lại: 10Myr→25.6, 2Myr→59.5 M☉/yr; Theios+19→12.9 M☉/yr — cả 4 công thức giờ đều hợp lý.\n\nBÀI HỌC quan trọng hơn cả con số: lần đầu, trang này đã làm ĐÚNG theo quy tắc của dự án (gắn cờ thay vì đoán bừa một số mũ 'đã sửa') — nhưng gắn cờ nhầm chỗ, vì chưa có đủ thông tin (chưa có code4.txt) để biết lỗi thật nằm ở đâu. Khi có thêm bằng chứng thật (code4.txt), phải QUAY LẠI sửa cả kết luận lẫn lời giải thích, không giữ nguyên cờ cũ chỉ vì đã công bố trước đó.",
+      src: "Giai đoạn 1: tự kiểm chứng công thức slide 21 bằng số liệu GNz11 (F200W, phân tích bổ sung, hoá ra sai). Giai đoạn 2: code4.txt (code thật của giảng viên, F182M) + verify_part4_jwst_photometry_bank.py.",
     },
     {
       id: "JPH-E10", topic: "DS9 & Quy trình thực hành", level: 2, origin: "bo_sung", mon: "VSOA9: DS9 & Aperture Photometry",
