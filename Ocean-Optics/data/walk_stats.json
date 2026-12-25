@@ -1,0 +1,63 @@
+{
+ "lectures": {
+  "rs1": {
+   "slides": 10,
+   "exercises": 13,
+   "equations": 6,
+   "eq_blocks": 6,
+   "checked": 8
+  },
+  "rs2": {
+   "slides": 8,
+   "exercises": 13,
+   "equations": 2,
+   "eq_blocks": 2,
+   "checked": 6
+  },
+  "rs3": {
+   "slides": 14,
+   "exercises": 14,
+   "equations": 3,
+   "eq_blocks": 3,
+   "checked": 4
+  },
+  "rs4": {
+   "slides": 18,
+   "exercises": 16,
+   "equations": 4,
+   "eq_blocks": 4,
+   "checked": 7
+  },
+  "lt1": {
+   "slides": 15,
+   "exercises": 17,
+   "equations": 7,
+   "eq_blocks": 7,
+   "checked": 10
+  },
+  "lt2": {
+   "slides": 9,
+   "exercises": 11,
+   "equations": 5,
+   "eq_blocks": 5,
+   "checked": 7
+  },
+  "bo1": {
+   "slides": 13,
+   "exercises": 14,
+   "equations": 4,
+   "eq_blocks": 4,
+   "checked": 5
+  },
+  "bo2": {
+   "slides": 5,
+   "exercises": 10,
+   "equations": 2,
+   "eq_blocks": 2,
+   "checked": 5
+  }
+ },
+ "exercises": 108,
+ "checked": 52,
+ "public": true
+}

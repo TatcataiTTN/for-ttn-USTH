@@ -58,7 +58,7 @@ SRCLAB = {'p0': 'Course synthesis', 'mg': 'Textbook (oceanopticsbook.info)',
 LABELS = {'p0': 'Start here', 'rs1': 'Module RS1', 'rs2': 'Module RS2', 'rs3': 'Module RS3', 'rs4': 'Module RS4', 'ma': 'Module A', 'mb': 'Module B', 'mc': 'Module C', 'md': 'Module D', 'me': 'Module E', 'mf': 'Module F',
           'lt1': 'Module L1', 'lt2': 'Module L2', 'mg': 'Module G', 'bo1': 'Module BO1', 'bo2': 'Module BO2', 'vf': 'Module V', 'mh': 'Module H'}
 NAV = ([('Home', '{r}index.html'), ('Start here', '{r}lessons/start-here/index.html')] + ([] if PUBLIC else [('Practical 1', '{r}practical1.html')]) +
-       [('Calculators', '{r}calculators.html'), ('Mock exams', '{r}exam.html'), ('Formulas', '{r}reference.html'), ('Lecture slides', '{r}lecture-slides.html'), ('Sources & limits', '{r}resources.html')])
+       [('Calculators', '{r}calculators.html'), ('Mock exams', '{r}exam.html'), ('Formulas', '{r}reference.html'), ('Lectures', '{r}lecture-slides.html'), ('Sources & limits', '{r}resources.html')])
 FOOT = ('<p><b>Sources:</b> course material of the USTH Ocean Optics course (lectures <i>Introduction to remote sensing</i> and <i>Marine Optics</i> by Hubert Loisel; slides <i>Link between IOPs and AOPs</i> and <i>Bio-optical models</i>; '
         'film <i>The Science of Ocean Colour</i> by Roland Doerffer); the <a href="https://oceanopticsbook.info/">Ocean Optics Web Book</a> (CC BY 2.0); home-made checks in Python. '
         'Slide and page numbers are cited next to each statement. Calculated numbers are recomputed in Python by two independent methods (<code>data/verified.json</code>, <code>data/verified_course2.json</code>). '
@@ -234,7 +234,11 @@ def lecture_strip(mid):
     if mid in L2.MODPAGES:
         cells = ''.join(f'<figure class="ph"><a href="../../assets/images/lecture2/{d}/full/p{p:02d}.jpg" target="_blank" rel="noopener"><img src="../../assets/images/lecture2/{d}/thumb/p{p:02d}.jpg" loading="lazy" alt="{esc(t)}"></a><figcaption><b>{L2.DECKS[d][1]} p.{p}</b> {esc(t)}</figcaption></figure>' for d, p, t in L2.MODPAGES[mid])
         src = '; '.join(sorted({L2.DECKS[d][0] for d, p, t in L2.MODPAGES[mid]}))
-        return (f'<h2 id="lecpages">Selected course slides for this module</h2><p style="font-size:.88rem;color:var(--muted)">{len(L2.MODPAGES[mid])} selected pages of: {src}. Click a page to enlarge; '
+        import walk as _W
+        has = os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lectures', f'w_{mid}.py')) and any(c[0] == mid for c in _W.CATALOGUE)
+        wk = (f'<div class="callout good"><b class="t">Walk through every slide of this module</b>The lecturers’ slides one by one with what to say in English and Vietnamese, the slide’s equations and exercises with computed answers: '
+              f'<a class="btn" href="../../walk/{mid}.html">Open the lecture walkthrough</a></div>') if has else ''
+        return (wk + f'<h2 id="lecpages">Selected course slides for this module</h2><p style="font-size:.88rem;color:var(--muted)">{len(L2.MODPAGES[mid])} selected pages of: {src}. Click a page to enlarge; '
                 f'<a href="../../lecture-slides.html">browse all selected pages</a>. The figures belong to their authors.</p><div class="phgrid">{cells}</div>')
     pages = LP.MODPAGES.get(mid)
     if not pages: return ''

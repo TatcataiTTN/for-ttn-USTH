@@ -17,7 +17,11 @@ def _exists(p):
     try: urllib.request.urlopen(BASE + p, timeout=20).read(1); return True
     except Exception: return False
 PRACTICAL = _exists('practical1.html')
-PAGES = [f'lessons/{s}/index.html' for s in LESSONS] + ['reference.html', 'calculators.html'] + (['practical1.html'] if PRACTICAL else [])
+import json
+try: WALK = list(json.load(urllib.request.urlopen(BASE + 'data/walk_stats.json'))['lectures'])
+except Exception: WALK = []
+PAGES = ([f'lessons/{s}/index.html' for s in LESSONS] + ['reference.html', 'calculators.html'] + (['practical1.html'] if PRACTICAL else [])
+         + [f'walk/{w}.html' for w in WALK] + (['walk/formulas.html'] if WALK else []))
 for s in PAGES:
     d.get(BASE + s); time.sleep(3)
     names = d.execute_script("return [].map.call(document.querySelectorAll('.eqbig'),function(b){return b.dataset.eq})")

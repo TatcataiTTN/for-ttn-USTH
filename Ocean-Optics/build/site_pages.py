@@ -222,8 +222,9 @@ def lecture_gallery_page():
     cells2 = ''.join(f'<figure class="ph" data-g="{d}"><a href="assets/images/lecture2/{d}/full/p{p:02d}.jpg" target="_blank" rel="noopener"><img src="assets/images/lecture2/{d}/thumb/p{p:02d}.jpg" loading="lazy" alt="{esc(t)}"></a><figcaption><b>{L2.DECKS[d][1]} p.{p}</b> {esc(t)}</figcaption></figure>' for d, p, m, t in L2.P)
     chips = '<button class="btn" data-g="all">All</button> ' + ' '.join(f'<button class="btn alt" data-g="{k}">{t}</button>' for k, t, m in LP.GROUPS)
     cells = ''.join(f'<figure class="ph" data-g="{g}"><a href="assets/images/lecture/full/p{p:03d}.jpg" target="_blank" rel="noopener"><img src="assets/images/lecture/thumb/p{p:03d}.jpg" loading="lazy" alt="{esc(t)}"></a><figcaption><b>Slide {p}</b> {esc(t)}</figcaption></figure>' for p, g, t in LP.P)
-    body = f'''<p class="crumbs"><a href="index.html">Home</a> › Lecture slides</p><h1>Lecture slides ({len(LP.P) + len(L2.P)} selected pages)</h1>
+    import walk as WK
+    body = f'''<p class="crumbs"><a href="index.html">Home</a> › Lectures</p><h1>Lectures</h1>{WK.hub_html()}<h2 id="gallery">Gallery: selected pages ({len(LP.P) + len(L2.P)})</h2>
 <p class="lead">Selected pages of the course slides: “Marine Optics” (H. Loisel, LOG) grouped by topic, then “Introduction to remote sensing”, “Link between IOPs and AOPs” and “Bio-optical models”. Click a page to enlarge. Descriptions are ours; the original figures belong to their authors.</p>
 <div class="row">{chips} {chips2}</div><div class="phgrid" id="gal">{cells}{cells2}</div>
 <script>(function(){{var b=document.querySelectorAll('[data-g]');[].forEach.call(document.querySelectorAll('button[data-g]'),function(x){{x.onclick=function(){{var g=x.getAttribute('data-g');[].forEach.call(document.querySelectorAll('figure.ph'),function(f){{f.style.display=(g==='all'||f.getAttribute('data-g')===g)?'':'none'}})}}}})}})();</script>'''
-    write('lecture-slides.html', page('Lecture slides', body, 0, desc='Selected lecture slides', scripts=['theme.js']))
+    write('lecture-slides.html', page('Lectures', body, 0, desc='Lecture walkthrough and selected lecture slides', scripts=['theme.js'], extra_head='<link rel="stylesheet" href="_shared/walk.css">'))

@@ -26,6 +26,7 @@ if not PUBLIC:
     import practical as PR; n_pr = PR.build_practical(); print('practical deck slides', n_pr)
 else:
     print('public build: practical session pages are not generated')
+import walk as WK; WKS = WK.build(); print('walkthrough', WKS['lectures'], 'lectures', WKS['slides'], 'slides', WKS['exercises'], 'exercises', WKS['checked'], 'checked')
 SP.lecture_gallery_page(); SP.calculators_page(); SP.exam_page(all_items); SP.reference_page(); SP.resources_page(); SP.index_page(stats)
 json.dump(report, open(os.path.join(ROOT, 'data', 'build_report.json'), 'w'), ensure_ascii=False, indent=1)
 print('TOTAL slides', sum(s['slides'] for s in stats), 'mcq', sum(s['mcq'] for s in stats), 'essays', sum(s['ess'] for s in stats))
