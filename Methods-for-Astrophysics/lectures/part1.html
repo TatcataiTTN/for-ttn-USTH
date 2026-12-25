@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecture Walkthrough · Part 1 — Methods for Astrophysics</title>
+<link rel="stylesheet" href="../_shared/common.css">
+<link rel="stylesheet" href="../_shared/lectures.css">
+</head>
+<body class="lang-both">
+<div class="topbar">
+  <a class="brand" href="../index.html">🔭 Astro‑PTA</a>
+  <span class="crumbs"><a href="../index.html">Trang chủ</a> / <a href="index.html">Lectures</a> / Part 1</span>
+</div>
+<div class="wrap">
+  <h1><span class="l-en">Lecture Walkthrough — Part 1: Introduction, Atmosphere, Telescopes</span>
+      <span class="l-vi">Giảng bài theo slide gốc — Part 1: Nhập môn, Khí quyển, Kính thiên văn</span></h1>
+  <p class="lead">
+    <span class="l-en">All 65 slides of <code>ptanh_part1_introduction.pdf</code>, in order, with the original
+    slide image and an English + Vietnamese narration of what the lecturer would actually say while that slide
+    is on screen. Every single slide now has a "Why it matters" box connecting it forward/backward to its
+    neighbours — none left blank.</span>
+    <span class="l-vi">Toàn bộ 65 slide của <code>ptanh_part1_introduction.pdf</code>, theo đúng thứ tự, kèm ảnh
+    slide gốc và lời giảng song ngữ Anh–Việt mô phỏng những gì giảng viên sẽ nói khi slide đó đang chiếu. Mọi
+    slide đều đã có khung "Giá trị" nối nó với slide trước/sau — không còn slide nào bỏ trống.</span>
+  </p>
+
+  <div class="lang-switch">
+    <button data-lang="en">EN</button>
+    <button data-lang="both" class="active">EN+VI</button>
+    <button data-lang="vi">VI</button>
+    <button id="toggle-all-sol" type="button">Mở/đóng mọi lời giải · Toggle all solutions</button>
+  </div>
+
+  <div class="level-filter">
+    <span class="lf-label">Hiện theo mức:</span>
+    <button data-level="all" class="active">Tất cả</button>
+    <button data-level="core-plus">★★ trở lên (ẩn Bổ trợ)</button>
+    <button data-level="core-only">★★★ (chỉ Cốt lõi)</button>
+    <span class="lf-count"></span>
+  </div>
+
+  <div class="pending-note">
+    ⚠️ <b>Phạm vi:</b> Trang này KHÔNG dùng hạ tầng chấm điểm sympy (<code>chk</code>) hay bản in PDF "slide trái
+    / lời giảng phải" theo đúng chuẩn đầy đủ của <code>22-lecture-walkthrough-standard.md</code> — với một deck
+    65 slide duy nhất, hạ tầng đó không tương xứng. 8 bài tập định lượng bên dưới được giải tay TỪNG BƯỚC và đối
+    chiếu với <code>data/verify/verify_optics_formulas.py</code> thay vì <code>chk</code> tự động.
+  </div>
+
+  <nav class="toc card">
+    <b>Slide 1–65</b> — bấm số để nhảy nhanh / click a number to jump:
+    <div class="jumpgrid">
+      <a href="#s1">1</a> <a href="#s2">2</a> <a href="#s3">3</a> <a href="#s4">4</a> <a href="#s5">5</a> <a href="#s6">6</a> <a href="#s7">7</a> <a href="#s8">8</a> <a href="#s9">9</a> <a href="#s10">10</a> <a href="#s11">11</a> <a href="#s12">12</a> <a href="#s13">13</a> <a href="#s14">14</a> <a href="#s15">15</a> <a href="#s16">16</a> <a href="#s17">17</a> <a href="#s18">18</a> <a href="#s19">19</a> <a href="#s20">20</a> <a href="#s21">21</a> <a href="#s22">22</a> <a href="#s23">23</a> <a href="#s24">24</a> <a href="#s25">25</a> <a href="#s26">26</a> <a href="#s27">27</a> <a href="#s28">28</a> <a href="#s29">29</a> <a href="#s30">30</a> <a href="#s31">31</a> <a href="#s32">32</a> <a href="#s33">33</a> <a href="#s34">34</a> <a href="#s35">35</a> <a href="#s36">36</a> <a href="#s37">37</a> <a href="#s38">38</a> <a href="#s39">39</a> <a href="#s40">40</a> <a href="#s41">41</a> <a href="#s42">42</a> <a href="#s43">43</a> <a href="#s44">44</a> <a href="#s45">45</a> <a href="#s46">46</a> <a href="#s47">47</a> <a href="#s48">48</a> <a href="#s49">49</a> <a href="#s50">50</a> <a href="#s51">51</a> <a href="#s52">52</a> <a href="#s53">53</a> <a href="#s54">54</a> <a href="#s55">55</a> <a href="#s56">56</a> <a href="#s57">57</a> <a href="#s58">58</a> <a href="#s59">59</a> <a href="#s60">60</a> <a href="#s61">61</a> <a href="#s62">62</a> <a href="#s63">63</a> <a href="#s64">64</a> <a href="#s65">65</a>
+    </div>
+  </nav>
+
+  <h2>Slides</h2>
+  
+    <article class="slide-card lvl-context" id="s1">
+      <div class="slide-card-head">
+        <span class="slide-num">#1</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="1" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-01.webp" alt="Slide 1" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Title</span><span class="l-vi">Trang bìa</span></h3>
+          <p class="l-en">Methods for Astrophysics — taught by Pham Tuan Anh, Department of Astrophysics, VNSC/VAST (the Vietnam National Space Center, under the Vietnam Academy of Science and Technology).</p>
+          <p class="l-vi">Methods for Astrophysics — môn học do giảng viên Phạm Tuấn Anh phụ trách, Khoa Vật lý Thiên văn, VNSC/VAST (Trung tâm Vũ trụ Việt Nam, thuộc Viện Hàn lâm Khoa học và Công nghệ Việt Nam).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Knowing the institution matters for citation: VNSC/VAST is a real research center, not a generic classroom course, so the material leans toward techniques an observational astronomer actually uses, not just textbook theory.</span><span class="l-vi">Biết đúng đơn vị chủ quản có ích khi trích dẫn: VNSC/VAST là một trung tâm nghiên cứu thật, không phải một lớp học chung chung, nên tài liệu nghiêng về các kỹ thuật một nhà thiên văn quan sát thực sự dùng, không chỉ lý thuyết sách giáo khoa.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s2">
+      <div class="slide-card-head">
+        <span class="slide-num">#2</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="2" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-02.webp" alt="Slide 2" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Description</span><span class="l-vi">Mô tả môn học</span></h3>
+          <p class="l-en">This course focuses on observational techniques: telescopes, detectors, filters, and the Earth's atmosphere. You'll learn imaging (CCD data reduction, aperture photometry) and data analysis with fitting. As a hands-on demonstration, you will measure the atmospheric extinction coefficient and build color-magnitude diagrams of stellar clusters using real data from a small ground-based telescope. Two reference textbooks: Bradt's Astronomy Methods, and Kitchin's Astrophysical Techniques.</p>
+          <p class="l-vi">Môn học tập trung vào các kỹ thuật quan sát: kính thiên văn, đầu dò (detector), filter, và khí quyển Trái Đất. Bạn sẽ học kỹ thuật ảnh (xử lý ảnh CCD, trắc quang khẩu độ) cùng phân tích số liệu có fit hàm. Phần thực hành: đo hệ số tiêu tán khí quyển (atmospheric extinction) và dựng giản đồ màu-độ sáng (color-magnitude diagram) của cụm sao từ dữ liệu thật của một kính thiên văn mặt đất cỡ nhỏ. Hai giáo trình tham khảo: Astronomy Methods (Bradt) và Astrophysical Techniques (Kitchin).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This slide is the course contract: it tells you exactly what skill you'll walk away with (measuring real extinction + building a real CMD), not just theory.</span><span class="l-vi">Đây chính là 'hợp đồng' của môn học: nó nói rõ kỹ năng bạn sẽ có được (đo extinction thật + dựng CMD thật), không chỉ lý thuyết suông.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s3">
+      <div class="slide-card-head">
+        <span class="slide-num">#3</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="3" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-03.webp" alt="Slide 3" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Content (syllabus)</span><span class="l-vi">Nội dung (đề cương)</span></h3>
+          <p class="l-en">Seven topics: Optics (geometric optics, aberrations, telescope); Atmosphere (refraction, seeing, adaptive optics, observatory sites, extinction &amp; emission — hands-on); Detectors (CCDs); Imaging (PSF &amp; convolution — hands-on); Photometry (concepts, magnitudes, absolute calibration, signal-to-noise, color-magnitude diagram — hands-on); Statistics (sample vs parent population, mean &amp; variance, Gaussian, chi-square fitting — hands-on); Data analysis in Python.</p>
+          <p class="l-vi">Bảy chủ đề: Quang học (quang hình học, quang sai, kính thiên văn); Khí quyển (khúc xạ, seeing, quang học thích nghi, địa điểm đài quan sát, tiêu tán &amp; phát xạ khí quyển — có thực hành); Đầu dò (CCD); Tạo ảnh (PSF &amp; tích chập — có thực hành); Trắc quang (khái niệm, cấp sao, hiệu chuẩn tuyệt đối, tỉ số tín hiệu/nhiễu, giản đồ màu-độ sáng — có thực hành); Thống kê (mẫu vs tổng thể, trung bình &amp; phương sai, phân phối Gauss, fit chi-square — có thực hành); Phân tích số liệu bằng Python.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the roadmap for the whole site: modules 01, 02, 03, 05 below cover Optics, Atmosphere, Detectors and Photometry; Imaging/Statistics/Python still need a Part 3 lecture file not yet provided.</span><span class="l-vi">Đây là bản đồ cho toàn bộ trang: module 01, 02, 03, 05 bên dưới đã phủ Quang học, Khí quyển, Đầu dò và Trắc quang; phần Tạo ảnh/Thống kê/Python vẫn cần file bài giảng Part 3, hiện chưa có.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s4">
+      <div class="slide-card-head">
+        <span class="slide-num">#4</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="4" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-04.webp" alt="Slide 4" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Credits</span><span class="l-vi">Nguồn tham khảo bài giảng</span></h3>
+          <p class="l-en">This lecture is adapted from notes by Vitaly Neustroev (Univ. of Oulu), B. Eswar Reddy (Indian Institute of Astrophysics), Andy Sheinis (Anglo-Australian Observatory), Frank Masci (Caltech), and Eon-Chang Sung (Korea Astronomy and Space Science Institute), plus the two textbooks (Kitchin, Bradt).</p>
+          <p class="l-vi">Bài giảng này được soạn dựa trên lecture note của Vitaly Neustroev (ĐH Oulu), B. Eswar Reddy (Viện Vật lý Thiên văn Ấn Độ), Andy Sheinis (Đài quan sát Anglo-Australian), Frank Masci (Caltech), và Eon-Chang Sung (Viện Thiên văn và Khoa học Vũ trụ Hàn Quốc), cùng hai giáo trình (Kitchin, Bradt).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is a composite deck stitched from five different lecturers' notes plus two textbooks — it explains later oddities honestly flagged in this walkthrough (e.g. slide 64 repeating slide 62 verbatim): when several source decks are merged, duplicate or slightly inconsistent slides are a known risk, not a typo by this course's own lecturer.</span><span class="l-vi">Đây là một deck tổng hợp khâu lại từ năm nguồn lecture note khác nhau cộng hai giáo trình — điều này giải thích những chỗ bất thường được gắn cờ trung thực trong bài giảng này (vd slide 64 lặp y nguyên slide 62): khi gộp nhiều deck nguồn, trùng lặp hoặc hơi thiếu nhất quán là rủi ro đã biết, không phải lỗi gõ của giảng viên môn này.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s5">
+      <div class="slide-card-head">
+        <span class="slide-num">#5</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="5" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-05.webp" alt="Slide 5" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Astronomical Observations</span><span class="l-vi">Quan sát thiên văn</span></h3>
+          <p class="l-en">Knowledge comes from observation; theory helps interpret it. Nearly everything we know about the Universe comes from electromagnetic radiation. An observation is usually a mix of many physical processes tangled together — unlike a lab experiment, we cannot set up controlled conditions.</p>
+          <p class="l-vi">Tri thức bắt nguồn từ quan sát; lý thuyết giúp diễn giải nó. Gần như mọi hiểu biết về Vũ trụ đến từ bức xạ điện từ. Một quan sát thường là kết quả trộn lẫn của nhiều quá trình vật lý khác nhau — không như thí nghiệm phòng lab, ta không thể thiết lập điều kiện có kiểm soát.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is why astrophysics leans so heavily on statistics and error analysis (module Statistics later): you rarely isolate one variable the way a lab physicist can.</span><span class="l-vi">Đây là lý do vật lý thiên văn phụ thuộc rất nhiều vào thống kê và phân tích sai số (module Thống kê sau này): bạn hiếm khi tách được một biến số riêng lẻ như một nhà vật lý phòng lab có thể làm.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s6">
+      <div class="slide-card-head">
+        <span class="slide-num">#6</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="6" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-06.webp" alt="Slide 6" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Astronomy: a few words</span><span class="l-vi">Thiên văn học: vài điều cốt lõi</span></h3>
+          <p class="l-en">The Universe is the lab. We can only observe, never interact. We're limited to phenomena that already happened in the past. We must interpret a single 'snapshot'. We only ever have the properties of light — everything else (mass, distance, temperature...) must be inferred from measuring that light.</p>
+          <p class="l-vi">Vũ trụ chính là phòng thí nghiệm. Chỉ có thể quan sát, không thể tương tác. Chỉ giới hạn ở những hiện tượng đã xảy ra trong quá khứ. Phải diễn giải một 'tấm ảnh chụp nhanh' duy nhất. Chỉ có tính chất của ánh sáng trong tay — mọi đại lượng khác (khối lượng, khoảng cách, nhiệt độ...) đều phải được suy ra từ việc đo ánh sáng đó.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Keep this list in mind for the entire course: photometry, spectroscopy and statistics all exist because of this one constraint — light is the only direct observable.</span><span class="l-vi">Hãy nhớ danh sách này xuyên suốt môn học: trắc quang, quang phổ và thống kê tồn tại chính vì ràng buộc duy nhất này — ánh sáng là đại lượng quan sát trực tiếp duy nhất.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s7">
+      <div class="slide-card-head">
+        <span class="slide-num">#7</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="7" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-07.webp" alt="Slide 7" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Atmosphere (section title)</span><span class="l-vi">Khí quyển (tiêu đề phần)</span></h3>
+          <p class="l-en">Section divider introducing the Earth's atmosphere as a filter on what we can observe.</p>
+          <p class="l-vi">Slide chia phần, giới thiệu khí quyển Trái Đất như một bộ lọc quyết định ta quan sát được gì.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This one-word title opens the single longest section of Part 1 — everything from here to slide 35 (almost half the deck) is still 'Atmosphere', before the Telescopes section even begins at slide 37.</span><span class="l-vi">Tiêu đề một từ này mở ra phần dài nhất của Part 1 — mọi thứ từ đây tới slide 35 (gần một nửa cả bài giảng) vẫn thuộc 'Khí quyển', trước khi phần Kính thiên văn mới bắt đầu ở slide 37.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s8">
+      <div class="slide-card-head">
+        <span class="slide-num">#8</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="8" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-08.webp" alt="Slide 8" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Earth and the Moon, seen whole</span><span class="l-vi">Trái Đất và Mặt Trăng, nhìn trọn vẹn</span></h3>
+          <p class="l-en">A full-disk photo of Earth (clouds, oceans, continents) with the Moon in the corner for scale. The lecturer's point in placing this right after the 'Atmosphere' title: Earth is the one body in this picture wrapped in a thick gas layer, while the airless Moon next to it has none at all — no blocked wavelengths, no seeing, no weather, but also no protection. That contrast is exactly why the next slides (atmospheric windows, extinction, seeing) are needed for Earth and would not apply to a Moon-based observatory.</p>
+          <p class="l-vi">Ảnh toàn bộ đĩa Trái Đất (mây, đại dương, lục địa) với Mặt Trăng ở góc để so sánh tỷ lệ. Lý do giảng viên đặt ảnh này ngay sau tiêu đề 'Atmosphere': Trái Đất là thiên thể duy nhất trong ảnh được bọc trong một lớp khí dày, còn Mặt Trăng bên cạnh thì không có khí quyển — không bước sóng nào bị chặn, không seeing, không thời tiết, nhưng cũng không có gì bảo vệ. Sự tương phản đó chính là lý do các slide tiếp theo (cửa sổ khí quyển, extinction, seeing) chỉ cần thiết cho Trái Đất, không áp dụng cho một đài quan sát đặt trên Mặt Trăng.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">A quick mental anchor: every formula and trick in this whole Atmosphere section (extinction, seeing, the EM windows) only exists because Earth looks like the blue, cloud-covered object in this slide, not the bare grey one.</span><span class="l-vi">Một mốc ghi nhớ nhanh: mọi công thức và mẹo trong cả phần Khí quyển này (extinction, seeing, các cửa sổ EM) chỉ tồn tại vì Trái Đất trông như vật thể xanh, phủ mây trong ảnh này, chứ không giống vật thể xám trơ trụi bên cạnh.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s9">
+      <div class="slide-card-head">
+        <span class="slide-num">#9</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="9" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-09.webp" alt="Slide 9" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">The atmosphere, seen edge-on from orbit</span><span class="l-vi">Khí quyển nhìn nghiêng từ quỹ đạo</span></h3>
+          <p class="l-en">An astronaut's photo of Earth's limb at night from the ISS (a station module visible at top right): city lights and clouds below, and above the horizon a thin glowing band (airglow, lit orange/green) that is literally the atmosphere seen edge-on, with the blackness of space immediately above it. This is the slide that makes 'the atmosphere' a physical, visible thing — a thin shell around the planet — right before slide 10 starts talking about which wavelengths can get through that shell.</p>
+          <p class="l-vi">Ảnh phi hành gia chụp rìa Trái Đất vào ban đêm từ ISS (thấy cả một module trạm ở góc trên phải): ánh đèn thành phố và mây ở dưới, phía trên đường chân trời là một dải sáng mỏng (airglow, phát quang màu cam/lục) — chính là khí quyển nhìn nghiêng, ngay phía trên nó là bóng tối vũ trụ. Đây là slide biến 'khí quyển' thành một vật thể vật lý, nhìn thấy được — một lớp vỏ mỏng quanh hành tinh — ngay trước khi slide 10 bắt đầu nói về bước sóng nào xuyên qua được lớp vỏ đó.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Notice how thin that glowing band looks compared to the size of the planet in slide 8 — nearly all the atmosphere (and all the absorption/scattering discussed from slide 10 onward) happens in that sliver, typically within ~100 km of the surface.</span><span class="l-vi">Chú ý dải sáng đó mỏng đến mức nào so với kích thước hành tinh ở slide 8 — gần như toàn bộ khí quyển (và mọi hiện tượng hấp thụ/tán xạ được bàn từ slide 10 trở đi) diễn ra trong lớp mỏng đó, thường chỉ trong khoảng 100 km tính từ mặt đất.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s10">
+      <div class="slide-card-head">
+        <span class="slide-num">#10</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="10" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-10.webp" alt="Slide 10" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">The two major ground windows</span><span class="l-vi">Hai cửa sổ lớn nhất cho quan sát mặt đất</span></h3>
+          <p class="l-en">The optical and radio wavebands are the two major windows for ground-based observing; other wavelengths suffer severe attenuation by the Earth's atmosphere.</p>
+          <p class="l-vi">Dải sóng quang học và vô tuyến (radio) là hai cửa sổ lớn nhất cho quan sát từ mặt đất; các dải bước sóng khác bị khí quyển Trái Đất làm suy giảm nghiêm trọng.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This one sentence explains why most major ground observatories are either optical telescopes or radio dishes, while X-ray/UV/gamma astronomy is almost entirely space-based (see slides 30–34).</span><span class="l-vi">Câu này giải thích vì sao phần lớn đài quan sát mặt đất lớn là kính quang học hoặc kính vô tuyến, trong khi thiên văn tia X/UV/gamma gần như hoàn toàn phải làm từ không gian (xem slide 30–34).</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s11">
+      <div class="slide-card-head">
+        <span class="slide-num">#11</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="11" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-11.webp" alt="Slide 11" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Atmospheric penetration depth by frequency</span><span class="l-vi">Độ sâu xuyên khí quyển theo tần số</span></h3>
+          <p class="l-en">Seen another way: this shows how deep different frequencies of light penetrate the atmosphere. Some observations can be done with balloons, aircraft, and rockets instead of needing full space access.</p>
+          <p class="l-vi">Nhìn theo cách khác: hình này cho thấy các tần số ánh sáng khác nhau xuyên sâu tới đâu trong khí quyển. Một số quan sát có thể thực hiện bằng bóng bay, máy bay, tên lửa thay vì cần lên hẳn không gian.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This introduces a third tier between 'ground' and 'space' that slides 10 and 12-34 otherwise treat as a binary choice: a balloon/aircraft/rocket platform can reach wavelengths ground telescopes can't, without the cost of a full satellite — SOFIA (slide 20, an airborne IR telescope on a Boeing 747) is the clearest later example of exactly this middle option.</span><span class="l-vi">Slide này thêm một lựa chọn thứ ba giữa 'mặt đất' và 'không gian' mà slide 10 và 12-34 nếu không sẽ coi là nhị phân: nền tảng bóng bay/máy bay/tên lửa có thể chạm tới những bước sóng kính mặt đất không thể, mà không tốn kém như một vệ tinh đầy đủ — SOFIA (slide 20, kính hồng ngoại đặt trên máy bay Boeing 747) là ví dụ rõ nhất sau này cho đúng lựa chọn trung gian này.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s12">
+      <div class="slide-card-head">
+        <span class="slide-num">#12</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="12" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-12.webp" alt="Slide 12" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">The Radio Window</span><span class="l-vi">Cửa sổ vô tuyến (Radio)</span></h3>
+          <p class="l-en">The atmosphere is transparent to radio waves roughly between 5 MHz and 300 GHz — limited at the low end by ionospheric reflection (above 50 km) and at the high end by water/CO2 absorption. Daylight isn't a problem for radio. The real headache is man-made interference: a cell phone on the Moon would be a strong radio source! That's why certain bands are reserved for radio astronomy, and radio telescopes sit in radio-quiet zones (e.g. the National Radio Quiet Zone around NRAO Green Bank).</p>
+          <p class="l-vi">Khí quyển trong suốt với sóng vô tuyến trong khoảng ~5 MHz đến 300 GHz — giới hạn dưới do tầng điện ly phản xạ (trên 50 km), giới hạn trên do hơi nước/CO2 hấp thụ. Ánh sáng ban ngày không phải vấn đề với vô tuyến. Vấn đề thật sự là nhiễu do con người: một chiếc điện thoại đặt trên Mặt Trăng sẽ là một nguồn vô tuyến rất mạnh! Vì vậy một số băng tần được dành riêng cho thiên văn vô tuyến, và kính vô tuyến đặt ở vùng 'yên tĩnh vô tuyến' (vd Vùng Yên tĩnh Vô tuyến Quốc gia quanh đài NRAO Green Bank).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Classic trap: students assume 'radio = immune to interference' because it isn't blocked by weather — the slide explicitly corrects that with the cell-phone-on-the-Moon example.</span><span class="l-vi">Bẫy kinh điển: học viên hay nghĩ 'vô tuyến = miễn nhiễm với nhiễu' vì không bị thời tiết cản — slide này sửa ngay bằng ví dụ 'điện thoại trên Mặt Trăng'.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s13">
+      <div class="slide-card-head">
+        <span class="slide-num">#13</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="13" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-13.webp" alt="Slide 13" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Arecibo Radio Telescope</span><span class="l-vi">Kính thiên văn vô tuyến Arecibo</span></h3>
+          <p class="l-en">Photo of the Arecibo Radio Telescope, Puerto Rico — a huge fixed spherical dish built into a natural sinkhole in the karst landscape, with a suspended instrument platform hanging above it on cables.</p>
+          <p class="l-vi">Ảnh kính thiên văn vô tuyến Arecibo, Puerto Rico — một đĩa cầu cố định khổng lồ xây trong một hố sụt tự nhiên của địa hình karst, với một nền tảng thiết bị treo lơ lửng phía trên bằng cáp.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Arecibo is the first concrete instrument named for the 'radio window' of slide 12 — its fixed (non-steerable) dish design is the direct ancestor of FAST on the very next slide, which solved Arecibo's main limitation (a fixed dish can only look near zenith) with a much larger, actively-reshaped surface.</span><span class="l-vi">Arecibo là thiết bị cụ thể đầu tiên được nêu tên cho 'cửa sổ vô tuyến' ở slide 12 — thiết kế đĩa cố định (không xoay được) của nó chính là tiền thân trực tiếp của FAST ở slide ngay sau, vốn giải quyết hạn chế chính của Arecibo (đĩa cố định chỉ nhìn được gần thiên đỉnh) bằng một bề mặt lớn hơn nhiều, có thể biến hình chủ động.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s14">
+      <div class="slide-card-head">
+        <span class="slide-num">#14</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="14" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-14.webp" alt="Slide 14" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">FAST — Five-hundred-meter Aperture Spherical Telescope</span><span class="l-vi">FAST — Kính thiên văn cầu khẩu độ 500 mét</span></h3>
+          <p class="l-en">Photo of FAST, China's 500-meter aperture spherical radio telescope — currently the largest filled-aperture radio dish on Earth, built (like Arecibo) into a natural depression in the landscape.</p>
+          <p class="l-vi">Ảnh FAST, kính thiên văn vô tuyến hình cầu khẩu độ 500 mét của Trung Quốc — hiện là đĩa vô tuyến khẩu độ liền khối lớn nhất thế giới, cũng được xây (giống Arecibo) vào một vùng trũng tự nhiên của địa hình.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">At 500 m, FAST dwarfs Arecibo's 305 m dish — a concrete illustration that radio telescopes can be built far larger than any optical mirror (compare to the ~8-10 m ceiling for optical mirrors discussed from slide 45 onward), precisely because a radio dish's surface tolerance is far looser than an optical one.</span><span class="l-vi">Với 500 m, FAST vượt xa đĩa 305 m của Arecibo — một minh chứng cụ thể rằng kính vô tuyến có thể xây lớn hơn nhiều so với bất kỳ gương quang học nào (so với trần ~8-10 m của gương quang học bàn từ slide 45 trở đi), chính vì dung sai bề mặt của một đĩa vô tuyến lỏng hơn nhiều so với bề mặt quang học.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s15">
+      <div class="slide-card-head">
+        <span class="slide-num">#15</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="15" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-15.webp" alt="Slide 15" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">VLBA — Very Long Baseline Array</span><span class="l-vi">VLBA — Mạng kính đường cơ sở rất dài</span></h3>
+          <p class="l-en">Photo of a Very Long Baseline Array radio telescope station — one of ten identical 25-m dishes spread across the United States (from Hawaii to the Virgin Islands) that operate together as a single interferometer.</p>
+          <p class="l-vi">Ảnh một trạm của mạng kính thiên văn vô tuyến đường cơ sở rất dài (VLBA) — một trong mười đĩa 25 m giống hệt nhau rải khắp nước Mỹ (từ Hawaii tới Quần đảo Virgin) hoạt động cùng nhau như một giao thoa kế duy nhất.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">VLBA shows the OTHER way (besides building one giant dish like FAST) to get fine angular resolution in radio astronomy: spread many modest dishes far apart and combine their signals — the same interferometry principle behind ALMA (next slides) and the Event Horizon Telescope mentioned in this site's Classic Exercise Bank.</span><span class="l-vi">VLBA cho thấy CÁCH KHÁC (ngoài xây một đĩa khổng lồ như FAST) để đạt độ phân giải góc tốt trong thiên văn vô tuyến: rải nhiều đĩa cỡ vừa ra xa nhau rồi kết hợp tín hiệu — cùng nguyên lý giao thoa kế đứng sau ALMA (các slide sau) và Kính thiên văn Chân trời Sự kiện (Event Horizon Telescope) được nhắc tới trong Ngân hàng bài tập kinh điển của site này.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s16">
+      <div class="slide-card-head">
+        <span class="slide-num">#16</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="16" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-16.webp" alt="Slide 16" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">ALMA</span><span class="l-vi">ALMA</span></h3>
+          <p class="l-en">ALMA is by far the best interferometer array in the mm/submm domain.</p>
+          <p class="l-vi">ALMA là mạng giao thoa kế tốt nhất hiện nay trong dải mm/dưới-mm (mm/submm).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">ALMA sits at the boundary between the 'radio' theme of slides 12-15 and the 'microwave/submm' theme of the very next slide — it's explicitly listed again on slide 17 as the ground-based instrument for that shorter-wavelength regime, so this slide and the next describe the same instrument from two angles.</span><span class="l-vi">ALMA nằm đúng ranh giới giữa chủ đề 'vô tuyến' của slide 12-15 và chủ đề 'vi sóng/submm' của slide ngay sau — nó được liệt kê lại rõ ràng ở slide 17 như thiết bị mặt đất cho dải bước sóng ngắn hơn đó, nên slide này và slide sau thực ra mô tả cùng một thiết bị từ hai góc nhìn.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s17">
+      <div class="slide-card-head">
+        <span class="slide-num">#17</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="17" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-17.webp" alt="Slide 17" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Microwave / Submm</span><span class="l-vi">Vi sóng / dưới-mm</span></h3>
+          <p class="l-en">At shorter wavelengths, atmospheric water absorption becomes an issue, so telescopes must sit in high, dry places. Observations use ground-based instruments (ALMA, SPT, ACT, CARMA), space-based ones (WMAP, Planck), and balloon-borne ones (BOOMERanG).</p>
+          <p class="l-vi">Ở bước sóng ngắn hơn, hấp thụ bởi hơi nước trong khí quyển trở thành vấn đề, nên kính phải đặt ở nơi cao và khô. Quan sát dùng thiết bị mặt đất (ALMA, SPT, ACT, CARMA), không gian (WMAP, Planck), và bóng bay (BOOMERanG).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This slide quietly introduces all three observing platforms from slide 11 (ground, balloon, space) applied to one single waveband — a compact preview of the pattern that repeats for infrared (slide 20), UV, X-ray and gamma-ray (slides 30-34): as you go to shorter/more energetic wavelengths, you need progressively more exotic platforms.</span><span class="l-vi">Slide này âm thầm giới thiệu cả ba nền tảng quan sát từ slide 11 (mặt đất, bóng bay, không gian) áp dụng cho đúng một dải bước sóng — một bản xem trước gọn gàng cho khuôn mẫu lặp lại ở hồng ngoại (slide 20), UV, tia X và tia gamma (slide 30-34): càng đi tới bước sóng ngắn hơn/năng lượng cao hơn, càng cần nền tảng quan sát kỳ công hơn.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s18">
+      <div class="slide-card-head">
+        <span class="slide-num">#18</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="18" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-18.webp" alt="Slide 18" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Planck</span><span class="l-vi">Planck</span></h3>
+          <p class="l-en">Photo/illustration of the Planck space observatory — ESA's microwave space telescope, named explicitly as the space-based instrument for this waveband on the previous slide.</p>
+          <p class="l-vi">Ảnh/minh hoạ đài quan sát không gian Planck — kính thiên văn vi sóng không gian của ESA, được nêu tên rõ ràng là thiết bị không gian cho dải sóng này ở slide trước.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Planck and WMAP (also named on slide 17) are the two space missions that mapped the cosmic microwave background in fine detail — a concrete payoff of 'why bother going to space for this waveband' beyond just avoiding water-vapor absorption.</span><span class="l-vi">Planck và WMAP (cũng được nêu tên ở slide 17) là hai sứ mệnh không gian đã lập bản đồ chi tiết bức xạ nền vi sóng vũ trụ — một minh chứng cụ thể cho câu hỏi 'vì sao phải lên không gian cho dải sóng này', không chỉ để tránh hấp thụ hơi nước.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s19">
+      <div class="slide-card-head">
+        <span class="slide-num">#19</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="19" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-19.webp" alt="Slide 19" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Infrared Astronomy</span><span class="l-vi">Thiên văn hồng ngoại</span></h3>
+          <p class="l-en">Most of the infrared band is absorbed by water or CO2. The atmosphere itself also emits in the infrared, peaking around 10 micron. Only a few, mostly near-IR bands are observable from the ground.</p>
+          <p class="l-vi">Phần lớn dải hồng ngoại bị hơi nước hoặc CO2 hấp thụ. Bản thân khí quyển cũng tự phát xạ hồng ngoại, đỉnh phát xạ quanh 10 micron. Chỉ một vài băng, chủ yếu near-IR, quan sát được từ mặt đất.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This self-emission by the atmosphere (not just absorption) is why ground-based IR astronomy needs careful sky background subtraction — a preview of the 'noise' topic in Photometry.</span><span class="l-vi">Việc khí quyển tự phát xạ (không chỉ hấp thụ) là lý do thiên văn hồng ngoại mặt đất cần trừ nền trời (sky background) rất cẩn thận — đây là điểm báo trước cho chủ đề 'nhiễu' (noise) ở module Trắc quang.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s20">
+      <div class="slide-card-head">
+        <span class="slide-num">#20</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="20" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-20.webp" alt="Slide 20" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Infrared Telescopes</span><span class="l-vi">Các kính thiên văn hồng ngoại</span></h3>
+          <p class="l-en">Ground: various instruments on major telescopes, usually in high, dry places, mostly near-IR. Airborne: SOFIA (2010–), 0.3–1600 μm, 2.7-m on a Boeing 747. Space: Spitzer (2003–, 3–180 μm, 0.85-m), WISE (2009–2011, all-sky survey at 3/5/12/22 μm), AKARI (2–180 μm), Herschel (2009–2013, 55–671 μm, 3.5-m), JWST (2022–, 0.6–28 μm, 6.5-m).</p>
+          <p class="l-vi">Mặt đất: nhiều thiết bị trên các kính lớn, thường ở nơi cao khô, chủ yếu near-IR. Trên không: SOFIA (2010–), 0.3–1600 μm, gương 2.7 m, đặt trên máy bay Boeing 747. Không gian: Spitzer (2003–, 3–180 μm, 0.85 m), WISE (2009–2011, khảo sát toàn bầu trời ở 3/5/12/22 μm), AKARI (2–180 μm), Herschel (2009–2013, 55–671 μm, 3.5 m), JWST (2022–, 0.6–28 μm, 6.5 m).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">SOFIA is the clearest real-world example of the 'airborne' platform first introduced abstractly on slide 11 — flying above most (not all) of the water vapor lets it reach much of the mid/far-IR without the cost of a satellite; Spitzer, WISE, Herschel and JWST (photographed on slides 21-22) are the pure space-based answer for the IR bands even an aircraft can't reach.</span><span class="l-vi">SOFIA là ví dụ thực tế rõ nhất cho nền tảng 'trên không' được giới thiệu trừu tượng ở slide 11 — bay bên trên phần lớn (không phải toàn bộ) hơi nước cho phép nó chạm tới nhiều dải mid/far-IR mà không tốn kém như vệ tinh; Spitzer, WISE, Herschel và JWST (có ảnh ở slide 21-22) là câu trả lời thuần không gian cho những dải IR mà ngay cả máy bay cũng không chạm tới được.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s21">
+      <div class="slide-card-head">
+        <span class="slide-num">#21</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="21" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-21.webp" alt="Slide 21" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Spitzer Space Telescope</span><span class="l-vi">Kính thiên văn không gian Spitzer</span></h3>
+          <p class="l-en">Photo of the Spitzer Space Telescope (infrared) — a 0.85-m space telescope, shown here as the concrete image for the first space-based entry named in slide 20's list.</p>
+          <p class="l-vi">Ảnh kính thiên văn không gian Spitzer (hồng ngoại) — kính không gian 0.85 m, dùng làm hình ảnh cụ thể cho mục không gian đầu tiên được nêu tên trong danh sách ở slide 20.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Spitzer's 0.85-m mirror is tiny next to the optical giants of slide 25 (8-40 m) — a reminder that for space telescopes, being shielded from the atmosphere matters far more than raw aperture size, since even a modest mirror beats any ground telescope at wavelengths the atmosphere simply blocks.</span><span class="l-vi">Gương 0.85 m của Spitzer rất nhỏ bé so với các kính quang học khổng lồ ở slide 25 (8-40 m) — một lời nhắc rằng với kính không gian, việc được che chắn khỏi khí quyển quan trọng hơn nhiều so với khẩu độ thô, vì ngay cả một gương khiêm tốn cũng vượt mặt mọi kính mặt đất ở những bước sóng mà khí quyển đơn giản là chặn đứng.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s22">
+      <div class="slide-card-head">
+        <span class="slide-num">#22</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="22" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-22.webp" alt="Slide 22" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">JWST</span><span class="l-vi">JWST</span></h3>
+          <p class="l-en">Photo/illustration of the James Webb Space Telescope — its distinctive 6.5-m segmented hexagonal gold mirror and tennis-court-sized sunshield, the newest and largest entry in slide 20's space-based IR list.</p>
+          <p class="l-vi">Ảnh/minh hoạ Kính thiên văn Không gian James Webb (JWST) — gương lục giác phân mảnh mạ vàng 6.5 m đặc trưng và tấm chắn nắng cỡ một sân tennis, mục mới nhất và lớn nhất trong danh sách kính IR không gian ở slide 20.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">JWST's segmented hexagonal mirror design is the same engineering trick shown later for ground telescopes on slide 27 (tiling many small hexagons instead of casting one giant mirror) and named explicitly for Keck on slide 57 — space and ground telescopes converged on the same solution for building mirrors bigger than any single piece of glass can be cast.</span><span class="l-vi">Thiết kế gương lục giác phân mảnh của JWST chính là thủ thuật kỹ thuật được trình bày lại sau đó cho kính mặt đất ở slide 27 (lát ghép nhiều mảnh lục giác nhỏ thay vì đúc một gương khổng lồ) và được nêu tên rõ cho Keck ở slide 57 — kính không gian và kính mặt đất đều hội tụ về cùng một giải pháp để chế tạo gương lớn hơn bất kỳ tấm kính đơn nào có thể đúc được.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s23">
+      <div class="slide-card-head">
+        <span class="slide-num">#23</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="23" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-23.webp" alt="Slide 23" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">The Optical Window</span><span class="l-vi">Cửa sổ quang học</span></h3>
+          <p class="l-en">Light from the near-UV to near-IR (roughly 300–1100 nm) also passes through the atmosphere — not coincidentally, this is the range our own eyes detect. Atmospheric extinction and turbulence (seeing) play a large role in ground-based optical observing, along with major light sources like the Sun, the Moon, and light pollution.</p>
+          <p class="l-vi">Ánh sáng từ gần-UV tới gần-IR (khoảng 300–1100 nm) cũng xuyên qua khí quyển — không phải ngẫu nhiên, đây chính là dải mắt người nhìn thấy được. Tiêu tán khí quyển (extinction) và nhiễu loạn (seeing) đóng vai trò lớn trong quan sát quang học mặt đất, cùng với các nguồn sáng lớn như Mặt Trời, Mặt Trăng, và ô nhiễm ánh sáng.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Extinction and seeing, introduced here as one-liners, are each the subject of a full hands-on session later in the syllabus (slide 3) — this is the first time the two words that will define the rest of the course appear.</span><span class="l-vi">Extinction và seeing, chỉ được nhắc lướt qua ở đây, mỗi khái niệm sẽ có hẳn một buổi thực hành riêng sau này (slide 3) — đây là lần đầu hai từ khoá sẽ xuyên suốt phần còn lại của môn học xuất hiện.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s24">
+      <div class="slide-card-head">
+        <span class="slide-num">#24</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="24" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-24.webp" alt="Slide 24" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Ground Based Telescopes</span><span class="l-vi">Kính thiên văn mặt đất</span></h3>
+          <p class="l-en">Photo illustrating ground-based optical telescope domes, perched on a mountain ridge — a generic visual for 'optical observatory' before slide 25 names the specific giants.</p>
+          <p class="l-vi">Ảnh minh hoạ các vòm kính thiên văn quang học mặt đất, đặt trên một sườn núi — hình ảnh khái quát cho 'đài quan sát quang học' trước khi slide 25 nêu tên các kính khổng lồ cụ thể.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Notice the siting choice visible here (a high mountain ridge, above most of the lower atmosphere and local weather) — this is the same site-selection logic spelled out later for Paranal, Mauna Kea and La Palma in Module 01's dark-sky-brightness table, shown here as a generic photo before the named examples.</span><span class="l-vi">Chú ý lựa chọn địa điểm thấy được trong ảnh (một sườn núi cao, ở trên phần lớn khí quyển thấp và thời tiết cục bộ) — đây chính là logic chọn địa điểm được trình bày cụ thể sau này cho Paranal, Mauna Kea và La Palma trong bảng độ sáng nền trời ở Module 01, ở đây mới chỉ là ảnh khái quát trước khi có ví dụ nêu tên.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s25">
+      <div class="slide-card-head">
+        <span class="slide-num">#25</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="25" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-25.webp" alt="Slide 25" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Optical Telescopes (major instruments)</span><span class="l-vi">Các kính quang học lớn</span></h3>
+          <p class="l-en">Major ground-based telescopes: 25-m GMT, 30-m TMT, 40-m ELT (all under construction); 11-m SALT (South Africa) and Hobby-Eberly (Texas); 10-m Gran Telescopio Canarias; two 10-m Keck telescopes (Hawaii); 8-m instruments: two Large Binocular Telescopes (Arizona), Subaru (Hawaii), four VLT telescopes (Chile), Gemini North/South; 6.5-m: two Magellan Telescopes (Chile), MMT (Arizona). Space-based: Hubble (2.4-m), JWST (6-m).</p>
+          <p class="l-vi">Các kính thiên văn mặt đất lớn: GMT 25 m, TMT 30 m, ELT 40 m (đều đang xây); SALT 11 m (Nam Phi) và Hobby-Eberly 11 m (Texas); Gran Telescopio Canarias 10 m; hai kính Keck 10 m (Hawaii); nhóm 8 m: hai Large Binocular Telescope (Arizona), Subaru (Hawaii), bốn kính VLT (Chile), Gemini North/South; nhóm 6.5 m: hai kính Magellan (Chile), MMT (Arizona). Không gian: Hubble (2.4 m), JWST (6 m).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This text list is immediately redrawn to scale as an actual-size diagram on the very next slide (26) — read this as the 'legend' you'll need to make sense of that picture, and keep the 8 m vs 10-11 m distinction in mind since it looks small here but means a big difference in light-gathering power (D²).</span><span class="l-vi">Danh sách chữ này được vẽ lại ngay đúng tỉ lệ thành một hình ở slide tiếp theo (26) — hãy đọc đây như 'chú giải' cần có để hiểu hình đó, và nhớ kỹ phân biệt 8 m với 10-11 m vì trông có vẻ nhỏ ở đây nhưng lại tạo khác biệt lớn về công suất gom sáng (D²).</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s26">
+      <div class="slide-card-head">
+        <span class="slide-num">#26</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="26" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-26.webp" alt="Slide 26" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Collecting area of the large telescopes (ESO graphic)</span><span class="l-vi">Diện tích thu sáng của các kính lớn (đồ hoạ ESO)</span></h3>
+          <p class="l-en">An ESO infographic drawing every major optical/IR telescope from slide 25's list as a disc or hexagon sized to its actual mirror area, split into Northern Hemisphere (WHT, UKIRT, CFHT, Subaru, Palomar, MMT, Gemini N, Keck 1+2, HET, LBT 1+2) and Southern Hemisphere (SALT, the four VLT units, Magellan 1+2, Gemini S, plus NTT/CTIO/AAT/ESO markers). It is simply slide 25's text list redrawn to scale, so size differences you only read as numbers there (8 m vs 10 m vs 11 m) become visually obvious here.</p>
+          <p class="l-vi">Một đồ hoạ của ESO vẽ mọi kính quang học/hồng ngoại lớn trong danh sách ở slide 25 thành hình tròn/lục giác có kích thước đúng theo diện tích gương thật, chia theo Bán cầu Bắc (WHT, UKIRT, CFHT, Subaru, Palomar, MMT, Gemini N, Keck 1+2, HET, LBT 1+2) và Bán cầu Nam (SALT, bốn đơn vị VLT, Magellan 1+2, Gemini S, cùng các điểm NTT/CTIO/AAT/ESO). Đây chỉ là chính danh sách chữ ở slide 25 được vẽ lại đúng tỉ lệ, nên chênh lệch kích thước mà ở đó chỉ đọc được bằng số (8 m so với 10 m so với 11 m) ở đây trở nên trực quan rõ ràng.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Compare areas, not diameters: SALT/Keck (~10-11 m) look only slightly bigger than the 8-m group here, but since light-gathering power ∝ D² (slide 43), that 'slightly bigger' circle actually collects ~55-90% more light — exactly the point the ESO artist is making by drawing area, not just a label.</span><span class="l-vi">So sánh diện tích, không phải đường kính: SALT/Keck (~10-11 m) trông chỉ lớn hơn một chút so với nhóm 8 m ở đây, nhưng vì công suất gom sáng ∝ D² (slide 43), vòng tròn 'lớn hơn một chút' đó thực ra thu được nhiều hơn ~55-90% ánh sáng — đúng điều người vẽ đồ hoạ ESO muốn nói khi vẽ theo diện tích, không chỉ ghi nhãn tên.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s27">
+      <div class="slide-card-head">
+        <span class="slide-num">#27</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="27" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-27.webp" alt="Slide 27" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Mirror size through history, and how segmented mirrors grow</span><span class="l-vi">Kích thước gương qua lịch sử, và cách gương phân mảnh lớn dần</span></h3>
+          <p class="l-en">Top row: three real mirrors drawn to scale — 5 m (Hale 200-inch, Palomar), 10 m (Keck), and 30 m (TMT, then under design) — a direct visual of slide 51's claim that telescope diameter has roughly doubled every ~30 years. Bottom row: the same growth shown as segmented hexagonal mirrors (a handful of hexagons, growing to the many hundreds needed to tile a 30-m aperture) — this is the actual engineering trick (introduced for Keck, slide 57's '36 hexagonal segments') that makes mirrors this large buildable at all.</p>
+          <p class="l-vi">Hàng trên: ba gương thật vẽ đúng tỉ lệ — 5 m (Hale 200-inch, Palomar), 10 m (Keck), và 30 m (TMT, khi đó còn đang thiết kế) — minh hoạ trực tiếp cho khẳng định ở slide 51 rằng đường kính kính thiên văn tăng gấp đôi sau mỗi ~30 năm. Hàng dưới: cùng sự tăng trưởng đó thể hiện bằng gương lục giác phân mảnh (từ vài mảnh lục giác tăng lên hàng trăm mảnh để lát kín khẩu độ 30 m) — đây chính là thủ thuật kỹ thuật thật (lần đầu dùng cho Keck, '36 mảnh lục giác' ở slide 57) khiến việc chế tạo gương lớn cỡ này khả thi.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This directly answers a question slide 45 leaves open: if single mirrors cap out around 8 m, how did Keck reach 10 m and TMT plan for 30 m? Answer, shown here: stop trying to cast one giant mirror and tile many small hexagonal ones instead.</span><span class="l-vi">Slide này trả lời trực tiếp câu hỏi còn bỏ ngỏ ở slide 45: nếu gương đơn chỉ tới ~8 m là giới hạn, vì sao Keck đạt 10 m và TMT còn định làm 30 m? Câu trả lời, thể hiện ở đây: ngừng đúc một gương khổng lồ duy nhất, thay vào đó lát ghép nhiều mảnh lục giác nhỏ.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s28">
+      <div class="slide-card-head">
+        <span class="slide-num">#28</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="28" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-28.webp" alt="Slide 28" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Earth at night (global light map)</span><span class="l-vi">Trái Đất về đêm (bản đồ ánh sáng toàn cầu)</span></h3>
+          <p class="l-en">The well-known NASA 'Earth at Night' composite: every populated coastline and city outlined purely by artificial light. Placed right after the list of giant telescopes (slide 25-27) and right before the 'Light Pollution' title (slide 29), this map is the lecturer's evidence for WHERE those telescopes can and cannot be built — every bright patch on this map is a place too light-polluted for faint-object astronomy, which is exactly why real observatories (Mauna Kea, Atacama, La Palma, Siding Spring) sit in the map's darkest regions.</p>
+          <p class="l-vi">Ảnh ghép nổi tiếng của NASA 'Trái Đất về đêm': mọi bờ biển và thành phố có người ở hiện lên chỉ nhờ ánh sáng nhân tạo. Đặt ngay sau danh sách các kính khổng lồ (slide 25-27) và ngay trước tiêu đề 'Light Pollution' (slide 29), bản đồ này là bằng chứng của giảng viên cho việc kính thiên văn XÂY ĐƯỢC Ở ĐÂU — mọi vùng sáng trên bản đồ là nơi ô nhiễm ánh sáng quá nặng để quan sát vật thể mờ, đây chính là lý do các đài quan sát thật (Mauna Kea, Atacama, La Palma, Siding Spring) đều nằm ở những vùng tối nhất trên bản đồ.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the visual bridge from 'how big a telescope can you build' (slides 25-27) to 'but it's useless if you build it in the wrong place' (slide 29) — site selection, briefly mentioned back on slide 3's syllabus ('observatory sites'), is just as important as aperture.</span><span class="l-vi">Đây là cầu nối trực quan từ 'kính xây được to đến đâu' (slide 25-27) sang 'nhưng xây sai chỗ thì vô dụng' (slide 29) — việc chọn địa điểm đài quan sát, chỉ được nhắc lướt ở đề cương slide 3 ('observatory sites'), quan trọng không kém gì khẩu độ gương.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s29">
+      <div class="slide-card-head">
+        <span class="slide-num">#29</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="29" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-29.webp" alt="Slide 29" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Light Pollution</span><span class="l-vi">Ô nhiễm ánh sáng</span></h3>
+          <p class="l-en">Photo illustrating light pollution's effect on the night sky — likely a night-sky image showing how a nearby city's glow washes out faint stars, the ground-level, human-eye payoff of the satellite map on the previous slide.</p>
+          <p class="l-vi">Ảnh minh hoạ ảnh hưởng của ô nhiễm ánh sáng lên bầu trời đêm — nhiều khả năng là ảnh bầu trời đêm cho thấy quầng sáng của một thành phố gần đó làm trôi mất các sao mờ, chính là hệ quả nhìn thấy ở mặt đất của tấm bản đồ vệ tinh ở slide trước.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This slide closes the loop opened by slide 28: the satellite map showed WHERE light pollution is from orbit, and this shows WHAT it actually does to an observer's view of the sky — directly motivating the dark-site table (La Silla, Paranal, Mauna Kea...) built out in Module 01 of this site.</span><span class="l-vi">Slide này khép lại vòng lặp mở ra ở slide 28: bản đồ vệ tinh cho thấy ô nhiễm ánh sáng Ở ĐÂU nhìn từ quỹ đạo, còn slide này cho thấy nó thực sự LÀM GÌ với tầm nhìn bầu trời của người quan sát — trực tiếp thúc đẩy bảng địa điểm tối (La Silla, Paranal, Mauna Kea...) được dựng ở Module 01 của site này.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s30">
+      <div class="slide-card-head">
+        <span class="slide-num">#30</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="30" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-30.webp" alt="Slide 30" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Ultraviolet Telescopes</span><span class="l-vi">Kính thiên văn tử ngoại</span></h3>
+          <p class="l-en">UV radiation is absorbed by ozone in the upper atmosphere (20–30 km), so UV observations must be done from space: HST (UV imaging + spectroscopy), FUSE (1999–2007, high-res spectroscopy, 90–120 nm), GALEX (2003–2011, UV surveys in Far-UV 1350–1780 Å and Near-UV 1770–2730 Å).</p>
+          <p class="l-vi">Bức xạ UV bị ozone ở tầng cao khí quyển hấp thụ (20–30 km), nên quan sát UV phải thực hiện từ không gian: HST (chụp ảnh + quang phổ UV), FUSE (1999–2007, quang phổ phân giải cao, 90–120 nm), GALEX (2003–2011, khảo sát UV ở Far-UV 1350–1780 Å và Near-UV 1770–2730 Å).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">UV is the first waveband in this deck with NO ground or airborne option at all — unlike radio/IR which had three platform choices (slides 11, 17, 20), the ozone layer (20-30 km, well below where even SOFIA's aircraft flies) makes space the only option, a pattern that continues for X-ray and most gamma-ray astronomy next.</span><span class="l-vi">UV là dải sóng đầu tiên trong bài giảng này KHÔNG có lựa chọn mặt đất hay trên không nào cả — khác với vô tuyến/hồng ngoại vốn có ba lựa chọn nền tảng (slide 11, 17, 20), tầng ozone (20-30 km, thấp hơn hẳn độ cao máy bay của SOFIA) khiến không gian là lựa chọn DUY NHẤT, một khuôn mẫu tiếp tục đúng cho tia X và phần lớn thiên văn tia gamma ngay sau đây.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s31">
+      <div class="slide-card-head">
+        <span class="slide-num">#31</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="31" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-31.webp" alt="Slide 31" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">X-ray Astronomy</span><span class="l-vi">Thiên văn tia X</span></h3>
+          <p class="l-en">X-rays are absorbed by individual atoms in the Earth's atmosphere, which is thick enough that essentially no X-rays reach the ground — observations need balloons or satellites. The first cosmic X-ray source, the neutron star binary Scorpius X-1, was discovered by a rocket flight in 1962; Riccardo Giacconi won the 2002 Nobel Prize partly for this and for developing X-ray instruments.</p>
+          <p class="l-vi">Tia X bị từng nguyên tử trong khí quyển Trái Đất hấp thụ, khí quyển đủ dày để gần như không có tia X nào tới được mặt đất — quan sát cần bóng bay hoặc vệ tinh. Nguồn tia X vũ trụ đầu tiên, sao neutron đôi Scorpius X-1, được phát hiện bằng một chuyến bay tên lửa năm 1962; Riccardo Giacconi nhận giải Nobel 2002 một phần nhờ phát hiện này và việc phát triển thiết bị tia X.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">A clean historical anchor for the rule 'X-ray astronomy = space astronomy': note the date (1962) predates almost every space telescope era — sounding rockets came first.</span><span class="l-vi">Một mốc lịch sử gọn gàng cho quy tắc 'thiên văn tia X = thiên văn không gian': lưu ý mốc thời gian (1962) có trước hầu hết kỷ nguyên kính thiên văn không gian — tên lửa thám sát (sounding rocket) xuất hiện đầu tiên.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s32">
+      <div class="slide-card-head">
+        <span class="slide-num">#32</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="32" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-32.webp" alt="Slide 32" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">X-ray Telescopes</span><span class="l-vi">Các kính thiên văn tia X</span></h3>
+          <p class="l-en">Soft X-ray: Chandra (1999–, 0.2–10 keV), XMM-Newton (2000–, 0.2–10 keV), Suzaku (2005–, 0.2–600 keV). Hard X-ray: INTEGRAL (2002–, 3 keV–10 MeV), Swift (2004–, 15–150 keV, GRB monitor with large FoV). Also NuSTAR (2012–), eROSITA (2014, all-sky survey), ASTRO-H (2014, high-res spectra), and the (then-uncertain) ATHENA mission.</p>
+          <p class="l-vi">Soft X-ray: Chandra (1999–, 0.2–10 keV), XMM-Newton (2000–, 0.2–10 keV), Suzaku (2005–, 0.2–600 keV). Hard X-ray: INTEGRAL (2002–, 3 keV–10 MeV), Swift (2004–, 15–150 keV, giám sát GRB với trường nhìn lớn). Ngoài ra: NuSTAR (2012–), eROSITA (2014, khảo sát toàn bầu trời), ASTRO-H (2014, quang phổ phân giải cao), và sứ mệnh ATHENA (khi đó còn chưa chắc chắn triển khai).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This roster of real satellites (all launched 1999-2014) is the concrete evidence for slide 31's claim: every single one of these is a space mission, with not one ground-based entry in the list — a stronger statement than the UV case (slide 30), which could at least cite FUSE flying no higher than orbit either, but here the absorption is total enough that no airborne platform appears at all.</span><span class="l-vi">Danh sách vệ tinh thật này (tất cả phóng 1999-2014) là bằng chứng cụ thể cho khẳng định ở slide 31: từng cái một trong số đó đều là sứ mệnh không gian, không có mục mặt đất nào trong danh sách — một khẳng định còn mạnh hơn cả trường hợp UV (slide 30), vốn ít nhất còn có FUSE bay không cao hơn quỹ đạo, nhưng ở đây hấp thụ đủ triệt để khiến không có nền tảng trên không nào xuất hiện.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s33">
+      <div class="slide-card-head">
+        <span class="slide-num">#33</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="33" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-33.webp" alt="Slide 33" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Gamma-Ray Astronomy</span><span class="l-vi">Thiên văn tia Gamma</span></h3>
+          <p class="l-en">Gamma rays below about 50 GeV are also absorbed by the atmosphere — the first gamma-ray satellite, Explorer 11 (1961), detected fewer than 100 cosmic photons from the Galactic background. But very-high-energy gamma rays CAN be detected from the ground: here the atmosphere actually helps, producing showers of secondary particles (at 10–20 km altitude) that emit Cherenkov radiation as fast charged particles displace electrons in the surrounding medium.</p>
+          <p class="l-vi">Tia gamma dưới khoảng 50 GeV cũng bị khí quyển hấp thụ — vệ tinh tia gamma đầu tiên, Explorer 11 (1961), chỉ ghi nhận được dưới 100 photon vũ trụ từ nền thiên hà. Nhưng tia gamma năng lượng rất cao LẠI quan sát được từ mặt đất: lúc này khí quyển thật ra lại giúp ích, tạo ra mưa hạt thứ cấp (ở độ cao 10–20 km) phát bức xạ Cherenkov khi các hạt mang điện chuyển động nhanh làm dịch chuyển electron trong môi trường xung quanh.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the one exception to 'high energy = space only' in the whole lecture — a favourite trick question, and exactly why Cherenkov telescope arrays (next slide) exist on the ground at all.</span><span class="l-vi">Đây là ngoại lệ duy nhất cho quy tắc 'năng lượng cao = chỉ không gian' trong cả bài giảng — một câu hỏi bẫy ưa thích, và chính là lý do vì sao các mạng kính Cherenkov (slide sau) lại đặt trên mặt đất.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s34">
+      <div class="slide-card-head">
+        <span class="slide-num">#34</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="34" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-34.webp" alt="Slide 34" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Gamma-Ray Telescopes</span><span class="l-vi">Các kính thiên văn tia Gamma</span></h3>
+          <p class="l-en">Space: Fermi-LAT (2008–, 30 MeV–300 GeV), AGILE (2007–, 30 MeV–50 GeV). Ground (Atmospheric Cherenkov Telescopes, 50 GeV–100 TeV): HESS II (2002–, Namibia, 5 telescopes), MAGIC (2004–, Canary Islands, 2 telescopes), VERITAS (2007–, Arizona, 4 telescopes), CANGAROO III (2004, Australia, 4 telescopes).</p>
+          <p class="l-vi">Không gian: Fermi-LAT (2008–, 30 MeV–300 GeV), AGILE (2007–, 30 MeV–50 GeV). Mặt đất (kính Cherenkov khí quyển, 50 GeV–100 TeV): HESS II (2002–, Namibia, 5 kính), MAGIC (2004–, quần đảo Canary, 2 kính), VERITAS (2007–, Arizona, 4 kính), CANGAROO III (2004, Australia, 4 kính).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Notice the energy split exactly matches slide 33's physics: the space missions (Fermi-LAT, AGILE) cover the lower, absorbed range (30 MeV-300 GeV), while the GROUND-based Cherenkov arrays only start at 50 GeV and go far higher (100 TeV) — concrete proof that the Cherenkov trick only works for the very-high-energy end of the gamma-ray band, not all of it.</span><span class="l-vi">Chú ý mức năng lượng phân chia khớp đúng với vật lý ở slide 33: các sứ mệnh không gian (Fermi-LAT, AGILE) phủ dải thấp hơn, bị hấp thụ (30 MeV-300 GeV), còn các mạng kính Cherenkov MẶT ĐẤT chỉ bắt đầu từ 50 GeV và lên cao hơn nhiều (100 TeV) — bằng chứng cụ thể rằng thủ thuật Cherenkov chỉ hoạt động cho đầu năng lượng rất cao của dải tia gamma, không phải toàn bộ dải đó.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s35">
+      <div class="slide-card-head">
+        <span class="slide-num">#35</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="35" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-35.webp" alt="Slide 35" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Opening up the EM spectrum</span><span class="l-vi">Mở rộng dần phổ điện từ</span></h3>
+          <p class="l-en">Illustration of the progressive, historical coverage of the electromagnetic spectrum by astronomical observation.</p>
+          <p class="l-vi">Hình minh hoạ quá trình mở rộng dần (theo lịch sử) việc quan sát thiên văn bao phủ toàn bộ phổ điện từ.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">A good one-slide summary of slides 10–34: radio and optical first (naturally open), then IR/UV/X/gamma only became accessible once we could fly instruments above the atmosphere.</span><span class="l-vi">Một slide tóm tắt tốt cho slide 10–34: vô tuyến và quang học có trước (tự nhiên mở sẵn), còn IR/UV/X/gamma chỉ tiếp cận được khi con người đưa thiết bị lên trên khí quyển.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s36">
+      <div class="slide-card-head">
+        <span class="slide-num">#36</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="36" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-36.webp" alt="Slide 36" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">(section transition)</span><span class="l-vi">(chuyển phần)</span></h3>
+          <p class="l-en">Transition slide, number only, bridging Atmosphere to the Telescopes section.</p>
+          <p class="l-vi">Slide chuyển tiếp, chỉ có số trang, nối từ phần Khí quyển sang phần Kính thiên văn.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This blank marks the halfway point of Part 1: slides 7-35 (29 slides) covered the Atmosphere as a filter on what you can see; slides 37-65 (29 slides) now pivot to the Telescope itself — how to build the instrument that collects whatever light actually gets through that filter.</span><span class="l-vi">Trang trắng này đánh dấu điểm giữa của Part 1: slide 7-35 (29 slide) đã bàn về Khí quyển như một bộ lọc quyết định ta thấy được gì; slide 37-65 (29 slide) giờ chuyển sang chính chiếc Kính thiên văn — cách chế tạo thiết bị thu lấy bất kỳ ánh sáng nào thực sự lọt qua được bộ lọc đó.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s37">
+      <div class="slide-card-head">
+        <span class="slide-num">#37</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="37" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-37.webp" alt="Slide 37" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Astronomical Technique: Telescopes</span><span class="l-vi">Kỹ thuật thiên văn: Kính thiên văn</span></h3>
+          <p class="l-en">Section title opening the Telescopes &amp; Optics part of the course.</p>
+          <p class="l-vi">Tiêu đề mở đầu phần Kính thiên văn &amp; Quang học của môn học.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Everything from here through slide 65 maps directly onto Module 02 of this site (Kính thiên văn &amp; Quang học) — if you only have time to review one section before an exam on optics, this is where it starts.</span><span class="l-vi">Mọi thứ từ đây tới slide 65 ánh xạ trực tiếp vào Module 02 của site này (Kính thiên văn &amp; Quang học) — nếu chỉ có thời gian ôn một phần trước kỳ thi về quang học, đây chính là điểm bắt đầu.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s38">
+      <div class="slide-card-head">
+        <span class="slide-num">#38</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="38" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-38.webp" alt="Slide 38" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Optical Astronomy</span><span class="l-vi">Thiên văn quang học</span></h3>
+          <p class="l-en">Photo from La Palma (2015/06/17), an optical observing site — one of the Canary Islands locations named later (Gran Telescopio Canarias, slide 25) as a real 10-m-class optical observatory.</p>
+          <p class="l-vi">Ảnh chụp tại La Palma (17/06/2015), một địa điểm quan sát quang học — một trong các địa điểm ở quần đảo Canary được nêu tên sau đó (Gran Telescopio Canarias, slide 25) như một đài quan sát quang học lớp 10 m thật.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">La Palma reappears explicitly in Module 01's dark-sky-brightness comparison table (alongside Mauna Kea and Paranal) — this photo is the human, on-the-ground view of a site this course keeps returning to as a running example of 'where good optical astronomy actually happens'.</span><span class="l-vi">La Palma xuất hiện lại rõ ràng trong bảng so sánh độ sáng nền trời của Module 01 (cùng Mauna Kea và Paranal) — ảnh này là góc nhìn thực địa, từ mặt đất, của một địa điểm mà môn học này liên tục quay lại như một ví dụ xuyên suốt cho 'thiên văn quang học tốt thực sự diễn ra ở đâu'.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s39">
+      <div class="slide-card-head">
+        <span class="slide-num">#39</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="39" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-39.webp" alt="Slide 39" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Telescope Function 1: To see in detail</span><span class="l-vi">Chức năng 1 của kính: Thấy chi tiết hơn</span></h3>
+          <p class="l-en">Spatial resolving power (in arcsec) is approximately 1.2 × wavelength / telescope-lens-diameter. In practice it's also limited by the accuracy of the optics (about 0.1 arcsec at best) and by the Earth's atmosphere (seeing).</p>
+          <p class="l-vi">Độ phân giải không gian (tính bằng arcsec) xấp xỉ bằng 1.2 × bước sóng / đường kính thấu kính kính thiên văn. Trong thực tế nó còn bị giới hạn bởi độ chính xác của hệ quang học (tốt nhất khoảng 0.1 arcsec) và bởi khí quyển Trái Đất (seeing).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the first appearance of the Rayleigh-type resolving-power formula, refined later (slide 52) as the precise Rayleigh criterion θ = 1.22λ/D — the single most-used equation in the whole deck.</span><span class="l-vi">Đây là lần đầu công thức độ phân giải kiểu Rayleigh xuất hiện, sẽ được nêu chính xác hơn ở slide 52 (tiêu chuẩn Rayleigh θ = 1.22λ/D) — công thức được dùng nhiều nhất trong toàn bộ bài giảng.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s40">
+      <div class="slide-card-head">
+        <span class="slide-num">#40</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="40" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-40.webp" alt="Slide 40" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">The Corrective Optics (COSTAR)</span><span class="l-vi">Quang học hiệu chỉnh (COSTAR)</span></h3>
+          <p class="l-en">COSTAR (Corrective Optics Space Telescope Axial Replacement) is a NASA-built correction instrument created to fix the spherical aberration of the Hubble Space Telescope's primary mirror, which had been incorrectly focusing light onto the Faint Object Camera.</p>
+          <p class="l-vi">COSTAR (Corrective Optics Space Telescope Axial Replacement) là thiết bị hiệu chỉnh do NASA chế tạo để sửa cầu sai (spherical aberration) của gương chính Kính Hubble — lỗi khiến ánh sáng hội tụ sai vào camera vật thể mờ (Faint Object Camera).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">A real-world case study for Seidel aberrations (slide 53) before the formal definitions are even given — worth remembering the name 'spherical aberration' already appears here.</span><span class="l-vi">Một ví dụ thực tế cho quang sai Seidel (slide 53) trước cả khi định nghĩa chính thức được đưa ra — nên nhớ cái tên 'cầu sai' (spherical aberration) đã xuất hiện ngay từ đây.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s41">
+      <div class="slide-card-head">
+        <span class="slide-num">#41</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="41" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-41.webp" alt="Slide 41" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Atmospheric Seeing effect (I)</span><span class="l-vi">Hiệu ứng Seeing khí quyển (I)</span></h3>
+          <p class="l-en">Example image: M100, a spiral galaxy in the Virgo Cluster, showing how atmospheric seeing blurs ground-based images.</p>
+          <p class="l-vi">Ảnh ví dụ: M100, một thiên hà xoắn ốc trong Cụm Virgo, minh hoạ seeing khí quyển làm mờ ảnh chụp từ mặt đất.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the first visual evidence in the deck for the word 'seeing' used casually back on slide 23 — pair it with slide 42 to see the same effect, and with Module 01's seeing section for the full physics (Fried parameter, FWHM) behind what you're looking at.</span><span class="l-vi">Đây là bằng chứng hình ảnh đầu tiên trong bài giảng cho từ 'seeing' vốn chỉ được nhắc lướt ở slide 23 — ghép với slide 42 để thấy cùng hiệu ứng đó, và với mục seeing ở Module 01 để có đầy đủ vật lý (tham số Fried, FWHM) đứng sau những gì bạn đang nhìn thấy.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s42">
+      <div class="slide-card-head">
+        <span class="slide-num">#42</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="42" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-42.webp" alt="Slide 42" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Atmospheric Seeing effect (II)</span><span class="l-vi">Hiệu ứng Seeing khí quyển (II)</span></h3>
+          <p class="l-en">Continuation of the seeing-effect illustration, likely comparing blurred vs corrected images.</p>
+          <p class="l-vi">Tiếp nối minh hoạ hiệu ứng seeing, có thể là so sánh ảnh bị mờ và ảnh đã hiệu chỉnh.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">If this second slide indeed pairs a blurred image against a sharper one, it is foreshadowing the entire adaptive-optics section (slides 62-64): the 'before/after' comparison repeats explicitly and with real numbers (0.57" vs 0.13" FWHM) in Part 2 of this lecture, slide 60.</span><span class="l-vi">Nếu slide thứ hai này thực sự ghép một ảnh bị mờ với một ảnh sắc nét hơn, nó đang báo trước cả phần quang học thích nghi (slide 62-64): phép so sánh 'trước/sau' lặp lại rõ ràng với số liệu thật (0.57" so với 0.13" FWHM) ở Part 2 của bài giảng này, slide 60.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s43">
+      <div class="slide-card-head">
+        <span class="slide-num">#43</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="43" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-43.webp" alt="Slide 43" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Telescope Function 2: To see brighter</span><span class="l-vi">Chức năng 2 của kính: Thấy sáng hơn</span></h3>
+          <p class="l-en">Light-gathering power scales with (telescope diameter)^2. The slide's 'faint light of tobacco' example (illustrative, not a strict linear/quadratic derivation) ranks detection distance for: naked eye at night (~7 mm pupil, 4 km), a 50-cm telescope (~20,000 km), the BOAO 1.8-m (~265,000 km), the Keck 10-m (~2,000,000 km), and the GMT 25-m (~51,000,000 km, about 1/10 AU). Takeaway: larger telescopes matter most for spectroscopy, where you need lots of photons.</p>
+          <p class="l-vi">Công suất gom ánh sáng tỉ lệ với (đường kính kính)². Ví dụ 'ánh sáng điếu thuốc ở xa' trên slide (chỉ mang tính minh hoạ, không phải suy ra chặt chẽ theo quy luật tuyến tính/bậc hai) xếp hạng khoảng cách phát hiện được: mắt người ban đêm (đồng tử ~7mm, 4 km), kính 50cm (~20.000 km), kính BOAO 1.8m (~265.000 km), kính Keck 10m (~2.000.000 km), kính GMT 25m (~51.000.000 km, khoảng 1/10 AU). Kết luận: kính càng lớn càng quan trọng cho quang phổ (spectroscopy), vốn cần rất nhiều photon.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Caution: if you try to re-derive the tobacco-light distances from D² alone, the ratios won't match exactly — the module 02 page on this site deliberately does NOT build a calculator around that anecdote, only around the clean D² light-gathering-power ratio.</span><span class="l-vi">Lưu ý: nếu thử suy ngược khoảng cách trong ví dụ điếu thuốc chỉ bằng quy luật D², tỉ lệ sẽ không khớp hoàn toàn — trang module 02 của site này cố tình KHÔNG dựng máy tính dựa trên giai thoại đó, chỉ dựng dựa trên tỉ lệ D² thuần tuý.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s44">
+      <div class="slide-card-head">
+        <span class="slide-num">#44</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="44" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-44.webp" alt="Slide 44" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">A short history</span><span class="l-vi">Lược sử</span></h3>
+          <p class="l-en">The first telescope was built in the Netherlands in 1608 by Hans Lipperhey. The first person to use a telescope for astronomy was Galileo Galilei, one year later in 1609 — he immediately discovered the four largest moons of Jupiter, craters on the Moon, the phases of Venus, and resolved the Milky Way into individual stars.</p>
+          <p class="l-vi">Kính thiên văn đầu tiên được chế tạo tại Hà Lan năm 1608 bởi Hans Lipperhey. Người đầu tiên dùng kính thiên văn cho thiên văn học là Galileo Galilei, một năm sau đó, 1609 — ông ngay lập tức phát hiện bốn vệ tinh lớn nhất của Sao Mộc, các miệng hố trên Mặt Trăng, các pha của Sao Kim, và phân giải Ngân Hà thành từng ngôi sao riêng lẻ.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Only a one-year gap between invention (1608) and Galileo's first astronomical use (1609) — and within that same year he had already found four of the discoveries (Jupiter's moons, lunar craters, Venus phases, resolving the Milky Way) that modern textbooks still open with; it is worth remembering his telescope's aperture was only a few centimetres, nowhere near the ~1 m refractor ceiling discussed next.</span><span class="l-vi">Chỉ cách nhau một năm giữa lúc phát minh (1608) và lần đầu Galileo dùng cho thiên văn (1609) — và ngay trong năm đó ông đã tìm ra bốn phát hiện (vệ tinh Sao Mộc, miệng hố Mặt Trăng, pha Sao Kim, phân giải Ngân Hà) mà sách giáo khoa hiện đại vẫn mở đầu bằng chúng; đáng nhớ là khẩu độ kính của ông chỉ vài cm, còn xa mới chạm tới trần ~1 m của kính khúc xạ sẽ bàn ngay sau đây.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s45">
+      <div class="slide-card-head">
+        <span class="slide-num">#45</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="45" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-45.webp" alt="Slide 45" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Telescope designs</span><span class="l-vi">Các kiểu thiết kế kính thiên văn</span></h3>
+          <p class="l-en">The most fundamental property of a telescope is its aperture diameter, which sets both light-collecting power and resolution. Two basic varieties: refractors (objective is a lens, cannot be made much larger than ~1 m) and reflectors (objective is a mirror, largest single optical mirrors in use are ~8 m).</p>
+          <p class="l-vi">Thuộc tính cơ bản nhất của một kính thiên văn là đường kính khẩu độ, quyết định cả công suất gom sáng và độ phân giải. Hai kiểu cơ bản: kính khúc xạ (vật kính là thấu kính, không thể chế tạo lớn hơn ~1 m) và kính phản xạ (vật kính là gương, gương đơn lớn nhất đang dùng khoảng ~8 m).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">The ~1 m ceiling for refractors (lens sags under its own weight, and glass defects scale badly with size) is exactly why every giant telescope since Mount Wilson's 2.5-m Hooker telescope has been a reflector.</span><span class="l-vi">Giới hạn ~1 m cho kính khúc xạ (thấu kính bị võng dưới trọng lượng của chính nó, và khuyết tật thủy tinh tăng xấu theo kích thước) chính là lý do mọi kính thiên văn khổng lồ kể từ kính Hooker 2.5 m ở Mount Wilson đều là kính phản xạ.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s46">
+      <div class="slide-card-head">
+        <span class="slide-num">#46</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="46" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-46.webp" alt="Slide 46" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">(diagram, credited)</span><span class="l-vi">(sơ đồ, có ghi nguồn)</span></h3>
+          <p class="l-en">Diagram credited to astro.virginia.edu (Whittle, ASTR1230 lecture notes) — likely illustrating refractor/reflector optical paths, i.e. the ray-tracing picture behind the two designs just introduced on the previous slide.</p>
+          <p class="l-vi">Sơ đồ ghi nguồn astro.virginia.edu (bài giảng Whittle, ASTR1230) — có thể minh hoạ đường đi quang học của kính khúc xạ/phản xạ, tức là hình vẽ đường tia sáng đứng sau hai kiểu thiết kế vừa giới thiệu ở slide trước.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Borrowing a diagram from a university lecture note (Whittle's ASTR1230 at UVA) rather than drawing one from scratch is itself a small lesson in this course's composite nature, already flagged on slide 4 — several diagrams in this telescope section (this one, slide 47, and slide 49) share the same external credit.</span><span class="l-vi">Mượn một sơ đồ từ bài giảng đại học (ASTR1230 của Whittle tại UVA) thay vì tự vẽ lại từ đầu tự nó là một bài học nhỏ về bản chất tổng hợp của môn học này, đã được gắn cờ ở slide 4 — vài sơ đồ trong phần kính thiên văn này (slide này, slide 47, và slide 49) đều chung một nguồn trích dẫn bên ngoài.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s47">
+      <div class="slide-card-head">
+        <span class="slide-num">#47</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="47" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-47.webp" alt="Slide 47" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">(diagram, credited)</span><span class="l-vi">(sơ đồ, có ghi nguồn)</span></h3>
+          <p class="l-en">Further diagram with a credit line only (source text not fully captured) — immediately following the refractor/reflector diagram of slide 46, likely continuing the same optical-path illustration.</p>
+          <p class="l-vi">Sơ đồ khác chỉ có dòng ghi nguồn (không trích được đủ văn bản) — ngay sau sơ đồ khúc xạ/phản xạ ở slide 46, nhiều khả năng tiếp nối cùng một minh hoạ đường đi quang học.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Treat slides 46-47 as a pair rather than two separate topics: together they are the visual bridge between the refractor-vs-reflector text of slide 45 and the quantitative 'image formation' treatment (plate scale, s = F sinθ) that starts on slide 48.</span><span class="l-vi">Nên coi slide 46-47 là một cặp chứ không phải hai chủ đề riêng: cùng nhau chúng là cầu nối trực quan giữa phần chữ khúc xạ-so-với-phản xạ ở slide 45 và phần xử lý định lượng 'sự tạo ảnh' (plate scale, s = F sinθ) bắt đầu ở slide 48.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s48">
+      <div class="slide-card-head">
+        <span class="slide-num">#48</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="48" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-48.webp" alt="Slide 48" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Image formation by telescope</span><span class="l-vi">Sự tạo ảnh qua kính thiên văn</span></h3>
+          <p class="l-en">Two objects separated by angle θ on the sky will be separated by s = F·sin θ (the 'plate scale') in the focal plane, where F is the focal length.</p>
+          <p class="l-vi">Hai vật cách nhau một góc θ trên bầu trời sẽ cách nhau một khoảng s = F·sinθ ('plate scale') trên mặt phẳng tiêu, với F là tiêu cự.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">For the small angles used in astronomy, sinθ ≈ θ (radians), which is exactly why the plate-scale formula on slide 52 (S = 206265/F arcsec per mm) works as a linear relation.</span><span class="l-vi">Với các góc nhỏ dùng trong thiên văn, sinθ ≈ θ (radian), đây chính là lý do công thức plate scale ở slide 52 (S = 206265/F arcsec/mm) hoạt động như một quan hệ tuyến tính.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s49">
+      <div class="slide-card-head">
+        <span class="slide-num">#49</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="49" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-49.webp" alt="Slide 49" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Equatorial telescope mounts</span><span class="l-vi">Giá đỡ xích đạo</span></h3>
+          <p class="l-en">Photo/diagram of an equatorial telescope mount (credit: astro.virginia.edu, Whittle ASTR1230) — showing the mount's single tilted rotation axis, aligned with Earth's own rotation axis so that one motor can track a star across the sky.</p>
+          <p class="l-vi">Ảnh/sơ đồ giá đỡ xích đạo (nguồn: astro.virginia.edu, bài giảng Whittle ASTR1230) — cho thấy trục quay nghiêng duy nhất của giá đỡ, được căn thẳng hàng với chính trục quay Trái Đất để một động cơ duy nhất có thể theo dõi một ngôi sao di chuyển qua bầu trời.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This image is the concrete 'what does it look like' for the purely conceptual comparison that follows immediately on slide 50 (equatorial vs alt-azimuth) — look for the single tilted axis here, then contrast it mentally with an alt-az mount's two perpendicular axes.</span><span class="l-vi">Ảnh này là câu trả lời cụ thể cho 'nó trông như thế nào' của phần so sánh thuần khái niệm ngay sau đó ở slide 50 (xích đạo so với alt-azimuth) — tìm trục nghiêng duy nhất trong ảnh này, rồi so sánh trong đầu với hai trục vuông góc của giá đỡ alt-az.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s50">
+      <div class="slide-card-head">
+        <span class="slide-num">#50</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="50" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-50.webp" alt="Slide 50" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Equatorial vs. Alt-azimuth mounts</span><span class="l-vi">Giá đỡ xích đạo so với Alt-azimuth</span></h3>
+          <p class="l-en">Equatorial mount: celestial objects are tracked by uniform rotation around just one axis; big, bulky, expensive. Alt-azimuth mount: needs rotation around three axes (altitude, azimuth, field rotation); more compact and cheaper — now used on almost all telescopes, even amateur ones.</p>
+          <p class="l-vi">Giá đỡ xích đạo: theo dõi thiên thể bằng cách quay đều quanh đúng một trục; cồng kềnh, đắt tiền. Giá đỡ alt-azimuth: cần quay quanh ba trục (độ cao, phương vị, và xoay trường); gọn và rẻ hơn — hiện được dùng cho hầu hết kính thiên văn, kể cả kính nghiệp dư.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Alt-az only became practical once computers could handle the real-time three-axis tracking math — before that, the mechanical simplicity of equatorial tracking (one motor, one axis) won out despite the bulk.</span><span class="l-vi">Giá đỡ alt-az chỉ trở nên khả thi khi máy tính đủ mạnh để tính toán theo dõi ba trục theo thời gian thực — trước đó, sự đơn giản cơ khí của giá xích đạo (một motor, một trục) thắng thế dù cồng kềnh.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s51">
+      <div class="slide-card-head">
+        <span class="slide-num">#51</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="51" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-51.webp" alt="Slide 51" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Growth of telescope diameters over time</span><span class="l-vi">Sự tăng trưởng đường kính kính thiên văn theo thời gian</span></h3>
+          <p class="l-en">Historically, the diameter of the largest optical telescopes has roughly doubled every 30 years.</p>
+          <p class="l-vi">Trong lịch sử, đường kính của các kính thiên văn quang học lớn nhất đã tăng gấp đôi sau mỗi khoảng 30 năm.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This 'doubling every 30 years' rule is exactly what slide 27's three-mirror picture (5 m -&gt; 10 m -&gt; 30 m) draws to scale, and it is why GMT/TMT/ELT (25-40 m, slide 25) count as the next expected generation rather than an arbitrary jump.</span><span class="l-vi">Quy tắc 'gấp đôi sau mỗi 30 năm' này chính là điều hình ba gương ở slide 27 (5 m -&gt; 10 m -&gt; 30 m) vẽ đúng tỉ lệ, và là lý do GMT/TMT/ELT (25-40 m, slide 25) được coi là thế hệ tiếp theo được kỳ vọng, không phải một bước nhảy tuỳ tiện.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s52">
+      <div class="slide-card-head">
+        <span class="slide-num">#52</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="52" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-52.webp" alt="Slide 52" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Basic Properties</span><span class="l-vi">Các thông số cơ bản</span></h3>
+          <p class="l-en">Angular resolution — Rayleigh criterion: θ = 1.22 λ/D (ground-based telescopes are limited by seeing of at best 0.4–0.5 arcsec). f-ratio: focal length / aperture diameter (f/4 means F/D = 4; 'fast optics' = small f-ratio); the Airy disk is the circular-aperture diffraction pattern. Plate scale: S = 206265/F arcsec/mm (F in mm) — a low F gives a larger field of view (FOV).</p>
+          <p class="l-vi">Độ phân giải góc — tiêu chuẩn Rayleigh: θ = 1.22 λ/D (kính mặt đất bị giới hạn bởi seeing tốt nhất khoảng 0.4–0.5 arcsec). f-ratio: tiêu cự / đường kính khẩu độ (f/4 nghĩa là F/D = 4; 'quang học nhanh' = f-ratio nhỏ); đĩa Airy (Airy disk) là hình mẫu nhiễu xạ của khẩu độ tròn. Plate scale: S = 206265/F arcsec/mm (F tính bằng mm) — F nhỏ cho trường nhìn (FOV) rộng hơn.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">The three headline formulas of the whole deck, all implemented as live calculators on the Module 02 page of this site — verified against the slide-61 Hubble example (θ=0.04" at 4000 Å, D=2.4 m).</span><span class="l-vi">Ba công thức trọng tâm của cả bài giảng, đều đã được dựng thành máy tính tương tác ở trang Module 02 của site này — đã kiểm chứng khớp với ví dụ Hubble ở slide 61 (θ=0.04" ở 4000 Å, D=2.4 m).</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s53">
+      <div class="slide-card-head">
+        <span class="slide-num">#53</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="53" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-53.webp" alt="Slide 53" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Seidel Aberrations</span><span class="l-vi">Quang sai Seidel</span></h3>
+          <p class="l-en">Spherical aberration: light rays aren't all bent to a single point (spherical mirrors have this). Coma: off-axis sources are elongated, comet-like, because focal length depends on off-axis angle. Astigmatism: an off-axis, symmetric aberration from light focusing differently in different planes. Field curvature: the focal plane is curved rather than flat. Distortion: plate scale depends on off-axis angle.</p>
+          <p class="l-vi">Cầu sai (spherical aberration): các tia sáng không hội tụ về đúng một điểm (gương cầu mắc lỗi này). Coma: nguồn sáng lệch trục bị kéo dài như sao chổi, do tiêu cự phụ thuộc vào góc lệch trục. Loạn thị (astigmatism): quang sai đối xứng lệch trục do ánh sáng hội tụ khác nhau ở các mặt phẳng khác nhau. Cong trường (field curvature): mặt phẳng tiêu bị cong thay vì phẳng. Méo hình (distortion): plate scale phụ thuộc vào góc lệch trục.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">These five names (plus chromatic aberration, covered in Kitchin ch.1 but not on this slide) are the standard vocabulary of optical design — expect them to reappear whenever an instrument's field of view is discussed.</span><span class="l-vi">Năm tên gọi này (cộng với sắc sai/chromatic aberration, có trong Kitchin ch.1 nhưng không có trên slide này) là từ vựng chuẩn của thiết kế quang học — chúng sẽ xuất hiện lại bất cứ khi nào bàn về trường nhìn của một thiết bị.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s54">
+      <div class="slide-card-head">
+        <span class="slide-num">#54</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="54" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-54.webp" alt="Slide 54" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Coma &amp; Astigmatism (images)</span><span class="l-vi">Coma &amp; Loạn thị (hình minh hoạ)</span></h3>
+          <p class="l-en">Example images illustrating coma and astigmatism patterns.</p>
+          <p class="l-vi">Ảnh ví dụ minh hoạ hình dạng quang sai coma và loạn thị.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Seeing the actual elongated, comet-like shape of coma and the stretched cross-shape of astigmatism here makes the dry definitions on slide 53 concrete — this is the image to recall when later diagnosing a real star field image that looks 'off' near the edges but sharp in the center.</span><span class="l-vi">Nhìn thấy hình dạng kéo dài như sao chổi thật của coma và hình chữ thập kéo giãn của loạn thị ở đây khiến các định nghĩa khô khan ở slide 53 trở nên cụ thể — đây chính là hình ảnh cần nhớ lại khi sau này chẩn đoán một ảnh trường sao thật trông 'lệch' ở rìa nhưng vẫn sắc nét ở giữa.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s55">
+      <div class="slide-card-head">
+        <span class="slide-num">#55</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="55" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-55.webp" alt="Slide 55" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Reducing Aberrations: Ritchey–Chrétien</span><span class="l-vi">Giảm quang sai: Ritchey–Chrétien</span></h3>
+          <p class="l-en">The Ritchey–Chrétien is a special type of Cassegrain telescope designed to eliminate coma. Both the primary and secondary mirrors are hyperbolic, giving a larger aberration-free field of view — appropriate for large-area surveys.</p>
+          <p class="l-vi">Kính Ritchey–Chrétien là một dạng đặc biệt của kính Cassegrain, thiết kế để loại bỏ coma. Cả gương chính và gương phụ đều có dạng hyperbolic, cho trường nhìn không quang sai rộng hơn — phù hợp cho các khảo sát diện rộng.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is why most modern large survey telescopes (including several in the slide-65 list: SDSS, DES) use Ritchey–Chrétien-family optics rather than a plain Cassegrain.</span><span class="l-vi">Đây là lý do hầu hết các kính khảo sát diện rộng hiện đại (kể cả vài kính trong danh sách slide 65: SDSS, DES) dùng quang học họ Ritchey–Chrétien thay vì Cassegrain thường.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s56">
+      <div class="slide-card-head">
+        <span class="slide-num">#56</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="56" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-56.webp" alt="Slide 56" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">How does a telescope work?</span><span class="l-vi">Kính thiên văn hoạt động như thế nào?</span></h3>
+          <p class="l-en">The basic principle is simple: light (or other EM radiation) is collected by a lens or mirror and focused. 'The job of the telescope structure is to keep a few grams of aluminium at the right shape and pointed in the right direction.' A telescope isn't very useful by itself — it needs instruments to further process and record the light.</p>
+          <p class="l-vi">Nguyên lý cơ bản rất đơn giản: ánh sáng (hoặc bức xạ điện từ khác) được thu bởi thấu kính hoặc gương rồi hội tụ. 'Nhiệm vụ của cấu trúc kính thiên văn là giữ vài gram nhôm đúng hình dạng và đúng hướng.' Bản thân kính thiên văn không có nhiều tác dụng — nó cần các thiết bị (instrument) để xử lý và ghi lại ánh sáng tiếp theo.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This quote is the bridge to the Detectors/Imaging/Photometry modules (not yet built): the telescope only collects light, the detector is what actually turns it into data.</span><span class="l-vi">Câu trích dẫn này là cầu nối tới các module Đầu dò/Tạo ảnh/Trắc quang (chưa dựng được): kính thiên văn chỉ thu ánh sáng, đầu dò (detector) mới là thứ biến nó thành dữ liệu thật sự.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s57">
+      <div class="slide-card-head">
+        <span class="slide-num">#57</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="57" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-57.webp" alt="Slide 57" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Ground Based Telescopes: Keck &amp; VLT</span><span class="l-vi">Kính mặt đất: Ví dụ Keck &amp; VLT</span></h3>
+          <p class="l-en">Twin 10-m telescopes on Mauna Kea, Hawaii. Primary mirrors are composed of 36 hexagonal segments controlled by active optics.</p>
+          <p class="l-vi">Cặp kính 10 m song sinh trên đỉnh Mauna Kea, Hawaii. Gương chính gồm 36 mảnh gương lục giác được điều khiển bởi hệ quang học chủ động (active optics).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Note the distinction (easy to confuse): 'active optics' here slowly reshapes the segmented 10-m mirror itself; 'adaptive optics' (slides 62-64) is a separate, much faster system correcting atmospheric turbulence.</span><span class="l-vi">Lưu ý phân biệt (dễ nhầm): 'active optics' ở đây chỉnh hình dạng gương phân mảnh 10m một cách chậm; còn 'adaptive optics' (slide 62-64) là một hệ thống khác, nhanh hơn nhiều, để sửa nhiễu loạn khí quyển.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s58">
+      <div class="slide-card-head">
+        <span class="slide-num">#58</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="58" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-58.webp" alt="Slide 58" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Keck Instruments</span><span class="l-vi">Các thiết bị của Keck</span></h3>
+          <p class="l-en">Visible light (300–1000 nm): DEIMOS (faint-object, multi-slit imaging spectrograph, moderate resolution, FOV 16.7'×5'), HIRES (high-resolution spectrograph), LRIS (faint-object, low-resolution, multi-object spectrograph), ESI (spectrograph+imager, blue to infrared in one exposure, switchable between 3 modes). Near-IR (1000–5000 nm): NIRC2 (near-IR camera+spectrograph with AO, plate scale 0.01–0.04", max FOV 40"), NIRSPEC (moderate/high-res near-IR spectrograph), OSIRIS (near-IR integral field spectrograph with AO, near diffraction-limit resolution, small FOV).</p>
+          <p class="l-vi">Ánh sáng khả kiến (300–1000 nm): DEIMOS (máy quang phổ ảnh đa khe cho vật mờ, phân giải vừa, FOV 16.7'×5'), HIRES (máy quang phổ phân giải cao), LRIS (máy quang phổ đa vật, phân giải thấp, cho vật mờ), ESI (vừa quang phổ vừa chụp ảnh, từ lam tới hồng ngoại trong một lần phơi sáng, chuyển đổi được 3 chế độ). Near-IR (1000–5000 nm): NIRC2 (camera + quang phổ near-IR dùng cùng AO, plate scale 0.01–0.04", FOV tối đa 40"), NIRSPEC (máy quang phổ near-IR phân giải vừa/cao), OSIRIS (máy quang phổ trường tích phân near-IR dùng AO, phân giải gần giới hạn nhiễu xạ, FOV nhỏ).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This instrument roster is the concrete proof of slide 56's claim 'a telescope needs instruments to be useful' — Keck itself (the 10-m mirror from slide 57) is just light-collecting hardware; DEIMOS, HIRES, NIRC2 and the rest are what actually turn that light into science, and NIRC2/OSIRIS explicitly need the adaptive optics covered on slides 62-64 to reach their quoted resolution.</span><span class="l-vi">Danh sách thiết bị này là bằng chứng cụ thể cho khẳng định ở slide 56 'một kính thiên văn cần thiết bị mới hữu ích' — bản thân Keck (gương 10m ở slide 57) chỉ là phần cứng thu ánh sáng; DEIMOS, HIRES, NIRC2 và các thiết bị khác mới là thứ thực sự biến ánh sáng đó thành khoa học, và NIRC2/OSIRIS cần rõ ràng quang học thích nghi (slide 62-64) mới đạt được độ phân giải đã công bố.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s59">
+      <div class="slide-card-head">
+        <span class="slide-num">#59</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="59" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-59.webp" alt="Slide 59" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">(section number only)</span><span class="l-vi">(chỉ có số trang)</span></h3>
+          <p class="l-en">Transition slide carrying only a page number.</p>
+          <p class="l-vi">Slide chuyển tiếp chỉ có số trang.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">A brief pause between the two paired 'great observatory' examples of this section: Keck (slides 57-58, Hawaii, Northern Hemisphere) just finished, and VLT (slide 60, Chile, Southern Hemisphere) is about to start — together they cover both hemispheres' premier 8-10 m class facilities.</span><span class="l-vi">Một khoảng dừng ngắn giữa hai ví dụ 'đài quan sát lớn' được ghép cặp trong phần này: Keck (slide 57-58, Hawaii, Bán cầu Bắc) vừa kết thúc, và VLT (slide 60, Chile, Bán cầu Nam) sắp bắt đầu — cùng nhau chúng phủ các cơ sở lớp 8-10 m hàng đầu của cả hai bán cầu.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s60">
+      <div class="slide-card-head">
+        <span class="slide-num">#60</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="60" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-60.webp" alt="Slide 60" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">VLT Instrumentation</span><span class="l-vi">Thiết bị của VLT</span></h3>
+          <p class="l-en">Illustration slide listing/depicting VLT (Very Large Telescope) instruments — the Southern Hemisphere counterpart to Keck's instrument suite on slide 58.</p>
+          <p class="l-vi">Slide minh hoạ/liệt kê các thiết bị của VLT (Very Large Telescope) — đối trọng ở Bán cầu Nam cho bộ thiết bị của Keck ở slide 58.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">VLT (four 8-m units at Paranal, Chile, already named in slide 25's list) mirrors the Keck case exactly: a world-class mirror on its own is not the whole story, it needs an instrument suite just like Keck's DEIMOS/HIRES/NIRC2 roster to actually produce science.</span><span class="l-vi">VLT (bốn đơn vị 8m tại Paranal, Chile, đã nêu tên trong danh sách ở slide 25) phản chiếu đúng trường hợp Keck: một gương đẳng cấp thế giới tự nó chưa phải toàn bộ câu chuyện, nó cần một bộ thiết bị y như danh sách DEIMOS/HIRES/NIRC2 của Keck mới thực sự tạo ra khoa học.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s61">
+      <div class="slide-card-head">
+        <span class="slide-num">#61</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="61" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-61.webp" alt="Slide 61" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Ground vs. Space: Spatial Resolution</span><span class="l-vi">Mặt đất so với không gian: Độ phân giải không gian</span></h3>
+          <p class="l-en">Hubble's diffraction limit: θ = 1.22 λ/2.4 m = 0.04 arcsec at 4000 Å. Keck: even very good seeing is only on the order of 0.4–0.5 arcsec for ground-based telescopes (depends somewhat on wavelength) — i.e. the atmosphere blurs ground images about 10× more than Hubble's own diffraction limit.</p>
+          <p class="l-vi">Giới hạn nhiễu xạ của Hubble: θ = 1.22 λ/2.4 m = 0.04 arcsec ở bước sóng 4000 Å. Keck: ngay cả seeing rất tốt cũng chỉ đạt cỡ 0.4–0.5 arcsec cho kính mặt đất (phụ thuộc phần nào vào bước sóng) — nghĩa là khí quyển làm mờ ảnh mặt đất gấp khoảng 10 lần so với chính giới hạn nhiễu xạ của Hubble.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This 10× gap is precisely the number adaptive optics (next slide) is built to close — AO claims up to 0.05" resolution, actually beating Hubble's diffraction limit in the near-IR.</span><span class="l-vi">Khoảng cách 10 lần này chính là con số mà quang học thích nghi (slide sau) được xây dựng để thu hẹp — AO đạt tới độ phân giải 0.05", thực sự vượt qua cả giới hạn nhiễu xạ của Hubble ở near-IR.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s62">
+      <div class="slide-card-head">
+        <span class="slide-num">#62</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="62" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-62.webp" alt="Slide 62" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Adaptive Optics (I)</span><span class="l-vi">Quang học thích nghi (I)</span></h3>
+          <p class="l-en">The shape of the incoming wavefront is measured; a computer calculates the optimal mirror shape, and a deformable mirror corrects the distortion. This must happen very fast, since the atmosphere changes on millisecond timescales. The wavefront is measured using either a bright natural guide star (which limits usable sky area) or a laser.</p>
+          <p class="l-vi">Hình dạng mặt sóng tới được đo; máy tính tính ra hình dạng gương tối ưu, và một gương biến dạng (deformable mirror) sửa méo đó. Việc này phải diễn ra rất nhanh, vì khí quyển thay đổi ở thang thời gian mili giây. Mặt sóng được đo bằng một ngôi sao dẫn đường tự nhiên đủ sáng (giới hạn vùng trời khả dụng) hoặc bằng laser.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">The millisecond timescale is the key engineering constraint: it's why AO needs a dedicated real-time control loop, not just a one-time optical fix like COSTAR (slide 40).</span><span class="l-vi">Thang thời gian mili giây là ràng buộc kỹ thuật then chốt: đây là lý do AO cần một vòng điều khiển thời gian thực riêng, chứ không chỉ là một lần sửa quang học như COSTAR (slide 40).</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s63">
+      <div class="slide-card-head">
+        <span class="slide-num">#63</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="63" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-63.webp" alt="Slide 63" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Adaptive Optics (II) — performance</span><span class="l-vi">Quang học thích nghi (II) — hiệu năng</span></h3>
+          <p class="l-en">Spatial resolution can be as good as 0.05 arcsec depending on conditions and guide-star magnitude — somewhat better than HST's diffraction limit in the near-IR (trade-off: limited field of view). Strehl ratio: ratio of a point source's peak intensity to the theoretical maximum; S = 0.5–0.6 at best for Keck AO.</p>
+          <p class="l-vi">Độ phân giải không gian có thể đạt tới 0.05 arcsec tuỳ điều kiện và độ sáng sao dẫn đường — tốt hơn cả giới hạn nhiễu xạ của HST ở near-IR (đánh đổi: trường nhìn bị giới hạn). Tỉ số Strehl (Strehl ratio): tỉ lệ cường độ đỉnh thực tế của một nguồn điểm so với cường độ đỉnh lý thuyết tối đa; S = 0.5–0.6 là tốt nhất đạt được với AO của Keck.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Strehl ratio = 1 would mean a perfect, diffraction-limited image; 0.5–0.6 means AO recovers roughly half the theoretical peak sharpness — good, but not a full 'cheat' around the atmosphere.</span><span class="l-vi">Tỉ số Strehl = 1 nghĩa là ảnh hoàn hảo, đạt giới hạn nhiễu xạ; 0.5–0.6 nghĩa là AO khôi phục được khoảng một nửa độ sắc nét đỉnh lý thuyết — tốt, nhưng không phải 'vượt qua hoàn toàn' khí quyển.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s64">
+      <div class="slide-card-head">
+        <span class="slide-num">#64</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="64" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-64.webp" alt="Slide 64" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Adaptive Optics (repeated slide)</span><span class="l-vi">Quang học thích nghi (slide lặp lại)</span></h3>
+          <p class="l-en">This slide repeats the same adaptive-optics description as slide 62 verbatim — likely a duplicate left over from merging lecture notes from multiple sources (see credits, slide 4).</p>
+          <p class="l-vi">Slide này lặp lại nguyên văn mô tả quang học thích nghi giống hệt slide 62 — nhiều khả năng là bản trùng lặp sót lại khi gộp lecture note từ nhiều nguồn khác nhau (xem phần credit ở slide 4).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Noted here per the walkthrough standard's rule to flag source-deck issues honestly rather than silently re-explaining the same content twice.</span><span class="l-vi">Ghi chú tại đây theo đúng quy tắc của chuẩn lecture-walkthrough: nêu rõ lỗi/trùng lặp của deck gốc một cách lịch sự, thay vì lặng lẽ giảng lại y nguyên nội dung lần thứ hai.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s65">
+      <div class="slide-card-head">
+        <span class="slide-num">#65</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="65" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part1/slide-65.webp" alt="Slide 65" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Large Area Optical Surveys</span><span class="l-vi">Các khảo sát quang học diện rộng</span></h3>
+          <p class="l-en">2dF Galaxy Redshift Survey: spectroscopic survey of ~250,000 objects with the 3.9-m Anglo-Australian Telescope, 1997–2002, covering 1500 deg². Sloan Digital Sky Survey (SDSS): 2.5-m at Apache Point, NM — imaging 14,555 deg² (35% of the sky) in 5 filters, spectroscopy of over 1 million objects. Dark Energy Survey: 5000 deg² in 5 bands on the Blanco 4-m telescope. LSST: 6-band (0.3–1.1 μm), 20,000 deg² survey with an 8.4-m telescope and a 3.5°-diameter field of view.</p>
+          <p class="l-vi">2dF Galaxy Redshift Survey: khảo sát quang phổ ~250.000 thiên thể bằng kính Anglo-Australian 3.9 m, 1997–2002, phủ 1500 deg². Sloan Digital Sky Survey (SDSS): kính 2.5 m tại Apache Point, New Mexico — chụp ảnh 14.555 deg² (35% bầu trời) qua 5 bộ lọc, quang phổ hơn 1 triệu thiên thể. Dark Energy Survey: 5000 deg² qua 5 dải màu bằng kính Blanco 4 m. LSST: khảo sát 6 dải màu (0.3–1.1 μm), 20.000 deg², kính 8.4 m với trường nhìn đường kính 3.5°.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This closing slide ties back to slide 55 (Ritchey–Chrétien optics enable exactly this kind of wide, aberration-free survey) and previews why Statistics/Python (modules 06-07, not yet built) matter: a million spectra or 20,000 deg² of images cannot be analysed by hand.</span><span class="l-vi">Slide kết này nối lại với slide 55 (quang học Ritchey–Chrétien cho phép đúng kiểu khảo sát diện rộng không quang sai này) và báo trước vì sao module Thống kê/Python (06-07, chưa dựng) lại quan trọng: hơn một triệu phổ hay 20.000 deg² ảnh không thể phân tích bằng tay.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+  <h2 id="exercises">Bài tập / Exercises (8 bài, dựa trên các slide định lượng)</h2>
+  
+    <div class="ex-card">
+      <p><b>Bài 1</b> <span class="ex-ref">(dựa trên slide 39)</span></p>
+      <p class="l-en">A telescope has an aperture of D = 0.5 m. Using the slide-39 rule of thumb (resolving power ≈ 1.2λ/D), estimate its angular resolution at λ = 550 nm.</p>
+      <p class="l-vi">Một kính thiên văn có khẩu độ D = 0.5 m. Dùng công thức ước lượng ở slide 39 (độ phân giải ≈ 1.2λ/D), tính độ phân giải góc của nó ở λ = 550 nm.</p>
+      <details>
+        <summary>Xem lời giải / Show solution</summary>
+        <p class="l-en" style="white-space:pre-line">Step 1 (convert units): λ = 550 nm = 550×10⁻⁹ m = 5.5×10⁻⁷ m.<br>Step 2 (apply the rule of thumb): θ(rad) = 1.2 × λ/D = 1.2 × 5.5×10⁻⁷ / 0.5 = 1.32×10⁻⁶ rad.<br>Step 3 (convert radians to arcsec, ×206265): θ = 1.32×10⁻⁶ × 206265 = 0.272 arcsec.<br>So a 0.5-m telescope can, in principle, separate two points 0.27 arcsec apart at this wavelength — a useful sanity-check number before using the more precise 1.22 factor in Exercise 2.</p>
+        <p class="l-vi" style="white-space:pre-line">Bước 1 (đổi đơn vị): λ = 550 nm = 550×10⁻⁹ m = 5.5×10⁻⁷ m.<br>Bước 2 (áp công thức ước lượng): θ(rad) = 1.2 × λ/D = 1.2 × 5.5×10⁻⁷ / 0.5 = 1.32×10⁻⁶ rad.<br>Bước 3 (đổi radian sang arcsec, nhân 206265): θ = 1.32×10⁻⁶ × 206265 = 0.272 arcsec.<br>Vậy một kính 0.5 m, về nguyên tắc, có thể tách được hai điểm cách nhau 0.27 arcsec ở bước sóng này — một con số kiểm tra hữu ích trước khi dùng hệ số 1.22 chính xác hơn ở Bài 2.</p>
+        <p><b>Đáp số:</b> ≈ 0.27"
+          <span class="chk-badge">✓ đã kiểm tra bằng máy (verify_optics_formulas.py)</span>
+        </p>
+      </details>
+    </div>
+
+    <div class="ex-card">
+      <p><b>Bài 2</b> <span class="ex-ref">(dựa trên slide 52)</span></p>
+      <p class="l-en">Using the precise Rayleigh criterion θ = 1.22λ/D, compute the diffraction-limited resolution of the GMT (D = 25 m) at λ = 500 nm. Compare with ground seeing (0.4-0.5").</p>
+      <p class="l-vi">Dùng tiêu chuẩn Rayleigh chính xác θ = 1.22λ/D, tính độ phân giải giới hạn nhiễu xạ của GMT (D = 25 m) ở λ = 500 nm. So sánh với seeing mặt đất (0.4-0.5").</p>
+      <details>
+        <summary>Xem lời giải / Show solution</summary>
+        <p class="l-en" style="white-space:pre-line">Step 1: λ = 500×10⁻⁹ m, D = 25 m.<br>Step 2: θ(rad) = 1.22 × 500×10⁻⁹ / 25 = 2.44×10⁻⁸ rad.<br>Step 3: θ(arcsec) = 2.44×10⁻⁸ × 206265 = 0.00503 arcsec.<br>Step 4 (compare): 0.4"/0.00503" ≈ 80, and 0.5"/0.00503" ≈ 100 — so GMT's theoretical diffraction limit is 80-100× sharper than ordinary ground seeing. Without correcting for the atmosphere, GMT could never actually reach 0.005" resolution — this gap is exactly why adaptive optics (slides 62-64) exists.</p>
+        <p class="l-vi" style="white-space:pre-line">Bước 1: λ = 500×10⁻⁹ m, D = 25 m.<br>Bước 2: θ(rad) = 1.22 × 500×10⁻⁹ / 25 = 2.44×10⁻⁸ rad.<br>Bước 3: θ(arcsec) = 2.44×10⁻⁸ × 206265 = 0.00503 arcsec.<br>Bước 4 (so sánh): 0.4"/0.00503" ≈ 80, và 0.5"/0.00503" ≈ 100 — vậy giới hạn nhiễu xạ lý thuyết của GMT sắc nét hơn seeing mặt đất thông thường 80-100 lần. Nếu không hiệu chỉnh khí quyển, GMT không bao giờ thực sự đạt được độ phân giải 0.005" — khoảng cách này chính là lý do quang học thích nghi (slide 62-64) tồn tại.</p>
+        <p><b>Đáp số:</b> ≈ 0.005" (diffraction limit) vs 0.4-0.5" (seeing)
+          <span class="chk-badge">✓ đã kiểm tra bằng máy (verify_optics_formulas.py)</span>
+        </p>
+      </details>
+    </div>
+
+    <div class="ex-card">
+      <p><b>Bài 3</b> <span class="ex-ref">(dựa trên slide 52)</span></p>
+      <p class="l-en">A telescope has D = 1 m and operates at f/4. What is its focal length F, and its plate scale S in arcsec/mm?</p>
+      <p class="l-vi">Một kính có D = 1 m và tỉ số tiêu cự f/4. Tính tiêu cự F và plate scale S (arcsec/mm).</p>
+      <details>
+        <summary>Xem lời giải / Show solution</summary>
+        <p class="l-en" style="white-space:pre-line">Step 1 (focal length from f-ratio): F = f-ratio × D = 4 × 1 m = 4 m.<br>Step 2 (convert to mm, since plate scale is per mm): F = 4 m = 4000 mm.<br>Step 3 (plate scale): S = 206265/F = 206265/4000 = 51.57 arcsec/mm.<br>Interpretation: every millimetre on the detector corresponds to about 51.6 arcsec on the sky — useful for working out how large a chip you need to fit a given field of view.</p>
+        <p class="l-vi" style="white-space:pre-line">Bước 1 (tiêu cự từ f-ratio): F = f-ratio × D = 4 × 1 m = 4 m.<br>Bước 2 (đổi sang mm, vì plate scale tính theo mm): F = 4 m = 4000 mm.<br>Bước 3 (plate scale): S = 206265/F = 206265/4000 = 51.57 arcsec/mm.<br>Diễn giải: mỗi milimét trên đầu dò tương ứng khoảng 51.6 arcsec trên bầu trời — hữu ích để tính xem cần chip cỡ nào mới đủ trường nhìn mong muốn.</p>
+        <p><b>Đáp số:</b> F = 4000 mm, S ≈ 51.57 arcsec/mm
+          <span class="chk-badge">✓ đã kiểm tra bằng máy (verify_optics_formulas.py)</span>
+        </p>
+      </details>
+    </div>
+
+    <div class="ex-card">
+      <p><b>Bài 4</b> <span class="ex-ref">(dựa trên slide 43)</span></p>
+      <p class="l-en">Using the light-gathering-power rule (∝ D²), how many times more light does the Keck 10-m collect than the BOAO 1.8-m in the same exposure time?</p>
+      <p class="l-vi">Dùng quy luật công suất gom sáng (∝ D²), kính Keck 10m thu được gấp bao nhiêu lần ánh sáng so với kính BOAO 1.8m trong cùng thời gian phơi sáng?</p>
+      <details>
+        <summary>Xem lời giải / Show solution</summary>
+        <p class="l-en" style="white-space:pre-line">Step 1 (set up the ratio): power ratio = (D_Keck/D_BOAO)² = (10/1.8)².<br>Step 2 (compute the inner ratio): 10/1.8 = 5.556.<br>Step 3 (square it): 5.556² = 30.9.<br>So Keck collects about 31× more photons per second than BOAO on the same target — this is why large telescopes matter most for spectroscopy (slide 43), which splits light into many wavelength bins and needs lots of photons in each one.</p>
+        <p class="l-vi" style="white-space:pre-line">Bước 1 (lập tỉ lệ): tỉ lệ công suất = (D_Keck/D_BOAO)² = (10/1.8)².<br>Bước 2 (tính tỉ lệ bên trong): 10/1.8 = 5.556.<br>Bước 3 (bình phương): 5.556² = 30.9.<br>Vậy Keck thu được khoảng 31 lần số photon mỗi giây so với BOAO trên cùng mục tiêu — đây là lý do kính lớn quan trọng nhất cho quang phổ (slide 43), vốn tách ánh sáng thành nhiều ô bước sóng và cần nhiều photon trong mỗi ô.</p>
+        <p><b>Đáp số:</b> ≈ 30.9×
+          <span class="chk-badge">✓ đã kiểm tra bằng máy (verify_optics_formulas.py)</span>
+        </p>
+      </details>
+    </div>
+
+    <div class="ex-card">
+      <p><b>Bài 5</b> <span class="ex-ref">(dựa trên slide 61)</span></p>
+      <p class="l-en">Verify the slide-61 claim: for Hubble (D=2.4 m) at λ=4000 Å, show θ ≈ 0.04".</p>
+      <p class="l-vi">Kiểm chứng khẳng định ở slide 61: với Hubble (D=2.4 m) ở λ=4000 Å, chứng minh θ ≈ 0.04".</p>
+      <details>
+        <summary>Xem lời giải / Show solution</summary>
+        <p class="l-en" style="white-space:pre-line">Step 1 (convert wavelength): λ = 4000 Å = 4000×10⁻¹⁰ m = 4×10⁻⁷ m.<br>Step 2 (Rayleigh criterion in radians): θ = 1.22 × 4×10⁻⁷ / 2.4 = 2.033×10⁻⁷ rad.<br>Step 3 (convert to arcsec): θ = 2.033×10⁻⁷ × 206265 = 0.0419 arcsec.<br>Step 4 (round): 0.0419" rounds to 0.04", matching the slide exactly.</p>
+        <p class="l-vi" style="white-space:pre-line">Bước 1 (đổi bước sóng): λ = 4000 Å = 4000×10⁻¹⁰ m = 4×10⁻⁷ m.<br>Bước 2 (tiêu chuẩn Rayleigh, đơn vị radian): θ = 1.22 × 4×10⁻⁷ / 2.4 = 2.033×10⁻⁷ rad.<br>Bước 3 (đổi sang arcsec): θ = 2.033×10⁻⁷ × 206265 = 0.0419 arcsec.<br>Bước 4 (làm tròn): 0.0419" làm tròn thành 0.04", khớp đúng với slide.</p>
+        <p><b>Đáp số:</b> 0.042" ≈ 0.04" (slide value)
+          <span class="chk-badge">✓ đã kiểm tra bằng máy (verify_optics_formulas.py)</span>
+        </p>
+      </details>
+    </div>
+
+    <div class="ex-card">
+      <p><b>Bài 6</b> <span class="ex-ref">(dựa trên slide 63)</span></p>
+      <p class="l-en">If a perfect (diffraction-limited) point source would have peak intensity 100 (arbitrary units), what peak intensity does Keck AO actually deliver at its best Strehl ratio (0.6)?</p>
+      <p class="l-vi">Nếu một nguồn điểm lý tưởng (giới hạn nhiễu xạ) có cường độ đỉnh là 100 (đơn vị tuỳ ý), AO của Keck ở tỉ số Strehl tốt nhất (0.6) thực tế cho cường độ đỉnh bao nhiêu?</p>
+      <details>
+        <summary>Xem lời giải / Show solution</summary>
+        <p class="l-en" style="white-space:pre-line">Step 1 (definition): Strehl ratio S = I_actual / I_theoretical.<br>Step 2 (rearrange): I_actual = S × I_theoretical = 0.6 × 100 = 60.<br>Interpretation: even at Keck's BEST recorded AO performance, the star's peak brightness only reaches 60% of what a perfect, atmosphere-free telescope of the same size would achieve — a concrete number for 'AO helps a lot, but doesn't fully cancel the atmosphere'.</p>
+        <p class="l-vi" style="white-space:pre-line">Bước 1 (định nghĩa): tỉ số Strehl S = I_thực tế / I_lý thuyết.<br>Bước 2 (biến đổi): I_thực tế = S × I_lý thuyết = 0.6 × 100 = 60.<br>Diễn giải: ngay cả ở hiệu năng AO TỐT NHẤT từng ghi nhận của Keck, độ sáng đỉnh của sao cũng chỉ đạt 60% so với một kính hoàn hảo, không khí quyển cùng kích thước — một con số cụ thể cho việc 'AO giúp rất nhiều, nhưng không triệt tiêu hoàn toàn khí quyển'.</p>
+        <p><b>Đáp số:</b> 60 (đơn vị tuỳ ý)
+          
+        </p>
+      </details>
+    </div>
+
+    <div class="ex-card">
+      <p><b>Bài 7</b> <span class="ex-ref">(dựa trên slide 45)</span></p>
+      <p class="l-en">(Concept) Why can refractors not be built much larger than ~1 m, while mirror-based reflectors can reach ~8-10 m single segments?</p>
+      <p class="l-vi">(Khái niệm) Vì sao kính khúc xạ không thể chế tạo lớn hơn ~1 m, trong khi kính phản xạ dùng gương có thể đạt ~8-10 m mỗi mảnh?</p>
+      <details>
+        <summary>Xem lời giải / Show solution</summary>
+        <p class="l-en" style="white-space:pre-line">A lens can only be supported at its edge (light must pass through the whole piece of glass, so nothing can block the middle), so beyond ~1 m it sags and distorts under its own weight, and internal glass defects (bubbles, inhomogeneities) scale up badly with volume. A mirror only needs its FRONT surface to be optically perfect — light never passes through it — so it can be supported across its entire back surface with a cellular structure, and (as on Keck, slide 57) can even be built from actively-controlled segments rather than one solid piece.</p>
+        <p class="l-vi" style="white-space:pre-line">Thấu kính chỉ có thể đỡ ở viền (ánh sáng phải xuyên qua toàn bộ tấm kính, nên không có gì được che ở giữa), nên quá ~1 m nó sẽ võng và biến dạng dưới trọng lượng chính nó, và các khuyết tật bên trong thủy tinh (bọt khí, không đồng nhất) tăng xấu theo thể tích. Gương chỉ cần bề mặt TRƯỚC hoàn hảo về quang học — ánh sáng không bao giờ xuyên qua nó — nên có thể đỡ trên toàn bộ mặt sau bằng cấu trúc tổ ong, và (như ở Keck, slide 57) thậm chí có thể ghép từ nhiều mảnh được điều khiển chủ động thay vì một khối liền.</p>
+        <p><b>Đáp số:</b> Hỗ trợ cơ học: viền (lens) vs toàn mặt sau (mirror)
+          
+        </p>
+      </details>
+    </div>
+
+    <div class="ex-card">
+      <p><b>Bài 8</b> <span class="ex-ref">(dựa trên slide 65)</span></p>
+      <p class="l-en">(Concept) LSST surveys 20,000 deg² in 6 bands. Why does analysing this dataset require the Statistics and Python modules (06-07) rather than visual inspection?</p>
+      <p class="l-vi">(Khái niệm) LSST khảo sát 20.000 deg² qua 6 dải màu. Vì sao phân tích bộ dữ liệu này cần tới module Thống kê và Python (06-07) thay vì xem bằng mắt?</p>
+      <details>
+        <summary>Xem lời giải / Show solution</summary>
+        <p class="l-en" style="white-space:pre-line">The sky area and object count (millions of sources, repeated over years, in 6 separate color bands each) are far beyond manual inspection — just the bookkeeping of which source in which band at which epoch needs a database and code, not a human eye. On top of that, separating a real faint signal from noise (is this dot a star, a cosmic ray hit, or a detector artifact?) requires the statistical tools from module 06 (mean/variance, chi-square fitting), and extracting a usable result like a color-magnitude diagram at this scale requires an automated Python pipeline (module 07), not spreadsheet-style manual work.</p>
+        <p class="l-vi" style="white-space:pre-line">Diện tích bầu trời và số lượng thiên thể (hàng triệu nguồn, lặp lại qua nhiều năm, mỗi nguồn lại ở 6 dải màu riêng) vượt xa khả năng xem bằng mắt — chỉ riêng việc ghi sổ xem nguồn nào ở dải nào tại thời điểm nào đã cần cơ sở dữ liệu và code, không phải mắt người. Thêm vào đó, tách một tín hiệu mờ thật khỏi nhiễu (chấm này là một ngôi sao, một vệt tia vũ trụ, hay lỗi đầu dò?) cần các công cụ thống kê ở module 06 (trung bình/phương sai, fit chi-square), và trích xuất một kết quả dùng được như giản đồ màu-độ sáng ở quy mô này cần một pipeline Python tự động (module 07), không phải làm tay kiểu bảng tính.</p>
+        <p><b>Đáp số:</b> Quy mô dữ liệu vượt xa khả năng xử lý thủ công
+          
+        </p>
+      </details>
+    </div>
+
+  <p style="margin-top:2em">
+    <a href="../modules/01-khi-quyen-cua-so-quan-sat/index.html">→ Module 01 (nội dung theo chủ đề)</a> ·
+    <a href="../modules/02-kinh-thien-van-quang-hoc/index.html">→ Module 02 (nội dung theo chủ đề, có calculator)</a>
+  </p>
+</div>
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lb-close" aria-label="Close">×</button>
+  <button class="lb-nav lb-prev" id="lb-prev" aria-label="Previous">‹</button>
+  <img id="lb-img" src="" alt="">
+  <button class="lb-nav lb-next" id="lb-next" aria-label="Next">›</button>
+  <div class="lb-counter" id="lb-counter"></div>
+</div>
+<footer>Trang tự học không chính thức, dựng từ tài liệu môn học — chỉ dùng cho mục đích ôn tập.</footer>
+<script src="../_shared/lectures.js"></script>
+</body>
+</html>

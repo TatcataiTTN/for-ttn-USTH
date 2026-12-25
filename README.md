@@ -2,6 +2,30 @@
 
 Static, browser-only study material (no backend). Hosted on GitHub Pages.
 
+## Methods-for-Astrophysics — lecture walkthrough, exercise banks and sample exam (USTH)
+
+Live: **https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/**
+
+Bilingual (EN/VI) self-study site for "Methods for Astrophysics" — Pham Tuan Anh, Department of
+Astrophysics, VNSC/VAST — plus one guest lecture by a different lecturer (Javier Álvarez-Márquez,
+9th Vietnam School of Astrophysics). Lecture Walkthrough covers all 219 slides across 4 parts:
+Part 1 (Introduction, Atmosphere, Telescopes, 65 slides), Part 2 (Detectors & Atmosphere, 83
+slides), Part 3 (Imaging Observations, 48 slides) and Part 4 (DS9 image visualization & aperture
+photometry on real JWST data of the z≈10.6 galaxy GNz11, 23 slides) — each slide with the original
+image, bilingual narration, a value rating and 33 worked exercises in total. Four module pages
+(Atmosphere, Optics, Detectors/CCD, Photometry) with interactive calculators; four exercise banks
+(spherical astrometry; detectors/optics/atmosphere from Kitchin & Bradt; imaging/CCD data
+reduction; aperture photometry) totalling 163 multiple-choice + 51 essay questions, answer-position-
+bias audited; a real, independently-run Jupyter notebook (`Untitled folder 3/GNz11_Photom_allbands.ipynb`
+in the project working copy, not deployed here) that reproduces the published GNz11 flux table to
+within ~1 nJy on every NIRCam band; and a sample midterm exam (20 MCQ + 5 essay, 20 points).
+Three confirmed source-slide inconsistencies (a plate-scale/FOV arithmetic slip in Part 3, two
+formula mismatches in Part 2, and an SFR(UV) formula in Part 4 that doesn't reproduce its own
+slide's quoted value) are flagged on the page, not silently corrected.
+Every quantitative claim is recomputed independently in Python — see
+`Methods-for-Astrophysics/data/verify/*.py` (`python3 -I`, except the Part 4 exercise-bank script
+which needs plain `python3` due to an unrelated scipy/numpy version pin on the build machine).
+
 ## RSA-Meteorological-Aspects — lecture walkthrough and exam-prep system (USTH)
 
 Live: **https://tatcataittn.github.io/for-ttn-USTH/RSA-Meteorological-Aspects/**

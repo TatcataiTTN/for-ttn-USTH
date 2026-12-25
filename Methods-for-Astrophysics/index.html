@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Astro-PTA · Phương pháp Vật lý Thiên văn — Tự học</title>
+<link rel="stylesheet" href="_shared/common.css">
+</head>
+<body>
+<div class="topbar">
+  <a class="brand" href="index.html">🔭 Astro‑PTA · Methods for Astrophysics</a>
+  <span class="crumbs"><a href="lectures/index.html">Lectures</a> · USTH · Trang chủ</span>
+</div>
+<div class="wrap">
+  <h1>Phương pháp Vật lý Thiên văn (Methods for Astrophysics)</h1>
+  <p class="lead">Trang tự học bám sát bài giảng <b>"Methods for Astrophysics"</b> (Part 1–3) —
+  giảng viên Phạm Tuấn Anh, Department of Astrophysics, VNSC/VAST — đối chiếu với hai giáo trình gốc:
+  <i>Astrophysical Techniques</i> (C.R. Kitchin) và <i>Astronomy Methods: A Physical Approach to
+  Astronomical Observations</i> (Hale Bradt, Cambridge 2004), cộng thêm Part 4 (<b>giảng viên khác</b>:
+  Javier Álvarez-Márquez, 9th Vietnam School of Astrophysics — DS9 & Aperture Photometry trên dữ liệu
+  JWST thật), hai ngân hàng bài tập kinh điển, và một đề thi giữa kỳ mẫu.</p>
+
+  <div class="card">
+    <b>Mô tả môn học (nguyên văn slide 2):</b>
+    <div class="quote">
+      "This course mainly focuses on the observational techniques. Basics of astronomy from
+      observational aspects such as telescopes, detectors, filters, the Earth's atmosphere, will
+      be covered. Students are expected to learn imaging techniques (CCD data reduction, aperture
+      photometry) together with data analysis including fitting procedure. As demonstrations,
+      students will measure the atmospheric extinction coefficient and make color magnitude
+      diagrams of some stellar clusters to derive their stellar age, distance, etc., using data
+      obtained from a small ground based telescope."
+      <cite>— ptanh_part1_introduction.pdf, slide 2</cite>
+    </div>
+  </div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3 style="margin-top:0">🎬 Lecture Walkthrough — Giảng bài theo slide gốc</h3>
+      <p>Toàn bộ 65+83+48+23=219 slide của <code>ptanh_part1_introduction.pdf</code>,
+      <code>ptanh_part2_detectors_atmosphere.pdf</code>, <code>ptanh_part3_imaging.pdf</code> (Phạm Tuấn
+      Anh) và <code>JWST_photometry_part4.pdf</code> (Javier Álvarez-Márquez, VSOA9), từng slide một
+      kèm ảnh gốc + lời giảng song ngữ Anh–Việt + mức độ quan trọng + 33 bài tập có lời giải.
+      <a href="lectures/index.html"><b>→ Mở Lecture Walkthrough</b></a></p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">📝 Đề thi giữa kỳ (mẫu)</h3>
+      <p>20 câu trắc nghiệm (10đ) + 5 câu tự luận tự chấm (10đ) = 20đ, phạm vi Part 1–2, thiên về lý
+      thuyết/khái niệm. Đề cuối kỳ (dự kiến tỉ lệ 30% Part 1-2 / 70% Part 3-4) sẽ dựng sau.
+      <a href="exams/giua-ky/index.html"><b>→ Mở đề thi</b></a></p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">📘 Ngân hàng bài tập kinh điển</h3>
+      <p>40 câu trắc nghiệm + 15 câu tự luận về thiên văn cầu & trắc đạc (góc nhỏ, thị sai/parsec, độ
+      phân giải, chuyển động riêng, hệ tọa độ) — có bộ lọc, chấm điểm, lưu tiến độ.
+      <a href="exercises/spherical-astrometry/index.html"><b>→ Mở Ngân hàng bài tập</b></a></p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">📗 Ngân hàng bài tập Kitchin & Bradt</h3>
+      <p>40 câu trắc nghiệm + 15 câu tự luận về Đầu dò, Quang học, Khí quyển, Trắc quang — 9 câu tự luận
+      là <b>câu gốc thật</b> trích từ hai giáo trình tham khảo (có trích trang), phần còn lại là câu hỏi
+      lý thuyết/công thức mới, bao gồm cả chủ đề dải bước sóng/tần số cho các nhiệm vụ quan sát khác nhau.
+      <a href="exercises/detectors-optics-atmosphere/index.html"><b>→ Mở Ngân hàng bài tập</b></a></p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">📙 Ngân hàng bài tập Imaging & CCD (Part 3)</h3>
+      <p>43 câu trắc nghiệm + 10 câu tự luận về thiết kế camera, plate scale/FOV/Nyquist, PSF/lucky
+      imaging, S/N & limiting magnitude, quy trình xử lý ảnh CCD — có câu bắt lỗi số học thật trong
+      slide gốc (plate scale/FOV).
+      <a href="exercises/imaging-ccd-data-reduction/index.html"><b>→ Mở Ngân hàng bài tập</b></a></p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">📕 Ngân hàng bài tập Aperture Photometry (JWST/GNz11, Part 4)</h3>
+      <p>40 câu trắc nghiệm + 11 câu tự luận về trắc quang khẩu độ, background annulus, aperture
+      correction, AB magnitude, UV luminosity, SFR(UV) — dùng số liệu GNz11 thật, đối chiếu với notebook
+      <code>GNz11_Photom_allbands.ipynb</code> của dự án.
+      <a href="exercises/aperture-photometry-jwst/index.html"><b>→ Mở Ngân hàng bài tập</b></a></p>
+    </div>
+  </div>
+
+  <h2>Danh sách module</h2>
+  <p>Chương trình gốc (slide "Content", slide 3) gồm 7 chủ đề. Trang này hiện dựng đủ <b>4 module</b>
+  (01, 02, 03, 05) — module 01 và 02 bám nội dung <code>ptanh_part1_introduction.pdf</code> (Part 1,
+  65 slide) VÀ <code>ptanh_part2_detectors_atmosphere.pdf</code> (Part 2, 83 slide, cho phần khúc
+  xạ/seeing/tiêu tán khí quyển); module 03 (Detectors) dựng hoàn toàn từ Part 2; module 05 (Photometry)
+  dựng trực tiếp từ 2 giáo trình tham khảo vì chưa có slide gốc phần này — xem khung cảnh báo trong
+  chính module 05. 3 module còn lại (04, 06, 07) vẫn cần file bài giảng Part 3 — xem khung cảnh báo
+  bên dưới.</p>
+
+  <div class="grid cols-2">
+    <a class="mod-card" href="modules/01-khi-quyen-cua-so-quan-sat/index.html">
+      <span class="tag">Atmosphere</span>
+      <span class="status">Part 1+2</span>
+      <h3>01 · Khí quyển: cửa sổ quan sát, khúc xạ, seeing & tiêu tán</h3>
+      <p>7 cửa sổ EM; khúc xạ & hệ tọa độ (Alt-az↔HA-Dec); seeing/Fried r₀/quang học thích nghi/lucky
+      imaging; tiêu tán khí quyển (airmass, UBVRI); độ sáng nền trời. 2 máy tính tương tác mới (độ cao,
+      airmass).</p>
+    </a>
+    <a class="mod-card" href="modules/02-kinh-thien-van-quang-hoc/index.html">
+      <span class="tag">Optics</span>
+      <span class="status">Part 1</span>
+      <h3>02 · Kính thiên văn & Quang học</h3>
+      <p>Độ phân giải góc (Rayleigh), công suất gom sáng, quang sai Seidel, giá đỡ xích đạo/alt-az,
+      quang học thích nghi (adaptive optics), các khảo sát bầu trời lớn. Có 3 máy tính tương tác
+      đã kiểm chứng công thức.</p>
+    </a>
+    <a class="mod-card" href="modules/03-detectors-ccd/index.html">
+      <span class="tag">Detectors</span>
+      <span class="status">Part 2</span>
+      <h3>03 · Đầu dò: CCD (Detectors)</h3>
+      <p>Hiệu suất lượng tử, band gap & λ_max, front/back-illuminated, readout & điện tử CCD, data
+      reduction (bias/dark/flat). 2 máy tính tương tác (band gap, giảm nhiễu co-add).</p>
+    </a>
+    <a class="mod-card" href="lectures/part3.html">
+      <span class="tag">Imaging</span>
+      <span class="status">Part 3</span>
+      <h3>04 · Imaging: PSF & Convolution</h3>
+      <p>Nội dung đã có đầy đủ trong <a href="lectures/part3.html">Lecture Walkthrough Part 3</a> và
+      <a href="exercises/imaging-ccd-data-reduction/index.html">ngân hàng bài tập Imaging & CCD</a> —
+      PSF/convolution/deconvolution, lucky imaging, plate scale/FOV, S/N & limiting magnitude. Chưa
+      tách thành trang Module 04 riêng có máy tính tương tác (khác với Module 01-03/05).</p>
+    </a>
+    <a class="mod-card" href="modules/05-trac-quang-photometry/index.html">
+      <span class="tag">Photometry · từ giáo trình</span>
+      <span class="status">Kitchin + Bradt</span>
+      <h3>05 · Trắc quang (Photometry)</h3>
+      <p>Phương trình Pogson, thang cấp sao, hệ filter Johnson–Cousins–Glass, chỉ số màu, mô đun khoảng
+      cách, tỉ số tín hiệu/nhiễu (S/N=√N), nguyên lý giản đồ màu–độ sáng. 2 máy tính tương tác đã kiểm
+      chứng công thức.</p>
+    </a>
+    <div class="mod-card disabled">
+      <span class="tag pending">Sắp có</span>
+      <h3>06 · Statistics</h3>
+      <p>Chưa có file bài giảng nguồn cho phần này.</p>
+    </div>
+    <a class="mod-card" href="lectures/part4.html">
+      <span class="tag">Python</span>
+      <span class="status">Part 4 (VSOA9)</span>
+      <h3>07 · Data analysis: Python</h3>
+      <p>Thực hành bằng <a href="lectures/part4.html">Lecture Walkthrough Part 4</a> (giảng viên khác:
+      Javier Álvarez-Márquez, VSOA9) + <a href="exercises/aperture-photometry-jwst/index.html">ngân hàng
+      bài tập Aperture Photometry</a>: trắc quang khẩu độ bằng photutils trên dữ liệu JWST thật của
+      GNz11, đối chiếu với notebook <code>GNz11_Photom_allbands.ipynb</code> của dự án. Chưa phải một
+      trang Module 07 tổng quát về thống kê/fitting trong Python — chỉ riêng phần aperture photometry.</p>
+    </a>
+  </div>
+
+  <div class="pending-note">
+    ⚠️ <b>Phạm vi trung thực:</b> Với Part 2 (<code>ptanh_part2_detectors_atmosphere.pdf</code>), nội
+    dung Detectors (module 03) và phần mở rộng Atmosphere (module 01) đã dựng đầy đủ. Part 3
+    (<code>ptanh_part3_imaging.pdf</code>) bổ sung Imaging/PSF/Convolution, nhưng mới ở dạng Lecture
+    Walkthrough + ngân hàng bài tập, CHƯA tách thành trang Module 04 riêng có máy tính tương tác (khác
+    quy cách Module 01-03/05). Part 4 (<code>JWST_photometry_part4.pdf</code>, giảng viên khác — Javier
+    Álvarez-Márquez, VSOA9, KHÔNG thuộc chuỗi "Methods for Astrophysics") bổ sung phần thực hành Python
+    (aperture photometry) nhưng không phải Module 07 tổng quát về Thống kê/fitting trong Python. Module
+    06 (Statistics) vẫn CHƯA xuất hiện trong bất kỳ file bài giảng nào hiện có. Trang này không tự suy
+    diễn nội dung đó. Ba chỗ công thức KHÔNG khớp nội bộ trong chính các slide gốc được giữ nguyên văn
+    và gắn cờ, không tự ý sửa: công thức r₀ ở Part 2 slide 53, tỉ lệ "5.9×" ở Part 2 slide 55 (xem
+    <a href="lectures/part2.html">Lecture Walkthrough Part 2</a>), và plate scale/FOV ở Part 3 slide 17
+    (xem <a href="lectures/part3.html">Lecture Walkthrough Part 3</a>). Part 4's slide về SFR(UV) cũng có
+    1 công thức (Calzetti+13) không tái tạo được đúng số liệu mà chính slide đó trích dẫn — xem
+    <a href="lectures/part4.html">Lecture Walkthrough Part 4</a>.
+  </div>
+
+  <h2>Nguồn & đối chiếu</h2>
+  <table>
+    <tr><th>Tài liệu</th><th>Vai trò</th><th>Trang/mục đã đối chiếu trong trang này</th></tr>
+    <tr>
+      <td>Pham Tuan Anh, <i>Methods for Astrophysics</i> — <code>ptanh_part1_introduction.pdf</code></td>
+      <td>Bài giảng chính, Part 1 (nguồn nội dung)</td>
+      <td>Toàn bộ 65 slide, trích dẫn theo số slide</td>
+    </tr>
+    <tr>
+      <td>Pham Tuan Anh, <i>Methods for Astrophysics</i> — <code>ptanh_part2_detectors_atmosphere.pdf</code></td>
+      <td>Bài giảng chính, Part 2 (nguồn nội dung)</td>
+      <td>Toàn bộ 83 slide, trích dẫn theo số slide (Detectors: module 03; Atmosphere mở rộng: module 01)</td>
+    </tr>
+    <tr>
+      <td>Pham Tuan Anh, <i>Methods for Astrophysics</i> — <code>ptanh_part3_imaging.pdf</code></td>
+      <td>Bài giảng chính, Part 3 (nguồn nội dung)</td>
+      <td>Toàn bộ 48 slide, trích dẫn theo số slide (Lecture Walkthrough Part 3 + ngân hàng bài tập
+      Imaging & CCD)</td>
+    </tr>
+    <tr>
+      <td>Javier Álvarez-Márquez, <i>Image visualization (DS9) & Aperture photometry (Python)</i> —
+      <code>JWST_photometry_part4.pdf</code> — 9th Vietnam School of Astrophysics (VSOA9, Quy Nhơn
+      7/2025)</td>
+      <td>Bài giảng khách mời, Part 4 (nguồn nội dung) — KHÔNG thuộc chuỗi bài giảng của Phạm Tuấn Anh</td>
+      <td>Toàn bộ 23 slide, trích dẫn theo số slide (Lecture Walkthrough Part 4 + ngân hàng bài tập
+      Aperture Photometry); bảng flux/AB mag/Aper_corr thật của GNz11 (Tacchella+23) đối chiếu với
+      notebook <code>GNz11_Photom_allbands.ipynb</code> của dự án</td>
+    </tr>
+    <tr>
+      <td>C.R. Kitchin, <i>Astrophysical Techniques</i>, 5th ed. (bản PDF trong thư mục: ghi "4th
+      ed" ở trang bìa phụ nhưng nội dung PDF là bản in Taylor & Francis 2008 — đối chiếu bằng
+      marker "Final Proof" trong file)</td>
+      <td>Giáo trình tham khảo chính</td>
+      <td>Rayleigh criterion — tr.69; Seidel aberrations — tr.70; định nghĩa Pogson & cấp sao —
+      tr.330–331 (Module 05)</td>
+    </tr>
+    <tr>
+      <td>Hale Bradt, <i>Astronomy Methods: A Physical Approach to Astronomical Observations</i>,
+      Cambridge 2004</td>
+      <td>Giáo trình tham khảo phụ</td>
+      <td>Hình 2.1 "Bands of the EM spectrum" — tr.26; hình 2.2 "Atmospheric absorption" — tr.30;
+      hình 5.7 "Diffraction by circular aperture, Airy disk" — tr.118; mục 5.8–5.12 "Adaptive
+      optics" — tr.120–128; mục 8.3 "Astronomical magnitudes" — tr.225–232, Bảng 8.2 hệ filter
+      Johnson–Cousins–Glass — tr.228 (Module 05)</td>
+    </tr>
+    <tr>
+      <td>Số liệu catalog thiên văn chuẩn (Proxima Centauri, Barnard's Star — Hipparcos/Gaia; EHT
+      Collaboration 2019, ApJL 875, L1 cho M87*)</td>
+      <td>Ngân hàng bài tập kinh điển (bổ sung, ngoài 2 file bài giảng)</td>
+      <td>Trích dẫn riêng từng câu trong trang Ngân hàng bài tập</td>
+    </tr>
+    <tr>
+      <td>C.R. Kitchin, <i>Astrophysical Techniques</i>, 5th ed. — Exercise 1.1 (tr.130), 1.4 (tr.131),
+      1.7 (tr.153), 3.1, 3.2 (tr.356–357); Bradt, <i>Astronomy Methods</i> — Problem 2.42 (tr.33), 5.41,
+      5.42, 5.51 (tr.129)</td>
+      <td>Ngân hàng bài tập Kitchin & Bradt (9/15 câu tự luận là câu gốc, có trích trang)</td>
+      <td>Trích dẫn riêng từng câu trong trang Ngân hàng bài tập; xem ghi chú đầu <code>bank-data.js</code>
+      cho các phần bài gốc đã chủ động lược bỏ vì không kiểm chứng khớp được với đáp số sách nêu</td>
+    </tr>
+  </table>
+  <p style="font-size:.88rem;color:#667">Script kiểm chứng công thức (đều chạy bằng <code>python3 -I</code>,
+  trừ chú thích riêng):
+  <code>data/verify/verify_optics_formulas.py</code> (Module 02),
+  <code>data/verify/verify_photometry_formulas.py</code> (Module 05),
+  <code>data/verify/verify_part2_and_classic_formulas.py</code> (Module 01 mở rộng, Module 03),
+  <code>data/verify/verify_classic_exercise_bank.py</code> (toàn bộ 55 câu của Ngân hàng bài tập kinh điển),
+  <code>data/verify/verify_detectors_optics_bank.py</code> (toàn bộ 55 câu của Ngân hàng bài tập
+  Kitchin & Bradt),
+  <code>data/verify/verify_part3_imaging.py</code> + <code>verify_part3_imaging_bank.py</code>
+  (Lecture Walkthrough Part 3 + ngân hàng bài tập Imaging & CCD, 12+19 check),
+  và <code>data/verify/verify_part4_jwst_photometry.py</code> + <code>verify_part4_jwst_photometry_bank.py</code>
+  (Lecture Walkthrough Part 4 + ngân hàng bài tập Aperture Photometry — bank script cần <code>python3</code>
+  thường, không phải <code>-I</code>, do xung đột numpy/scipy sẵn có trong môi trường base khi cô lập site-packages).</p>
+</div>
+<footer>Trang tự học không chính thức, dựng từ tài liệu môn học — chỉ dùng cho mục đích ôn tập.</footer>
+</body>
+</html>

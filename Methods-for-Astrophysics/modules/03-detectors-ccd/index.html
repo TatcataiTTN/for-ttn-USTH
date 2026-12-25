@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>03 · Đầu dò: CCD (Detectors) — Astro‑PTA</title>
+<link rel="stylesheet" href="../../_shared/common.css">
+</head>
+<body>
+<div class="topbar">
+  <a class="brand" href="../../index.html">🔭 Astro‑PTA</a>
+  <span class="crumbs"><a href="../../index.html">Trang chủ</a> / Module 03</span>
+</div>
+<div class="wrap">
+  <h1>03 · Đầu dò: CCD (Detectors)</h1>
+  <p class="lead">Nguồn: <code>ptanh_part2_detectors_atmosphere.pdf</code>, slide 2–30. Xem giảng từng
+  slide tại <a href="../../lectures/part2.html">Lecture Walkthrough — Part 2</a>.</p>
+
+  <nav class="toc card">
+    <b>Mục lục</b>
+    <ul>
+      <li><a href="#tieu-chi">1. Tiêu chí đánh giá một đầu dò</a></li>
+      <li><a href="#vi-sao-ccd">2. Vì sao CCD thắng thế tấm ảnh?</a></li>
+      <li><a href="#han-che">3. Hạn chế của CCD</a></li>
+      <li><a href="#lich-su">4. Lược sử CCD</a></li>
+      <li><a href="#vat-ly">5. Vật lý hoạt động: hiệu ứng quang điện & band gap</a></li>
+      <li><a href="#thiet-ke">6. Front-illuminated vs Back-illuminated</a></li>
+      <li><a href="#pixel">7. Pixel, giếng thế & bão hoà</a></li>
+      <li><a href="#doc-ra">8. Đọc tín hiệu ra (readout) & điện tử CCD</a></li>
+      <li><a href="#khai-niem">9. Các khái niệm CCD cốt lõi</a></li>
+      <li><a href="#xu-ly">10. Xử lý dữ liệu CCD (Data Reduction)</a></li>
+      <li><a href="#calc">11. Máy tính tương tác</a></li>
+      <li><a href="#quiz">12. Tự kiểm tra</a></li>
+    </ul>
+  </nav>
+
+  <h2 id="tieu-chi">1. Tiêu chí đánh giá một đầu dò</h2>
+  <p>Slide 5 liệt kê các thuộc tính dùng để đánh giá bất kỳ đầu dò quang học nào:</p>
+  <table>
+    <tr><th>Thuộc tính</th><th>Ý nghĩa</th></tr>
+    <tr><td>Quantum Efficiency (QE)</td><td>Tỉ lệ photon tới được ghi nhận; phụ thuộc bước sóng và vị trí trên cảm biến</td></tr>
+    <tr><td>Dynamic Range</td><td>Chênh lệch giữa thông lượng thấp nhất và cao nhất đo được</td></tr>
+    <tr><td>Linearity</td><td>Tốc độ đếm phải tỉ lệ tuyến tính với thông lượng photon</td></tr>
+    <tr><td>Noise</td><td>Nhiễu thấp trên tín hiệu đo và nhiễu nền thấp</td></tr>
+    <tr><td>Stability</td><td>Đo lặp lại và hiệu chuẩn được nhiều lần</td></tr>
+    <tr><td>Spatial dynamic range</td><td>Kết hợp giữa kích thước pixel và diện tích đầu dò</td></tr>
+  </table>
+  <p>Slide 6 đặt câu hỏi "đầu dò hoàn hảo" phải: đếm được mọi photon, ghi được vị trí + năng lượng của
+  từng photon, đáp ứng đồng đều theo bước sóng/không gian, tuyến tính, không nhiễu, dynamic range cao.
+  Câu trả lời của bài giảng: <b>Charge Coupled Device (CCD)</b> — không phải mắt người, không phải
+  tấm ảnh (photographic plate).</p>
+
+  <h2 id="vi-sao-ccd">2. Vì sao CCD thắng thế tấm ảnh?</h2>
+  <p>Theo slide 7 (trích <i>Handbook of CCD Astronomy</i>, Howell): CCD hiệu suất lượng tử 80–90%, so
+  với &lt;5% của tấm ảnh — một bước nhảy vọt về độ nhạy kính thiên văn. CCD còn có nhiễu nền thấp hơn,
+  đáp ứng bước sóng rộng hơn (tấm ảnh thiên về xanh lam), và đáp ứng tuyến tính (1 count/photon) giúp
+  hiệu chuẩn thông lượng chính xác hơn nhiều. Tới cuối thập niên 1980, CCD đã thay thế tấm ảnh cho mọi
+  mục đích trừ ảnh trường rất rộng.</p>
+
+  <h2 id="han-che">3. Hạn chế của CCD</h2>
+  <p>Slide 8 liệt kê các nhược điểm thật: kích thước vật lý nhỏ (→ phải ghép mosaic, vd CFHT Megacam
+  36×2k×4k, KMTNet bốn chip 9k×9k); nhạy với tia vũ trụ/tia X không mong muốn; nguồn sáng mạnh có thể
+  làm bão hoà pixel gây "bleeding" dọc cột; đáp ứng không đồng đều do sai khác nhỏ trong chế tạo; cần
+  làm lạnh sâu (cryogenic) để tránh dòng tối (dark current).</p>
+
+  <h2 id="lich-su">4. Lược sử CCD</h2>
+  <table>
+    <tr><th>Năm</th><th>Sự kiện</th></tr>
+    <tr><td>1969</td><td>Willard Boyle và George E. Smith phát minh CCD tại Bell Labs (ban đầu như bộ nhớ)</td></tr>
+    <tr><td>1973</td><td>NASA JPL dùng CCD làm thiết bị tạo ảnh</td></tr>
+    <tr><td>1974</td><td>Fairchild 100×100 CCD, quan sát thiên văn đầu tiên</td></tr>
+    <tr><td>1979</td><td>Hệ thống camera CCD di động của NASA đưa vào quan sát</td></tr>
+  </table>
+  <p>Ngày nay CCD là loại đầu dò phổ biến nhất trên dải bước sóng rộng, từ cận hồng ngoại tới tia X.</p>
+
+  <h2 id="vat-ly">5. Vật lý hoạt động: hiệu ứng quang điện & band gap</h2>
+  <p>CCD làm từ silicon bán dẫn, dùng hiệu ứng quang điện: khi một photon bị hấp thụ, một electron hoá
+  trị được kích lên vùng dẫn (conduction band). Độ nhạy theo bước sóng phụ thuộc <b>band gap</b> — hiệu
+  năng lượng giữa vùng hoá trị (đầy, chưa kích thích) và vùng dẫn (chủ yếu trống, kích thích cho phép
+  dòng điện chạy).</p>
+  <div class="pd-formula">
+    <div class="pd-formula-label">Bước sóng tối đa phát hiện được (band gap)</div>
+    <div class="pd-formula-math">λ_max (μm) = 1.24 / E_g (eV)</div>
+  </div>
+  <ul class="pd-legend">
+    <li><b>λ_max</b><span>Bước sóng dài nhất mà vật liệu còn đủ nhạy để phát hiện, tính bằng micromet (μm)</span></li>
+    <li><b>E_g</b><span>Độ rộng vùng cấm (band gap) của vật liệu bán dẫn, tính bằng electron-volt (eV) <span class="ex">Silicon: E_g=1.11 eV → λ_max=1.24/1.11≈1.117 μm, slide làm tròn 1.12 μm (đã kiểm chứng bằng verify_part2_and_classic_formulas.py)</span></span></li>
+    <li><b>1.24</b><span>Hằng số = hc tính theo đơn vị eV·μm (h: Planck, c: tốc độ ánh sáng) — quy đổi năng lượng photon sang bước sóng</span></li>
+  </ul>
+  <p>Photon có bước sóng dài hơn λ_max không đủ năng lượng bứt electron — đây là lý do
+  hồng ngoại cần vật liệu band gap nhỏ hơn Si, còn tia X tương tác qua hấp thụ quang điện và tán xạ
+  Compton thay vì cơ chế band gap thông thường.</p>
+
+  <h2 id="thiet-ke">6. Front-illuminated vs Back-illuminated</h2>
+  <table>
+    <tr><th></th><th>Front-illuminated</th><th>Back-illuminated</th></tr>
+    <tr><td>Đường đi ánh sáng</td><td>Qua cấu trúc gate rồi mới tới silicon</td><td>Tới lớp silicon (đã mài mỏng) trước, tránh gate</td></tr>
+    <tr><td>Hiệu suất</td><td>Thấp hơn</td><td>Cao hơn, đặc biệt cải thiện ở vùng xanh lam</td></tr>
+    <tr><td>Bề mặt ảnh</td><td>Phẳng hơn</td><td>Mài mỏng không đều, dễ vỡ</td></tr>
+    <tr><td>Khác</td><td>Nhạy tia vũ trụ</td><td>Giếng thế pixel nông hơn, chi phí cao hơn</td></tr>
+  </table>
+
+  <h2 id="pixel">7. Pixel, giếng thế & bão hoà</h2>
+  <p>Mỗi pixel có các gate được đặt điện áp để giữ electron tại chỗ trong suốt thời gian phơi sáng, tạo
+  ra "giếng thế" (potential well) cục bộ. Mỗi pixel chỉ chứa được một lượng điện tích tích luỹ tối đa
+  (full well capacity/saturation); vượt ngưỡng này, điện tích sẽ "tràn" sang pixel lân cận (bleeding).</p>
+
+  <h2 id="doc-ra">8. Đọc tín hiệu ra (readout) & điện tử CCD</h2>
+  <p>CCD được đọc ra bằng cách chuyển điện tích (charge transfer, ví quen thuộc: "bucket brigade" —
+  chuyền từng hàng gàu nước): các hàng được dịch chuyển dần qua chip, rồi từng hàng được đọc ra pixel
+  theo pixel. Hiệu suất chuyển điện tích (Charge Transfer Efficiency, CTE) là tỉ lệ electron được
+  chuyển thành công ở mỗi bước. Một CCD ba pha (three-phase CCD) dịch điện áp tuần tự trên ba gate để
+  di chuyển điện tích.</p>
+  <p>Cuối mỗi lần phơi sáng, điện tích mỗi pixel được khuếch đại và chuyển thành số (ADU/DN) qua bộ
+  chuyển đổi tương tự-số (ADC):</p>
+  <ul>
+    <li><b>Bộ khuếch đại (Amplifier):</b> chuyển điện tích đọc ra thành điện áp; cộng thêm một giá trị
+    nền (bias/pedestal) để tránh số âm (không lãng phí 1 bit cho dấu, cải thiện dynamic range).</li>
+    <li><b>ADC:</b> chuyển điện áp thành count (ADU), đặc trưng bởi <b>gain</b> đo bằng e⁻/ADU.</li>
+    <li><b>Readout noise:</b> electron giả do chính mạch điện tử CCD sinh ra; chuyển đổi tương tự→số
+    không lặp lại hoàn hảo; đọc nhanh hơn thường tạo readout noise cao hơn; đặc trưng bằng số electron
+    (e⁻).</li>
+  </ul>
+  <p>Ví dụ thật (slide 26): Schmidt CCD có readout noise 3.6 e⁻, tương đương khoảng 1.4 ADU — suy ra
+  gain ngầm định khoảng 3.6/1.4 ≈ 2.57 e⁻/ADU cho thiết bị này (đã kiểm chứng bằng script).</p>
+
+  <h2 id="khai-niem">9. Các khái niệm CCD cốt lõi (slide 24)</h2>
+  <table>
+    <tr><th>Khái niệm</th><th>Mô tả ngắn</th></tr>
+    <tr><td>Quantum Efficiency</td><td>Tỉ lệ photon chuyển thành electron đo được</td></tr>
+    <tr><td>Charge Diffusion</td><td>Điện tích lan toả sang pixel lân cận trước khi được giữ ở giếng thế</td></tr>
+    <tr><td>Charge Transfer Efficiency (CTE)</td><td>Tỉ lệ electron chuyển thành công mỗi bước clock</td></tr>
+    <tr><td>Readout noise</td><td>Nhiễu điện tử khi đọc ra, tính bằng e⁻</td></tr>
+    <tr><td>Dark current (Dark noise)</td><td>Electron nhiệt sinh ra ngẫu nhiên không do photon</td></tr>
+    <tr><td>Gain</td><td>Số electron ứng với 1 ADU (e⁻/ADU)</td></tr>
+  </table>
+
+  <h2 id="xu-ly">10. Xử lý dữ liệu CCD (Data Reduction)</h2>
+  <p>Giá trị CCD thô (ADU) chỉ mang tính công cụ (instrumental); mục tiêu là "thông lượng thật"
+  (real flux/brightness). Quy trình hiệu chỉnh gồm 3 bước khái niệm (slide 26–30):</p>
+  <ol>
+    <li><b>Trừ Zero/Bias:</b> đọc CCD không phơi sáng, cho thấy readout noise + hoa văn hệ thống không
+    gian cố định. Cộng dồn (co-add) nhiều ảnh zero sẽ giảm readout noise theo √N, để lộ rõ hoa văn hệ
+    thống (đã kiểm chứng: co-add 25 ảnh giảm nhiễu 5 lần, từ 3.6 xuống 0.72 cùng đơn vị). Trừ ảnh zero
+    trung bình này khỏi mọi ảnh khoa học — nhưng readout noise cơ bản của mỗi pixel vẫn còn lại.</li>
+    <li><b>Trừ Dark:</b> trong phơi sáng dài, electron nhiệt có thể nhảy từ vùng hoá trị lên vùng dẫn,
+    tạo dòng tối (dark current). Khắc phục bằng cách chụp "dark frame" (phơi sáng dài, che hoàn toàn
+    ánh sáng) rồi trừ khỏi ảnh khoa học. CCD quang học hiện đại có dark current rất thấp; CCD hồng
+    ngoại thì vấn đề này nặng hơn nhiều.</li>
+    <li><b>Flat fielding:</b> độ nhạy pixel-tới-pixel có thể khác nhau (và có biến thiên quy mô lớn).
+    Sửa bằng ảnh flat field: Dome flat (chiếu kính vào màn trắng trong vòm), Twilight flat (chiếu vào
+    bầu trời lúc hoàng hôn/bình minh), hoặc Dark sky flat (cộng dồn nhiều ảnh bầu trời thưa sao). Chuẩn
+    hoá về giá trị trung bình bằng 1 rồi chia ảnh khoa học cho flat field — biến thiên độ nhạy phụ
+    thuộc bước sóng nên cần 1 flat riêng cho MỖI bộ lọc đang dùng.</li>
+  </ol>
+  <div class="pd-formula">
+    <div class="pd-formula-label">Công thức hiệu chỉnh ảnh CCD cuối cùng</div>
+    <div class="pd-formula-math">Ảnh hiệu chỉnh = (Ảnh thô − Pedestal − Master Zero [− Dark]) / Flat</div>
+  </div>
+  <ul class="pd-legend">
+    <li><b>Ảnh thô</b><span>Giá trị ADU đọc trực tiếp từ CCD, chưa qua hiệu chỉnh gì</span></li>
+    <li><b>Pedestal</b><span>Giá trị nền do bộ khuếch đại cộng thêm để tránh số âm (mục 8)</span></li>
+    <li><b>Master Zero</b><span>Ảnh zero/bias trung bình (co-add nhiều ảnh, mục 10, bước 1) — khử hoa văn readout noise hệ thống</span></li>
+    <li><b>Dark</b><span>Ảnh dark frame (mục 10, bước 2) — khử dòng tối tích luỹ theo thời gian phơi sáng; để trong ngoặc vuông vì không phải lúc nào cũng cần (CCD quang học hiện đại dark current rất thấp)</span></li>
+    <li><b>Flat</b><span>Ảnh flat field đã chuẩn hoá về trung bình 1 (mục 10, bước 3) — khử biến thiên độ nhạy pixel-tới-pixel</span></li>
+  </ul>
+
+  <div class="card">
+    <h3>💡 Giải thích thêm cho người mới bắt đầu</h3>
+    <p>Hãy hình dung mỗi pixel CCD như một xô hứng mưa (electron) trong một đêm phơi sáng. Bước
+    "zero/bias" đo xem xô có sẵn bao nhiêu nước ngay cả khi không mưa (do chính mạch điện gây ra).
+    Bước "dark" đo xem xô có bị rò nước thêm theo thời gian ngay cả khi che kín (do nhiệt). Bước
+    "flat field" kiểm tra xem các xô có cùng kích miệng hay không (độ nhạy khác nhau) để so sánh công
+    bằng lượng mưa thật giữa các xô. Chỉ sau khi trừ hết các phần "không phải mưa thật" này, con số còn
+    lại mới phản ánh đúng ánh sáng ngôi sao.</p>
+  </div>
+
+  <h2 id="calc">11. Máy tính tương tác</h2>
+  <div class="calc" id="calc-bandgap">
+    <h3>⚡ Band gap → bước sóng tối đa phát hiện được</h3>
+    <div class="row">
+      <div><label>Độ rộng vùng cấm E_g (eV)</label><input type="number" id="bg-eg" value="1.11" step="any"></div>
+    </div>
+    <button type="button">Tính λ_max</button>
+    <div class="result" id="bg-result"></div>
+  </div>
+
+  <div class="calc" id="calc-coadd">
+    <h3>📉 Giảm nhiễu bằng co-add nhiều ảnh zero/dark</h3>
+    <div class="row">
+      <div><label>Nhiễu của 1 ảnh, σ₁ (ADU hoặc e⁻)</label><input type="number" id="ca-sigma" value="3.6" step="any"></div>
+      <div><label>Số ảnh cộng dồn, N</label><input type="number" id="ca-n" value="25" step="any"></div>
+    </div>
+    <button type="button">Tính nhiễu còn lại</button>
+    <div class="result" id="ca-result"></div>
+  </div>
+
+  <h2 id="quiz">12. Tự kiểm tra</h2>
+  <div class="quiz">
+    <div class="quiz-q" data-correct="2">
+      <p><b>Câu 1.</b> Hiệu suất lượng tử (QE) điển hình của CCD so với tấm ảnh quang học là:</p>
+      <div class="opts">
+        <label><input type="radio" name="dq1"> Thấp hơn hẳn (CCD &lt;5%, tấm ảnh 80-90%)</label>
+        <label><input type="radio" name="dq1"> Bằng nhau</label>
+        <label><input type="radio" name="dq1"> Cao hơn hẳn (CCD 80-90%, tấm ảnh &lt;5%)</label>
+        <label><input type="radio" name="dq1"> CCD không đo được QE</label>
+      </div>
+    </div>
+    <div class="quiz-q" data-correct="1">
+      <p><b>Câu 2.</b> Vì sao CCD cần làm lạnh sâu (cryogenic)?</p>
+      <div class="opts">
+        <label><input type="radio" name="dq2"> Để tăng công suất gom sáng</label>
+        <label><input type="radio" name="dq2"> Để giảm dòng tối (dark current) do electron nhiệt</label>
+        <label><input type="radio" name="dq2"> Để giảm trọng lượng thiết bị</label>
+        <label><input type="radio" name="dq2"> Để tăng kích thước pixel</label>
+      </div>
+    </div>
+    <div class="quiz-q" data-correct="0">
+      <p><b>Câu 3.</b> Theo công thức λ_max=1.24/E_g, vật liệu band gap NHỎ hơn Silicon sẽ:</p>
+      <div class="opts">
+        <label><input type="radio" name="dq3"> Phát hiện được bước sóng dài hơn (phù hợp hồng ngoại)</label>
+        <label><input type="radio" name="dq3"> Chỉ phát hiện được bước sóng ngắn hơn</label>
+        <label><input type="radio" name="dq3"> Không liên quan tới bước sóng phát hiện được</label>
+        <label><input type="radio" name="dq3"> Luôn kém nhạy hơn Silicon ở mọi bước sóng</label>
+      </div>
+    </div>
+    <div class="quiz-q" data-correct="3">
+      <p><b>Câu 4.</b> Thứ tự đúng của quy trình hiệu chỉnh ảnh CCD cơ bản là:</p>
+      <div class="opts">
+        <label><input type="radio" name="dq4"> Flat field → Dark → Zero</label>
+        <label><input type="radio" name="dq4"> Chỉ cần Flat field là đủ</label>
+        <label><input type="radio" name="dq4"> Dark → Flat → Zero</label>
+        <label><input type="radio" name="dq4"> Zero (Bias) → Dark → Flat field</label>
+      </div>
+    </div>
+    <div class="quiz-q" data-correct="2">
+      <p><b>Câu 5.</b> (Bổ sung — từ công thức √N) Để giảm readout noise xuống còn 1/4 so với 1 ảnh
+      đơn, cần cộng dồn (co-add) bao nhiêu ảnh zero?</p>
+      <div class="opts">
+        <label><input type="radio" name="dq5"> 4 ảnh</label>
+        <label><input type="radio" name="dq5"> 8 ảnh</label>
+        <label><input type="radio" name="dq5"> 16 ảnh</label>
+        <label><input type="radio" name="dq5"> 2 ảnh</label>
+      </div>
+    </div>
+    <button class="btn-check">Chấm điểm</button>
+    <div class="quiz-score"></div>
+  </div>
+
+  <p style="margin-top:2em"><a href="../02-kinh-thien-van-quang-hoc/index.html">← Module 02 — Kính thiên văn & Quang học</a></p>
+</div>
+<footer>Trang tự học không chính thức, dựng từ tài liệu môn học — chỉ dùng cho mục đích ôn tập.</footer>
+<script src="../../_shared/quiz.js"></script>
+<script src="../../_shared/calc.js"></script>
+</body>
+</html>

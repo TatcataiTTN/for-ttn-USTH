@@ -1,0 +1,112 @@
+/* Lecture walkthrough: bilingual toggle, slide cards, lightbox. */
+.l-en, .l-vi { display: block; }
+body.lang-en .l-vi { display: none; }
+body.lang-vi .l-en { display: none; }
+body.lang-both .l-en, body.lang-both .l-vi { display: block; }
+h1 .l-en, h1 .l-vi { display: block; }
+h3 .l-en, h3 .l-vi { display: block; }
+.level-badge .l-en, .level-badge .l-vi, .why b.l-en, .why b.l-vi { display: inline; margin-right: 4px; }
+
+.lang-switch{
+  display:flex; gap:8px; align-items:center; flex-wrap:wrap;
+  margin:14px 0 22px;
+}
+.lang-switch button{
+  background:#fff; border:1px solid var(--line); border-radius:999px;
+  padding:6px 16px; cursor:pointer; font-size:.85rem; font-weight:600; color:var(--navy-2);
+}
+.lang-switch button.active{ background:var(--navy); color:#fff; border-color:var(--navy); }
+#toggle-all-sol{ margin-left:auto; border-radius:8px; white-space:nowrap; }
+/* Bug thật: trên màn hẹp (mobile), margin-left:auto đẩy nút này sát mép phải khi nó tự
+   xuống dòng riêng, làm chữ bị cắt/tràn ra ngoài khung nhìn. Dưới 560px, bỏ auto-margin
+   và cho nút chiếm trọn 1 hàng riêng, căn trái như các nút khác. */
+@media (max-width:560px){
+  #toggle-all-sol{ margin-left:0; flex-basis:100%; white-space:normal; text-align:center; }
+}
+
+.level-filter{
+  display:flex; gap:8px; align-items:center; flex-wrap:wrap;
+  margin:0 0 18px;
+}
+.level-filter span.lf-label{ font-size:.85rem; color:#425067; font-weight:600; }
+.level-filter button{
+  background:#fff; border:1px solid var(--line); border-radius:999px;
+  padding:6px 14px; cursor:pointer; font-size:.83rem; font-weight:600; color:var(--navy-2);
+}
+.level-filter button.active{ background:var(--navy); color:#fff; border-color:var(--navy); }
+.level-filter .lf-count{ font-size:.82rem; color:#8893a3; }
+/* Mặc định hiện hết; JS thêm class vào <body> để ẩn bớt theo mức đã chọn */
+body.lf-core-plus .slide-card.lvl-context{ display:none; }
+body.lf-core-only .slide-card.lvl-context,
+body.lf-core-only .slide-card.lvl-important{ display:none; }
+
+.jumpgrid{
+  display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; max-height:120px; overflow-y:auto;
+}
+.jumpgrid a{
+  display:inline-block; width:30px; height:26px; line-height:26px; text-align:center;
+  background:#eef3fb; border-radius:6px; font-size:.78rem; text-decoration:none; color:var(--navy-2);
+}
+.jumpgrid a:hover{ background:var(--accent); color:#fff; }
+
+.slide-card{
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+  padding:18px; margin:18px 0; scroll-margin-top:90px;
+}
+.slide-card.lvl-core{ border-left:5px solid var(--accent); }
+.slide-card.lvl-important{ border-left:5px solid var(--accent-2); }
+.slide-card.lvl-context{ border-left:5px solid #c8d2e0; }
+.slide-card-head{
+  display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;
+}
+.slide-num{ font-weight:700; color:var(--navy-2); font-size:.95rem; }
+.level-badge{ font-size:.74rem; background:#eef3fb; padding:2px 10px; border-radius:999px; color:var(--navy-2); }
+.slide-card-body{ display:grid; grid-template-columns: minmax(260px, 420px) 1fr; gap:20px; }
+@media (max-width: 760px){ .slide-card-body{ grid-template-columns: 1fr; } }
+.slide-img-btn{
+  border:1px solid var(--line); border-radius:10px; padding:0; overflow:hidden; cursor:zoom-in;
+  background:#000; display:block; width:100%;
+}
+.slide-img-btn img{ width:100%; display:block; }
+.slide-narration h3{ margin-top:0; }
+.why{
+  margin-top:10px; background:#fff8ef; border-left:4px solid var(--accent-2);
+  padding:8px 12px; border-radius:6px; font-size:.92rem; color:#5a4a2f;
+}
+
+.ex-card{
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:16px 18px; margin:14px 0;
+}
+.ex-ref{ color:#8893a3; font-size:.85rem; }
+.ex-card details{ margin-top:8px; }
+.ex-card summary{ cursor:pointer; color:var(--navy-2); font-weight:600; }
+.chk-badge{
+  display:inline-block; margin-left:8px; font-size:.76rem; background:#eefaf1; color:var(--ok);
+  padding:1px 8px; border-radius:6px;
+}
+
+/* lightbox */
+.lightbox{
+  display:none; position:fixed; inset:0; background:rgba(5,10,25,.94); z-index:1000;
+  align-items:center; justify-content:center;
+}
+.lightbox.open{ display:flex; }
+.lightbox img{ max-width:92vw; max-height:88vh; border-radius:6px; }
+.lb-close{
+  position:absolute; top:18px; right:22px; font-size:2rem; background:none; border:none;
+  color:#fff; cursor:pointer; line-height:1;
+}
+.lb-nav{
+  position:absolute; top:50%; transform:translateY(-50%); font-size:2.6rem; background:none;
+  border:none; color:#fff; cursor:pointer; padding:10px 18px; opacity:.75;
+}
+.lb-nav:hover{ opacity:1; }
+.lb-prev{ left:6px; } .lb-next{ right:6px; }
+.lb-counter{
+  position:absolute; bottom:18px; left:50%; transform:translateX(-50%);
+  color:#cfe0ff; font-size:.9rem; background:rgba(255,255,255,.08); padding:4px 14px; border-radius:999px;
+}
+@media print{
+  .lang-switch, .jumpgrid, .lightbox, .topbar{ display:none !important; }
+}

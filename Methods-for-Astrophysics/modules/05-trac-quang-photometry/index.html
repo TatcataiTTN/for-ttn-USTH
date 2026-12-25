@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>05 · Trắc quang (Photometry) — Astro‑PTA</title>
+<link rel="stylesheet" href="../../_shared/common.css">
+</head>
+<body>
+<div class="topbar">
+  <a class="brand" href="../../index.html">🔭 Astro‑PTA</a>
+  <span class="crumbs"><a href="../../index.html">Trang chủ</a> / Module 05</span>
+</div>
+<div class="wrap">
+  <h1>05 · Trắc quang (Photometry)</h1>
+  <div class="pending-note">
+    ⚠️ <b>Khác với Module 01–02:</b> chưa có file bài giảng "Part 2" của giảng viên cho phần Photometry,
+    nên module này được dựng <b>trực tiếp từ 2 giáo trình tham khảo</b> của môn (Kitchin, Bradt — xem slide
+    2 ở <a href="../../lectures/part1.html#s2">Lecture Walkthrough</a>), bám đúng 4 đề mục mà slide "Content"
+    (slide 3) liệt kê cho Photometry: <i>photometric concepts, magnitudes, absolute calibration, signal to
+    noise, color magnitude diagram</i>. Mọi công thức đều trích dẫn số trang thật và đã kiểm chứng số liệu —
+    xem <code>data/verify/verify_photometry_formulas.py</code>.
+  </div>
+
+  <nav class="toc card">
+    <b>Mục lục</b>
+    <ul>
+      <li><a href="#khai-niem">1. Khái niệm trắc quang</a></li>
+      <li><a href="#cap-sao">2. Thang cấp sao (magnitude) & phương trình Pogson</a></li>
+      <li><a href="#he-filter">3. Hệ bộ lọc chuẩn & chỉ số màu</a></li>
+      <li><a href="#tuyet-doi">4. Cấp sao tuyệt đối, độ trưng & mô đun khoảng cách</a></li>
+      <li><a href="#sn">5. Tỉ số tín hiệu/nhiễu (Signal-to-Noise)</a></li>
+      <li><a href="#cmd">6. Giản đồ màu–độ sáng (Color-Magnitude Diagram)</a></li>
+      <li><a href="#calc">7. Máy tính tương tác</a></li>
+      <li><a href="#quiz">8. Tự kiểm tra</a></li>
+    </ul>
+  </nav>
+
+  <h2 id="khai-niem">1. Khái niệm trắc quang</h2>
+  <p>Trắc quang (photometry) là phép đo năng lượng tới từ một thiên thể (Kitchin, tr.329). Về bản chất, mọi
+  quan sát thiên văn đều mang thành phần trắc quang; ranh giới giữa "tạo ảnh" (imaging) và "trắc quang" trở nên
+  mờ khi dùng cảm biến mảng (array detector) như CCD, vì phần lớn trắc quang hiện nay thực chất là chụp ảnh qua
+  một hoặc nhiều bộ lọc (filter) rồi đo cường độ (Kitchin, tr.330).</p>
+
+  <h2 id="cap-sao">2. Thang cấp sao (magnitude) & phương trình Pogson</h2>
+  <p>Thang đo độ sáng sao có nguồn gốc từ Hipparchus (thế kỷ 2 TCN), chia sao thành 6 lớp độ sáng. Năm 1856,
+  Norman Pogson đưa ra công thức toán học chính xác hoá thang đo này (Kitchin, tr.330–331; Bradt, tr.225–226):</p>
+  <div class="pd-formula">
+    <div class="pd-formula-label">Phương trình Pogson</div>
+    <div class="pd-formula-math">m₁ − m₂ = −2.5 log₁₀(E₁ / E₂)</div>
+  </div>
+  <ul class="pd-legend">
+    <li><b>m₁, m₂</b><span>Cấp sao biểu kiến (apparent magnitude) của sao 1 và sao 2 — không đơn vị, quy ước sáng hơn = số NHỎ hơn</span></li>
+    <li><b>E₁, E₂</b><span>Năng lượng/thông lượng (flux) nhận được từ sao 1, sao 2 (W/m² hoặc đơn vị flux bất kỳ, miễn cùng đơn vị cho cả hai)</span></li>
+    <li><b>2.5</b><span>Hệ số Pogson, chọn sao cho chênh lệch đúng 5 cấp sao ứng với tỉ lệ flux đúng 100 lần <span class="ex">Δm=1 → tỉ lệ flux 2.512 lần (Kitchin tr.331); Δm=5 → 100 lần (Bradt tr.226); cả hai đã kiểm chứng bằng verify_photometry_formulas.py</span></span></li>
+  </ul>
+  <p>Vì hệ số 2.5, chênh lệch đúng 1 cấp sao tương ứng tỉ lệ flux là <b>2.512</b> lần (Kitchin, tr.331);
+  chênh lệch 5 cấp sao tương ứng tỉ lệ flux đúng <b>100</b> lần (Bradt, tr.226) — đây là lý do hệ số 2.5
+  (chứ không phải 2 hay 3) được chọn: 2.5×log₁₀(100)=5.</p>
+  <p>Quy ước: sao càng <b>sáng</b> thì cấp sao càng <b>nhỏ</b> (thậm chí âm) — ví dụ Mặt Trời có m_V = −26.75,
+  sao Sirius m_V ≈ −1.5, trong khi mắt người trần chỉ thấy tới khoảng m ≈ 6 ở nơi tối trời quang (Bradt, tr.225).</p>
+
+  <h2 id="he-filter">3. Hệ bộ lọc chuẩn & chỉ số màu</h2>
+  <p>Vì cấp sao đo qua một dải bước sóng hữu hạn (U, B, V, R, I, J, H, K...), cần một hệ chuẩn để các đài quan
+  sát khác nhau đo ra kết quả so sánh được. Bảng dưới trích hệ Johnson–Cousins–Glass (Bradt, Bảng 8.2, tr.228):</p>
+  <table>
+    <tr><th>Filter</th><th>λ hiệu dụng (nm)</th><th>Độ rộng dải Δλ (nm)</th><th>S₀ tại m=0 (Jy)</th></tr>
+    <tr><td>U</td><td>367</td><td>66</td><td>1780</td></tr>
+    <tr><td>B</td><td>436</td><td>94</td><td>4000</td></tr>
+    <tr><td>V</td><td>545</td><td>88</td><td>3600</td></tr>
+    <tr><td>R</td><td>638</td><td>138</td><td>3060</td></tr>
+    <tr><td>I</td><td>797</td><td>149</td><td>2420</td></tr>
+    <tr><td>J</td><td>1220</td><td>213</td><td>1570</td></tr>
+    <tr><td>H</td><td>1630</td><td>307</td><td>1020</td></tr>
+    <tr><td>K</td><td>2190</td><td>390</td><td>636</td></tr>
+  </table>
+  <p>Từ bảng này, chuyển cấp sao sang mật độ thông lượng SI dùng (Bradt, eq. 8.17, tr.229):</p>
+  <div class="pd-formula">
+    <div class="pd-formula-label">Cấp sao → mật độ thông lượng SI</div>
+    <div class="pd-formula-math">S(ν) = S₀(ν) × 10<sup>−0.4·m</sup></div>
+  </div>
+  <ul class="pd-legend">
+    <li><b>S(ν)</b><span>Mật độ thông lượng phổ tại tần số hiệu dụng ν của filter (W m⁻² Hz⁻¹, hoặc Jy)</span></li>
+    <li><b>S₀(ν)</b><span>Mật độ thông lượng ứng với cấp sao m=0 — tra ở cột cuối Bảng 8.2 phía trên <span class="ex">vd V: S₀=3600 Jy</span></span></li>
+    <li><b>m</b><span>Cấp sao đo được trong filter đó</span></li>
+  </ul>
+  <p><b>Chỉ số màu (color index):</b> hiệu hai cấp sao đo ở hai dải liền kề, phổ biến nhất là B−V (Bradt,
+  tr.230–231):</p>
+  <div class="pd-formula">
+    <div class="pd-formula-label">Chỉ số màu B−V</div>
+    <div class="pd-formula-math">B − V ≡ m_B − m_V = −2.5 log₁₀(F_B / F_V)</div>
+  </div>
+  <ul class="pd-legend">
+    <li><b>m_B, m_V</b><span>Cấp sao đo trong filter B (xanh lam) và V (khả kiến)</span></li>
+    <li><b>F_B, F_V</b><span>Thông lượng tương ứng trong hai filter đó</span></li>
+    <li><b>B−V</b><span>Càng lớn (dương) → sao càng đỏ/lạnh; càng nhỏ/âm → sao càng xanh/nóng — là "trục hoành" của giản đồ màu–độ sáng ở mục 6</span></li>
+  </ul>
+
+  <h2 id="tuyet-doi">4. Cấp sao tuyệt đối, độ trưng & mô đun khoảng cách</h2>
+  <p>Cấp sao biểu kiến (apparent magnitude, m) phụ thuộc khoảng cách; cấp sao tuyệt đối (absolute magnitude, M)
+  là đại lượng đo độ trưng (luminosity) nội tại, <b>không phụ thuộc khoảng cách</b> — định nghĩa là cấp sao biểu
+  kiến nếu sao ở khoảng cách chuẩn 10 pc (Bradt, tr.225, 232):</p>
+  <div class="pd-formula">
+    <div class="pd-formula-label">Mô đun khoảng cách (distance modulus)</div>
+    <div class="pd-formula-math">m − M = 5 log₁₀(r / 10 pc)</div>
+  </div>
+  <ul class="pd-legend">
+    <li><b>m</b><span>Cấp sao biểu kiến đo được (phụ thuộc khoảng cách thật r)</span></li>
+    <li><b>M</b><span>Cấp sao tuyệt đối — cấp sao GIẢ ĐỊNH nếu sao ở đúng 10 pc, đo độ trưng nội tại, không phụ thuộc r</span></li>
+    <li><b>r</b><span>Khoảng cách thật tới sao, tính bằng pc <span class="ex">m−M=5 → r=100 pc; m−M=10 → r=1000 pc; m−M=15 → r=10.000 pc (Bradt tr.232, đã kiểm chứng)</span></span></li>
+  </ul>
+  <p>Suy ra khoảng cách khi biết cả m và M: r = 10<sup>(m−M)/5 + 1</sup> pc. Mặt Trời (M_V ≈ 4.83, hằng số
+  vật lý thiên văn chuẩn — không nằm trong 2 giáo trình nguồn của môn này) nếu đặt ở 10.000 pc sẽ có cấp
+  sao biểu kiến khoảng m_V ≈ 20 (tính ra 19.83, đã kiểm chứng), đúng như Bradt nêu ở tr.232.</p>
+
+  <h2 id="sn">5. Tỉ số tín hiệu/nhiễu (Signal-to-Noise Ratio)</h2>
+  <p>Kitchin (tr.47) nêu rõ: cần tỉ số tín hiệu/nhiễu (S/N) tối thiểu bằng 1 để phát hiện được tín hiệu một
+  cách tin cậy; phần lớn nghiên cứu khoa học cần S/N ≥ 10, tốt nhất 100–1000. Với tín hiệu photon đếm được,
+  nhiễu chủ yếu đến từ bản chất lượng tử rời rạc của ánh sáng — số đếm photon tuân theo <b>phân phối Poisson</b>
+  (Bradt, chương 6, eq. 6.1), trong đó phương sai bằng chính giá trị trung bình. Vì vậy với N photon đếm được:</p>
+  <div class="pd-formula">
+    <div class="pd-formula-label">Nhiễu photon (shot noise) & tỉ số S/N</div>
+    <div class="pd-formula-math">σ = √N &nbsp;⟹&nbsp; S/N = N / √N = √N</div>
+  </div>
+  <ul class="pd-legend">
+    <li><b>N</b><span>Số photon đếm được (tín hiệu) — tuân theo phân phối Poisson, nên phương sai = N</span></li>
+    <li><b>σ</b><span>Độ lệch chuẩn của nhiễu đếm photon = √N (do tính chất phân phối Poisson)</span></li>
+    <li><b>S/N</b><span>Tỉ số tín hiệu/nhiễu = N/σ = √N <span class="ex">N tăng 4 lần (vd phơi sáng lâu gấp 4) → S/N tăng √4=2 lần</span></span></li>
+  </ul>
+  <p>Đây là lý do thời gian phơi sáng dài hơn luôn cải thiện S/N (tăng theo căn bậc hai số đếm), và vì sao kính
+  lớn (công suất gom sáng ∝ D², xem Module 02) giúp đạt S/N mục tiêu nhanh hơn nhiều so với kính nhỏ.</p>
+
+  <div class="card">
+    <h3>💡 Giải thích thêm cho người mới bắt đầu</h3>
+    <p>"S/N = 10" không có nghĩa là đo được chính xác 10%; nó thường được hiểu là sai số đo cấp sao tương ứng
+    khoảng Δm ≈ 1.0857/(S/N) mag (từ việc lấy vi phân phương trình Pogson). Với S/N=100, sai số cấp sao chỉ
+    khoảng 0.01 mag — đủ chính xác để dựng giản đồ màu–độ sáng phân biệt được các dãy sao khác nhau.</p>
+  </div>
+
+  <h2 id="cmd">6. Giản đồ màu–độ sáng (Color-Magnitude Diagram)</h2>
+  <p>Giản đồ màu–độ sáng (CMD) vẽ cấp sao (trục đứng, thường đảo chiều để sao sáng ở trên) theo chỉ số màu
+  (trục ngang, vd B−V). Đây chính là mục tiêu thực hành được nêu ngay từ slide 2 của bài giảng gốc: "make
+  color magnitude diagrams of some stellar clusters to derive their stellar age, distance, etc." Về nguyên lý
+  (tổng hợp từ các công thức mục 2–4): mọi sao trong cùng một cụm sao coi như ở cùng khoảng cách, nên <b>vị trí
+  theo trục đứng của CMD phản ánh trực tiếp cấp sao tuyệt đối</b> (qua mô đun khoảng cách chung của cả cụm), còn
+  vị trí theo trục ngang phản ánh nhiệt độ bề mặt sao (qua B−V).</p>
+  <div class="pending-note">
+    ⚠️ Môn học gốc dùng <b>dữ liệu thật đo từ kính thiên văn mặt đất cỡ nhỏ</b> của buổi thực hành (slide 2) để
+    dựng CMD — dữ liệu đó không có trong thư mục dự án hiện tại, nên trang này KHÔNG tự vẽ một giản đồ CMD với
+    số liệu bịa ra. Khi có file dữ liệu quan sát thật (ảnh CCD hoặc bảng cấp sao đã đo), đưa vào thư mục
+    <code>data/</code> để dựng tiếp phần thực hành CMD bằng số liệu thật, đúng nguyên tắc "không bao giờ bịa số
+    liệu" của quy trình xây site này.
+  </div>
+
+  <h2 id="calc">7. Máy tính tương tác</h2>
+  <p style="font-size:.9rem;color:#667">Công thức đã kiểm chứng trong
+  <code>data/verify/verify_photometry_formulas.py</code> (đối chiếu với ví dụ số của Bradt tr.226, tr.232).</p>
+
+  <div class="calc" id="calc-pogson">
+    <h3>⭐ Phương trình Pogson — chênh lệch cấp sao từ tỉ số flux</h3>
+    <div class="row">
+      <div><label>Flux sao 1, F₁ (đơn vị bất kỳ)</label><input type="number" id="pg-f1" value="1" step="any"></div>
+      <div><label>Flux sao 2, F₂ (cùng đơn vị)</label><input type="number" id="pg-f2" value="2.512" step="any"></div>
+    </div>
+    <button type="button">Tính Δm</button>
+    <div class="result" id="pg-result"></div>
+  </div>
+
+  <div class="calc" id="calc-distmod">
+    <h3>📏 Mô đun khoảng cách — suy ra khoảng cách từ m và M</h3>
+    <div class="row">
+      <div><label>Cấp sao biểu kiến m</label><input type="number" id="dm-m" value="20" step="any"></div>
+      <div><label>Cấp sao tuyệt đối M</label><input type="number" id="dm-M" value="4.83" step="any"></div>
+    </div>
+    <button type="button">Tính khoảng cách</button>
+    <div class="result" id="dm-result"></div>
+  </div>
+
+  <h2 id="quiz">8. Tự kiểm tra</h2>
+  <div class="quiz">
+    <div class="quiz-q" data-correct="2">
+      <p><b>Câu 1.</b> Theo phương trình Pogson, chênh lệch 5 cấp sao tương ứng tỉ lệ flux là:</p>
+      <div class="opts">
+        <label><input type="radio" name="pq1"> 2.512 lần</label>
+        <label><input type="radio" name="pq1"> 10 lần</label>
+        <label><input type="radio" name="pq1"> 100 lần</label>
+        <label><input type="radio" name="pq1"> 2.5 lần</label>
+      </div>
+    </div>
+    <div class="quiz-q" data-correct="1">
+      <p><b>Câu 2.</b> Sao sáng hơn thì cấp sao (magnitude) sẽ:</p>
+      <div class="opts">
+        <label><input type="radio" name="pq2"> Lớn hơn</label>
+        <label><input type="radio" name="pq2"> Nhỏ hơn (có thể âm)</label>
+        <label><input type="radio" name="pq2"> Không đổi</label>
+        <label><input type="radio" name="pq2"> Luôn bằng 0</label>
+      </div>
+    </div>
+    <div class="quiz-q" data-correct="0">
+      <p><b>Câu 3.</b> Cấp sao tuyệt đối M khác cấp sao biểu kiến m ở chỗ:</p>
+      <div class="opts">
+        <label><input type="radio" name="pq3"> M không phụ thuộc khoảng cách (đo ở 10 pc chuẩn), m phụ thuộc khoảng cách thật</label>
+        <label><input type="radio" name="pq3"> M chỉ dùng cho Mặt Trời</label>
+        <label><input type="radio" name="pq3"> m luôn lớn hơn M</label>
+        <label><input type="radio" name="pq3"> Không có khác biệt, hai ký hiệu dùng thay nhau</label>
+      </div>
+    </div>
+    <div class="quiz-q" data-correct="3">
+      <p><b>Câu 4.</b> (Bổ sung — từ công thức S/N=√N) Để tăng S/N lên gấp đôi bằng cách tăng thời gian phơi
+      sáng (giữ tốc độ đếm photon không đổi), cần phơi sáng lâu hơn mấy lần?</p>
+      <div class="opts">
+        <label><input type="radio" name="pq4"> 2 lần</label>
+        <label><input type="radio" name="pq4"> 1.4 lần (√2)</label>
+        <label><input type="radio" name="pq4"> 8 lần</label>
+        <label><input type="radio" name="pq4"> 4 lần</label>
+      </div>
+    </div>
+    <div class="quiz-q" data-correct="1">
+      <p><b>Câu 5.</b> Chỉ số màu B−V càng lớn (dương) nghĩa là ngôi sao:</p>
+      <div class="opts">
+        <label><input type="radio" name="pq5"> Càng nóng, càng xanh</label>
+        <label><input type="radio" name="pq5"> Càng lạnh, càng đỏ</label>
+        <label><input type="radio" name="pq5"> Càng gần Trái Đất</label>
+        <label><input type="radio" name="pq5"> Càng sáng tuyệt đối</label>
+      </div>
+    </div>
+    <button class="btn-check">Chấm điểm</button>
+    <div class="quiz-score"></div>
+  </div>
+
+  <p style="margin-top:2em"><a href="../02-kinh-thien-van-quang-hoc/index.html">← Module 02 — Kính thiên văn & Quang học</a></p>
+</div>
+<footer>Trang tự học không chính thức, dựng từ tài liệu môn học — chỉ dùng cho mục đích ôn tập.</footer>
+<script src="../../_shared/quiz.js"></script>
+<script src="../../_shared/calc.js"></script>
+</body>
+</html>

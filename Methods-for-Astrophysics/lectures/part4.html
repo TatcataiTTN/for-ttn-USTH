@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecture Walkthrough · Part 4 — Image Visualization (DS9) &amp; Aperture Photometry (VSOA9)</title>
+<link rel="stylesheet" href="../_shared/common.css">
+<link rel="stylesheet" href="../_shared/lectures.css">
+</head>
+<body class="lang-both">
+<div class="topbar">
+  <a class="brand" href="../index.html">🔭 Astro‑PTA</a>
+  <span class="crumbs"><a href="../index.html">Trang chủ</a> / <a href="index.html">Lectures</a> / Part 4</span>
+</div>
+<div class="wrap">
+  <h1><span class="l-en">Lecture Walkthrough — Part 4: Image Visualization (DS9) &amp; Aperture Photometry</span>
+      <span class="l-vi">Giảng bài theo slide gốc — Part 4: Trực quan hoá ảnh (DS9) &amp; Trắc quang khẩu độ</span></h1>
+  <p class="lead">
+    <span class="l-en"><b>Not Pham Tuan Anh's course.</b> All 23 slides of <code>JWST_photometry_part4.pdf</code>,
+    a hands-on guest lecture by <b>Javier Álvarez-Márquez</b> at the <b>9th Vietnam School of Astrophysics:
+    Galaxies</b> (VSOA9, Quy Nhơn, July 2025), using the real z=10.6 JWST galaxy GNz11 as its running
+    example. Kept here as "Part 4" purely by this project's own file-numbering convention — it covers the
+    imaging/photometry skills Part 1's syllabus promised, but is a separate, independently-sourced
+    deck.</span>
+    <span class="l-vi"><b>Không phải môn học của Phạm Tuấn Anh.</b> Toàn bộ 23 slide của
+    <code>JWST_photometry_part4.pdf</code>, một bài giảng thực hành khách mời của <b>Javier Álvarez-Márquez</b>
+    tại <b>Trường học Vật lý Thiên văn Việt Nam lần thứ 9: Thiên hà</b> (VSOA9, Quy Nhơn, 7/2025), dùng
+    thiên hà JWST z=10.6 thật GNz11 làm ví dụ xuyên suốt. Xếp vào "Part 4" chỉ theo quy ước đánh số file
+    của dự án — nó bao phủ đúng kỹ năng ảnh/trắc quang mà đề cương Part 1 đã hứa, nhưng là một bộ slide
+    riêng, nguồn gốc độc lập.</span>
+  </p>
+
+  <div class="lang-switch">
+    <button data-lang="en">EN</button>
+    <button data-lang="both" class="active">EN+VI</button>
+    <button data-lang="vi">VI</button>
+    <button id="toggle-all-sol" type="button">Mở/đóng mọi lời giải · Toggle all solutions</button>
+  </div>
+
+  <div class="level-filter">
+    <span class="lf-label">Hiện theo mức:</span>
+    <button data-level="all" class="active">Tất cả</button>
+    <button data-level="core-plus">★★ trở lên (ẩn Bổ trợ)</button>
+    <button data-level="core-only">★★★ (chỉ Cốt lõi)</button>
+    <span class="lf-count"></span>
+  </div>
+
+  <div class="pending-note">
+    ⚠️ <b>Phạm vi &amp; nguồn gốc:</b> Cùng mức thu hẹp phạm vi như Part 1-3 (không có hạ tầng chấm sympy
+    <code>chk</code>). 5 bài tập dưới được giải tay, đối chiếu với
+    <code>data/verify/verify_part4_jwst_photometry.py</code>. MỘT điểm không khớp của chính tài liệu
+    gốc (slide 22: 3 công thức SFR Calzetti+13 không tái tạo được SFR~30 mà chính slide 4 trích dẫn — lệch
+    ~3 bậc độ lớn) được giữ nguyên văn và gắn cờ ngay tại slide đó, không tự ý sửa số mũ. Một lỗi đơn vị
+    khả dĩ khác (slide 4: "68 kpc" có lẽ nên là "68 pc") cũng được gắn cờ tương tự.
+  </div>
+
+  <nav class="toc card">
+    <b>Slide 1–23</b> — bấm số để nhảy nhanh / click a number to jump:
+    <div class="jumpgrid">
+      <a href="#s1">1</a> <a href="#s2">2</a> <a href="#s3">3</a> <a href="#s4">4</a> <a href="#s5">5</a> <a href="#s6">6</a> <a href="#s7">7</a> <a href="#s8">8</a> <a href="#s9">9</a> <a href="#s10">10</a> <a href="#s11">11</a> <a href="#s12">12</a> <a href="#s13">13</a> <a href="#s14">14</a> <a href="#s15">15</a> <a href="#s16">16</a> <a href="#s17">17</a> <a href="#s18">18</a> <a href="#s19">19</a> <a href="#s20">20</a> <a href="#s21">21</a> <a href="#s22">22</a> <a href="#s23">23</a>
+    </div>
+  </nav>
+
+  <h2>Slides</h2>
+  
+    <article class="slide-card lvl-context" id="s1">
+      <div class="slide-card-head">
+        <span class="slide-num">#1</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="1" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part4/slide-01.webp" alt="Slide 1" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Title</span><span class="l-vi">Trang bìa</span></h3>
+          <p class="l-en">"Aperture photometry (Python)" — a hands-on lecture by Javier Álvarez-Márquez at the 9th Vietnam School of Astrophysics: Galaxies (VSOA9, Quy Nhơn, 7-12 July 2025). Unlike Parts 1-3, this is NOT Pham Tuan Anh's course — it's an independent guest workshop kept here under the project's own Part 4 numbering because it covers the same two practical skills Part 1's syllabus slide promised: imaging data reduction and aperture photometry.</p>
+          <p class="l-vi">"Trắc quang khẩu độ (Python)" — bài giảng thực hành của Javier Álvarez-Márquez tại Trường học Vật lý Thiên văn Việt Nam lần thứ 9: Thiên hà (VSOA9, Quy Nhơn, 7-12/7/2025). Khác với Part 1-3, đây KHÔNG phải môn học của Phạm Tuấn Anh — đây là một workshop khách mời độc lập, được xếp vào "Part 4" của dự án vì nó đúng 2 kỹ năng thực hành mà slide đề cương Part 1 đã hứa: xử lý ảnh và trắc quang khẩu độ.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Knowing this is a different lecturer/course matters for citation and for expectations: the notation and worked numbers below are VSOA9's own (GNz11 case study), not Pham Tuan Anh's course materials — don't cite this page as if it were VNSC/VAST course content.</span><span class="l-vi">Biết đây là giảng viên/khoá học khác quan trọng khi trích dẫn và khi đặt kỳ vọng: ký hiệu và số liệu bên dưới là của VSOA9 (case study GNz11), không phải tài liệu môn học của Phạm Tuấn Anh — đừng trích dẫn trang này như thể là nội dung môn VNSC/VAST.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s2">
+      <div class="slide-card-head">
+        <span class="slide-num">#2</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="2" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part4/slide-02.webp" alt="Slide 2" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">GNz11: overview from HST (1) — SED fit</span><span class="l-vi">GNz11: tổng quan từ HST (1) — fit SED</span></h3>
+          <p class="l-en">GNz11 was, until JWST, the most distant galaxy ever detected with Hubble (~500 Myr after the Big Bang). Left: the same patch of sky imaged in 7 different filters (optical through [4.5]) — the source is invisible in the optical/near-UV panels and only appears starting around F140W/K, a visual "dropout" signature. Right: Oesch+2016's SED fit (flux density vs wavelength) rules out lower-redshift interlopers (a z=2.1 extreme line emitter, a z=2.5 dusty quiescent galaxy) in favor of a z=11.09 Lyman-break galaxy fit (red curve, by far the best χ²).</p>
+          <p class="l-vi">GNz11, trước khi có JWST, là thiên hà xa nhất từng phát hiện bằng Hubble (~500 triệu năm sau Big Bang). Trái: cùng một vùng trời chụp qua 7 filter khác nhau (quang học tới [4.5]) — nguồn vô hình ở các panel quang học/tử ngoại gần, chỉ xuất hiện từ khoảng F140W/K trở đi — dấu hiệu thị giác "dropout". Phải: fit SED của Oesch+2016 (mật độ dòng theo bước sóng) loại trừ các khả năng thiên hà gần hơn (z=2.1 phát xạ vạch mạnh, z=2.5 thiên hà tĩnh có bụi nhiều) để chọn fit thiên hà Lyman-break z=11.09 (đường đỏ, χ² tốt nhất vượt trội).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the EXACT same "dropout" logic this project's own GNz11 notebook (Untitled folder 3/GNz11_Photom_allbands.ipynb) found independently for the F115W band at the revised z=10.6: a source invisible blueward of the Lyman break and bright redward of it. Seeing the professional HST-era version of this technique here confirms that notebook's own dropout finding wasn't a fluke.</span><span class="l-vi">Đây CHÍNH LÀ logic "dropout" mà notebook GNz11 của dự án này (Untitled folder 3/GNz11_Photom_allbands.ipynb) đã tự tìm ra ở band F115W với z=10.6 đã hiệu chỉnh: một nguồn vô hình phía xanh của ngưỡng Lyman và sáng rõ phía đỏ. Thấy đúng kỹ thuật này ở phiên bản chuyên nghiệp thời HST củng cố rằng phát hiện dropout của notebook đó không phải ngẫu nhiên.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s3">
+      <div class="slide-card-head">
+        <span class="slide-num">#3</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="3" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part4/slide-03.webp" alt="Slide 3" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">GNz11: overview from HST (2) — grism spectrum</span><span class="l-vi">GNz11: tổng quan từ HST (2) — phổ grism</span></h3>
+          <p class="l-en">Same bullets, a second supporting figure: the slitless (grism) spectrum itself, flux vs wavelength in e⁻/s/bin. A sharp jump from ~0 to positive flux right around 1.47 µm, fit by the red z=11.09 model curve (χ²=1.2) — this sharp jump IS the Lyman-break/Lyman-α edge, seen directly in spectral data rather than inferred from broad-band photometry alone.</p>
+          <p class="l-vi">Cùng các gạch đầu dòng, thêm hình minh hoạ thứ hai: chính phổ slitless (grism), dòng theo bước sóng (e⁻/s/bin). Một bước nhảy sắc nét từ ~0 lên dòng dương ngay quanh 1.47 µm, khớp với đường mô hình đỏ z=11.09 (χ²=1.2) — bước nhảy sắc nét này CHÍNH LÀ ngưỡng Lyman-break/Lyman-α, thấy trực tiếp trong dữ liệu phổ chứ không chỉ suy ra từ trắc quang đa băng.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Spectroscopy directly seeing the break (this slide) is stronger evidence than photometry alone inferring it (slide 2) — exactly the kind of independent cross-check this project insists on before trusting a number, here done by the professional discovery team itself.</span><span class="l-vi">Quang phổ thấy trực tiếp ngưỡng break (slide này) là bằng chứng mạnh hơn trắc quang suy ra nó (slide 2) — đúng kiểu đối chiếu độc lập mà dự án này luôn đòi hỏi trước khi tin một con số, ở đây do chính nhóm phát hiện chuyên nghiệp thực hiện.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s4">
+      <div class="slide-card-head">
+        <span class="slide-num">#4</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="4" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part4/slide-04.webp" alt="Slide 4" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">GNz11: deep view from JWST (1) — NIRCam color image</span><span class="l-vi">GNz11: nhìn sâu từ JWST (1) — ảnh màu NIRCam</span></h3>
+          <p class="l-en">A JWST/NIRCam 3-color image (F115W=blue, F200W=green, F444W=red) shows GNz11 (small yellow-orange point, arrowed) right next to a much larger foreground spiral galaxy. NIRCam imaging across 1.15-4.44 µm confirms the HST detection and refines the picture: a compact galaxy (r_eff≈68 pc — note the slide text's "68 kpc" is almost certainly a units typo, since a 68 kpc effective radius would make GNz11 far larger than the Milky Way, contradicting its own "compact" label two words earlier; flagged here, not silently corrected), log(M*/M☉)≈9, and SFR≈30 M☉/yr.</p>
+          <p class="l-vi">Ảnh màu 3 kênh JWST/NIRCam (F115W=xanh dương, F200W=xanh lá, F444W=đỏ) cho thấy GNz11 (chấm vàng cam nhỏ, có mũi tên chỉ) ngay cạnh một thiên hà xoắn ốc tiền cảnh lớn hơn nhiều. Ảnh NIRCam trải 1.15-4.44 µm xác nhận phát hiện của HST và làm rõ thêm: thiên hà compact (r_eff≈68 pc — lưu ý chữ "68 kpc" trên slide gần như chắc chắn là lỗi đơn vị, vì bán kính hiệu dụng 68 kpc sẽ khiến GNz11 lớn hơn hẳn Ngân Hà, mâu thuẫn với chính nhãn "compact" hai từ trước đó; chỉ gắn cờ ở đây, không tự ý sửa), log(M*/M☉)≈9, và SFR≈30 M☉/năm.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This r_eff units flag matters practically: if you ever quote GNz11's size from this slide, use ~68 pc (parsecs, consistent with 'compact' and with real JADES/Tacchella+23 measurements of ~billion-km-scale high-z galaxies), not the literal '68 kpc' printed on the slide.</span><span class="l-vi">Cờ đơn vị r_eff này có ý nghĩa thực tế: nếu trích kích thước GNz11 từ slide này, dùng ~68 pc (parsec, khớp với 'compact' và với số đo thật của JADES/Tacchella+23 cho các thiên hà z cao cỡ hàng tỉ km), không phải '68 kpc' in nguyên văn trên slide.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s5">
+      <div class="slide-card-head">
+        <span class="slide-num">#5</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="5" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part4/slide-05.webp" alt="Slide 5" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">GNz11: deep view from JWST (2) — NIRSpec spectrum</span><span class="l-vi">GNz11: nhìn sâu từ JWST (2) — phổ NIRSpec</span></h3>
+          <p class="l-en">Same image, now with NIRSpec spectroscopy added (2D trace on top, 1D extracted spectrum below, flux vs observed wavelength). NIRSpec CONFIRMS a redshift of 10.6 — a bit LOWER than HST's earlier photometric/grism estimate of 11.1 (slide 2-3). This is normal: spectroscopy of narrow emission lines is more precise than a photometric/grism redshift, so the spectroscopic value supersedes the earlier one, it doesn't contradict it.</p>
+          <p class="l-vi">Cùng ảnh, nay thêm quang phổ NIRSpec (vệt phổ 2D phía trên, phổ 1D trích xuất phía dưới, dòng theo bước sóng quan sát). NIRSpec XÁC NHẬN redshift 10.6 — thấp hơn MỘT CHÚT so với ước lượng trắc quang/grism trước đó của HST là 11.1 (slide 2-3). Đây là chuyện bình thường: quang phổ vạch phát xạ hẹp chính xác hơn redshift trắc quang/grism, nên giá trị quang phổ thay thế giá trị trước, không mâu thuẫn với nó.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">z=10.603 (the precise value used throughout this project's own GNz11 notebook) is THIS spectroscopic number, not the earlier 11.1 — always cite the more precise, later measurement when two values for the same object exist in your sources, and say which is which.</span><span class="l-vi">z=10.603 (giá trị chính xác dùng xuyên suốt notebook GNz11 của dự án này) CHÍNH LÀ con số quang phổ này, không phải 11.1 trước đó — luôn trích con số đo chính xác hơn, mới hơn khi có hai giá trị cho cùng một thiên thể trong nguồn, và nói rõ cái nào là cái nào.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s6">
+      <div class="slide-card-head">
+        <span class="slide-num">#6</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="6" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part4/slide-06.webp" alt="Slide 6" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">GNz11: deep view from JWST (3) — full photometric SED</span><span class="l-vi">GNz11: nhìn sâu từ JWST (4) — toàn bộ SED trắc quang</span></h3>
+          <p class="l-en">A new figure replaces the previous ones: the full photometric SED (Tacchella+23) — flux [nJy] vs observed wavelength, with a postage-stamp cutout under each point (F090W through F444W). F090W and F115W show only upper-limit arrows (no visible source — the Lyman-break dropout, seen directly as blank cutouts here); the spectrum turns on sharply at F150W and stays roughly flat through F444W, with the best-fit SED model (red) giving χ²_tot=3.2.</p>
+          <p class="l-vi">Một hình mới thay cho các hình trước: toàn bộ SED trắc quang (Tacchella+23) — dòng [nJy] theo bước sóng quan sát, có ảnh cắt nhỏ dưới mỗi điểm (F090W tới F444W). F090W và F115W chỉ có mũi tên giới hạn trên (không thấy nguồn — dropout Lyman-break, thấy trực tiếp qua các ảnh cắt trống ở đây); phổ bật sáng đột ngột ở F150W và gần như phẳng tới F444W, mô hình SED khớp tốt nhất (đỏ) cho χ²_tổng=3.2.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the master figure this entire lecture's hands-on exercise reconstructs by hand: the flat-ish ~100-150 nJy continuum from F150W to F444W is exactly what this project's own notebook (GNz11_Photom_allbands.ipynb) re-measured from scratch and matched to within ~1 nJy per band — see slide 17's narration for the side-by-side numbers.</span><span class="l-vi">Đây là hình chủ đạo mà toàn bộ bài thực hành của lecture này tái dựng lại bằng tay: continuum gần phẳng ~100-150 nJy từ F150W tới F444W chính là thứ notebook của dự án này (GNz11_Photom_allbands.ipynb) đã tự đo lại từ đầu và khớp trong vòng ~1 nJy mỗi band — xem lời giảng slide 17 để so số trực tiếp.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s7">
+      <div class="slide-card-head">
+        <span class="slide-num">#7</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="7" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part4/slide-07.webp" alt="Slide 7" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">GNz11: deep view from JWST (4) — an unexplained red excess</span><span class="l-vi">GNz11: nhìn sâu từ JWST (5) — một dư đỏ chưa giải thích</span></h3>
+          <p class="l-en">Same SED, now with a green box and "?" circling a cluster of sharp, very bright spikes near 5.5-6.5 µm that shoot far above the smooth continuum (off the top of the 1000 nJy axis). The lecturer marks this explicitly as an open question, not yet explained on this slide — a reminder that even a well-studied, high-profile object like GNz11 still has unresolved features.</p>
+          <p class="l-vi">Cùng SED, nay có khung xanh lá và dấu "?" khoanh một cụm đỉnh nhọn, rất sáng gần 5.5-6.5 µm vọt hẳn lên trên continuum trơn (vượt khỏi đỉnh trục 1000 nJy). Giảng viên đánh dấu rõ đây là câu hỏi mở, chưa giải thích ở slide này — nhắc rằng ngay cả một thiên thể được nghiên cứu kỹ, nổi tiếng như GNz11 vẫn còn đặc điểm chưa giải quyết xong.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Good scientific practice modeled here: mark what you don't yet understand with a literal question mark rather than silently smoothing it into the fit — the same honesty standard this project tries to hold its own verified numbers to.</span><span class="l-vi">Một thực hành khoa học tốt được thể hiện ở đây: đánh dấu điều chưa hiểu bằng đúng một dấu hỏi thay vì âm thầm làm mượt nó vào đường fit — đúng chuẩn trung thực mà dự án này cũng cố giữ cho các số liệu đã kiểm chứng của mình.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s8">
+      <div class="slide-card-head">
+        <span class="slide-num">#8</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="8" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part4/slide-08.webp" alt="Slide 8" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">GNz11: deep view from JWST (5) — MIRI MRS 2D line maps</span><span class="l-vi">GNz11: nhìn sâu từ JWST (6) — bản đồ vạch 2D MIRI MRS</span></h3>
+          <p class="l-en">New data source (Álvarez-Márquez+25, the lecturer's own paper): mid-infrared MIRI MRS spatial maps of [OIII]5008 and Hα emission, ΔDec vs ΔRA in arcsec. Both lines show a single, spatially compact bright pixel inside the cyan aperture circle, with a grey PSF-size disc in the corner for scale — confirming the emission is spatially unresolved (point-like) at MIRI's resolution, consistent with the "compact galaxy" classification from slide 4.</p>
+          <p class="l-vi">Nguồn dữ liệu mới (Álvarez-Márquez+25, chính bài báo của giảng viên): bản đồ không gian MIRI MRS hồng ngoại trung của vạch [OIII]5008 và Hα, ΔDec theo ΔRA tính bằng arcsec. Cả hai vạch đều cho một pixel sáng gọn, nằm gọn trong vòng tròn aperture màu cyan, kèm đĩa xám kích thước PSF ở góc để so sánh tỉ lệ — xác nhận phát xạ không phân giải được về không gian (dạng điểm) ở độ phân giải MIRI, khớp với phân loại "thiên hà compact" ở slide 4.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the lecturer's own more recent, specialized result (2025, mid-IR) sitting right next to the 2023 near-IR imaging paper — a reminder that the same object keeps getting re-observed with new instruments years apart, each adding one more independent piece of evidence.</span><span class="l-vi">Đây là kết quả riêng, mới hơn, chuyên sâu hơn của chính giảng viên (2025, hồng ngoại trung) đặt ngay cạnh bài báo ảnh cận hồng ngoại năm 2023 — nhắc rằng cùng một thiên thể vẫn tiếp tục được quan sát lại bằng thiết bị mới cách nhau nhiều năm, mỗi lần thêm một bằng chứng độc lập.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s9">
+      <div class="slide-card-head">
+        <span class="slide-num">#9</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="9" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part4/slide-09.webp" alt="Slide 9" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">GNz11: deep view from JWST (6) — MIRI 1D emission-line spectra</span><span class="l-vi">GNz11: nhìn sâu từ JWST (7) — phổ vạch phát xạ 1D MIRI</span></h3>
+          <p class="l-en">Four 1D spectral panels (Hβ, [OIII]4960, [OIII]5008, [OIII]5008 shown largest and shaded, Hα with faint [NII] markers), flux [10⁻¹⁶ erg/cm²/s/µm] vs observed wavelength in µm, grey shaded = noise level. [OIII]5008 stands out clearly above the noise (peak ~31, shaded pink), Hα is a clear but smaller detection (peak ~12); Hβ and [OIII]4960 are only marginal bumps within the noise envelope — a realistic picture of which lines are solidly detected vs merely suggestive in faint high-z sources.</p>
+          <p class="l-vi">Bốn panel phổ 1D (Hβ, [OIII]4960, [OIII]5008 — vẽ to nhất và tô bóng, Hα kèm vạch [NII] mờ), dòng [10⁻¹⁶ erg/cm²/s/µm] theo bước sóng quan sát (µm), vùng xám tô bóng = mức nhiễu. [OIII]5008 nổi rõ trên nhiễu (đỉnh ~31, tô hồng), Hα là phát hiện rõ nhưng nhỏ hơn (đỉnh ~12); Hβ và [OIII]4960 chỉ là gợn nhỏ nằm trong nhiễu — một bức tranh thực tế về vạch nào được phát hiện chắc chắn và vạch nào chỉ là gợi ý, ở các nguồn mờ z cao.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Compare this honest 'some lines solid, some marginal' picture with the clean, confident-looking flux table coming up in slides 17-21 — real measurement always has this much visible uncertainty, even when a summary table later reports a single clean number with an error bar.</span><span class="l-vi">So bức tranh trung thực 'vài vạch chắc, vài vạch mờ' này với bảng flux gọn gàng, tự tin sắp tới ở slide 17-21 — đo đạc thật luôn có mức bất định nhìn thấy được này, kể cả khi bảng tổng hợp sau đó chỉ báo một con số gọn kèm sai số.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s10">
+      <div class="slide-card-head">
+        <span class="slide-num">#10</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="10" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part4/slide-10.webp" alt="Slide 10" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Image visualization: DS9</span><span class="l-vi">Trực quan hoá ảnh: DS9</span></h3>
+          <p class="l-en">A hands-on break: install and open SAOImageDS9 (a standard FITS viewer in astronomy), then follow along live. The screenshot shows a real DS9 session — a galaxy image with green circular regions marking detected sources, a zoom/pan panner in the top corner, and the full menu of display controls (scale stretch: linear/log/sqrt/asinh/zscale; color maps; WCS; regions) that astronomers use daily before ever writing a line of photometry code.</p>
+          <p class="l-vi">Giờ thực hành: cài và mở SAOImageDS9 (phần mềm xem FITS tiêu chuẩn trong thiên văn), rồi làm theo trực tiếp. Ảnh chụp màn hình cho thấy một phiên DS9 thật — ảnh một thiên hà với các vùng tròn xanh lá đánh dấu nguồn phát hiện được, khung thu nhỏ/điều hướng ở góc trên, và đầy đủ menu điều khiển hiển thị (giãn thang độ: linear/log/sqrt/asinh/zscale; bảng màu; WCS; vùng chọn) mà các nhà thiên văn dùng hàng ngày trước khi viết một dòng code trắc quang nào.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">DS9 is the visual-inspection step this project's own GNz11 notebook skipped in favor of matplotlib (since this is a non-interactive report) — but in a real workflow you'd open each FITS file in DS9 FIRST, exactly as shown here, to sanity-check it by eye before ever running photutils on it.</span><span class="l-vi">DS9 là bước xem bằng mắt mà notebook GNz11 của dự án này đã bỏ qua để dùng matplotlib thay thế (vì đây là báo cáo không tương tác) — nhưng trong quy trình thật, bạn sẽ mở từng file FITS trong DS9 TRƯỚC TIÊN, đúng như ở đây, để kiểm tra bằng mắt trước khi chạy photutils lên nó.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s11">
+      <div class="slide-card-head">
+        <span class="slide-num">#11</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="11" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part4/slide-11.webp" alt="Slide 11" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Aperture photometry (Photutils) — hands-on</span><span class="l-vi">Trắc quang khẩu độ (Photutils) — thực hành</span></h3>
+          <p class="l-en">The hands-on notebooks to open: Photom_Oneband.ipynb and Photom_allbands.ipynb (the real lecture notebook this project's own GNz11_Photom_allbands.ipynb is modeled on, down to its exact file name). Left: the real 3×3 mosaic of GNz11 across all 9 wide/medium NIRCam bands with a published aperture correction (F150W through F444W), each with a dashed photometry-aperture circle — the lecture's own version of the same 3×3 grid this project's notebook builds via code2.txt's `GridSpec`. Right: links to the reference paper (Tacchella+23) and the Photutils aperture-photometry user guide.</p>
+          <p class="l-vi">Các notebook thực hành cần mở: Photom_Oneband.ipynb và Photom_allbands.ipynb (chính notebook bài giảng mà notebook GNz11_Photom_allbands.ipynb của dự án này mô phỏng theo, kể cả đúng tên file). Trái: lưới 3×3 thật của GNz11 qua cả 9 band wide/medium có hệ số hiệu chỉnh aperture công bố (F150W tới F444W), mỗi ô có vòng tròn nét đứt đánh dấu aperture trắc quang — đúng phiên bản của bài giảng cho cùng lưới 3×3 mà notebook dự án này dựng qua `GridSpec` của code2.txt. Phải: link tới bài báo tham khảo (Tacchella+23) và hướng dẫn trắc quang khẩu độ của Photutils.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This slide is the direct proof that this project's reconstruction effort (code2.txt/code3.txt + GNz11_Photom_allbands.ipynb) is not a guess at the method — it's working from the SAME real lecture notebooks named right here, for the SAME object, at the SAME aperture radius.</span><span class="l-vi">Slide này là bằng chứng trực tiếp rằng nỗ lực tái dựng của dự án này (code2.txt/code3.txt + GNz11_Photom_allbands.ipynb) không phải đoán mò phương pháp — nó làm việc từ ĐÚNG các notebook bài giảng thật được nêu tên ngay đây, cho CÙNG thiên thể, ở CÙNG bán kính aperture.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s12">
+      <div class="slide-card-head">
+        <span class="slide-num">#12</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="12" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part4/slide-12.webp" alt="Slide 12" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Aperture photometry: photometry (photutils) — the formula</span><span class="l-vi">Trắc quang khẩu độ: trắc quang (photutils) — công thức</span></h3>
+          <p class="l-en">Top: a single F356W cutout of GNz11 with a dashed r=0.35″ aperture circle centered on the source. Bottom: a different field with 3 sources, each with a white inner circle (aperture) and red outer ring (background annulus) — illustrating the two-region method on real data with several objects at once. Formulas: Flux = Sum(Flux_i − Median_Back); Error_Back = sqrt(N_pix) × σ_Back (background-only error, as explicitly labeled).</p>
+          <p class="l-vi">Trên: một ảnh cắt F356W của GNz11 với vòng tròn nét đứt r=0.35″ ở tâm nguồn. Dưới: một trường khác với 3 nguồn, mỗi nguồn có vòng trong trắng (aperture) và vòng ngoài đỏ (background annulus) — minh hoạ phương pháp 2 vùng trên dữ liệu thật có nhiều vật thể cùng lúc. Công thức: Flux = Sum(Flux_i − Median_Back); Error_Back = sqrt(N_pix) × σ_Back (sai số chỉ tính nền, đúng như nhãn ghi rõ).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">These are EXACTLY the two formulas this project's own GNz11 notebook implements verbatim in its aperture-photometry section — r=0.35″ here is also exactly the radius used throughout that notebook, confirmed consistent slide-to-code.</span><span class="l-vi">Đây CHÍNH XÁC là 2 công thức mà notebook GNz11 của dự án này cài đặt nguyên văn ở phần trắc quang khẩu độ — r=0.35″ ở đây cũng chính xác là bán kính dùng xuyên suốt notebook đó, xác nhận khớp từ slide sang code.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s13">
+      <div class="slide-card-head">
+        <span class="slide-num">#13</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="13" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part4/slide-13.webp" alt="Slide 13" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Aperture photometry: error calculation — the annulus itself</span><span class="l-vi">Trắc quang khẩu độ: tính sai số — chính cái annulus</span></h3>
+          <p class="l-en">A close-up, zoomed-in view of just the background annulus region (a donut-shaped ring of pixels, shown as a 2D color map, axis in pixels not arcsec) — the actual ring of sky pixels that feeds Median_Back and σ_Back in the formula from slide 12. Seeing it isolated like this makes clear it's a real, finite patch of noisy sky pixels, not an abstract symbol.</p>
+          <p class="l-vi">Một ảnh phóng to, cận cảnh CHỈ vùng annulus nền (một vòng pixel hình bánh donut, vẽ dạng bản đồ màu 2D, trục tính theo pixel không phải arcsec) — chính vòng pixel bầu trời nuôi Median_Back và σ_Back trong công thức ở slide 12. Thấy nó tách riêng thế này làm rõ đây là một mảng pixel bầu trời nhiễu thật, hữu hạn, không phải một ký hiệu trừu tượng.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This project's own notebook had to independently CHOOSE an inner/outer annulus radius (first a guess of 1.0″/1.5″, later corrected to the real course value 0.40″/0.80″ once code2.txt supplied it) — this slide is the conceptual picture of exactly that choice, made concrete.</span><span class="l-vi">Notebook của dự án này từng phải TỰ CHỌN bán kính trong/ngoài của annulus (đầu tiên đoán 1.0″/1.5″, sau sửa lại đúng số thật của khoá học 0.40″/0.80″ khi có code2.txt) — slide này là bức tranh khái niệm chính xác cho lựa chọn đó, cụ thể hoá nó.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s14">
+      <div class="slide-card-head">
+        <span class="slide-num">#14</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="14" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part4/slide-14.webp" alt="Slide 14" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">NIRCam PSF &amp; aperture correction (1) — PSF grid + resolving power</span><span class="l-vi">PSF NIRCam &amp; hiệu chỉnh aperture (1) — lưới PSF &amp; độ phân giải</span></h3>
+          <p class="l-en">Left: simulated NIRCam PSFs for 14 filters (F070W through F212N) — every PSF shows the same 6-spike diffraction pattern (from JWST's hexagonal segmented mirror), growing visibly broader at longer wavelength. Right: FWHM [arcsec] vs wavelength, following the diffraction-limit line λ/D almost exactly — with the SAME formula from Part 1's Rayleigh-criterion exercises: Δθ=1.22λ/D, resolving power = 1/Δθ = D/(1.22λ).</p>
+          <p class="l-vi">Trái: PSF NIRCam mô phỏng cho 14 filter (F070W tới F212N) — mọi PSF đều có cùng mẫu nhiễu xạ 6 tia (do gương phân đoạn lục giác của JWST), rõ ràng rộng hơn khi bước sóng dài hơn. Phải: FWHM [arcsec] theo bước sóng, bám sát đường giới hạn nhiễu xạ λ/D gần như chính xác — với ĐÚNG công thức từ bài tập tiêu chuẩn Rayleigh ở Part 1: Δθ=1.22λ/D, độ phân giải = 1/Δθ = D/(1.22λ).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">A direct callback to Part 1 Exercise 2 (GMT, D=25m, λ=500nm): the exact same 1.22λ/D formula verified there with a ground telescope now shows up unchanged for a space telescope's near-IR camera — the physics of diffraction doesn't care which telescope it is.</span><span class="l-vi">Một tham chiếu trực tiếp tới Bài tập 2 Part 1 (GMT, D=25m, λ=500nm): đúng công thức 1.22λ/D đã kiểm chứng ở đó cho kính mặt đất nay xuất hiện y nguyên cho camera cận hồng ngoại của kính không gian — vật lý nhiễu xạ không quan tâm đó là kính nào.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s15">
+      <div class="slide-card-head">
+        <span class="slide-num">#15</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="15" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part4/slide-15.webp" alt="Slide 15" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">NIRCam PSF &amp; aperture correction (2) — encircled energy</span><span class="l-vi">PSF NIRCam &amp; hiệu chỉnh aperture (2) — năng lượng bao quanh</span></h3>
+          <p class="l-en">Two filters compared directly: F150W (PSF image + encircled-energy curve) and F444W (same). The encircled-energy curves show EE(50%)=0.032″ for F150W vs 0.090″ for F444W, and EE(80%)=0.121″ vs 0.276″ — F444W's PSF is roughly 3× wider at every encircled-energy level, consistent with its ~3× longer wavelength (diffraction scales with λ). The Aper_corr table (r=0.35″) appears for the first time: F115W=1.10, F150W=1.11, F200W=1.10, F277W=1.15, F356W=1.15, F444W=1.17.</p>
+          <p class="l-vi">Hai filter so sánh trực tiếp: F150W (ảnh PSF + đường năng lượng bao quanh) và F444W (tương tự). Đường năng lượng bao quanh cho EE(50%)=0.032″ ở F150W so với 0.090″ ở F444W, và EE(80%)=0.121″ so với 0.276″ — PSF của F444W rộng hơn khoảng 3× ở mọi mức năng lượng bao quanh, khớp với bước sóng dài hơn ~3× của nó (nhiễu xạ tỉ lệ theo λ). Bảng Aper_corr (r=0.35″) xuất hiện lần đầu: F115W=1.10, F150W=1.11, F200W=1.10, F277W=1.15, F356W=1.15, F444W=1.17.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is WHY a fixed r=0.35″ aperture needs a per-band correction factor at all: at F444W, an r=0.35″ aperture only captures a bit more than 80% of the light (EE(80%)=0.276″ is already smaller than 0.35″, so slightly over 80% is enclosed) while at F150W it captures noticeably more than 80% — the SAME physical aperture samples a DIFFERENT fraction of each band's wider-or-narrower PSF.</span><span class="l-vi">Đây CHÍNH LÀ lý do vì sao một aperture cố định r=0.35″ cần hệ số hiệu chỉnh riêng cho từng band: ở F444W, aperture r=0.35″ chỉ gom hơn 80% ánh sáng một chút (EE(80%)=0.276″ đã nhỏ hơn 0.35″, nên gom được hơn 80% một ít) còn ở F150W nó gom nhiều hơn 80% rõ rệt — CÙNG một aperture vật lý lấy mẫu một TỈ LỆ KHÁC của PSF rộng-hẹp khác nhau ở mỗi band.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s16">
+      <div class="slide-card-head">
+        <span class="slide-num">#16</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="16" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part4/slide-16.webp" alt="Slide 16" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">NIRCam PSF &amp; aperture correction (3) — r=0.35″ marked</span><span class="l-vi">PSF NIRCam &amp; hiệu chỉnh aperture (3) — đánh dấu r=0.35″</span></h3>
+          <p class="l-en">Same as slide 15, now with a red circle drawn directly on the F150W and F444W PSF images (radius 0.35″ to scale) and a matching red vertical line on each encircled-energy plot at 0.35″ — making visually explicit exactly how much of each PSF's light the aperture radius used throughout this lecture (and this project's own notebook) actually captures.</p>
+          <p class="l-vi">Giống slide 15, nay có thêm vòng tròn đỏ vẽ trực tiếp lên ảnh PSF F150W và F444W (bán kính 0.35″ đúng tỉ lệ) và một đường thẳng đứng đỏ tương ứng trên mỗi đồ thị năng lượng bao quanh tại 0.35″ — làm rõ bằng hình ảnh chính xác bao nhiêu phần ánh sáng của mỗi PSF mà bán kính aperture dùng xuyên suốt bài giảng này (và notebook của dự án này) thực sự thu được.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">A good example of "show, don't just state" pedagogy: slide 15 gave the numbers, slide 16 draws exactly what those numbers mean on the actual image.</span><span class="l-vi">Một ví dụ tốt về sư phạm "cho xem, đừng chỉ nói": slide 15 đưa ra con số, slide 16 vẽ chính xác con số đó có ý nghĩa gì trên ảnh thật.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s17">
+      <div class="slide-card-head">
+        <span class="slide-num">#17</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="17" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part4/slide-17.webp" alt="Slide 17" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Aperture photometry: fluxes — the question, then the real numbers</span><span class="l-vi">Trắc quang khẩu độ: dòng quang thông — câu hỏi, rồi số liệu thật</span></h3>
+          <p class="l-en">First a blank question ("What is the flux of GNz11 in the following NIRCam filters?", table headers only), then the real published answer appears: F150W=68±3, F200W=157±3, F277W=135±2, F356W=131±2, F444W=141±2 (all in nJy, Tacchella+23). This project's own GNz11_Photom_allbands.ipynb — using the real course code (code2.txt/code3.txt: r=0.35″ aperture, r_in/r_out=0.40″/0.80″ annulus, plain median/std background) — independently re-measured F150W=68.3, F200W=157.3, F277W=135.2, F356W=131.1, F444W=141.2 nJy: matching every single published value to within ~1 nJy.</p>
+          <p class="l-vi">Trước tiên là câu hỏi để trống ("GNz11 có dòng quang thông bao nhiêu ở các filter NIRCam sau?", chỉ có tiêu đề bảng), rồi số liệu công bố thật xuất hiện: F150W=68±3, F200W=157±3, F277W=135±2, F356W=131±2, F444W=141±2 (đơn vị nJy, Tacchella+23). Chính notebook GNz11_Photom_allbands.ipynb của dự án này — dùng đúng code khoá học thật (code2.txt/code3.txt: aperture r=0.35″, annulus r_in/r_out=0.40″/0.80″, nền tính bằng median/std thường) — đã tự đo lại độc lập F150W=68.3, F200W=157.3, F277W=135.2, F356W=131.1, F444W=141.2 nJy: khớp mọi giá trị công bố trong khoảng ~1 nJy.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the single strongest piece of validation in this entire project's GNz11 work: an independent from-scratch re-measurement, following only the method (not the published answer), reproduced a real peer-reviewed literature result on every single band. That's what 'verified' is supposed to mean.</span><span class="l-vi">Đây là bằng chứng xác thực mạnh nhất trong toàn bộ công việc GNz11 của dự án này: một phép đo lại từ đầu, độc lập, chỉ theo đúng phương pháp (không theo đáp số công bố), đã tái tạo đúng một kết quả trong tài liệu khoa học bình duyệt ở MỌI band. Đó mới là ý nghĩa thật của từ 'đã kiểm chứng'.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s18">
+      <div class="slide-card-head">
+        <span class="slide-num">#18</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="18" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part4/slide-18.webp" alt="Slide 18" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">AB Magnitude (1) — definition</span><span class="l-vi">Độ sáng biểu kiến AB (1) — định nghĩa</span></h3>
+          <p class="l-en">AB magnitude is defined from an absolute flux calibration (no reference star like Vega needed), zero-pointed at 3631 Jy: m_AB ≈ −2.5·log₁₀(f_ν/3631 Jy), equivalently −2.5·log₁₀(f_ν[Jy]) + 8.90, or −2.5·log₁₀(f_ν[erg s⁻¹cm⁻²Hz⁻¹]) − 48.60 in cgs units — three equivalent forms of the same formula, just absorbing the zero-point constant differently depending on the input flux unit.</p>
+          <p class="l-vi">Độ sáng AB định nghĩa từ hiệu chuẩn dòng quang thông tuyệt đối (không cần sao chuẩn như Vega), điểm 0 tại 3631 Jy: m_AB ≈ −2.5·log₁₀(f_ν/3631 Jy), tương đương −2.5·log₁₀(f_ν[Jy]) + 8.90, hoặc −2.5·log₁₀(f_ν[erg s⁻¹cm⁻²Hz⁻¹]) − 48.60 ở đơn vị cgs — ba dạng tương đương của cùng một công thức, chỉ gộp hằng số điểm 0 khác nhau tuỳ đơn vị dòng quang thông đầu vào.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This formula is what Exercise 1 below checks against all 5 published fluxes from slide 17 — every single one reproduces the slide's own quoted AB magnitude to within rounding, confirming both the formula and the flux table are mutually self-consistent.</span><span class="l-vi">Công thức này là thứ Bài tập 1 bên dưới đối chiếu với cả 5 giá trị dòng quang thông công bố ở slide 17 — mọi giá trị đều tái tạo đúng độ sáng AB mà chính slide công bố trong sai số làm tròn, xác nhận cả công thức lẫn bảng dòng quang thông đều nhất quán với nhau.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s19">
+      <div class="slide-card-head">
+        <span class="slide-num">#19</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="19" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part4/slide-19.webp" alt="Slide 19" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">AB Magnitude (2) — the question</span><span class="l-vi">Độ sáng biểu kiến AB (2) — câu hỏi</span></h3>
+          <p class="l-en">Same formulas, now posed as a direct question: "What is the ABmag of GNz11 in the following NIRCam filters?" — the AB-mag column is still empty, inviting the hands-on audience to compute it themselves from the flux column before the next slide reveals the answer.</p>
+          <p class="l-vi">Cùng công thức, nay đặt thành câu hỏi trực tiếp: "ABmag của GNz11 ở các filter NIRCam sau là bao nhiêu?" — cột độ sáng AB vẫn để trống, mời người học thực hành tự tính từ cột dòng quang thông trước khi slide sau hé lộ đáp án.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">A deliberate teaching pause — exactly the gap this page's own Exercise 1 fills in for a reader going through this walkthrough alone, without a live instructor to wait for.</span><span class="l-vi">Một khoảng dừng giảng dạy có chủ đích — đúng khoảng trống mà Bài tập 1 của trang này lấp vào cho người đọc tự học một mình, không có giảng viên trực tiếp để chờ.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s20">
+      <div class="slide-card-head">
+        <span class="slide-num">#20</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="20" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part4/slide-20.webp" alt="Slide 20" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">AB Magnitude (3) — the answer</span><span class="l-vi">Độ sáng biểu kiến AB (3) — đáp án</span></h3>
+          <p class="l-en">AB-mag column filled in: F150W=26.8, F200W=25.9, F277W=26.1, F356W=26.1, F444W=26.0. Notice F200W is the BRIGHTEST (highest flux, 157 nJy, lowest/smallest magnitude 25.9) of the five, and F150W the FAINTEST (68 nJy, magnitude 26.8) — a visible ~0.9-mag color, the photometric fingerprint of the Lyman-break sitting partway through F150W's own bandpass.</p>
+          <p class="l-vi">Cột độ sáng AB đã điền: F150W=26.8, F200W=25.9, F277W=26.1, F356W=26.1, F444W=26.0. Để ý F200W SÁNG NHẤT (dòng quang thông cao nhất 157 nJy, độ sáng nhỏ nhất 25.9) trong 5 band, còn F150W MỜ NHẤT (68 nJy, độ sáng 26.8) — một màu sắc ~0.9-mag thấy rõ, dấu vân tay trắc quang của ngưỡng Lyman-break nằm ngay giữa dải thông của chính F150W.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This F150W-faintness is a SMALLER, partial version of the full F115W dropout from slides 6/17 — the break is sitting right at the blue edge of F150W's own bandpass, partially suppressing it too, not just fully killing the bluer bands.</span><span class="l-vi">Độ mờ của F150W này là một phiên bản NHỎ HƠN, một phần của dropout F115W đầy đủ ở slide 6/17 — ngưỡng break nằm ngay rìa xanh của chính dải thông F150W, làm suy giảm một phần nó, không chỉ triệt tiêu hoàn toàn các band xanh hơn.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s21">
+      <div class="slide-card-head">
+        <span class="slide-num">#21</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="21" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part4/slide-21.webp" alt="Slide 21" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">UV luminosities and absolute magnitudes</span><span class="l-vi">Độ trưng tử ngoại và độ sáng tuyệt đối</span></h3>
+          <p class="l-en">Luminosity (total radiated energy per time, an ABSOLUTE quantity, unlike flux which falls off with distance) at rest-frame 1600 Å: L_ν = F_ν·4πD_L²/(1+z). UV absolute magnitude M is defined at a standard 10 pc: M = m − 5·log₁₀(D_L/10 pc), using the K-corrected apparent magnitude m_intrinsic = m + 2.5·log₁₀(1+z) (not the raw observed m) in that formula.</p>
+          <p class="l-vi">Độ trưng (tổng năng lượng bức xạ trên thời gian, một đại lượng TUYỆT ĐỐI, khác với dòng quang thông vốn giảm theo khoảng cách) ở bước sóng nghỉ 1600 Å: L_ν = F_ν·4πD_L²/(1+z). Độ sáng tuyệt đối tử ngoại M định nghĩa ở khoảng cách chuẩn 10 pc: M = m − 5·log₁₀(D_L/10 pc), dùng độ sáng biểu kiến đã hiệu chỉnh-K m_intrinsic = m + 2.5·log₁₀(1+z) (không phải m quan sát thô) trong công thức đó.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Plugging in F200W's AB=25.9 (nearest band to rest-1600 Å at z=10.603) and astropy's Planck18 D_L≈113.3 Gpc gives M_UV≈−21.7 — verified two independent ways (via the m-and-D_L formula here, and directly from L_ν via the AB-system zero point) and they agree to 0.02 mag; see Exercise 3.</span><span class="l-vi">Thay AB=25.9 của F200W (band gần nhất với bước sóng nghỉ 1600 Å ở z=10.603) và D_L≈113.3 Gpc của astropy Planck18 cho M_UV≈−21.7 — đã kiểm chứng hai cách độc lập (qua công thức m và D_L ở đây, và trực tiếp từ L_ν qua điểm 0 hệ AB) và chúng khớp nhau trong 0.02 mag; xem Bài tập 3.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s22">
+      <div class="slide-card-head">
+        <span class="slide-num">#22</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="22" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part4/slide-22.webp" alt="Slide 22" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Star formation rates from UV — ⚠️ one formula flagged, not silently used</span><span class="l-vi">Tốc độ hình thành sao từ tử ngoại — ⚠️ một công thức bị gắn cờ, không âm thầm dùng</span></h3>
+          <p class="l-en">UV emission from massive OB stars traces star formation over the last ~100 Myr. Four calibrations are given: three from Calzetti+13 (constant SFH over 100/10/2 Myr, solar metallicity) of the form SFR(UV) = C·λ·L_UV(λ) with C = 3.0×10⁻⁴⁷, 4.3×10⁻⁴⁷, 1.0×10⁻⁴⁶ respectively, and one from Theios+19 (100 Myr, 0.1 Z☉): log(SFR(UV)) = log(L_UV(λ)) − 43.46.</p>
+          <p class="l-vi">Phát xạ tử ngoại từ sao OB nặng phản ánh hình thành sao trong ~100 triệu năm gần nhất. Bốn công thức hiệu chỉnh được đưa ra: ba từ Calzetti+13 (lịch sử hình thành sao hằng số qua 100/10/2 triệu năm, độ kim loại Mặt Trời) dạng SFR(UV) = C·λ·L_UV(λ) với C = 3.0×10⁻⁴⁷, 4.3×10⁻⁴⁷, 1.0×10⁻⁴⁶ tương ứng, và một từ Theios+19 (100 triệu năm, 0.1 Z☉): log(SFR(UV)) = log(L_UV(λ)) − 43.46.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">⚠️ CHƯA XÁC MINH BẰNG SỐ cho 3 công thức Calzetti+13: dùng λL_λ≡νL_ν≈3.9×10⁴⁴ erg/s tính được từ L_ν của slide 21, cả ba công thức này cho SFR≈0.01-0.04 M☉/năm — lệch khoảng 3 bậc độ lớn so với SFR~30 M☉/năm mà chính slide 4 trích từ Tacchella+23, dù thử mọi cách hiểu đơn vị hợp lý. Ngược lại, công thức Theios+19 (cùng đại lượng λL_λ) cho SFR≈13-17 M☉/năm — cùng bậc độ lớn với 30 (chênh lệch thường gặp giữa các hiệu chỉnh SFR khác nhau, không đáng lo). KHÔNG dùng 3 công thức Calzetti+13 làm bài tập có đáp số cho tới khi đối chiếu được với bản gốc Calzetti+13 — có thể số mũ trên slide đã bị ghi lệch so với ý gốc. Xem Bài tập 4 và verify_part4_jwst_photometry.py để xem đúng phép thử đã làm.</span><span class="l-vi">⚠️ NOT NUMERICALLY VERIFIED for the three Calzetti+13 formulas: using λL_λ≡νL_ν≈3.9×10⁴⁴ erg/s computed from slide 21's L_ν, all three give SFR≈0.01-0.04 M☉/yr — off by about 3 orders of magnitude from the SFR~30 M☉/yr that slide 4 itself quotes from Tacchella+23, under every reasonable unit interpretation tried. By contrast, the Theios+19 formula (same λL_λ quantity) gives SFR≈13-17 M☉/yr — same order of magnitude as 30 (a normal spread between different SFR calibrations, not alarming). Do NOT use the three Calzetti+13 formulas for a graded numeric exercise until checked against the real Calzetti+13 source — the exponent as printed on the slide may not match the original. See Exercise 4 and verify_part4_jwst_photometry.py for the exact test run.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s23">
+      <div class="slide-card-head">
+        <span class="slide-num">#23</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="23" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part4/slide-23.webp" alt="Slide 23" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Summary — what this lecture actually taught, end to end</span><span class="l-vi">Tổng kết — bài giảng này thực sự dạy gì, từ đầu tới cuối</span></h3>
+          <p class="l-en">Across 23 slides: identify a real z=10.6 galaxy from a dropout signature (slides 2-9); visually inspect FITS data in DS9 before coding (slide 10); measure its flux with a circular aperture and background annulus, correcting for the PSF's wavelength-dependent width (slides 11-17); convert flux to AB magnitude (slides 18-20); and push the physics further to UV luminosity, absolute magnitude, and (with one flagged exception) star-formation rate (slides 21-23). Every quantitative step was independently reproduced in this project's own code, not just read and trusted.</p>
+          <p class="l-vi">Qua 23 slide: nhận diện một thiên hà z=10.6 thật từ dấu hiệu dropout (slide 2-9); xem trực tiếp dữ liệu FITS bằng DS9 trước khi viết code (slide 10); đo dòng quang thông bằng aperture tròn và annulus nền, hiệu chỉnh độ rộng PSF phụ thuộc bước sóng (slide 11-17); đổi dòng quang thông sang độ sáng AB (slide 18-20); và đẩy vật lý xa hơn tới độ trưng tử ngoại, độ sáng tuyệt đối, và (trừ một ngoại lệ đã gắn cờ) tốc độ hình thành sao (slide 21-23). Mọi bước định lượng đều được tái tạo độc lập bằng code của dự án này, không chỉ đọc rồi tin.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This closing slide is this project's own addition (the source deck has no explicit summary slide) to make the walkthrough's arc explicit for a reader going through it without a live instructor.</span><span class="l-vi">Slide kết này là phần tự thêm của dự án (bộ slide gốc không có slide tổng kết rõ ràng) để làm rõ mạch bài giảng cho người đọc tự học, không có giảng viên trực tiếp.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+  <h2 id="exercises">Bài tập / Exercises (5 bài, dựa trên các slide định lượng)</h2>
+  
+    <div class="ex-card">
+      <p><b>Bài 1</b> <span class="ex-ref">(dựa trên slide 20)</span></p>
+      <p class="l-en">Verify slide 20's AB magnitudes from slide 17's published fluxes using m_AB = -2.5*log10(f_nu[Jy]) + 8.90. Check F150W (68 nJy) and F200W (157 nJy).</p>
+      <p class="l-vi">Kiểm chứng độ sáng AB ở slide 20 từ dòng quang thông công bố ở slide 17, dùng m_AB = -2.5*log10(f_nu[Jy]) + 8.90. Kiểm tra F150W (68 nJy) và F200W (157 nJy).</p>
+      <details>
+        <summary>Xem lời giải / Show solution</summary>
+        <p class="l-en" style="white-space:pre-line">Step 1 (units): 68 nJy = 68e-9 Jy = 6.8e-8 Jy; 157 nJy = 1.57e-7 Jy.<br>Step 2 (F150W): m = -2.5*log10(6.8e-8) + 8.90 = -2.5*(-7.1675) + 8.90 = 17.919+8.90 = 26.82 -&gt; rounds to 26.8, matching the slide exactly.<br>Step 3 (F200W): m = -2.5*log10(1.57e-7) + 8.90 = -2.5*(-6.8041) + 8.90 = 17.010+8.90 = 25.91 -&gt; rounds to 25.9, matching the slide exactly.<br>Both reproduce the slide's own stated AB magnitudes, confirming the flux table and the AB-mag table are mutually consistent.</p>
+        <p class="l-vi" style="white-space:pre-line">Bước 1 (đơn vị): 68 nJy = 68e-9 Jy = 6.8e-8 Jy; 157 nJy = 1.57e-7 Jy.<br>Bước 2 (F150W): m = -2.5*log10(6.8e-8) + 8.90 = 17.919+8.90 = 26.82 -&gt; làm tròn 26.8, khớp đúng slide.<br>Bước 3 (F200W): m = -2.5*log10(1.57e-7) + 8.90 = 17.010+8.90 = 25.91 -&gt; làm tròn 25.9, khớp đúng slide.<br>Cả hai đều tái tạo đúng độ sáng AB mà chính slide công bố, xác nhận bảng dòng quang thông và bảng AB khớp nhau.</p>
+        <p><b>Đáp số:</b> F150W: 26.82 ≈ 26.8; F200W: 25.91 ≈ 25.9
+          <span class="chk-badge">✓ đã kiểm tra bằng máy (verify_part4_jwst_photometry.py)</span>
+        </p>
+      </details>
+    </div>
+
+    <div class="ex-card">
+      <p><b>Bài 2</b> <span class="ex-ref">(dựa trên slide 17)</span></p>
+      <p class="l-en">This project's own notebook (GNz11_Photom_allbands.ipynb) independently re-measured F277W = 135.2 nJy from the real FITS cutout. Compute its % difference from the slide's published Tacchella+23 value of 135±2 nJy.</p>
+      <p class="l-vi">Notebook của dự án này (GNz11_Photom_allbands.ipynb) tự đo lại độc lập F277W = 135.2 nJy từ ảnh cắt FITS thật. Tính % chênh lệch so với giá trị công bố Tacchella+23 ở slide là 135±2 nJy.</p>
+      <details>
+        <summary>Xem lời giải / Show solution</summary>
+        <p class="l-en" style="white-space:pre-line">Step 1: difference = 135.2 - 135 = 0.2 nJy.<br>Step 2: % difference = 0.2/135 * 100 = 0.15%.<br>Step 3 (compare to quoted error): the quoted measurement uncertainty itself is ±2 nJy (~1.5%), so a 0.2 nJy (0.15%) difference is well within the published error bar -- this is a genuine, independent confirmation, not a coincidence of rounding.</p>
+        <p class="l-vi" style="white-space:pre-line">Bước 1: chênh lệch = 135.2 - 135 = 0.2 nJy.<br>Bước 2: % chênh lệch = 0.2/135 * 100 = 0.15%.<br>Bước 3 (so với sai số công bố): sai số đo công bố là ±2 nJy (~1.5%), nên chênh lệch 0.2 nJy (0.15%) nằm gọn trong sai số công bố -- đây là một xác nhận độc lập thật sự, không phải trùng hợp do làm tròn.</p>
+        <p><b>Đáp số:</b> ≈0.15% difference, well within the ±2 nJy published error
+          
+        </p>
+      </details>
+    </div>
+
+    <div class="ex-card">
+      <p><b>Bài 3</b> <span class="ex-ref">(dựa trên slide 21)</span></p>
+      <p class="l-en">Using F200W's AB magnitude (25.9, nearest band to rest-1600A at z=10.603) and astropy Planck18's D_L(10.603)=113.27 Gpc, compute GNz11's UV absolute magnitude M_UV via M = (m + 2.5*log10(1+z)) - 5*log10(D_L/10pc).</p>
+      <p class="l-vi">Dùng độ sáng AB của F200W (25.9, band gần nhất với bước sóng nghỉ 1600A ở z=10.603) và D_L(10.603)=113.27 Gpc của astropy Planck18, tính độ sáng tuyệt đối tử ngoại M_UV của GNz11 qua M = (m + 2.5*log10(1+z)) - 5*log10(D_L/10pc).</p>
+      <details>
+        <summary>Xem lời giải / Show solution</summary>
+        <p class="l-en" style="white-space:pre-line">Step 1 (K-correct the apparent magnitude): m_intrinsic = 25.9 + 2.5*log10(11.603) = 25.9 + 2.661 = 28.561.<br>Step 2 (D_L in pc): 113.27 Gpc = 1.1327e11 pc, so D_L/10pc = 1.1327e10.<br>Step 3: 5*log10(1.1327e10) = 5*10.054 = 50.27.<br>Step 4: M_UV = 28.561 - 50.27 = -21.71.<br>Cross-check: using M = -2.5*log10(L_nu) + 51.60 (AB-system zero point) with L_nu=2.08e29 erg/s/Hz gives M = -21.69 -- consistent to 0.02 mag.</p>
+        <p class="l-vi" style="white-space:pre-line">Bước 1 (hiệu chỉnh-K độ sáng biểu kiến): m_intrinsic = 25.9 + 2.5*log10(11.603) = 25.9+2.661 = 28.561.<br>Bước 2 (D_L theo pc): 113.27 Gpc = 1.1327e11 pc, nên D_L/10pc = 1.1327e10.<br>Bước 3: 5*log10(1.1327e10) = 50.27.<br>Bước 4: M_UV = 28.561 - 50.27 = -21.71.<br>Đối chiếu: dùng M = -2.5*log10(L_nu) + 51.60 (điểm 0 hệ AB) với L_nu=2.08e29 erg/s/Hz cho M = -21.69 -- khớp trong 0.02 mag.</p>
+        <p><b>Đáp số:</b> M_UV ≈ -21.7 (two independent methods agree to 0.02 mag)
+          <span class="chk-badge">✓ đã kiểm tra bằng máy (verify_part4_jwst_photometry.py)</span>
+        </p>
+      </details>
+    </div>
+
+    <div class="ex-card">
+      <p><b>Bài 4</b> <span class="ex-ref">(dựa trên slide 22)</span></p>
+      <p class="l-en">(Concept, NOT a verified numeric exercise -- see slide 22's warning) Why can't this page present a graded answer for the three Calzetti+13 SFR formulas the way it does for every other formula on this page?</p>
+      <p class="l-vi">(Khái niệm, KHÔNG phải bài có đáp số đã kiểm chứng -- xem cảnh báo ở slide 22) Vì sao trang này không thể đưa ra đáp số đã chấm cho 3 công thức SFR Calzetti+13 như mọi công thức khác trên trang?</p>
+      <details>
+        <summary>Xem lời giải / Show solution</summary>
+        <p class="l-en" style="white-space:pre-line">Because plugging in this project's own independently-computed lambda*L_lambda (~3.9e44 erg/s, from the same L_nu already verified in Exercise 3) into all three Calzetti+13 formulas gives SFR values about 1000x smaller than the SFR~30 Msun/yr that the SAME slide deck quotes from Tacchella+23 (slide 4) -- a discrepancy far larger than any reasonable unit-convention ambiguity. Rather than silently pick a unit interpretation that happens to produce a plausible-looking number (which would be fabricating a result), this page states the discrepancy honestly and only uses the one formula (Theios+19) that genuinely reproduces the right order of magnitude. This is the project's own stated rule: flag unresolved inconsistencies, never guess.</p>
+        <p class="l-vi" style="white-space:pre-line">Vì khi thay lambda*L_lambda tự tính độc lập của dự án này (~3.9e44 erg/s, từ đúng L_nu đã kiểm chứng ở Bài 3) vào cả 3 công thức Calzetti+13, kết quả SFR nhỏ hơn khoảng 1000 lần so với SFR~30 M☉/năm mà CHÍNH bộ slide này trích từ Tacchella+23 (slide 4) -- một chênh lệch lớn hơn nhiều so với bất kỳ sự mơ hồ đơn vị hợp lý nào. Thay vì âm thầm chọn một cách hiểu đơn vị tình cờ ra số hợp lý (tức là bịa kết quả), trang này nói rõ sự chênh lệch và chỉ dùng công thức duy nhất (Theios+19) thực sự tái tạo đúng bậc độ lớn. Đây đúng quy tắc của dự án: gắn cờ chỗ chưa khớp, không đoán bừa.</p>
+        <p><b>Đáp số:</b> Không đoán — gắn cờ chênh lệch ~1000x, chỉ dùng công thức Theios+19 đã khớp bậc độ lớn
+          
+        </p>
+      </details>
+    </div>
+
+    <div class="ex-card">
+      <p><b>Bài 5</b> <span class="ex-ref">(dựa trên slide 15)</span></p>
+      <p class="l-en">At r=0.35", F150W's Aper_corr is 1.11 and F444W's is 1.17. If the raw (uncorrected) aperture flux measured for a source is 100 nJy in each band, what is the aperture-corrected flux in each, and why is F444W's correction larger even though both apertures have the same radius?</p>
+      <p class="l-vi">Ở r=0.35", Aper_corr của F150W là 1.11 và của F444W là 1.17. Nếu dòng quang thông aperture thô (chưa hiệu chỉnh) đo được của một nguồn là 100 nJy ở mỗi band, dòng quang thông đã hiệu chỉnh aperture ở mỗi band là bao nhiêu, và vì sao hệ số hiệu chỉnh của F444W lớn hơn dù cả hai aperture cùng bán kính?</p>
+      <details>
+        <summary>Xem lời giải / Show solution</summary>
+        <p class="l-en" style="white-space:pre-line">Step 1: F150W corrected = 100 * 1.11 = 111 nJy.<br>Step 2: F444W corrected = 100 * 1.17 = 117 nJy.<br>Step 3 (why F444W's correction is bigger): F444W's PSF is wider (longer wavelength, diffraction ~ lambda/D, per slide 14-15: EE(80%)=0.276" vs F150W's 0.121"), so a fixed r=0.35" aperture misses a LARGER fraction of F444W's total light than it misses of F150W's more tightly concentrated light -- so F444W needs a bigger multiplicative boost to recover the true total flux.</p>
+        <p class="l-vi" style="white-space:pre-line">Bước 1: F150W đã hiệu chỉnh = 100 * 1.11 = 111 nJy.<br>Bước 2: F444W đã hiệu chỉnh = 100 * 1.17 = 117 nJy.<br>Bước 3 (vì sao hiệu chỉnh F444W lớn hơn): PSF của F444W rộng hơn (bước sóng dài hơn, nhiễu xạ ~ lambda/D, theo slide 14-15: EE(80%)=0.276" so với 0.121" của F150W), nên aperture cố định r=0.35" bỏ sót một PHẦN LỚN HƠN tổng ánh sáng của F444W so với phần bỏ sót của F150W vốn tập trung hơn -- nên F444W cần hệ số nhân lớn hơn để khôi phục đúng tổng dòng quang thông thật.</p>
+        <p><b>Đáp số:</b> F150W: 111 nJy; F444W: 117 nJy — do PSF F444W rộng hơn nên mất tỉ lệ ánh sáng lớn hơn
+          
+        </p>
+      </details>
+    </div>
+
+  <p style="margin-top:2em">
+    <a href="../modules/05-trac-quang-photometry/index.html">→ Module 05 (Trắc quang, theo chủ đề)</a> ·
+    <a href="part1.html">← Lecture Walkthrough Part 1</a> ·
+    <a href="part2.html">← Lecture Walkthrough Part 2</a>
+  </p>
+  <p class="pending-note" style="margin-top:1em">
+    <span class="l-en">This lecture's own hands-on notebooks (<code>Photom_Oneband.ipynb</code>,
+    <code>Photom_allbands.ipynb</code>) are reconstructed, with the real course code
+    (<code>code.txt</code>/<code>code2.txt</code>/<code>code3.txt</code>) and independently verified against
+    these exact published numbers, in <code>Untitled folder 3/GNz11_Photom_allbands.ipynb</code> elsewhere
+    in this project.</span>
+    <span class="l-vi">Các notebook thực hành của chính bài giảng này (<code>Photom_Oneband.ipynb</code>,
+    <code>Photom_allbands.ipynb</code>) được tái dựng, dùng đúng code khoá học thật
+    (<code>code.txt</code>/<code>code2.txt</code>/<code>code3.txt</code>) và kiểm chứng độc lập khớp đúng
+    các số liệu công bố này, ở <code>Untitled folder 3/GNz11_Photom_allbands.ipynb</code> nơi khác trong dự
+    án.</span>
+  </p>
+</div>
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lb-close" aria-label="Close">×</button>
+  <button class="lb-nav lb-prev" id="lb-prev" aria-label="Previous">‹</button>
+  <img id="lb-img" src="" alt="">
+  <button class="lb-nav lb-next" id="lb-next" aria-label="Next">›</button>
+  <div class="lb-counter" id="lb-counter"></div>
+</div>
+<footer>Trang tự học không chính thức, dựng từ tài liệu bài giảng — chỉ dùng cho mục đích ôn tập. Part 4 là
+bài giảng khách mời của Javier Álvarez-Márquez (VSOA9), không phải tài liệu môn học VNSC/VAST.</footer>
+<script src="../_shared/lectures.js"></script>
+</body>
+</html>

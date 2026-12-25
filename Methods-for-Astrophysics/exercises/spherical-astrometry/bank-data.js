@@ -1,0 +1,490 @@
+// Classic Exercise Bank — Spherical Astronomy & Astrometry
+// Every numeric answer below was computed and cross-checked with
+// data/verify/verify_classic_exercise_bank.py (python3 -I), not typed by hand.
+// origin: "bo_sung" for all items here — these are supplementary exam-style
+// problems built around the five classic problem types the user supplied,
+// grounded in either well-known catalog values (Proxima Centauri, Barnard's
+// Star, Moon/Sun/Jupiter sizes, EHT M87* 2019 numbers) or constructed round
+// numbers for clean practice, clearly cited per item in `src`.
+const BANK_KEY = "spherical-astrometry";
+
+const BANK_DATA = {
+  mcq: [
+    // ================= Category 1: Xấp xỉ góc nhỏ =================
+    {
+      id: "SA-01", topic: "Xấp xỉ góc nhỏ", level: 1, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Mặt Trăng có đường kính D=3474 km, cách Trái Đất d=384.400 km. Dùng công thức θ(arcsec)=206265×D/d, đường kính góc của Mặt Trăng là:",
+      opts: ["≈1864\" (≈31.1′)", "≈3474\"", "≈932\"", "≈206265\""],
+      correct: 0,
+      explain: "θ = 206265 × 3474/384400 ≈ 1864\". Giá trị thật đo được của Mặt Trăng dao động 1775-2000\" tuỳ vị trí quỹ đạo (elip), 1864\" là giá trị ở khoảng cách trung bình.",
+      src: "Hằng số thiên văn chuẩn (IAU); công thức góc nhỏ.",
+    },
+    {
+      id: "SA-02", topic: "Xấp xỉ góc nhỏ", level: 1, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Mặt Trời có đường kính D=1.392 triệu km, cách Trái Đất d=1 AU=1.496×10⁸ km. Đường kính góc của Mặt Trời là:",
+      opts: ["≈1920\" (32′)", "≈960\" (16′)", "≈3840\" (64′)", "≈206265\""],
+      correct: 0,
+      explain: "θ = 206265 × 1.392e6/1.496e8 ≈ 1919\" ≈ 1920\" = 32′, khớp giá trị quan sát thật.",
+      src: "Hằng số thiên văn chuẩn (IAU); công thức góc nhỏ.",
+    },
+    {
+      id: "SA-03", topic: "Xấp xỉ góc nhỏ", level: 2, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Vì sao nhật thực TOÀN PHẦN có thể xảy ra, dù Mặt Trời lớn hơn Mặt Trăng khoảng 400 lần về đường kính vật lý?",
+      opts: [
+        "Vì Mặt Trời và Mặt Trăng thực ra có cùng kích thước vật lý",
+        "Vì tỉ lệ khoảng cách (Mặt Trời xa hơn Mặt Trăng ~400 lần) gần bù đúng tỉ lệ kích thước, nên đường kính góc của hai thiên thể nhìn từ Trái Đất xấp xỉ bằng nhau (~0.5°)",
+        "Vì Mặt Trăng ở rất xa Mặt Trời nên không liên quan",
+        "Vì khí quyển Trái Đất phóng đại kích thước biểu kiến của Mặt Trăng",
+      ],
+      correct: 1,
+      explain: "Đây chính là áp dụng trực tiếp công thức góc nhỏ cho cả hai thiên thể: θ_Mặt Trời≈1920\", θ_Mặt Trăng≈1864-2000\" (dao động theo quỹ đạo elip) — gần bằng nhau một cách tình cờ về mặt thiên văn.",
+      src: "Hệ quả trực tiếp của SA-01, SA-02.",
+    },
+    {
+      id: "SA-04", topic: "Xấp xỉ góc nhỏ", level: 2, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Một đặc điểm trên ảnh có kích thước góc 2\" ở khoảng cách d=10 pc. Dùng công thức D(AU)=θ(arcsec)×d(pc), kích thước vật lý thật là:",
+      opts: ["20 AU", "2 AU", "0.2 AU", "200 AU"],
+      correct: 0,
+      explain: "D(AU) = 2 × 10 = 20 AU. Công thức này là một dạng viết lại khác của công thức góc nhỏ, dùng đơn vị pc và AU cho tiện trong thiên văn sao.",
+      src: "Hệ quả của định nghĩa parsec (1pc ↔ 1 AU ứng 1\").",
+    },
+    {
+      id: "SA-05", topic: "Xấp xỉ góc nhỏ", level: 2, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Hai sao trong một hệ đôi cách nhau góc 0.1\" khi quan sát từ d=10 pc. Khoảng cách vật lý thật giữa hai sao là:",
+      opts: ["1 AU", "10 AU", "0.1 AU", "100 AU"],
+      correct: 0,
+      explain: "D(AU) = 0.1 × 10 = 1 AU — đúng bằng khoảng cách Trái Đất-Mặt Trời, một con số hay dùng để cảm nhận quy mô.",
+      src: "Hệ quả của định nghĩa parsec.",
+    },
+    {
+      id: "SA-06", topic: "Xấp xỉ góc nhỏ", level: 1, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Theo đúng định nghĩa của đơn vị parsec, một vật có kích thước 1 AU đặt ở khoảng cách 1 pc sẽ có đường kính góc là:",
+      opts: ["1 arcsec (đúng theo định nghĩa của pc)", "1 arcmin", "1 độ", "206265 arcsec"],
+      correct: 0,
+      explain: "Đây CHÍNH LÀ định nghĩa của parsec: khoảng cách mà 1 AU subtend đúng 1 giây cung.",
+      src: "Định nghĩa đơn vị parsec.",
+    },
+    {
+      id: "SA-07", topic: "Xấp xỉ góc nhỏ", level: 2, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Xấp xỉ góc nhỏ (θ≈tanθ, tính bằng radian) bắt đầu sai lệch hơn 1% khi góc θ vượt quá khoảng:",
+      opts: ["≈10°", "≈0.001°", "≈90°", "Không bao giờ sai, luôn chính xác tuyệt đối"],
+      correct: 0,
+      explain: "Tính trực tiếp: tan(10°)=0.17633 rad-tương đương, trong khi 10° = 0.17453 rad — lệch khoảng 1.03%. Trong thiên văn, hầu hết góc quan tâm (arcsec tới vài độ) nhỏ hơn nhiều so với ngưỡng này nên xấp xỉ luôn an toàn.",
+      src: "Khai triển Taylor của tan(θ); kiểm chứng bằng data/verify/verify_classic_exercise_bank.py (C1.7).",
+    },
+    {
+      id: "SA-08", topic: "Xấp xỉ góc nhỏ", level: 3, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Ảnh chụp 'vành sáng' quanh hố đen siêu khối M87* (Event Horizon Telescope, 2019) có đường kính góc ≈42 micro-arcsec (μas), ở khoảng cách thiên hà M87 ≈16.8 Mpc. Dùng D(AU)=θ(arcsec)×d(pc), kích thước vật lý ước lượng của vành sáng là:",
+      opts: ["≈700 AU", "≈7 AU", "≈70.000 AU", "≈0.7 AU"],
+      correct: 0,
+      explain: "D(AU) = 42×10⁻⁶ × 16.8×10⁶ ≈ 706 AU. Đây là ƯỚC LƯỢNG bậc độ lớn bằng công thức góc nhỏ đơn giản; các bài báo EHT dùng mô hình tương đối rộng đầy đủ hơn nhưng cho kết quả cùng bậc độ lớn (10¹⁰-10¹¹ km).",
+      src: "EHT Collaboration 2019, ApJL 875, L1 (số liệu công bố: θ≈42μas, d≈16.8 Mpc).",
+    },
+
+    // ================= Category 2: Thị sai & Parsec =================
+    {
+      id: "SA-09", topic: "Thị sai & Parsec", level: 1, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Proxima Centauri có góc thị sai đo được p=0.768\". Khoảng cách đến nó (dùng d(pc)=1/p) là:",
+      opts: ["≈1.302 pc", "≈0.768 pc", "≈1.0 pc", "≈7.68 pc"],
+      correct: 0,
+      explain: "d = 1/0.768 ≈ 1.302 pc — ngôi sao gần Mặt Trời nhất (ngoài Mặt Trời).",
+      src: "Giá trị thị sai do người dùng cung cấp, khớp số liệu catalog thật (Gaia/Hipparcos, p≈0.768-0.772\").",
+    },
+    {
+      id: "SA-10", topic: "Thị sai & Parsec", level: 1, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Đổi khoảng cách 1.302 pc của Proxima Centauri sang năm ánh sáng (1 pc ≈ 3.26 ly):",
+      opts: ["≈4.25 ly", "≈1.302 ly", "≈13.0 ly", "≈326 ly"],
+      correct: 0,
+      explain: "1.302 × 3.26 ≈ 4.245 ly, khớp giá trị thường trích dẫn ~4.24-4.25 ly.",
+      src: "Hệ số quy đổi pc↔ly chuẩn.",
+    },
+    {
+      id: "SA-11", topic: "Thị sai & Parsec", level: 2, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Nếu quan sát Proxima Centauri từ một trạm trên Sao Hoả (bán kính quỹ đạo 1.52 AU, thay vì baseline 1 AU của Trái Đất), góc thị sai đo được sẽ là:",
+      opts: ["≈1.167\" (gấp 1.52 lần)", "≈0.768\" (không đổi)", "≈0.505\" (giảm)", "≈1.52\""],
+      correct: 0,
+      explain: "Thị sai tỉ lệ thuận với baseline: p_Sao Hoả = p_Trái Đất × 1.52 = 0.768 × 1.52 ≈ 1.167\".",
+      src: "Tỉ lệ thuận thị sai-baseline; kiểm chứng bằng script.",
+    },
+    {
+      id: "SA-12", topic: "Thị sai & Parsec", level: 2, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Tương tự, nếu quan sát từ Sao Mộc (bán kính quỹ đạo 5.2 AU), góc thị sai của Proxima Centauri đo được sẽ là:",
+      opts: ["≈3.99\"", "≈0.768\"", "≈0.148\"", "≈5.2\""],
+      correct: 0,
+      explain: "p_Sao Mộc = 0.768 × 5.2 ≈ 3.994\" — ý tưởng 'thị sai liên hành tinh' với baseline lớn hơn nhiều so với quỹ đạo Trái Đất.",
+      src: "Tỉ lệ thuận thị sai-baseline.",
+    },
+    {
+      id: "SA-13", topic: "Thị sai & Parsec", level: 1, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Vệ tinh thiên văn Hipparcos đo được góc thị sai với độ chính xác cỡ 1 mili-arcsec (0.001\"). Khoảng cách tối đa có thể đo bằng phương pháp thị sai với độ chính xác này là:",
+      opts: ["1000 pc", "100 pc", "1 pc", "1.000.000 pc"],
+      correct: 0,
+      explain: "d_max = 1/0.001 = 1000 pc — vượt quá đó, sai số đo thị sai lớn hơn chính giá trị thị sai cần đo, phương pháp mất ý nghĩa.",
+      src: "Độ chính xác thực tế của vệ tinh Hipparcos (ESA, 1989-1993).",
+    },
+    {
+      id: "SA-14", topic: "Thị sai & Parsec", level: 2, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Theo đúng định nghĩa, 1 parsec bằng bao nhiêu đơn vị thiên văn (AU)?",
+      opts: ["≈206.265 AU", "≈1 AU", "≈3.26 AU", "≈1000 AU"],
+      correct: 0,
+      explain: "1 pc = 206265 AU — chính là hằng số 'arcsec trên radian' xuất hiện trong mọi công thức góc nhỏ của môn học này.",
+      src: "Định nghĩa đơn vị parsec.",
+    },
+    {
+      id: "SA-15", topic: "Thị sai & Parsec", level: 2, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Nếu sai số tương đối khi đo góc thị sai p là 10%, thì sai số tương đối của khoảng cách suy ra d=1/p (tính theo bậc 1) là khoảng:",
+      opts: ["≈10%", "≈1%", "≈100%", "≈0.1%"],
+      correct: 0,
+      explain: "Vì d=1/p, lấy vi phân: dd/d = -dp/p, nên sai số tương đối của d bằng đúng sai số tương đối của p (bậc 1) — đây là lý do phép đo thị sai cho sao xa (p nhỏ, sai số tương đối lớn) cho khoảng cách rất không chắc chắn.",
+      src: "Vi phân hàm d=1/p.",
+    },
+    {
+      id: "SA-16", topic: "Thị sai & Parsec", level: 2, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Vì sao phương pháp thị sai lượng giác không dùng được để đo khoảng cách tới các sao cách hàng chục nghìn pc?",
+      opts: [
+        "Vì ánh sáng từ đó không tới được Trái Đất",
+        "Vì góc thị sai trở nên quá nhỏ, dưới ngưỡng phân giải/độ chính xác đo góc của bất kỳ kính nào hiện có",
+        "Vì các sao đó không chuyển động nên không có thị sai",
+        "Vì công thức d=1/p chỉ là lý thuyết, không áp dụng được trong thực tế",
+      ],
+      correct: 1,
+      explain: "p=1/d giảm tỉ lệ nghịch với khoảng cách; ở d=10.000 pc, p chỉ còn 0.0001\" (0.1 mas) — dưới độ chính xác đo đạc thực tế của hầu hết thiết bị (xem SA-13).",
+      src: "Hệ quả trực tiếp của công thức d=1/p và SA-13.",
+    },
+
+    // ================= Category 3: Độ phân giải góc =================
+    {
+      id: "SA-17", topic: "Độ phân giải góc", level: 1, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Dùng tiêu chuẩn Rayleigh θ=1.22λ/D, độ phân giải góc của một kính D=1 m ở λ=550 nm là:",
+      opts: ["≈0.14\"", "≈1.4\"", "≈14\"", "≈0.014\""],
+      correct: 0,
+      explain: "θ = 1.22×550e-9/1 (rad) × 206265 ≈ 0.138\" ≈ 0.14\".",
+      src: "Tiêu chuẩn Rayleigh (đã dùng ở Module 02).",
+    },
+    {
+      id: "SA-18", topic: "Độ phân giải góc", level: 2, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Một hệ sao đôi có hai thành phần cách nhau thật sự 1 AU, ở khoảng cách d=10 pc. Góc tách biểu kiến giữa chúng là:",
+      opts: ["≈0.1\"", "≈1\"", "≈0.01\"", "≈10\""],
+      correct: 0,
+      explain: "θ = 206265 × 1 AU / (10×206265 AU) = 1/10 = 0.1\" — có thể tính nhanh bằng công thức D(AU)=θ×d(pc) đảo ngược.",
+      src: "Công thức góc nhỏ (giống SA-04/05, chiều ngược lại).",
+    },
+    {
+      id: "SA-19", topic: "Độ phân giải góc", level: 2, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Để phân giải được hệ đôi ở câu trên (góc tách 0.1\") tại λ=550 nm, đường kính kính tối thiểu cần có là:",
+      opts: ["≈1.38 m", "≈0.14 m", "≈13.8 m", "≈138 m"],
+      correct: 0,
+      explain: "D = 1.22λ/θ(rad) = 1.22×550e-9/(0.1/206265) ≈ 1.384 m.",
+      src: "Đảo ngược tiêu chuẩn Rayleigh.",
+    },
+    {
+      id: "SA-20", topic: "Độ phân giải góc", level: 2, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Hình học hệ Trái Đất-Mặt Trời (1 AU) nếu đặt ở d=10 pc giống hệt bài toán sao đôi SA-18/19 ở trên. Về mặt ĐỘ PHÂN GIẢI GÓC thuần tuý, một kính ~1.4 m ở bước sóng khả kiến có đủ để tách ảnh hành tinh khỏi ngôi sao chủ không?",
+      opts: [
+        "Có, về độ phân giải góc là đủ — nhưng thực tế còn cần công nghệ che ánh sáng sao (coronagraph) vì độ tương phản quá chênh lệch",
+        "Không, cần kính lớn hơn 1 km",
+        "Có, và không cần thêm công nghệ gì khác",
+        "Không thể tính được vì thiếu dữ liệu",
+      ],
+      correct: 0,
+      explain: "Độ phân giải góc (1.38m) thực sự đủ nhỏ hơn góc tách (0.1\"), nhưng Mặt Trời sáng hơn Trái Đất phản chiếu khoảng 10 tỉ lần ở khả kiến — ánh sáng tán xạ từ ngôi sao sẽ át hoàn toàn hành tinh nếu không có coronagraph hoặc kỹ thuật nulling interferometry.",
+      src: "Hệ quả thực tế của bài toán ảnh trực tiếp ngoại hành tinh (direct imaging).",
+    },
+    {
+      id: "SA-21", topic: "Độ phân giải góc", level: 2, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "EHT (Event Horizon Telescope) dùng baseline B≈10.700 km ở λ=1.3 mm. Ước lượng độ phân giải góc bằng công thức Rayleigh θ≈1.22λ/B cho kết quả:",
+      opts: [
+        "≈30 μas (cùng bậc độ lớn với độ phân giải công bố thật ~20-25 μas)",
+        "≈30 mili-arcsec",
+        "≈30 arcsec",
+        "≈3000 μas",
+      ],
+      correct: 0,
+      explain: "θ = 1.22×1.3e-3/1.07e7 (rad) × 206265 × 10⁶ ≈ 30.6 μas — chỉ là ƯỚC LƯỢNG bậc độ lớn bằng công thức Rayleigh cho khẩu độ tròn đơn; độ phân giải interferometer thực tế phụ thuộc phân bố đầy đủ các baseline (u-v coverage), không chỉ baseline dài nhất, nên chênh với con số công bố ~20-25μas khoảng 20-30%.",
+      src: "EHT Collaboration 2019 (baseline và bước sóng quan sát thật); công thức Rayleigh chỉ cho ước lượng.",
+    },
+    {
+      id: "SA-22", topic: "Độ phân giải góc", level: 1, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "ALMA có baseline dài nhất khoảng 16 km, quan sát ở λ=1 mm. Độ phân giải góc ước lượng (Rayleigh) là:",
+      opts: ["≈16 mili-arcsec", "≈16 arcsec", "≈1.6 arcsec", "≈160 micro-arcsec"],
+      correct: 0,
+      explain: "θ = 1.22×1e-3/16000 (rad) × 206265 × 1000 ≈ 15.7 mas ≈ 16 mas.",
+      src: "Thông số kỹ thuật công khai của ALMA (baseline dài nhất, Chile).",
+    },
+    {
+      id: "SA-23", topic: "Độ phân giải góc", level: 1, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Mắt người (đồng tử ban ngày D≈2 mm) ở λ=550 nm có giới hạn nhiễu xạ Rayleigh khoảng:",
+      opts: ["≈69\" (≈1.15′)", "≈6.9\"", "≈690\"", "≈0.69\""],
+      correct: 0,
+      explain: "θ = 1.22×550e-9/0.002 (rad) × 206265 ≈ 69.2\" — cùng bậc với độ phân giải thị giác thật của mắt người (~1 arcmin), dù mắt thực tế còn bị giới hạn thêm bởi mật độ tế bào võng mạc, không chỉ nhiễu xạ.",
+      src: "Tiêu chuẩn Rayleigh áp cho đồng tử mắt người.",
+    },
+    {
+      id: "SA-24", topic: "Độ phân giải góc", level: 2, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Vì sao mạng kính vô tuyến liên kết (VLBI, như EHT) dùng nhiều kính đặt cách xa nhau trên Trái Đất thay vì cố chế tạo một kính khổng lồ duy nhất?",
+      opts: [
+        "Vì độ phân giải Rayleigh phụ thuộc khoảng cách GIỮA các kính (baseline), không phải đường kính từng kính riêng lẻ — baseline hàng nghìn km cho độ phân giải mà một kính liền khối cỡ đó là bất khả thi để chế tạo",
+        "Vì nhiều kính nhỏ luôn rẻ hơn, hoàn toàn không liên quan tới độ phân giải",
+        "Vì khí quyển chặn hoàn toàn sóng vô tuyến nên cần nhiều điểm đo để bù trừ",
+        "Vì sóng vô tuyến không tuân theo công thức Rayleigh"
+      ],
+      correct: 0,
+      explain: "Công thức θ=1.22λ/D áp dụng với D là baseline (khoảng cách hiệu dụng) của mảng giao thoa kế — một 'kính' đường kính 10.700 km là bất khả thi về mặt cơ khí, nhưng dùng nhiều ăng-ten nhỏ rải trên khoảng cách đó lại khả thi.",
+      src: "Nguyên lý giao thoa kế đường cơ sở dài (VLBI).",
+    },
+
+    // ================= Category 4: Chuyển động riêng & Vận tốc không gian =================
+    {
+      id: "SA-25", topic: "Chuyển động riêng & Vận tốc", level: 1, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Một sao có chuyển động riêng μ=0.5\"/năm ở khoảng cách d=20 pc. Dùng v_t=4.74×μ×d, vận tốc tiếp tuyến là:",
+      opts: ["≈47.4 km/s", "≈4.74 km/s", "≈474 km/s", "≈0.474 km/s"],
+      correct: 0,
+      explain: "v_t = 4.74 × 0.5 × 20 = 47.4 km/s.",
+      src: "Công thức chuyển động riêng-vận tốc tiếp tuyến chuẩn.",
+    },
+    {
+      id: "SA-26", topic: "Chuyển động riêng & Vận tốc", level: 2, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Barnard's Star (sao có chuyển động riêng lớn nhất từng biết) có μ=10.3577\"/năm và thị sai p=0.549\" (d=1/p≈1.822 pc). Vận tốc tiếp tuyến v_t của nó là:",
+      opts: ["≈89.4 km/s", "≈8.94 km/s", "≈894 km/s", "≈49.1 km/s"],
+      correct: 0,
+      explain: "d = 1/0.549 ≈ 1.822 pc; v_t = 4.74 × 10.3577 × 1.822 ≈ 89.4 km/s.",
+      src: "Giá trị catalog thật của Barnard's Star (Hipparcos/Gaia).",
+    },
+    {
+      id: "SA-27", topic: "Chuyển động riêng & Vận tốc", level: 2, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Barnard's Star còn có vận tốc xuyên tâm đo bằng hiệu ứng Doppler v_r=-110.6 km/s (đang tiến lại gần). Kết hợp với v_t≈89.4 km/s (câu trên), vận tốc không gian tổng hợp v=√(v_r²+v_t²) là:",
+      opts: ["≈142 km/s", "≈200 km/s", "≈110.6 km/s", "≈89.4 km/s"],
+      correct: 0,
+      explain: "v = √(110.6² + 89.4²) ≈ √(12232+7992) ≈ √20225 ≈ 142.2 km/s.",
+      src: "Giá trị vận tốc xuyên tâm catalog thật của Barnard's Star; công thức Pythagoras cho vận tốc không gian.",
+    },
+    {
+      id: "SA-28", topic: "Chuyển động riêng & Vận tốc", level: 2, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Hai ảnh CCD của cùng một sao, chụp cách nhau 10 năm, cho thấy sao dịch 15 pixel; plate scale của kính là 0.2\"/pixel. Chuyển động riêng μ của sao là:",
+      opts: ["0.3\"/năm", "3\"/năm", "0.03\"/năm", "1.5\"/năm"],
+      correct: 0,
+      explain: "μ = (15 pixel × 0.2\"/pixel) / 10 năm = 3\"/10 năm = 0.3\"/năm.",
+      src: "Kết hợp plate scale (Module 02) với phép đo thiên văn vị trí hai-điểm-thời-gian.",
+    },
+    {
+      id: "SA-29", topic: "Chuyển động riêng & Vận tốc", level: 1, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Hằng số 4.74 trong công thức v_t(km/s)=4.74×μ(\"/năm)×d(pc) có nguồn gốc từ:",
+      opts: [
+        "Quy đổi đơn vị 1 AU/năm sang km/s, kết hợp với định nghĩa parsec/arcsec",
+        "Một hằng số đo thực nghiệm, không có công thức suy ra được",
+        "Vận tốc ánh sáng chia cho 63241",
+        "Bán kính Trái Đất tính theo đơn vị AU",
+      ],
+      correct: 0,
+      explain: "1 AU/năm ≈ 4.7405 km/s (quy đổi đơn vị thuần tuý thời gian-khoảng cách); kết hợp với việc 1 pc×1\"(rad) = 1 AU theo định nghĩa parsec, ra đúng hằng số 4.74.",
+      src: "Suy diễn đơn vị, xem Bài tập tự luận SA-E4-3.",
+    },
+    {
+      id: "SA-30", topic: "Chuyển động riêng & Vận tốc", level: 2, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Sao A ở gần (d=2 pc) có μ=2\"/năm; Sao B ở xa hơn hẳn (d=50 pc) CŨNG có μ=2\"/năm (bằng nhau). Sao nào có vận tốc tiếp tuyến thật (v_t) lớn hơn?",
+      opts: [
+        "Sao B có v_t lớn hơn hẳn (gấp 25 lần Sao A), dù μ đo được bằng nhau, vì v_t ∝ d",
+        "Sao A có v_t lớn hơn",
+        "Hai sao có v_t hoàn toàn bằng nhau",
+        "Không đủ dữ liệu để so sánh, cần biết thêm vận tốc xuyên tâm",
+      ],
+      correct: 0,
+      explain: "v_t=4.74×μ×d — với cùng μ, v_t tỉ lệ thuận với d, nên Sao B (xa gấp 25 lần) phải có vận tốc tiếp tuyến THẬT lớn gấp 25 lần Sao A mới cho ra cùng μ biểu kiến.",
+      src: "Hệ quả trực tiếp của công thức v_t=4.74μd.",
+    },
+    {
+      id: "SA-31", topic: "Chuyển động riêng & Vận tốc", level: 2, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Góc giữa hướng chuyển động không gian 3D của Barnard's Star và đường ngắm (line of sight), tính bằng arctan(v_t/|v_r|)=arctan(89.4/110.6), là:",
+      opts: [
+        "≈39° — sao chủ yếu chuyển động dọc theo đường ngắm (đang tiến lại gần) hơn là ngang qua bầu trời",
+        "≈90° — sao chuyển động hoàn toàn vuông góc với đường ngắm",
+        "≈0° — sao đứng yên theo đường ngắm",
+        "Không thể xác định nếu không có dữ liệu quang phổ",
+      ],
+      correct: 0,
+      explain: "arctan(89.4/110.6) ≈ 39.0°, nhỏ hơn 45° nên thành phần vận tốc dọc đường ngắm (v_r=110.6) lớn hơn thành phần vuông góc (v_t=89.4).",
+      src: "Hệ quả hình học của SA-26/27.",
+    },
+    {
+      id: "SA-32", topic: "Chuyển động riêng & Vận tốc", level: 1, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Ngôi sao nào (trong số các sao đã nhắc ở các bài tập trên) được biết đến là có chuyển động riêng BIỂU KIẾN lớn nhất trong toàn bộ bầu trời (μ≈10.3577\"/năm)?",
+      opts: ["Barnard's Star", "Proxima Centauri", "Sirius", "Polaris"],
+      correct: 0,
+      explain: "Barnard's Star giữ kỷ lục chuyển động riêng biểu kiến lớn nhất từng đo được, dù Proxima Centauri mới là sao gần nhất.",
+      src: "Dữ kiện thiên văn phổ biến (catalog Hipparcos/Gaia).",
+    },
+
+    // ================= Category 5: Hệ tọa độ thiên văn =================
+    {
+      id: "SA-33", topic: "Hệ tọa độ thiên văn", level: 1, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Khi một sao đi qua kinh tuyến trời (góc giờ H=0), độ cao cực đại của nó (culmination) được tính bằng công thức rút gọn:",
+      opts: ["a_max = 90° − |φ−δ|", "a_max = 90° + |φ−δ|", "a_max = |φ−δ|", "a_max = 180° − φ − δ"],
+      correct: 0,
+      explain: "Rút gọn từ công thức tổng quát sin(a)=sinδsinφ+cosδcosφcos(H) tại H=0 (xem bài tự luận SA-E5-1 để có suy diễn đầy đủ).",
+      src: "Lượng giác cầu chuẩn, slide 37 Part 2 (ptanh_part2_detectors_atmosphere.pdf).",
+    },
+    {
+      id: "SA-34", topic: "Hệ tọa độ thiên văn", level: 2, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Tại Hà Nội (φ=21°N), một sao có xích vĩ δ=30° đạt độ cao cực đại khi qua kinh tuyến trời là:",
+      opts: ["81°", "69°", "51°", "30°"],
+      correct: 0,
+      explain: "a_max = 90 − |21−30| = 90 − 9 = 81°.",
+      src: "Công thức culmination; kiểm chứng bằng script.",
+    },
+    {
+      id: "SA-35", topic: "Hệ tọa độ thiên văn", level: 2, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Tại vĩ độ φ=21°N (Hà Nội), ngưỡng xích vĩ δ để một sao bán cầu Bắc KHÔNG BAO GIỜ LẶN (circumpolar) là:",
+      opts: ["δ ≥ 69°N", "δ ≥ 21°N", "δ ≥ 90°N", "δ ≥ 0°"],
+      correct: 0,
+      explain: "Điều kiện circumpolar: a_min (độ cao khi qua kinh tuyến dưới, lower culmination) ≥ 0, dẫn tới δ ≥ 90°−φ = 69°.",
+      src: "Hệ quả của công thức culmination.",
+    },
+    {
+      id: "SA-36", topic: "Hệ tọa độ thiên văn", level: 2, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Tại TP.HCM (φ≈10.4°N), một sao có xích vĩ δ=−20° (Nam xích vĩ) khi qua kinh tuyến trời đạt độ cao:",
+      opts: ["59.6°", "69.6°", "30.4°", "10.4°"],
+      correct: 0,
+      explain: "a_max = 90 − |10.4−(−20)| = 90 − 30.4 = 59.6°.",
+      src: "Công thức culmination; kiểm chứng bằng script.",
+    },
+    {
+      id: "SA-37", topic: "Hệ tọa độ thiên văn", level: 2, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Vẫn tại Hà Nội (φ=21°N), điều kiện để một sao bán cầu Nam (δ âm) KHÔNG BAO GIỜ MỌC là:",
+      opts: ["δ < −69°N (xích vĩ Nam vượt quá 69°)", "δ > 69°", "δ < 21°", "δ > −21°"],
+      correct: 0,
+      explain: "Điều kiện never-rises: a_max (upper culmination) < 0, dẫn tới δ < φ−90 = 21−90 = −69°.",
+      src: "Hệ quả của công thức culmination, trường hợp đối xứng với circumpolar.",
+    },
+    {
+      id: "SA-38", topic: "Hệ tọa độ thiên văn", level: 1, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Dưới xấp xỉ phẳng song song, airmass X liên hệ với độ cao a (hoặc góc thiên đỉnh z=90°−a) qua công thức:",
+      opts: ["X = 1/sin(a) = sec(z)", "X = sin(a)", "X = cos(a)", "X = tan(a)"],
+      correct: 0,
+      explain: "X = sec(z) = 1/cos(z) = 1/sin(a) (vì cos(z)=cos(90−a)=sin(a)) — xem Module 01, mục Extinction.",
+      src: "Công thức airmass chuẩn, slide 70 Part 2.",
+    },
+    {
+      id: "SA-39", topic: "Hệ tọa độ thiên văn", level: 1, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Góc giờ H của một thiên thể bằng 0 (H=0) khi nào?",
+      opts: [
+        "Khi thiên thể đang qua kinh tuyến trời (culmination/transit)",
+        "Khi thiên thể đang mọc (rising)",
+        "Khi thiên thể đang lặn (setting)",
+        "Khi thiên thể ở thiên đỉnh đối (nadir)",
+      ],
+      correct: 0,
+      explain: "Theo định nghĩa H=t−α (giờ sao địa phương trừ xích kinh), H=0 đúng lúc thiên thể cắt kinh tuyến trời — đây là lúc độ cao của nó đạt cực đại trong ngày.",
+      src: "Định nghĩa góc giờ chuẩn, slide 37 Part 2.",
+    },
+    {
+      id: "SA-40", topic: "Hệ tọa độ thiên văn", level: 1, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Airmass tại độ cao a=30° (dùng xấp xỉ phẳng song song X=1/sin(a)) là:",
+      opts: ["2", "1", "0.5", "30"],
+      correct: 0,
+      explain: "X = 1/sin(30°) = 1/0.5 = 2.",
+      src: "Công thức airmass chuẩn.",
+    },
+  ],
+
+  essay: [
+    // ---- Category 1 ----
+    {
+      id: "SA-E1-1", topic: "Xấp xỉ góc nhỏ", level: 2, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Chứng minh hằng số 206265 trong công thức θ(arcsec) = 206265 × D/d, xuất phát từ định nghĩa radian và quan hệ giữa radian, độ, và giây cung (arcsec).",
+      sol: "1 radian = (180/π)° ≈ 57.29578°.\n1° = 3600\" (giây cung), nên 1 radian = 57.29578 × 3600 ≈ 206264.8\" ≈ 206265\".\nVới góc nhỏ (vài giây cung tới vài độ), ta có xấp xỉ θ(rad) ≈ sin θ ≈ tan θ = D/d (D là kích thước vật/khoảng cách giữa 2 vật, d là khoảng cách tới người quan sát).\nSuy ra θ(arcsec) = θ(rad) × 206265 = 206265 × D/d.",
+      src: "Suy diễn từ định nghĩa đơn vị góc chuẩn (SI + quy ước thiên văn).",
+    },
+    {
+      id: "SA-E1-2", topic: "Xấp xỉ góc nhỏ", level: 2, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Sao Mộc có đường kính D=142.984 km. Tính đường kính góc của nó khi Trái Đất-Sao Mộc ở khoảng cách gần nhất (vị trí đối lập, d≈588 triệu km) và xa nhất (vị trí giao hội, d≈968 triệu km). Giải thích vì sao kích thước biểu kiến của Sao Mộc thay đổi qua năm.",
+      sol: "θ_gần = 206265 × 142984/588.000.000 ≈ 50.2\".\nθ_xa = 206265 × 142984/968.000.000 ≈ 30.5\".\nVì cả Trái Đất và Sao Mộc đều quay quanh Mặt Trời với chu kỳ khác nhau, khoảng cách tương đối giữa hai hành tinh thay đổi liên tục trong năm (gần nhất khi hai hành tinh cùng phía Mặt Trời — đối lập; xa nhất khi ở hai phía đối diện — giao hội), kéo theo kích thước góc biến thiên theo tỉ lệ nghịch khoảng cách (công thức góc nhỏ).",
+      src: "Khoảng cách Trái Đất-Sao Mộc gần đúng tại đối lập/giao hội (giá trị minh hoạ, dao động theo năm cụ thể).",
+    },
+    {
+      id: "SA-E1-3", topic: "Xấp xỉ góc nhỏ", level: 2, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Một thiên hà có đường kính vật lý thật D=30 kpc, quan sát được với kích thước góc θ=1.2′ (phút cung). Ước lượng khoảng cách tới thiên hà này, tính bằng Mpc.",
+      sol: "Đổi θ sang arcsec: θ = 1.2′ × 60 = 72\".\nDùng d(pc) = D(pc) × 206265/θ(arcsec):\nd = 30.000 × 206265/72 ≈ 85.943.750 pc ≈ 85.9 Mpc.",
+      src: "Công thức góc nhỏ, dạng đảo để tìm khoảng cách từ kích thước đã biết.",
+    },
+
+    // ---- Category 2 ----
+    {
+      id: "SA-E2-1", topic: "Thị sai & Parsec", level: 1, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Barnard's Star có góc thị sai thật đo được p=0.549\". Tính khoảng cách đến nó, tính bằng pc và ly.",
+      sol: "d(pc) = 1/p = 1/0.549 ≈ 1.822 pc.\nd(ly) = 1.822 × 3.26 ≈ 5.94 ly.",
+      src: "Giá trị thị sai catalog thật của Barnard's Star (Hipparcos/Gaia, p≈0.5469-0.5490\" tuỳ catalog).",
+    },
+    {
+      id: "SA-E2-2", topic: "Thị sai & Parsec", level: 3, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Chứng minh vì sao 1 parsec = 206265 AU, xuất phát trực tiếp từ ĐỊNH NGHĨA của góc thị sai (p=1\" ứng với baseline 1 AU).",
+      sol: "Theo định nghĩa: 1 pc là khoảng cách d sao cho một baseline 1 AU (bán kính quỹ đạo Trái Đất) tạo ra góc thị sai đúng p=1\".\nDùng công thức góc nhỏ θ(rad) = baseline/d:\n1\" (đổi sang radian) = 1/206265 rad = 1 AU / d(AU)\n=> d(AU) = 206265.\nVậy 1 pc = 206265 AU, đúng bằng hằng số arcsec-trên-radian đã dùng trong mọi công thức góc nhỏ ở Bài tập 1.",
+      src: "Suy diễn trực tiếp từ định nghĩa đơn vị parsec.",
+    },
+    {
+      id: "SA-E2-3", topic: "Thị sai & Parsec", level: 2, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Vì sao việc quan sát thêm từ Sao Hoả (baseline 1.52 AU) hoặc Sao Mộc (baseline 5.2 AU) lại giúp đo được thị sai của các sao XA HƠN so với chỉ dùng quỹ đạo Trái Đất? Bàn về tính khả thi thực tế của ý tưởng này.",
+      sol: "Vì thị sai tỉ lệ thuận với baseline (p=baseline/d theo công thức góc nhỏ), một baseline lớn hơn (1.52 AU hay 5.2 AU) sẽ cho góc thị sai LỚN HƠN cho cùng một ngôi sao ở khoảng cách d — dễ đo chính xác hơn, hoặc cho phép đo được tới khoảng cách xa hơn với cùng độ chính xác góc của thiết bị.\nVề tính khả thi: ý tưởng này ('thị sai liên hành tinh') đòi hỏi 2 kính đặt cách xa nhau cùng lúc quan sát một ngôi sao và đồng bộ dữ liệu — về mặt kỹ thuật phức tạp hơn nhiều so với chỉ chờ Trái Đất di chuyển nửa vòng quỹ đạo (6 tháng), nhưng là nguyên lý đứng sau các đề xuất dùng tàu vũ trụ liên hành tinh làm 'baseline' đo thị sai cực lớn trong tương lai.",
+      src: "Mở rộng khái niệm từ công thức tỉ lệ thuận thị sai-baseline (SA-11, SA-12).",
+    },
+
+    // ---- Category 3 ----
+    {
+      id: "SA-E3-1", topic: "Độ phân giải góc", level: 2, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "So sánh giới hạn nhiễu xạ của Hubble (0.04\", D=2.4m, λ=4000Å — xem Module 02) với giới hạn seeing khí quyển mặt đất (0.4–0.5\"). Giải thích vì sao một kính mặt đất có D LỚN HƠN Hubble vẫn có thể cho ảnh KÉM sắc nét hơn nếu không dùng quang học thích nghi (AO).",
+      sol: "Giới hạn nhiễu xạ θ=1.22λ/D giảm (sắc nét hơn) khi D tăng — vậy về lý thuyết, kính mặt đất lớn hơn Hubble phải cho ảnh sắc nét hơn.\nNhưng khí quyển áp đặt thêm một giới hạn ĐỘC LẬP với D: seeing ~0.4-0.5\" (xem Module 01, mục Seeing), không giảm khi D tăng.\nKhi giới hạn seeing (0.4-0.5\") LỚN HƠN giới hạn nhiễu xạ lý thuyết của kính mặt đất (vốn rất nhỏ với D lớn), ảnh thực tế bị quyết định bởi khí quyển ('seeing-limited'), không phải bởi kính ('diffraction-limited'). Hubble, dù D nhỏ hơn, không bị ảnh hưởng bởi khí quyển nên đạt ĐÚNG giới hạn nhiễu xạ lý thuyết của nó — đây là lý do kính mặt đất cần quang học thích nghi (Module 01, mục 9) để 'lấy lại' lợi thế D lớn của mình.",
+      src: "Tổng hợp Module 01 (Seeing, Adaptive Optics) và Module 02 (Rayleigh criterion).",
+    },
+    {
+      id: "SA-E3-2", topic: "Độ phân giải góc", level: 3, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Tính độ phân giải góc ước lượng của EHT bằng công thức Rayleigh (B=10.700 km, λ=1.3 mm), đối chiếu với con số công bố thật (~20-25 μas), và giải thích vì sao hai giá trị không khớp hoàn toàn.",
+      sol: "θ = 1.22λ/B = 1.22×1.3×10⁻³/1.07×10⁷ (rad) × 206265 × 10⁶ ≈ 30.6 μas.\nSo với con số công bố thật ~20-25 μas, chênh lệch khoảng 20-50%.\nLý do: độ phân giải của một mảng giao thoa kế (interferometer array) phụ thuộc vào TOÀN BỘ phân bố các baseline giữa mọi cặp ăng-ten (gọi là 'độ phủ u-v'), không chỉ baseline dài nhất; kỹ thuật dựng ảnh (CLEAN deconvolution, thuật toán tối ưu hoá) còn có thể 'siêu phân giải' vượt ngưỡng Rayleigh thô trong một số trường hợp; và hệ số 1.22 vốn dành riêng cho khẩu độ tròn LIỀN KHỐI, không hoàn toàn đúng cho một mảng thưa gồm nhiều ăng-ten rời rạc. Công thức Rayleigh ở đây chỉ cho một ước lượng bậc độ lớn hợp lý, không phải con số chính xác.",
+      src: "EHT Collaboration 2019, ApJL 875, L1; nguyên lý giao thoa kế đường cơ sở dài.",
+    },
+    {
+      id: "SA-E3-3", topic: "Độ phân giải góc", level: 2, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Tính đường kính kính tối thiểu để phân giải được khoảng cách Trái Đất-Mặt Trời (1 AU) nếu hệ đó ở khoảng cách d=10 pc, quan sát ở λ=550 nm. Bàn tại sao kính mặt đất lớn (như GMT 25m, xem Module 02) dù về lý thuyết đủ để phân giải góc, vẫn khó dùng trực tiếp để chụp ảnh một hành tinh kiểu Trái Đất quanh một ngôi sao khác.",
+      sol: "Góc tách biểu kiến: θ = 206265 × 1 AU/(10 pc × 206265 AU/pc) = 1/10 = 0.1\".\nD_tối thiểu = 1.22λ/θ(rad) = 1.22×550×10⁻⁹/(0.1/206265) ≈ 1.38 m.\nVề ĐỘ PHÂN GIẢI GÓC thuần tuý, ngay một kính 1.4m (nhỏ hơn nhiều so với GMT 25m) cũng đủ. Nhưng vấn đề thực tế không nằm ở độ phân giải mà ở ĐỘ TƯƠNG PHẢN: một ngôi sao kiểu Mặt Trời sáng hơn một hành tinh kiểu Trái Đất (chỉ phản chiếu ánh sáng sao) khoảng 10 tỉ lần ở ánh sáng khả kiến — ánh sáng nhiễu xạ/tán xạ từ chính ngôi sao sẽ át hoàn toàn tín hiệu yếu ớt của hành tinh dù kính có phân giải được góc. Đây là lý do các kính lớn như GMT/TMT/ELT (Module 02) cần kết hợp thêm coronagraph (che trực tiếp ánh sáng sao) hoặc kỹ thuật nulling interferometry để chụp ảnh trực tiếp ngoại hành tinh.",
+      src: "Tổng hợp công thức Rayleigh (Module 02) và nguyên lý ảnh trực tiếp ngoại hành tinh.",
+    },
+
+    // ---- Category 4 ----
+    {
+      id: "SA-E4-1", topic: "Chuyển động riêng & Vận tốc", level: 3, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Bài tập tổng hợp: Barnard's Star có thị sai p=0.549\", chuyển động riêng μ=10.3577\"/năm, và vận tốc xuyên tâm (đo bằng Doppler) v_r=−110.6 km/s. Tính: (a) khoảng cách d; (b) vận tốc tiếp tuyến v_t; (c) vận tốc không gian tổng hợp v; (d) góc giữa hướng chuyển động 3D và đường ngắm.",
+      sol: "(a) d = 1/p = 1/0.549 ≈ 1.822 pc.\n(b) v_t = 4.74 × μ × d = 4.74 × 10.3577 × 1.822 ≈ 89.4 km/s.\n(c) v = √(v_r² + v_t²) = √(110.6² + 89.4²) = √(12232+7992) = √20225 ≈ 142.2 km/s.\n(d) góc với đường ngắm = arctan(v_t/|v_r|) = arctan(89.4/110.6) ≈ 39.0°.\nKết luận: Barnard's Star đang lao về phía Hệ Mặt Trời với vận tốc không gian tổng hợp ~142 km/s, chủ yếu theo hướng dọc đường ngắm (góc 39° < 45° so với đường ngắm).",
+      src: "Giá trị catalog thật của Barnard's Star (Hipparcos/Gaia + đo phổ Doppler).",
+    },
+    {
+      id: "SA-E4-2", topic: "Chuyển động riêng & Vận tốc", level: 2, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Hai ảnh CCD của cùng một sao được chụp cách nhau 15 năm; vị trí sao dịch 20 pixel giữa hai ảnh; plate scale của kính là 0.15\"/pixel. Giả sử thị sai đo được của sao là p=0.2\" (d=5 pc). Tính chuyển động riêng μ, rồi suy ra vận tốc tiếp tuyến v_t.",
+      sol: "μ = (20 pixel × 0.15\"/pixel) / 15 năm = 3\"/15 năm = 0.2\"/năm.\nd = 1/p = 1/0.2 = 5 pc.\nv_t = 4.74 × μ × d = 4.74 × 0.2 × 5 = 4.74 km/s.",
+      src: "Kết hợp phép đo astrometry 2 điểm thời gian (Module 02 plate scale) với công thức parallax và proper motion.",
+    },
+    {
+      id: "SA-E4-3", topic: "Chuyển động riêng & Vận tốc", level: 3, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Suy diễn hằng số 4.74 trong công thức v_t(km/s) = 4.74 × μ(\"/năm) × d(pc), xuất phát từ quy đổi đơn vị thuần tuý (1 AU/năm sang km/s) và định nghĩa parsec.",
+      sol: "Bước 1 — quy đổi 1 AU/năm sang km/s:\n1 AU = 1.496×10⁸ km; 1 năm (Julian) = 365.25×24×3600 ≈ 3.1557×10⁷ s.\n1 AU/năm = 1.496×10⁸/3.1557×10⁷ ≈ 4.7405 km/s.\n\nBước 2 — tại khoảng cách d (pc), chuyển động riêng μ (arcsec/năm) tương ứng một dịch chuyển vật lý ngang (vuông góc đường ngắm) mỗi năm là:\nD_vuông góc (AU/năm) = d(AU) × μ(rad/năm) = [d(pc)×206265] × [μ(arcsec/năm)/206265] = d(pc) × μ(arcsec/năm) [AU/năm]\n(hai hệ số 206265 triệt tiêu nhau theo đúng định nghĩa parsec).\n\nBước 3 — đổi AU/năm sang km/s bằng hệ số ở Bước 1:\nv_t(km/s) = d(pc) × μ(arcsec/năm) × 4.7405 ≈ 4.74 × μ × d.\n\nĐây chính là nguồn gốc của hằng số 4.74 — hoàn toàn từ quy đổi đơn vị, không phải hằng số thực nghiệm.",
+      src: "Suy diễn đơn vị thuần tuý từ định nghĩa AU, parsec, và năm Julian.",
+    },
+
+    // ---- Category 5 ----
+    {
+      id: "SA-E5-1", topic: "Hệ tọa độ thiên văn", level: 3, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Xuất phát từ công thức lượng giác cầu tổng quát sin(a) = sin(δ)sin(φ) + cos(δ)cos(φ)cos(H) (slide 37, Part 2), hãy suy diễn đầy đủ công thức độ cao cực đại khi sao qua kinh tuyến trời: a_max = 90° − |φ − δ|.",
+      sol: "Tại thời điểm qua kinh tuyến trời (culmination), góc giờ H = 0, nên cos(H) = 1. Thay vào công thức tổng quát:\nsin(a) = sin(δ)sin(φ) + cos(δ)cos(φ).\n\nSử dụng công thức cộng góc lượng giác cos(x−y) = cos(x)cos(y) + sin(x)sin(y), với x=φ, y=δ:\ncos(φ−δ) = cos(φ)cos(δ) + sin(φ)sin(δ).\n\nVế phải của hai biểu thức giống hệt nhau, nên:\nsin(a) = cos(φ−δ).\n\nDùng đồng nhất thức cos(θ) = sin(90°−θ):\nsin(a) = sin(90° − (φ−δ)) = sin(90° − φ + δ).\n\nSuy ra a = 90° − φ + δ = 90° − (φ−δ).\n\nKhi φ > δ (quan sát ở vĩ độ cao hơn xích vĩ sao), kết quả này là 90°−(φ−δ) = 90°−|φ−δ|. Khi φ < δ, xét trường hợp đối xứng (sao qua kinh tuyến ở phía Nam/Bắc thiên đỉnh) cho kết quả tương đương với dấu giá trị tuyệt đối: a_max = 90° − |φ−δ|, đúng với công thức rút gọn đã dùng ở các bài tập trên.",
+      src: "Suy diễn lượng giác cầu từ công thức tổng quát slide 37, Part 2.",
+    },
+    {
+      id: "SA-E5-2", topic: "Hệ tọa độ thiên văn", level: 2, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Tại một đài quan sát ở Hà Nội (φ=21°N), phân loại 3 ngôi sao sau theo 3 trường hợp: circumpolar (không bao giờ lặn), mọc-lặn bình thường, hoặc never-rises (không bao giờ mọc). Sao A: δ=75°. Sao B: δ=0° (trên xích đạo trời). Sao C: δ=−75°.",
+      sol: "Ngưỡng circumpolar (bán cầu Bắc): δ ≥ 90−φ = 69°.\nNgưỡng never-rises (bán cầu Nam): δ < φ−90 = −69°.\nGiữa hai ngưỡng đó: mọc-lặn bình thường mỗi ngày.\n\nSao A (δ=75°): 75° ≥ 69° → CIRCUMPOLAR, không bao giờ lặn, luôn ở trên chân trời.\nSao B (δ=0°): nằm giữa −69° và 69° → MỌC-LẶN BÌNH THƯỜNG mỗi ngày (độ cao cực đại = 90−|21−0|=69°).\nSao C (δ=−75°): −75° < −69° → NEVER RISES, không bao giờ nhìn thấy được từ Hà Nội.",
+      src: "Ngưỡng circumpolar/never-rises suy ra từ công thức culmination (xem SA-35, SA-37).",
+    },
+    {
+      id: "SA-E5-3", topic: "Hệ tọa độ thiên văn", level: 3, origin: "bo_sung", mon: "Spherical Astronomy & Astrometry",
+      q: "Một đài quan sát ở φ=21°N muốn quan sát một mục tiêu có xích vĩ δ=10° sao cho airmass X≤2 (tức độ cao a≥30°). Tính khoảng góc giờ H mà mục tiêu nằm trong điều kiện này, rồi suy ra độ dài 'cửa sổ quan sát' (tính bằng giờ) quanh thời điểm qua kinh tuyến.",
+      sol: "Từ sin(a) = sin(δ)sin(φ) + cos(δ)cos(φ)cos(H), đặt a=30°, δ=10°, φ=21°, giải cos(H):\ncos(H) = [sin(30°) − sin(10°)sin(21°)] / [cos(10°)cos(21°)]\n= [0.5 − 0.1736×0.3584] / [0.9848×0.9336]\n= [0.5 − 0.0622] / 0.9193\n= 0.4378/0.9193 ≈ 0.4762.\n\nH = arccos(0.4762) ≈ 61.57° = 61.57/15 ≈ 4.10 giờ.\n\nVì công thức đối xứng quanh H=0, mục tiêu có a≥30° khi H nằm trong khoảng [−4.10h, +4.10h] quanh thời điểm qua kinh tuyến — tức CỬA SỔ QUAN SÁT dài khoảng 2×4.10 ≈ 8.2 giờ mỗi đêm (nếu đêm đủ dài và mục tiêu không bị che bởi Mặt Trời). Vì H = LST − RA, đây cũng chính là khoảng giờ sao địa phương (LST) từ RA−4.10h tới RA+4.10h mà mục tiêu đạt yêu cầu airmass.",
+      src: "Bài toán 'observability window' thực tế trong lập kế hoạch quan sát, dùng công thức slide 37/70 Part 2.",
+    },
+  ],
+};

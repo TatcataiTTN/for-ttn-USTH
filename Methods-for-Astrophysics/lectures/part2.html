@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecture Walkthrough · Part 2 — Methods for Astrophysics</title>
+<link rel="stylesheet" href="../_shared/common.css">
+<link rel="stylesheet" href="../_shared/lectures.css">
+</head>
+<body class="lang-both">
+<div class="topbar">
+  <a class="brand" href="../index.html">🔭 Astro‑PTA</a>
+  <span class="crumbs"><a href="../index.html">Trang chủ</a> / <a href="index.html">Lectures</a> / Part 2</span>
+</div>
+<div class="wrap">
+  <h1><span class="l-en">Lecture Walkthrough — Part 2: Detectors & Atmosphere</span>
+      <span class="l-vi">Giảng bài theo slide gốc — Part 2: Đầu dò & Khí quyển</span></h1>
+  <p class="lead">
+    <span class="l-en">All 83 slides of <code>ptanh_part2_detectors_atmosphere.pdf</code>, in order: CCDs
+    (slides 2-30) and the atmosphere's three roles as a lens, a turbulent medium, and a gas cloud (slides
+    31-83), each with the original slide image and an English + Vietnamese narration.</span>
+    <span class="l-vi">Toàn bộ 83 slide của <code>ptanh_part2_detectors_atmosphere.pdf</code>, theo thứ
+    tự: CCD (slide 2-30) và ba vai trò của khí quyển — thấu kính, môi trường nhiễu loạn, đám mây khí
+    (slide 31-83), mỗi slide kèm ảnh gốc và lời giảng song ngữ Anh-Việt.</span>
+  </p>
+
+  <div class="lang-switch">
+    <button data-lang="en">EN</button>
+    <button data-lang="both" class="active">EN+VI</button>
+    <button data-lang="vi">VI</button>
+    <button id="toggle-all-sol" type="button">Mở/đóng mọi lời giải · Toggle all solutions</button>
+  </div>
+
+  <div class="level-filter">
+    <span class="lf-label">Hiện theo mức:</span>
+    <button data-level="all" class="active">Tất cả</button>
+    <button data-level="core-plus">★★ trở lên (ẩn Bổ trợ)</button>
+    <button data-level="core-only">★★★ (chỉ Cốt lõi)</button>
+    <span class="lf-count"></span>
+  </div>
+
+  <div class="pending-note">
+    ⚠️ <b>Phạm vi:</b> Cùng mức thu hẹp phạm vi như Lecture Walkthrough Part 1 (không có hạ tầng chấm
+    sympy <code>chk</code> hay bản in PDF). 10 bài tập bên dưới được giải tay, đối chiếu với
+    <code>data/verify/verify_part2_and_classic_formulas.py</code>. Hai chỗ KHÔNG khớp nội bộ của chính
+    tài liệu gốc (công thức r0 ở slide 53; tỉ lệ "5.9×" ở slide 55) được giữ nguyên văn và gắn cờ ngay
+    tại slide đó, không tự ý sửa.
+  </div>
+
+  <nav class="toc card">
+    <b>Slide 1–83</b> — bấm số để nhảy nhanh / click a number to jump:
+    <div class="jumpgrid">
+      <a href="#s1">1</a> <a href="#s2">2</a> <a href="#s3">3</a> <a href="#s4">4</a> <a href="#s5">5</a> <a href="#s6">6</a> <a href="#s7">7</a> <a href="#s8">8</a> <a href="#s9">9</a> <a href="#s10">10</a> <a href="#s11">11</a> <a href="#s12">12</a> <a href="#s13">13</a> <a href="#s14">14</a> <a href="#s15">15</a> <a href="#s16">16</a> <a href="#s17">17</a> <a href="#s18">18</a> <a href="#s19">19</a> <a href="#s20">20</a> <a href="#s21">21</a> <a href="#s22">22</a> <a href="#s23">23</a> <a href="#s24">24</a> <a href="#s25">25</a> <a href="#s26">26</a> <a href="#s27">27</a> <a href="#s28">28</a> <a href="#s29">29</a> <a href="#s30">30</a> <a href="#s31">31</a> <a href="#s32">32</a> <a href="#s33">33</a> <a href="#s34">34</a> <a href="#s35">35</a> <a href="#s36">36</a> <a href="#s37">37</a> <a href="#s38">38</a> <a href="#s39">39</a> <a href="#s40">40</a> <a href="#s41">41</a> <a href="#s42">42</a> <a href="#s43">43</a> <a href="#s44">44</a> <a href="#s45">45</a> <a href="#s46">46</a> <a href="#s47">47</a> <a href="#s48">48</a> <a href="#s49">49</a> <a href="#s50">50</a> <a href="#s51">51</a> <a href="#s52">52</a> <a href="#s53">53</a> <a href="#s54">54</a> <a href="#s55">55</a> <a href="#s56">56</a> <a href="#s57">57</a> <a href="#s58">58</a> <a href="#s59">59</a> <a href="#s60">60</a> <a href="#s61">61</a> <a href="#s62">62</a> <a href="#s63">63</a> <a href="#s64">64</a> <a href="#s65">65</a> <a href="#s66">66</a> <a href="#s67">67</a> <a href="#s68">68</a> <a href="#s69">69</a> <a href="#s70">70</a> <a href="#s71">71</a> <a href="#s72">72</a> <a href="#s73">73</a> <a href="#s74">74</a> <a href="#s75">75</a> <a href="#s76">76</a> <a href="#s77">77</a> <a href="#s78">78</a> <a href="#s79">79</a> <a href="#s80">80</a> <a href="#s81">81</a> <a href="#s82">82</a> <a href="#s83">83</a>
+    </div>
+  </nav>
+
+  <h2>Slides</h2>
+  
+    <article class="slide-card lvl-context" id="s1">
+      <div class="slide-card-head">
+        <span class="slide-num">#1</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="1" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-01.webp" alt="Slide 1" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Title</span><span class="l-vi">Trang bìa</span></h3>
+          <p class="l-en">Methods for Astrophysics — Part 2: Detectors, taught by Pham Tuan Anh, Department of Astrophysics, VNSC/VAST.</p>
+          <p class="l-vi">Methods for Astrophysics — Part 2: Đầu dò (Detectors), giảng viên Phạm Tuấn Anh, Khoa Vật lý Thiên văn, VNSC/VAST.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the same lecturer and institution as Part 1 — Part 2 is a direct continuation, not a separate course, picking up right where Part 1's syllabus slide (slide 3) left off: Detectors, then a much deeper pass on Atmosphere.</span><span class="l-vi">Đây là cùng giảng viên và đơn vị như Part 1 — Part 2 là phần tiếp nối trực tiếp, không phải một môn riêng, bắt đầu đúng chỗ đề cương của Part 1 (slide 3) dừng lại: Đầu dò, rồi tới một lượt đào sâu hơn nhiều về Khí quyển.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s2">
+      <div class="slide-card-head">
+        <span class="slide-num">#2</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="2" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-02.webp" alt="Slide 2" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Detectors (section title)</span><span class="l-vi">Đầu dò (tiêu đề phần)</span></h3>
+          <p class="l-en">Section divider opening the Detectors part of the course.</p>
+          <p class="l-vi">Slide chia phần, mở đầu phần Đầu dò (Detectors) của môn học.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This section (slides 2-30, 29 slides) answers the question slide 56 of Part 1 left open — 'a telescope needs instruments to be useful' — by explaining exactly what the most common such instrument, the CCD, actually is.</span><span class="l-vi">Phần này (slide 2-30, 29 slide) trả lời câu hỏi còn bỏ ngỏ ở slide 56 Part 1 — 'kính thiên văn cần thiết bị mới hữu ích' — bằng cách giải thích chính xác thiết bị phổ biến nhất đó, CCD, thực chất là gì.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s3">
+      <div class="slide-card-head">
+        <span class="slide-num">#3</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="3" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-03.webp" alt="Slide 3" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Credits</span><span class="l-vi">Nguồn tham khảo bài giảng</span></h3>
+          <p class="l-en">Same credit list as Part 1: lecture notes by Neustroev, Eswar Reddy, Sheinis, Masci, Eon-Chang Sung, plus the two textbooks (Kitchin, Bradt).</p>
+          <p class="l-vi">Cùng danh sách nguồn như Part 1: lecture note của Neustroev, Eswar Reddy, Sheinis, Masci, Eon-Chang Sung, cùng hai giáo trình (Kitchin, Bradt).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Repeating the same five-source credit list here (identical to Part 1 slide 4) confirms this is one continuous compiled deck, not independently-authored material — useful context for the honestly-flagged inconsistencies later (slide 53's r0 formula, slide 55's '5.9x' claim).</span><span class="l-vi">Lặp lại đúng danh sách 5 nguồn này (giống hệt slide 4 Part 1) xác nhận đây là một deck tổng hợp liên tục, không phải tài liệu biên soạn độc lập — bối cảnh hữu ích cho những chỗ không khớp được gắn cờ trung thực sau này (công thức r0 ở slide 53, khẳng định '5.9×' ở slide 55).</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s4">
+      <div class="slide-card-head">
+        <span class="slide-num">#4</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="4" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-04.webp" alt="Slide 4" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Detectors</span><span class="l-vi">Đầu dò</span></h3>
+          <p class="l-en">CCDs remain physically small compared to photographic plates, but they took over rapidly anyway — the solution was to tile many CCDs together into a mosaic.</p>
+          <p class="l-vi">CCD vẫn có kích thước vật lý nhỏ hơn tấm ảnh (photographic plate), nhưng vẫn nhanh chóng thay thế tấm ảnh — giải pháp cho kích thước nhỏ là ghép nhiều CCD lại thành mosaic.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This one sentence previews slide 8's 'Drawbacks' list: small physical size is the FIRST weakness of CCDs, and mosaicking (CFHT Megacam, KMTNet) is the direct engineering answer.</span><span class="l-vi">Câu này báo trước danh sách 'Hạn chế' ở slide 8: kích thước vật lý nhỏ là nhược điểm ĐẦU TIÊN của CCD, và ghép mosaic (CFHT Megacam, KMTNet) chính là câu trả lời kỹ thuật trực tiếp.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s5">
+      <div class="slide-card-head">
+        <span class="slide-num">#5</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="5" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-05.webp" alt="Slide 5" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Properties of a Detector</span><span class="l-vi">Các thuộc tính của một đầu dò</span></h3>
+          <p class="l-en">Quantum efficiency (fraction of photons detected, wavelength- and spatially-dependent); dynamic range (difference between lowest and highest measurable flux); linearity (detection rate should scale linearly with photon flux); noise (low noise on the signal and low background noise); stability (repeatable measurements and calibration); spatial dynamic range (combination of pixel size and detector area).</p>
+          <p class="l-vi">Hiệu suất lượng tử (tỉ lệ photon được ghi nhận, phụ thuộc bước sóng và vị trí không gian); dynamic range (chênh lệch giữa thông lượng thấp nhất và cao nhất đo được); tính tuyến tính (tốc độ ghi nhận phải tỉ lệ tuyến tính với thông lượng photon); nhiễu (nhiễu thấp trên tín hiệu và nhiễu nền thấp); độ ổn định (đo lặp lại và hiệu chuẩn được); spatial dynamic range (kết hợp kích thước pixel và diện tích đầu dò).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This checklist is the yardstick the rest of the module measures CCDs against — every later slide (QE 80-90%, linear response, readout noise in e-, full-well/saturation) is answering one line here.</span><span class="l-vi">Danh sách này chính là thước đo mà cả module còn lại dùng để đánh giá CCD — mọi slide sau (QE 80-90%, đáp ứng tuyến tính, readout noise tính bằng e-, full-well/bão hoà) đều đang trả lời đúng một dòng ở đây.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s6">
+      <div class="slide-card-head">
+        <span class="slide-num">#6</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="6" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-06.webp" alt="Slide 6" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">The Perfect Detector</span><span class="l-vi">Đầu dò hoàn hảo</span></h3>
+          <p class="l-en">A perfect detector would count every photon it receives, note each photon's position and energy, have uniform wavelength and spatial response, a linear response, no noise, and a high dynamic range. Does such a thing exist? The human eye? A photographic plate? The answer the slide gives: the Charge Coupled Device (CCD).</p>
+          <p class="l-vi">Một đầu dò hoàn hảo sẽ đếm được mọi photon nhận được, ghi lại vị trí và năng lượng của từng photon, có đáp ứng đồng đều theo bước sóng và không gian, đáp ứng tuyến tính, không nhiễu, và dynamic range cao. Có thứ gì như vậy tồn tại không? Mắt người? Tấm ảnh? Câu trả lời slide đưa ra: Charge Coupled Device (CCD).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This rhetorical question-and-answer format sets up the whole Detectors section as 'how close does the CCD get to this ideal, and where does it fall short' — slide 7 answers 'how close' and slide 8 answers 'where it falls short'.</span><span class="l-vi">Hình thức hỏi-đáp này đặt ra khung cho cả phần Đầu dò: 'CCD gần với lý tưởng này tới đâu, và thiếu sót ở đâu' — slide 7 trả lời 'gần tới đâu' và slide 8 trả lời 'thiếu sót ở đâu'.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s7">
+      <div class="slide-card-head">
+        <span class="slide-num">#7</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="7" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-07.webp" alt="Slide 7" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Why Do We Like CCDs?</span><span class="l-vi">Vì sao CCD được ưa chuộng?</span></h3>
+          <p class="l-en">CCDs are very efficient at detecting photons: 80-90% efficiency compared to typically under 5% for photographic plates, giving a leap in telescope sensitivity. They also have relatively low instrumental-background noise, a wide wavelength response (photographic plates are blue-sensitive only), and a linear response (1 count per photon) that improves flux calibration. By the late 1980s, CCDs had replaced photographic plates for all but very large field imaging.</p>
+          <p class="l-vi">CCD rất hiệu quả trong việc thu photon: hiệu suất 80-90% so với thường dưới 5% của tấm ảnh, tạo ra bước nhảy vọt về độ nhạy kính thiên văn. CCD còn có nhiễu nền thiết bị tương đối thấp, đáp ứng bước sóng rộng (tấm ảnh chỉ nhạy vùng xanh lam), và đáp ứng tuyến tính (1 count/photon) giúp hiệu chuẩn thông lượng tốt hơn. Tới cuối thập niên 1980, CCD đã thay thế tấm ảnh cho mọi mục đích trừ ảnh trường rất rộng.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the 'how close to perfect' answer promised by slide 6: 80-90% QE and linear response are both direct checks against the perfect-detector wishlist (slide 5) — but note this slide only lists advantages, the honest trade-offs come right after on slide 8.</span><span class="l-vi">Đây là câu trả lời 'gần lý tưởng tới đâu' mà slide 6 đã hứa: QE 80-90% và đáp ứng tuyến tính đều là những điểm đối chiếu trực tiếp với danh sách mong muốn của đầu dò hoàn hảo (slide 5) — nhưng lưu ý slide này chỉ liệt kê ưu điểm, các đánh đổi trung thực xuất hiện ngay sau ở slide 8.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s8">
+      <div class="slide-card-head">
+        <span class="slide-num">#8</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="8" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-08.webp" alt="Slide 8" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Some Drawbacks to CCDs</span><span class="l-vi">Một số hạn chế của CCD</span></h3>
+          <p class="l-en">Small size, solved by mosaicking (e.g. CFHT Megacam: 36 chips of 2k x 4k). Sensitive to things you don't want, like cosmic rays and X-rays. Bright sources can saturate pixels, causing bleeding along columns. Non-uniform response from small manufacturing variations. And they need cryogenic cooling to avoid dark current. Example mosaic shown: KMTNet, four 9k x 9k chips.</p>
+          <p class="l-vi">Kích thước nhỏ, giải quyết bằng ghép mosaic (vd CFHT Megacam: 36 chip 2k×4k). Nhạy với những thứ không mong muốn như tia vũ trụ, tia X. Nguồn sáng mạnh có thể làm bão hoà pixel, gây hiện tượng bleeding dọc cột. Đáp ứng không đồng đều do sai khác nhỏ trong chế tạo. Và cần làm lạnh sâu (cryogenic) để tránh dòng tối. Ví dụ mosaic minh hoạ: KMTNet, bốn chip 9k×9k.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the honest 'where it falls short' half of the slide-6 question — pair each item here with its later fix: small size -&gt; mosaics (already answered), cosmic-ray sensitivity -&gt; a reason for cosmic-ray rejection in data reduction, saturation -&gt; the full-well concept of slide 17, cooling -&gt; the dark current discussed on slide 27.</span><span class="l-vi">Đây là nửa 'thiếu sót ở đâu' trung thực của câu hỏi đặt ra ở slide 6 — ghép từng mục ở đây với cách khắc phục sau này: kích thước nhỏ → mosaic (đã trả lời), nhạy tia vũ trụ → lý do cần loại bỏ tia vũ trụ khi xử lý dữ liệu, bão hoà → khái niệm full-well ở slide 17, làm lạnh → dòng tối bàn ở slide 27.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s9">
+      <div class="slide-card-head">
+        <span class="slide-num">#9</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="9" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-09.webp" alt="Slide 9" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">CCD linearity plot</span><span class="l-vi">Đồ thị tuyến tính của CCD</span></h3>
+          <p class="l-en">A real measured plot: signal (ADU) vs exposure time (ms). The response is linear over most of the range, becomes non-linear near the full-well depth, and finally saturates completely (flat line) once every pixel well is full.</p>
+          <p class="l-vi">Một đồ thị đo thật: tín hiệu (ADU) theo thời gian phơi sáng (ms). Đáp ứng tuyến tính trên phần lớn dải, trở nên phi tuyến gần độ sâu giếng đầy (full-well), và cuối cùng bão hoà hoàn toàn (đường phẳng) khi mọi giếng pixel đã đầy.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the real-data proof of the 'linearity' property demanded on slide 5 — and a direct preview of 'full well capacity/saturation' defined formally on slide 17.</span><span class="l-vi">Đây là bằng chứng bằng dữ liệu thật cho thuộc tính 'tính tuyến tính' đòi hỏi ở slide 5 — và báo trước trực tiếp khái niệm 'giếng đầy/bão hoà' được định nghĩa chính thức ở slide 17.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s10">
+      <div class="slide-card-head">
+        <span class="slide-num">#10</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="10" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-10.webp" alt="Slide 10" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">History of CCD Camera</span><span class="l-vi">Lược sử camera CCD</span></h3>
+          <p class="l-en">1969: invented as memory at Bell Labs by Willard Boyle and George E. Smith. 1973: NASA JPL uses CCD as an imaging device. 1974: Fairchild 100x100 CCD, the first astronomical observation. 1979: NASA's Traveling CCD Camera System used for observations. CCDs are now the most common detector type over a wide wavelength range, from the near-IR to X-rays.</p>
+          <p class="l-vi">1969: phát minh làm bộ nhớ tại Bell Labs bởi Willard Boyle và George E. Smith. 1973: NASA JPL dùng CCD làm thiết bị tạo ảnh. 1974: Fairchild 100×100 CCD, quan sát thiên văn đầu tiên. 1979: Hệ thống camera CCD di động của NASA được đưa vào quan sát. Ngày nay CCD là loại đầu dò phổ biến nhất trên dải bước sóng rộng, từ cận hồng ngoại tới tia X.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Only 5 years separate invention as a memory chip (1969) from its first astronomical photon (1974) — a reminder that the CCD was an electronics invention repurposed for astronomy, not built for it from day one, similar to how slide 44 of Part 1 noted the telescope itself was invented for other purposes first.</span><span class="l-vi">Chỉ cách nhau 5 năm giữa lúc phát minh làm chip nhớ (1969) và lần đầu ghi nhận photon thiên văn (1974) — một lời nhắc rằng CCD là một phát minh điện tử được tận dụng lại cho thiên văn, không phải được chế tạo riêng cho mục đích đó ngay từ đầu, tương tự cách slide 44 Part 1 từng nêu bản thân kính thiên văn cũng được phát minh cho mục đích khác trước.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s11">
+      <div class="slide-card-head">
+        <span class="slide-num">#11</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="11" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-11.webp" alt="Slide 11" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Basics of How They Work (I)</span><span class="l-vi">Nguyên lý hoạt động (I)</span></h3>
+          <p class="l-en">CCDs are made of semiconducting silicon and use the photoelectric effect to detect photons. When a photon is absorbed, a valence electron is bumped up to the conduction band. Wavelength sensitivity depends on the band gap: the energy separation between the valence band (full, unexcited) and the conduction band (mostly unoccupied; excitation there allows current to flow).</p>
+          <p class="l-vi">CCD làm từ silicon bán dẫn, dùng hiệu ứng quang điện để phát hiện photon. Khi một photon bị hấp thụ, một electron hoá trị được kích lên vùng dẫn. Độ nhạy theo bước sóng phụ thuộc band gap: hiệu năng lượng giữa vùng hoá trị (đầy, chưa kích thích) và vùng dẫn (chủ yếu trống; kích thích vào đó cho phép dòng điện chạy).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the physics foundation for the numeric band-gap formula on the very next slide (12) — read this slide as 'why' and slide 12 as 'how much', the same two-step pattern used throughout this deck.</span><span class="l-vi">Đây là nền tảng vật lý cho công thức band gap bằng số ở slide ngay sau (12) — đọc slide này như 'tại sao' và slide 12 như 'bao nhiêu', đúng khuôn mẫu hai bước lặp lại xuyên suốt bài giảng này.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s12">
+      <div class="slide-card-head">
+        <span class="slide-num">#12</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="12" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-12.webp" alt="Slide 12" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Basics of How They Work (II)</span><span class="l-vi">Nguyên lý hoạt động (II)</span></h3>
+          <p class="l-en">There is a maximum wavelength / minimum energy corresponding to the band gap: lambda_max = 1.24 um / Eg (eV). For silicon, Eg = 1.11 eV, giving lambda_max = 1.12 um (some electrons are more tightly bound). Infrared detectors use materials with smaller band gaps; X-ray detection instead uses photoelectric absorption and Compton scattering.</p>
+          <p class="l-vi">Có một bước sóng tối đa / năng lượng tối thiểu ứng với band gap: λ_max = 1.24 μm / E_g (eV). Với silicon, E_g = 1.11 eV, cho λ_max = 1.12 μm (một số electron bị giữ chặt hơn). Đầu dò hồng ngoại dùng vật liệu có band gap nhỏ hơn; đầu dò tia X lại dùng cơ chế hấp thụ quang điện và tán xạ Compton.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This formula is implemented as a live calculator in Module 03 of this site, verified against the slide's own worked number: 1.24/1.11 = 1.117 um, which the slide rounds to 1.12 um.</span><span class="l-vi">Công thức này đã được dựng thành máy tính tương tác ở Module 03 của site, kiểm chứng khớp với số liệu ngay trên slide: 1.24/1.11 = 1.117 μm, slide làm tròn thành 1.12 μm.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s13">
+      <div class="slide-card-head">
+        <span class="slide-num">#13</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="13" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-13.webp" alt="Slide 13" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Basics of How They Work (III)</span><span class="l-vi">Nguyên lý hoạt động (III)</span></h3>
+          <p class="l-en">CCDs are embedded with a system of electrodes called gates, allowing applied voltages to be placed on each pixel. This creates localized potential wells where electrons are trapped after being liberated by an incoming photon.</p>
+          <p class="l-vi">CCD được nhúng một hệ thống điện cực gọi là gate, cho phép đặt điện áp lên từng pixel. Điều này tạo ra các giếng thế cục bộ nơi electron bị giữ lại sau khi được giải phóng bởi một photon tới.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">The word 'gates' introduced here reappears as the central character in the readout story (slides 18-22): the SAME gate structure that traps electrons during exposure is also what moves them across the chip afterward, just with different voltage sequences applied.</span><span class="l-vi">Từ 'gate' giới thiệu ở đây xuất hiện lại như nhân vật trung tâm của câu chuyện đọc tín hiệu (slide 18-22): CHÍNH cấu trúc gate giữ electron trong lúc phơi sáng cũng là thứ di chuyển chúng qua chip sau đó, chỉ khác chuỗi điện áp áp vào.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s14">
+      <div class="slide-card-head">
+        <span class="slide-num">#14</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="14" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-14.webp" alt="Slide 14" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">CCD Designs</span><span class="l-vi">Các kiểu thiết kế CCD</span></h3>
+          <p class="l-en">There are various CCD types with trade-offs for astronomy. Front-illuminated: light hits the gate structure first, then gets absorbed by silicon — lower efficiency, a flatter imaging surface, but sensitive to cosmic rays. Back-illuminated: light hits the (thinned) silicon layer first — higher efficiency and improved blue response, but non-uniform thinning, fragile, a shallower pixel well depth, and increased cost.</p>
+          <p class="l-vi">Có nhiều kiểu CCD khác nhau với các đánh đổi cho thiên văn. Front-illuminated: ánh sáng chạm cấu trúc gate trước rồi mới bị silicon hấp thụ — hiệu suất thấp hơn, bề mặt ảnh phẳng hơn, nhưng nhạy tia vũ trụ. Back-illuminated: ánh sáng chạm lớp silicon (đã mài mỏng) trước — hiệu suất cao hơn, đáp ứng xanh lam tốt hơn, nhưng mài mỏng không đều, dễ vỡ, giếng pixel nông hơn, và chi phí cao hơn.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is a genuine engineering trade-off, not a simple 'back-illuminated is strictly better' story — the very next slide explains WHY each design has the efficiency it does, in terms of where the photon actually gets absorbed relative to the gate structure.</span><span class="l-vi">Đây là một đánh đổi kỹ thuật thật sự, không phải câu chuyện đơn giản 'chiếu sau luôn tốt hơn' — slide ngay sau giải thích VÌ SAO mỗi thiết kế có hiệu suất như vậy, theo vị trí photon thực sự bị hấp thụ so với cấu trúc gate.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s15">
+      <div class="slide-card-head">
+        <span class="slide-num">#15</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="15" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-15.webp" alt="Slide 15" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Front (thick) and Back (thin) Illuminated CCDs</span><span class="l-vi">CCD chiếu trước (dày) và chiếu sau (mỏng)</span></h3>
+          <p class="l-en">A CCD is a layer of nearly pure silicon, covered on one side (front) by electronic gates controlling photoelectron movement. In front-illuminated chips, photons pass through the gate structures before being absorbed, lowering quantum efficiency, particularly in the blue. In back-illuminated chips, photons avoid the gates (raising QE), but the chip must be thinned so absorption happens close to the gates.</p>
+          <p class="l-vi">Một CCD là một lớp silicon gần tinh khiết, một mặt (trước) phủ các gate điện tử điều khiển chuyển động photoelectron. Ở chip chiếu trước, photon đi qua cấu trúc gate trước khi bị hấp thụ, làm giảm hiệu suất lượng tử, đặc biệt ở vùng xanh lam. Ở chip chiếu sau, photon tránh được gate (tăng QE), nhưng chip phải được mài mỏng để hấp thụ xảy ra gần gate.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This diagram makes slide 14's trade-off table concrete: you can literally see why front-illuminated loses blue photons (they must punch through the gate layer first) and why back-illuminated must be so thin (absorption has to happen before the photoelectron diffuses too far from the gates that collect it).</span><span class="l-vi">Sơ đồ này biến bảng đánh đổi ở slide 14 thành cụ thể: có thể thấy rõ vì sao chip chiếu trước mất photon xanh lam (chúng phải xuyên qua lớp gate trước), và vì sao chip chiếu sau phải mỏng đến vậy (hấp thụ phải xảy ra trước khi photoelectron khuếch tán quá xa khỏi gate thu nó).</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s16">
+      <div class="slide-card-head">
+        <span class="slide-num">#16</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="16" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-16.webp" alt="Slide 16" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">CCD pixels (I)</span><span class="l-vi">Pixel CCD (I)</span></h3>
+          <p class="l-en">Each pixel consists of gates with voltages applied to keep electrons in place during the exposure.</p>
+          <p class="l-vi">Mỗi pixel gồm các gate được đặt điện áp để giữ electron tại chỗ trong suốt thời gian phơi sáng.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">A one-sentence recap bridging the physics just covered (slides 11-15: how photons become trapped electrons) to the next topic (slide 17: what happens when a pixel's electron-trapping capacity is exceeded).</span><span class="l-vi">Một câu tóm tắt nối vật lý vừa học (slide 11-15: photon trở thành electron bị giữ như thế nào) sang chủ đề tiếp theo (slide 17: điều gì xảy ra khi khả năng giữ electron của một pixel bị vượt quá).</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s17">
+      <div class="slide-card-head">
+        <span class="slide-num">#17</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="17" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-17.webp" alt="Slide 17" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">CCD pixels (II)</span><span class="l-vi">Pixel CCD (II)</span></h3>
+          <p class="l-en">A pixel can hold a maximum accumulated charge (full well capacity, or saturation). If this is exceeded, charge bleeds out into adjacent pixels.</p>
+          <p class="l-vi">Một pixel chỉ chứa được một lượng điện tích tích luỹ tối đa (full well capacity, hay bão hoà). Vượt ngưỡng này, điện tích sẽ tràn (bleed) sang pixel lân cận.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is exactly the 'saturates' arrow on slide 9's real linearity plot — the physical pixel-well limit behind that flattened curve.</span><span class="l-vi">Đây chính là mũi tên 'saturates' trên đồ thị tuyến tính thật ở slide 9 — giới hạn giếng pixel vật lý đứng sau đường cong bị san phẳng đó.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s18">
+      <div class="slide-card-head">
+        <span class="slide-num">#18</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="18" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-18.webp" alt="Slide 18" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">CCD Operations: the bucket analogy</span><span class="l-vi">Vận hành CCD: ví von xô nước</span></h3>
+          <p class="l-en">A classic analogy for CCD readout (Figure 5, 'Bucket Brigade CCD Analogy'): photon-induced charge integrates like raindrops filling a parallel array of buckets; a parallel register shift moves one row of buckets onto a serial bucket array; then a serial register shift empties that row, bucket by bucket, into a calibrated measuring container (the ADC) via a conveyor belt.</p>
+          <p class="l-vi">Một ví von kinh điển cho việc đọc CCD (Hình 5, 'Bucket Brigade CCD Analogy'): điện tích do photon sinh ra tích luỹ như mưa rơi đầy một mảng xô song song; một bước 'parallel register shift' dịch một hàng xô sang mảng xô nối tiếp (serial); rồi một bước 'serial register shift' đổ lần lượt từng xô của hàng đó vào bình đo đã hiệu chuẩn (chính là ADC) qua một băng chuyền.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Keep this picture in mind for slides 19-22: 'parallel register shift' = transferring rows across the chip, 'serial register shift to output' = clocking one row out pixel by pixel — the two steps named explicitly on the next slides.</span><span class="l-vi">Giữ hình ảnh này trong đầu cho slide 19-22: 'parallel register shift' = chuyển các hàng ngang qua chip, 'serial register shift to output' = xuất từng pixel một của một hàng — đúng hai bước được gọi tên tường minh ở các slide tiếp theo.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s19">
+      <div class="slide-card-head">
+        <span class="slide-num">#19</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="19" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-19.webp" alt="Slide 19" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Basics of How They Work (IV): readout</span><span class="l-vi">Nguyên lý hoạt động (IV): đọc tín hiệu ra</span></h3>
+          <p class="l-en">CCDs are read out through charge transfer: rows are transferred across the chip, and then a single row is clocked out pixel by pixel.</p>
+          <p class="l-vi">CCD được đọc ra bằng cách chuyển điện tích: các hàng được chuyển qua chip, sau đó một hàng được xuất ra từng pixel một.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This restates slide 18's bucket-brigade analogy in plain engineering language: 'rows transferred across the chip' = the parallel register shift, 'a single row clocked out pixel by pixel' = the serial register shift — now you can match the analogy's two steps to their real technical names.</span><span class="l-vi">Slide này diễn đạt lại ví von bucket-brigade ở slide 18 bằng ngôn ngữ kỹ thuật trần trụi: 'các hàng được chuyển qua chip' = bước parallel register shift, 'một hàng được xuất ra từng pixel một' = bước serial register shift — giờ có thể khớp hai bước của ví von với đúng tên kỹ thuật thật.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s20">
+      <div class="slide-card-head">
+        <span class="slide-num">#20</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="20" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-20.webp" alt="Slide 20" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">CCD pixels and charge motion (clocking)</span><span class="l-vi">Pixel CCD và chuyển động điện tích (clocking)</span></h3>
+          <p class="l-en">Charge transfer efficiency (CTE): the fraction of electrons successfully transferred at each clocking step.</p>
+          <p class="l-vi">Hiệu suất chuyển điện tích (CTE): tỉ lệ electron được chuyển thành công ở mỗi bước clock.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">CTE matters because a CCD readout involves THOUSANDS of individual transfer steps (one per row, then one per pixel in a row) — even a CTE of 99.999% per step compounds into measurable signal loss by the time charge from a far corner pixel reaches the output amplifier, which is why this gets its own entry in slide 24's concept checklist.</span><span class="l-vi">CTE quan trọng vì việc đọc một CCD gồm HÀNG NGHÌN bước chuyển riêng lẻ (mỗi hàng một bước, rồi mỗi pixel trong hàng một bước) — ngay cả CTE 99.999% mỗi bước cũng cộng dồn thành mất tín hiệu đo được khi điện tích từ một pixel ở góc xa tới được bộ khuếch đại đầu ra, đây là lý do nó có mục riêng trong danh sách khái niệm ở slide 24.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s21">
+      <div class="slide-card-head">
+        <span class="slide-num">#21</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="21" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-21.webp" alt="Slide 21" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Basics of How They Work (V): three-phase clocking</span><span class="l-vi">Nguyên lý hoạt động (V): clock ba pha</span></h3>
+          <p class="l-en">Example of charge transfer in a three-phase CCD: the voltages on three gates are changed in sequence to migrate the charge (figure from Howell, Handbook of CCD Astronomy).</p>
+          <p class="l-vi">Ví dụ chuyển điện tích trong một CCD ba pha: điện áp trên ba gate được thay đổi tuần tự để di chuyển điện tích (hình từ Howell, Handbook of CCD Astronomy).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the literal mechanical picture behind the abstract word 'clocking' used on slide 20 — three gates per pixel, voltages cycled in sequence, is the specific implementation that gives a real-world CTE value rather than a perfect 100%.</span><span class="l-vi">Đây là hình ảnh cơ chế cụ thể đứng sau từ 'clocking' trừu tượng dùng ở slide 20 — ba gate mỗi pixel, điện áp đổi tuần tự, chính là cách triển khai cụ thể khiến CTE thực tế không đạt 100% hoàn hảo.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s22">
+      <div class="slide-card-head">
+        <span class="slide-num">#22</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="22" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-22.webp" alt="Slide 22" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Basics of How They Work (VI): end of exposure</span><span class="l-vi">Nguyên lý hoạt động (VI): cuối lần phơi sáng</span></h3>
+          <p class="l-en">At the end of the exposure, the electrons collected in each pixel are read out: shifted across the CCD, amplified, and converted to a digital number (DN or ADU) with an analog-to-digital converter.</p>
+          <p class="l-vi">Cuối lần phơi sáng, các electron tích luỹ trong mỗi pixel được đọc ra: dịch chuyển qua CCD, khuếch đại, và chuyển thành một số (DN hay ADU) bằng bộ chuyển đổi tương tự-số.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the handoff slide from 'moving charge around' (slides 18-21) to 'turning that charge into a number' — amplifier, pedestal, ADC and gain, all spelled out in full on the very next slide (23).</span><span class="l-vi">Đây là slide chuyển giao từ 'di chuyển điện tích' (slide 18-21) sang 'biến điện tích đó thành một con số' — bộ khuếch đại, pedestal, ADC và gain, đều được trình bày đầy đủ ngay ở slide tiếp theo (23).</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s23">
+      <div class="slide-card-head">
+        <span class="slide-num">#23</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="23" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-23.webp" alt="Slide 23" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">CCD Readout Electronics</span><span class="l-vi">Điện tử đọc tín hiệu CCD</span></h3>
+          <p class="l-en">Amplifier(s): convert the read-out charge to a voltage, and add a bias/pedestal value to avoid negative numbers (not wasting a digital bit on the sign; improves dynamic range). Analog-to-Digital Converter(s) (ADC): turn the output voltage into counts (ADU), characterized by a gain measured in e-/ADU. Readout noise: spurious electrons the CCD electronics insert into the stream; the analog-to-digital conversion is not perfectly repeatable; faster readout usually produces higher readout noise; characterized as a number of electrons (e-).</p>
+          <p class="l-vi">Bộ khuếch đại: chuyển điện tích đọc ra thành điện áp, và cộng thêm một giá trị nền (bias/pedestal) để tránh số âm (không lãng phí 1 bit cho dấu; cải thiện dynamic range). Bộ chuyển đổi tương tự-số (ADC): chuyển điện áp thành count (ADU), đặc trưng bởi gain đo bằng e-/ADU. Readout noise: electron giả do chính mạch điện tử CCD sinh ra; chuyển đổi tương tự-số không lặp lại hoàn hảo; đọc nhanh hơn thường sinh readout noise cao hơn; đặc trưng bằng số electron (e-).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">The gain (e-/ADU) defined here is exactly what lets you convert the Schmidt CCD's quoted '3.6 e- / 1.4 ADU' readout noise (slide 26) into a single number — try it as Exercise 2 below.</span><span class="l-vi">Gain (e-/ADU) định nghĩa ở đây chính là thứ cho phép quy đổi con số readout noise '3.6 e- / 1.4 ADU' của Schmidt CCD (slide 26) thành một con số duy nhất — thử làm Bài tập 2 bên dưới.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s24">
+      <div class="slide-card-head">
+        <span class="slide-num">#24</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="24" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-24.webp" alt="Slide 24" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Some CCD Properties and Concepts</span><span class="l-vi">Một số khái niệm CCD cốt lõi</span></h3>
+          <p class="l-en">A summary list: Quantum Efficiency, Charge Diffusion, Charge Transfer Efficiency (CTE), Readout noise, Dark current (Dark noise), Gain.</p>
+          <p class="l-vi">Danh sách tóm tắt: Hiệu suất lượng tử, Khuếch tán điện tích (Charge Diffusion), Hiệu suất chuyển điện tích (CTE), Readout noise, Dòng tối (Dark current), Gain.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the vocabulary checklist for the whole Detectors section — every term here was defined on an earlier slide (5, 20, 23) except 'charge diffusion', introduced here for the first time as electrons spreading sideways before being trapped in a potential well.</span><span class="l-vi">Đây là danh sách từ vựng cho cả phần Đầu dò — mọi thuật ngữ đã được định nghĩa ở slide trước (5, 20, 23), trừ 'charge diffusion' (khuếch tán điện tích), lần đầu xuất hiện ở đây: electron lan toả ngang trước khi bị giữ trong giếng thế.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s25">
+      <div class="slide-card-head">
+        <span class="slide-num">#25</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="25" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-25.webp" alt="Slide 25" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Data Reduction</span><span class="l-vi">Xử lý dữ liệu</span></h3>
+          <p class="l-en">CCD values (ADU) are just instrumental; we need 'real fluxes', i.e. brightness. We have to REDUCE instrumental values into real fluxes by correcting instrumental characteristics (bias, dark noise, quantum efficiency), ultimately to get magnitudes, fluxes, or intensities.</p>
+          <p class="l-vi">Giá trị CCD (ADU) chỉ mang tính công cụ; ta cần 'thông lượng thật' (độ sáng thật). Phải QUY ĐỔI giá trị công cụ thành thông lượng thật bằng cách hiệu chỉnh các đặc tính thiết bị (bias, dark noise, hiệu suất lượng tử), để cuối cùng có được cấp sao, thông lượng, hoặc cường độ.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the title slide for the module's final payoff: three concrete correction steps follow immediately (zero/bias on slide 26, dark on slide 27, flat on slide 28), which slide 30 then combines into the single reduction formula used throughout Module 03 of this site.</span><span class="l-vi">Đây là slide tiêu đề cho phần kết quan trọng nhất của module: ba bước hiệu chỉnh cụ thể nối tiếp ngay sau (zero/bias ở slide 26, dark ở slide 27, flat ở slide 28), mà slide 30 sau đó gộp lại thành đúng một công thức hiệu chỉnh dùng xuyên suốt Module 03 của site này.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s26">
+      <div class="slide-card-head">
+        <span class="slide-num">#26</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="26" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-26.webp" alt="Slide 26" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">CCD Data Reduction: Zero/Bias subtraction</span><span class="l-vi">Xử lý dữ liệu CCD: trừ Zero/Bias</span></h3>
+          <p class="l-en">Read out the CCD without exposing it to light: this shows the readout noise and any systematic spatial pattern. The Schmidt CCD readout noise is 3.6 e-, about 1.4 ADU. Co-adding many zero images beats down the readout noise (hopefully by sqrt(N)) and reveals the underlying systematic pattern, which can then be subtracted from every image taken — though the basic readout noise of each pixel remains. Example shown: 25 co-added Schmidt 4Kx4K CCD zero images, with fluctuations at the +/-1 ADU level.</p>
+          <p class="l-vi">Đọc CCD mà không phơi sáng: cho thấy readout noise và bất kỳ hoa văn không gian hệ thống nào. Readout noise của Schmidt CCD là 3.6 e-, khoảng 1.4 ADU. Cộng dồn (co-add) nhiều ảnh zero sẽ giảm readout noise (hy vọng theo √N) và làm lộ rõ hoa văn hệ thống, sau đó có thể trừ khỏi mọi ảnh chụp được — nhưng readout noise cơ bản của mỗi pixel vẫn còn lại. Ví dụ: 25 ảnh zero Schmidt 4K×4K cộng dồn, dao động ở mức ±1 ADU.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the exercise behind Module 03's co-add calculator: 25 frames -&gt; noise falls by sqrt(25)=5x, from 3.6 e- down to about 0.72 e- (verified in data/verify/verify_part2_and_classic_formulas.py).</span><span class="l-vi">Đây chính là bài toán đứng sau máy tính co-add của Module 03: 25 ảnh → nhiễu giảm √25=5 lần, từ 3.6 e- xuống còn khoảng 0.72 e- (đã kiểm chứng trong data/verify/verify_part2_and_classic_formulas.py).</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s27">
+      <div class="slide-card-head">
+        <span class="slide-num">#27</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="27" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-27.webp" alt="Slide 27" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">CCD Data Reduction: Dark subtraction</span><span class="l-vi">Xử lý dữ liệu CCD: trừ Dark</span></h3>
+          <p class="l-en">Over a long exposure, thermal electrons can jump from the valence to the conduction band, introducing a thermal (dark) current. To correct for this, take long 'dark frame' exposures with the CCD blocked from light, and subtract that from all images. Most modern optical CCDs have very low dark current, but the problem is much worse with infrared CCDs.</p>
+          <p class="l-vi">Trong một phơi sáng dài, electron nhiệt có thể nhảy từ vùng hoá trị lên vùng dẫn, tạo ra dòng tối (dark current). Khắc phục bằng cách chụp 'dark frame' phơi sáng dài với CCD bị che hoàn toàn khỏi ánh sáng, rồi trừ khỏi mọi ảnh. CCD quang học hiện đại có dark current rất thấp, nhưng vấn đề này nặng hơn nhiều với CCD hồng ngoại.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Note the same physics as slide 11's photoelectric effect (valence electron jumping to the conduction band) is responsible here — the difference is the energy source is heat (thermal), not a photon, which is exactly why cooling the CCD (slide 8's 'cryogenically cooled to avoid dark current') is the hardware fix and dark-frame subtraction is the software fix for the same underlying effect.</span><span class="l-vi">Lưu ý đúng vật lý như hiệu ứng quang điện ở slide 11 (electron hoá trị nhảy lên vùng dẫn) chịu trách nhiệm ở đây — khác biệt là nguồn năng lượng là nhiệt, không phải photon, đây chính xác là lý do làm lạnh CCD (slide 8: 'làm lạnh sâu để tránh dòng tối') là cách khắc phục phần cứng, còn trừ dark frame là cách khắc phục phần mềm cho cùng một hiệu ứng gốc.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s28">
+      <div class="slide-card-head">
+        <span class="slide-num">#28</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="28" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-28.webp" alt="Slide 28" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">CCD Data Reduction: Flat fielding</span><span class="l-vi">Xử lý dữ liệu CCD: Flat fielding</span></h3>
+          <p class="l-en">Pixel-to-pixel sensitivity can vary across the image, with large-scale variations too. Correct this with a flat field image, made via: a dome flat (pointing at a white screen in the dome), a twilight flat (pointing at the twilight sky), or a dark sky flat (co-adding many sparsely-crowded night-sky images). Normalize to a mean of one and divide the science image by the flat field. Since these sensitivity variations are wavelength-dependent, a flat field is needed through every filter used.</p>
+          <p class="l-vi">Độ nhạy pixel-tới-pixel có thể khác nhau trên toàn ảnh, cả biến thiên quy mô lớn. Sửa bằng ảnh flat field, tạo từ: dome flat (chiếu vào màn trắng trong vòm), twilight flat (chiếu vào bầu trời hoàng hôn/bình minh), hoặc dark sky flat (cộng dồn nhiều ảnh bầu trời thưa sao). Chuẩn hoá về trung bình bằng 1 rồi chia ảnh khoa học cho flat field. Vì biến thiên độ nhạy phụ thuộc bước sóng, cần một flat field riêng cho MỖI bộ lọc đang dùng.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Flat fielding is a DIVISION (multiplicative correction), unlike zero/bias and dark which are SUBTRACTIONS (additive corrections) — this distinction is exactly why the final formula on slide 30 puts the flat field in the denominator while zero and dark are subtracted in the numerator.</span><span class="l-vi">Flat fielding là phép CHIA (hiệu chỉnh nhân), khác với zero/bias và dark là phép TRỪ (hiệu chỉnh cộng) — phân biệt này chính xác là lý do công thức cuối ở slide 30 đặt flat field ở mẫu số trong khi zero và dark bị trừ ở tử số.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s29">
+      <div class="slide-card-head">
+        <span class="slide-num">#29</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="29" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-29.webp" alt="Slide 29" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">CCD Data Reduction: Flat field features</span><span class="l-vi">Xử lý dữ liệu CCD: các khiếm khuyết trên flat field</span></h3>
+          <p class="l-en">Real examples of flat-field features that a good flat field exposes and corrects for: a CCD blemish and a dust spot (both appear as dark/ring-shaped marks), vignetting and large-scale brightness gradients (darkened corners), and bad columns (a sharp vertical line of different sensitivity).</p>
+          <p class="l-vi">Ví dụ thật về các khiếm khuyết mà một flat field tốt sẽ phát hiện và sửa được: vết xước CCD (CCD blemish) và vết bụi (dust spot) — cả hai hiện thành vết tối/hình vành khuyên; vignetting và građient độ sáng quy mô lớn (góc ảnh bị tối hơn); và cột xấu (bad columns) — một đường thẳng đứng sắc nét có độ nhạy khác hẳn.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the concrete 'why' behind flat-fielding on slide 28: without it, a dust spot or bad column would be mistaken for a real faint source or a gap in the data.</span><span class="l-vi">Đây chính là lý do cụ thể đứng sau bước flat-field ở slide 28: nếu không làm, một vết bụi hay cột xấu có thể bị nhầm thành một nguồn sáng mờ thật hoặc một khoảng trống dữ liệu.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s30">
+      <div class="slide-card-head">
+        <span class="slide-num">#30</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="30" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-30.webp" alt="Slide 30" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">CCD Data Reduction: the final formula</span><span class="l-vi">Xử lý dữ liệu CCD: công thức cuối cùng</span></h3>
+          <p class="l-en">Putting the three steps together: Reduced Image = (Raw image - Pedestal - Master Zero [- Dark]) / Flat.</p>
+          <p class="l-vi">Gộp cả ba bước lại: Ảnh đã hiệu chỉnh = (Ảnh thô − Pedestal − Master Zero [− Dark]) / Flat.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This single line is the destination of slides 23 (pedestal), 26 (master zero), 27 (dark), and 28 (flat) — every earlier concept in the Detectors section plugs into exactly one term here.</span><span class="l-vi">Dòng công thức duy nhất này chính là đích đến của slide 23 (pedestal), 26 (master zero), 27 (dark), và 28 (flat) — mọi khái niệm trước đó trong phần Đầu dò đều cắm vừa đúng một số hạng ở đây.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s31">
+      <div class="slide-card-head">
+        <span class="slide-num">#31</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="31" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-31.webp" alt="Slide 31" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Atmosphere (section title)</span><span class="l-vi">Khí quyển (tiêu đề phần)</span></h3>
+          <p class="l-en">Section divider opening the Atmosphere part of Part 2 (a deeper, quantitative follow-up to the 'atmospheric windows' overview in Part 1).</p>
+          <p class="l-vi">Slide chia phần, mở đầu phần Khí quyển của Part 2 (phần đào sâu định lượng, tiếp nối phần tổng quan 'cửa sổ khí quyển' ở Part 1).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Everything from here to slide 83 (the rest of Part 2) is still 'Atmosphere' — Part 1 spent 29 slides (7-35) on a qualitative tour of WHICH wavelengths get through; Part 2 now spends over 50 slides (31-83) on exactly HOW MUCH gets through and HOW DISTORTED it is, with real formulas and real numbers.</span><span class="l-vi">Mọi thứ từ đây tới slide 83 (toàn bộ phần còn lại của Part 2) vẫn là 'Khí quyển' — Part 1 đã dùng 29 slide (7-35) cho một chuyến tham quan định tính xem bước sóng NÀO xuyên qua được; Part 2 giờ dùng hơn 50 slide (31-83) cho đúng BAO NHIÊU xuyên qua được và BỊ MÉO tới mức nào, với công thức và số liệu thật.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s32">
+      <div class="slide-card-head">
+        <span class="slide-num">#32</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="32" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-32.webp" alt="Slide 32" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Transparency/Extinction</span><span class="l-vi">Độ truyền qua / Tiêu tán</span></h3>
+          <p class="l-en">The atmosphere absorbs at many wavelengths. There are two major 'windows' for ground-based astronomy: optical/near-IR and radio — the same headline fact as Part 1 slide 10, now the entry point into a quantitative treatment.</p>
+          <p class="l-vi">Khí quyển hấp thụ ở nhiều bước sóng. Có hai 'cửa sổ' lớn cho thiên văn mặt đất: quang học/near-IR và vô tuyến — đúng sự kiện chính đã nêu ở slide 10 của Part 1, giờ là điểm khởi đầu cho một cách xử lý định lượng hơn.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Deliberately repeating Part 1's headline fact here (rather than assuming you remember it) is the lecturer's bridge technique between the two lecture files — expect this 'restate then go deeper' pattern again on slide 47, which echoes Part 1's diffraction-limit example almost verbatim.</span><span class="l-vi">Việc cố ý nhắc lại sự kiện chính của Part 1 ở đây (thay vì giả định bạn còn nhớ) là kỹ thuật bắc cầu của giảng viên giữa hai file bài giảng — khuôn mẫu 'nhắc lại rồi đào sâu' này sẽ lặp lại ở slide 47, gần như nhắc lại nguyên văn ví dụ giới hạn nhiễu xạ của Part 1.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s33">
+      <div class="slide-card-head">
+        <span class="slide-num">#33</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="33" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-33.webp" alt="Slide 33" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Atmosphere: three physical roles</span><span class="l-vi">Khí quyển: ba vai trò vật lý</span></h3>
+          <p class="l-en">The lecture frames the rest of the Atmosphere section around three distinct roles the atmosphere plays: (1) a chromatic lens (refraction); (2) a turbulent statistical medium (seeing); (3) a gas cloud (emission and absorption).</p>
+          <p class="l-vi">Bài giảng đóng khung phần Khí quyển còn lại quanh ba vai trò vật lý khác nhau: (1) thấu kính sắc màu (khúc xạ); (2) môi trường thống kê nhiễu loạn (seeing); (3) đám mây khí (phát xạ và hấp thụ).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This three-way split is the table of contents for slides 34-82 — role (1) runs to slide 39, role (2) to slide 64, role (3) to the end. Module 01 of this site uses exactly this three-part structure.</span><span class="l-vi">Cách chia 3 phần này chính là mục lục cho slide 34-82 — vai trò (1) chạy tới slide 39, vai trò (2) tới slide 64, vai trò (3) tới hết. Module 01 của site này dùng đúng cấu trúc 3 phần này.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s34">
+      <div class="slide-card-head">
+        <span class="slide-num">#34</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="34" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-34.webp" alt="Slide 34" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Atmosphere as a chromatic lens: outline</span><span class="l-vi">Khí quyển như thấu kính sắc màu: dàn ý</span></h3>
+          <p class="l-en">Five sub-topics for the refraction role: (1) the plane-parallel case; (2) the radially symmetric case; (3) effect on equatorial coordinates; (4) refractive index of air; (5) differential refraction with wavelength (DCR).</p>
+          <p class="l-vi">Năm tiểu mục cho vai trò khúc xạ: (1) trường hợp phẳng song song; (2) trường hợp đối xứng xuyên tâm; (3) ảnh hưởng lên tọa độ xích đạo; (4) chiết suất không khí; (5) khúc xạ vi sai theo bước sóng (DCR).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Sub-topics (1)-(2) (plane-parallel, radially symmetric) set up the geometry; (3) (equatorial coordinates) is answered concretely by the Alt-az/HA-Dec formula on slide 37; (5) (DCR) is the payoff topic with real data on slides 35-36 and 39 — this outline is a map for the next six slides.</span><span class="l-vi">Tiểu mục (1)-(2) (phẳng song song, đối xứng xuyên tâm) thiết lập hình học; (3) (tọa độ xích đạo) được trả lời cụ thể bằng công thức Alt-az/HA-Dec ở slide 37; (5) (DCR) là chủ đề trọng tâm với số liệu thật ở slide 35-36 và 39 — dàn ý này là bản đồ cho sáu slide tiếp theo.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s35">
+      <div class="slide-card-head">
+        <span class="slide-num">#35</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="35" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-35.webp" alt="Slide 35" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">DCR example: SDSS dispersion vs airmass</span><span class="l-vi">Ví dụ DCR: độ tán sắc SDSS theo airmass</span></h3>
+          <p class="l-en">A real plot (Kaczmarczik et al. 2009, AJ 138, 19): dispersion in arcseconds for the five SDSS ugriz filters, all clustered near airmass 1.4-1.45 but each filter showing a different dispersion (roughly 56.5-59 arcsec) at that same airmass. Right: a schematic of starlight bending differently for different colors as it passes through the atmosphere toward the observer's zenith.</p>
+          <p class="l-vi">Một đồ thị thật (Kaczmarczik và cộng sự 2009, AJ 138, 19): độ tán sắc tính bằng arcsec cho 5 bộ lọc SDSS ugriz, đều tập trung quanh airmass 1.4-1.45 nhưng mỗi bộ lọc cho độ tán sắc khác nhau (khoảng 56.5-59 arcsec) ở cùng airmass đó. Bên phải: sơ đồ ánh sáng sao bị bẻ cong khác nhau theo màu khi xuyên qua khí quyển về phía thiên đỉnh người quan sát.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Notice the dispersion values here (tens of arcsec) are a DIFFERENT quantity from the DCR plot on the next slide (fractions of an arcsec) — this plot measures spectral dispersion along a slit, not the image-position shift between colors.</span><span class="l-vi">Lưu ý các giá trị tán sắc ở đây (hàng chục arcsec) là MỘT ĐẠI LƯỢNG KHÁC với đồ thị DCR ở slide sau (phần nhỏ của 1 arcsec) — đồ thị này đo độ tán sắc quang phổ dọc theo khe máy quang phổ, không phải độ lệch vị trí ảnh giữa các màu.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s36">
+      <div class="slide-card-head">
+        <span class="slide-num">#36</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="36" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-36.webp" alt="Slide 36" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Refraction vs wavelength: optical vs near-IR</span><span class="l-vi">Khúc xạ theo bước sóng: quang học so với near-IR</span></h3>
+          <p class="l-en">Two real plots of atmospheric refraction (arcsec) vs wavelength, at four zenith angles (10, 30, 45, 60 deg), for standard conditions (pressure 456 mmHg, temp 2C, H2O pressure 2 mmHg). Left (optical, 0.35-1.0 um): refraction reaches over 2 arcsec at z=60 deg. Right (near-IR, 1-5 um, note the y-axis is 10x smaller): the same z=60 deg case reaches only about 0.03 arcsec.</p>
+          <p class="l-vi">Hai đồ thị thật về khúc xạ khí quyển (arcsec) theo bước sóng, ở bốn góc thiên đỉnh (10, 30, 45, 60 độ), điều kiện chuẩn (áp suất 456 mmHg, nhiệt độ 2°C, áp suất hơi nước 2 mmHg). Trái (quang học, 0.35-1.0 μm): khúc xạ lên tới hơn 2 arcsec ở z=60°. Phải (near-IR, 1-5 μm, chú ý trục y nhỏ hơn 10 lần): cùng trường hợp z=60° chỉ còn khoảng 0.03 arcsec.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">The &gt;60x drop in refraction from optical to near-IR (2 arcsec vs 0.03 arcsec) is exactly why DCR correction matters most for wide-band optical spectrographs, and is nearly negligible for near-IR instruments — a direct, quantitative payoff of the 'why it matters' box on Part 1 slide 23.</span><span class="l-vi">Mức giảm hơn 60 lần của khúc xạ từ quang học sang near-IR (2 arcsec so với 0.03 arcsec) chính là lý do hiệu chỉnh DCR quan trọng nhất với máy quang phổ băng rộng quang học, và gần như bỏ qua được với thiết bị near-IR — một hệ quả định lượng trực tiếp của khung 'giá trị' ở slide 23 Part 1.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s37">
+      <div class="slide-card-head">
+        <span class="slide-num">#37</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="37" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-37.webp" alt="Slide 37" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Alt-az to HA-Dec</span><span class="l-vi">Chuyển đổi Alt-az sang HA-Dec</span></h3>
+          <p class="l-en">The full spherical-trigonometry formulas linking horizon coordinates (altitude a, azimuth A) to equatorial coordinates (hour angle H, declination delta), given the observer's latitude phi: H = t - alpha; sin(a) = sin(delta)sin(phi) + cos(delta)cos(phi)cos(H); sin(A) = -sin(H)cos(delta)/cos(a); cos(A) = [sin(delta) - sin(phi)sin(a)] / [cos(phi)cos(a)]. q is the parallactic angle.</p>
+          <p class="l-vi">Công thức lượng giác cầu đầy đủ liên hệ hệ tọa độ chân trời (độ cao a, phương vị A) với hệ tọa độ xích đạo (góc giờ H, xích vĩ delta), biết vĩ độ người quan sát phi: H = t − alpha; sin(a) = sin(delta)sin(phi) + cos(delta)cos(phi)cos(H); sin(A) = −sin(H)cos(delta)/cos(a); cos(A) = [sin(delta) − sin(phi)sin(a)] / [cos(phi)cos(a)]. q là góc thị sai (parallactic angle).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is THE formula behind every 'classic' spherical-astronomy problem in this course (culmination altitude, circumpolar condition, airmass from coordinates): implemented as the altitude calculator in Module 01, and the basis of the celestial-coordinates category in the Classic Exercise Bank.</span><span class="l-vi">Đây CHÍNH LÀ công thức đứng sau mọi bài toán 'kinh điển' về thiên văn cầu trong môn này (độ cao qua kinh tuyến, điều kiện sao quanh cực, airmass từ tọa độ): đã dựng thành máy tính độ cao ở Module 01, và là nền tảng của nhóm bài tập 'hệ tọa độ thiên văn' trong Ngân hàng bài tập kinh điển.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s38">
+      <div class="slide-card-head">
+        <span class="slide-num">#38</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="38" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-38.webp" alt="Slide 38" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Parallactic angle vs hour angle</span><span class="l-vi">Góc thị sai theo góc giờ</span></h3>
+          <p class="l-en">A real reference plot (Szokoly 2005) for an observer at latitude 19.83 deg: parallactic angle (deg) vs hour angle (0-6 hr), one curve per declination (-40 to +80 deg). Parallactic angle for objects east of the meridian is the negative of the value shown.</p>
+          <p class="l-vi">Một đồ thị tra cứu thật (Szokoly 2005) cho người quan sát ở vĩ độ 19.83°: góc thị sai (độ) theo góc giờ (0-6 giờ), mỗi đường ứng với một xích vĩ (-40 đến +80°). Góc thị sai cho thiên thể ở phía đông kinh tuyến bằng âm giá trị trên đồ thị.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">The parallactic angle q is the third unknown in the spherical triangle of slide 37's diagram — it tells you how a spectrograph slit's orientation on the sky rotates as a target is tracked across the sky, which matters for slit-loss and DCR correction together.</span><span class="l-vi">Góc thị sai q là ẩn số thứ ba trong tam giác cầu ở hình slide 37 — nó cho biết hướng của khe máy quang phổ trên bầu trời xoay ra sao khi theo dõi một mục tiêu di chuyển qua bầu trời, quan trọng khi tính chung cả thất thoát ánh sáng qua khe và hiệu chỉnh DCR.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s39">
+      <div class="slide-card-head">
+        <span class="slide-num">#39</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="39" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-39.webp" alt="Slide 39" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">A worked example: the Keck case</span><span class="l-vi">Một ví dụ thực tế: trường hợp kính Keck</span></h3>
+          <p class="l-en">A real citation as a case study: 'The importance of atmospheric differential refraction in spectrophotometry', Filippenko, A. 1982, PASP, 94, 715 — a classic paper showing DCR is not just a textbook correction but a practical limitation for ground-based spectrophotometry.</p>
+          <p class="l-vi">Một trích dẫn thật làm case study: 'The importance of atmospheric differential refraction in spectrophotometry', Filippenko, A. 1982, PASP, 94, 715 — một bài báo kinh điển cho thấy DCR không chỉ là hiệu chỉnh trong sách giáo khoa mà là giới hạn thực tế cho trắc quang-phổ mặt đất.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This closes out role (1), 'chromatic lens', with a real literature citation rather than just formulas — a pattern this walkthrough standard calls for (grounding a technique in an actual paper) and a model for how the Classic Exercise Bank on this site cites real catalog sources for its own worked examples.</span><span class="l-vi">Slide này khép lại vai trò (1), 'thấu kính sắc màu', bằng một trích dẫn tài liệu thật thay vì chỉ công thức — đúng mẫu mà chuẩn lecture-walkthrough yêu cầu (gắn một kỹ thuật với một bài báo thật), và là hình mẫu cho cách Ngân hàng bài tập kinh điển của site này trích nguồn catalog thật cho ví dụ của mình.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s40">
+      <div class="slide-card-head">
+        <span class="slide-num">#40</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="40" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-40.webp" alt="Slide 40" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Atmosphere as a turbulent medium: outline</span><span class="l-vi">Khí quyển như môi trường nhiễu loạn: dàn ý</span></h3>
+          <p class="l-en">Five sub-topics for the seeing role: (1) introduction to the atmosphere; (2) the Kolmogorov model of turbulence; (3) statistics of atmospheric fluctuations; (4) optical effects of turbulence; (5) actual image quality of telescopes.</p>
+          <p class="l-vi">Năm tiểu mục cho vai trò seeing: (1) nhập môn khí quyển; (2) mô hình nhiễu loạn Kolmogorov; (3) thống kê dao động khí quyển; (4) hiệu ứng quang học của nhiễu loạn; (5) chất lượng ảnh thực tế của kính thiên văn.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is by far the longest role (slides 40-64, 25 slides) — notice the Kolmogorov model named in sub-topic (2) never actually gets its own dedicated formula slide later; the deck instead goes straight to its practical consequence, the Fried parameter r0 (slide 53), without deriving Kolmogorov turbulence statistics explicitly.</span><span class="l-vi">Đây là vai trò dài nhất hẳn (slide 40-64, 25 slide) — chú ý mô hình Kolmogorov nêu tên ở tiểu mục (2) không bao giờ thực sự có slide công thức riêng sau đó; bài giảng đi thẳng tới hệ quả thực tế của nó, tham số Fried r0 (slide 53), mà không suy diễn tường minh thống kê nhiễu loạn Kolmogorov.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s41">
+      <div class="slide-card-head">
+        <span class="slide-num">#41</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="41" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-41.webp" alt="Slide 41" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Astronomical Seeing: the turbulent troposphere</span><span class="l-vi">Seeing thiên văn: tầng đối lưu nhiễu loạn</span></h3>
+          <p class="l-en">A diagram: a plane astronomical wavefront enters the turbulent troposphere (shown as a chaotic contour map) and exits as a corrupted, wavy wavefront. The apparent direction of incoming radiation changes as a function of time and position. This affects primarily optical telescopes, and potentially very large sub-mm telescopes too.</p>
+          <p class="l-vi">Một sơ đồ: mặt sóng thiên văn phẳng đi vào tầng đối lưu nhiễu loạn (vẽ như một bản đồ đường viền hỗn loạn) và đi ra thành mặt sóng méo, gợn sóng. Hướng biểu kiến của bức xạ tới thay đổi theo thời gian và vị trí. Điều này ảnh hưởng chủ yếu tới kính quang học, và có thể cả kính dưới-mm rất lớn.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This 'plane wavefront in, corrugated wavefront out' picture is the single mental model behind every seeing-related slide that follows: scintillation and image motion (slide 46), the seeing disc and FWHM (slides 48-49), the Fried parameter (slide 53), and the whole point of adaptive optics (slides 54-64) is to measure and undo exactly this corrugation.</span><span class="l-vi">Hình ảnh 'mặt sóng phẳng đi vào, mặt sóng gợn sóng đi ra' này chính là mô hình tư duy duy nhất đứng sau mọi slide liên quan tới seeing phía sau: scintillation và dịch chuyển ảnh (slide 46), đĩa seeing và FWHM (slide 48-49), tham số Fried (slide 53), và toàn bộ mục đích của quang học thích nghi (slide 54-64) chính là đo và khử đúng độ gợn sóng này.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s42">
+      <div class="slide-card-head">
+        <span class="slide-num">#42</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="42" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-42.webp" alt="Slide 42" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Atmospheric density and temperature profile</span><span class="l-vi">Mật độ và nhiệt độ khí quyển theo độ cao</span></h3>
+          <p class="l-en">The density profile falls off exponentially (scale height about 8 km). Optical seeing is caused by refractive-index changes from temperature changes below about 10 km, but also from wind shear at the tropopause.</p>
+          <p class="l-vi">Mật độ khí quyển giảm theo hàm mũ (scale height khoảng 8 km). Seeing quang học gây ra bởi biến thiên chiết suất do thay đổi nhiệt độ dưới khoảng 10 km, nhưng cũng do wind shear (đứt gió) tại tropopause.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This gives seeing a physical ALTITUDE for the first time (below ~10 km, i.e. within the troposphere, not the whole atmosphere) — the very next slide (43) shows the real measured turbulence-strength profile that confirms this claim with actual data rather than just stating it.</span><span class="l-vi">Slide này lần đầu gán cho seeing một ĐỘ CAO vật lý cụ thể (dưới ~10 km, tức trong tầng đối lưu, không phải toàn bộ khí quyển) — slide ngay sau (43) cho thấy hồ sơ cường độ nhiễu loạn đo thật xác nhận khẳng định này bằng số liệu thật thay vì chỉ phát biểu suông.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s43">
+      <div class="slide-card-head">
+        <span class="slide-num">#43</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="43" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-43.webp" alt="Slide 43" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Structure of Earth's atmosphere and turbulence profile</span><span class="l-vi">Cấu trúc khí quyển Trái Đất và hồ sơ nhiễu loạn</span></h3>
+          <p class="l-en">A real reference figure (Hardy 1998, Figure 3.1): the layered structure of the atmosphere (surface layer, planetary boundary layer, tropopause, stratosphere) alongside a real measured profile of log turbulence strength Cn^2 vs altitude, showing distinct turbulence peaks near the ground and near the tropopause (around 10 km), both marked 'wind shear'.</p>
+          <p class="l-vi">Một hình tra cứu thật (Hardy 1998, Hình 3.1): cấu trúc phân lớp của khí quyển (lớp bề mặt, lớp biên hành tinh, tropopause, tầng bình lưu) cùng một hồ sơ đo thật log cường độ nhiễu loạn Cn² theo độ cao, cho thấy các đỉnh nhiễu loạn rõ rệt gần mặt đất và gần tropopause (khoảng 10 km), cả hai đều ghi 'wind shear'.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This real Cn^2 profile is the quantitative version of slide 42's qualitative claim ('seeing caused by temperature changes below ~10km, but also wind shear at the tropopause') — notice turbulence does NOT fall off smoothly with height, it has two distinct peaks.</span><span class="l-vi">Hồ sơ Cn² thật này là phiên bản định lượng cho khẳng định định tính ở slide 42 ('seeing gây ra bởi biến thiên nhiệt độ dưới ~10km, nhưng cũng do wind shear tại tropopause') — chú ý nhiễu loạn KHÔNG giảm đều theo độ cao, mà có hai đỉnh rõ rệt.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s44">
+      <div class="slide-card-head">
+        <span class="slide-num">#44</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="44" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-44.webp" alt="Slide 44" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Astronomical seeing: corrugated wavefronts</span><span class="l-vi">Seeing thiên văn: mặt sóng bị gợn</span></h3>
+          <p class="l-en">Earth's atmosphere is turbulent due to airflows, so wavefronts passing through it are subjected to random phase delays. Two consequences: intensity scintillation and seeing. Minute temperature differences between pockets of air introduce small refractive-index differences, corrugating the wavefront. The slide then gives a terse worked relation: 'the typical height at which the deforming [is] taking [place] is given by r0/alpha = 100/3 x 206265 = 7 km, where alpha is [the] angular size of [the] corrugation and r0 is the physical size (found from experiments)'.</p>
+          <p class="l-vi">Khí quyển Trái Đất nhiễu loạn do dòng khí, nên mặt sóng đi qua nó chịu các độ trễ pha ngẫu nhiên. Hai hệ quả: scintillation cường độ và seeing. Chênh lệch nhiệt độ nhỏ giữa các túi khí tạo ra chênh lệch chiết suất nhỏ, làm gợn mặt sóng. Slide sau đó đưa ra một quan hệ tính toán rất ngắn gọn: 'độ cao điển hình nơi xảy ra biến dạng được cho bởi r0/alpha = 100/3 × 206265 = 7 km, với alpha là kích thước góc của corrugation (gợn sóng) và r0 là kích thước vật lý (tìm được từ thực nghiệm)'.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Flagged honestly: this is the exact small-angle relation (physical size / angle = distance, with the 206265 arcsec-per-radian constant) used throughout the Classic Exercise Bank's 'small-angle approximation' category -- but the slide's own substituted numbers (r0, alpha=100/3) are too terse to independently verify which values were plugged in; presented here verbatim rather than guessed at.</span><span class="l-vi">Gắn cờ trung thực: đây chính là quan hệ góc nhỏ (kích thước vật lý / góc = khoảng cách, với hằng số 206265 arcsec/radian) dùng xuyên suốt nhóm 'xấp xỉ góc nhỏ' của Ngân hàng bài tập kinh điển — nhưng các số đã thay vào của chính slide (r0, alpha=100/3) quá ngắn gọn để kiểm chứng độc lập xem giá trị nào đã được thay vào; trình bày nguyên văn ở đây thay vì đoán.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s45">
+      <div class="slide-card-head">
+        <span class="slide-num">#45</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="45" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-45.webp" alt="Slide 45" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Diffraction-limited vs seeing-limited imaging</span><span class="l-vi">Tạo ảnh giới hạn nhiễu xạ so với giới hạn bởi seeing</span></h3>
+          <p class="l-en">A real reference figure (Hardy 1998, Figure 2.1): without turbulence, a telescope objective focuses a plane wavefront into a sharp diffraction-limited image (width 2.44*lambda/D). With turbulence, the wavefront is corrupted before reaching the telescope; a long exposure gives a broad, smooth seeing-limited blob (width 2.44*lambda/r0), while a short exposure instead freezes a cluster of sharp, jittering speckles (also width ~2.44*lambda/r0).</p>
+          <p class="l-vi">Một hình tra cứu thật (Hardy 1998, Hình 2.1): không nhiễu loạn, vật kính kính thiên văn hội tụ một mặt sóng phẳng thành một ảnh sắc nét giới hạn nhiễu xạ (độ rộng 2.44λ/D). Có nhiễu loạn, mặt sóng bị méo trước khi tới kính; phơi sáng dài cho một đốm mờ rộng, giới hạn bởi seeing (độ rộng 2.44λ/r0), còn phơi sáng ngắn lại 'đóng băng' thành một chùm đốm sáng (speckle) sắc nét, nhảy múa (cũng độ rộng ~2.44λ/r0).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Note the factor is 2.44*lambda/D here (the FULL width of the Airy pattern's first dark ring), not 1.22*lambda/D (the Rayleigh RADIUS used in Module 02 and slide 47) — both are correct, just two different conventions (diameter vs radius) for the same diffraction pattern; don't read this as a contradiction.</span><span class="l-vi">Lưu ý hệ số ở đây là 2.44λ/D (độ rộng TOÀN PHẦN của vành tối đầu tiên trong hình Airy), không phải 1.22λ/D (BÁN KÍNH Rayleigh dùng ở Module 02 và slide 47) — cả hai đều đúng, chỉ là hai quy ước khác nhau (đường kính so với bán kính) cho cùng một hình nhiễu xạ; đừng đọc đây là một mâu thuẫn.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s46">
+      <div class="slide-card-head">
+        <span class="slide-num">#46</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="46" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-46.webp" alt="Slide 46" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Seeing and Scintillation</span><span class="l-vi">Seeing và Scintillation</span></h3>
+          <p class="l-en">The Earth's atmosphere is not a quiescent, plane-parallel ideal region; it is a turbulent mix of gasses, always in motion. Because the refractive index varies with temperature and pressure, motions in the atmosphere cause variations in refraction of the passing light. This produces rapid fluctuations in the apparent brightness of stars (scintillation), and motions in apparent position or variations in apparent size (seeing).</p>
+          <p class="l-vi">Khí quyển Trái Đất không phải một vùng lý tưởng tĩnh, phẳng song song; nó là một hỗn hợp khí nhiễu loạn, luôn chuyển động. Vì chiết suất biến thiên theo nhiệt độ và áp suất, chuyển động trong khí quyển gây biến thiên khúc xạ của ánh sáng đi qua. Điều này tạo ra dao động nhanh về độ sáng biểu kiến của sao (scintillation), và dịch chuyển vị trí biểu kiến hoặc biến thiên kích thước biểu kiến (seeing).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This slide formally names the two separate symptoms (scintillation = brightness flicker, seeing = position/size blur) that the rest of the Seeing section treats as distinct problems — scintillation is mostly a photometry nuisance (noise in brightness measurements), while seeing is what adaptive optics (slides 54-64) specifically targets.</span><span class="l-vi">Slide này chính thức gọi tên hai triệu chứng riêng biệt (scintillation = nhấp nháy độ sáng, seeing = nhoè vị trí/kích thước) mà phần Seeing còn lại coi là hai vấn đề khác nhau — scintillation chủ yếu là phiền toái cho trắc quang (nhiễu trong đo độ sáng), còn seeing mới là thứ quang học thích nghi (slide 54-64) nhắm tới sửa.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s47">
+      <div class="slide-card-head">
+        <span class="slide-num">#47</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="47" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-47.webp" alt="Slide 47" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Atmospheric Seeing: real-time appearance</span><span class="l-vi">Seeing khí quyển: biểu hiện theo thời gian thực</span></h3>
+          <p class="l-en">A telescope produces, at best, diffraction-limited optics: diffraction limit = 1.22*lambda/D = 0.05 arcsec for a 2.4-m telescope in the optical. But watching a real ground-based star image in real time shows: scintillation (brightness changes), blurring (sharpness changes), and image motion (position changes). Example shown: 30-ms images of Betelgeuse through the 4.2-m INT.</p>
+          <p class="l-vi">Một kính thiên văn cho ra, tốt nhất, quang học giới hạn nhiễu xạ: giới hạn nhiễu xạ = 1.22λ/D = 0.05 arcsec cho kính 2.4 m ở quang học. Nhưng theo dõi ảnh sao mặt đất thật theo thời gian thực lại thấy: scintillation (độ sáng thay đổi), nhoè (độ sắc nét thay đổi), và dịch chuyển ảnh (vị trí thay đổi). Ví dụ: ảnh 30 mili giây của sao Betelgeuse qua kính INT 4.2 m.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">The 0.05 arcsec figure here matches the Rayleigh-criterion calculator in Module 02 almost exactly (computed 0.0524 arcsec for D=2.4m at 500nm) -- a second independent confirmation of that formula from a different lecture part.</span><span class="l-vi">Con số 0.05 arcsec ở đây khớp gần như chính xác với máy tính tiêu chuẩn Rayleigh ở Module 02 (tính ra 0.0524 arcsec với D=2.4m ở 500nm) — một xác nhận độc lập thứ hai cho công thức đó, từ một phần bài giảng khác.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s48">
+      <div class="slide-card-head">
+        <span class="slide-num">#48</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="48" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-48.webp" alt="Slide 48" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Imaging and Seeing</span><span class="l-vi">Tạo ảnh và Seeing</span></h3>
+          <p class="l-en">Ground-based telescope resolution is determined by the atmosphere, rather than aperture size. The central maximum of a Point Spread Function (PSF) expanded by turbulence is called the seeing disc, and its FWHM is 'the seeing'.</p>
+          <p class="l-vi">Độ phân giải kính thiên văn mặt đất do khí quyển quyết định, không phải do kích thước khẩu độ. Cực đại trung tâm của hàm trải điểm (PSF) bị nhiễu loạn mở rộng được gọi là đĩa seeing, và FWHM của nó chính là 'seeing'.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the precise technical definition the rest of this section has been building toward since slide 41's wavefront diagram: 'seeing' is not a vague word for 'bad atmosphere', it is a specific measurable number (FWHM of the seeing disc), which is exactly the quantity reported in the real histograms on slide 52 and used throughout Module 01's seeing calculator.</span><span class="l-vi">Đây là định nghĩa kỹ thuật chính xác mà cả phần này đã xây dựng hướng tới kể từ sơ đồ mặt sóng ở slide 41: 'seeing' không phải một từ mơ hồ chỉ 'khí quyển xấu', nó là một con số đo được cụ thể (FWHM của đĩa seeing), đúng là đại lượng được báo cáo trong các biểu đồ thật ở slide 52 và dùng xuyên suốt máy tính seeing ở Module 01.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s49">
+      <div class="slide-card-head">
+        <span class="slide-num">#49</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="49" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-49.webp" alt="Slide 49" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Atmospheric Seeing: the Gaussian-like blur</span><span class="l-vi">Seeing khí quyển: dạng nhoè gần-Gauss</span></h3>
+          <p class="l-en">In an extended exposure, all the jittering blurs the image out to a quasi-Gaussian shape. We typically characterize the seeing by 'full width at half maximum' (FWHM). Note: FWHM is not the same thing as sigma.</p>
+          <p class="l-vi">Trong một phơi sáng kéo dài, toàn bộ sự rung lắc làm nhoè ảnh thành một hình dạng gần-Gauss. Ta thường đặc trưng seeing bằng 'độ rộng toàn phần ở nửa cực đại' (FWHM). Lưu ý: FWHM không phải là sigma.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">The slide flags its own common mistake explicitly ('FWHM != sigma') -- for a Gaussian, FWHM = 2.355*sigma, so mixing them up under- or over-estimates image quality by more than a factor of 2.</span><span class="l-vi">Slide tự nêu rõ lỗi hay gặp ('FWHM != sigma') — với phân bố Gauss, FWHM = 2.355×sigma, nên nhầm lẫn hai đại lượng này sẽ làm sai lệch đánh giá chất lượng ảnh hơn 2 lần.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s50">
+      <div class="slide-card-head">
+        <span class="slide-num">#50</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="50" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-50.webp" alt="Slide 50" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">An aside on profiles</span><span class="l-vi">Một lưu ý về hình dạng profile</span></h3>
+          <p class="l-en">The real profile is far from Gaussian. It has broad extended wings arising from a variety of sources: diffraction and reflection from the telescope optics, scattering inside the telescope and in the atmosphere, tracking errors, etc. A real IRAF radial-profile plot is shown, with a visible excess above the dashed baseline extending to large radius.</p>
+          <p class="l-vi">Profile thật khác xa dạng Gauss. Nó có 'cánh' mở rộng do nhiều nguồn: nhiễu xạ và phản xạ từ quang học kính, tán xạ bên trong kính và trong khí quyển, sai số bám đuổi, v.v. Một đồ thị profile hướng kính thật từ IRAF được trình bày, với phần dư rõ rệt phía trên đường nền đứt nét, kéo dài tới bán kính lớn.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is an important honest caveat right after defining FWHM so cleanly on slide 49: FWHM only describes the CORE of the profile, so two stars with identical FWHM can still look very different if one has much brighter wings — the next slide shows exactly what those wings look like in a real deep image.</span><span class="l-vi">Đây là một lưu ý trung thực quan trọng ngay sau khi định nghĩa FWHM gọn gàng ở slide 49: FWHM chỉ mô tả PHẦN LÕI của profile, nên hai sao có FWHM giống hệt nhau vẫn có thể trông rất khác nếu một sao có 'cánh' sáng hơn nhiều — slide tiếp theo cho thấy chính xác những 'cánh' đó trông ra sao trong một ảnh sâu thật.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s51">
+      <div class="slide-card-head">
+        <span class="slide-num">#51</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="51" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-51.webp" alt="Slide 51" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Deep imaging: halos around bright stars</span><span class="l-vi">Ảnh sâu: quầng sáng quanh sao sáng</span></h3>
+          <p class="l-en">Deep imaging often shows extended halos of light around bright stars, due to reflections between optical elements. Example: real CFHT imaging of the cluster M25, showing clear circular glow/halos around its brightest stars.</p>
+          <p class="l-vi">Ảnh sâu thường cho thấy quầng sáng mở rộng quanh các sao sáng, do phản xạ giữa các thấu kính quang học. Ví dụ: ảnh thật của CFHT chụp cụm sao M25, thấy rõ các vầng sáng tròn quanh những sao sáng nhất.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is a direct, real-image illustration of slide 50's 'reflection from the telescope optics' as one source of the PSF's extended wings.</span><span class="l-vi">Đây là minh hoạ bằng ảnh thật trực tiếp cho 'phản xạ từ quang học kính' ở slide 50 — một trong các nguồn tạo nên 'cánh' mở rộng của PSF.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s52">
+      <div class="slide-card-head">
+        <span class="slide-num">#52</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="52" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-52.webp" alt="Slide 52" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Nightly seeing measurements</span><span class="l-vi">Số liệu đo seeing hàng đêm</span></h3>
+          <p class="l-en">Real histograms of nightly seeing measurements (in arcsec) and image quality, from Majewski's notes. Both distributions peak around 0.5-0.8 arcsec and have a long tail toward worse (larger) values, up to about 2 arcsec.</p>
+          <p class="l-vi">Biểu đồ histogram thật về số liệu seeing đo hàng đêm (tính bằng arcsec) và chất lượng ảnh, từ ghi chú của Majewski. Cả hai phân bố đều đạt đỉnh quanh 0.5-0.8 arcsec và có đuôi dài về phía giá trị xấu hơn (lớn hơn), tới khoảng 2 arcsec.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This real-world distribution is why observatories quote a MEDIAN seeing (not a single fixed number): the long tail toward poor seeing nights would badly skew a simple average.</span><span class="l-vi">Phân bố thật này là lý do các đài quan sát công bố seeing TRUNG VỊ (median, không phải một số cố định duy nhất): đuôi dài về phía những đêm seeing xấu sẽ làm lệch hẳn một phép tính trung bình đơn giản.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s53">
+      <div class="slide-card-head">
+        <span class="slide-num">#53</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="53" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-53.webp" alt="Slide 53" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Effects of turbulence depend on D/r0</span><span class="l-vi">Ảnh hưởng của nhiễu loạn phụ thuộc D/r0</span></h3>
+          <p class="l-en">Computer simulations (Nick Kaiser) show the same star imaged with D=1m, D=2m, and D=8m telescopes, all under the same turbulence (r0 = 40 cm, giving 0.25 arcsec seeing at V-band): the 1-m image is a single smooth blob, the 2-m image starts breaking up, and the 8-m image fragments into many bright speckles. Fried's coherence length r0 is defined as the distance over which the wavefront phase difference is one radian. The slide also gives a numeric formula: r0 ~= 0.114*(lambda*cos(z)/550)^0.6 meters, with lambda in nm and z the zenith angle.</p>
+          <p class="l-vi">Mô phỏng máy tính (Nick Kaiser) cho thấy cùng một sao chụp qua kính D=1m, D=2m, D=8m, cùng điều kiện nhiễu loạn (r0 = 40 cm, cho seeing 0.25 arcsec ở V-band): ảnh 1m là một đốm mờ trơn, ảnh 2m bắt đầu vỡ ra, ảnh 8m vỡ thành nhiều đốm sáng lấp lánh (speckle). Chiều dài kết hợp Fried r0 được định nghĩa là khoảng cách mà chênh lệch pha mặt sóng bằng 1 radian. Slide còn cho công thức số: r0 ≈ 0.114×(λ·cos(z)/550)^0.6 mét, với λ tính bằng nm và z là góc thiên đỉnh.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Flagged, not silently fixed: plugging the slide's own worked example (lambda=550nm, z=0) into its own formula gives r0=0.114m, not the r0=0.40m the SAME slide uses for its simulation caption -- an internal inconsistency in the source deck (see data/verify/verify_part2_and_classic_formulas.py). Using r0=0.40m at the conventional V-band reference wavelength of 500nm (not 550nm) with the simpler seeing=lambda/r0 relation instead reproduces the quoted 0.25 arcsec to within rounding.</span><span class="l-vi">Gắn cờ, không tự ý sửa: thay chính ví dụ của slide (λ=550nm, z=0) vào chính công thức của nó cho r0=0.114m, không khớp r0=0.40m mà CHÍNH slide đó dùng cho chú thích mô phỏng — một mâu thuẫn nội tại trong tài liệu gốc (xem data/verify/verify_part2_and_classic_formulas.py). Dùng r0=0.40m ở bước sóng tham chiếu V-band quy ước 500nm (không phải 550nm) với quan hệ đơn giản hơn seeing=λ/r0 lại cho ra đúng 0.25 arcsec trong phạm vi làm tròn.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s54">
+      <div class="slide-card-head">
+        <span class="slide-num">#54</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="54" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-54.webp" alt="Slide 54" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Adaptive Optics: the goal</span><span class="l-vi">Quang học thích nghi: mục tiêu</span></h3>
+          <p class="l-en">The aim of an adaptive optics system is to produce a Strehl ratio as close to 1 as possible. In general, the higher the ratio of telescope diameter D to r0, the more difficult it is to correct the wavefront. If D/r0 is not too high (2-5), considerable image-quality improvement can be obtained using just a tip-tilt corrector — the lowest-order AO corrector, a flat mirror tilted in two orthogonal planes to keep the image centered.</p>
+          <p class="l-vi">Mục tiêu của một hệ quang học thích nghi là đạt tỉ số Strehl càng gần 1 càng tốt. Nhìn chung, tỉ số đường kính kính D trên r0 càng cao, càng khó sửa mặt sóng. Nếu D/r0 không quá cao (2-5), có thể cải thiện đáng kể chất lượng ảnh chỉ bằng một bộ chỉnh tip-tilt — bậc thấp nhất của chỉnh quang học thích nghi, một gương phẳng nghiêng theo hai mặt phẳng vuông góc để giữ ảnh ở tâm.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">The D/r0 ratio named here is exactly what slide 53's three simulated images (D=1,2,8m) illustrate visually — tip-tilt alone, the simplest AO, is enough for the small-D/r0 case (roughly the 1-m image), while the 8-m case needs the full deformable-mirror system detailed on slide 57.</span><span class="l-vi">Tỉ số D/r0 nêu ở đây chính là điều ba ảnh mô phỏng ở slide 53 (D=1,2,8m) minh hoạ trực quan — chỉ riêng tip-tilt, dạng AO đơn giản nhất, đã đủ cho trường hợp D/r0 nhỏ (gần giống ảnh 1 m), còn trường hợp 8 m cần cả hệ gương biến dạng đầy đủ trình bày chi tiết ở slide 57.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s55">
+      <div class="slide-card-head">
+        <span class="slide-num">#55</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="55" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-55.webp" alt="Slide 55" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Adaptive Optics: wavelength dependence</span><span class="l-vi">Quang học thích nghi: phụ thuộc bước sóng</span></h3>
+          <p class="l-en">Adaptive optics is more difficult at shorter wavelengths: r0 depends on wavelength, larger for longer wavelengths, following r0 ~ lambda^(6/5). The timescale on which atmospheric properties change is faster at shorter wavelengths: tau0 = 0.31*r0/&lt;V&gt;, where &lt;V&gt; is the altitude-averaged wind velocity, typically 10 m/s. For this reason most practical AO systems work in the near-infrared. The slide's worked claim: r0 at 2000 nm is 5.9 times what it is at 500 nm.</p>
+          <p class="l-vi">Quang học thích nghi khó hơn ở bước sóng ngắn: r0 phụ thuộc bước sóng, lớn hơn ở bước sóng dài, theo quy luật r0 ~ λ^(6/5). Thang thời gian khí quyển thay đổi nhanh hơn ở bước sóng ngắn: τ0 = 0.31·r0/⟨V⟩, với ⟨V⟩ là tốc độ gió trung bình theo độ cao, thường 10 m/s. Vì lý do này, hầu hết hệ AO thực tế hoạt động ở near-infrared. Khẳng định số của slide: r0 ở 2000 nm gấp 5.9 lần ở 500 nm.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Flagged: computing (2000/500)^(6/5) directly gives 5.28x, not the slide's stated 5.9x -- a ~12% discrepancy, likely a rounding choice or a slightly different exponent/definition in the lecturer's original source, not resolved here by guessing (see data/verify/verify_part2_and_classic_formulas.py). Either way, both numbers agree on the much more important qualitative point: r0 grows substantially with wavelength, which is why AO prefers the near-IR.</span><span class="l-vi">Gắn cờ: tính trực tiếp (2000/500)^(6/5) cho ra 5.28 lần, không phải 5.9 lần như slide nêu — chênh lệch ~12%, nhiều khả năng do làm tròn hoặc một số mũ/định nghĩa hơi khác trong nguồn gốc của giảng viên, không tự ý giải quyết bằng cách đoán ở đây (xem data/verify/verify_part2_and_classic_formulas.py). Dù vậy, cả hai con số đều thống nhất ở điểm định tính quan trọng hơn nhiều: r0 tăng đáng kể theo bước sóng, đây là lý do AO ưa chuộng near-IR.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s56">
+      <div class="slide-card-head">
+        <span class="slide-num">#56</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="56" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-56.webp" alt="Slide 56" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Seeing: atmospheric turbulence as cells</span><span class="l-vi">Seeing: nhiễu loạn khí quyển như các túi khí</span></h3>
+          <p class="l-en">Think of the atmosphere as composed of individual cells; as these cells move, they distort the image. Larger cell size (quiet atmosphere) gives better images; smaller cell size (turbulence) gives poorer images. Qualitatively, three sources of seeing: upper atmosphere (5-10 km); local atmosphere (atmospheric flow around the observatory); and 'dome seeing' (conditions inside the dome and at the dome/outside interface). Seeing also gets worse at high airmass.</p>
+          <p class="l-vi">Hãy hình dung khí quyển gồm các túi khí riêng lẻ; khi các túi này chuyển động, chúng làm méo ảnh. Túi khí lớn hơn (khí quyển yên tĩnh) cho ảnh tốt hơn; túi khí nhỏ hơn (nhiễu loạn) cho ảnh kém hơn. Về mặt định tính, có ba nguồn gây seeing: khí quyển cao (5-10 km); khí quyển cục bộ (dòng khí quanh đài quan sát); và 'dome seeing' (điều kiện trong vòm và tại giao diện vòm/ngoài trời). Seeing cũng xấu hơn khi airmass cao.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This three-source breakdown is a checklist the deck answers one item at a time: 'upper atmosphere' is fixed by adaptive optics (slides 54-60), 'dome seeing' by dome design (slide 62's CFD simulation, summarized on slide 61), and 'local/mirror' by cooling the mirror (slide 63) — nothing here is left unaddressed.</span><span class="l-vi">Bảng phân loại ba nguồn này là một danh sách mà bài giảng trả lời lần lượt từng mục: 'khí quyển cao' được sửa bằng quang học thích nghi (slide 54-60), 'dome seeing' bằng thiết kế vòm (mô phỏng CFD ở slide 62, tóm tắt ở slide 61), và 'cục bộ/gương' bằng làm lạnh gương (slide 63) — không mục nào bị bỏ ngỏ.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s57">
+      <div class="slide-card-head">
+        <span class="slide-num">#57</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="57" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-57.webp" alt="Slide 57" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Practical Adaptive Optics system</span><span class="l-vi">Hệ quang học thích nghi thực tế</span></h3>
+          <p class="l-en">The components of a practical AO system: collimating optics (ensures phase correction is right for all parts of the wavefront); a phase corrector (deformable mirror with piezoelectric actuators); a beam splitter (dichroic filter, or a pickoff sending only the reference star to the wavefront sensor); a wavefront sensor (usually a fast frame-transfer CCD); a control loop (calculates phase corrections from the sensor output); and a science camera (CCD or IR hybrid array).</p>
+          <p class="l-vi">Các thành phần của một hệ AO thực tế: quang học chuẩn trực (đảm bảo hiệu chỉnh pha đúng cho mọi phần mặt sóng); bộ chỉnh pha (gương biến dạng với các cơ cấu áp điện); bộ tách chùm (dichroic filter, hoặc pickoff gửi riêng sao tham chiếu tới cảm biến mặt sóng); cảm biến mặt sóng (thường là CCD frame-transfer tốc độ cao); vòng điều khiển (tính hiệu chỉnh pha từ đầu ra cảm biến); và camera khoa học (CCD hoặc mảng lai hồng ngoại).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Notice the wavefront sensor is itself a CCD, tying this slide directly back to the entire Detectors section (slides 5-30) -- adaptive optics is as much a detector-engineering problem as an optics one.</span><span class="l-vi">Lưu ý cảm biến mặt sóng chính là một CCD, nối trực tiếp slide này với toàn bộ phần Đầu dò (slide 5-30) — quang học thích nghi vừa là bài toán kỹ thuật đầu dò vừa là bài toán quang học.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s58">
+      <div class="slide-card-head">
+        <span class="slide-num">#58</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="58" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-58.webp" alt="Slide 58" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Creating an artificial star with a laser</span><span class="l-vi">Tạo sao nhân tạo bằng laser</span></h3>
+          <p class="l-en">If there's no close-by natural guide star bright enough, create one with a laser: a laser beam creates an artificial 'star' at an altitude of 100 km in the atmosphere, which the AO system can use as its wavefront reference instead of a real star.</p>
+          <p class="l-vi">Nếu không có sao dẫn đường tự nhiên đủ sáng ở gần, tạo một sao nhân tạo bằng laser: một chùm laser tạo ra một 'sao' nhân tạo ở độ cao 100 km trong khí quyển, mà hệ AO dùng làm tham chiếu mặt sóng thay cho một sao thật.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This solves the sky-coverage limitation named back on Part 1 slide 62 ('a bright natural guide star... limits usable sky area') — a laser guide star means AO can point almost anywhere, not just near bright stars, which is why laser guide star systems are now standard on major observatories like Keck.</span><span class="l-vi">Đây là giải pháp cho hạn chế vùng trời khả dụng đã nêu ở slide 62 Part 1 ('một ngôi sao dẫn đường tự nhiên đủ sáng... giới hạn vùng trời khả dụng') — sao dẫn đường laser nghĩa là AO có thể chĩa gần như bất kỳ đâu, không chỉ gần sao sáng, đây là lý do hệ sao dẫn đường laser giờ là chuẩn mực ở các đài quan sát lớn như Keck.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s59">
+      <div class="slide-card-head">
+        <span class="slide-num">#59</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="59" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-59.webp" alt="Slide 59" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Schematic of an adaptive optics system</span><span class="l-vi">Sơ đồ hệ quang học thích nghi</span></h3>
+          <p class="l-en">A feedback loop diagram: each new cycle corrects the (small) errors left over from the previous cycle.</p>
+          <p class="l-vi">Sơ đồ vòng phản hồi: mỗi chu kỳ mới sửa các sai số (nhỏ) còn sót lại từ chu kỳ trước.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the control-theory picture behind the 'control loop' component named in slide 57's component list, and the reason AO performance (Strehl ratio, slide 63) is never perfect: each cycle only corrects what the PREVIOUS cycle got wrong, so there is always a one-step lag behind the atmosphere's true current state.</span><span class="l-vi">Đây là hình ảnh lý thuyết điều khiển đứng sau thành phần 'vòng điều khiển' nêu trong danh sách linh kiện ở slide 57, và là lý do hiệu năng AO (tỉ số Strehl, slide 63) không bao giờ hoàn hảo: mỗi chu kỳ chỉ sửa những gì chu kỳ TRƯỚC làm sai, nên luôn có một độ trễ một bước so với trạng thái thật hiện tại của khí quyển.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s60">
+      <div class="slide-card-head">
+        <span class="slide-num">#60</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="60" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-60.webp" alt="Slide 60" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Effect of adaptive optics</span><span class="l-vi">Hiệu quả của quang học thích nghi</span></h3>
+          <p class="l-en">A real comparison image: the infrared galactic-center field at 2.2 microns, 13x13 arcsec, 15-minute exposure. Without AO compensation: 0.57 arcsec seeing, stars appear as large blurred blobs. With AO compensation: 0.13 arcsec FWHM, the same field resolves into dozens of distinct point sources.</p>
+          <p class="l-vi">Một ảnh so sánh thật: trường tâm Ngân Hà hồng ngoại ở 2.2 micron, 13×13 arcsec, phơi sáng 15 phút. Không có hiệu chỉnh AO: seeing 0.57 arcsec, các sao hiện thành những đốm mờ lớn. Có hiệu chỉnh AO: FWHM 0.13 arcsec, cùng trường đó phân giải thành hàng chục nguồn điểm riêng biệt.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">A striking real number: 0.57 arcsec -&gt; 0.13 arcsec is better than a 4x improvement in resolution from AO alone, on the very target (the galactic center) that slide 31 of Part 1 used to motivate why adaptive optics exists.</span><span class="l-vi">Một con số thật rất ấn tượng: 0.57 arcsec → 0.13 arcsec là cải thiện độ phân giải hơn 4 lần chỉ nhờ AO, trên đúng mục tiêu (tâm Ngân Hà) mà slide 31 của Part 1 từng dùng để minh hoạ lý do quang học thích nghi ra đời.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s61">
+      <div class="slide-card-head">
+        <span class="slide-num">#61</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="61" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-61.webp" alt="Slide 61" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Astronomical Seeing: three kinds and their remedies</span><span class="l-vi">Seeing thiên văn: ba loại và cách khắc phục</span></h3>
+          <p class="l-en">A summary of three distinct kinds of seeing and their fixes: (1) Atmospheric seeing -&gt; fixed with adaptive optics; (2) Dome seeing -&gt; fixed with a square dome, slit, windows, wind screen (down to about 0.2 arcsec); (3) Mirror seeing -&gt; fixed by cooling the primary mirror during daytime (about 0.2 arcsec in V-band).</p>
+          <p class="l-vi">Tóm tắt ba loại seeing khác nhau và cách khắc phục: (1) Seeing khí quyển → khắc phục bằng quang học thích nghi; (2) Dome seeing → khắc phục bằng vòm hình vuông, khe, cửa sổ, tấm chắn gió (giảm còn khoảng 0.2 arcsec); (3) Mirror seeing → khắc phục bằng làm lạnh gương chính vào ban ngày (khoảng 0.2 arcsec ở V-band).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This slide is the answer key to slide 56's three-sources list (upper atmosphere, local atmosphere, dome) -- each source now has a named, numeric remedy.</span><span class="l-vi">Slide này chính là đáp án cho danh sách 3 nguồn ở slide 56 (khí quyển cao, khí quyển cục bộ, dome) — mỗi nguồn giờ có một cách khắc phục cụ thể, có con số đi kèm.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s62">
+      <div class="slide-card-head">
+        <span class="slide-num">#62</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="62" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-62.webp" alt="Slide 62" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Turbulence from wind over the telescope dome</span><span class="l-vi">Nhiễu loạn do gió thổi qua vòm kính</span></h3>
+          <p class="l-en">A computational fluid dynamics simulation (D. de Young) showing wind flow over a circular dome (left) and a dome with its slit open (right): turbulent (red/yellow, high-speed) airflow visibly concentrates right at the dome's opening and along its curved surface.</p>
+          <p class="l-vi">Một mô phỏng động lực học chất lưu tính toán (D. de Young) cho thấy dòng gió qua một vòm tròn (trái) và một vòm có khe mở (phải): dòng khí nhiễu loạn (đỏ/vàng, tốc độ cao) tập trung rõ rệt ngay tại khe mở của vòm và dọc theo bề mặt cong của nó.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the real fluid-dynamics evidence behind 'dome seeing' from slides 56 and 61 -- it is not an abstract concept, it is literally visible wind turbulence concentrated exactly where starlight enters the dome.</span><span class="l-vi">Đây là bằng chứng động lực học chất lưu thật đứng sau 'dome seeing' ở slide 56 và 61 — đây không phải khái niệm trừu tượng, mà là nhiễu loạn gió nhìn thấy được, tập trung đúng ngay chỗ ánh sáng sao đi vào vòm.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s63">
+      <div class="slide-card-head">
+        <span class="slide-num">#63</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="63" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-63.webp" alt="Slide 63" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Mirror seeing</span><span class="l-vi">Seeing do gương</span></h3>
+          <p class="l-en">Turbulence within the dome: when a mirror is warmer than the surrounding dome air, convective equilibrium currents form right above its surface, degrading images ('mirror seeing'). Remedies: cool the mirror itself, or blow air over it.</p>
+          <p class="l-vi">Nhiễu loạn bên trong vòm: khi gương ấm hơn không khí trong vòm, các dòng đối lưu hình thành ngay trên bề mặt gương, làm giảm chất lượng ảnh ('mirror seeing'). Khắc phục: làm lạnh chính gương, hoặc thổi khí qua bề mặt gương.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the third and final remedy promised by slide 61's summary table, completing the trio: atmospheric seeing -&gt; AO, dome seeing -&gt; dome design (slide 62), mirror seeing -&gt; cooling (here) — together these three fixes are the full practical answer to 'how do you actually get good ground-based images' before the deck moves on to the completely different detector-side trick of Lucky imaging.</span><span class="l-vi">Đây là cách khắc phục thứ ba và cuối cùng mà bảng tóm tắt ở slide 61 đã hứa, hoàn thành bộ ba: seeing khí quyển → AO, dome seeing → thiết kế vòm (slide 62), seeing do gương → làm lạnh (ở đây) — cùng nhau ba cách khắc phục này là câu trả lời thực tế đầy đủ cho 'làm sao để thực sự có ảnh mặt đất tốt' trước khi bài giảng chuyển sang thủ thuật hoàn toàn khác về phía đầu dò là Lucky imaging.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s64">
+      <div class="slide-card-head">
+        <span class="slide-num">#64</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="64" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-64.webp" alt="Slide 64" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Lucky imaging</span><span class="l-vi">Kỹ thuật Lucky imaging</span></h3>
+          <p class="l-en">Lucky imaging uses a high-speed camera with exposure times short enough (100 ms or less) that changes in the Earth's atmosphere during the exposure are minimal. Example comparison: a 21-minute single long exposure gives an ordinary blurred image; a single short exposure (from a set of 50,000 images/40 sec) can by chance be very high quality; averaging the 500 best of those short images gives a final image sharper than the long exposure.</p>
+          <p class="l-vi">Lucky imaging dùng camera tốc độ cao với thời gian phơi sáng đủ ngắn (100 ms hoặc ít hơn) để biến đổi của khí quyển trong lúc phơi sáng là tối thiểu. Ví dụ so sánh: một ảnh phơi sáng dài 21 phút cho ảnh mờ thông thường; một ảnh đơn phơi sáng ngắn (trong bộ 50.000 ảnh/40 giây) có thể tình cờ rất sắc nét; cộng trung bình 500 ảnh ngắn tốt nhất trong số đó cho ảnh cuối sắc nét hơn hẳn ảnh phơi sáng dài.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This closes the 'seeing' role (started slide 40) with a purely detector-side fix (fast readout, select the best frames) that needs no deformable mirror at all -- a nice contrast with the AO hardware of slides 54-60.</span><span class="l-vi">Slide này khép lại vai trò 'seeing' (bắt đầu từ slide 40) bằng một cách khắc phục thuần phía đầu dò (đọc nhanh, chọn khung hình tốt nhất) mà không cần gương biến dạng nào cả — một đối lập thú vị với phần cứng AO ở slide 54-60.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s65">
+      <div class="slide-card-head">
+        <span class="slide-num">#65</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="65" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-65.webp" alt="Slide 65" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Atmosphere as a gas cloud</span><span class="l-vi">Khí quyển như đám mây khí</span></h3>
+          <p class="l-en">Section divider for the third and final role of the atmosphere: as a gas cloud, with two sub-topics: 1. Extinction; 2. Emission.</p>
+          <p class="l-vi">Slide chia phần cho vai trò thứ ba và cuối cùng của khí quyển: như một đám mây khí, với hai tiểu mục: 1. Tiêu tán (Extinction); 2. Phát xạ (Emission).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the last of the three roles outlined on slide 33, and the one most directly tied to Module 05 (Photometry) of this site: extinction and emission are exactly the two things you must correct for before any raw CCD count can become a scientifically meaningful magnitude.</span><span class="l-vi">Đây là vai trò cuối cùng trong ba vai trò nêu ở slide 33, và là vai trò gắn trực tiếp nhất với Module 05 (Trắc quang) của site này: tiêu tán và phát xạ chính xác là hai thứ phải hiệu chỉnh trước khi bất kỳ giá trị đếm CCD thô nào có thể trở thành một cấp sao có ý nghĩa khoa học.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s66">
+      <div class="slide-card-head">
+        <span class="slide-num">#66</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="66" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-66.webp" alt="Slide 66" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Extinction: the flux equation</span><span class="l-vi">Tiêu tán: phương trình thông lượng</span></h3>
+          <p class="l-en">The observed flux f is related to the actual stellar flux f0_lambda outside the Earth's atmosphere through three factors: T_lambda, the transmission of the atmosphere; R_lambda, the efficiency of the telescope and detector; and S_lambda, the transmission of the filter.</p>
+          <p class="l-vi">Thông lượng quan sát được f liên hệ với thông lượng sao thật f0_λ bên ngoài khí quyển Trái Đất qua ba yếu tố: T_λ, độ truyền qua của khí quyển; R_λ, hiệu suất của kính và đầu dò; và S_λ, độ truyền qua của filter.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Of these three factors, only T_lambda (atmospheric transmission) is what the rest of this section (slides 67-77) actually quantifies — R_lambda (telescope+detector efficiency) was already covered as quantum efficiency in the Detectors section (slide 5), and S_lambda (filter transmission) was tabulated for real UBVRIJHK filters in Module 05's Johnson-Cousins-Glass table.</span><span class="l-vi">Trong ba yếu tố này, chỉ T_λ (độ truyền qua khí quyển) là thứ phần còn lại của mục này (slide 67-77) thực sự định lượng — R_λ (hiệu suất kính+đầu dò) đã được bàn như hiệu suất lượng tử ở phần Đầu dò (slide 5), còn S_λ (độ truyền qua filter) đã được lập bảng cho các filter UBVRIJHK thật trong bảng Johnson-Cousins-Glass của Module 05.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s67">
+      <div class="slide-card-head">
+        <span class="slide-num">#67</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="67" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-67.webp" alt="Slide 67" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Extinction correction</span><span class="l-vi">Hiệu chỉnh tiêu tán</span></h3>
+          <p class="l-en">Even within the atmospheric windows, transmission can be significantly degraded. This extinction of starlight needs correcting, to get the magnitude of a star 'at the top of the atmosphere': m_lambda,true = m_lambda,obs - k_lambda*X, where X is the airmass and the extinction coefficient k is strongly wavelength-dependent. Extinction coefficients are also, unfortunately, time- and location-dependent: one needs to measure them as part of the observing run.</p>
+          <p class="l-vi">Ngay cả trong các cửa sổ khí quyển, độ truyền qua vẫn có thể bị suy giảm đáng kể. Tiêu tán ánh sáng sao này cần được hiệu chỉnh, để có cấp sao 'ở đỉnh khí quyển': m_λ,true = m_λ,obs − k_λ·X, với X là airmass và hệ số tiêu tán k phụ thuộc mạnh vào bước sóng. Hệ số tiêu tán, thật không may, còn phụ thuộc thời gian và địa điểm — phải đo lại cho mỗi đêm quan sát.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This formula and its airmass calculator are built into Module 01 of this site; the 'measure it fresh each run' warning here is exactly why real observing proposals budget time for standard-star calibration, not just the science target.</span><span class="l-vi">Công thức này và máy tính airmass đi kèm đã được dựng vào Module 01 của site; lời cảnh báo 'phải đo lại mỗi đêm' ở đây chính là lý do các đề xuất quan sát thật luôn dành thời gian riêng để hiệu chuẩn sao chuẩn, không chỉ dành cho mục tiêu khoa học.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s68">
+      <div class="slide-card-head">
+        <span class="slide-num">#68</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="68" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-68.webp" alt="Slide 68" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Atmospheric extinction: real curves</span><span class="l-vi">Tiêu tán khí quyển: đường cong thật</span></h3>
+          <p class="l-en">Two real reference plots: extinction (mag) vs wavelength at zenith (a steadily decreasing curve, steep in the blue); and airmass (plotted as magnitudes lost) vs zenith angle z (a curve that rises slowly then steeply near z=90 deg). Three worked numbers given: at z=60 deg one looks through 2 airmass (plane-parallel approximation); at z=71 deg, 3 airmass (spherical-shell model); at the limit z=90 deg, 38 airmass (derived with the spherical-shell formula).</p>
+          <p class="l-vi">Hai đồ thị tra cứu thật: tiêu tán (mag) theo bước sóng ở thiên đỉnh (đường giảm dần đều, dốc ở vùng xanh lam); và airmass (vẽ dưới dạng số cấp sao mất đi) theo góc thiên đỉnh z (đường tăng chậm rồi tăng vọt gần z=90°). Ba con số tính sẵn: ở z=60° nhìn qua 2 airmass (xấp xỉ phẳng song song); ở z=71°, 3 airmass (mô hình vỏ cầu); ở giới hạn z=90°, 38 airmass (suy ra bằng công thức vỏ cầu).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Verified: sec(60 deg)=2 matches exactly; but sec(90 deg) diverges to infinity, so the slide's own text is explicit that the z=90 deg value (38) comes from a SEPARATE spherical-shell formula, not from extending sec(z) -- a common student mistake is to misuse sec(z) all the way to the horizon.</span><span class="l-vi">Đã kiểm chứng: sec(60°)=2 khớp chính xác; nhưng sec(90°) phân kỳ ra vô cực, nên chính văn bản của slide nói rõ giá trị ở z=90° (38) đến từ một công thức vỏ cầu RIÊNG, không phải từ việc kéo dài sec(z) — một lỗi hay gặp của học viên là dùng sai sec(z) tới tận chân trời.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s69">
+      <div class="slide-card-head">
+        <span class="slide-num">#69</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="69" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-69.webp" alt="Slide 69" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Magnitude calibration: why extinction matters</span><span class="l-vi">Hiệu chuẩn cấp sao: vì sao tiêu tán quan trọng</span></h3>
+          <p class="l-en">To calculate proper magnitudes on an absolute scale, one needs to correct for extinction in photometry: quote magnitudes as seen 'at the top of the atmosphere'; understand how many magnitudes of flux are lost per given amount of atmosphere; this depends on altitude above the horizon. Definitions: Z (zenith distance) is the angle between zenith and the star, = 90 deg - altitude; one airmass is the amount of atmosphere seen at Z=0 deg; X is the total atmosphere column, in units of airmass.</p>
+          <p class="l-vi">Để tính cấp sao đúng trên thang tuyệt đối, cần hiệu chỉnh tiêu tán trong trắc quang: công bố cấp sao như nhìn thấy 'ở đỉnh khí quyển'; hiểu được bao nhiêu cấp sao thông lượng bị mất trên một lượng khí quyển cho trước; điều này phụ thuộc độ cao trên chân trời. Định nghĩa: Z (góc thiên đỉnh) là góc giữa thiên đỉnh và sao, = 90° − độ cao; một airmass là lượng khí quyển nhìn thấy ở Z=0°; X là tổng cột khí quyển, tính bằng đơn vị airmass.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This slide is purely vocabulary (Z, airmass, X defined precisely) before the actual formulas arrive on the next slide — worth memorizing Z = 90-altitude exactly, since every later extinction and coordinate formula in this deck uses Z, not altitude, as the natural variable.</span><span class="l-vi">Slide này thuần tuý từ vựng (định nghĩa chính xác Z, airmass, X) trước khi công thức thật xuất hiện ở slide sau — đáng nhớ chính xác Z = 90 − độ cao, vì mọi công thức tiêu tán và tọa độ sau này trong bài giảng đều dùng Z, không phải độ cao, làm biến số tự nhiên.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s70">
+      <div class="slide-card-head">
+        <span class="slide-num">#70</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="70" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-70.webp" alt="Slide 70" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Airmass: plane-parallel and spherical-shell formulas</span><span class="l-vi">Airmass: công thức phẳng song song và vỏ cầu</span></h3>
+          <p class="l-en">Plane-parallel approximation: cos(z) = 1/X, i.e. X = sec(z) (good for Z &lt;= 60 deg): Z=0 -&gt; X=1, Z=60 -&gt; X=2, Z=90 -&gt; X=38 is NOT from this formula (it diverges). Spherical-shell atmospheric correction: cos(z) = sin(phi)sin(delta) + cos(phi)cos(delta)cos(h), where phi is latitude, delta the star's declination, h the hour angle.</p>
+          <p class="l-vi">Xấp xỉ phẳng song song: cos(z) = 1/X, tức X = sec(z) (tốt khi Z ≤ 60°): Z=0 → X=1, Z=60 → X=2, còn Z=90 → X=38 KHÔNG đến từ công thức này (nó phân kỳ). Hiệu chỉnh khí quyển mô hình vỏ cầu: cos(z) = sin(φ)sin(δ) + cos(φ)cos(δ)cos(h), với φ là vĩ độ, δ là xích vĩ sao, h là góc giờ.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This cos(z) formula is algebraically the SAME spherical-trigonometry identity as sin(a) on slide 37 (since altitude a = 90-z, sin(a) = cos(z)) -- the 'celestial coordinates' and 'extinction' categories of the Classic Exercise Bank both reduce to this one triangle.</span><span class="l-vi">Công thức cos(z) này về mặt đại số CHÍNH LÀ cùng một đẳng thức lượng giác cầu với sin(a) ở slide 37 (vì độ cao a = 90−z, nên sin(a) = cos(z)) — cả hai nhóm 'hệ tọa độ thiên văn' và 'tiêu tán khí quyển' trong Ngân hàng bài tập kinh điển đều quy về đúng một tam giác cầu này.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s71">
+      <div class="slide-card-head">
+        <span class="slide-num">#71</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="71" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-71.webp" alt="Slide 71" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Extinction coefficients for standard UBVRI filters</span><span class="l-vi">Hệ số tiêu tán cho bộ lọc chuẩn UBVRI</span></h3>
+          <p class="l-en">k is steeper going from red to blue. For standard UBVRI filters, k is approximately: kU = 0.50 mag/airmass; kB = 0.25 mag/airmass; kV = 0.20 mag/airmass; kI = 0.05 mag/airmass.</p>
+          <p class="l-vi">k dốc hơn khi đi từ đỏ sang xanh lam. Với bộ lọc chuẩn UBVRI, k xấp xỉ: kU = 0.50 mag/airmass; kB = 0.25 mag/airmass; kV = 0.20 mag/airmass; kI = 0.05 mag/airmass.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">These four numbers are exactly what Module 01's airmass/extinction calculator on this site uses as preset examples, and they are the direct numeric cause of the reddening effect explained on the very next slide: kU (0.50) is ten times larger than kI (0.05), so blue light is extinguished far faster than red as airmass increases.</span><span class="l-vi">Bốn con số này chính xác là ví dụ mặc định mà máy tính airmass/tiêu tán của Module 01 trên site này dùng, và chúng là nguyên nhân bằng số trực tiếp cho hiệu ứng đỏ hoá giải thích ở slide ngay sau: kU (0.50) lớn gấp mười lần kI (0.05), nên ánh sáng xanh lam bị tiêu tán nhanh hơn hẳn ánh sáng đỏ khi airmass tăng.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s72">
+      <div class="slide-card-head">
+        <span class="slide-num">#72</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="72" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-72.webp" alt="Slide 72" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Color extinction and the reddening effect</span><span class="l-vi">Tiêu tán màu và hiệu ứng đỏ hoá</span></h3>
+          <p class="l-en">Color shows an airmass effect too. The color extinction coefficient: C0 = B0-V0 = (BX - kB*X) - (VX - kV*X) = (B-V)X - X(kB-kV) = C - kC*X. The higher the airmass, the redder the stars appear.</p>
+          <p class="l-vi">Màu cũng thể hiện hiệu ứng airmass. Hệ số tiêu tán màu: C0 = B0−V0 = (BX − kB·X) − (VX − kV·X) = (B−V)X − X(kB−kV) = C − kC·X. Airmass càng cao, sao càng có vẻ đỏ hơn.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is pure algebra applied twice: take the single-filter extinction equation from slide 67 (m_true = m_obs - kX) once for B and once for V, then subtract the two — the kC = kB-kV that falls out is exactly why color (B-V), not just brightness, drifts with airmass over a night.</span><span class="l-vi">Đây là đại số thuần tuý áp dụng hai lần: lấy phương trình tiêu tán một filter từ slide 67 (m_true = m_obs − kX) một lần cho B và một lần cho V, rồi trừ hai phương trình — kC = kB−kV rơi ra chính là lý do màu (B−V), không chỉ độ sáng, trôi dạt theo airmass suốt một đêm quan sát.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s73">
+      <div class="slide-card-head">
+        <span class="slide-num">#73</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="73" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-73.webp" alt="Slide 73" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">First-order extinction correction</span><span class="l-vi">Hiệu chỉnh tiêu tán bậc một</span></h3>
+          <p class="l-en">Extinction is difficult to model exactly since it depends on many atmospheric variables. A first-order approximation accounts for the largest contributor, airmass variation: v0 = v - k"v*X; (b-v)0 = (b-v) - k"bv*X; (u-b)0 = (u-b) - k"ub*X, where k" is the principal extinction coefficient (mag/airmass) and subscript 0 denotes magnitudes above the atmosphere. The coefficients are found by following one star through changing airmass and plotting color index or magnitude vs X: the slope of the line is k", the intercept is m0.</p>
+          <p class="l-vi">Tiêu tán khó mô hình hoá chính xác vì phụ thuộc nhiều biến khí quyển. Xấp xỉ bậc một tính tới yếu tố lớn nhất, biến thiên airmass: v0 = v − k″v·X; (b−v)0 = (b−v) − k″bv·X; (u−b)0 = (u−b) − k″ub·X, với k″ là hệ số tiêu tán chính (mag/airmass) và chỉ số 0 ký hiệu cấp sao trên đỉnh khí quyển. Hệ số được xác định bằng cách theo dõi một sao qua các airmass khác nhau rồi vẽ chỉ số màu hoặc cấp sao theo X: độ dốc của đường thẳng là k″, giao điểm trục tung là m0.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the standard observational recipe implied by slide 67's warning ('measure extinction as part of your observing run'): track one star across the night as it changes airmass, fit a straight line, read off k" from the slope.</span><span class="l-vi">Đây chính là quy trình quan sát chuẩn mà lời cảnh báo ở slide 67 ngụ ý ('đo tiêu tán như một phần của buổi quan sát'): theo dõi một sao suốt đêm khi airmass thay đổi, fit một đường thẳng, đọc k″ từ độ dốc.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s74">
+      <div class="slide-card-head">
+        <span class="slide-num">#74</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="74" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-74.webp" alt="Slide 74" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Reduction to a standard photometric system</span><span class="l-vi">Quy đổi về hệ trắc quang chuẩn</span></h3>
+          <p class="l-en">Beyond correcting for airmass, one also needs to account for differences between your own equipment (telescope + detector + filter) and the standard system. Standard magnitudes and colors: V = epsilon(B-V) + v0 + xi_V; (B-V) = mu(b-v)0 + xi_bv; (U-B) = psi(u-b)0 + xi_ub. U,B,V are standard magnitudes, the xi's are zero-points, and epsilon, mu, psi are transformation coefficients. Zero-points and transformation coefficients are determined by measuring several stars with known standard magnitudes and colors: the slope of the best-fit line of (V-v0) vs (B-V) gives epsilon.</p>
+          <p class="l-vi">Ngoài hiệu chỉnh airmass, còn cần tính tới khác biệt giữa chính thiết bị của bạn (kính + đầu dò + filter) và hệ chuẩn. Cấp sao và màu chuẩn: V = ε(B−V) + v0 + ξV; (B−V) = μ(b−v)0 + ξbv; (U−B) = ψ(u−b)0 + ξub. U,B,V là cấp sao chuẩn, các ξ là điểm-không (zero-point), và ε, μ, ψ là hệ số chuyển đổi. Điểm-không và hệ số chuyển đổi được xác định bằng cách đo vài sao đã biết cấp sao/màu chuẩn: độ dốc đường fit tốt nhất của (V−v0) theo (B−V) cho ra ε.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This answers a question the Pogson equation (Module 05) doesn't address on its own: even after correcting for airmass (slide 73), your telescope+filter combination is not identical to anyone else's, so a second independent calibration step against known standard stars is required before your magnitudes mean the same thing as everyone else's published magnitudes.</span><span class="l-vi">Slide này trả lời một câu hỏi mà phương trình Pogson (Module 05) tự nó không giải quyết: ngay cả sau khi hiệu chỉnh airmass (slide 73), tổ hợp kính+filter của bạn không giống hệt của người khác, nên cần thêm một bước hiệu chuẩn độc lập thứ hai với các sao chuẩn đã biết trước khi cấp sao của bạn có cùng ý nghĩa với cấp sao đã công bố của người khác.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s75">
+      <div class="slide-card-head">
+        <span class="slide-num">#75</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="75" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-75.webp" alt="Slide 75" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Extinction: optical depth formulation</span><span class="l-vi">Tiêu tán: công thức theo độ sâu quang học</span></h3>
+          <p class="l-en">Ignoring Earth's curvature and assuming a plane-parallel atmosphere above altitude 30 deg: F_lambda/F_lambda0 = exp(-integral of alpha_lambda ds), where alpha_lambda is the absorption coefficient, and tau_lambda = integral of alpha_lambda ds is the optical depth. Converting to magnitudes: m_lambda - m_lambda0 = -2.5*log(F_lambda/F_lambda0).</p>
+          <p class="l-vi">Bỏ qua độ cong Trái Đất và giả sử khí quyển phẳng song song trên độ cao 30°: F_λ/F_λ0 = exp(−∫α_λ ds), với α_λ là hệ số hấp thụ, và τ_λ = ∫α_λ ds là độ sâu quang học. Chuyển sang cấp sao: m_λ − m_λ0 = −2.5·log(F_λ/F_λ0).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the first-principles physics (Beer-Lambert-style absorption, exp(-tau)) underneath the purely empirical m_true = m_obs - kX formula used since slide 67 — the next slide (76) finishes the derivation and shows exactly how k relates to tau and sec(z).</span><span class="l-vi">Đây là vật lý từ nguyên lý đầu (hấp thụ kiểu Beer-Lambert, exp(−τ)) đứng sau công thức hoàn toàn thực nghiệm m_true = m_obs − kX đã dùng từ slide 67 — slide tiếp theo (76) hoàn tất phép suy diễn và chỉ rõ k liên hệ với τ và sec(z) như thế nào.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s76">
+      <div class="slide-card-head">
+        <span class="slide-num">#76</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="76" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-76.webp" alt="Slide 76" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Extinction correction derivation</span><span class="l-vi">Suy diễn công thức hiệu chỉnh tiêu tán</span></h3>
+          <p class="l-en">m_lambda - m_lambda0 = -2.5*log(e^-tau_lambda) = 2.5*tau_lambda*log(e), giving m_lambda0 = m_lambda - 1.086*tau_lambda. The variation of tau_lambda with the star's position: cos(z) = y/s, so s = y*sec(z); ds = dy*sec(z); tau_lambda = sec(z) * integral of alpha_lambda dy; giving the final result m_lambda0 = m_lambda - k"*sec(z).</p>
+          <p class="l-vi">m_λ − m_λ0 = −2.5·log(e^−τ_λ) = 2.5·τ_λ·log(e), cho ra m_λ0 = m_λ − 1.086·τ_λ. Biến thiên của τ_λ theo vị trí sao: cos(z) = y/s, nên s = y·sec(z); ds = dy·sec(z); τ_λ = sec(z)·∫α_λ dy; cho ra kết quả cuối m_λ0 = m_λ − k″·sec(z).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This derivation is the mathematical proof of the m_true = m_obs - k*X formula first stated (without derivation) on slide 67 -- it shows explicitly why X = sec(z) specifically, not some other function of zenith angle, under the plane-parallel assumption.</span><span class="l-vi">Phép suy diễn này là chứng minh toán học cho công thức m_true = m_obs − k·X đã nêu (không chứng minh) ở slide 67 — nó chỉ rõ vì sao X = sec(z) cụ thể, không phải một hàm khác của góc thiên đỉnh, dưới giả thiết phẳng song song.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s77">
+      <div class="slide-card-head">
+        <span class="slide-num">#77</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="77" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-77.webp" alt="Slide 77" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Interstellar extinction</span><span class="l-vi">Tiêu tán liên sao</span></h3>
+          <p class="l-en">The amount of extinction varies with wavelength: highest at short wavelengths, lowest at longer wavelengths. There are approximately 30 magnitudes of visual extinction toward the centre of our galaxy; such high-extinction regions are instead studied at infrared and radio wavelengths, for obvious reasons. The extinction curve also shows a notable '2200 Angstrom bump', possibly due to carbon in the form of spherical graphite grains in the interstellar medium.</p>
+          <p class="l-vi">Mức tiêu tán biến thiên theo bước sóng: cao nhất ở bước sóng ngắn, thấp nhất ở bước sóng dài. Có khoảng 30 cấp sao tiêu tán thị giác về phía tâm thiên hà của chúng ta; các vùng tiêu tán cao như vậy thay vào đó được nghiên cứu ở bước sóng hồng ngoại và vô tuyến, vì lý do hiển nhiên. Đường cong tiêu tán còn có một 'bướu 2200 Angstrom' đáng chú ý, có thể do carbon dạng hạt than chì (graphite) hình cầu trong môi trường liên sao.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">30 magnitudes of extinction means a flux ratio of 10^(30/2.5) = 10^12 -- the galactic center is about a TRILLION times fainter in visual light than it would be unobscured, which is exactly why infrared and radio astronomy (Part 1, slides 19-20) are indispensable for studying it.</span><span class="l-vi">30 cấp sao tiêu tán nghĩa là tỉ lệ flux 10^(30/2.5) = 10^12 — tâm thiên hà mờ hơn khoảng MỘT NGHÌN TỈ lần ở ánh sáng thị giác so với khi không bị che khuất, đây chính xác là lý do thiên văn hồng ngoại và vô tuyến (Part 1, slide 19-20) không thể thiếu để nghiên cứu nó.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s78">
+      <div class="slide-card-head">
+        <span class="slide-num">#78</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="78" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-78.webp" alt="Slide 78" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Sky Brightness: lunar-phase dependence</span><span class="l-vi">Độ sáng nền trời: phụ thuộc pha Mặt Trăng</span></h3>
+          <p class="l-en">Night sky brightness is a strong function of lunar phase, from scattering of moonlight and artificial lights. A real table of night-sky surface brightness (mag/arcsec^2) by lunar age: 0 days (new moon): B=22.7, R=20.9; 7 days (half moon): B=21.6, R=19.7; 14 days (full moon): B=19.5, R=19.9.</p>
+          <p class="l-vi">Độ sáng nền trời đêm là một hàm mạnh của pha Mặt Trăng, do tán xạ ánh trăng và ánh sáng nhân tạo. Một bảng thật về độ sáng bề mặt bầu trời đêm (mag/arcsec²) theo tuổi Mặt Trăng: 0 ngày (trăng non): B=22.7, R=20.9; 7 ngày (bán nguyệt): B=21.6, R=19.7; 14 ngày (trăng tròn): B=19.5, R=19.9.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This exact table is reproduced in Module 01 of this site, with the reading trap spelled out: smaller mag/arcsec^2 means a BRIGHTER sky, so full moon (19.5) is the brightest night in B, matching intuition even though the number itself is smaller.</span><span class="l-vi">Đúng bảng này đã được đưa vào Module 01 của site, kèm lưu ý bẫy đọc: mag/arcsec² càng nhỏ nghĩa là bầu trời càng SÁNG, nên trăng tròn (19.5) là đêm sáng nhất ở dải B, khớp trực giác dù bản thân con số lại nhỏ hơn.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s79">
+      <div class="slide-card-head">
+        <span class="slide-num">#79</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="79" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-79.webp" alt="Slide 79" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Night sky spectra: dark, bright, and solar</span><span class="l-vi">Phổ nền trời đêm: tối, sáng, và Mặt Trời</span></h3>
+          <p class="l-en">A real spectrum plot (Patat 2004): red = dark night spectrum, blue = bright night spectrum, black = approximate solar spectrum, with the B, V, R, I filter passbands shown above for reference. The dark night spectrum is dominated by sharp emission lines rather than the smooth continuum seen on bright nights.</p>
+          <p class="l-vi">Một đồ thị phổ thật (Patat 2004): đỏ = phổ đêm tối, xanh dương = phổ đêm sáng, đen = phổ Mặt Trời xấp xỉ, với dải thông của các filter B, V, R, I vẽ phía trên để đối chiếu. Phổ đêm tối bị chi phối bởi các vạch phát xạ sắc nét thay vì continuum trơn như ở đêm sáng.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">The bright-night spectrum closely tracks the solar spectrum's shape -- direct visual proof that scattered moonlight (reflected sunlight) is the dominant source of sky brightness on bright nights, exactly as slide 78's table quantifies.</span><span class="l-vi">Phổ đêm sáng bám rất sát hình dạng phổ Mặt Trời — bằng chứng trực quan trực tiếp rằng ánh trăng tán xạ (ánh sáng Mặt Trời phản xạ) là nguồn chi phối độ sáng nền trời vào đêm sáng, đúng như bảng ở slide 78 đã định lượng.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s80">
+      <div class="slide-card-head">
+        <span class="slide-num">#80</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="80" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-80.webp" alt="Slide 80" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Night Sky Brightness: emission sources</span><span class="l-vi">Độ sáng nền trời: các nguồn phát xạ</span></h3>
+          <p class="l-en">Emission contributions to sky brightness: natural (oxygen, OH airglow lines) and artificial (mercury and sodium vapor lamps). These depend on time of night, solar activity, etc.</p>
+          <p class="l-vi">Các đóng góp phát xạ vào độ sáng nền trời: tự nhiên (oxy, vạch OH airglow) và nhân tạo (đèn hơi thuỷ ngân và natri). Phụ thuộc thời điểm trong đêm, hoạt động Mặt Trời, v.v.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This names the actual sharp emission lines visible in slide 79's dark-night spectrum (red curve) -- OH and oxygen airglow, not scattered light, dominate a truly dark, moonless sky.</span><span class="l-vi">Đây gọi tên chính các vạch phát xạ sắc nét thấy được trong phổ đêm tối ở slide 79 (đường đỏ) — airglow OH và oxy, không phải ánh sáng tán xạ, chi phối một bầu trời thật sự tối, không trăng.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s81">
+      <div class="slide-card-head">
+        <span class="slide-num">#81</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="81" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-81.webp" alt="Slide 81" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Zodiacal Light</span><span class="l-vi">Ánh sáng hoàng đạo</span></h3>
+          <p class="l-en">COBE-DIRBE annual-averaged maps of the entire sky, showing the zodiacal light: sunlight scattered by interplanetary dust in the ecliptic plane, visible as a diffuse glow brightest along the ecliptic and toward the Sun.</p>
+          <p class="l-vi">Bản đồ trung bình năm toàn bầu trời của COBE-DIRBE, cho thấy ánh sáng hoàng đạo: ánh sáng Mặt Trời tán xạ bởi bụi liên hành tinh trong mặt phẳng hoàng đạo, hiện thành một quầng sáng khuếch tán, sáng nhất dọc theo mặt phẳng hoàng đạo và về phía Mặt Trời.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is a third, purely natural, hard-to-avoid contributor to sky brightness alongside moonlight (slide 78) and airglow (slide 80) — unlike light pollution (Part 1, slide 29), zodiacal light cannot be fixed by better site selection, since it comes from dust throughout the Solar System itself, not from Earth.</span><span class="l-vi">Đây là đóng góp thứ ba vào độ sáng nền trời, hoàn toàn tự nhiên và khó tránh, bên cạnh ánh trăng (slide 78) và airglow (slide 80) — khác với ô nhiễm ánh sáng (Part 1, slide 29), ánh sáng hoàng đạo không thể khắc phục bằng cách chọn địa điểm tốt hơn, vì nó đến từ bụi trong chính Hệ Mặt Trời, không phải từ Trái Đất.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s82">
+      <div class="slide-card-head">
+        <span class="slide-num">#82</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="82" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-82.webp" alt="Slide 82" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Dark Sky Brightness: comparing observatories</span><span class="l-vi">Độ sáng nền trời tối: so sánh các đài quan sát</span></h3>
+          <p class="l-en">A real table (adapted from Patat 2003): dark-time zenith night-sky brightness (mag/arcsec^2) in U,B,V, R,I at seven major observatory sites: La Silla, Kitt Peak, Cerro Tololo, Calar Alto, La Palma, Mauna Kea, and Paranal. Values cluster closely (B around 22.6-22.9, V around 21.5-21.9), but real differences remain, e.g. I-band is darkest at La Palma (20.0) and brightest at Calar Alto (18.7).</p>
+          <p class="l-vi">Một bảng thật (từ Patat 2003): độ sáng nền trời đêm ở thiên đỉnh, không trăng (mag/arcsec²) ở các dải U,B,V,R,I tại bảy đài quan sát lớn: La Silla, Kitt Peak, Cerro Tololo, Calar Alto, La Palma, Mauna Kea, và Paranal. Giá trị khá gần nhau (B quanh 22.6-22.9, V quanh 21.5-21.9), nhưng vẫn có khác biệt thật, vd dải I tối nhất ở La Palma (20.0) và sáng nhất ở Calar Alto (18.7).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This real comparison explains, with numbers, why the major telescopes listed back in Part 1 slide 25 (VLT at Paranal, Keck/Subaru at Mauna Kea, GTC at La Palma) sit at exactly these sites -- it is not just about clear weather, the dark-sky brightness itself is measurably among the best on Earth here.</span><span class="l-vi">So sánh thật này giải thích, bằng số liệu, vì sao các kính thiên văn lớn đã liệt kê ở slide 25 Part 1 (VLT tại Paranal, Keck/Subaru tại Mauna Kea, GTC tại La Palma) lại đặt đúng những địa điểm này — không chỉ vì thời tiết quang đãng, mà độ sáng nền trời tối tự nó đã đo được thuộc hàng tốt nhất Trái Đất ở đây.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s83">
+      <div class="slide-card-head">
+        <span class="slide-num">#83</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="83" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part2/slide-83.webp" alt="Slide 83" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Thank you for your attention!</span><span class="l-vi">Cảm ơn đã theo dõi!</span></h3>
+          <p class="l-en">Closing slide of Part 2.</p>
+          <p class="l-vi">Slide kết thúc Part 2.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This closes a 149-slide arc across both lecture files (65 in Part 1, 83 here) that ran from 'why astronomy differs from lab physics' (Part 1, slide 5) all the way to real dark-sky brightness tables at named observatories — Part 3 (Imaging, Photometry, Statistics, Python, per the Part 1 slide 3 syllabus) would be the natural next lecture file, not yet provided to this site.</span><span class="l-vi">Slide này khép lại một chuỗi 149 slide xuyên suốt cả hai file bài giảng (65 ở Part 1, 83 ở đây), đi từ 'vì sao thiên văn học khác vật lý phòng thí nghiệm' (Part 1, slide 5) cho tới tận các bảng độ sáng nền trời tối thật tại những đài quan sát có tên cụ thể — Part 3 (Tạo ảnh, Trắc quang, Thống kê, Python, theo đúng đề cương ở slide 3 Part 1) sẽ là file bài giảng tiếp theo tự nhiên, hiện chưa được cung cấp cho site này.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+  <h2 id="exercises">Bài tập / Exercises (10 bài, dựa trên các slide định lượng)</h2>
+  
+    <div class="ex-card">
+      <p><b>Bài 1</b> <span class="ex-ref">(dựa trên slide 12)</span></p>
+      <p class="l-en">A hypothetical detector material has a band gap Eg=0.73 eV (close to real germanium). Using lambda_max=1.24/Eg, estimate its maximum detectable wavelength, and say whether it would be more useful than silicon (Eg=1.11eV) for near-infrared astronomy.</p>
+      <p class="l-vi">Một vật liệu đầu dò giả định có band gap Eg=0.73 eV (gần với germanium thật). Dùng λ_max=1.24/Eg, ước lượng bước sóng tối đa phát hiện được, và cho biết liệu nó có hữu ích hơn silicon (Eg=1.11eV) cho thiên văn near-infrared không.</p>
+      <details>
+        <summary>Xem lời giải / Show solution</summary>
+        <p class="l-en" style="white-space:pre-line">Step 1 (plug into the formula): lambda_max = 1.24/Eg = 1.24/0.73 um.<br>Step 2 (divide): 1.24/0.73 = 1.699, round to 1.70 um.<br>Step 3 (compare to silicon): silicon's lambda_max = 1.24/1.11 = 1.12 um (slide 12).<br>Step 4 (conclude): 1.70 um &gt; 1.12 um, so this material (germanium-like) reaches further into the infrared -- yes, it would be more useful for near-IR astronomy than silicon, which is exactly why real near-IR astronomical detectors (e.g. HgCdTe, InSb) use smaller-band-gap materials than silicon, not silicon itself.</p>
+        <p class="l-vi" style="white-space:pre-line">Bước 1 (thay vào công thức): λ_max = 1.24/Eg = 1.24/0.73 μm.<br>Bước 2 (chia): 1.24/0.73 = 1.699, làm tròn 1.70 μm.<br>Bước 3 (so với silicon): λ_max của silicon = 1.24/1.11 = 1.12 μm (slide 12).<br>Bước 4 (kết luận): 1.70 μm &gt; 1.12 μm, nên vật liệu này (giống germanium) vươn xa hơn vào hồng ngoại -- có, nó sẽ hữu ích hơn silicon cho thiên văn near-IR, đây chính xác là lý do các đầu dò near-IR thiên văn thật (vd HgCdTe, InSb) dùng vật liệu band gap nhỏ hơn silicon, không dùng chính silicon.</p>
+        <p><b>Đáp số:</b> λ_max ≈ 1.70 μm
+          
+        </p>
+      </details>
+    </div>
+
+    <div class="ex-card">
+      <p><b>Bài 2</b> <span class="ex-ref">(dựa trên slide 23)</span></p>
+      <p class="l-en">A CCD's readout noise is quoted as both 3.6 electrons and 1.4 ADU for the same measurement. What is the implied gain in e-/ADU?</p>
+      <p class="l-vi">Readout noise của một CCD được công bố vừa là 3.6 electron vừa là 1.4 ADU cho cùng một phép đo. Gain ngầm định (e-/ADU) là bao nhiêu?</p>
+      <details>
+        <summary>Xem lời giải / Show solution</summary>
+        <p class="l-en" style="white-space:pre-line">Step 1 (recall the definition): gain (e-/ADU) tells you how many electrons correspond to one ADU count, so gain = (electrons) / (ADU).<br>Step 2 (plug in the two numbers for the SAME measurement): gain = 3.6 e- / 1.4 ADU.<br>Step 3 (divide): 3.6/1.4 = 2.571, round to 2.57 e-/ADU.<br>Interpretation: every ADU count read out of this Schmidt CCD corresponds to about 2.57 electrons of real charge -- this is the conversion factor needed any time you must turn a raw ADU readout-noise spec into physical electrons, or vice versa.</p>
+        <p class="l-vi" style="white-space:pre-line">Bước 1 (nhắc lại định nghĩa): gain (e-/ADU) cho biết bao nhiêu electron ứng với 1 ADU, nên gain = (số electron) / (số ADU).<br>Bước 2 (thay hai số của CÙNG một phép đo): gain = 3.6 e- / 1.4 ADU.<br>Bước 3 (chia): 3.6/1.4 = 2.571, làm tròn 2.57 e-/ADU.<br>Diễn giải: mỗi ADU đọc ra từ CCD Schmidt này tương ứng khoảng 2.57 electron điện tích thật -- đây là hệ số quy đổi cần dùng bất cứ khi nào phải chuyển thông số readout noise từ ADU thô sang electron vật lý, hoặc ngược lại.</p>
+        <p><b>Đáp số:</b> ≈ 2.57 e-/ADU
+          <span class="chk-badge">✓ đã kiểm tra bằng máy (verify_part2_and_classic_formulas.py)</span>
+        </p>
+      </details>
+    </div>
+
+    <div class="ex-card">
+      <p><b>Bài 3</b> <span class="ex-ref">(dựa trên slide 26)</span></p>
+      <p class="l-en">If a single zero (bias) frame has a readout noise of 3.6 electrons, what is the noise left after co-adding 36 such frames?</p>
+      <p class="l-vi">Nếu một ảnh zero (bias) đơn có readout noise 3.6 electron, nhiễu còn lại sau khi co-add 36 ảnh như vậy là bao nhiêu?</p>
+      <details>
+        <summary>Xem lời giải / Show solution</summary>
+        <p class="l-en" style="white-space:pre-line">Step 1 (recall the co-adding rule, slide 26): noise falls by sqrt(N) when N independent frames are averaged.<br>Step 2 (compute sqrt(N)): sqrt(36) = 6.<br>Step 3 (apply it): noise_after = noise_single / sqrt(N) = 3.6 / 6.<br>Step 4 (divide): 3.6/6 = 0.6 electrons.<br>This is exactly the Module 03 co-add calculator's formula -- notice 36 was chosen specifically because sqrt(36)=6 is a clean whole number, unlike the slide's own example of 25 frames (sqrt(25)=5, also clean) which gives 3.6/5=0.72 e-.</p>
+        <p class="l-vi" style="white-space:pre-line">Bước 1 (nhắc lại quy tắc co-add, slide 26): nhiễu giảm theo √N khi lấy trung bình N ảnh độc lập.<br>Bước 2 (tính √N): √36 = 6.<br>Bước 3 (áp dụng): nhiễu_sau = nhiễu_1_ảnh / √N = 3.6 / 6.<br>Bước 4 (chia): 3.6/6 = 0.6 electron.<br>Đây chính xác là công thức của máy tính co-add ở Module 03 -- lưu ý 36 được chọn vì √36=6 là số nguyên gọn, khác với ví dụ 25 ảnh của chính slide (√25=5, cũng gọn) cho ra 3.6/5=0.72 e-.</p>
+        <p><b>Đáp số:</b> 0.6 e-
+          <span class="chk-badge">✓ đã kiểm tra bằng máy (verify_part2_and_classic_formulas.py)</span>
+        </p>
+      </details>
+    </div>
+
+    <div class="ex-card">
+      <p><b>Bài 4</b> <span class="ex-ref">(dựa trên slide 37)</span></p>
+      <p class="l-en">An observer at latitude phi=10.4 deg (Ho Chi Minh City) watches a star with declination delta=-20 deg cross the meridian (H=0). What is its altitude at that moment?</p>
+      <p class="l-vi">Một người quan sát ở vĩ độ φ=10.4° (TP.HCM) theo dõi một sao có xích vĩ δ=−20° đi qua kinh tuyến trời (H=0). Độ cao của sao lúc đó là bao nhiêu?</p>
+      <details>
+        <summary>Xem lời giải / Show solution</summary>
+        <p class="l-en" style="white-space:pre-line">Step 1 (recall culmination formula, slide 37): altitude_max = 90 - |phi - delta|.<br>Step 2 (compute phi - delta): 10.4 - (-20) = 10.4 + 20 = 30.4.<br>Step 3 (take absolute value): |30.4| = 30.4.<br>Step 4 (subtract from 90): 90 - 30.4 = 59.6 deg.<br>So even at its highest point of the night, this southern-declination star only reaches 59.6 deg above the horizon for an observer this close to the equator -- well below the zenith, but still a comfortably observable altitude (low airmass, see Exercise 6).</p>
+        <p class="l-vi" style="white-space:pre-line">Bước 1 (nhắc lại công thức culmination, slide 37): độ cao cực đại = 90 − |φ−δ|.<br>Bước 2 (tính φ−δ): 10.4 − (−20) = 10.4 + 20 = 30.4.<br>Bước 3 (lấy trị tuyệt đối): |30.4| = 30.4.<br>Bước 4 (trừ từ 90): 90 − 30.4 = 59.6°.<br>Vậy ngay cả ở điểm cao nhất trong đêm, ngôi sao có xích vĩ Nam này chỉ đạt 59.6° trên chân trời với người quan sát gần xích đạo như vậy -- thấp hơn thiên đỉnh khá nhiều, nhưng vẫn là một độ cao quan sát được thoải mái (airmass thấp, xem Bài 6).</p>
+        <p><b>Đáp số:</b> 59.6°
+          <span class="chk-badge">✓ đã kiểm tra bằng máy (verify_part2_and_classic_formulas.py)</span>
+        </p>
+      </details>
+    </div>
+
+    <div class="ex-card">
+      <p><b>Bài 5</b> <span class="ex-ref">(dựa trên slide 37)</span></p>
+      <p class="l-en">(Circumpolar condition) At Hanoi (phi=21 deg N), what is the minimum declination delta for a northern star to never set (be circumpolar)?</p>
+      <p class="l-vi">(Điều kiện sao quanh cực) Tại Hà Nội (φ=21°N), xích vĩ δ tối thiểu để một sao ở bán cầu Bắc không bao giờ lặn (circumpolar) là bao nhiêu?</p>
+      <details>
+        <summary>Xem lời giải / Show solution</summary>
+        <p class="l-en" style="white-space:pre-line">Step 1 (recall the condition): a star is circumpolar when even its LOWEST altitude of the night (lower culmination) stays at or above the horizon, which works out to the simple threshold delta &gt;= 90 - phi (for an observer in the Northern hemisphere, phi&gt;0).<br>Step 2 (plug in phi=21): threshold = 90 - 21.<br>Step 3 (subtract): 90 - 21 = 69 deg.<br>So any star with declination delta &gt;= 69 deg N never sets as seen from Hanoi -- a much stricter condition than simply 'far north', since even Polaris-adjacent stars (delta close to 90) satisfy it comfortably, but a star at, say, delta=50 deg N does not.</p>
+        <p class="l-vi" style="white-space:pre-line">Bước 1 (nhắc lại điều kiện): một sao là circumpolar khi ngay cả độ cao THẤP NHẤT trong đêm (qua kinh tuyến dưới) vẫn ở trên hoặc bằng chân trời, rút gọn thành ngưỡng đơn giản δ ≥ 90 − φ (với người quan sát ở bán cầu Bắc, φ&gt;0).<br>Bước 2 (thay φ=21): ngưỡng = 90 − 21.<br>Bước 3 (trừ): 90 − 21 = 69°.<br>Vậy bất kỳ sao nào có xích vĩ δ ≥ 69°N sẽ không bao giờ lặn khi nhìn từ Hà Nội -- một điều kiện chặt hơn nhiều so với chỉ 'ở phía Bắc xa', vì ngay cả các sao gần Polaris (δ gần 90°) thoả mãn dễ dàng, nhưng một sao ở δ=50°N chẳng hạn thì không.</p>
+        <p><b>Đáp số:</b> δ ≥ 69°N
+          <span class="chk-badge">✓ đã kiểm tra bằng máy (verify_part2_and_classic_formulas.py)</span>
+        </p>
+      </details>
+    </div>
+
+    <div class="ex-card">
+      <p><b>Bài 6</b> <span class="ex-ref">(dựa trên slide 70)</span></p>
+      <p class="l-en">A star is observed at zenith distance z=45 deg using the plane-parallel approximation. What airmass X is it observed through, and (using kV=0.20 mag/airmass) what is the V-band extinction in magnitudes?</p>
+      <p class="l-vi">Một sao được quan sát ở góc thiên đỉnh z=45° dùng xấp xỉ phẳng song song. Airmass X là bao nhiêu, và (dùng kV=0.20 mag/airmass) độ tiêu tán ở dải V tính bằng cấp sao là bao nhiêu?</p>
+      <details>
+        <summary>Xem lời giải / Show solution</summary>
+        <p class="l-en" style="white-space:pre-line">Step 1 (recall the plane-parallel formula, slide 70): X = sec(z) = 1/cos(z).<br>Step 2 (compute cos(45 deg)): cos(45 deg) = 0.7071.<br>Step 3 (take the reciprocal): X = 1/0.7071 = 1.414.<br>Step 4 (apply the extinction formula, slide 67): extinction = k*X = 0.20 * 1.414.<br>Step 5 (multiply): 0.20 * 1.414 = 0.283 mag.<br>Sanity check: z=45 deg is safely below the z&lt;=60 deg range where this approximation is valid (slide 70's own warning), so this answer can be trusted without needing the spherical-shell correction.</p>
+        <p class="l-vi" style="white-space:pre-line">Bước 1 (nhắc lại công thức phẳng song song, slide 70): X = sec(z) = 1/cos(z).<br>Bước 2 (tính cos(45°)): cos(45°) = 0.7071.<br>Bước 3 (lấy nghịch đảo): X = 1/0.7071 = 1.414.<br>Bước 4 (áp công thức tiêu tán, slide 67): tiêu tán = k·X = 0.20 × 1.414.<br>Bước 5 (nhân): 0.20 × 1.414 = 0.283 mag.<br>Kiểm tra hợp lý: z=45° nằm an toàn dưới ngưỡng z≤60° mà xấp xỉ này còn đúng (đúng lời cảnh báo của chính slide 70), nên đáp số này tin cậy được mà không cần hiệu chỉnh vỏ cầu.</p>
+        <p><b>Đáp số:</b> X≈1.414, extinction≈0.28 mag
+          <span class="chk-badge">✓ đã kiểm tra bằng máy (verify_part2_and_classic_formulas.py)</span>
+        </p>
+      </details>
+    </div>
+
+    <div class="ex-card">
+      <p><b>Bài 7</b> <span class="ex-ref">(dựa trên slide 71)</span></p>
+      <p class="l-en">A star has observed magnitudes U_obs=11.20 and I_obs=9.85 at airmass X=1.8. Using the standard UBVRI extinction coefficients (kU=0.50, kI=0.05 mag/airmass), find its extinction-corrected U-I color.</p>
+      <p class="l-vi">Một sao có cấp sao quan sát U_obs=11.20 và I_obs=9.85 ở airmass X=1.8. Dùng hệ số tiêu tán UBVRI chuẩn (kU=0.50, kI=0.05 mag/airmass), tìm chỉ số màu U−I đã hiệu chỉnh tiêu tán.</p>
+      <details>
+        <summary>Xem lời giải / Show solution</summary>
+        <p class="l-en" style="white-space:pre-line">Step 1 (correct U, using m_true = m_obs - k*X from slide 67): U0 = 11.20 - 0.50*1.8.<br>Step 2 (compute the correction term): 0.50*1.8 = 0.90.<br>Step 3 (subtract): U0 = 11.20 - 0.90 = 10.30.<br>Step 4 (correct I the same way): I0 = 9.85 - 0.05*1.8 = 9.85 - 0.09 = 9.76.<br>Step 5 (form the color): (U-I)0 = U0 - I0 = 10.30 - 9.76 = 0.54 mag.<br>Note the uncorrected (observed) color would have been U_obs - I_obs = 11.20 - 9.85 = 1.35 mag -- more than double the true color of 0.54 mag, because U is extinguished so much more strongly than I (slide 72's reddening effect) at this fairly high airmass.</p>
+        <p class="l-vi" style="white-space:pre-line">Bước 1 (hiệu chỉnh U, dùng m_true = m_obs − k·X từ slide 67): U0 = 11.20 − 0.50×1.8.<br>Bước 2 (tính số hạng hiệu chỉnh): 0.50×1.8 = 0.90.<br>Bước 3 (trừ): U0 = 11.20 − 0.90 = 10.30.<br>Bước 4 (hiệu chỉnh I tương tự): I0 = 9.85 − 0.05×1.8 = 9.85 − 0.09 = 9.76.<br>Bước 5 (lập chỉ số màu): (U−I)0 = U0 − I0 = 10.30 − 9.76 = 0.54 mag.<br>Lưu ý màu chưa hiệu chỉnh (quan sát trực tiếp) sẽ là U_obs − I_obs = 11.20 − 9.85 = 1.35 mag -- hơn gấp đôi màu thật 0.54 mag, vì U bị tiêu tán mạnh hơn I rất nhiều (hiệu ứng đỏ hoá ở slide 72) ở airmass khá cao này.</p>
+        <p><b>Đáp số:</b> (U-I)0 ≈ 0.54 mag
+          
+        </p>
+      </details>
+    </div>
+
+    <div class="ex-card">
+      <p><b>Bài 8</b> <span class="ex-ref">(dựa trên slide 77)</span></p>
+      <p class="l-en">(Concept, verified by computation) If visual extinction toward the galactic center is about 30 magnitudes, by what factor is its visual flux reduced compared to if there were no extinction?</p>
+      <p class="l-vi">(Khái niệm, đã kiểm chứng bằng tính toán) Nếu tiêu tán thị giác về phía tâm thiên hà khoảng 30 cấp sao, thông lượng thị giác của nó giảm đi bao nhiêu lần so với khi không có tiêu tán?</p>
+      <details>
+        <summary>Xem lời giải / Show solution</summary>
+        <p class="l-en" style="white-space:pre-line">Step 1 (recall Pogson's equation in flux-ratio form, Module 05): flux_ratio = 10^(delta_m / 2.5).<br>Step 2 (plug in delta_m=30): flux_ratio = 10^(30/2.5).<br>Step 3 (compute the exponent): 30/2.5 = 12.<br>Step 4 (evaluate): flux_ratio = 10^12.<br>So the unobscured galactic center would appear 10^12 (one trillion) times brighter than what we actually see through 30 magnitudes of dust -- this single number is the full quantitative justification for why Part 1's infrared/radio telescope sections (slides 19-20) are not optional extras but the ONLY practical way to study the galactic center.</p>
+        <p class="l-vi" style="white-space:pre-line">Bước 1 (nhắc lại phương trình Pogson dạng tỉ lệ flux, Module 05): tỉ_lệ_flux = 10^(Δm / 2.5).<br>Bước 2 (thay Δm=30): tỉ_lệ_flux = 10^(30/2.5).<br>Bước 3 (tính số mũ): 30/2.5 = 12.<br>Bước 4 (tính giá trị): tỉ_lệ_flux = 10^12.<br>Vậy tâm thiên hà nếu không bị che khuất sẽ sáng hơn 10^12 (một nghìn tỉ) lần so với những gì ta thực sự thấy qua 30 cấp sao bụi -- một con số duy nhất này là lý giải định lượng đầy đủ cho việc vì sao các phần kính hồng ngoại/vô tuyến ở Part 1 (slide 19-20) không phải là phần phụ tuỳ chọn mà là cách thực tế DUY NHẤT để nghiên cứu tâm thiên hà.</p>
+        <p><b>Đáp số:</b> 10^12 (một nghìn tỉ lần)
+          
+        </p>
+      </details>
+    </div>
+
+    <div class="ex-card">
+      <p><b>Bài 9</b> <span class="ex-ref">(dựa trên slide 78)</span></p>
+      <p class="l-en">(Concept) Using the sky-brightness table on slide 78, by how many magnitudes per arcsec^2 does the B-band sky brighten going from new moon (mu_B=22.7) to full moon (mu_B=19.5)? Which direction is 'brighter' on this scale?</p>
+      <p class="l-vi">(Khái niệm) Dùng bảng độ sáng nền trời ở slide 78, nền trời dải B sáng thêm bao nhiêu cấp sao/arcsec² khi đi từ trăng non (μ_B=22.7) sang trăng tròn (μ_B=19.5)? Chiều nào là 'sáng hơn' trên thang này?</p>
+      <details>
+        <summary>Xem lời giải / Show solution</summary>
+        <p class="l-en" style="white-space:pre-line">Step 1 (read the two values off slide 78's table): new moon mu_B=22.7, full moon mu_B=19.5.<br>Step 2 (subtract): difference = 22.7 - 19.5 = 3.2 mag/arcsec^2.<br>Step 3 (recall the magnitude-scale convention, same as Module 05's Pogson section): SMALLER magnitude/surface-brightness numbers mean a BRIGHTER sky, exactly like a smaller stellar magnitude meaning a brighter star.<br>Step 4 (conclude): since 19.5 &lt; 22.7, full moon is the brighter sky, by 3.2 mag/arcsec^2 -- matching the intuitive expectation that a full moon lights up the night sky far more than a new moon (no moon at all).</p>
+        <p class="l-vi" style="white-space:pre-line">Bước 1 (đọc hai giá trị từ bảng ở slide 78): trăng non μ_B=22.7, trăng tròn μ_B=19.5.<br>Bước 2 (trừ): chênh lệch = 22.7 − 19.5 = 3.2 mag/arcsec².<br>Bước 3 (nhắc lại quy ước thang cấp sao, giống hệt phần Pogson ở Module 05): số cấp sao/độ sáng bề mặt CÀNG NHỎ nghĩa là bầu trời CÀNG SÁNG, đúng như cấp sao sao càng nhỏ nghĩa là sao càng sáng.<br>Bước 4 (kết luận): vì 19.5 &lt; 22.7, trăng tròn là đêm sáng hơn, chênh 3.2 mag/arcsec² -- khớp đúng trực giác rằng trăng tròn làm sáng bầu trời đêm nhiều hơn hẳn so với trăng non (không có trăng).</p>
+        <p><b>Đáp số:</b> 3.2 mag/arcsec² (trăng tròn sáng hơn)
+          
+        </p>
+      </details>
+    </div>
+
+    <div class="ex-card">
+      <p><b>Bài 10</b> <span class="ex-ref">(dựa trên slide 45)</span></p>
+      <p class="l-en">(Concept) Explain, using slide 45's figure, why a SHORT exposure of a seeing-limited star shows sharp speckles while a LONG exposure of the same star shows one smooth blur, even though both have the same width ~2.44*lambda/r0.</p>
+      <p class="l-vi">(Khái niệm) Dùng hình ở slide 45, giải thích vì sao phơi sáng NGẮN của một sao bị giới hạn bởi seeing cho thấy các đốm sáng (speckle) sắc nét, còn phơi sáng DÀI của cùng sao đó lại cho một đốm mờ trơn, dù cả hai đều có độ rộng ~2.44λ/r0.</p>
+      <details>
+        <summary>Xem lời giải / Show solution</summary>
+        <p class="l-en" style="white-space:pre-line">A short exposure (shorter than the atmospheric coherence time tau0) freezes one instantaneous turbulence pattern, giving several diffraction-limited speckles scattered within the seeing disc. A long exposure averages over many independent turbulence realizations (many tau0's), smearing those speckles into one broad, smooth Gaussian-like blob -- this is exactly why Lucky Imaging (slide 64) uses exposures shorter than tau0.</p>
+        <p class="l-vi" style="white-space:pre-line">Phơi sáng ngắn (ngắn hơn thời gian kết hợp khí quyển τ0) đóng băng một trạng thái nhiễu loạn tức thời, cho vài đốm speckle giới hạn nhiễu xạ nằm rải trong đĩa seeing. Phơi sáng dài lấy trung bình qua rất nhiều trạng thái nhiễu loạn độc lập (nhiều lần τ0), làm nhoè các speckle đó thành một đốm mờ trơn dạng Gauss — đây chính xác là lý do Lucky Imaging (slide 64) dùng thời gian phơi sáng ngắn hơn τ0.</p>
+        <p><b>Đáp số:</b> Ngắn hơn τ0 → speckle; dài hơn nhiều τ0 → nhoè trơn
+          
+        </p>
+      </details>
+    </div>
+
+  <p style="margin-top:2em">
+    <a href="../modules/01-khi-quyen-cua-so-quan-sat/index.html">→ Module 01 (Khí quyển, theo chủ đề)</a> ·
+    <a href="../modules/03-detectors-ccd/index.html">→ Module 03 (Đầu dò CCD, theo chủ đề)</a> ·
+    <a href="part1.html">← Lecture Walkthrough Part 1</a>
+  </p>
+</div>
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lb-close" aria-label="Close">×</button>
+  <button class="lb-nav lb-prev" id="lb-prev" aria-label="Previous">‹</button>
+  <img id="lb-img" src="" alt="">
+  <button class="lb-nav lb-next" id="lb-next" aria-label="Next">›</button>
+  <div class="lb-counter" id="lb-counter"></div>
+</div>
+<footer>Trang tự học không chính thức, dựng từ tài liệu môn học — chỉ dùng cho mục đích ôn tập.</footer>
+<script src="../_shared/lectures.js"></script>
+</body>
+</html>

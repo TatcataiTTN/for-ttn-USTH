@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngân hàng bài tập: Imaging Observations (Part 3) — Astro‑PTA</title>
+<link rel="stylesheet" href="../../_shared/common.css">
+</head>
+<body>
+<div class="topbar">
+  <a class="brand" href="../../index.html">🔭 Astro‑PTA</a>
+  <span class="crumbs"><a href="../../index.html">Trang chủ</a> / Ngân hàng bài tập Imaging Observations</span>
+</div>
+<div class="wrap">
+  <h1>Ngân hàng bài tập: Imaging Observations (Part 3)</h1>
+  <p class="lead">43 câu trắc nghiệm + 10 câu tự luận, bám sát toàn bộ <code>ptanh_part3_imaging.pdf</code>
+  (48 slide, giảng viên Phạm Tuấn Anh): thiết kế camera trực tiếp (shutter, filter wheel, drift scan),
+  plate scale &amp; trường nhìn (FOV), lấy mẫu Nyquist, PSF/hội chập/giải chập &amp; Lucky Imaging, kính
+  thiên văn như bộ thu ánh sáng (S/N, cấp sao giới hạn), và toàn bộ quy trình xử lý ảnh CCD (bias,
+  overscan, dark, ba loại flat, thứ tự hiệu chỉnh chuẩn). Xem thêm
+  <a href="../../lectures/part3.html">Lecture Walkthrough Part 3</a> (giảng từng slide + ảnh gốc).
+  Mọi đáp số đã tính và kiểm chứng bằng <code>data/verify/verify_part3_imaging_bank.py</code> (python3 -I).</p>
+
+  <div class="pending-note">
+    ⚠️ <b>Phạm vi &amp; nguồn gốc:</b> Câu gắn nhãn <b>Gốc</b> tái hiện đúng một ví dụ/số liệu/câu hỏi THẬT
+    đã có sẵn trên một slide cụ thể của <code>ptanh_part3_imaging.pdf</code> (trích dẫn số slide theo
+    <code>OCR_output/part3_imaging/pdftotext_layout.txt</code>). Câu gắn nhãn <b>➕ Bổ sung</b> là câu hỏi
+    mới xây dựng từ đúng các công thức/khái niệm trên slide, có số liệu minh hoạ do bank này tự chọn
+    (không fabricate vật lý). <b>Phát hiện quan trọng, không che giấu:</b> slide 17 (ví dụ SOAO 61cm/4K CCD)
+    có một lỗi số học nội bộ thật ~1.8% — slide tự ghi θ=0.2295″/px và FOV=15.7′, nhưng 25.05×9/1000 tính
+    đúng ra 0.2254″/px và FOV=15.39′ (hai bước tính f và plate scale trước đó HOÀN TOÀN đúng). Câu IMG-12
+    và IMG-EB-1 đưa thẳng phát hiện này vào bài tập thay vì lặng lẽ chỉ dùng số sai của slide — xem
+    <code>verify_part3_imaging_bank.py</code> để kiểm tra lại từng bước.
+  </div>
+
+  <div class="bank-tabs"></div>
+  <div class="bank-filters card"></div>
+  <p class="bank-count"></p>
+  <div class="bank-list"></div>
+  <div class="bank-pager"></div>
+  <div class="bank-scoreboard"></div>
+
+  <h2 style="margin-top:2.5em">Tổng quan 5 chủ đề</h2>
+  <table>
+    <tr><th>#</th><th>Chủ đề</th><th>Công thức/ý cốt lõi</th><th>Nguồn (slide)</th></tr>
+    <tr><td>1</td><td>Thiết kế camera trực tiếp</td><td>Vignetting shutter ~10%/1s; filter D+2L/f#;
+        drift scan v(δ)=15·cosδ ″/s</td><td>Slide 8-13</td></tr>
+    <tr><td>2</td><td>Plate scale, FOV &amp; Nyquist</td><td>ps=206265/f; θ=ps·d_pix; lấy mẫu tới hạn
+        ~2px, oversampled ~4-5px</td><td>Slide 16-19 (có lỗi nội bộ đã kiểm chứng ở slide 17)</td></tr>
+    <tr><td>3</td><td>PSF, hội chập &amp; Lucky Imaging</td><td>g=h∗f; giải chập h∗f+ε=g; chọn khung
+        'may mắn' thay vì sửa chủ động</td><td>Slide 20-23</td></tr>
+    <tr><td>4</td><td>S/N &amp; cấp sao giới hạn</td><td>S/N~D√Δt; mlim=1.485+5log₁₀D;
+        mlim=−4.5+5log₁₀D+2.5log₁₀t</td><td>Slide 24-30</td></tr>
+    <tr><td>5</td><td>CCD &amp; xử lý ảnh (data reduction)</td><td>Raw−Bias−Dark, chia Flat;
+        median-combine loại cosmic ray; chuẩn hoá flat về 1.00</td><td>Slide 31-47</td></tr>
+  </table>
+
+  <p style="margin-top:2em"><a href="../../index.html">← Trang chủ</a> ·
+  <a href="../../lectures/part3.html">Lecture Walkthrough Part 3 (Imaging)</a> ·
+  <a href="../../modules/03-detectors-ccd/index.html">Module 03 (CCD, liên hệ bias/dark/flat)</a> ·
+  <a href="../detectors-optics-atmosphere/index.html">Ngân hàng Detectors/Optics/Atmosphere/Photometry</a> ·
+  <a href="../spherical-astrometry/index.html">Ngân hàng Spherical Astronomy &amp; Astrometry</a></p>
+</div>
+<footer>Trang tự học không chính thức, dựng từ tài liệu môn học — chỉ dùng cho mục đích ôn tập.</footer>
+<script src="bank-data.js"></script>
+<script src="../../_shared/bank.js"></script>
+<script>initBank("body");</script>
+</body>
+</html>

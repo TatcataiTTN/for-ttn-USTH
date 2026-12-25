@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>02 · Kính thiên văn & Quang học — Astro‑PTA</title>
+<link rel="stylesheet" href="../../_shared/common.css">
+</head>
+<body>
+<div class="topbar">
+  <a class="brand" href="../../index.html">🔭 Astro‑PTA</a>
+  <span class="crumbs"><a href="../../index.html">Trang chủ</a> / Module 02</span>
+</div>
+<div class="wrap">
+  <h1>02 · Kính thiên văn & Quang học</h1>
+  <p class="lead">Nguồn: <code>ptanh_part1_introduction.pdf</code>, slide 37–65. Đối chiếu:
+  Kitchin, <i>Astrophysical Techniques</i>, tr.69 (Rayleigh) &amp; tr.70 (Seidel); Bradt,
+  <i>Astronomy Methods</i>, hình 5.7 tr.118 &amp; mục 5.8–5.12 tr.120–128 (Adaptive optics).</p>
+
+  <nav class="toc card">
+    <b>Mục lục</b>
+    <ul>
+      <li><a href="#chuc-nang">1. Hai chức năng cơ bản của kính thiên văn</a></li>
+      <li><a href="#thiet-ke">2. Hai kiểu thiết kế & lịch sử</a></li>
+      <li><a href="#thong-so">3. Thông số cơ bản: độ phân giải, f-ratio, plate scale</a></li>
+      <li><a href="#quang-sai">4. Quang sai Seidel</a></li>
+      <li><a href="#gia-do">5. Giá đỡ kính</a></li>
+      <li><a href="#ao">6. Quang học thích nghi (Adaptive Optics)</a></li>
+      <li><a href="#khao-sat">7. Các khảo sát bầu trời lớn</a></li>
+      <li><a href="#calc">8. Máy tính tương tác (đã kiểm chứng công thức)</a></li>
+      <li><a href="#quiz">9. Tự kiểm tra</a></li>
+    </ul>
+  </nav>
+
+  <h2 id="chuc-nang">1. Hai chức năng cơ bản của kính thiên văn</h2>
+  <h3>Chức năng 1 — Thấy chi tiết hơn (độ phân giải không gian)</h3>
+  <div class="pd-formula">
+    <div class="pd-formula-label">Tiêu chuẩn Rayleigh — độ phân giải góc</div>
+    <div class="pd-formula-math">θ (arcsec) ≈ 1.22 × λ / D</div>
+  </div>
+  <ul class="pd-legend">
+    <li><b>θ</b><span>Độ phân giải góc nhỏ nhất phân biệt được, tính bằng giây cung (arcsec) — hai điểm cách nhau góc nhỏ hơn θ sẽ nhoè thành một</span></li>
+    <li><b>λ</b><span>Bước sóng ánh sáng quan sát (cùng đơn vị chiều dài với D, vd mét hoặc nm) <span class="ex">slide 61: λ=4000 Å = 4×10⁻⁷ m</span></span></li>
+    <li><b>D</b><span>Đường kính khẩu độ (vật kính/gương), tính bằng mét <span class="ex">Hubble: D=2.4 m</span></span></li>
+  </ul>
+  <p style="font-size:.9rem;color:#667"><b>Ví dụ đã kiểm chứng</b> (slide 61, script
+  <code>verify_optics_formulas.py</code>): θ = 1.22×4×10⁻⁷/2.4 rad × 206265 ≈ <b>0.042″ ≈ 0.04″</b> —
+  khớp giá trị slide công bố cho Hubble.</p>
+  <p>Trong thực tế còn bị giới hạn bởi độ chính xác quang học (tối đa ~0.1") và hiệu ứng khí quyển
+  (seeing, xem Module 01 mục 8) — một kính mặt đất có D lớn hơn Hubble vẫn có thể cho ảnh kém sắc nét
+  hơn nếu seeing (0.4-0.5″) lớn hơn giới hạn nhiễu xạ lý thuyết của chính nó.</p>
+
+  <h3>Chức năng 2 — Thấy sáng hơn (công suất gom ánh sáng)</h3>
+  <div class="pd-formula">
+    <div class="pd-formula-label">Công suất gom ánh sáng</div>
+    <div class="pd-formula-math">Công suất gom ánh sáng ∝ D²</div>
+  </div>
+  <ul class="pd-legend">
+    <li><b>D</b><span>Đường kính khẩu độ kính (m) — công suất gom sáng (số photon/giây thu được) tỉ lệ với DIỆN TÍCH khẩu độ, tức D², không phải D</span></li>
+  </ul>
+  <div class="quote">
+    "Larger telescopes is better for Spectroscopy!" <cite>— slide 43</cite>
+  </div>
+  <p style="font-size:.9rem;color:#667"><b>Ví dụ đã kiểm chứng</b> (script
+  <code>verify_optics_formulas.py</code>): GMT (D=25 m) so với Keck (D=10 m) →
+  (25/10)² = <b>6.25 lần</b> ánh sáng, với cùng thời gian phơi sáng.<br>
+  Slide 43 còn minh hoạ bằng ví dụ "ánh sáng thuốc lá ở xa" (mắt người, kính 50cm, BOAO 1.8m, Keck
+  10m, GMT 25m) — đây là minh hoạ định tính của bài giảng gốc (các con số không khớp hoàn toàn với
+  quy luật D² đơn thuần, có thể còn tính thêm độ nhạy cảm biến/mắt), nên trang này KHÔNG dựng máy
+  tính suy ra khoảng cách từ ví dụ đó để tránh gán một công thức mà slide không nêu rõ; phần "Máy
+  tính tương tác" bên dưới chỉ dùng tỉ lệ D² thuần tuý.</p>
+
+  <h2 id="thiet-ke">2. Hai kiểu thiết kế & lịch sử</h2>
+  <ul>
+    <li><b>Khúc xạ (Refractor):</b> vật kính là thấu kính, khó chế tạo lớn hơn ~1 m.</li>
+    <li><b>Phản xạ (Reflector):</b> vật kính là gương, gương đơn lớn nhất hiện dùng ~8 m (slide 45).</li>
+  </ul>
+  <p>Kính thiên văn đầu tiên: Hans Lipperhey, Hà Lan, 1608. Người đầu tiên dùng kính thiên văn cho
+  thiên văn học: Galileo Galilei, 1609 — ngay lập tức phát hiện 4 vệ tinh lớn của Sao Mộc, miệng hố
+  trên Mặt Trăng, các pha của Sao Kim, và phân giải Ngân Hà thành các ngôi sao riêng lẻ (slide 44).
+  Trong lịch sử, đường kính kính quang học lớn nhất tăng gấp đôi sau mỗi ~30 năm (slide 51).</p>
+
+  <h2 id="thong-so">3. Thông số cơ bản</h2>
+  <div class="pd-formula">
+    <div class="pd-formula-label">Tỉ số tiêu cự (f-ratio)</div>
+    <div class="pd-formula-math">f-ratio = F / D</div>
+  </div>
+  <ul class="pd-legend">
+    <li><b>F</b><span>Tiêu cự của kính (mm)</span></li>
+    <li><b>D</b><span>Đường kính khẩu độ (cùng đơn vị với F, mm) <span class="ex">D=1m, f/4 → F=4×1m=4000mm (đã kiểm chứng)</span></span></li>
+    <li><b>f-ratio</b><span>"f/4" nghĩa là F/D=4 — "quang học nhanh" = f-ratio nhỏ, cho trường nhìn rộng hơn</span></li>
+  </ul>
+
+  <div class="pd-formula">
+    <div class="pd-formula-label">Plate scale</div>
+    <div class="pd-formula-math">S = 206265 / F</div>
+  </div>
+  <ul class="pd-legend">
+    <li><b>S</b><span>Plate scale — số giây cung (arcsec) trên mỗi mm ở mặt phẳng tiêu</span></li>
+    <li><b>F</b><span>Tiêu cự, tính bằng mm <span class="ex">F=4000mm → S=206265/4000≈51.57″/mm (đã kiểm chứng)</span></span></li>
+    <li><b>206265</b><span>Hằng số arcsec-trên-radian (= 180×3600/π), xuất hiện trong mọi công thức góc nhỏ của site này</span></li>
+  </ul>
+  <p>F nhỏ (f-ratio nhỏ) cho trường nhìn (FOV) rộng hơn. Ảnh của 2 vật cách nhau góc θ trên bầu trời
+  sẽ cách nhau s = F·sinθ trên mặt phẳng tiêu (slide 48).</p>
+  <p><b>Ví dụ đã kiểm chứng (slide 61):</b> Hubble, giới hạn nhiễu xạ θ = 1.22λ/2.4m = 0.04" ở bước
+  sóng 4000 Å. Trong khi đó seeing khí quyển tốt nhất cho kính mặt đất chỉ đạt 0.4"–0.5" (ví dụ
+  Keck) — tức là không khí "làm mờ" ảnh nhiều hơn 10 lần so với giới hạn vật lý của chính chiếc
+  kính. Đây chính là động lực cho quang học thích nghi (mục 6).</p>
+
+  <h2 id="quang-sai">4. Quang sai Seidel (Seidel Aberrations)</h2>
+  <p>5 loại quang sai đơn sắc phổ biến (slide 53, đặt theo tên Ludwig von Seidel — đối chiếu
+  Kitchin tr.70):</p>
+  <table>
+    <tr><th>Quang sai</th><th>Mô tả (slide 53)</th></tr>
+    <tr><td>Spherical aberration (cầu sai)</td><td>Các tia sáng không hội tụ về đúng 1 điểm (gương/thấu kính cầu mắc lỗi này)</td></tr>
+    <tr><td>Coma</td><td>Nguồn sáng lệch trục bị kéo dài như sao chổi, do tiêu cự phụ thuộc góc lệch trục</td></tr>
+    <tr><td>Astigmatism</td><td>Quang sai đối xứng lệch trục do tia sáng hội tụ khác nhau ở các mặt phẳng khác nhau</td></tr>
+    <tr><td>Field curvature (cong trường)</td><td>Mặt phẳng tiêu bị cong thay vì phẳng</td></tr>
+    <tr><td>Distortion (méo hình)</td><td>Plate scale phụ thuộc vào góc lệch trục</td></tr>
+  </table>
+  <p>Giải pháp giảm quang sai: kính <b>Ritchey–Chrétien</b> — một dạng đặc biệt của kính Cassegrain,
+  dùng cả gương chính và gương phụ dạng hyperbolic để loại bỏ coma, cho trường nhìn rộng không quang
+  sai, phù hợp khảo sát diện rộng (slide 55).</p>
+
+  <h2 id="gia-do">5. Giá đỡ kính (Telescope mounts)</h2>
+  <table>
+    <tr><th>Loại giá đỡ</th><th>Đặc điểm (slide 50)</th></tr>
+    <tr><td>Xích đạo (Equatorial)</td><td>Theo dõi thiên thể chỉ bằng quay đều quanh 1 trục; cồng kềnh, đắt tiền</td></tr>
+    <tr><td>Alt-azimuth</td><td>Cần quay quanh 3 trục (độ cao, phương vị, xoay trường); gọn hơn, rẻ hơn — hiện dùng cho hầu hết kính kể cả kính nghiệp dư</td></tr>
+  </table>
+
+  <h2 id="ao">6. Quang học thích nghi (Adaptive Optics)</h2>
+  <div class="quote">
+    "The shape of the incoming wavefront is measured, a computer calculates the optimal mirror
+    shape and a deformable mirror is used to correct for the distortion. This must be done very
+    quickly since the atmosphere is always changing (on the order of milliseconds)."
+    <cite>— slide 62 · xem thêm Bradt mục 5.8–5.12, tr.120–128</cite>
+  </div>
+  <p>Mặt sóng tới được đo bằng một ngôi sao dẫn đường tự nhiên (phải đủ sáng, giới hạn vùng trời
+  khả dụng) hoặc bằng laser. Độ phân giải đạt được có thể tới <b>0.05"</b> — tốt hơn cả giới hạn
+  nhiễu xạ của Hubble ở near-IR, đổi lại trường nhìn bị giới hạn (slide 63).</p>
+  <div class="pd-formula">
+    <div class="pd-formula-label">Tỉ số Strehl</div>
+    <div class="pd-formula-math">S = I_thực tế / I_lý thuyết</div>
+  </div>
+  <ul class="pd-legend">
+    <li><b>S</b><span>Tỉ số Strehl, không đơn vị, 0 ≤ S ≤ 1 — S=1 nghĩa là ảnh đạt đúng giới hạn nhiễu xạ lý tưởng</span></li>
+    <li><b>I_thực tế</b><span>Cường độ đỉnh của ảnh điểm sáng đo được thực tế, sau khi qua khí quyển + AO</span></li>
+    <li><b>I_lý thuyết</b><span>Cường độ đỉnh lý thuyết tối đa (giới hạn nhiễu xạ, không khí quyển) <span class="ex">Keck AO tốt nhất: S≈0.5–0.6 (slide 63) — AO khôi phục được khoảng một nửa độ sắc nét lý thuyết</span></span></li>
+  </ul>
+
+  <h2 id="khao-sat">7. Các khảo sát bầu trời lớn (Large Area Optical Surveys)</h2>
+  <table>
+    <tr><th>Khảo sát</th><th>Kính</th><th>Quy mô</th></tr>
+    <tr><td>2dF Galaxy Redshift Survey (1997–2002)</td><td>Anglo-Australian 3.9 m</td><td>~250.000 thiên thể, 1500 deg²</td></tr>
+    <tr><td>Sloan Digital Sky Survey (SDSS)</td><td>Apache Point 2.5 m</td><td>Ảnh: 14.555 deg² (35% bầu trời), 5 bộ lọc; quang phổ: &gt;1 triệu phổ</td></tr>
+    <tr><td>Dark Energy Survey</td><td>Blanco 4 m</td><td>5000 deg², 5 dải màu</td></tr>
+    <tr><td>LSST (Vera Rubin Observatory)</td><td>8.4 m, FOV 3.5°</td><td>20.000 deg², 6 dải màu (0.3–1.1 μm)</td></tr>
+  </table>
+
+  <h2 id="calc">8. Máy tính tương tác</h2>
+  <p style="font-size:.9rem;color:#667">Công thức đã kiểm chứng số liệu trong
+  <code>data/verify/verify_optics_formulas.py</code> (đối chiếu với ví dụ Hubble 0.04" trên slide 61).</p>
+
+  <div class="calc" id="calc-rayleigh">
+    <h3>🔭 Độ phân giải góc (Rayleigh criterion)</h3>
+    <div class="row">
+      <div><label>Bước sóng λ (nm)</label><input type="number" id="rl-lambda" value="550" step="any"></div>
+      <div><label>Đường kính D (m)</label><input type="number" id="rl-diameter" value="2.4" step="any"></div>
+    </div>
+    <button type="button">Tính θ</button>
+    <div class="result" id="rl-result"></div>
+  </div>
+
+  <div class="calc" id="calc-platescale">
+    <h3>📐 Plate scale</h3>
+    <div class="row">
+      <div><label>Tiêu cự F (mm)</label><input type="number" id="ps-focal" value="4000" step="any"></div>
+    </div>
+    <button type="button">Tính S</button>
+    <div class="result" id="ps-result"></div>
+  </div>
+
+  <div class="calc" id="calc-lgp">
+    <h3>💡 Công suất gom ánh sáng tương đối (∝ D²)</h3>
+    <div class="row">
+      <div><label>Đường kính kính 1 (m)</label><input type="number" id="lgp-d1" value="25" step="any"></div>
+      <div><label>Đường kính kính 2 (m)</label><input type="number" id="lgp-d2" value="10" step="any"></div>
+    </div>
+    <button type="button">So sánh</button>
+    <div class="result" id="lgp-result"></div>
+  </div>
+
+  <h2 id="quiz">9. Tự kiểm tra</h2>
+  <div class="quiz">
+    <div class="quiz-q" data-correct="1">
+      <p><b>Câu 1.</b> Theo công thức Rayleigh, độ phân giải góc của kính Hubble (D=2.4m) ở bước
+      sóng 4000 Å gần nhất với giá trị nào?</p>
+      <div class="opts">
+        <label><input type="radio" name="mq1"> 0.4"</label>
+        <label><input type="radio" name="mq1"> 0.04"</label>
+        <label><input type="radio" name="mq1"> 4"</label>
+        <label><input type="radio" name="mq1"> 0.004"</label>
+      </div>
+    </div>
+    <div class="quiz-q" data-correct="2">
+      <p><b>Câu 2.</b> Loại quang sai nào khiến ảnh của một nguồn sáng lệch trục bị kéo dài giống
+      hình sao chổi?</p>
+      <div class="opts">
+        <label><input type="radio" name="mq2"> Spherical aberration</label>
+        <label><input type="radio" name="mq2"> Astigmatism</label>
+        <label><input type="radio" name="mq2"> Coma</label>
+        <label><input type="radio" name="mq2"> Field curvature</label>
+      </div>
+    </div>
+    <div class="quiz-q" data-correct="1">
+      <p><b>Câu 3.</b> Giá đỡ alt-azimuth hiện được dùng phổ biến hơn giá đỡ xích đạo chủ yếu vì:</p>
+      <div class="opts">
+        <label><input type="radio" name="mq3"> Theo dõi thiên thể chính xác hơn</label>
+        <label><input type="radio" name="mq3"> Gọn và rẻ hơn (dù cần điều khiển 3 trục bằng máy tính)</label>
+        <label><input type="radio" name="mq3"> Không cần động cơ</label>
+        <label><input type="radio" name="mq3"> Chỉ dùng được cho kính vô tuyến</label>
+      </div>
+    </div>
+    <div class="quiz-q" data-correct="3">
+      <p><b>Câu 4.</b> (Bổ sung — tính từ công thức D²) Một kính 8 m thu được gấp bao nhiêu lần ánh
+      sáng so với kính 2 m, với cùng thời gian phơi sáng?</p>
+      <div class="opts">
+        <label><input type="radio" name="mq4"> 4 lần</label>
+        <label><input type="radio" name="mq4"> 8 lần</label>
+        <label><input type="radio" name="mq4"> 12 lần</label>
+        <label><input type="radio" name="mq4"> 16 lần</label>
+      </div>
+    </div>
+    <button class="btn-check">Chấm điểm</button>
+    <div class="quiz-score"></div>
+  </div>
+
+  <p style="margin-top:2em"><a href="../01-khi-quyen-cua-so-quan-sat/index.html">← Module 01 — Khí quyển & cửa sổ quan sát</a></p>
+</div>
+<footer>Trang tự học không chính thức, dựng từ tài liệu môn học — chỉ dùng cho mục đích ôn tập.</footer>
+<script src="../../_shared/quiz.js"></script>
+<script src="../../_shared/calc.js"></script>
+</body>
+</html>

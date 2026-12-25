@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngân hàng bài tập: DS9 & Aperture Photometry (JWST/GNz11) — Astro‑PTA</title>
+<link rel="stylesheet" href="../../_shared/common.css">
+</head>
+<body>
+<div class="topbar">
+  <a class="brand" href="../../index.html">🔭 Astro‑PTA</a>
+  <span class="crumbs"><a href="../../index.html">Trang chủ</a> / Ngân hàng DS9 & Aperture Photometry</span>
+</div>
+<div class="wrap">
+  <h1>Ngân hàng bài tập: Image Visualization (DS9) & Aperture Photometry (JWST/GNz11)</h1>
+  <p class="lead">40 câu trắc nghiệm + 11 câu tự luận, bám sát buổi thực hành <i>Image visualization (DS9) &
+  Aperture Photometry (Python)</i> — bài giảng khách mời của <b>Javier Álvarez-Márquez</b> tại
+  <i>9th Vietnam School of Astrophysics: Galaxies</i> (VSOA9, Quy Nhơn, 7-12/07/2025) — KHÁC với môn
+  "Methods for Astrophysics" của giảng viên Phạm Tuấn Anh (Part 1-3 trên site này). Dùng thiên hà thật
+  GNz11 (z≈10.6, JWST) làm ví dụ xuyên suốt: công thức Flux/Error_Back, background annulus, aperture
+  correction, thang đo AB magnitude, UV luminosity/M_UV, star formation rate. Mọi số liệu flux/AB-mag/
+  Aper_corr lấy trực tiếp từ bảng thật trên slide (Tacchella+23) và đã được xác nhận chéo bằng chính
+  notebook trắc quang thật của dự án này
+  (<code>GNz11_Photom_allbands.ipynb</code> trong thư mục dự án — notebook này không nằm trong site triển
+  khai công khai, chỉ có trong kho mã nguồn — chạy trên dữ liệu FITS thật, khớp trong vòng ~1 nJy trên cả
+  5 band). Mọi đáp số đã tính và kiểm chứng
+  bằng <code>data/verify/verify_part4_jwst_photometry_bank.py</code> (python3 -I).</p>
+
+  <div class="pending-note">
+    ⚠️ <b>Phạm vi & nguồn gốc:</b> Câu gắn nhãn <b>Gốc</b> trích trực tiếp từ bảng/công thức/câu chữ thật
+    trên slide <code>JWST_photometry_part4.pdf</code>. Câu gắn nhãn <b>➕ Bổ sung</b> là câu hỏi mới xây
+    từ chính các công thức/số liệu đó, hoặc đối chiếu với notebook trắc quang thật của dự án — không bịa
+    số liệu nào.<br><br>
+    <b>Điểm không khớp đã phát hiện (ghi lại trung thực, không tự chọn một bên):</b> bảng Aper Corr trên
+    slide liệt kê F115W=1.10, nhưng mảng <code>Aper_corr</code> 9 phần tử trong <code>code.txt</code> của
+    chính khoá học lại KHÔNG có F115W — xem JPH-18/JPH-E6.<br><br>
+    <b>Công thức chưa xác minh được bằng số (không dùng để chấm điểm):</b> 3 công thức SFR(UV) dạng
+    Calzetti+13 trên slide (<code>SFR=3.0×10⁻⁴⁷ λ L_UV(λ)</code> và 2 công thức tương tự) cho kết quả
+    nhỏ hơn ~2500 lần so với con số Tacchella+23 nêu trên chính slide đó (~30 M☉/năm), dưới mọi cách diễn
+    giải đơn vị đã thử. Chỉ công thức thứ 4 trên cùng slide (Theios+19, dạng log) cho kết quả hợp lý
+    (~13.5 M☉/năm) — xem JPH-34/JPH-E9 để biết toàn bộ lý luận, không có số nào bị đoán mò để "khớp".
+  </div>
+
+  <div class="bank-tabs"></div>
+  <div class="bank-filters card"></div>
+  <p class="bank-count"></p>
+  <div class="bank-list"></div>
+  <div class="bank-pager"></div>
+  <div class="bank-scoreboard"></div>
+
+  <h2 style="margin-top:2.5em">Tổng quan 8 chủ đề</h2>
+  <table>
+    <tr><th>#</th><th>Chủ đề</th><th>Công thức/ý cốt lõi</th><th>Liên hệ</th></tr>
+    <tr><td>1</td><td>DS9 & Quy trình thực hành</td><td>Xem ảnh trước khi đo — phát hiện lỗi mà công thức tự động không báo</td>
+        <td>Lecture Walkthrough Part 4</td></tr>
+    <tr><td>2</td><td>Công thức Aperture Photometry</td><td>Flux=Sum(Flux_i−Median_Back); Error_Back=sqrt(N_pix)·σ_Back</td>
+        <td>GNz11_Photom_allbands.ipynb Mục 2</td></tr>
+    <tr><td>3</td><td>Background Annulus</td><td>r_in=0.40″, r_out=0.80″; median/std KHÔNG sigma-clip</td>
+        <td>code2.txt/code3.txt (dựng lại trong notebook)</td></tr>
+    <tr><td>4</td><td>Aperture Correction</td><td>Hệ số ≥1, tăng theo bước sóng (PSF loe rộng hơn)</td>
+        <td>Bảng Tacchella+23, r=0.35″</td></tr>
+    <tr><td>5</td><td>Thang đo AB Magnitude</td><td>AB=−2.5log10(F_ν[Jy]/3631)</td>
+        <td>Y hệt công thức Pogson ở Module 05</td></tr>
+    <tr><td>6</td><td>UV Luminosity & M_UV</td><td>L_ν=F_ν·4πD_L²/(1+z); M=m−5log10(D_L/10pc)</td>
+        <td>astropy.cosmology.Planck18</td></tr>
+    <tr><td>7</td><td>Star Formation Rate (SFR)</td><td>Theios+19 log-form xác minh được; Calzetti+13 thì KHÔNG</td>
+        <td>Flag trung thực, không đoán số</td></tr>
+    <tr><td>8</td><td>GNz11: nghiên cứu điển hình</td><td>z: HST 11.1 (Oesch+16) → JWST 10.6 (Tacchella+23)</td>
+        <td>MIRI (Álvarez-Márquez+25)</td></tr>
+  </table>
+
+  <p style="margin-top:2em"><a href="../../index.html">← Trang chủ</a> ·
+  <a href="../../lectures/part4.html">Lecture Walkthrough Part 4 (DS9 & Aperture Photometry)</a> ·
+  <a href="../../modules/05-trac-quang-photometry/index.html">Module 05 (trắc quang, Pogson)</a> ·
+  <a href="../detectors-optics-atmosphere/index.html">Ngân hàng Kitchin & Bradt</a> ·
+  <a href="../spherical-astrometry/index.html">Ngân hàng Spherical Astronomy & Astrometry</a></p>
+</div>
+<footer>Trang tự học không chính thức, dựng từ tài liệu môn học — chỉ dùng cho mục đích ôn tập.</footer>
+<script src="bank-data.js"></script>
+<script src="../../_shared/bank.js"></script>
+<script>initBank("body");</script>
+</body>
+</html>

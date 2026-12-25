@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngân hàng bài tập kinh điển · Spherical Astronomy & Astrometry — Astro‑PTA</title>
+<link rel="stylesheet" href="../../_shared/common.css">
+</head>
+<body>
+<div class="topbar">
+  <a class="brand" href="../../index.html">🔭 Astro‑PTA</a>
+  <span class="crumbs"><a href="../../index.html">Trang chủ</a> / Ngân hàng bài tập kinh điển</span>
+</div>
+<div class="wrap">
+  <h1>Ngân hàng bài tập kinh điển: Spherical Astronomy & Astrometry</h1>
+  <p class="lead">5 dạng bài tập nhập môn kinh điển (bắt buộc trước khi đi sâu vào vật lý thiên văn):
+  xấp xỉ góc nhỏ, thị sai lượng giác & parsec, độ phân giải góc, chuyển động riêng & vận tốc không
+  gian, hệ tọa độ thiên văn. 40 câu trắc nghiệm + 15 câu tự luận, mọi đáp số đã tính và kiểm chứng
+  bằng <code>data/verify/verify_classic_exercise_bank.py</code> (python3 -I).</p>
+
+  <div class="pending-note">
+    ⚠️ <b>Phạm vi & nguồn gốc:</b> Năm chủ đề này KHÔNG nằm trong 7 mục đề cương gốc của bài giảng
+    <code>Methods for Astrophysics</code> (xem slide 3, Part 1) — đây là phần kiến thức nền tảng
+    "Spherical Astronomy & Astrometry" được bổ sung theo yêu cầu ôn luyện, dựa trên công thức lượng
+    giác cầu đã xuất hiện thật trong <code>ptanh_part2_detectors_atmosphere.pdf</code> (slide 37, 70
+    — Alt-az ↔ HA-Dec, airmass) cộng với các công thức thiên văn cơ bản tiêu chuẩn (góc nhỏ, thị sai,
+    Rayleigh, chuyển động riêng). Toàn bộ câu hỏi gắn nhãn <b>➕ Bổ sung</b> (không trích nguyên văn từ
+    đề thi/ngân hàng câu hỏi gốc của môn, vì môn này chưa cung cấp ngân hàng đó) — nhưng mọi hằng số
+    thiên văn dùng (Proxima Centauri, Barnard's Star, EHT M87*...) đều là số liệu catalog thật, có
+    trích nguồn ở từng câu.
+  </div>
+
+  <div class="bank-tabs"></div>
+  <div class="bank-filters card"></div>
+  <p class="bank-count"></p>
+  <div class="bank-list"></div>
+  <div class="bank-pager"></div>
+  <div class="bank-scoreboard"></div>
+
+  <h2 style="margin-top:2.5em">Tổng quan 5 dạng bài</h2>
+  <table>
+    <tr><th>#</th><th>Dạng bài</th><th>Công thức cốt lõi</th><th>Liên hệ với site này</th></tr>
+    <tr><td>1</td><td>Xấp xỉ góc nhỏ</td><td>θ(arcsec) = 206265 × D/d</td>
+        <td>Dùng xuyên suốt Module 02 (plate scale, Rayleigh)</td></tr>
+    <tr><td>2</td><td>Thị sai lượng giác & Parsec</td><td>d(pc) = 1/p(arcsec)</td>
+        <td>Nền tảng của Module 05 (mô đun khoảng cách m−M)</td></tr>
+    <tr><td>3</td><td>Độ phân giải góc (Rayleigh)</td><td>θ_min = 1.22λ/D</td>
+        <td>Y hệt công thức calculator ở Module 02</td></tr>
+    <tr><td>4</td><td>Chuyển động riêng & Vận tốc</td><td>v_t = 4.74 μ d; v=√(v_r²+v_t²)</td>
+        <td>Mở rộng tự nhiên của Module 05 (cấp sao, khoảng cách)</td></tr>
+    <tr><td>5</td><td>Hệ tọa độ thiên văn</td><td>sin(a)=sinδsinφ+cosδcosφcosH</td>
+        <td>Y hệt công thức calculator "Độ cao" ở Module 01</td></tr>
+  </table>
+
+  <p style="margin-top:2em"><a href="../../index.html">← Trang chủ</a> ·
+  <a href="../../modules/01-khi-quyen-cua-so-quan-sat/index.html">Module 01 (tọa độ, airmass)</a> ·
+  <a href="../../modules/02-kinh-thien-van-quang-hoc/index.html">Module 02 (Rayleigh, plate scale)</a> ·
+  <a href="../../modules/05-trac-quang-photometry/index.html">Module 05 (mô đun khoảng cách)</a></p>
+</div>
+<footer>Trang tự học không chính thức, dựng từ tài liệu môn học — chỉ dùng cho mục đích ôn tập.</footer>
+<script src="bank-data.js"></script>
+<script src="../../_shared/bank.js"></script>
+<script>initBank("body");</script>
+</body>
+</html>

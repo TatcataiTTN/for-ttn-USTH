@@ -1,0 +1,298 @@
+:root{
+  --navy:#0b1d3a;
+  --navy-2:#132a52;
+  --accent:#3fa7ff;
+  --accent-2:#ffb454;
+  --ink:#1b2430;
+  --paper:#f6f8fb;
+  --card:#ffffff;
+  --line:#dbe3ee;
+  --ok:#1f9d55;
+  --bad:#d14343;
+  font-size:17px;
+}
+*{box-sizing:border-box}
+html{overflow-x:hidden}
+body{
+  margin:0;
+  font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.55;
+  overflow-x:hidden;
+  max-width:100vw;
+}
+/* Bug thật: tên file dài trong <code> (vd ptanh_part1_introduction.pdf) không có dấu gạch ngang
+   để trình duyệt tự ngắt dòng -> tràn ngang toàn trang trên mobile. Luôn cho phép ngắt. */
+code{
+  word-break:break-word;
+  overflow-wrap:break-word;
+}
+img,svg{max-width:100%}
+.topbar{
+  background:linear-gradient(120deg,var(--navy),var(--navy-2));
+  color:#fff;
+  padding:18px 28px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.topbar a{color:#fff;text-decoration:none}
+.topbar .brand{font-weight:700;font-size:1.15rem;letter-spacing:.3px}
+.topbar .crumbs{font-size:.92rem;opacity:.85}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 70px}
+h1{font-size:1.9rem;margin:.2em 0 .3em}
+h2{font-size:1.4rem;margin-top:2.2em;border-left:5px solid var(--accent);padding-left:.5em}
+h3{font-size:1.15rem;margin-top:1.6em;color:var(--navy-2)}
+p{margin:.7em 0}
+.lead{font-size:1.05rem;color:#425067}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:18px 20px;
+  margin:1.1em 0;
+  box-shadow:0 1px 3px rgba(20,30,60,.05);
+}
+.grid{display:grid;gap:16px}
+.grid.cols-2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.mod-card{
+  display:block;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:20px 22px;
+  text-decoration:none;
+  color:var(--ink);
+  transition:transform .12s, box-shadow .12s;
+  position:relative;
+}
+.mod-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(20,30,60,.12)}
+.mod-card.disabled{opacity:.55;cursor:default}
+.mod-card .tag{
+  display:inline-block;
+  font-size:.74rem;
+  background:#e8f0fe;
+  color:var(--navy-2);
+  padding:2px 9px;
+  border-radius:999px;
+  margin-bottom:8px;
+  font-weight:600;
+}
+.mod-card .tag.pending{background:#f1f1f1;color:#888}
+.mod-card h3{margin:.1em 0 .3em;color:var(--ink)}
+.mod-card .status{position:absolute;top:16px;right:18px;font-size:.78rem;color:#888}
+.quote{
+  border-left:4px solid var(--accent-2);
+  background:#fff8ef;
+  padding:10px 16px;
+  margin:1em 0;
+  font-style:italic;
+  color:#5a4a2f;
+}
+.quote cite{display:block;font-style:normal;font-size:.82rem;color:#8a7452;margin-top:4px}
+.formula{
+  background:#0b1d3a;
+  color:#eaf2ff;
+  border-radius:10px;
+  padding:14px 18px;
+  font-size:1.15rem;
+  margin:1em 0;
+  overflow-x:auto;
+}
+
+/* Khối công thức đóng khung chuẩn (pd-formula), theo
+   build-complete-self-study-system/references/07-interactive-components.md mục 7.6:
+   LUÔN đi kèm .pd-formula-label (tên công thức) và .pd-legend (giải thích từng ký hiệu
+   + đơn vị + ví dụ số đã kiểm chứng) — một khối công thức trần không nhãn, không chú giải
+   là CHƯA ĐẠT chuẩn, dù công thức đúng. */
+.pd-formula{
+  background:#0b1d3a;
+  border:2px solid var(--accent);
+  border-radius:10px;
+  padding:16px 20px;
+  margin:1.1em 0 .4em;
+  text-align:center;
+  overflow-x:auto;
+}
+.pd-formula-label{
+  font-size:.72rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  color:#8fc4ff;
+  margin-bottom:8px;
+}
+.pd-formula-math{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:1.2rem;
+  font-weight:700;
+  color:#eaf2ff;
+  line-height:1.7;
+}
+.pd-legend{
+  list-style:none;
+  margin:.6em 0 1.4em;
+  padding:0;
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:7px 16px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-left:4px solid var(--accent);
+  border-radius:0 10px 10px 0;
+  padding:14px 18px;
+  font-size:.93rem;
+}
+.pd-legend li{display:contents}
+.pd-legend b{
+  color:var(--navy-2);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  white-space:nowrap;
+}
+.pd-legend .ex{
+  display:block;
+  margin-top:2px;
+  font-size:.86rem;
+  color:#1f9d55;
+  background:#eefaf1;
+  border-radius:5px;
+  padding:2px 8px;
+}
+@media (max-width:560px){
+  .pd-legend{grid-template-columns:1fr}
+  .pd-legend b{display:block;margin-bottom:2px}
+}
+.source-tag{
+  display:inline-block;
+  font-size:.76rem;
+  background:#eef3fb;
+  border:1px solid var(--line);
+  color:var(--navy-2);
+  padding:1px 8px;
+  border-radius:6px;
+  margin-left:6px;
+}
+table{border-collapse:collapse;width:100%;margin:1em 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;font-size:.95rem}
+th{background:#eef3fb}
+.calc{
+  background:#fbfcfe;
+  border:1px dashed var(--accent);
+  border-radius:12px;
+  padding:16px 18px;
+  margin:1.2em 0;
+}
+.calc label{display:block;font-size:.88rem;margin:.5em 0 .2em;color:#425067}
+.calc input{
+  width:100%;
+  padding:8px 10px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  font-size:1rem;
+}
+.calc .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.calc button{
+  margin-top:12px;
+  background:var(--navy);
+  color:#fff;
+  border:none;
+  padding:9px 18px;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:.95rem;
+}
+.calc button:hover{background:var(--navy-2)}
+.calc .result{
+  margin-top:12px;
+  font-weight:600;
+  padding:10px 14px;
+  border-radius:8px;
+  background:#eefaf1;
+  color:var(--ok);
+  display:none;
+}
+.calc .result.show{display:block}
+.quiz-q{margin:1.4em 0;padding-bottom:1em;border-bottom:1px solid var(--line)}
+.quiz-q .opts{display:grid;gap:8px;margin-top:.6em}
+.quiz-q label{
+  display:flex;gap:8px;align-items:flex-start;
+  background:#fff;border:1px solid var(--line);
+  border-radius:8px;padding:9px 12px;cursor:pointer;
+}
+.quiz-q label:hover{border-color:var(--accent)}
+.quiz-q label.correct{border-color:var(--ok);background:#eefaf1}
+.quiz-q label.wrong{border-color:var(--bad);background:#fdeeee}
+.quiz-score{
+  margin-top:1.4em;padding:14px 18px;border-radius:10px;
+  background:var(--navy);color:#fff;font-weight:600;
+}
+.btn-check{
+  background:var(--accent);color:#06203f;border:none;
+  padding:9px 20px;border-radius:8px;font-weight:600;cursor:pointer;margin-top:1em;
+}
+footer{
+  text-align:center;color:#8a93a3;font-size:.85rem;padding:30px 0 50px;
+}
+.pending-note{
+  background:#fff4e5;border:1px solid #f2d39b;color:#7a5a16;
+  border-radius:10px;padding:12px 16px;margin:1em 0;font-size:.92rem;
+}
+.toc{columns:2;gap:24px}
+@media (max-width:640px){.toc{columns:1}}
+.toc a{color:var(--navy-2);text-decoration:none}
+.toc a:hover{text-decoration:underline}
+
+/* --- Question bank (bank.js) --- */
+.bank-tabs{display:flex;gap:8px;margin:1em 0}
+.bank-tabs .tab-btn{
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:7px 20px;cursor:pointer;font-weight:600;color:var(--navy-2);
+}
+.bank-tabs .tab-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.bank-filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:.8em 0 1em}
+.bank-filters select{
+  padding:6px 10px;border:1px solid var(--line);border-radius:8px;font-size:.88rem;background:#fff;
+}
+.bank-filters .f-wrong-label{font-size:.88rem;display:flex;align-items:center;gap:6px}
+.bank-filters button{
+  background:#eef3fb;border:1px solid var(--line);border-radius:8px;padding:6px 12px;
+  cursor:pointer;font-size:.85rem;color:var(--navy-2);
+}
+.bank-count{font-size:.85rem;color:#667;margin-bottom:.6em}
+.bank-q{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:16px 18px;margin:12px 0;
+}
+.bank-q .opts{display:grid;gap:8px;margin:.7em 0}
+.bank-q .opts label{
+  display:flex;gap:8px;align-items:flex-start;background:#fff;border:1px solid var(--line);
+  border-radius:8px;padding:8px 12px;cursor:pointer;font-size:.95rem;
+}
+.bank-q .opts label.correct{border-color:var(--ok);background:#eefaf1}
+.bank-q .opts label.wrong{border-color:var(--bad);background:#fdeeee}
+.bank-explain{
+  margin-top:10px;background:#f6f8fb;border-left:4px solid var(--accent);
+  padding:8px 14px;border-radius:6px;font-size:.92rem;
+}
+.source-note{font-size:.8rem;color:#8893a3;margin-top:4px}
+.bank-actions{margin-top:8px}
+.btn-redo{
+  background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 14px;
+  font-size:.82rem;cursor:pointer;color:var(--navy-2);
+}
+.bank-q.essay details{margin-top:.6em}
+.bank-q.essay summary{cursor:pointer;font-weight:600;color:var(--navy-2)}
+.done-label{display:flex;align-items:center;gap:6px;font-size:.88rem;margin-top:.6em;color:#425067}
+.bank-pager{display:flex;gap:6px;flex-wrap:wrap;margin:1em 0}
+.page-btn{
+  width:32px;height:30px;border:1px solid var(--line);background:#fff;border-radius:6px;
+  cursor:pointer;font-size:.85rem;
+}
+.page-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.bank-scoreboard{
+  position:sticky;bottom:0;background:var(--navy);color:#fff;padding:10px 16px;
+  border-radius:10px;font-size:.88rem;font-weight:600;margin-top:1.2em;
+}

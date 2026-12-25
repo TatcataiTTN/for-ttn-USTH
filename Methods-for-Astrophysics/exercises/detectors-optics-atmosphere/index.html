@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngân hàng bài tập Kitchin & Bradt: Đầu dò, Quang học, Khí quyển, Trắc quang — Astro‑PTA</title>
+<link rel="stylesheet" href="../../_shared/common.css">
+</head>
+<body>
+<div class="topbar">
+  <a class="brand" href="../../index.html">🔭 Astro‑PTA</a>
+  <span class="crumbs"><a href="../../index.html">Trang chủ</a> / Ngân hàng bài tập Kitchin & Bradt</span>
+</div>
+<div class="wrap">
+  <h1>Ngân hàng bài tập: Đầu dò · Quang học · Khí quyển · Trắc quang</h1>
+  <p class="lead">40 câu trắc nghiệm + 15 câu tự luận, trải trên 5 chủ đề bám sát các Module 01/02/03/05 của
+  site này và dải bước sóng/tần số dùng cho các nhiệm vụ quan sát khác nhau (cửa sổ khí quyển).
+  9 trong số 15 câu tự luận là <b>câu gốc thật</b> trích từ hai giáo trình tham khảo của môn học — Kitchin
+  <i>Astrophysical Techniques</i> (5th ed.) và Bradt <i>Astronomy Methods</i> — có trích dẫn số bài tập và
+  trang gốc. Mọi đáp số đã tính và kiểm chứng bằng <code>data/verify/verify_detectors_optics_bank.py</code>
+  (python3 -I).</p>
+
+  <div class="pending-note">
+    ⚠️ <b>Phạm vi & nguồn gốc:</b> Câu gắn nhãn <b>Gốc</b> là bài tập THẬT trích nguyên ý từ Kitchin
+    Exercise 1.1/1.4/1.7/3.1/3.2 hoặc Bradt Problem 2.42/5.41/5.42/5.51 (trích dẫn trang theo OCR text
+    của dự án) — một vài phần phụ của các bài gốc (vd Bradt 5.31c,d; Kitchin 1.8; Kitchin 3.4) đã được
+    CHỦ ĐỘNG LƯỢC BỎ sau khi kiểm chứng bằng tính toán độc lập không khớp với đáp số sách nêu, để không
+    công bố một con số chưa xác minh được — xem chi tiết trong
+    <code>verify_detectors_optics_bank.py</code> và ghi chú đầu <code>bank-data.js</code>.
+    Câu gắn nhãn <b>➕ Bổ sung</b> là câu hỏi lý thuyết/công thức mới, xây dựng từ nội dung đã có thật trên
+    site này (Module 01/02/03/05, Lecture Walkthrough Part 1/2) — không bịa số liệu nào.
+  </div>
+
+  <div class="bank-tabs"></div>
+  <div class="bank-filters card"></div>
+  <p class="bank-count"></p>
+  <div class="bank-list"></div>
+  <div class="bank-pager"></div>
+  <div class="bank-scoreboard"></div>
+
+  <h2 style="margin-top:2.5em">Tổng quan 5 chủ đề</h2>
+  <table>
+    <tr><th>#</th><th>Chủ đề</th><th>Công thức/ý cốt lõi</th><th>Liên hệ với site này</th></tr>
+    <tr><td>1</td><td>Cửa sổ khí quyển & bước sóng</td><td>Radio 5MHz-300GHz; Quang học 300-1100nm;
+        UV/X-ray/γ cần vệ tinh</td>
+        <td>Lecture Walkthrough Part 1, slide 10-35 (Atmosphere section)</td></tr>
+    <tr><td>2</td><td>Quang học & độ phân giải</td><td>θ=1.22λ/D; plate scale S=206265/F;
+        công suất gom ánh sáng ∝D²</td>
+        <td>Y hệt công thức calculator ở Module 02</td></tr>
+    <tr><td>3</td><td>Đầu dò & CCD</td><td>λ_max=1.24/Eg; gain e⁻/ADU; nhiễu giảm theo √N</td>
+        <td>Y hệt công thức ở Module 03</td></tr>
+    <tr><td>4</td><td>Khí quyển & tiêu tán</td><td>X=sec(z); m_true=m_obs−kX; tham số Fried r₀</td>
+        <td>Y hệt công thức calculator ở Module 01</td></tr>
+    <tr><td>5</td><td>Trắc quang</td><td>Phương trình Pogson; mô đun khoảng cách m−M=5log(d/10pc)</td>
+        <td>Y hệt công thức ở Module 05</td></tr>
+  </table>
+
+  <p style="margin-top:2em"><a href="../../index.html">← Trang chủ</a> ·
+  <a href="../../modules/01-khi-quyen-cua-so-quan-sat/index.html">Module 01 (khí quyển, airmass)</a> ·
+  <a href="../../modules/02-kinh-thien-van-quang-hoc/index.html">Module 02 (Rayleigh, plate scale)</a> ·
+  <a href="../../modules/03-detectors-ccd/index.html">Module 03 (CCD)</a> ·
+  <a href="../../modules/05-trac-quang-photometry/index.html">Module 05 (trắc quang)</a> ·
+  <a href="../spherical-astrometry/index.html">Ngân hàng Spherical Astronomy & Astrometry</a></p>
+</div>
+<footer>Trang tự học không chính thức, dựng từ tài liệu môn học — chỉ dùng cho mục đích ôn tập.</footer>
+<script src="bank-data.js"></script>
+<script src="../../_shared/bank.js"></script>
+<script>initBank("body");</script>
+</body>
+</html>

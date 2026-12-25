@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecture Walkthrough · Part 3 — Methods for Astrophysics</title>
+<link rel="stylesheet" href="../_shared/common.css">
+<link rel="stylesheet" href="../_shared/lectures.css">
+</head>
+<body class="lang-both">
+<div class="topbar">
+  <a class="brand" href="../index.html">🔭 Astro‑PTA</a>
+  <span class="crumbs"><a href="../index.html">Trang chủ</a> / <a href="index.html">Lectures</a> / Part 3</span>
+</div>
+<div class="wrap">
+  <h1><span class="l-en">Lecture Walkthrough — Part 3: Imaging Observations</span>
+      <span class="l-vi">Giảng bài theo slide gốc — Part 3: Tạo ảnh quan sát</span></h1>
+  <p class="lead">
+    <span class="l-en">All 48 slides of <code>ptanh_part3_imaging.pdf</code>, in order: camera hardware
+    (shutters, filter wheels, drift scanning), plate scale &amp; pixel sampling, PSF/convolution/
+    deconvolution and Lucky Imaging, telescope sensitivity &amp; limiting magnitude, and the full CCD
+    data-reduction workflow (bias, dark, flat) — each with the original slide image and an English +
+    Vietnamese narration. CCD fundamentals already covered in depth in Part 2 are cross-referenced, not
+    repeated.</span>
+    <span class="l-vi">Toàn bộ 48 slide của <code>ptanh_part3_imaging.pdf</code>, theo đúng thứ tự: phần
+    cứng camera (shutter, bánh xe filter, quét trôi), plate scale &amp; lấy mẫu pixel, PSF/convolution/
+    deconvolution và Lucky Imaging, độ nhạy kính thiên văn &amp; cấp sao giới hạn, và toàn bộ quy trình xử
+    lý dữ liệu CCD (bias, dark, flat) — mỗi slide kèm ảnh gốc và lời giảng song ngữ Anh–Việt. Các nguyên lý
+    CCD đã có sẵn chi tiết ở Part 2 được tham chiếu lại, không lặp lại.</span>
+  </p>
+
+  <div class="lang-switch">
+    <button data-lang="en">EN</button>
+    <button data-lang="both" class="active">EN+VI</button>
+    <button data-lang="vi">VI</button>
+    <button id="toggle-all-sol" type="button">Mở/đóng mọi lời giải · Toggle all solutions</button>
+  </div>
+
+  <div class="level-filter">
+    <span class="lf-label">Hiện theo mức:</span>
+    <button data-level="all" class="active">Tất cả</button>
+    <button data-level="core-plus">★★ trở lên (ẩn Bổ trợ)</button>
+    <button data-level="core-only">★★★ (chỉ Cốt lõi)</button>
+    <span class="lf-count"></span>
+  </div>
+
+  <div class="pending-note">
+    ⚠️ <b>Phạm vi:</b> Cùng mức thu hẹp phạm vi như Lecture Walkthrough Part 1/2 (không có hạ tầng chấm
+    sympy <code>chk</code> hay bản in PDF). 10 bài tập bên dưới được giải tay TỪNG BƯỚC, đối chiếu với
+    <code>data/verify/verify_part3_imaging.py</code>. Một chỗ KHÔNG khớp nội bộ của chính tài liệu gốc
+    (plate scale/FOV ở slide 17: slide tự nêu 0.2295"/px và 15.7', nhưng đúng phép nhân slide trình bày lại
+    cho 0.2254"/px và 15.39') được giữ nguyên văn và gắn cờ ngay tại slide đó, không tự ý sửa. CCD cơ bản
+    (QE, band gap, bias/dark/flat vật lý) đã có ở Part 2/Module 03 — bài này tập trung vào góc nhìn hệ
+    thống tạo ảnh và quy trình xử lý dữ liệu, tham chiếu lại thay vì lặp.
+  </div>
+
+  <nav class="toc card">
+    <b>Slide 1–48</b> — bấm số để nhảy nhanh / click a number to jump:
+    <div class="jumpgrid">
+      <a href="#s1">1</a> <a href="#s2">2</a> <a href="#s3">3</a> <a href="#s4">4</a> <a href="#s5">5</a> <a href="#s6">6</a> <a href="#s7">7</a> <a href="#s8">8</a> <a href="#s9">9</a> <a href="#s10">10</a> <a href="#s11">11</a> <a href="#s12">12</a> <a href="#s13">13</a> <a href="#s14">14</a> <a href="#s15">15</a> <a href="#s16">16</a> <a href="#s17">17</a> <a href="#s18">18</a> <a href="#s19">19</a> <a href="#s20">20</a> <a href="#s21">21</a> <a href="#s22">22</a> <a href="#s23">23</a> <a href="#s24">24</a> <a href="#s25">25</a> <a href="#s26">26</a> <a href="#s27">27</a> <a href="#s28">28</a> <a href="#s29">29</a> <a href="#s30">30</a> <a href="#s31">31</a> <a href="#s32">32</a> <a href="#s33">33</a> <a href="#s34">34</a> <a href="#s35">35</a> <a href="#s36">36</a> <a href="#s37">37</a> <a href="#s38">38</a> <a href="#s39">39</a> <a href="#s40">40</a> <a href="#s41">41</a> <a href="#s42">42</a> <a href="#s43">43</a> <a href="#s44">44</a> <a href="#s45">45</a> <a href="#s46">46</a> <a href="#s47">47</a> <a href="#s48">48</a>
+    </div>
+  </nav>
+
+  <h2>Slides</h2>
+  
+    <article class="slide-card lvl-context" id="s1">
+      <div class="slide-card-head">
+        <span class="slide-num">#1</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="1" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-01.webp" alt="Slide 1" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Title</span><span class="l-vi">Trang bìa</span></h3>
+          <p class="l-en">Methods for Astrophysics — Imaging Observations, taught by Pham Tuan Anh, Department of Astrophysics, VNSC/VAST.</p>
+          <p class="l-vi">Methods for Astrophysics — Tạo ảnh quan sát (Imaging Observations), giảng viên Phạm Tuấn Anh, Khoa Vật lý Thiên văn, VNSC/VAST.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Same lecturer and institution as Part 1 and Part 2 — this deck is the direct continuation of Part 2's Detectors section, now zooming out from 'what a CCD is' to 'how a whole camera system uses one'.</span><span class="l-vi">Cùng giảng viên và đơn vị như Part 1, Part 2 — bài này là phần tiếp nối trực tiếp của phần Đầu dò ở Part 2, giờ phóng to góc nhìn từ 'CCD là gì' sang 'cả một hệ camera dùng CCD đó ra sao'.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s2">
+      <div class="slide-card-head">
+        <span class="slide-num">#2</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="2" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-02.webp" alt="Slide 2" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Imaging Observations (section title)</span><span class="l-vi">Tạo ảnh quan sát (tiêu đề phần)</span></h3>
+          <p class="l-en">Section divider opening this lecture file.</p>
+          <p class="l-vi">Slide chia phần, mở đầu file bài giảng này.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Everything in this deck sits under one umbrella topic, 'Imaging' — camera hardware (slides 7-13), plate scale/sampling (14-19), PSF and lucky imaging (20-23), telescope sensitivity (24-30), and the CCD data reduction workflow (31-47).</span><span class="l-vi">Mọi thứ trong bài này nằm dưới một chủ đề chung, 'Tạo ảnh' — phần cứng camera (slide 7-13), plate scale/lấy mẫu (14-19), PSF và lucky imaging (20-23), độ nhạy kính thiên văn (24-30), và quy trình xử lý dữ liệu CCD (31-47).</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s3">
+      <div class="slide-card-head">
+        <span class="slide-num">#3</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="3" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-03.webp" alt="Slide 3" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Credits</span><span class="l-vi">Nguồn tham khảo bài giảng</span></h3>
+          <p class="l-en">Same credit list as Part 1 and Part 2: lecture notes by Neustroev, Eswar Reddy, Sheinis, Masci, Eon-Chang Sung, plus the two textbooks (Kitchin, Bradt).</p>
+          <p class="l-vi">Cùng danh sách nguồn như Part 1, Part 2: lecture note của Neustroev, Eswar Reddy, Sheinis, Masci, Eon-Chang Sung, cùng hai giáo trình (Kitchin, Bradt).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">The identical five-source list across all three parts confirms this is one continuously-compiled course deck, which is exactly why a genuine arithmetic slip on one slide (flagged at slide 17) is worth flagging rather than assuming it must be correct simply because it's 'the lecturer's slide'.</span><span class="l-vi">Danh sách 5 nguồn giống hệt nhau xuyên suốt cả ba phần xác nhận đây là một bộ bài giảng biên soạn liên tục — đây chính xác là lý do một lỗi tính toán thật trên một slide (gắn cờ ở slide 17) đáng được nêu ra thay vì mặc định đúng chỉ vì nó là 'slide của giảng viên'.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s4">
+      <div class="slide-card-head">
+        <span class="slide-num">#4</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="4" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-04.webp" alt="Slide 4" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">The Primary Tools of Astronomy</span><span class="l-vi">Các công cụ chính của thiên văn học</span></h3>
+          <p class="l-en">Light is the only thing we can work with — three ways to use it: Imaging (pictures, but lacking the quantitative aspect needed for serious science); Photometry (relative light in different wavelength ranges, but those ranges are too wide for detailed spectral information); Spectroscopy/spectrophotometry (the most informative technique, measuring how much light an object produces at each wavelength).</p>
+          <p class="l-vi">Ánh sáng là thứ duy nhất ta có thể làm việc cùng — ba cách dùng nó: Tạo ảnh (hình ảnh, nhưng thiếu khía cạnh định lượng cần cho khoa học nghiêm túc); Trắc quang (ánh sáng tương đối ở các dải bước sóng khác nhau, nhưng các dải đó quá rộng để cho thông tin phổ chi tiết); Quang phổ/quang phổ-trắc quang (kỹ thuật giàu thông tin nhất, đo lượng ánh sáng vật thể phát ra ở từng bước sóng).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This three-way split is the table of contents for the entire 'Methods for Astrophysics' course (Part 1's syllabus slide 3 names the same three techniques) — this deck is squarely about the FIRST of the three, imaging, and specifically about fixing its 'lacks the quantitative aspect' weakness via careful plate scale, PSF, and sensitivity bookkeeping.</span><span class="l-vi">Cách chia ba này chính là mục lục cho toàn bộ môn 'Methods for Astrophysics' (slide đề cương 3 của Part 1 nêu đúng ba kỹ thuật này) — bài này tập trung vào kỹ thuật ĐẦU TIÊN, tạo ảnh, và cụ thể là khắc phục điểm yếu 'thiếu khía cạnh định lượng' bằng cách tính cẩn thận plate scale, PSF, và độ nhạy.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s5">
+      <div class="slide-card-head">
+        <span class="slide-num">#5</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="5" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-05.webp" alt="Slide 5" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Imaging: astrometry and morphology</span><span class="l-vi">Tạo ảnh: trắc vị và hình thái</span></h3>
+          <p class="l-en">Two goals of imaging: (1) mapping the distribution of celestial sources on the sky to locate a source's position precisely — astrometry; (2) getting information on a source's form and its local environment — morphology.</p>
+          <p class="l-vi">Hai mục tiêu của tạo ảnh: (1) lập bản đồ phân bố thiên thể trên bầu trời để định vị nguồn chính xác — trắc vị (astrometry); (2) lấy thông tin về hình dạng nguồn và môi trường xung quanh nó — hình thái học (morphology).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Every later topic in this deck serves one of these two goals: plate scale and pixel sampling (slides 14-19) are what make astrometry and morphology QUANTITATIVE rather than just pretty pictures — the exact fix for the weakness named on slide 4.</span><span class="l-vi">Mọi chủ đề sau đó trong bài đều phục vụ một trong hai mục tiêu này: plate scale và lấy mẫu pixel (slide 14-19) chính là thứ biến trắc vị và hình thái học thành ĐỊNH LƯỢNG thay vì chỉ là ảnh đẹp — đúng là cách khắc phục điểm yếu nêu ở slide 4.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s6">
+      <div class="slide-card-head">
+        <span class="slide-num">#6</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="6" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-06.webp" alt="Slide 6" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Imaging: pixel sampling and the plate scale</span><span class="l-vi">Tạo ảnh: lấy mẫu pixel và plate scale</span></h3>
+          <p class="l-en">Pixel sampling must be matched to the plate scale. Two competing issues: (1) maximizing observing efficiency (more light onto a pixel means less integration time needed); (2) no compromise to the ability to obtain accurate brightness measurements. Diagram: a collimator-camera optical system with a 'pupil image' / 'stop', and a PSF-like intensity profile over a pixel grid labeled 'software aperture'.</p>
+          <p class="l-vi">Lấy mẫu pixel phải khớp với plate scale. Hai vấn đề đối lập: (1) tối đa hoá hiệu quả quan sát (nhiều ánh sáng hơn trên một pixel nghĩa là cần ít thời gian tích luỹ hơn); (2) không được hi sinh khả năng đo độ sáng chính xác. Sơ đồ: hệ quang collimator-camera với 'ảnh pupil' / 'stop', và một profile cường độ dạng PSF trên lưới pixel, ghi nhãn 'software aperture'.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This tension (efficiency vs photometric accuracy) is exactly why slide 18 later defines Nyquist sampling (2 px) as the bare minimum and 4-5 px as the safer oversampled choice — too few pixels per resolution element breaks accurate photometry, too many wastes light-gathering efficiency.</span><span class="l-vi">Sự đối lập này (hiệu quả và độ chính xác trắc quang) chính là lý do slide 18 sau đó định nghĩa lấy mẫu Nyquist (2 px) là mức tối thiểu và 4-5 px là lựa chọn an toàn hơn — quá ít pixel trên một phần tử phân giải sẽ phá hỏng trắc quang chính xác, quá nhiều lại lãng phí hiệu quả gom sáng.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s7">
+      <div class="slide-card-head">
+        <span class="slide-num">#7</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="7" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-07.webp" alt="Slide 7" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Direct Camera design/considerations</span><span class="l-vi">Thiết kế camera chụp trực tiếp</span></h3>
+          <p class="l-en">A labeled schematic of a real CCD camera on a telescope: LN2 can feeding a Dewar (keeps the CCD cryogenically cold, see Part 2 slide 8); dewar window; the CCD itself; a preamp with a shielded cable to the controller; baffles; a shutter; a filter wheel; a field corrector/ADC; all mounted below the primary mirror.</p>
+          <p class="l-vi">Sơ đồ có chú thích của một camera CCD thật gắn trên kính thiên văn: bình LN2 cấp cho Dewar (giữ CCD lạnh sâu, xem Part 2 slide 8); cửa sổ dewar; chính CCD; bộ tiền khuếch đại (preamp) với cáp bọc chống nhiễu tới bộ điều khiển; baffle (chắn sáng lạc); shutter; bánh xe filter; field corrector/ADC; tất cả gắn dưới gương chính.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This single picture is the physical home for every component named across both this deck and Part 2: the Dewar/LN2 can is Part 2 slide 8's 'cryogenic cooling', the preamp+cable feeds Part 2 slide 23's amplifier/ADC electronics, and the shutter and filter wheel get their own dedicated slides next (8-11).</span><span class="l-vi">Bức tranh duy nhất này là 'nhà' vật lý cho mọi linh kiện được nhắc tới ở cả bài này lẫn Part 2: Dewar/bình LN2 chính là 'làm lạnh sâu' ở slide 8 Part 2, preamp+cáp cấp vào điện tử khuếch đại/ADC ở slide 23 Part 2, còn shutter và bánh xe filter có slide riêng ngay sau đây (8-11).</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s8">
+      <div class="slide-card-head">
+        <span class="slide-num">#8</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="8" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-08.webp" alt="Slide 8" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Shutters</span><span class="l-vi">Cửa trập (Shutter)</span></h3>
+          <p class="l-en">The standard for many years: multi-leaf iris (mechanical) shutters, 50 ms to open — meaning the center of a 1-second exposure is exposed 10% longer than the corners. As detectors grew (a 4k x 4k, 13.5 micron CCD is 5.5x5.5 cm, 7.8 cm diagonal), this finite opening time and non-uniform illumination pattern became a real problem. An electric shutter's vignetting pattern is shown, made visible by dividing a 1-second exposure by a 30-second exposure.</p>
+          <p class="l-vi">Chuẩn trong nhiều năm: shutter cơ (mống mắt nhiều lá), mất 50 ms để mở — nghĩa là tâm của một phơi sáng 1 giây bị lộ sáng lâu hơn góc ảnh 10%. Khi đầu dò ngày càng lớn (CCD 4k×4k, 13.5 micron là 5.5×5.5 cm, đường chéo 7.8 cm), thời gian mở hữu hạn và hoa văn chiếu sáng không đều này trở thành vấn đề thật. Hình vẽ cho thấy hoa văn vignette của shutter điện, lộ ra bằng cách chia ảnh phơi 1 giây cho ảnh phơi 30 giây.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">A 10% brightness gradient from center to corner would corrupt EVERY aperture-photometry measurement in this course unless corrected — this is exactly the kind of systematic effect flat-fielding (slides 40-44) is designed to remove, since a shutter vignette looks just like any other pixel-to-pixel/large-scale sensitivity pattern to the data-reduction pipeline.</span><span class="l-vi">Một gradient độ sáng 10% từ tâm ra góc sẽ làm hỏng MỌI phép đo trắc quang khẩu độ trong môn này nếu không hiệu chỉnh — đây chính xác là kiểu hiệu ứng hệ thống mà flat-fielding (slide 40-44) được thiết kế để loại bỏ, vì với pipeline xử lý dữ liệu, vignette của shutter trông y hệt bất kỳ hoa văn độ nhạy pixel hay quy mô lớn nào khác.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s9">
+      <div class="slide-card-head">
+        <span class="slide-num">#9</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="9" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-09.webp" alt="Slide 9" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Double-slide system</span><span class="l-vi">Hệ thống trập đôi (double-slide)</span></h3>
+          <p class="l-en">The solution for mosaic imagers and large-format CCDs: a 35mm-camera-style double-slide shutter system, where one edge of the detector sees light first on opening and is shuttered first on closing — a moving slit sweeps across the whole chip rather than an iris opening/closing at the center.</p>
+          <p class="l-vi">Giải pháp cho camera mosaic và CCD khổ lớn: hệ trập đôi kiểu camera 35mm, trong đó một cạnh của đầu dò thấy ánh sáng đầu tiên khi mở và bị che đầu tiên khi đóng — một khe hở di chuyển quét qua toàn bộ chip thay vì một mống mắt mở/đóng ở tâm.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This directly fixes the center-vs-corner timing problem of slide 8's iris shutter: a traveling slit gives every point on a large mosaic the SAME exposure duration, just at a slightly different start time, rather than a radial gradient from a single central iris.</span><span class="l-vi">Đây là cách khắc phục trực tiếp vấn đề thời gian tâm-so-với-góc của shutter mống mắt ở slide 8: một khe hở di chuyển cho mọi điểm trên một mosaic lớn CÙNG một thời lượng phơi sáng, chỉ khác thời điểm bắt đầu một chút, thay vì một gradient hướng tâm từ một mống mắt trung tâm duy nhất.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s10">
+      <div class="slide-card-head">
+        <span class="slide-num">#10</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="10" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-10.webp" alt="Slide 10" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Filter Wheel</span><span class="l-vi">Bánh xe Filter (Filter Wheel)</span></h3>
+          <p class="l-en">Where do you put the filter? There's a trade-off between filter size and how well-focused dust and filter imperfections appear in the final image. Geometry: for a filter a distance L upbeam from the focal plane, you need a filter of size D + 2d = D + 2L/f# on the side, where L/d is the telescope's f-number.</p>
+          <p class="l-vi">Đặt filter ở đâu? Có đánh đổi giữa kích thước filter và việc bụi/khiếm khuyết của filter bị lấy nét rõ tới mức nào trong ảnh cuối. Hình học: với filter cách mặt phẳng tiêu cự một khoảng L ngược chùm tia, cần filter có kích thước D + 2d = D + 2L/f# mỗi cạnh, với L/d chính là f-number của kính.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This formula explains why filter wheels sit close to the focal plane in real cameras (slide 7's schematic shows the filter wheel just above the shutter, well before the field corrector) — the closer L is to zero, the smaller (cheaper, easier to keep clean) the filter can be, at the cost of any dust on it being almost perfectly in focus.</span><span class="l-vi">Công thức này giải thích vì sao bánh xe filter đặt gần mặt phẳng tiêu cự trong camera thật (sơ đồ slide 7 cho thấy bánh xe filter ngay trên shutter, trước cả field corrector khá xa) — L càng gần 0, filter càng có thể nhỏ (rẻ hơn, dễ giữ sạch hơn), đổi lại bụi trên nó gần như lấy nét hoàn hảo.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s11">
+      <div class="slide-card-head">
+        <span class="slide-num">#11</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="11" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-11.webp" alt="Slide 11" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">SOAO 61cm Telescope Filter Wheel</span><span class="l-vi">Bánh xe Filter của kính SOAO 61cm</span></h3>
+          <p class="l-en">A real hands-on photograph: the actual filter wheel hardware of the SOAO 61cm telescope, opened up for maintenance, showing several colored filter squares mounted in a wheel with a motor assembly to rotate it into the beam.</p>
+          <p class="l-vi">Một ảnh chụp thật, thực hành: phần cứng bánh xe filter thật của kính SOAO 61cm, đang mở ra để bảo trì, cho thấy nhiều ô filter màu gắn trên một bánh xe cùng cụm động cơ để xoay nó vào chùm tia.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the same SOAO 61cm telescope used for the plate-scale/FOV (slide 17) and limiting-magnitude (slide 30) worked examples later in this deck — seeing its actual filter wheel hardware here grounds those later formulas in one real, physical instrument rather than an abstract telescope.</span><span class="l-vi">Đây chính là kính SOAO 61cm được dùng cho các ví dụ tính toán plate-scale/FOV (slide 17) và cấp sao giới hạn (slide 30) sau này trong bài — thấy phần cứng bánh xe filter thật của nó ở đây giúp các công thức sau đó gắn với một thiết bị vật lý thật cụ thể, không phải một kính thiên văn trừu tượng.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s12">
+      <div class="slide-card-head">
+        <span class="slide-num">#12</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="12" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-12.webp" alt="Slide 12" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Drift Scanning</span><span class="l-vi">Quét trôi (Drift Scanning)</span></h3>
+          <p class="l-en">An alternative imaging option: park the telescope (or drive it at a non-sidereal rate) and let the sky drift by. Clock out the CCD at the rate the sky moves, and the accumulating charge 'follows' the star image along the chip. Result: a long strip image, 'height' = CCD width, length set by how long the drift runs (or disk storage). The sky drifts at 15 arcsec/second at the celestial equator, slower by a factor of 1/cos(delta) toward the poles.</p>
+          <p class="l-vi">Một lựa chọn tạo ảnh khác: đỗ kính (hoặc chạy ở tốc độ phi sao) và để bầu trời trôi qua. Clock CCD ra đúng tốc độ bầu trời di chuyển, điện tích tích luỹ sẽ 'theo' ảnh sao dọc theo chip. Kết quả: một ảnh dải dài, 'chiều cao' = bề rộng CCD, chiều dài tuỳ thời gian cho trôi (hoặc dung lượng đĩa). Bầu trời trôi ở 15 arcsec/giây tại xích đạo trời, chậm hơn theo hệ số 1/cos(δ) khi tới gần cực.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This 1/cos(delta) factor is the SAME airmass-style geometric effect that shows up throughout Part 2's Atmosphere section (e.g. the plane-parallel sec(z) relation) — here it means drift scanning only produces clean straight-line strips exactly at the celestial equator, which the very next slide (13) states as drift scanning's main limitation.</span><span class="l-vi">Hệ số 1/cos(δ) này chính là cùng kiểu hiệu ứng hình học theo airmass xuất hiện xuyên suốt phần Khí quyển ở Part 2 (vd quan hệ sec(z) phẳng song song) — ở đây nó nghĩa là quét trôi chỉ cho dải ảnh thẳng sạch đúng tại xích đạo trời, hạn chế chính mà slide ngay sau (13) nêu rõ.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s13">
+      <div class="slide-card-head">
+        <span class="slide-num">#13</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="13" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-13.webp" alt="Slide 13" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Drift Scanning: the point and the problem</span><span class="l-vi">Quét trôi: ưu điểm và vấn đề</span></h3>
+          <p class="l-en">The point of drift scanning: superb flat-fielding (every object is measured on many pixels, averaging out QE variations), and very efficient (no CCD readout or telescope-setting overhead). The problem: only at the equator do objects move in straight lines; toward the poles, star motion traces an arc centered on the celestial pole. Real examples: the Sloan Digital Sky Survey, and the Zaritsky Great Circle Camera.</p>
+          <p class="l-vi">Ưu điểm của quét trôi: flat-fielding tuyệt vời (mỗi vật đo trên nhiều pixel, trung bình hoá biến thiên QE), và rất hiệu quả (không tốn thời gian đọc CCD hay chỉnh kính). Vấn đề: chỉ tại xích đạo trời vật thể mới di chuyển theo đường thẳng; càng gần cực, chuyển động sao vẽ thành cung tròn tâm ở cực trời. Ví dụ thật: Sloan Digital Sky Survey, và Zaritsky Great Circle Camera.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">'Superb flat-fielding... averaging out QE variations' is a direct forward-reference to Part 2 slide 28's flat-fielding section — drift scanning is, in effect, a HARDWARE technique that achieves part of what flat-fielding achieves in SOFTWARE, which is why SDSS (a real, massive drift-scan survey) could trust its own photometry at huge scale.</span><span class="l-vi">'Flat-fielding tuyệt vời... trung bình hoá biến thiên QE' là tham chiếu trực tiếp tới phần flat-fielding ở slide 28 Part 2 — quét trôi, về bản chất, là một kỹ thuật PHẦN CỨNG đạt được một phần điều flat-fielding đạt được bằng PHẦN MỀM, đây là lý do SDSS (một khảo sát quét trôi thật, quy mô khổng lồ) có thể tin tưởng trắc quang của chính nó ở quy mô lớn.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s14">
+      <div class="slide-card-head">
+        <span class="slide-num">#14</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="14" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-14.webp" alt="Slide 14" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Direct Imaging</span><span class="l-vi">Tạo ảnh trực tiếp</span></h3>
+          <p class="l-en">Filter systems serve photometry in several modes: point sources (via aperture photometry or PSF fitting); extended sources (surface photometry); and star-galaxy separation.</p>
+          <p class="l-vi">Hệ thống filter phục vụ trắc quang theo nhiều kiểu: nguồn điểm (qua trắc quang khẩu độ hoặc PSF fitting); nguồn mở rộng (trắc quang bề mặt); và phân biệt sao-thiên hà.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the master menu this course's hands-on photometry work (Module 05, and the GNz11 aperture-photometry exercises) draws from — 'aperture' photometry for point sources is exactly the technique implemented in the GNz11 notebooks, using the Flux=Sum(Flux_i-Median_Back) formula.</span><span class="l-vi">Đây là thực đơn chính mà phần trắc quang thực hành của môn này (Module 05, và các bài tập trắc quang GNz11) lấy ra — trắc quang 'khẩu độ' cho nguồn điểm chính là kỹ thuật được triển khai trong các notebook GNz11, dùng công thức Flux=Sum(Flux_i-Median_Back).</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s15">
+      <div class="slide-card-head">
+        <span class="slide-num">#15</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="15" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-15.webp" alt="Slide 15" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Filter Systems</span><span class="l-vi">Các hệ thống Filter</span></h3>
+          <p class="l-en">There are many filter systems in use: broad-band (~1000 Å wide) and narrow-band (~10 Å wide). Some were developed to address particular astrophysical problems; some are, in the lecturer's own words, 'less sensible'.</p>
+          <p class="l-vi">Có nhiều hệ thống filter đang được dùng: băng rộng (~1000 Å) và băng hẹp (~10 Å). Một số được phát triển để giải quyết vấn đề thiên văn cụ thể; một số, theo đúng lời giảng viên, 'kém hợp lý hơn'.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">The 100x width difference (1000 Å broad-band vs 10 Å narrow-band) is a direct trade-off against slide 25's S/N ~ sqrt(flux) relation: narrow-band filters isolate a specific spectral feature (e.g. H-alpha) but let through far less total light, demanding much longer integration times for the same S/N.</span><span class="l-vi">Chênh lệch độ rộng 100 lần (1000 Å băng rộng so với 10 Å băng hẹp) là một đánh đổi trực tiếp với quan hệ S/N ~ sqrt(flux) ở slide 25: filter băng hẹp cô lập một đặc trưng phổ cụ thể (vd H-alpha) nhưng cho qua ít ánh sáng tổng hơn nhiều, đòi hỏi thời gian tích luỹ dài hơn nhiều để đạt cùng S/N.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s16">
+      <div class="slide-card-head">
+        <span class="slide-num">#16</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="16" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-16.webp" alt="Slide 16" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Imaging: the plate scale formula</span><span class="l-vi">Tạo ảnh: công thức plate scale</span></h3>
+          <p class="l-en">The plate scale of the telescope: ps = 206265/f (arcsec/mm), where f is the focal length in mm. For direct imaging, the angle on the sky subtended by a detector pixel is theta = ps * d_pix, where d_pix is the physical pixel size in mm. Diagram: parallel rays entering a lens at angle theta from the optical axis converge to a point at distance y from the axis, at the focal plane, a distance f behind the lens.</p>
+          <p class="l-vi">Plate scale của kính thiên văn: ps = 206265/f (arcsec/mm), f là tiêu cự tính bằng mm. Với tạo ảnh trực tiếp, góc trên bầu trời mà một pixel đầu dò chắn là theta = ps × d_pix, d_pix là kích thước pixel vật lý tính bằng mm. Sơ đồ: các tia song song đi vào thấu kính ở góc theta so với trục quang hội tụ về một điểm cách trục một khoảng y, tại mặt phẳng tiêu cự, cách thấu kính một khoảng f.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is THE formula the worked example on slide 17 plugs real SOAO numbers into — and the one place in that worked example where the source deck's own arithmetic doesn't reproduce itself (flagged at slide 17, not here, since the formula itself is exactly right: 206265/f is the same constant used for the airmass/coordinate work throughout Part 2).</span><span class="l-vi">Đây CHÍNH LÀ công thức mà ví dụ tính toán ở slide 17 thay số liệu thật của SOAO vào — và cũng là chỗ duy nhất trong ví dụ đó mà phép tính của chính tài liệu gốc không tự khớp với nó (gắn cờ ở slide 17, không phải ở đây, vì bản thân công thức hoàn toàn đúng: 206265/f là cùng hằng số dùng cho airmass/tọa độ xuyên suốt Part 2).</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s17">
+      <div class="slide-card-head">
+        <span class="slide-num">#17</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="17" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-17.webp" alt="Slide 17" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Plate Scale &amp; FOV Example: SOAO 61cm Telescope &amp; 4K CCD Camera</span><span class="l-vi">Ví dụ Plate Scale &amp; FOV: kính SOAO 61cm &amp; camera CCD 4K</span></h3>
+          <p class="l-en">Worked numbers: D=61cm (24 inches), F-ratio=13.5, so f = D x F-ratio = 61cm x 13.5 = 8235 mm. Plate scale ps = 206265/8235 = 25.05 arcsec/mm. FLI 4K CCD: 4096x4096 pixels, 9 micron/pixel. The slide then states theta = ps*d_pix = 25.05 x 9 micron/1000 = 0.2295 arcsec/pixel, and FOV of the 4K CCD = 4096 x 0.2295 = 940 arcsec = 15.7 x 15.7 arcmin.</p>
+          <p class="l-vi">Số liệu tính sẵn: D=61cm (24 inch), F-ratio=13.5, nên f = D × F-ratio = 61cm × 13.5 = 8235 mm. Plate scale ps = 206265/8235 = 25.05 arcsec/mm. CCD FLI 4K: 4096×4096 pixel, 9 micron/pixel. Slide sau đó nêu theta = ps×d_pix = 25.05 × 9 micron/1000 = 0.2295 arcsec/pixel, và FOV của CCD 4K = 4096 × 0.2295 = 940 arcsec = 15.7×15.7 arcmin.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">⚠️ FLAGGED SOURCE-DECK INCONSISTENCY, not silently corrected: ps=25.05 is correct (206265/8235=25.047, verified). But 25.05 x 9/1000 = 0.2254, not 0.2295 as the slide states — and 4096 x 0.2254 = 923.3" = 15.39', not the slide's 940"=15.7'. The slide's own displayed multiplication does not reproduce its own displayed answer (about a 2% gap), independently verified in data/verify/verify_part3_imaging.py. Both numbers are shown here exactly as given; use 0.2254"/px and 15.39' if you need the arithmetically-consistent value.</span><span class="l-vi">⚠️ MÂU THUẪN TÀI LIỆU GỐC ĐÃ GẮN CỜ, không tự ý sửa: ps=25.05 đúng (206265/8235=25.047, đã kiểm). Nhưng 25.05 × 9/1000 = 0.2254, không phải 0.2295 như slide nêu — và 4096 × 0.2254 = 923.3" = 15.39', không phải 940"=15.7' như slide. Chính phép nhân mà slide trình bày không tự khớp với đáp số slide trình bày (chênh ~2%), đã kiểm chứng độc lập trong data/verify/verify_part3_imaging.py. Cả hai con số được trình bày đúng nguyên văn ở đây; dùng 0.2254"/px và 15.39' nếu cần giá trị khớp đúng về mặt số học.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s18">
+      <div class="slide-card-head">
+        <span class="slide-num">#18</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="18" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-18.webp" alt="Slide 18" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Imaging: Nyquist sampling</span><span class="l-vi">Tạo ảnh: lấy mẫu Nyquist</span></h3>
+          <p class="l-en">The spatial resolution element may be set by seeing conditions or by optical constraints. An image is 'critically sampled' if there are about 2 pixels (the Nyquist limit) across the resolution element, or 'oversampled' if there are a few pixels (~4-5) across it. The resolution element itself is set by whichever is worse: the diffraction limit, or seeing.</p>
+          <p class="l-vi">Phần tử phân giải không gian có thể do điều kiện seeing hoặc giới hạn quang học quyết định. Một ảnh được 'lấy mẫu tới hạn' nếu có khoảng 2 pixel (giới hạn Nyquist) trên một phần tử phân giải, hoặc 'lấy mẫu dư' nếu có vài pixel (~4-5) trên đó. Bản thân phần tử phân giải do cái nào tệ hơn quyết định: giới hạn nhiễu xạ, hoặc seeing.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the quantitative answer to slide 6's efficiency-vs-accuracy tension: fewer than 2 px/resolution element under-samples and can alias real structure, while going well past 4-5 px wastes pixels (and light-gathering efficiency) without adding real information — 2-5 px is the practical design window used when matching a camera's pixel scale to a telescope's optics or to the expected seeing.</span><span class="l-vi">Đây là câu trả lời định lượng cho sự đối lập hiệu quả-và-độ-chính-xác ở slide 6: ít hơn 2 px/phần tử phân giải sẽ lấy mẫu thiếu và có thể gây alias cấu trúc thật, còn vượt xa 4-5 px lại lãng phí pixel (và hiệu quả gom sáng) mà không thêm thông tin thật — 2-5 px là khoảng thiết kế thực tế khi khớp pixel scale camera với quang học kính hoặc với seeing dự kiến.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s19">
+      <div class="slide-card-head">
+        <span class="slide-num">#19</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="19" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-19.webp" alt="Slide 19" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Imaging and Seeing</span><span class="l-vi">Tạo ảnh và Seeing</span></h3>
+          <p class="l-en">Ground-based telescope resolution is determined by the atmosphere, not aperture size. The central maximum of a PSF expanded by turbulence is called the seeing disc, and its FWHM is 'the seeing'. Two real figures shown: a sequence of progressively-blurred star images (seeing classes V down to I), and an IRAF-style radial PSF profile plot with points, a smooth Gaussian-like fit, and a thinner real profile with visible extended wings.</p>
+          <p class="l-vi">Độ phân giải kính thiên văn mặt đất do khí quyển quyết định, không phải kích thước khẩu độ. Cực đại trung tâm của PSF bị nhiễu loạn mở rộng gọi là đĩa seeing, FWHM của nó là 'seeing'. Hai hình thật: một chuỗi ảnh sao mờ dần (các hạng seeing V tới I), và một đồ thị profile PSF hướng kính kiểu IRAF với các điểm đo, một đường fit gần-Gauss, và một profile thật mảnh hơn có 'cánh' mở rộng rõ rệt.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is word-for-word the same definition as Part 2 slide 48 ('seeing' = FWHM of the turbulence-broadened PSF) — seeing it restated here, in the Imaging deck, confirms this one number governs BOTH how deep Part 2 goes into adaptive optics AND how this deck's own pixel-sampling (slide 18) and lucky-imaging (slide 23) choices are made in practice.</span><span class="l-vi">Đây là định nghĩa giống hệt từng chữ với slide 48 Part 2 ('seeing' = FWHM của PSF bị nhiễu loạn mở rộng) — việc nó được nhắc lại ở đây, trong bài Tạo ảnh, xác nhận đúng một con số này chi phối CẢ việc Part 2 đào sâu vào quang học thích nghi tới đâu LẪN cách chọn lấy mẫu pixel (slide 18) và lucky imaging (slide 23) của chính bài này trong thực tế.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s20">
+      <div class="slide-card-head">
+        <span class="slide-num">#20</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="20" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-20.webp" alt="Slide 20" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Imaging: PSF, convolution &amp; deconvolution (I)</span><span class="l-vi">Tạo ảnh: PSF, convolution &amp; deconvolution (I)</span></h3>
+          <p class="l-en">The Point Spread Function (PSF) is the main brick that builds up the whole acquired image. The PSF is the image of a single point object, rescaled so its integral over all space equals 1; the degree of spreading (blurring) in this image is a direct measure of image quality. Example shown: the real PSF of Hubble's WFPC camera BEFORE corrections were applied to its optical system — a bright core surrounded by prominent diffraction spikes and a faint halo.</p>
+          <p class="l-vi">Hàm trải điểm (PSF) là viên gạch chính xây nên toàn bộ ảnh thu được. PSF là ảnh của một vật điểm đơn, chuẩn hoá sao cho tích phân trên toàn không gian bằng 1; mức độ lan rộng (nhoè) trong ảnh này là thước đo trực tiếp chất lượng ảnh. Ví dụ: PSF thật của camera WFPC trên Hubble TRƯỚC khi quang học của nó được hiệu chỉnh — một lõi sáng bao quanh bởi các tia nhiễu xạ rõ rệt và một quầng mờ.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This real, famously-flawed Hubble PSF (before the 1993 COSTAR servicing mission fixed its mirror spherical aberration) is the single most concrete illustration in this course of why PSF quality matters: every star in every pre-correction Hubble image was smeared across this exact spiky pattern, not a clean point.</span><span class="l-vi">PSF thật nổi tiếng bị lỗi này của Hubble (trước khi tàu bảo dưỡng COSTAR năm 1993 sửa quang sai cầu của gương) là minh hoạ cụ thể nhất trong môn này cho việc vì sao chất lượng PSF quan trọng: mọi ngôi sao trong mọi ảnh Hubble trước khi sửa đều bị nhoè theo đúng hoa văn tua gai này, không phải một điểm sạch.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s21">
+      <div class="slide-card-head">
+        <span class="slide-num">#21</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="21" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-21.webp" alt="Slide 21" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Imaging: PSF, convolution &amp; deconvolution (II)</span><span class="l-vi">Tạo ảnh: PSF, convolution &amp; deconvolution (II)</span></h3>
+          <p class="l-en">Convolution: mathematically, g = h * f, where the observed image g arises from convolving the real light sources f (the object) with the PSF h. You can imagine the image forming by replacing every original sub-resolution light source with its own PSF, scaled by that source's intensity. Diagram: an 'Object' (a cross-shaped cluster of point sources) convolved ('x') with a 'PSF' (a single blurred spot) gives an 'Image' where each point is now smeared into a blob — illustrated on a real orange-toned deep-field-like image full of PSF-blurred sources.</p>
+          <p class="l-vi">Convolution: về toán học, g = h * f, ảnh quan sát g sinh ra từ convolution giữa nguồn sáng thật f (vật thể) và PSF h. Có thể hình dung ảnh hình thành bằng cách thay mỗi nguồn sáng dưới-độ-phân-giải gốc bằng chính PSF của nó, nhân với cường độ nguồn đó. Sơ đồ: một 'Object' (cụm nguồn điểm hình chữ thập) convolution ('x') với một 'PSF' (một đốm mờ đơn) cho ra 'Image' nơi mỗi điểm giờ bị nhoè thành một đốm — minh hoạ trên một ảnh thật tông cam đầy nguồn bị PSF làm mờ, giống ảnh trường sâu.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This g=h*f equation is the formal, general version of what slide 20 just showed as a single broken PSF — EVERY source in an image (not just one star) gets stamped with the same PSF, which is exactly why a bad PSF like Hubble's pre-COSTAR one corrupts an entire image at once, not just one object in it.</span><span class="l-vi">Phương trình g=h*f này là phiên bản tổng quát, chính thức của điều slide 20 vừa cho thấy qua một PSF bị lỗi duy nhất — MỌI nguồn trong ảnh (không chỉ một sao) đều bị 'đóng dấu' cùng một PSF, đây chính xác là lý do một PSF xấu như của Hubble trước COSTAR làm hỏng cả ảnh cùng lúc, không chỉ một vật thể trong đó.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s22">
+      <div class="slide-card-head">
+        <span class="slide-num">#22</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="22" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-22.webp" alt="Slide 22" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Imaging: PSF, convolution &amp; deconvolution (III)</span><span class="l-vi">Tạo ảnh: PSF, convolution &amp; deconvolution (III)</span></h3>
+          <p class="l-en">Deconvolution (image restoration) is the recovery of images from raw data — an 'inverse' problem: find f solving h*f + epsilon = g, where h is the PSF, g is the recorded image, epsilon is noise that entered the recorded signal, and f is the real light source to be recovered. Example: a real blurred portrait photo next to its deconvolved, visibly sharper counterpart.</p>
+          <p class="l-vi">Deconvolution (phục hồi ảnh) là việc khôi phục ảnh từ dữ liệu thô — một bài toán 'ngược': tìm f thoả h*f + epsilon = g, với h là PSF, g là ảnh ghi được, epsilon là nhiễu đã lẫn vào tín hiệu ghi được, và f là nguồn sáng thật cần khôi phục. Ví dụ: một ảnh chân dung bị mờ thật, đặt cạnh bản đã deconvolution, rõ ràng sắc nét hơn.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Notice the '+epsilon' term here that was absent from slide 21's clean convolution equation — this is the honest reason deconvolution is hard and never perfect: you are trying to invert h*f exactly, but you only ever have access to g=h*f+epsilon, and noise doesn't invert cleanly, so a deconvolved image always trades some noise amplification for sharpness.</span><span class="l-vi">Chú ý số hạng '+epsilon' ở đây vắng mặt trong phương trình convolution sạch ở slide 21 — đây là lý do trung thực khiến deconvolution khó và không bao giờ hoàn hảo: bạn đang cố đảo ngược chính xác h*f, nhưng chỉ có được g=h*f+epsilon, và nhiễu không đảo ngược sạch sẽ, nên một ảnh deconvolution luôn đánh đổi một phần khuếch đại nhiễu để lấy độ sắc nét.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s23">
+      <div class="slide-card-head">
+        <span class="slide-num">#23</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="23" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-23.webp" alt="Slide 23" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Lucky Imaging</span><span class="l-vi">Kỹ thuật Lucky Imaging</span></h3>
+          <p class="l-en">Lucky Imaging delivers near-diffraction-limited ground-based imaging. Basic principle: atmospheric turbulence is a statistical process; if images are taken fast enough to freeze the turbulence's motion, a significant number of frames turn out very sharp, where the statistical fluctuations happened to be minimal. Combining these sharp frames produces a much better image than is normally possible from the ground. Example images: a blurred, blended pair of bright sources next to a sharp, speckled rendering of the same field.</p>
+          <p class="l-vi">Lucky Imaging cho ảnh mặt đất gần giới hạn nhiễu xạ. Nguyên lý cơ bản: nhiễu loạn khí quyển là một quá trình thống kê; nếu chụp đủ nhanh để 'đóng băng' chuyển động do nhiễu loạn, một số lượng đáng kể khung hình hoá ra rất sắc nét, đúng lúc dao động thống kê ở mức tối thiểu. Ghép các khung sắc nét này cho ảnh tốt hơn hẳn so với bình thường từ mặt đất. Ảnh ví dụ: một cặp nguồn sáng bị mờ, dính vào nhau, đặt cạnh một bản dựng sắc nét, dạng đốm (speckle) của cùng trường đó.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the EXACT same technique described in more operational detail on Part 2 slide 64 (100 ms or faster exposures, selecting the best frames from tens of thousands) — seeing it introduced here first, in the imaging-systems deck, and then given real numbers later (50,000 images, best 500 combined) shows how this course deliberately revisits key techniques from a different angle each time.</span><span class="l-vi">Đây chính xác là cùng kỹ thuật được mô tả chi tiết hơn về vận hành ở slide 64 Part 2 (phơi sáng 100 ms hoặc nhanh hơn, chọn khung tốt nhất trong hàng chục nghìn khung) — việc nó được giới thiệu ở đây trước, trong bài về hệ thống tạo ảnh, rồi mới được cho số liệu thật sau này (50.000 ảnh, ghép 500 ảnh tốt nhất) cho thấy cách môn học này cố ý quay lại các kỹ thuật chính từ một góc nhìn khác mỗi lần.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s24">
+      <div class="slide-card-head">
+        <span class="slide-num">#24</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="24" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-24.webp" alt="Slide 24" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Telescope: flux collector</span><span class="l-vi">Kính thiên văn: bộ gom thông lượng</span></h3>
+          <p class="l-en">A point-source star's telescope image is also a point source, no matter the telescope size — a larger telescope just collects more radiation. Stellar flux F is expressed in units of energy per second per square meter per unit wavelength. Determining S/N requires counting photons arriving at the detector within a wavelength interval over some time. Number of photons at the telescope aperture: N_T = (pi/4) D^2 x Delta-t x Integral_{lambda2}^{lambda1} lambda (F_lambda/hc) d(lambda).</p>
+          <p class="l-vi">Ảnh qua kính của một sao nguồn điểm cũng là nguồn điểm, bất kể kích thước kính — kính lớn hơn chỉ thu được nhiều bức xạ hơn. Thông lượng sao F tính bằng năng lượng mỗi giây mỗi mét vuông mỗi đơn vị bước sóng. Xác định S/N cần đếm số photon tới đầu dò trong một khoảng bước sóng, trong một khoảng thời gian. Số photon tại khẩu độ kính: N_T = (π/4) D² × Δt × Tích phân_{λ2}^{λ1} λ(F_λ/hc) dλ.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">The (pi/4)D^2 factor here is just the telescope aperture's AREA — this single formula is the quantitative foundation underneath both the S/N scaling on the very next slide and the limiting-magnitude derivation on slides 26-30, all of which trace back to 'more area collects more photons'.</span><span class="l-vi">Hệ số (π/4)D² ở đây chính là DIỆN TÍCH khẩu độ kính — công thức duy nhất này là nền tảng định lượng đứng sau cả quan hệ S/N ở slide ngay sau lẫn suy luận cấp sao giới hạn ở slide 26-30, tất cả đều quy về 'diện tích lớn hơn thu được nhiều photon hơn'.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s25">
+      <div class="slide-card-head">
+        <span class="slide-num">#25</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="25" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-25.webp" alt="Slide 25" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Telescope: signal-to-noise ratio (S/N)</span><span class="l-vi">Kính thiên văn: tỉ số tín hiệu trên nhiễu (S/N)</span></h3>
+          <p class="l-en">For roughly constant photon energy over the given wavelength range, N_T simplifies to N_T = (pi/4) D^2 Delta-t (lambda/hc) F_lambda Delta-lambda. Photon arrival is a statistical process: when flux is low, fluctuations (photon shot noise) are clearly seen. The uncertainty on any photon-counting measurement is N^(1/2). So S/N = N/N^(1/2) = N^(1/2) ~ (D^2 Delta-t)^(1/2) ~ D * Delta-t^(1/2).</p>
+          <p class="l-vi">Với năng lượng photon gần như không đổi trên khoảng bước sóng cho trước, N_T rút gọn thành N_T = (π/4) D² Δt (λ/hc) F_λ Δλ. Sự tới của photon là một quá trình thống kê: khi thông lượng thấp, dao động (nhiễu bắn photon) thấy rõ. Sai số của một phép đo đếm photon là N^(1/2). Vậy S/N = N/N^(1/2) = N^(1/2) ~ (D² Δt)^(1/2) ~ D × Δt^(1/2).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This S/N ~ D x sqrt(Delta-t) scaling is the formula behind EVERY 'how much longer do I need to expose with a smaller telescope' or 'how much better is a bigger mirror' question in observational astronomy — and it directly explains slide 15's narrow-band-filter trade-off: less flux means more Delta-t needed for the same S/N.</span><span class="l-vi">Quan hệ S/N ~ D × √Δt này chính là công thức đứng sau MỌI câu hỏi kiểu 'cần phơi sáng lâu hơn bao nhiêu với kính nhỏ hơn' hay 'gương lớn hơn tốt hơn bao nhiêu' trong thiên văn quan sát — và nó giải thích trực tiếp đánh đổi filter băng hẹp ở slide 15: ít thông lượng hơn nghĩa là cần Δt lớn hơn để đạt cùng S/N.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s26">
+      <div class="slide-card-head">
+        <span class="slide-num">#26</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="26" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-26.webp" alt="Slide 26" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Telescope: limiting magnitude (derivation)</span><span class="l-vi">Kính thiên văn: cấp sao giới hạn (suy luận)</span></h3>
+          <p class="l-en">Collected energy (power P, ergs/s) is proportional to aperture area: P = fA, so P ~ f D^2, i.e. f ~ P/D^2. Combining with the magnitude definition m = -2.5 log10(f) + c gives m = -2.5 log10(P) + 5 log10(D) + const. The limiting magnitude is defined as the magnitude where received power P drops to an arbitrarily low value below which the eye (or eye+telescope) can't detect the source. For unaided-eye star-light detection, that limit is set at about 6th magnitude.</p>
+          <p class="l-vi">Năng lượng thu được (công suất P, erg/s) tỉ lệ diện tích khẩu độ: P = fA, nên P ~ f D², tức f ~ P/D². Kết hợp với định nghĩa cấp sao m = −2.5 log10(f) + c cho ra m = −2.5 log10(P) + 5 log10(D) + const. Cấp sao giới hạn được định nghĩa là cấp sao nơi công suất nhận được P giảm xuống một giá trị thấp tuỳ ý, dưới đó mắt (hoặc mắt+kính) không phát hiện được nguồn. Với mắt trần không hỗ trợ, giới hạn đó là cấp sao 6.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">The '5 log10(D)' term here is the algebraic fingerprint of slide 24's area ~ D^2 fact (since -2.5 log10(D^2) = -5 log10(D), and flipping sign for 'more D means a FAINTER limiting magnitude is reachable' gives +5log10(D)) — every telescope-size comparison in this course ultimately reduces to this one exponent.</span><span class="l-vi">Số hạng '5 log10(D)' ở đây chính là dấu vân tay đại số của sự kiện diện tích ~ D² ở slide 24 (vì −2.5 log10(D²) = −5 log10(D), đổi dấu cho 'D lớn hơn nghĩa là đạt được cấp sao giới hạn mờ hơn' cho ra +5log10(D)) — mọi so sánh kích thước kính trong môn này cuối cùng đều quy về đúng số mũ này.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s27">
+      <div class="slide-card-head">
+        <span class="slide-num">#27</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="27" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-27.webp" alt="Slide 27" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Telescope: limiting magnitude (SOAO example)</span><span class="l-vi">Kính thiên văn: cấp sao giới hạn (ví dụ SOAO)</span></h3>
+          <p class="l-en">Thus m_lim = -2.5 log10(P_lim) + 5 log10(D) + const, and since all else is equal (sky condition, distance), m_lim1 = m_lim2 + 5log10(D1) - 5log10(D2). Using D2=8mm (eye pupil) and m_lim2=6 (unaided eye): m_lim = 6 + 5log10(D1) - 5log10(8) = 1.485 + 5log10(D). Rounding off: m_lim = 6 + 5log10(D) - 5 (D in mm). The slide poses, without answering: for a 50cm telescope, m_lim is about 15.0 (for a perfect telescope with 100% transmission efficiency).</p>
+          <p class="l-vi">Vậy m_lim = −2.5 log10(P_lim) + 5 log10(D) + const, và vì mọi thứ khác như nhau (điều kiện trời, khoảng cách), m_lim1 = m_lim2 + 5log10(D1) − 5log10(D2). Dùng D2=8mm (đồng tử mắt) và m_lim2=6 (mắt trần): m_lim = 6 + 5log10(D1) − 5log10(8) = 1.485 + 5log10(D). Làm tròn: m_lim = 6 + 5log10(D) − 5 (D tính bằng mm). Slide nêu, không chứng minh: với kính 50cm, m_lim khoảng 15.0 (cho một kính hoàn hảo, hiệu suất truyền 100%).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Verified (see Exercise below and data/verify/verify_part3_imaging.py): plugging D=500mm into the PRECISE formula gives m_lim=14.98, which rounds to exactly the slide's own quoted 15.0 — so the worked example uses the precise 1.485 coefficient, not the cruder 'rounded off' version on the same slide (which would instead give 14.49, about half a magnitude different).</span><span class="l-vi">Đã kiểm chứng (xem Bài tập bên dưới và data/verify/verify_part3_imaging.py): thay D=500mm vào công thức CHÍNH XÁC cho ra m_lim=14.98, làm tròn đúng thành 15.0 mà slide nêu — vậy ví dụ tính sẵn dùng hệ số chính xác 1.485, không phải phiên bản 'làm tròn' thô hơn trên cùng slide (phiên bản đó sẽ cho 14.49, chênh khoảng nửa cấp sao).</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s28">
+      <div class="slide-card-head">
+        <span class="slide-num">#28</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="28" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-28.webp" alt="Slide 28" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Telescope: limiting magnitude ~ D*t (setup)</span><span class="l-vi">Kính thiên văn: cấp sao giới hạn ~ D×t (thiết lập)</span></h3>
+          <p class="l-en">A star's image on a photographic plate (or CCD) is a point; collected energy is proportional to apparent brightness, aperture area, and exposure time. The eye needs about 200 photons/s to sense an image: E_e = 200 x (4/pi) x D^2 photons/s/mm^2, with D=8mm (dark-adapted eye pupil). A photographic star image needs 50000 photons collected to register. Energy arrival rate at the telescope aperture: E_t = (50000/(t D^2)) x (4/pi) photons/s/mm^2, with D the telescope diameter in mm and t the exposure time in seconds.</p>
+          <p class="l-vi">Ảnh một sao trên tấm ảnh (hay CCD) là một điểm; năng lượng thu được tỉ lệ độ sáng biểu kiến, diện tích khẩu độ, và thời gian phơi sáng. Mắt cần khoảng 200 photon/s để cảm nhận một ảnh: E_e = 200 × (4/π) × D² photon/s/mm², D=8mm (đồng tử mắt thích nghi tối). Một ảnh sao trên tấm ảnh cần thu 50000 photon để ghi nhận. Tốc độ tới năng lượng tại khẩu độ kính: E_t = (50000/(tD²)) × (4/π) photon/s/mm², D là đường kính kính (mm), t là thời gian phơi sáng (giây).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is a SECOND, independent derivation of a limiting-magnitude-like relation, this time trading telescope size against exposure time rather than against the naked eye alone — it exists specifically to answer a question slide 27's simpler D-only formula cannot: 'how long do I need to expose to reach a given faint magnitude'.</span><span class="l-vi">Đây là suy luận THỨ HAI, độc lập, giống kiểu cấp sao giới hạn, lần này đánh đổi kích thước kính với thời gian phơi sáng thay vì chỉ với mắt trần — nó tồn tại chính xác để trả lời câu hỏi mà công thức chỉ-có-D đơn giản hơn ở slide 27 không trả lời được: 'cần phơi sáng bao lâu để đạt một cấp sao mờ cho trước'.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s29">
+      <div class="slide-card-head">
+        <span class="slide-num">#29</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="29" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-29.webp" alt="Slide 29" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Telescope: limiting magnitude ~ D*t (final formula)</span><span class="l-vi">Kính thiên văn: cấp sao giới hạn ~ D×t (công thức cuối)</span></h3>
+          <p class="l-en">From E_e and E_t: m_t - m_e = -2.5 log(E_e/E_t) = 2.5log10(t D^2) - 2.5log10(1.6x10^4). Setting m_e=6 gives the limiting magnitude m_lim of a star recordable by a telescope of diameter D and exposure time t: m_lim = 6 + 5log10(D) + 2.5log10(t) - 10.5 = -4.5 + 5log10(D) + 2.5log10(t). The slide then poses an open question: for a 50cm telescope, find the exposure time needed to observe a star of magnitude 16.5.</p>
+          <p class="l-vi">Từ E_e và E_t: m_t − m_e = −2.5 log(E_e/E_t) = 2.5log10(tD²) − 2.5log10(1.6×10⁴). Đặt m_e=6 cho ra cấp sao giới hạn m_lim của một sao ghi được bởi kính đường kính D, thời gian phơi sáng t: m_lim = 6 + 5log10(D) + 2.5log10(t) − 10.5 = −4.5 + 5log10(D) + 2.5log10(t). Slide sau đó đặt câu hỏi mở: với kính 50cm, tìm thời gian phơi sáng cần để quan sát một sao cấp sao 16.5.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This open question is answered in full, step by step, in Exercise 5 below (t ≈ 1005 s ≈ 16.75 min), verified by substituting the answer back into this exact formula and recovering 16.5 exactly — this formula is the direct basis for any real 'exposure time calculator', which slide 30 explicitly says this idealized version is NOT yet.</span><span class="l-vi">Câu hỏi mở này được trả lời đầy đủ, từng bước, trong Bài tập 5 bên dưới (t ≈ 1005 s ≈ 16.75 phút), kiểm chứng bằng cách thay đáp số ngược lại vào đúng công thức này và thu lại đúng 16.5 — công thức này là nền tảng trực tiếp cho bất kỳ 'máy tính thời gian phơi sáng' thật nào, mà slide 30 nói rõ phiên bản lý tưởng hoá này CHƯA phải.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s30">
+      <div class="slide-card-head">
+        <span class="slide-num">#30</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="30" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-30.webp" alt="Slide 30" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Limiting Magnitude Example: SOAO 61cm Telescope</span><span class="l-vi">Ví dụ cấp sao giới hạn: kính SOAO 61cm</span></h3>
+          <p class="l-en">Real numbers: D=61cm (24 inches)=610mm; longest exposure time without an auto-guider: about 200 seconds. The slide explicitly warns: this does NOT yet account for CCD and telescope optical efficiency — a more sophisticated exposure-time calculator is needed for that.</p>
+          <p class="l-vi">Số liệu thật: D=61cm (24 inch)=610mm; thời gian phơi sáng dài nhất không cần auto-guider: khoảng 200 giây. Slide cảnh báo rõ: điều này CHƯA tính tới hiệu suất quang học của CCD và kính — cần một máy tính thời gian phơi sáng tinh vi hơn cho việc đó.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Plugging these real numbers into slide 29's idealized formula (see Exercise 6 below) gives m_lim ≈ 15.18 — but per the slide's own explicit caveat, this is a BEST-CASE, 100%-efficiency number; real CCD quantum efficiency and optical throughput losses (QE ~80-90% at best, per Part 2 slide 7) mean the true achievable limit for a 200-second SOAO exposure is somewhat SHALLOWER (brighter) than 15.18, not deeper.</span><span class="l-vi">Thay số liệu thật này vào công thức lý tưởng hoá ở slide 29 (xem Bài tập 6 bên dưới) cho m_lim ≈ 15.18 — nhưng đúng theo cảnh báo của chính slide, đây là con số TỐT NHẤT CÓ THỂ, hiệu suất 100%; hiệu suất lượng tử CCD thật và hao hụt quang học (QE ~80-90% tối đa, theo slide 7 Part 2) nghĩa là giới hạn đạt được thật với phơi sáng 200 giây của SOAO sẽ NÔNG hơn (sáng hơn) 15.18 đôi chút, không sâu hơn.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s31">
+      <div class="slide-card-head">
+        <span class="slide-num">#31</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="31" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-31.webp" alt="Slide 31" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">CCDs (history, recap)</span><span class="l-vi">CCD (lịch sử, nhắc lại)</span></h3>
+          <p class="l-en">CCDs were invented in 1969 by Willard Boyle and George E. Smith at AT&amp;T Bell Labs; first used by astronomers in the late 1970s, quickly becoming the preferred detector. CCDs are now the most common detector type across a wide wavelength range, from the near-IR to X-rays.</p>
+          <p class="l-vi">CCD được phát minh năm 1969 bởi Willard Boyle và George E. Smith tại AT&amp;T Bell Labs; được các nhà thiên văn dùng lần đầu cuối thập niên 1970, nhanh chóng trở thành đầu dò ưa chuộng. Ngày nay CCD là loại đầu dò phổ biến nhất trên dải bước sóng rộng, từ near-IR tới tia X.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the exact same history already told in more detail on Part 2 slide 10 (1969 Bell Labs, 1974 first astronomical observation) — its brief repeat here marks the formal hand-off point from 'why cameras are built the way they are' (slides 2-30) to 'what happens to the CCD data after it's taken' (slides 32-47).</span><span class="l-vi">Đây là đúng lịch sử đã kể chi tiết hơn ở slide 10 Part 2 (1969 Bell Labs, 1974 quan sát thiên văn đầu tiên) — việc nhắc lại ngắn gọn ở đây đánh dấu điểm chuyển giao chính thức từ 'vì sao camera được chế tạo như vậy' (slide 2-30) sang 'dữ liệu CCD xảy ra chuyện gì sau khi chụp' (slide 32-47).</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s32">
+      <div class="slide-card-head">
+        <span class="slide-num">#32</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="32" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-32.webp" alt="Slide 32" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Why Do We Like CCDs?</span><span class="l-vi">Vì sao CCD được ưa chuộng?</span></h3>
+          <p class="l-en">Very efficient at detecting photons: 80-90% efficiency compared to typically under 5% for photographic plates — a leap in telescope sensitivity. Relatively low instrumental-background noise. Wide wavelength response (photographic plates are blue-sensitive only). Linear response (1 count per photon), improving flux calibration. By the late 1980s, CCDs had replaced photographic plates for all but very large field imaging (Howell, Handbook of CCD Astronomy).</p>
+          <p class="l-vi">Rất hiệu quả trong phát hiện photon: hiệu suất 80-90% so với thường dưới 5% của tấm ảnh — bước nhảy vọt về độ nhạy kính thiên văn. Nhiễu nền thiết bị tương đối thấp. Đáp ứng bước sóng rộng (tấm ảnh chỉ nhạy vùng xanh lam). Đáp ứng tuyến tính (1 count/photon), cải thiện hiệu chuẩn thông lượng. Tới cuối thập niên 1980, CCD đã thay thế tấm ảnh cho mọi mục đích trừ ảnh trường rất rộng (Howell, Handbook of CCD Astronomy).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the identical 80-90% vs &lt;5% fact already established on Part 2 slide 7, cited to the same Howell handbook — deliberately NOT re-derived here; what IS new in this deck is connecting that efficiency number directly to the limiting-magnitude caveat on slide 30 (real throughput is well below the 100% assumed there).</span><span class="l-vi">Đây là chính xác cùng sự kiện 80-90% so với &lt;5% đã nêu ở slide 7 Part 2, trích cùng sách Howell — cố tình KHÔNG suy diễn lại ở đây; điều MỚI trong bài này là nối trực tiếp con số hiệu suất đó với lưu ý ở slide 30 (hiệu suất thật thấp hơn hẳn 100% giả định ở đó).</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s33">
+      <div class="slide-card-head">
+        <span class="slide-num">#33</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="33" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-33.webp" alt="Slide 33" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Data Reduction (intro)</span><span class="l-vi">Xử lý dữ liệu (giới thiệu)</span></h3>
+          <p class="l-en">CCD values (ADU) are just instrumental; we need 'real fluxes' — brightness. We have to REDUCE instrumental values into real fluxes by correcting instrumental characteristics (bias, dark noise, quantum efficiency), ultimately to get magnitudes, fluxes, or intensities.</p>
+          <p class="l-vi">Giá trị CCD (ADU) chỉ mang tính công cụ; ta cần 'thông lượng thật' — độ sáng thật. Phải QUY ĐỔI giá trị công cụ thành thông lượng thật bằng cách hiệu chỉnh đặc tính thiết bị (bias, dark noise, hiệu suất lượng tử), để cuối cùng có cấp sao, thông lượng, hay cường độ.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is word-for-word the same title slide as Part 2 slide 25 — both decks converge on the exact same reduction goal; Part 2 explained WHAT each correction physically is (bias/dark/flat), this deck now walks through the practical WORKFLOW of applying them in the right order with real example images.</span><span class="l-vi">Đây là slide tiêu đề giống hệt từng chữ với slide 25 Part 2 — cả hai bài đều hội tụ về đúng một mục tiêu xử lý; Part 2 đã giải thích TỪNG hiệu chỉnh về mặt vật lý là gì (bias/dark/flat), bài này giờ đi qua QUY TRÌNH thực hành áp dụng chúng theo đúng thứ tự với ảnh ví dụ thật.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s34">
+      <div class="slide-card-head">
+        <span class="slide-num">#34</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="34" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-34.webp" alt="Slide 34" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Image processing: three signal sources</span><span class="l-vi">Xử lý ảnh: ba nguồn tín hiệu</span></h3>
+          <p class="l-en">A CCD image is built from three signal sources: object (photons imaged onto each pixel); dark current (thermal electrons collected in each pixel during the exposure); and bias (a low-level electrical signal added to each pixel during image readout).</p>
+          <p class="l-vi">Một ảnh CCD được xây từ ba nguồn tín hiệu: object (photon tạo ảnh lên mỗi pixel); dark current (electron nhiệt tích luỹ trong mỗi pixel trong lúc phơi sáng); và bias (tín hiệu điện mức thấp được cộng vào mỗi pixel lúc đọc ảnh).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This three-way split is the complete ingredient list for the final reduction formula (slide 30, Part 2): 'object' is what you actually want (the numerator's main term), 'dark' and 'bias' are exactly the two things subtracted away — nothing in a raw CCD frame is outside these three categories.</span><span class="l-vi">Cách chia ba này là danh sách đầy đủ 'nguyên liệu' cho công thức hiệu chỉnh cuối cùng (slide 30 Part 2): 'object' là thứ bạn thực sự muốn (số hạng chính ở tử số), 'dark' và 'bias' chính xác là hai thứ bị trừ đi — không gì trong một ảnh CCD thô nằm ngoài ba loại này.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s35">
+      <div class="slide-card-head">
+        <span class="slide-num">#35</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="35" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-35.webp" alt="Slide 35" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Image processing: pixel by pixel</span><span class="l-vi">Xử lý ảnh: từng pixel một</span></h3>
+          <p class="l-en">Most processing steps must be carried out pixel by pixel. Example: a simple operation on digital image data, subtracting one frame from another.</p>
+          <p class="l-vi">Hầu hết các bước xử lý phải thực hiện từng pixel một. Ví dụ: một phép toán đơn giản trên dữ liệu ảnh số, trừ một khung hình này cho khung hình khác.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">'Subtracting one frame from another, pixel by pixel' is exactly the operation used for bias subtraction (slide 36) and dark subtraction (slide 39) alike — this slide names the one mechanical operation that both of the next two steps are built from.</span><span class="l-vi">'Trừ một khung này cho khung khác, từng pixel một' chính xác là phép toán dùng cho cả trừ bias (slide 36) lẫn trừ dark (slide 39) — slide này gọi tên đúng một thao tác cơ học mà cả hai bước tiếp theo đều xây dựng từ đó.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s36">
+      <div class="slide-card-head">
+        <span class="slide-num">#36</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="36" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-36.webp" alt="Slide 36" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Image processing: Bias</span><span class="l-vi">Xử lý ảnh: Bias</span></h3>
+          <p class="l-en">Besides thermal noise, each pixel's charge carries a fixed offset voltage called the bias — so even if the CCD's true output were exactly zero electrons everywhere, there would still be a signal varying pixel to pixel in a repeatable pattern. A bias frame is taken (shutter closed, zero exposure time) to determine this pattern. Best practice: take a SET of bias images and combine them (average) into a 'master' bias.</p>
+          <p class="l-vi">Ngoài nhiễu nhiệt, điện tích mỗi pixel mang theo một điện áp lệch cố định gọi là bias — nên dù đầu ra thật của CCD ở mọi nơi đúng bằng 0 electron, vẫn còn một tín hiệu biến thiên theo pixel theo một hoa văn lặp lại được. Một ảnh bias được chụp (shutter đóng, thời gian phơi sáng bằng 0) để xác định hoa văn đó. Thực hành tốt: chụp một BỘ ảnh bias rồi gộp lại (trung bình) thành một bias 'master'.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the same bias concept already defined on Part 2 slide 26 (readout noise 3.6 e-/1.4 ADU, the co-add-by-sqrt(N) exercise) — cross-reference it rather than re-deriving: this deck's new contribution is placing bias correctly as step ONE in the workflow (slides 45-47's final ordered formula), before dark and flat.</span><span class="l-vi">Đây là cùng khái niệm bias đã định nghĩa ở slide 26 Part 2 (readout noise 3.6 e-/1.4 ADU, bài tập co-add theo √N) — tham chiếu lại thay vì suy diễn lại: đóng góp mới của bài này là đặt đúng bias làm bước MỘT trong quy trình (công thức có thứ tự cuối cùng ở slide 45-47), trước dark và flat.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s37">
+      <div class="slide-card-head">
+        <span class="slide-num">#37</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="37" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-37.webp" alt="Slide 37" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Image processing: Overscan Bias</span><span class="l-vi">Xử lý ảnh: Overscan Bias</span></h3>
+          <p class="l-en">Bias level varies slightly with temperature, telescope position, and other factors, mostly along columns (or lines). To track this frame-by-frame, the CCD can be 'overscanned' — adding dummy reads of the electronics without physical pixels present. Repeating this for the whole chip adds one or more extra lines/columns of data, generally called overscan lines. Most (not all) CCD chips have an overscan strip.</p>
+          <p class="l-vi">Mức bias biến thiên nhẹ theo nhiệt độ, vị trí kính, và các yếu tố khác, chủ yếu dọc theo cột (hay hàng). Để theo dõi điều này theo từng khung hình, CCD có thể được 'overscan' — thêm các lần đọc giả của điện tử mà không có pixel vật lý tương ứng. Lặp lại cho toàn chip thêm một hoặc nhiều hàng/cột dữ liệu, thường gọi là overscan line. Hầu hết (không phải tất cả) chip CCD có dải overscan.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Overscan solves a real limitation of slide 36's master-bias approach: a single master bias assumes the bias pattern is STABLE across an entire night, but overscan instead measures a bias-like signal fresh on every single science frame, catching any frame-to-frame drift a master bias would miss.</span><span class="l-vi">Overscan khắc phục một hạn chế thật của cách dùng master bias ở slide 36: một master bias duy nhất giả định hoa văn bias ỔN ĐỊNH suốt cả đêm, trong khi overscan lại đo một tín hiệu kiểu-bias mới trên CHÍNH mỗi khung ảnh khoa học, bắt được bất kỳ trôi dạt giữa các khung mà master bias có thể bỏ sót.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s38">
+      <div class="slide-card-head">
+        <span class="slide-num">#38</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="38" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-38.webp" alt="Slide 38" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Overscan Bias Example</span><span class="l-vi">Ví dụ Overscan Bias</span></h3>
+          <p class="l-en">A real long-slit spectrum of ESO 435-G20 (SSO 2.3m telescope &amp; DBS spectrograph), with visible emission lines, shown alongside its real FITS header bookkeeping: Physical Dimension [1798, 532], Data Dimension [1848, 532], with a pre-scan overscan section [1:27, 1:532] on the left edge and a post-scan overscan section (strip) [1799:1848, 1:532] on the right edge of the CCD.</p>
+          <p class="l-vi">Một quang phổ khe dài thật của ESO 435-G20 (kính SSO 2.3m &amp; máy quang phổ DBS), thấy rõ các vạch phát xạ, kèm sổ sách FITS header thật: Physical Dimension [1798, 532], Data Dimension [1848, 532], với một dải overscan pre-scan [1:27, 1:532] ở mép trái và một dải overscan post-scan [1799:1848, 1:532] ở mép phải của CCD.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This real header shows overscan is not an abstract idea: the data array is PHYSICALLY LARGER (1848 columns) than the real light-sensitive chip (1798 columns) specifically to carry these extra dummy-read columns alongside every single real science exposure.</span><span class="l-vi">Header thật này cho thấy overscan không phải ý tưởng trừu tượng: mảng dữ liệu LỚN HƠN VỀ VẬT LÝ (1848 cột) so với chip thật nhạy sáng (1798 cột) chính là để mang theo các cột đọc-giả thêm này cùng với mọi lần phơi sáng khoa học thật.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s39">
+      <div class="slide-card-head">
+        <span class="slide-num">#39</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="39" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-39.webp" alt="Slide 39" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Image processing: Darks</span><span class="l-vi">Xử lý ảnh: Dark</span></h3>
+          <p class="l-en">To remove accumulated background from thermal dark current, take several 'darks' — images with the camera shutter closed, same exposure time and camera temperature as the science exposure to be dark-subtracted. Best practice: take a set of dark images and combine them (usually median-combined) into a 'master' dark.</p>
+          <p class="l-vi">Để loại bỏ nền tích luỹ do dòng tối nhiệt, chụp vài ảnh 'dark' — ảnh với shutter camera đóng, cùng thời gian phơi sáng và nhiệt độ camera với ảnh khoa học cần trừ dark. Thực hành tốt: chụp một bộ ảnh dark rồi gộp lại (thường bằng median) thành một dark 'master'.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Note the method differs deliberately from bias (slide 36's 'average') to dark ('median combine', flagged explicitly on the slide) — median-combining is more robust against cosmic-ray hits (slide 47) landing in just one or two of the individual dark frames, which a plain average would let leak into the master dark.</span><span class="l-vi">Lưu ý phương pháp cố ý khác nhau giữa bias (slide 36 dùng 'trung bình') và dark ('median combine', được slide nêu rõ) — gộp bằng median bền vững hơn trước việc tia vũ trụ (slide 47) rơi trúng chỉ một hoặc hai trong số các ảnh dark riêng lẻ, điều mà phép trung bình đơn giản sẽ để lọt vào master dark.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s40">
+      <div class="slide-card-head">
+        <span class="slide-num">#40</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="40" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-40.webp" alt="Slide 40" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Image processing: Flat Fielding (intro)</span><span class="l-vi">Xử lý ảnh: Flat Fielding (giới thiệu)</span></h3>
+          <p class="l-en">Each pixel may have different sensitivity to incoming photons, from small variations in pixel dimensions and quantum efficiency. For precision photometry, these pixel-to-pixel variations must be calibrated — this is 'flat fielding'. Two common approaches: dome flats (a uniformly-illuminated target installed in the dome or on the telescope front); sky flats (images of the sky, assumed uniform in brightness over the CCD's usually-small field of view).</p>
+          <p class="l-vi">Mỗi pixel có thể có độ nhạy khác nhau với photon tới, do biến thiên nhỏ về kích thước pixel và hiệu suất lượng tử. Với trắc quang chính xác, các biến thiên pixel-tới-pixel này phải được hiệu chuẩn — đây là 'flat fielding'. Hai cách phổ biến: dome flat (mục tiêu chiếu sáng đều đặt trong vòm hoặc trước kính); sky flat (ảnh bầu trời, giả định đồng đều độ sáng trên trường nhìn thường nhỏ của CCD).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This directly answers the 'spatial dynamic range'/'pixel size and detector area' property named back on Part 2 slide 5's perfect-detector checklist — flat fielding is the practical correction for the fact that real CCDs never achieve perfectly uniform pixel-to-pixel response.</span><span class="l-vi">Đây trả lời trực tiếp thuộc tính 'spatial dynamic range'/'kích thước pixel và diện tích đầu dò' nêu ở danh sách đầu dò hoàn hảo tại slide 5 Part 2 — flat fielding là hiệu chỉnh thực hành cho việc CCD thật không bao giờ đạt đáp ứng pixel-tới-pixel hoàn toàn đồng đều.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s41">
+      <div class="slide-card-head">
+        <span class="slide-num">#41</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="41" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-41.webp" alt="Slide 41" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Image processing: Flat Fielding (exposure/wavelength)</span><span class="l-vi">Xử lý ảnh: Flat Fielding (phơi sáng/bước sóng)</span></h3>
+          <p class="l-en">Take an exposure of a source that uniformly illuminates every pixel. Since pixel sensitivity (and other effects) is a function of wavelength, separate flat fields are needed for each filter. Use a long enough exposure time to fill pixels to more than 50% of their full-well capacity.</p>
+          <p class="l-vi">Chụp một ảnh của một nguồn chiếu sáng đều mọi pixel. Vì độ nhạy pixel (và các hiệu ứng khác) là hàm theo bước sóng, cần flat field RIÊNG cho mỗi filter. Dùng thời gian phơi sáng đủ dài để lấp pixel tới hơn 50% full-well capacity.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">'Fill to more than 50% of full well' ties directly to Part 2 slide 17's full-well/saturation concept — a flat exposed too briefly sits in the low-signal, noisier part of the CCD's response and won't average down to a clean enough pattern, while one that saturates (slide 17, Part 2) is useless outright.</span><span class="l-vi">'Lấp tới hơn 50% full well' nối trực tiếp với khái niệm full-well/bão hoà ở slide 17 Part 2 — một flat phơi quá ngắn nằm ở vùng tín hiệu thấp, nhiễu hơn của đáp ứng CCD và sẽ không trung bình hoá thành một hoa văn đủ sạch, còn một flat bị bão hoà (slide 17 Part 2) thì vô dụng hoàn toàn.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s42">
+      <div class="slide-card-head">
+        <span class="slide-num">#42</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="42" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-42.webp" alt="Slide 42" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Image processing: Flat Fielding types</span><span class="l-vi">Xử lý ảnh: các kiểu Flat Fielding</span></h3>
+          <p class="l-en">Twilight flat: exposures of the twilight sky (well away from the horizon) — corrects all types of sensitivity variation, but the twilight sky is typically much bluer than a typical program object. Dome flat: exposure of a special, completely-out-of-focus (and thus effectively uniform) target mounted on the dome — good for pixel-to-pixel variation, poor for vignetting. Sky flat: median combination (to remove stars) of many night-sky exposures — good correction of vignetting, poor for pixel-to-pixel variation, and hard to get enough photons (exposures may need to be very long).</p>
+          <p class="l-vi">Twilight flat: ảnh bầu trời hoàng hôn/bình minh (xa chân trời) — sửa được mọi kiểu biến thiên độ nhạy, nhưng bầu trời hoàng hôn thường xanh lam hơn hẳn vật thể chương trình thông thường. Dome flat: ảnh một mục tiêu đặc biệt, hoàn toàn lệch nét (nên hiệu quả đồng đều) gắn trên vòm — tốt cho biến thiên pixel-tới-pixel, kém cho vignetting. Sky flat: gộp median (để loại sao) nhiều ảnh bầu trời đêm — sửa tốt vignetting, kém cho biến thiên pixel-tới-pixel, và khó đủ photon (có thể cần phơi sáng rất dài).</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">No single flat type fixes everything — this is a genuine engineering trade-off table (same honest spirit as Part 2 slide 14's front/back-illuminated CCD trade-off), which is exactly why real observatories often combine more than one flat type rather than picking just one.</span><span class="l-vi">Không có kiểu flat nào sửa được mọi thứ — đây là một bảng đánh đổi kỹ thuật thật sự (cùng tinh thần trung thực như bảng đánh đổi CCD chiếu trước/sau ở slide 14 Part 2), đây chính xác là lý do các đài quan sát thật thường kết hợp hơn một kiểu flat thay vì chỉ chọn một.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s43">
+      <div class="slide-card-head">
+        <span class="slide-num">#43</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="43" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-43.webp" alt="Slide 43" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Image processing: the Flats workflow</span><span class="l-vi">Xử lý ảnh: quy trình làm Flat</span></h3>
+          <p class="l-en">Step by step: take a number of dome or long-exposure (5-10 second) twilight flats; do dark and bias corrections for each image; average or median-combine to get a high-S/N image; make a copy and smooth it with a large-area filter (25x25 pixels) to remove pixel-to-pixel variations; divide the high-S/N image by this smoothed image; normalize to 1.00 at the center; save as a 32-bit real image — the result is your 'pixel flat'.</p>
+          <p class="l-vi">Từng bước: chụp một số flat dome hoặc twilight phơi dài (5-10 giây); hiệu chỉnh dark và bias cho mỗi ảnh; gộp trung bình hoặc median để có ảnh S/N cao; tạo một bản sao và làm mượt bằng filter diện rộng (25×25 pixel) để loại biến thiên pixel-tới-pixel; chia ảnh S/N cao cho ảnh đã làm mượt này; chuẩn hoá về 1.00 ở tâm; lưu dưới dạng ảnh số thực 32-bit — kết quả là 'pixel flat' của bạn.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">The crucial, easy-to-miss detail here: flats THEMSELVES need dark and bias correction FIRST, before being combined — flats are not exempt from the same instrumental signatures as science frames, they just additionally correct for pixel sensitivity on TOP of that, which is exactly why the final combined formula (slide 45) has flat division applied LAST, after zero and dark are already subtracted.</span><span class="l-vi">Chi tiết quan trọng, dễ bỏ sót ở đây: CHÍNH các ảnh flat cũng cần hiệu chỉnh dark và bias TRƯỚC, trước khi gộp lại — flat không được miễn trừ khỏi các dấu vết thiết bị giống ảnh khoa học, chúng chỉ hiệu chỉnh thêm độ nhạy pixel CHỒNG LÊN đó, đây chính xác là lý do công thức gộp cuối cùng (slide 45) áp dụng phép chia flat SAU CÙNG, sau khi zero và dark đã bị trừ.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s44">
+      <div class="slide-card-head">
+        <span class="slide-num">#44</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="44" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-44.webp" alt="Slide 44" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Cleaned image after dark, bias, and flat-field corrections</span><span class="l-vi">Ảnh sạch sau khi hiệu chỉnh dark, bias, và flat-field</span></h3>
+          <p class="l-en">A dramatic real before/after: the left four panels show raw CCD frames dominated by strong wavy interference-fringe-like patterns across the whole field, with stars barely visible underneath; the right four panels show the SAME four frames after dark, bias, and flat-field correction — the fringe pattern is gone and the underlying star fields are clean and clearly resolved.</p>
+          <p class="l-vi">Một so sánh trước/sau thật rất ấn tượng: bốn ô bên trái là các khung CCD thô bị chi phối bởi hoa văn gợn sóng kiểu nhiễu giao thoa mạnh trên toàn trường, sao gần như không thấy rõ bên dưới; bốn ô bên phải là ĐÚNG bốn khung đó sau khi hiệu chỉnh dark, bias, và flat-field — hoa văn gợn sóng biến mất, trường sao bên dưới sạch và phân giải rõ ràng.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the single most convincing real-data argument in this deck for why data reduction matters — without it, these four frames would be scientifically USELESS (the real sources are nearly invisible under the fringing), and after the exact three-step formula from slide 45, they become clean, usable science images.</span><span class="l-vi">Đây là lập luận bằng dữ liệu thật thuyết phục nhất trong bài về lý do xử lý dữ liệu quan trọng — nếu không có nó, bốn khung này sẽ VÔ DỤNG về mặt khoa học (nguồn thật gần như không thấy nổi dưới lớp gợn sóng), và sau đúng công thức ba bước ở slide 45, chúng trở thành ảnh khoa học sạch, dùng được.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s45">
+      <div class="slide-card-head">
+        <span class="slide-num">#45</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="45" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-45.webp" alt="Slide 45" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Image processing: Summary</span><span class="l-vi">Xử lý ảnh: Tóm tắt</span></h3>
+          <p class="l-en">Start with the raw image. Subtract dark and bias images — use high-S/N 'master bias' and 'master dark' frames for best results. Divide by the flat field — use a high-S/N 'master flat', and remember flats must themselves already have dark and bias removed.</p>
+          <p class="l-vi">Bắt đầu từ ảnh thô. Trừ ảnh dark và bias — dùng khung 'master bias' và 'master dark' S/N cao để có kết quả tốt nhất. Chia cho flat field — dùng 'master flat' S/N cao, và nhớ rằng bản thân flat cũng phải đã được loại bỏ dark và bias.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This summary is algebraically identical to Part 2 slide 30's final formula, Reduced = (Raw - Pedestal - MasterZero [- Dark]) / Flat — SUBTRACT dark and bias (additive corrections), then DIVIDE by flat (multiplicative correction), in that exact order, for exactly the reason given at slide 28 of Part 2.</span><span class="l-vi">Tóm tắt này về đại số giống hệt công thức cuối ở slide 30 Part 2, Reduced = (Raw − Pedestal − MasterZero [− Dark]) / Flat — TRỪ dark và bias (hiệu chỉnh cộng), rồi CHIA cho flat (hiệu chỉnh nhân), đúng thứ tự đó, chính xác vì lý do đã nêu ở slide 28 Part 2.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-core" id="s46">
+      <div class="slide-card-head">
+        <span class="slide-num">#46</span>
+        <span class="level-badge"><span class="l-en">★★★ Core</span><span class="l-vi">★★★ Cốt lõi</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="46" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-46.webp" alt="Slide 46" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Bias Subtraction – Dark Subtraction – Flat Divide (SA 98 example)</span><span class="l-vi">Trừ Bias – Trừ Dark – Chia Flat (ví dụ SA 98)</span></h3>
+          <p class="l-en">A real before/after comparison, SA 98 field: the raw image shows faint vertical striping (overscan-related) and uneven background brightness; the reduced image (after bias subtraction, dark subtraction, flat divide) shows a visibly cleaner, flatter background with the same stars now easier to measure accurately.</p>
+          <p class="l-vi">Một so sánh trước/sau thật, trường SA 98: ảnh thô có các vệt dọc mờ (liên quan overscan) và nền sáng không đều; ảnh đã xử lý (sau trừ bias, trừ dark, chia flat) có nền sạch hơn, phẳng hơn rõ rệt, cùng những ngôi sao đó giờ dễ đo chính xác hơn.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This is the full three-step workflow (slide 45) demonstrated end-to-end on one real field, immediately followed by the one correction step that ISN'T part of the bias/dark/flat formula at all — cosmic-ray rejection, flagged explicitly on the very next slide.</span><span class="l-vi">Đây là toàn bộ quy trình ba bước (slide 45) được chứng minh trọn vẹn trên một trường ảnh thật, ngay sau đó là đúng một bước hiệu chỉnh KHÔNG thuộc công thức bias/dark/flat chút nào — loại bỏ tia vũ trụ, được nêu rõ ở slide ngay sau.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-important" id="s47">
+      <div class="slide-card-head">
+        <span class="slide-num">#47</span>
+        <span class="level-badge"><span class="l-en">★★ Important</span><span class="l-vi">★★ Quan trọng</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="47" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-47.webp" alt="Slide 47" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Do not forget cosmic ray events!</span><span class="l-vi">Đừng quên tia vũ trụ!</span></h3>
+          <p class="l-en">A real deep CCD exposure showing a clearly visible, sharp, jagged diagonal streak (a cosmic-ray hit) cutting across the field among the much softer, round star images and a faint background galaxy.</p>
+          <p class="l-vi">Một ảnh CCD phơi sâu thật cho thấy một vệt chéo sắc nét, lởm chởm, rõ ràng (một va chạm tia vũ trụ) cắt ngang trường ảnh, giữa các ảnh sao tròn, mềm hơn nhiều và một thiên hà nền mờ.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">Cosmic rays are NOT fixed by bias, dark, or flat correction — they are random, one-off hits, not a repeatable instrumental pattern, which is exactly why Part 2 slide 8 lists cosmic-ray sensitivity as its own separate CCD drawback and why dark frames are specifically median-combined (slide 39) rather than averaged, to avoid a stray cosmic ray contaminating the master dark.</span><span class="l-vi">Tia vũ trụ KHÔNG được sửa bởi hiệu chỉnh bias, dark, hay flat — chúng là va chạm ngẫu nhiên, một-lần, không phải hoa văn thiết bị lặp lại được, đây chính xác là lý do slide 8 Part 2 liệt kê độ nhạy tia vũ trụ là một nhược điểm CCD riêng, và lý do ảnh dark được gộp bằng median (slide 39) thay vì trung bình, để tránh một tia vũ trụ lạc làm nhiễm bẩn master dark.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="slide-card lvl-context" id="s48">
+      <div class="slide-card-head">
+        <span class="slide-num">#48</span>
+        <span class="level-badge"><span class="l-en">★ Context</span><span class="l-vi">★ Bổ trợ</span></span>
+      </div>
+      <div class="slide-card-body">
+        <button class="slide-img-btn" data-n="48" title="Click to enlarge / Bấm để phóng to">
+          <img src="../assets/slides-part3/slide-48.webp" alt="Slide 48" loading="eager">
+        </button>
+        <div class="slide-narration">
+          <h3><span class="l-en">Thank you for your attention!</span><span class="l-vi">Cảm ơn đã theo dõi!</span></h3>
+          <p class="l-en">Closing slide.</p>
+          <p class="l-vi">Slide kết thúc.</p>
+          
+        <div class="why">
+          <b class="l-en">Why it matters:</b><b class="l-vi">Giá trị:</b>
+          <span class="l-en">This closes the Imaging deck exactly where Part 2 left off and exactly where the course's hands-on work (Module 03, Module 05, and the GNz11 aperture-photometry notebooks) picks back up: a clean, reduced CCD image, ready for real photometry.</span><span class="l-vi">Bài này khép lại đúng chỗ Part 2 dừng, và đúng chỗ phần thực hành của môn học (Module 03, Module 05, và các notebook trắc quang khẩu độ GNz11) tiếp tục: một ảnh CCD sạch, đã xử lý, sẵn sàng cho trắc quang thật.</span>
+        </div>
+        </div>
+      </div>
+    </article>
+
+  <h2 id="exercises">Bài tập / Exercises (10 bài, dựa trên các slide định lượng)</h2>
+  
+    <div class="ex-card">
+      <p><b>Bài 1</b> <span class="ex-ref">(dựa trên slide 17)</span></p>
+      <p class="l-en">Reproduce the SOAO 61cm / 4K CCD plate-scale example on slide 17 step by step, then independently recompute the pixel scale and field of view directly from the slide's own numbers (ps=25.05 arcsec/mm, 9-micron pixels, 4096x4096 chip) and compare.</p>
+      <p class="l-vi">Tái hiện từng bước ví dụ plate-scale của SOAO 61cm/CCD 4K ở slide 17, rồi tự tính lại độc lập pixel scale và trường nhìn trực tiếp từ chính số liệu của slide (ps=25.05 arcsec/mm, pixel 9 micron, chip 4096×4096) và so sánh.</p>
+      <details>
+        <summary>Xem lời giải / Show solution</summary>
+        <p class="l-en" style="white-space:pre-line">Step 1 (focal length): f = D x F-ratio = 610 mm x 13.5 = 8235 mm (matches slide exactly).<br>Step 2 (plate scale): ps = 206265/8235 = 25.047 arcsec/mm, rounds to the slide's 25.05 — OK.<br>Step 3 (pixel scale, independently): theta = ps x d_pix = 25.05 x (9/1000) mm = 0.2254 arcsec/pixel. The slide instead states 0.2295 arcsec/pixel for this SAME multiplication.<br>Step 4 (field of view, independently): FOV = 4096 x 0.2254 = 923.3 arcsec = 15.39 arcmin. The slide instead states 940 arcsec = 15.7 arcmin.<br>Conclusion: the slide's own displayed arithmetic (25.05 x 9/1000) does not reproduce its own displayed answer (0.2295) — a real, roughly 2% internal inconsistency in the source deck, verified independently in data/verify/verify_part3_imaging.py. Use 0.2254"/px and 15.39' as the arithmetically-consistent values; the slide's 0.2295"/px and 15.7' are reported here verbatim, not corrected in place.</p>
+        <p class="l-vi" style="white-space:pre-line">Bước 1 (tiêu cự): f = D × F-ratio = 610 mm × 13.5 = 8235 mm (khớp đúng slide).<br>Bước 2 (plate scale): ps = 206265/8235 = 25.047 arcsec/mm, làm tròn thành 25.05 của slide — khớp.<br>Bước 3 (pixel scale, tự tính độc lập): theta = ps × d_pix = 25.05 × (9/1000) mm = 0.2254 arcsec/pixel. Slide lại nêu 0.2295 arcsec/pixel cho ĐÚNG phép nhân này.<br>Bước 4 (trường nhìn, tự tính độc lập): FOV = 4096 × 0.2254 = 923.3 arcsec = 15.39 arcmin. Slide lại nêu 940 arcsec = 15.7 arcmin.<br>Kết luận: phép tính mà chính slide trình bày (25.05 × 9/1000) không tự cho ra đáp số mà chính slide trình bày (0.2295) — một mâu thuẫn nội tại thật, chênh khoảng 2%, trong tài liệu gốc, đã kiểm chứng độc lập trong data/verify/verify_part3_imaging.py. Dùng 0.2254"/px và 15.39' là giá trị khớp đúng về số học; 0.2295"/px và 15.7' của slide được trình bày nguyên văn ở đây, không tự ý sửa.</p>
+        <p><b>Đáp số:</b> Slide: 0.2295"/px, 15.7' — Recomputed (consistent): 0.2254"/px, 15.39'
+          <span class="chk-badge">✓ đã kiểm tra bằng máy (verify_part3_imaging.py)</span>
+        </p>
+      </details>
+    </div>
+
+    <div class="ex-card">
+      <p><b>Bài 2</b> <span class="ex-ref">(dựa trên slide 27)</span></p>
+      <p class="l-en">Derive the eye-limited telescope limiting-magnitude formula from first principles (D2=8mm eye pupil, m_lim2=6 for the unaided eye), and use it to reproduce the slide's own claim that a 50cm telescope reaches m_lim ~ 15.0.</p>
+      <p class="l-vi">Suy ra công thức cấp sao giới hạn so với mắt từ đầu (D2=8mm đồng tử mắt, m_lim2=6 cho mắt trần), rồi dùng nó để tái hiện khẳng định của slide: kính 50cm đạt m_lim ~ 15.0.</p>
+      <details>
+        <summary>Xem lời giải / Show solution</summary>
+        <p class="l-en" style="white-space:pre-line">Step 1 (general relation, slide 27): m_lim1 = m_lim2 + 5log10(D1) - 5log10(D2).<br>Step 2 (substitute D2=8mm, m_lim2=6): m_lim(D) = 6 + 5log10(D) - 5log10(8).<br>Step 3 (evaluate the constant): 5log10(8) = 4.515, so the constant term is 6 - 4.515 = 1.485, giving m_lim(D) = 1.485 + 5log10(D), D in mm.<br>Step 4 (plug D=500mm): m_lim = 1.485 + 5log10(500) = 1.485 + 13.495 = 14.98.<br>Step 5 (compare): 14.98 rounds to 15.0, matching the slide's own worked claim exactly — this confirms the worked example used the PRECISE 1.485 coefficient, not the cruder 'rounded off' version of the same slide (which instead gives 14.49, about 0.49 mag fainter — see Exercise 3).</p>
+        <p class="l-vi" style="white-space:pre-line">Bước 1 (quan hệ tổng quát, slide 27): m_lim1 = m_lim2 + 5log10(D1) − 5log10(D2).<br>Bước 2 (thay D2=8mm, m_lim2=6): m_lim(D) = 6 + 5log10(D) − 5log10(8).<br>Bước 3 (tính hằng số): 5log10(8) = 4.515, nên hằng số là 6 − 4.515 = 1.485, cho m_lim(D) = 1.485 + 5log10(D), D tính bằng mm.<br>Bước 4 (thay D=500mm): m_lim = 1.485 + 5log10(500) = 1.485 + 13.495 = 14.98.<br>Bước 5 (so sánh): 14.98 làm tròn thành 15.0, khớp đúng khẳng định của slide — xác nhận ví dụ tính sẵn dùng hệ số CHÍNH XÁC 1.485, không phải phiên bản 'làm tròn' thô hơn trên cùng slide (phiên bản đó cho 14.49, mờ hơn khoảng 0.49 cấp sao — xem Bài tập 3).</p>
+        <p><b>Đáp số:</b> m_lim(D=500mm) = 14.98 ≈ 15.0 (matches slide)
+          <span class="chk-badge">✓ đã kiểm tra bằng máy (verify_part3_imaging.py)</span>
+        </p>
+      </details>
+    </div>
+
+    <div class="ex-card">
+      <p><b>Bài 3</b> <span class="ex-ref">(dựa trên slide 27)</span></p>
+      <p class="l-en">(Concept) The same slide gives a cruder 'rounded off' formula, m_lim = 6+5log10(D)-5. By how much does this rounded formula disagree with the precise one at D=500mm, and is this a mistake?</p>
+      <p class="l-vi">(Khái niệm) Cùng slide còn cho một công thức 'làm tròn' thô hơn, m_lim = 6+5log10(D)−5. Công thức làm tròn này chênh bao nhiêu so với công thức chính xác ở D=500mm, và đây có phải lỗi không?</p>
+      <details>
+        <summary>Xem lời giải / Show solution</summary>
+        <p class="l-en" style="white-space:pre-line">Step 1 (precise value, from Exercise 2): m_lim = 14.98 at D=500mm.<br>Step 2 (rounded formula): m_lim = 6 + 5log10(500) - 5 = 6 + 13.495 - 5 = 14.495.<br>Step 3 (difference): 14.98 - 14.495 = 0.485 magnitudes.<br>Not a mistake: the slide itself explicitly says this version comes 'by rounding off the figures' (replacing the precise constant 1.485 with the cruder 6-5=1) — it is a deliberate, self-acknowledged simplification, not an error, but using it instead of the precise formula changes the answer by almost half a magnitude, which matters for any real faint-source feasibility estimate.</p>
+        <p class="l-vi" style="white-space:pre-line">Bước 1 (giá trị chính xác, từ Bài tập 2): m_lim = 14.98 ở D=500mm.<br>Bước 2 (công thức làm tròn): m_lim = 6 + 5log10(500) − 5 = 6 + 13.495 − 5 = 14.495.<br>Bước 3 (chênh lệch): 14.98 − 14.495 = 0.485 cấp sao.<br>Không phải lỗi: chính slide nói rõ phiên bản này đến từ việc 'làm tròn các con số' (thay hằng số chính xác 1.485 bằng con số thô hơn 6−5=1) — đây là một đơn giản hoá có chủ ý, tự thừa nhận, không phải sai sót, nhưng dùng nó thay công thức chính xác làm đáp số lệch gần nửa cấp sao, điều này quan trọng với bất kỳ ước lượng khả thi quan sát nguồn mờ thật nào.</p>
+        <p><b>Đáp số:</b> ≈ 0.485 mag difference; a deliberate rounding, not an error
+          <span class="chk-badge">✓ đã kiểm tra bằng máy (verify_part3_imaging.py)</span>
+        </p>
+      </details>
+    </div>
+
+    <div class="ex-card">
+      <p><b>Bài 4</b> <span class="ex-ref">(dựa trên slide 29)</span></p>
+      <p class="l-en">Answer the slide's own open question: for a 50cm telescope, find the exposure time needed to observe a star of magnitude 16.5, using m_lim = -4.5 + 5log10(D) + 2.5log10(t).</p>
+      <p class="l-vi">Trả lời câu hỏi mở của chính slide: với kính 50cm, tìm thời gian phơi sáng cần để quan sát một sao cấp sao 16.5, dùng m_lim = −4.5 + 5log10(D) + 2.5log10(t).</p>
+      <details>
+        <summary>Xem lời giải / Show solution</summary>
+        <p class="l-en" style="white-space:pre-line">Step 1 (set up): 16.5 = -4.5 + 5log10(500) + 2.5log10(t).<br>Step 2 (evaluate 5log10(500)): 5 x 2.699 = 13.495.<br>Step 3 (isolate the log10(t) term): 2.5log10(t) = 16.5 + 4.5 - 13.495 = 7.505.<br>Step 4 (solve for log10(t)): log10(t) = 7.505/2.5 = 3.002.<br>Step 5 (exponentiate): t = 10^3.002 = 1004.75 s ≈ 16.75 minutes.<br>Step 6 (check): plugging t=1004.75 back in gives -4.5+13.495+2.5log10(1004.75) = -4.5+13.495+7.505 = 16.5 exactly, confirming the answer.</p>
+        <p class="l-vi" style="white-space:pre-line">Bước 1 (thiết lập): 16.5 = −4.5 + 5log10(500) + 2.5log10(t).<br>Bước 2 (tính 5log10(500)): 5 × 2.699 = 13.495.<br>Bước 3 (tách số hạng log10(t)): 2.5log10(t) = 16.5 + 4.5 − 13.495 = 7.505.<br>Bước 4 (giải log10(t)): log10(t) = 7.505/2.5 = 3.002.<br>Bước 5 (mũ hoá): t = 10^3.002 = 1004.75 s ≈ 16.75 phút.<br>Bước 6 (kiểm tra): thay t=1004.75 ngược lại cho −4.5+13.495+2.5log10(1004.75) = −4.5+13.495+7.505 = 16.5 đúng khớp, xác nhận đáp số.</p>
+        <p><b>Đáp số:</b> t ≈ 1005 s ≈ 16.75 min
+          <span class="chk-badge">✓ đã kiểm tra bằng máy (verify_part3_imaging.py)</span>
+        </p>
+      </details>
+    </div>
+
+    <div class="ex-card">
+      <p><b>Bài 5</b> <span class="ex-ref">(dựa trên slide 30)</span></p>
+      <p class="l-en">Slide 30 gives the SOAO 61cm's real longest unguided exposure (D=610mm, t~200s) but explicitly does not compute a limiting magnitude from it, warning that CCD/optical efficiency isn't yet included. Compute the idealized (100%-efficiency) limiting magnitude anyway, and explain which direction the real answer would shift.</p>
+      <p class="l-vi">Slide 30 cho số liệu thật phơi sáng dài nhất không auto-guider của SOAO 61cm (D=610mm, t~200s) nhưng không tính ra cấp sao giới hạn, cảnh báo rõ hiệu suất CCD/quang học chưa được tính. Hãy tự tính cấp sao giới hạn lý tưởng hoá (hiệu suất 100%), và giải thích đáp số thật sẽ lệch theo hướng nào.</p>
+      <details>
+        <summary>Xem lời giải / Show solution</summary>
+        <p class="l-en" style="white-space:pre-line">Step 1 (plug into slide 29's formula): m_lim = -4.5 + 5log10(610) + 2.5log10(200).<br>Step 2 (5log10(610)): 5 x 2.785 = 13.927.<br>Step 3 (2.5log10(200)): 2.5 x 2.301 = 5.753.<br>Step 4 (sum): -4.5 + 13.927 + 5.753 = 15.18.<br>Step 5 (direction of the real correction): this 15.18 assumes 100% transmission efficiency (every photon that hits the aperture gets counted). Real CCD quantum efficiency (80-90% at best, Part 2 slide 7) and real optical throughput losses mean FEWER photons are actually counted for the same D and t, so the true achievable limiting magnitude is SHALLOWER (a smaller, brighter number) than 15.18, not deeper.</p>
+        <p class="l-vi" style="white-space:pre-line">Bước 1 (thay vào công thức slide 29): m_lim = −4.5 + 5log10(610) + 2.5log10(200).<br>Bước 2 (5log10(610)): 5 × 2.785 = 13.927.<br>Bước 3 (2.5log10(200)): 2.5 × 2.301 = 5.753.<br>Bước 4 (tổng): −4.5 + 13.927 + 5.753 = 15.18.<br>Bước 5 (hướng hiệu chỉnh thật): con số 15.18 này giả định hiệu suất truyền 100% (mọi photon chạm khẩu độ đều được đếm). Hiệu suất lượng tử CCD thật (tối đa 80-90%, slide 7 Part 2) và hao hụt quang học thật nghĩa là ÍT photon hơn thực sự được đếm với cùng D và t, nên cấp sao giới hạn đạt được thật sẽ NÔNG hơn (con số nhỏ hơn, sáng hơn) 15.18, không sâu hơn.</p>
+        <p><b>Đáp số:</b> m_lim (idealized) ≈ 15.18; real value is shallower (brighter)
+          <span class="chk-badge">✓ đã kiểm tra bằng máy (verify_part3_imaging.py)</span>
+        </p>
+      </details>
+    </div>
+
+    <div class="ex-card">
+      <p><b>Bài 6</b> <span class="ex-ref">(dựa trên slide 24)</span></p>
+      <p class="l-en">Using the D^2 light-gathering-area relation (slide 24), how many times more light does the SOAO 61cm telescope (D=610mm) collect than the dark-adapted human eye (D=8mm) in the same exposure time?</p>
+      <p class="l-vi">Dùng quan hệ diện tích gom sáng ∝D² (slide 24), kính SOAO 61cm (D=610mm) thu được gấp bao nhiêu lần ánh sáng so với mắt người thích nghi tối (D=8mm) trong cùng thời gian phơi sáng?</p>
+      <details>
+        <summary>Xem lời giải / Show solution</summary>
+        <p class="l-en" style="white-space:pre-line">Step 1 (set up the ratio): power ratio = (D_SOAO/D_eye)^2 = (610/8)^2.<br>Step 2 (compute the inner ratio): 610/8 = 76.25.<br>Step 3 (square it): 76.25^2 = 5814.1.<br>So SOAO's 61cm mirror collects about 5814x more photons per second than the naked eye on the same target — a concrete illustration of why the limiting-magnitude gap between the eye (m_lim2=6) and a telescope is so large even before any exposure-time advantage is added on top (slide 29).</p>
+        <p class="l-vi" style="white-space:pre-line">Bước 1 (lập tỉ lệ): tỉ lệ công suất = (D_SOAO/D_mắt)² = (610/8)².<br>Bước 2 (tính tỉ lệ bên trong): 610/8 = 76.25.<br>Bước 3 (bình phương): 76.25² = 5814.1.<br>Vậy gương 61cm của SOAO thu được khoảng 5814 lần số photon mỗi giây so với mắt trần trên cùng mục tiêu — một minh hoạ cụ thể cho việc vì sao khoảng cách cấp sao giới hạn giữa mắt (m_lim2=6) và một kính thiên văn lại lớn đến vậy, ngay cả trước khi cộng thêm lợi thế thời gian phơi sáng (slide 29).</p>
+        <p><b>Đáp số:</b> ≈ 5814× (not a Part-3-slide example — this deck has no named-telescope D² worked example; built here from two real numbers the deck DOES give, SOAO's 610mm and the 8mm eye pupil)
+          <span class="chk-badge">✓ đã kiểm tra bằng máy (verify_part3_imaging.py)</span>
+        </p>
+      </details>
+    </div>
+
+    <div class="ex-card">
+      <p><b>Bài 7</b> <span class="ex-ref">(dựa trên slide 18)</span></p>
+      <p class="l-en">(Concept) A new CCD camera has a pixel scale of 0.3 arcsec/pixel, and the site's typical seeing is 1.2 arcsec. Is this configuration critically sampled, oversampled, or undersampled, by the Nyquist criterion on slide 18?</p>
+      <p class="l-vi">(Khái niệm) Một camera CCD mới có pixel scale 0.3 arcsec/pixel, seeing điển hình của đài quan sát là 1.2 arcsec. Cấu hình này lấy mẫu tới hạn, lấy mẫu dư, hay thiếu mẫu, theo tiêu chuẩn Nyquist ở slide 18?</p>
+      <details>
+        <summary>Xem lời giải / Show solution</summary>
+        <p class="l-en" style="white-space:pre-line">Step 1 (pixels across the resolution element): 1.2 arcsec (seeing) / 0.3 arcsec/pixel = 4 pixels across the seeing disc.<br>Step 2 (compare to slide 18's thresholds): critically sampled ~2 px, oversampled ~4-5 px.<br>Step 3 (conclude): 4 px/resolution-element sits right in the 'oversampled' range — this camera will faithfully resolve the seeing disc's shape (good for accurate PSF-fitting photometry) at some cost in light-gathering efficiency per pixel compared to a coarser, critically-sampled 2-px setup.</p>
+        <p class="l-vi" style="white-space:pre-line">Bước 1 (số pixel trên phần tử phân giải): 1.2 arcsec (seeing) / 0.3 arcsec/pixel = 4 pixel trên đĩa seeing.<br>Bước 2 (so với ngưỡng slide 18): lấy mẫu tới hạn ~2 px, lấy mẫu dư ~4-5 px.<br>Bước 3 (kết luận): 4 px/phần tử phân giải nằm đúng trong khoảng 'lấy mẫu dư' — camera này sẽ tái hiện trung thực hình dạng đĩa seeing (tốt cho trắc quang PSF-fitting chính xác), đánh đổi lại một phần hiệu quả gom sáng trên mỗi pixel so với cấu hình thô hơn, lấy mẫu tới hạn 2 px.</p>
+        <p><b>Đáp số:</b> Oversampled (4 px across the seeing disc)
+          
+        </p>
+      </details>
+    </div>
+
+    <div class="ex-card">
+      <p><b>Bài 8</b> <span class="ex-ref">(dựa trên slide 43)</span></p>
+      <p class="l-en">(Concept) Slide 43's flat-making workflow says to 'do dark and bias corrections for each [flat] image' before combining them. Why can't you just skip this step and divide the raw flat frames directly into your science image?</p>
+      <p class="l-vi">(Khái niệm) Quy trình làm flat ở slide 43 nói phải 'hiệu chỉnh dark và bias cho mỗi ảnh [flat]' trước khi gộp. Vì sao không thể bỏ qua bước này và chia thẳng các ảnh flat thô vào ảnh khoa học?</p>
+      <details>
+        <summary>Xem lời giải / Show solution</summary>
+        <p class="l-en" style="white-space:pre-line">A raw flat frame is built from the SAME three signal sources as any other CCD exposure (slide 34): object (the uniform illumination source), dark current, and bias. If you divide by an uncorrected flat, you are not just removing pixel-to-pixel sensitivity variations — you are also injecting the flat exposure's OWN bias pattern and dark current into every pixel of your science image through a division (a multiplicative operation), distorting it in a way that's much harder to diagnose than a simple leftover additive offset. The flat must be purely a measurement of pixel sensitivity, with everything else (bias, dark) already subtracted out first.</p>
+        <p class="l-vi" style="white-space:pre-line">Một ảnh flat thô được xây từ ĐÚNG ba nguồn tín hiệu như bất kỳ ảnh CCD nào khác (slide 34): object (nguồn chiếu sáng đều), dark current, và bias. Nếu chia cho một flat chưa hiệu chỉnh, bạn không chỉ loại biến thiên độ nhạy pixel-tới-pixel — mà còn đưa CHÍNH hoa văn bias và dark current của ảnh flat đó vào mỗi pixel ảnh khoa học thông qua một phép chia (một thao tác nhân), làm méo ảnh theo cách khó chẩn đoán hơn nhiều so với một độ lệch cộng còn sót đơn giản. Flat phải thuần tuý là phép đo độ nhạy pixel, với mọi thứ khác (bias, dark) đã được trừ sạch từ trước.</p>
+        <p><b>Đáp số:</b> Dividing by an uncorrected flat injects its own bias+dark pattern multiplicatively
+          
+        </p>
+      </details>
+    </div>
+
+    <div class="ex-card">
+      <p><b>Bài 9</b> <span class="ex-ref">(dựa trên slide 39)</span></p>
+      <p class="l-en">(Concept) Dark frames are combined by taking the MEDIAN (slide 39), while bias frames are combined by AVERAGING (slide 36). Why the different choice?</p>
+      <p class="l-vi">(Khái niệm) Ảnh dark được gộp bằng MEDIAN (slide 39), còn ảnh bias được gộp bằng TRUNG BÌNH (slide 36). Vì sao chọn khác nhau?</p>
+      <details>
+        <summary>Xem lời giải / Show solution</summary>
+        <p class="l-en" style="white-space:pre-line">Dark frames are long exposures (same duration as the science frame), so they are much more likely to catch a cosmic-ray hit (slide 47) somewhere on the chip during that longer time window. A plain average would let a single cosmic-ray-contaminated pixel from just one dark frame leak a spuriously bright value into the master dark at that pixel. The median instead picks the middle value across all the individual dark frames, which rejects an outlier spike from any one frame as long as enough other frames are clean at that pixel — exactly the robustness a short, cosmic-ray-rare bias frame (effectively zero exposure time) doesn't need as urgently.</p>
+        <p class="l-vi" style="white-space:pre-line">Ảnh dark là phơi sáng dài (cùng thời lượng với ảnh khoa học), nên dễ bị tia vũ trụ (slide 47) trúng ở đâu đó trên chip trong khoảng thời gian dài đó hơn nhiều. Phép trung bình đơn giản sẽ để một pixel bị nhiễm tia vũ trụ từ chỉ một ảnh dark làm rò một giá trị sáng giả vào master dark tại đúng pixel đó. Median thay vào đó chọn giá trị ở giữa trên toàn bộ các ảnh dark riêng lẻ, loại bỏ được một đỉnh ngoại lệ từ bất kỳ ảnh nào miễn là đủ các ảnh khác sạch tại pixel đó — đúng độ bền vững mà một ảnh bias ngắn, hiếm tia vũ trụ (thời gian phơi sáng gần như bằng 0) không cần gấp đến vậy.</p>
+        <p><b>Đáp số:</b> Median rejects cosmic-ray outliers; long dark exposures need this more than short bias frames
+          
+        </p>
+      </details>
+    </div>
+
+    <div class="ex-card">
+      <p><b>Bài 10</b> <span class="ex-ref">(dựa trên slide 19)</span></p>
+      <p class="l-en">(Concept) Why is ground-based telescope resolution usually set by seeing (slide 19), not by the diffraction limit (1.22*lambda/D) — and what two different fixes does this course offer for that gap?</p>
+      <p class="l-vi">(Khái niệm) Vì sao độ phân giải kính thiên văn mặt đất thường do seeing quyết định (slide 19), không phải giới hạn nhiễu xạ (1.22λ/D) — và môn học này đưa ra hai cách khắc phục nào khác nhau cho khoảng cách đó?</p>
+      <details>
+        <summary>Xem lời giải / Show solution</summary>
+        <p class="l-en" style="white-space:pre-line">For any telescope bigger than about the atmosphere's own coherence length r0 (Part 2, slide 53), the corrugated, turbulence-distorted wavefront reaching the mirror is already far rougher than the mirror's own optical precision, so the FWHM of the resulting seeing disc is set by the atmosphere, not by D -- making the telescope bigger does not sharpen the image once D &gt; r0. This course offers two very different fixes: (1) adaptive optics (Part 2, slides 54-60), which measures and actively cancels the wavefront distortion in real time with a deformable mirror; (2) lucky imaging (this deck, slide 23, and Part 2 slide 64), which instead exposes so fast that the distortion is frozen, and only keeps the lucky frames where the atmosphere happened to be unusually calm.</p>
+        <p class="l-vi" style="white-space:pre-line">Với bất kỳ kính nào lớn hơn khoảng chiều dài kết hợp r0 của khí quyển (Part 2, slide 53), mặt sóng đã bị nhiễu loạn làm gợn sóng khi tới gương đã thô ráp hơn hẳn độ chính xác quang học của chính gương, nên FWHM của đĩa seeing do khí quyển quyết định, không phải do D — làm kính to hơn không làm ảnh sắc nét hơn một khi D &gt; r0. Môn học này đưa ra hai cách khắc phục rất khác nhau: (1) quang học thích nghi (Part 2, slide 54-60), đo và chủ động khử méo mặt sóng theo thời gian thực bằng gương biến dạng; (2) lucky imaging (bài này, slide 23, và slide 64 Part 2), thay vào đó phơi sáng đủ nhanh để 'đóng băng' biến dạng, và chỉ giữ lại các khung may mắn khi khí quyển tình cờ đặc biệt yên tĩnh.</p>
+        <p><b>Đáp số:</b> Atmosphere's r0 &lt;&lt; telescope D; fixed by adaptive optics (real-time) or lucky imaging (frame selection)
+          
+        </p>
+      </details>
+    </div>
+
+  <p style="margin-top:2em">
+    <a href="../modules/03-detectors-ccd/index.html">→ Module 03 (Đầu dò CCD, theo chủ đề)</a> ·
+    <a href="../modules/05-trac-quang-photometry/index.html">→ Module 05 (Trắc quang, theo chủ đề)</a> ·
+    <a href="part2.html">← Lecture Walkthrough Part 2</a>
+  </p>
+</div>
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lb-close" aria-label="Close">×</button>
+  <button class="lb-nav lb-prev" id="lb-prev" aria-label="Previous">‹</button>
+  <img id="lb-img" src="" alt="">
+  <button class="lb-nav lb-next" id="lb-next" aria-label="Next">›</button>
+  <div class="lb-counter" id="lb-counter"></div>
+</div>
+<footer>Trang tự học không chính thức, dựng từ tài liệu môn học — chỉ dùng cho mục đích ôn tập.</footer>
+<script src="../_shared/lectures.js"></script>
+</body>
+</html>
