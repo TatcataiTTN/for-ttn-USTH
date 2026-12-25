@@ -57,6 +57,45 @@ Live: **https://tatcataittn.github.io/for-ttn-USTH/Ocean-Optics/**
 English-language course site in five parts: I observing the ocean from space (remote-sensing physics, orbits and sensors, atmospheric correction, polarisation and altimetry), II inherent optical properties (lecture *Marine Optics*), III light field and reflectance, IV bio-optical algorithms and validation, V measuring at sea and new platforms (including a guide to the film *The Science of Ocean Colour*). It opens with **the Big 12**, then 17 modules: lessons, 1280×720 slide decks, 274 multiple-choice and 47 essay questions with sources, large interactive equations, 10 in-browser calculators, selected course-slide pages, seven written mock papers and twelve multiple-choice mock exams.
 Computed numbers are checked by two independent methods (`Ocean-Optics/data/verified.json`, `Ocean-Optics/data/verified_course2.json`) and tested in the browser (`Ocean-Optics/tests/`). No sample exam from the lecturer was available; see `Ocean-Optics/README.md` and the "Sources and limits" page.
 
+## GIS — GIS and Remote Sensing (ES3_02)
+
+Live: **https://tatcataittn.github.io/for-ttn-USTH/GIS/**
+
+Self-study and exam preparation for ES3_02 at USTH.
+
+## QRC-Diff-Climate-Modelling
+
+Live: **https://tatcataittn.github.io/for-ttn-USTH/QRC-Diff-Climate-Modelling/**
+
+Hệ thống tự học QRC-Diff-Climate-Modelling, USTH Phenikaa.
+
+## RegCM5-San-Thesis — RegCM5 Resolution Study
+
+Live: **https://tatcataittn.github.io/for-ttn-USTH/RegCM5-San-Thesis/**
+
+Site tự học về luận văn RegCM5 của Phạm Tuấn San.
+
+## VSEO-6 — Satellite Altimetry for Continental Water Monitoring
+
+Live: **https://tatcataittn.github.io/for-ttn-USTH/VSEO-6/**
+
+VSEO6 study/practice site: satellite altimetry as a tool for continental water monitoring.
+
+## Gia-Lam-Slides — farmland to urban heat (Space Applications and Services project)
+
+Live: **https://tatcataittn.github.io/for-ttn-USTH/Gia-Lam-Slides/**
+
+Project slide deck: farmland-to-built-up conversion and land surface temperature in Gia Lam and across Hanoi, 1999-2025 (Truong Tuan Nghia, Nguyen Minh Anh, Hoang Ha Dang; lecturers Yassine El Khanoussi and Erwin Bergsma).
+
+## Space-Observation-Project-Group-2 (+ -VI, -Study, -Study-VI) — exoplanets with TESS
+
+Live: **https://tatcataittn.github.io/for-ttn-USTH/Space-Observation-Project-Group-2/** (EN talk),
+**.../Space-Observation-Project-Group-2-VI/** (VI talk),
+**.../Space-Observation-Project-Group-2-Study/** (EN study deck),
+**.../Space-Observation-Project-Group-2-Study-VI/** (VI study deck)
+
+Measuring exoplanet radii and orbital periods with TESS — ten planets, one pipeline, grouped by size, orbit, star, distance and sky position (Space Observation Project 1, Group 2; lecturer Dr. Nguyen Thi Phuong). The talk decks present the pipeline and results; the study decks add plots in the style of Huang et al. 2018 for each planet against its discovery paper, plus a verified literature review of TESS transit photometry.
+
 ## Thesis-M1 — 360-question practice bank
 
 Live: **https://tatcataittn.github.io/for-ttn-USTH/Thesis-M1/**

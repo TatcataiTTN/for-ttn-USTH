@@ -1,23 +1,142 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>for-ttn-USTH</title>
+<title>for-ttn-USTH — USTH Study Space</title>
+<meta name="description" content="Index of self-study, exam-prep and project sites for USTH coursework (static, browser-only).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%2314386e'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='white' font-family='Georgia,serif'%3EQ%3C/text%3E%3C/svg%3E">
-<style>body{font-family:Georgia,serif;background:#f4f6fa;color:#1a2230;display:flex;min-height:100vh;
-align-items:center;justify-content:center;margin:0}.card{background:#fff;border:1px solid #e2e7f0;border-radius:16px;
-box-shadow:0 4px 20px rgba(20,40,80,.08);padding:34px 40px;max-width:520px;text-align:center}
-h1{color:#14386e;margin:.2em 0}a.btn{display:inline-block;margin-top:14px;background:#14386e;color:#fff;
-text-decoration:none;padding:12px 26px;border-radius:10px;font-weight:bold}p{color:#6a7385}</style></head>
-<body><div class="card"><h1>USTH Study Space</h1>
-<p>Interactive study material for the M1 internship thesis:<br>
-<strong>Weather-Aware Scheduling for SIKD over Tropical Satellite FSO</strong>.</p>
-<a class="btn" href="Thesis-M1/">Open Thesis-M1 practice &rarr;</a>
-<p style="margin-top:22px">Interactive study material for VSEO6:<br>
-<strong>Satellite Altimetry — A Tool for Continental Water Monitoring</strong>.</p>
+<style>
+:root{--navy:#14386e;--ink:#1a2230;--muted:#6a7385;--line:#e2e7f0;--bg:#f4f6fa}
+*{box-sizing:border-box}
+body{font-family:Georgia,serif;background:var(--bg);color:var(--ink);margin:0;padding:40px 18px 60px}
+.wrap{max-width:980px;margin:0 auto}
+header{text-align:center;margin-bottom:34px}
+h1{color:var(--navy);margin:.1em 0}
+header p{color:var(--muted);max-width:640px;margin:8px auto 0;font-size:.98em}
+h2.section{color:var(--navy);font-size:1.05em;letter-spacing:.02em;text-transform:uppercase;
+  border-bottom:2px solid var(--line);padding-bottom:8px;margin:38px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 16px rgba(20,40,80,.06);
+  padding:20px 22px;display:flex;flex-direction:column}
+.card h3{margin:0 0 8px;font-size:1.08em;color:var(--ink)}
+.card p{color:var(--muted);font-size:.92em;line-height:1.45;margin:0 0 14px;flex:1}
+.card a.btn{align-self:flex-start;background:var(--navy);color:#fff;text-decoration:none;
+  padding:9px 18px;border-radius:8px;font-weight:bold;font-size:.92em}
+.card a.btn:hover{background:#0d2a54}
+footer{text-align:center;color:var(--muted);font-size:.85em;margin-top:48px}
+footer a{color:var(--navy)}
+</style></head>
+<body>
+<div class="wrap">
+<header>
+<h1>USTH Study Space</h1>
+<p>Static, browser-only self-study, exam-prep and project sites for USTH coursework — no backend, no account, progress saved locally in each site.</p>
+</header>
+
+<h2 class="section">Course self-study &amp; exam prep</h2>
+<div class="grid">
+
+<div class="card">
+<h3>RSA: Meteorological Aspects</h3>
+<p>Remote Sensing of the Atmosphere (Thanh Ngo-Duc, Dept. of Space and Earth Sciences). All 5 lectures: satellite-meteorology history &amp; soundings, cloud classification &amp; brightness temperature, image enhancement, precipitation estimation, tropical cyclones — lecture walkthroughs (EN/VI), MCQ+essay quiz bank, and verified worked exercises.</p>
+<a class="btn" href="RSA-Meteorological-Aspects/">Open study site &rarr;</a>
+</div>
+
+<div class="card">
+<h3>Atmospheric Remote Sensing</h3>
+<p>Study guide and lecture master (J. Cuesta, UPEC): the Big 12, 12 modules on trace-gas retrieval, aerosols, lidar and satellite case studies, 260 MCQ + 36 essay questions, 16 in-browser calculators, five mock papers and twelve practice exams.</p>
+<a class="btn" href="Atmospheric-Remote-Sensing/">Open study site &rarr;</a>
+</div>
+
+<div class="card">
+<h3>Ocean Optics</h3>
+<p>Observing the ocean from space, inherent optical properties, bio-optical algorithms and in-situ measurement. The Big 12, 17 modules, 274 MCQ + 47 essay questions, 10 calculators, seven written mock papers and twelve MCQ mock exams.</p>
+<a class="btn" href="Ocean-Optics/">Open study site &rarr;</a>
+</div>
+
+<div class="card">
+<h3>GIS and Remote Sensing (ES3_02)</h3>
+<p>Self-study and exam preparation for ES3_02 at USTH.</p>
+<a class="btn" href="GIS/">Open study site &rarr;</a>
+</div>
+
+<div class="card">
+<h3>QRC-Diff-Climate-Modelling</h3>
+<p>Hệ thống tự học QRC-Diff-Climate-Modelling, USTH Phenikaa.</p>
+<a class="btn" href="QRC-Diff-Climate-Modelling/">Mở site tự học &rarr;</a>
+</div>
+
+<div class="card">
+<h3>Space Observation: self-study for L1-L3</h3>
+<p>Multiwavelength Astronomy, Star Formation, Formation of the Solar System (Space Observation Project). Bilingual EN/VI: Big 12 self-test, formula sheet with six calculators, 91 questions, 14 formulas with interactive plots, a 126-problem trainer, a mock exam and 73 captioned slide pages.</p>
+<a class="btn" href="Space-Observation-Project/self-study-chi-Phuong/">Open study site &rarr;</a>
+</div>
+
+<div class="card">
+<h3>VSEO6 — Satellite Altimetry</h3>
+<p>Satellite Altimetry — A Tool for Continental Water Monitoring.</p>
 <a class="btn" href="VSEO-6/">Open VSEO6 practice &rarr;</a>
-<p style="margin-top:22px">Self-study site for RSA: Meteorological Aspects:<br>
-<strong>Remote Sensing of the Atmosphere (USTH)</strong>.</p>
-<a class="btn" href="RSA-Meteorological-Aspects/">Open RSA study site &rarr;</a>
-<p style="margin-top:22px">Lecture walkthrough + exercise banks for:<br>
-<strong>Methods for Astrophysics (USTH)</strong>.</p>
-<a class="btn" href="Methods-for-Astrophysics/">Open Methods for Astrophysics &rarr;</a></div></body></html>
+</div>
+
+<div class="card">
+<h3>Methods for Astrophysics</h3>
+<p>Pham Tuan Anh (VNSC/VAST), plus a guest lecture by Javier Álvarez-Márquez. 219 slides across 4 parts (telescopes/atmosphere, detectors, imaging, JWST aperture photometry) — bilingual lecture walkthrough, 4 module pages with calculators, 163 MCQ + 51 essay questions, and a sample midterm exam.</p>
+<a class="btn" href="Methods-for-Astrophysics/">Open study site &rarr;</a>
+</div>
+
+</div>
+
+<h2 class="section">Thesis &amp; internship practice</h2>
+<div class="grid">
+
+<div class="card">
+<h3>SIKD Thesis M1 — practice bank</h3>
+<p>360-question self-grading multiple-choice bank across 11 professional perspectives, for the M1 internship thesis "Weather-Aware Scheduling for Simultaneous Information and Key Distribution over Tropical Satellite Free-Space Optical Channels".</p>
+<a class="btn" href="Thesis-M1/">Open Thesis-M1 practice &rarr;</a>
+</div>
+
+<div class="card">
+<h3>RegCM5 Resolution Study</h3>
+<p>Site tự học về luận văn RegCM5 của Phạm Tuấn San.</p>
+<a class="btn" href="RegCM5-San-Thesis/">Mở site tự học &rarr;</a>
+</div>
+
+</div>
+
+<h2 class="section">Project slide decks</h2>
+<div class="grid">
+
+<div class="card">
+<h3>Gia Lam &amp; Hanoi: farmland to urban heat</h3>
+<p>Farmland-to-built-up conversion and land surface temperature in Gia Lam and across Hanoi, 1999-2025 (Space Applications and Services project).</p>
+<a class="btn" href="Gia-Lam-Slides/">Open slides &rarr;</a>
+</div>
+
+<div class="card">
+<h3>Exoplanets with TESS — talk (EN)</h3>
+<p>Measuring exoplanet radii and orbital periods with TESS — ten planets, one pipeline (Space Observation Project 1, Group 2).</p>
+<a class="btn" href="Space-Observation-Project-Group-2/">Open slides &rarr;</a>
+</div>
+
+<div class="card">
+<h3>Exoplanets with TESS — bài nói (VI)</h3>
+<p>Đo bán kính và chu kỳ quỹ đạo ngoại hành tinh bằng TESS — mười hành tinh, một pipeline.</p>
+<a class="btn" href="Space-Observation-Project-Group-2-VI/">Mở slide &rarr;</a>
+</div>
+
+<div class="card">
+<h3>Exoplanets with TESS — study deck (EN)</h3>
+<p>Ten exoplanets measured with TESS: plots in the style of Huang et al. 2018, each planet against its discovery paper, and a verified literature review of TESS transit photometry.</p>
+<a class="btn" href="Space-Observation-Project-Group-2-Study/">Open study deck &rarr;</a>
+</div>
+
+<div class="card">
+<h3>Exoplanets with TESS — bộ slide học (VI)</h3>
+<p>Mười ngoại hành tinh đo bằng TESS: đồ thị theo kiểu Huang et al. 2018, tổng quan tài liệu đã kiểm chứng về quang đo transit.</p>
+<a class="btn" href="Space-Observation-Project-Group-2-Study-VI/">Mở bộ slide &rarr;</a>
+</div>
+
+</div>
+
+<footer>Source: <a href="https://github.com/TatcataiTTN/for-ttn-USTH">github.com/TatcataiTTN/for-ttn-USTH</a></footer>
+</div>
+</body></html>
