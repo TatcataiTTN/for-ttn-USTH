@@ -1,0 +1,20 @@
+          What does the satellite measure?
+
+                                         Level 1b
+
+                            ▪ The Advanced Baseline Imager
+                              (ABI) measures radiance in
+                              spectral bands.
+
+
+                                          Level 2
+
+                            ▪ A retrieval combines infrared
+                              radiances with a forecast to
+                              estimate temperature and
+                              humidity at many pressures.
+
+
+GOES-16
+                                                              4
+

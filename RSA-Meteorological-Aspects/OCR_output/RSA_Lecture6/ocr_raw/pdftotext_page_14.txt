@@ -1,0 +1,20 @@
+   From transmission to a weighting function
+
+                                                                                         d tν
+                                                                               W ν( z )=      = αν tν
+                                                                                         dz
+
+                                                                         ▪ Each weighting function peaks where
+                                                                           transmission changes most rapidly with
+                                                                           height.
+
+                                                                         ▪ The contribution to radiance per unit
+                                                                           height also depends on the local Planck
+                                                                           radiance.
+
+
+                                                                               C ν ( z )= B ν [ T ( z )]W ν ( z )
+
+J. R. Eyre, ECMWF, Fig. 1. The diagram uses K(z) for the weighting function.
+                                                                                                                    14
+

@@ -1,0 +1,41 @@
+=== Exercise #1: aerosol layer (slide 8) ===
+  OK  Q1 kappa_ext (m2/kg): A=5  B=5
+    kappa_ext = 5.0 m2/kg
+  OK  Q2 optical depth tau (vertical): A=0.5  B=0.5
+    tau = 0.5
+  OK  Q3 transmitted fraction: A=0.606531  B=0.60653
+    fraction = 60.6531%
+  OK  Q4 radiance leaving top (W/m2/sr/um): A=60.6531  B=60.653
+    I_out = 60.6531
+  OK  Q5 slant optical depth: A=1  B=1
+    vertical T=0.6065  slant(60deg) T=0.3679  -> slant is smaller (sec60=2x path)
+
+=== Exercise #2: upwelling IR through one layer (slide 9) ===
+  OK  Q1 transmittance T: A=0.496585  B=0.496585
+  OK  Q1 emissivity eps: A=0.503415  B=0.503415
+    T=0.4966  eps=0.5034
+  OK  Q2 surface contribution at top: A=4.96585  B=4.96585
+    I_surf_at_top = 4.9659
+  OK  Q3 layer emission: A=3.02049  B=3.02049
+    I_layer_emit = 3.0205
+  OK  Q4 total measured radiance (Schwarzschild ODE): A=7.98634  B=7.98634
+    I_measured = 7.9863
+  OK  Q5 thin limit -> surface radiance only: A=10  B=10
+    thin limit I -> 9.999996 (~= Iin=10.0)
+  OK  Q6 thick limit -> layer's own blackbody emission only: A=6  B=6
+    thick limit I -> 6.000000 (~= Ba=6.0)
+  OK  Q7 tau=0.1 same-temp invariance: A=10  B=10
+  OK  Q7 tau=0.7 same-temp invariance: A=10  B=10
+  OK  Q7 tau=2.0 same-temp invariance: A=10  B=10
+  OK  Q7 tau=5.0 same-temp invariance: A=10  B=10
+    Q7: when Ba==Iin, measured radiance == Iin for ANY tau (confirmed numerically)
+
+=== Exercise #3: microwave layer, brightness temperature (slide 11) ===
+  OK  t=0.7 outgoing TB (K): A=281  B=281
+    t=0.7: TB_out = 281.0 K
+  OK  t=0.2 outgoing TB (K): A=266  B=266
+    t=0.2: TB_out = 266.0 K
+    cold background case t=0.7: TB_in=240.0 -> TB_out=246.0 K (warmed toward layer T)
+    cold background case t=0.2: TB_in=240.0 -> TB_out=256.0 K (warmed toward layer T)
+
+All Lecture 6 (Soundings) exercises verified by two independent methods. 0 errors.

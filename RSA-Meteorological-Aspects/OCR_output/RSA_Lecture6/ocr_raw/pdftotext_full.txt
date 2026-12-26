@@ -1,0 +1,293 @@
+Remote sensing of the atmosphere
+           Meteorological Aspects
+     Lecture 5. Atmospheric profile retrievals
+            Thanh Ngo-Duc
+            Department of Space and Earth Sciences
+
+
+                                                     1
+                                       RSA: Meteorological Aspects
+
+
+                         Outline
+1. Satellite meteorology and conventional atmospheric
+   soundings
+2. Cloud classification and basic interpretation of satellite
+   images for weather analysis
+3. Enhancement of meteorological satellite images
+4. Precipitation and tropical cyclones
+5. Satellite soundings
+
+
+
+                                                                     2
+                Vertical profile in the atmosphere
+
+
+
+
+                                              ? RH at 850 and 500 hPa
+
+NOAA GOES-16 ABI Level 2, 1 July 2024, near Harvard Yard, Cambridge, Massachusetts
+                                                                                     3
+          What does the satellite measure?
+
+                                         Level 1b
+
+                            ▪ The Advanced Baseline Imager
+                              (ABI) measures radiance in
+                              spectral bands.
+
+
+                                          Level 2
+
+                            ▪ A retrieval combines infrared
+                              radiances with a forecast to
+                              estimate temperature and
+                              humidity at many pressures.
+
+
+GOES-16
+                                                              4
+    Radiance and brightness temperature
+    Planck’s law gives the spectral radiance of a blackbody at T.
+
+                              3
+                    2h ν          1
+           B ν (T )= 2
+                     c exp[ h ν / ( k T )]−1
+                          Bν ( T B )= I ν
+▪At frequency ν, brightness temperature is the temperature of a
+ blackbody with the measured radiance.
+
+▪ Inverse: radiance → temperature
+
+▪Several layers can contribute to the same radiance. ? Temperature of
+ which layer would you assign to it?                                    5
+Beer-Bouguer-Lambert Law of Extinction
+ Mathematical Derivation:
+
+
+
+
+ Integration over Path Length:
+
+
+
+
+                                         6
+Optical depth & Transmittance
+
+
+
+
+                                7
+    Exercise #1:
+Radiation passing through an aerosol layer
+
+A vertical beam of monochromatic solar radiation with initial
+radiance Iλ(0)=100 W m−2 sr−1 μm−1 travels straight upward through a
+uniform atmospheric aerosol layer of thickness Δs=2 km.
+Inside the layer:
+
+    Mass density of aerosols: ρ=5.0×10−5 kg m−3
+
+    Mass absorption coefficient: κλ,abs=1.5 m2 kg−1
+
+    Mass scattering coefficient: κλ,scat=3.5 m2 kg−1
+
+
+Questions:
+1) Calculate the total mass extinction coefficient of the layer.
+2) Find the optical depth of the 2 km layer.
+3) Determine what fraction (and percentage) of the incoming radiation passes straight through the layer
+   without being absorbed or scattered.
+4) Calculate the radiance leaving the top of the layer.
+5) If the same beam passed through the layer at a zenith angle of θ=60º instead of straight up (θ=0º).
+   Without a calculator, would the new transmittance be larger, smaller, or the same?
+                                                                                                         8
+     Schwarzschild’s Equation for Emission & Transfer
+       
+               Radiative Transfer with Emission:
+       
+               When the atmosphere both absorbs and emits thermal radiation:
+
+
+
+
+           
+               → Schwarzschild's Equation:
+
+
+
+
+the rate of change of
+                                 In-path thermal emission from local
+spectral radiance Iλ​per
+                                 atmospheric gas at temperature T
+unit of optical depth τλ′​
+ along the path of a
+radiation beam.                                      Q. When does adding an absorbing layer
+                                                         increase the outgoing radiance?
+                             Extinction of
+                             background radiation.
+                                                                                          9
+     Exercise #2:
+Upwelling infrared radiation through an atmospheric layer
+ A thermal infrared satellite looks straight down (nadir, θ=0º) at a warm surface radiating like a blackbody at
+ a wavelength λ=11 μm. Between the surface and the satellite, there is a single uniform, isothermal
+ atmospheric layer of water vapor.
+ Given values (at λ=11 μm):
+ 
+     Surface radiance: Iλ(0)=Bλ(Ts)=10.0 W m−2 sr−1 μm−1 (corresponding to a warm surface, Ts≈300 K)
+ 
+     Layer blackbody emission: Bλ(Ta)=6.0 W m−2 sr−1 μm−1 (corresponding to a cooler atmosphere, Ta≈265 K)
+ Optical depth of the layer: τλ=0.7
+
+
+
+Questions:
+1) Calculate the layer's transmittance (Tλ=e−τ_λ​) and its emissivity/absorptivity (ελ=1−e−τ_λ​).
+2) How much of the surface's original 10.0 W m−2 sr−1 μm−1makes it out the top of the layer?
+3) How much radiance does the atmospheric layer itself emit upward toward the satellite?
+4) Find the total radiance Iλ​measured by the satellite.
+5) In case of optically thin limit (τλ→0), what does the satellite measure?
+6) In case of optically thick limit (τλ→∞), what does the satellite measure?
+7) If the layer were the exact same temperature as the surface, how would changing τλ​affect the
+   measured radiance?
+                                                                                                        10
+                 Infrared and microwave channels
+  Channel or band                         Gas                     What the signal tells us
+
+                                          Water vapour            Surface temperature and emissivity often
+  ABI 10.3 µm
+                                          (weak)                  dominate.
+                                                                  The three bands sample overlapping
+  ABI 6.2, 6.9, 7.3 µm                    Water vapour
+                                                                  layers.
+                                                                  Channels across the band constrain
+  Infrared near 15 µm                     Carbon dioxide
+                                                                  temperature.
+                                                                  Different opacities sample different
+  Microwave near 60 GHz                   Oxygen
+                                                                  depths.
+                                                                  Line wings and centre give different
+  Microwave near 183 GHz                  Water vapour
+                                                                  moisture sensitivities.
+
+
+Which channels would you combine to separate temperature from moisture?
+
+CIMSS ABI band guides, NOAA STAR ATMS and Solheim et al. (1998)
+                                                                                                             11
+      Emission and absorption in one layer
+Assume local thermodynamic equilibrium and negligible scattering. For an
+isothermal layer with transmission t:
+
+              I o u t = t I i n +( 1 − t ) B ν ( T )
+Exercise #3: A microwave layer
+At microwave frequencies, the Rayleigh–Jeans approximation makes
+radiance proportional to temperature.
+
+             T B , o u t = t T B , i n +( 1 − t )T
+▪A layer at 260 K lies above a warm background with a brightness
+ temperature of 290 K.
+▪Calculate the outgoing brightness temperature for t = 0.7 and t = 0.2.
+
+ What if the background were colder than 260 K?
+                                                                          12
+       Where does most radiation come from?
+
+                                                                           ▪ Dense air low in the column emits
+                                                                             strongly, but overlying air absorbs
+                                                                             much of that radiation.
+
+                                                                           ▪ At high altitude little gas remains to
+                                                                             emit radiation.
+
+                                                                               Which layer combines enough
+                                                                             emission with enough transmission
+                                                                                         to space?
+
+
+
+
+J. R. Eyre, ECMWF, Inversion methods for satellite sounding data, Fig. 2                                        13
+   From transmission to a weighting function
+
+                                                                                         d tν
+                                                                               W ν( z )=      = αν tν
+                                                                                         dz
+
+                                                                         ▪ Each weighting function peaks where
+                                                                           transmission changes most rapidly with
+                                                                           height.
+
+                                                                         ▪ The contribution to radiance per unit
+                                                                           height also depends on the local Planck
+                                                                           radiance.
+
+
+                                                                               C ν ( z )= B ν [ T ( z )]W ν ( z )
+
+J. R. Eyre, ECMWF, Fig. 1. The diagram uses K(z) for the weighting function.
+                                                                                                                    14
+           How much vertical detail can we see?
+
+
+                                                                  ▪ The microwave sounder channels peak
+                                                                    at different pressures.
+
+                                                                  ▪ Most curves overlap their neighbours.
+                                                                    A thin warm layer can affect several
+                                                                    channels at once.
+
+                                                                  Q. Choose two curves that would help
+                                                                  distinguish upper and lower warming.
+
+
+
+
+                                                                                                       15
+J. R. Eyre, ECMWF, Fig. 4. Normalised AMSU weighting functions.
+            Microwave absorption by H₂O and O₂
+
+
+
+
+Find the water vapour line near 22 GHz and the oxygen band near 60 GHz.
+                                                                     16
+Solheim et al. (1998), Radio Science, Fig. 1
+       The forward and inverse problems
+                       y = F ( x )+ ϵ
+▪The state x contains temperatures and moisture at selected
+ pressures. It may also include surface properties.
+
+▪The forward model F predicts the channel observations. The error ε
+ includes instrument noise and model limitations.
+
+                          Forward problem
+
+         Given a profile, what would the instrument measure?
+
+                           Inverse problem
+
+         Given the measurements, which profiles are plausible?
+
+                                                                      17
+   How optimal estimation balances errors
+          r = y − F ( x ) , δ = x − xa
+                             T    −1            T     −1
+            J ( x )= r S          e    r+δ S          a    δ
+▪The observation error covariance Sₑ sets the penalty for a mismatch
+ with the measured channels.
+
+▪The prior covariance Sₐ sets the penalty for moving away from the
+ background profile.
+
+
+If an observation becomes noisier, should its residual count more or less?
+
+
+                                                                        18
+

@@ -1,0 +1,25 @@
+    Exercise #1:
+Radiation passing through an aerosol layer
+
+A vertical beam of monochromatic solar radiation with initial
+radiance Iλ(0)=100 W m−2 sr−1 μm−1 travels straight upward through a
+uniform atmospheric aerosol layer of thickness Δs=2 km.
+Inside the layer:
+
+    Mass density of aerosols: ρ=5.0×10−5 kg m−3
+
+    Mass absorption coefficient: κλ,abs=1.5 m2 kg−1
+
+    Mass scattering coefficient: κλ,scat=3.5 m2 kg−1
+
+
+Questions:
+1) Calculate the total mass extinction coefficient of the layer.
+2) Find the optical depth of the 2 km layer.
+3) Determine what fraction (and percentage) of the incoming radiation passes straight through the layer
+   without being absorbed or scattered.
+4) Calculate the radiance leaving the top of the layer.
+5) If the same beam passed through the layer at a zenith angle of θ=60º instead of straight up (θ=0º).
+   Without a calculator, would the new transmittance be larger, smaller, or the same?
+                                                                                                         8
+

@@ -1,0 +1,27 @@
+     Schwarzschild’s Equation for Emission & Transfer
+       
+               Radiative Transfer with Emission:
+       
+               When the atmosphere both absorbs and emits thermal radiation:
+
+
+
+
+           
+               → Schwarzschild's Equation:
+
+
+
+
+the rate of change of
+                                 In-path thermal emission from local
+spectral radiance Iλ​per
+                                 atmospheric gas at temperature T
+unit of optical depth τλ′​
+ along the path of a
+radiation beam.                                      Q. When does adding an absorbing layer
+                                                         increase the outgoing radiance?
+                             Extinction of
+                             background radiation.
+                                                                                          9
+

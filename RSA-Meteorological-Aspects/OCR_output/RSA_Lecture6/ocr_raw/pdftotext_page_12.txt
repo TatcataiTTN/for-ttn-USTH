@@ -1,0 +1,17 @@
+      Emission and absorption in one layer
+Assume local thermodynamic equilibrium and negligible scattering. For an
+isothermal layer with transmission t:
+
+              I o u t = t I i n +( 1 − t ) B ν ( T )
+Exercise #3: A microwave layer
+At microwave frequencies, the Rayleigh–Jeans approximation makes
+radiance proportional to temperature.
+
+             T B , o u t = t T B , i n +( 1 − t )T
+▪A layer at 260 K lies above a warm background with a brightness
+ temperature of 290 K.
+▪Calculate the outgoing brightness temperature for t = 0.7 and t = 0.2.
+
+ What if the background were colder than 260 K?
+                                                                          12
+

@@ -1,0 +1,16 @@
+    Radiance and brightness temperature
+    Planck’s law gives the spectral radiance of a blackbody at T.
+
+                              3
+                    2h ν          1
+           B ν (T )= 2
+                     c exp[ h ν / ( k T )]−1
+                          Bν ( T B )= I ν
+▪At frequency ν, brightness temperature is the temperature of a
+ blackbody with the measured radiance.
+
+▪ Inverse: radiance → temperature
+
+▪Several layers can contribute to the same radiance. ? Temperature of
+ which layer would you assign to it?                                    5
+

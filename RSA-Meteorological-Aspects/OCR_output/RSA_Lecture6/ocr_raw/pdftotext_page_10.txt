@@ -1,0 +1,25 @@
+     Exercise #2:
+Upwelling infrared radiation through an atmospheric layer
+ A thermal infrared satellite looks straight down (nadir, θ=0º) at a warm surface radiating like a blackbody at
+ a wavelength λ=11 μm. Between the surface and the satellite, there is a single uniform, isothermal
+ atmospheric layer of water vapor.
+ Given values (at λ=11 μm):
+ 
+     Surface radiance: Iλ(0)=Bλ(Ts)=10.0 W m−2 sr−1 μm−1 (corresponding to a warm surface, Ts≈300 K)
+ 
+     Layer blackbody emission: Bλ(Ta)=6.0 W m−2 sr−1 μm−1 (corresponding to a cooler atmosphere, Ta≈265 K)
+ Optical depth of the layer: τλ=0.7
+
+
+
+Questions:
+1) Calculate the layer's transmittance (Tλ=e−τ_λ​) and its emissivity/absorptivity (ελ=1−e−τ_λ​).
+2) How much of the surface's original 10.0 W m−2 sr−1 μm−1makes it out the top of the layer?
+3) How much radiance does the atmospheric layer itself emit upward toward the satellite?
+4) Find the total radiance Iλ​measured by the satellite.
+5) In case of optically thin limit (τλ→0), what does the satellite measure?
+6) In case of optically thick limit (τλ→∞), what does the satellite measure?
+7) If the layer were the exact same temperature as the surface, how would changing τλ​affect the
+   measured radiance?
+                                                                                                        10
+

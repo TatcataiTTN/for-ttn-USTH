@@ -1,0 +1,18 @@
+       The forward and inverse problems
+                       y = F ( x )+ ϵ
+▪The state x contains temperatures and moisture at selected
+ pressures. It may also include surface properties.
+
+▪The forward model F predicts the channel observations. The error ε
+ includes instrument noise and model limitations.
+
+                          Forward problem
+
+         Given a profile, what would the instrument measure?
+
+                           Inverse problem
+
+         Given the measurements, which profiles are plausible?
+
+                                                                      17
+

@@ -1,0 +1,16 @@
+   How optimal estimation balances errors
+          r = y − F ( x ) , δ = x − xa
+                             T    −1            T     −1
+            J ( x )= r S          e    r+δ S          a    δ
+▪The observation error covariance Sₑ sets the penalty for a mismatch
+ with the measured channels.
+
+▪The prior covariance Sₐ sets the penalty for moving away from the
+ background profile.
+
+
+If an observation becomes noisier, should its residual count more or less?
+
+
+                                                                        18
+

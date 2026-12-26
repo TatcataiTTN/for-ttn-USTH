@@ -1,0 +1,13 @@
+Beer-Bouguer-Lambert Law of Extinction
+ Mathematical Derivation:
+
+
+
+
+ Integration over Path Length:
+
+
+
+
+                                         6
+

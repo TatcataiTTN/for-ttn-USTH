@@ -1,0 +1,16 @@
+                                       RSA: Meteorological Aspects
+
+
+                         Outline
+1. Satellite meteorology and conventional atmospheric
+   soundings
+2. Cloud classification and basic interpretation of satellite
+   images for weather analysis
+3. Enhancement of meteorological satellite images
+4. Precipitation and tropical cyclones
+5. Satellite soundings
+
+
+
+                                                                     2
+

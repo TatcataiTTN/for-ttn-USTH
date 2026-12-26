@@ -1,0 +1,25 @@
+                 Infrared and microwave channels
+  Channel or band                         Gas                     What the signal tells us
+
+                                          Water vapour            Surface temperature and emissivity often
+  ABI 10.3 µm
+                                          (weak)                  dominate.
+                                                                  The three bands sample overlapping
+  ABI 6.2, 6.9, 7.3 µm                    Water vapour
+                                                                  layers.
+                                                                  Channels across the band constrain
+  Infrared near 15 µm                     Carbon dioxide
+                                                                  temperature.
+                                                                  Different opacities sample different
+  Microwave near 60 GHz                   Oxygen
+                                                                  depths.
+                                                                  Line wings and centre give different
+  Microwave near 183 GHz                  Water vapour
+                                                                  moisture sensitivities.
+
+
+Which channels would you combine to separate temperature from moisture?
+
+CIMSS ABI band guides, NOAA STAR ATMS and Solheim et al. (1998)
+                                                                                                             11
+
