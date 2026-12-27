@@ -4,319 +4,3687 @@
   "lines": [
     {
       "t": 0.0,
-      "text": "Podcast \"Methods for Astrophysics\" — Part 01 Introduction to Astronomical Observation & Astronomical Coordinate Systems (Parallax, Proper Motion) Full narration script, single narrator, based on podcast/outline/part-01.md. Sources: site/build/buildlecturepart1.py (slides 1-65, lecturer Phạm Tuấn Anh), site/build/buildlecturepart2.py (slides 37-39), the question bank site/exercises/spherical-astrometry/bank-data.js (all \"bosung\" questions — supplementary questions built on real catalog data, not verbatim slide quotes), and the data/verify/ scripts. Every formula and figure is taken directly from these sources. Hi everyone, and welcome back to \"Methods for Astrophysics\" — our self-study podcast series on the methods of astronomical observation, based on the original lectures of Dr. Phạm Tuấn Anh at the Department of Space and Astronautics, Vietnam National Space Center, under the Vietnam Academy of Science and Technology."
+      "text": "Podcast \"Methods for Astrophysics\" — Part 01 Introduction to Astronomical Observation & Astronomical Coordinate Systems (Parallax,"
+    },
+    {
+      "t": 8.45,
+      "text": "Proper Motion) Full narration script, single narrator, based on podcast/outline/part-01.md."
+    },
+    {
+      "t": 13.73,
+      "text": "Sources:"
+    },
+    {
+      "t": 14.25,
+      "text": "site/build/buildlecturepart1.py (slides 1-65, lecturer Phạm Tuấn Anh), site/build/buildlecturepart2.py (slides 37-39),"
+    },
+    {
+      "t": 19.53,
+      "text": "the question bank site/exercises/spherical-astrometry/bank-data.js (all \"bosung\" questions — supplementary questions built on real catalog data,"
+    },
+    {
+      "t": 27.45,
+      "text": "not verbatim slide quotes), and the data/verify/ scripts."
+    },
+    {
+      "t": 31.67,
+      "text": "Every formula and figure is taken directly from these sources."
+    },
+    {
+      "t": 36.95,
+      "text": "Hi everyone,"
+    },
+    {
+      "t": 38.01,
+      "text": "and welcome back to \"Methods for Astrophysics\" — our self-study podcast series on the methods of astronomical observation,"
+    },
+    {
+      "t": 47.51,
+      "text": "based on the original lectures of Dr."
+    },
+    {
+      "t": 51.21,
+      "text": "Phạm Tuấn Anh at the Department of Space and Astronautics, Vietnam National Space Center,"
+    },
+    {
+      "t": 58.6,
+      "text": "under the Vietnam Academy of Science and Technology."
     },
     {
       "t": 62.82,
-      "text": "This is Part 01 of our ten-part series, and it serves as the foundation — the foundation in the most literal sense, because almost every formula you'll hear in the other nine parts, from the atmosphere, to CCD detectors, all the way to the aperture photometry of the galaxy GNz11 with the James Webb telescope in Part 10, all loop back and rely on what we learn today. So even though this part sounds \"introductory,\" please don't skim through it, because if the foundation isn't solid, everything that follows will be a real struggle. Before we start, let me say a word about how this podcast series is organized. It doesn't follow the exact slide order of the original lectures. The reason is this: if you followed the original order, the astronomical coordinate system — the one thing every later problem needs — sits all the way in the middle of Part 2, after you've already covered the atmosphere."
+      "text": "This is Part 01 of our ten-part series,"
+    },
+    {
+      "t": 65.45,
+      "text": "and it serves as the foundation — the foundation in the most literal sense,"
+    },
+    {
+      "t": 70.05,
+      "text": "because almost every formula you'll hear in the other nine parts, from the atmosphere, to CCD detectors,"
+    },
+    {
+      "t": 75.64,
+      "text": "all the way to the aperture photometry of the galaxy GNz11 with the James Webb telescope in Part 10,"
+    },
+    {
+      "t": 81.89,
+      "text": "all loop back and rely on what we learn today."
+    },
+    {
+      "t": 85.18,
+      "text": "So even though this part sounds \"introductory,\" please don't skim through it, because if the foundation isn't solid,"
+    },
+    {
+      "t": 91.1,
+      "text": "everything that follows will be a real struggle."
+    },
+    {
+      "t": 93.73,
+      "text": "Before we start, let me say a word about how this podcast series is organized."
+    },
+    {
+      "t": 98.66,
+      "text": "It doesn't follow the exact slide order of the original lectures."
+    },
+    {
+      "t": 102.28,
+      "text": "The reason is this:"
+    },
+    {
+      "t": 103.59,
+      "text": "if you followed the original order,"
+    },
+    {
+      "t": 105.56,
+      "text": "the astronomical coordinate system — the one thing every later problem needs — sits all the way in the middle of Part 2,"
+    },
+    {
+      "t": 113.13,
+      "text": "after you've already covered the atmosphere."
     },
     {
       "t": 115.1,
-      "text": "But to understand how the atmosphere affects a star, you first need to know where that star actually is in the sky! So in this podcast series, I've pulled the coordinate system forward into Part 01, right after the introduction, so that later parts already have the tool in hand. That's also why this Part 01 is a bit \"heavy\" — it bundles two topics together: an introduction to astronomical observation, and coordinate systems — parallax — proper motion. But don't worry, over two hours is plenty of time for me to go over it again and again until it really sinks in. With the introduction out of the way, let's get into the content. By the end of this part, you should be able to answer four questions on your own. One: why is astronomy so different from laboratory physics? Two: which atmospheric windows allow ground-based observation, which ones absolutely require going to space — and is there any exception? Three:"
+      "text": "But to understand how the atmosphere affects a star,"
+    },
+    {
+      "t": 118.15,
+      "text": "you first need to know where that star actually is in the sky!"
+    },
+    {
+      "t": 122.55,
+      "text": "So in this podcast series, I've pulled the coordinate system forward into Part 01, right after the introduction,"
+    },
+    {
+      "t": 128.65,
+      "text": "so that later parts already have the tool in hand."
+    },
+    {
+      "t": 132.04,
+      "text": "That's also why this Part 01 is a bit \"heavy\" — it bundles two topics together:"
+    },
+    {
+      "t": 137.45,
+      "text": "an introduction to astronomical observation, and coordinate systems — parallax — proper motion."
+    },
+    {
+      "t": 141.86,
+      "text": "But don't worry,"
+    },
+    {
+      "t": 142.87,
+      "text": "over two hours is plenty of time for me to go over it again and again until it really sinks in."
+    },
+    {
+      "t": 149.99,
+      "text": "With the introduction out of the way, let's get into the content."
+    },
+    {
+      "t": 154.05,
+      "text": "By the end of this part, you should be able to answer four questions on your own."
+    },
+    {
+      "t": 159.81,
+      "text": "One:"
+    },
+    {
+      "t": 160.15,
+      "text": "why is astronomy so different from laboratory physics?"
+    },
+    {
+      "t": 162.86,
+      "text": "Two:"
+    },
+    {
+      "t": 163.2,
+      "text": "which atmospheric windows allow ground-based observation,"
+    },
+    {
+      "t": 165.23,
+      "text": "which ones absolutely require going to space — and is there any exception?"
+    },
+    {
+      "t": 169.63,
+      "text": "Three:"
     },
     {
       "t": 169.97,
-      "text": "what is the Alt-az to HA-Dec conversion formula, and why is it called the \"mother formula\"? Four: what do the formulas d equals one over p, and vt equals 4.74 times mu times d, actually mean? Keep these four questions in mind, and let's begin. Section 1 — The Universe Is the Only Laboratory We Have The first question I want you to ask yourselves is: why is astronomy such a strange science, compared to, say, solid-state physics or organic chemistry? In a chemistry lab, you can mix things, change the concentration, the temperature, the pressure, and watch how the reaction unfolds — you actively intervene in the system. But with a star tens or hundreds of light-years away, what can you actually do? Nothing! You can't reach out and change its mass, pull it closer for a better look, or freeze its evolution so you can study one stage more carefully."
+      "text": "what is the Alt-az to HA-Dec conversion formula, and why is it called the \"mother formula\"?"
+    },
+    {
+      "t": 175.58,
+      "text": "Four:"
+    },
+    {
+      "t": 175.93,
+      "text": "what do the formulas d equals one over p, and vt equals 4.74 times mu times d,"
+    },
+    {
+      "t": 181.89,
+      "text": "actually mean?"
+    },
+    {
+      "t": 182.59,
+      "text": "Keep these four questions in mind, and let's begin."
+    },
+    {
+      "t": 185.74,
+      "text": "Section 1 — The Universe Is the Only Laboratory We Have The first question I want you to ask yourselves is:"
+    },
+    {
+      "t": 193.1,
+      "text": "why is astronomy such a strange science, compared to, say, solid-state physics or organic chemistry?"
+    },
+    {
+      "t": 198.36,
+      "text": "In a chemistry lab, you can mix things, change the concentration, the temperature, the pressure,"
+    },
+    {
+      "t": 203.62,
+      "text": "and watch how the reaction unfolds — you actively intervene in the system."
+    },
+    {
+      "t": 208.17,
+      "text": "But with a star tens or hundreds of light-years away, what can you actually do?"
+    },
+    {
+      "t": 213.43,
+      "text": "Nothing!"
+    },
+    {
+      "t": 213.78,
+      "text": "You can't reach out and change its mass, pull it closer for a better look,"
+    },
+    {
+      "t": 219.04,
+      "text": "or freeze its evolution so you can study one stage more carefully."
     },
     {
       "t": 223.24,
-      "text": "All you ever have in hand is light — the electromagnetic radiation it emits, which has traveled for years, for centuries, to reach your telescope. Dr. Phạm Tuấn Anh himself, right from the very first slides of the original lecture, put it bluntly: \"The universe itself is the laboratory. You can only observe, you cannot interact.\" I'll say that again, because it is the single most important sentence of today's whole lesson: you can only observe, you cannot interact. And alongside that limitation come three more, so listen carefully: first, we only ever see phenomena that already happened in the past — because light takes time to travel, so when you look at a galaxy ten billion light-years away, you're seeing that galaxy as it was ten billion years ago, not as it is \"now.\" Second, we have to interpret a single \"snapshot\" — meaning for most astronomical objects, you only get one captured instant, there's no \"rewinding and watching from the start\" like a movie."
+      "text": "All you ever have in hand is light — the electromagnetic radiation it emits,"
+    },
+    {
+      "t": 228.01,
+      "text": "which has traveled for years, for centuries, to reach your telescope."
+    },
+    {
+      "t": 231.76,
+      "text": "Dr."
+    },
+    {
+      "t": 232.1,
+      "text": "Phạm Tuấn Anh himself, right from the very first slides of the original lecture, put it bluntly:"
+    },
+    {
+      "t": 237.9,
+      "text": "\"The universe itself is the laboratory."
+    },
+    {
+      "t": 239.94,
+      "text": "You can only observe, you cannot interact.\" I'll say that again,"
+    },
+    {
+      "t": 243.69,
+      "text": "because it is the single most important sentence of today's whole lesson:"
+    },
+    {
+      "t": 247.78,
+      "text": "you can only observe, you cannot interact."
+    },
+    {
+      "t": 250.17,
+      "text": "And alongside that limitation come three more, so listen carefully:"
+    },
+    {
+      "t": 253.58,
+      "text": "first,"
+    },
+    {
+      "t": 253.92,
+      "text": "we only ever see phenomena that already happened in the past — because light takes time to travel,"
+    },
+    {
+      "t": 260.05,
+      "text": "so when you look at a galaxy ten billion light-years away,"
+    },
+    {
+      "t": 263.8,
+      "text": "you're seeing that galaxy as it was ten billion years ago, not as it is \"now.\" Second,"
+    },
+    {
+      "t": 269.59,
+      "text": "we have to interpret a single \"snapshot\" — meaning for most astronomical objects,"
+    },
+    {
+      "t": 274.03,
+      "text": "you only get one captured instant, there's no \"rewinding and watching from the start\" like a movie."
     },
     {
       "t": 279.82,
-      "text": "And third — and this is the root limitation behind all the others — all we actually hold in our hands are the properties of light: brightness, color (meaning the spectrum), polarization, and how it changes over time. Every other physical quantity you've ever heard about a star — mass, temperature, chemical composition, distance, velocity — none of those is measured directly. Every single one has to be inferred, indirectly, by analyzing the light. Now, to really drive this home, let me use the exact analogy the original slides use: imagine you're shown exactly ONE snapshot of a soccer match, and from that single frame you have to guess which team is winning, what each team's tactics are, how long the match has been going, and how much longer it will run. Sounds pretty hard, right? But that's exactly the situation an astronomer is in when observing a star, a galaxy, or a supernova explosion."
+      "text": "And third — and this is the root limitation behind all the others — all we actually hold in our hands are the properties of light:"
+    },
+    {
+      "t": 288.81,
+      "text": "brightness, color (meaning the spectrum), polarization, and how it changes over time."
+    },
+    {
+      "t": 292.96,
+      "text": "Every other physical quantity you've ever heard about a star — mass, temperature, chemical composition, distance,"
+    },
+    {
+      "t": 298.49,
+      "text": "velocity — none of those is measured directly."
+    },
+    {
+      "t": 301.25,
+      "text": "Every single one has to be inferred, indirectly, by analyzing the light."
+    },
+    {
+      "t": 305.4,
+      "text": "Now, to really drive this home, let me use the exact analogy the original slides use:"
+    },
+    {
+      "t": 310.93,
+      "text": "imagine you're shown exactly ONE snapshot of a soccer match,"
+    },
+    {
+      "t": 314.39,
+      "text": "and from that single frame you have to guess which team is winning, what each team's tactics are,"
+    },
+    {
+      "t": 320.62,
+      "text": "how long the match has been going, and how much longer it will run."
+    },
+    {
+      "t": 325.46,
+      "text": "Sounds pretty hard, right?"
+    },
+    {
+      "t": 326.84,
+      "text": "But that's exactly the situation an astronomer is in when observing a star, a galaxy,"
+    },
+    {
+      "t": 332.02,
+      "text": "or a supernova explosion."
     },
     {
       "t": 333.41,
-      "text": "You have one picture — a spectrum, an image through a telescope — and from that ONE picture, you have to reconstruct the entire physical story behind it. And this is exactly why — I want you to ask yourselves this, like you're reviewing for an exam — \"Why does astronomy rely so heavily on statistics and error analysis, far more than many other branches of physics?\" The answer is right there in what we just said: because you can never isolate a single variable and test it the way a lab physicist can. You're always dealing with a tangled mix of effects layered on top of each other — starlight mixed with atmospheric extinction, mixed with detector noise, mixed with sky background light — and the job of the observational astronomer, which is exactly the subject we're studying here, is to peel apart each of those layers of noise, using careful statistical techniques and corrections."
+      "text": "You have one picture — a spectrum, an image through a telescope — and from that ONE picture,"
+    },
+    {
+      "t": 339.16,
+      "text": "you have to reconstruct the entire physical story behind it."
+    },
+    {
+      "t": 342.35,
+      "text": "And this is exactly why — I want you to ask yourselves this,"
+    },
+    {
+      "t": 346.51,
+      "text": "like you're reviewing for an exam — \"Why does astronomy rely so heavily on statistics and error analysis,"
+    },
+    {
+      "t": 352.26,
+      "text": "far more than many other branches of physics?\" The answer is right there in what we just said:"
+    },
+    {
+      "t": 358.01,
+      "text": "because you can never isolate a single variable and test it the way a lab physicist can."
+    },
+    {
+      "t": 363.44,
+      "text": "You're always dealing with a tangled mix of effects layered on top of each other — starlight mixed with atmospheric extinction,"
+    },
+    {
+      "t": 370.15,
+      "text": "mixed with detector noise, mixed with sky background light — and the job of the observational astronomer,"
+    },
+    {
+      "t": 375.58,
+      "text": "which is exactly the subject we're studying here, is to peel apart each of those layers of noise,"
+    },
+    {
+      "t": 381.34,
+      "text": "using careful statistical techniques and corrections."
     },
     {
       "t": 383.25,
-      "text": "That's why, throughout all ten parts of this podcast, you'll keep hearing me say \"error,\" \"independently verify,\" \"correction\" — these aren't side topics, they ARE the essence of observational astronomy. Let me say it one more time, to really lock it into your head, because this is the philosophical foundation of the entire course: the universe is the only laboratory we have; you cannot intervene, only observe; you only see the past, never the present; you get one snapshot, not a long film; and the only thing you truly hold in your hands is light. Remember these four points, because we'll come back to them in every single part of this series. I want to pause a bit longer here, because there's a practical consequence of these four limitations that I think is really worth thinking through before we move on. Picture the day-to-day work of an observational astrophysicist:"
+      "text": "That's why, throughout all ten parts of this podcast,"
+    },
+    {
+      "t": 386.25,
+      "text": "you'll keep hearing me say \"error,\" \"independently verify,\" \"correction\" — these aren't side topics,"
+    },
+    {
+      "t": 390.92,
+      "text": "they ARE the essence of observational astronomy."
+    },
+    {
+      "t": 393.25,
+      "text": "Let me say it one more time, to really lock it into your head,"
+    },
+    {
+      "t": 397.92,
+      "text": "because this is the philosophical foundation of the entire course:"
+    },
+    {
+      "t": 401.25,
+      "text": "the universe is the only laboratory we have; you cannot intervene, only observe; you only see the past,"
+    },
+    {
+      "t": 407.25,
+      "text": "never the present; you get one snapshot,"
+    },
+    {
+      "t": 409.59,
+      "text": "not a long film; and the only thing you truly hold in your hands is light."
+    },
+    {
+      "t": 414.92,
+      "text": "Remember these four points, because we'll come back to them in every single part of this series."
+    },
+    {
+      "t": 420.59,
+      "text": "I want to pause a bit longer here,"
+    },
+    {
+      "t": 423.26,
+      "text": "because there's a practical consequence of these four limitations that I think is really worth thinking through before we move on."
+    },
+    {
+      "t": 430.26,
+      "text": "Picture the day-to-day work of an observational astrophysicist:"
     },
     {
       "t": 432.92,
-      "text": "they can never say \"let me repeat this experiment, changing just one variable this time, keeping everything else the same\" — the way a chemist in a lab routinely does. Instead, they have to do something much harder: observe HUNDREDS, THOUSANDS of different stars, each one at a different stage of its evolution, and then use statistics to STITCH TOGETHER a picture of the entire evolutionary process — much like how you don't have a single video of one person from birth to old age, but you do have millions of snapshots of millions of different people, at every age, and from that you can STITCH TOGETHER the average \"life path\" of a human being. This is the core methodology of the entire field of stellar physics — and it flows directly from the very four limitations we just discussed: observation only, past only, snapshot only, light only. And to make sure this has really sunk in, let me ask you again, as a quick review question:"
+      "text": "they can never say \"let me repeat this experiment, changing just one variable this time,"
+    },
+    {
+      "t": 437.72,
+      "text": "keeping everything else the same\" — the way a chemist in a lab routinely does."
+    },
+    {
+      "t": 442.51,
+      "text": "Instead, they have to do something much harder:"
+    },
+    {
+      "t": 445.07,
+      "text": "observe HUNDREDS, THOUSANDS of different stars, each one at a different stage of its evolution,"
+    },
+    {
+      "t": 449.86,
+      "text": "and then use statistics to STITCH TOGETHER a picture of the entire evolutionary process — much like how you don't have a single video of one person from birth to old age,"
+    },
+    {
+      "t": 460.09,
+      "text": "but you do have millions of snapshots of millions of different people, at every age,"
+    },
+    {
+      "t": 464.89,
+      "text": "and from that you can STITCH TOGETHER the average \"life path\" of a human being."
+    },
+    {
+      "t": 469.68,
+      "text": "This is the core methodology of the entire field of stellar physics — and it flows directly from the very four limitations we just discussed:"
+    },
+    {
+      "t": 477.67,
+      "text": "observation only, past only, snapshot only, light only."
+    },
+    {
+      "t": 480.23,
+      "text": "And to make sure this has really sunk in, let me ask you again,"
+    },
+    {
+      "t": 484.71,
+      "text": "as a quick review question:"
     },
     {
       "t": 486.3,
-      "text": "if a friend asked you \"why can't astronomers run lab-style experiments on stars?\", how would you answer in one sentence? The shortest possible answer is exactly the line Dr. Phạm Tuấn Anh said in the very first slide: \"The universe itself is the laboratory. You can only observe, you cannot interact.\" Hold onto that sentence — it will be the guiding principle for how we approach every remaining topic across all ten parts of this podcast, from aperture photometry, to correcting CCD noise, to verifying a number with two independent tools — all of it, in the end, is just different ways of letting \"astrophysics\" push past the very fundamental limitation we just talked about. Section 2 — The Atmosphere as a Filter: Three Observing Platforms, and the Gamma-Ray Exception Alright, so now we have exactly one thing to work with: light. But there's a big obstacle sitting right in front of us before that light can even reach a telescope: Earth's atmosphere."
+      "text": "if a friend asked you \"why can't astronomers run lab-style experiments on stars?\","
+    },
+    {
+      "t": 490.73,
+      "text": "how would you answer in one sentence?"
+    },
+    {
+      "t": 493.11,
+      "text": "The shortest possible answer is exactly the line Dr."
+    },
+    {
+      "t": 496.17,
+      "text": "Phạm Tuấn Anh said in the very first slide:"
+    },
+    {
+      "t": 499.23,
+      "text": "\"The universe itself is the laboratory."
+    },
+    {
+      "t": 501.27,
+      "text": "You can only observe,"
+    },
+    {
+      "t": 502.63,
+      "text": "you cannot interact.\" Hold onto that sentence — it will be the guiding principle for how we approach every remaining topic across all ten parts of this podcast,"
+    },
+    {
+      "t": 512.16,
+      "text": "from aperture photometry, to correcting CCD noise,"
+    },
+    {
+      "t": 514.54,
+      "text": "to verifying a number with two independent tools — all of it, in the end,"
+    },
+    {
+      "t": 519.65,
+      "text": "is just different ways of letting \"astrophysics\" push past the very fundamental limitation we just talked about."
+    },
+    {
+      "t": 525.43,
+      "text": "Section 2 — The Atmosphere as a Filter:"
+    },
+    {
+      "t": 528.15,
+      "text": "Three Observing Platforms, and the Gamma-Ray Exception Alright, so now we have exactly one thing to work with:"
+    },
+    {
+      "t": 534.28,
+      "text": "light."
+    },
+    {
+      "t": 534.62,
+      "text": "But there's a big obstacle sitting right in front of us before that light can even reach a telescope:"
+    },
+    {
+      "t": 541.08,
+      "text": "Earth's atmosphere."
     },
     {
       "t": 541.76,
-      "text": "The lecturer calls the atmosphere a \"filter\" — and that's a very physically accurate image, because the atmosphere doesn't block all wavelengths equally; it's selective, letting some bands through while blocking others completely. To help you picture this more clearly, let me describe in detail two images the original slides use here, because they're really worth seeing — and since this is a pure audio podcast and you can't see them, I'll try to \"paint\" them in words as vividly as I can. The first is a full-globe image of Earth — a blue sphere with swirling white cloud bands, brownish-green patches of continents, and a very thin bright rim wrapping around the edge of that sphere, like a faint hazy membrane — while off in the corner of the frame, much smaller, is the Moon: gray, pitted, cratered, with no color at all, no clouds, and no faint glowing rim around it whatsoever. That contrast is exactly what the lecturer wants you to see:"
+      "text": "The lecturer calls the atmosphere a \"filter\" — and that's a very physically accurate image,"
+    },
+    {
+      "t": 546.54,
+      "text": "because the atmosphere doesn't block all wavelengths equally; it's selective, letting some bands through while blocking others completely."
+    },
+    {
+      "t": 552.27,
+      "text": "To help you picture this more clearly,"
+    },
+    {
+      "t": 554.49,
+      "text": "let me describe in detail two images the original slides use here,"
+    },
+    {
+      "t": 558.31,
+      "text": "because they're really worth seeing — and since this is a pure audio podcast and you can't see them,"
+    },
+    {
+      "t": 564.36,
+      "text": "I'll try to \"paint\" them in words as vividly as I can."
+    },
+    {
+      "t": 568.18,
+      "text": "The first is a full-globe image of Earth — a blue sphere with swirling white cloud bands,"
+    },
+    {
+      "t": 573.59,
+      "text": "brownish-green patches of continents, and a very thin bright rim wrapping around the edge of that sphere,"
+    },
+    {
+      "t": 579.01,
+      "text": "like a faint hazy membrane — while off in the corner of the frame, much smaller,"
+    },
+    {
+      "t": 584.1,
+      "text": "is the Moon:"
+    },
+    {
+      "t": 585.05,
+      "text": "gray, pitted, cratered, with no color at all, no clouds, and no faint glowing rim around it whatsoever."
+    },
+    {
+      "t": 590.78,
+      "text": "That contrast is exactly what the lecturer wants you to see:"
     },
     {
       "t": 594.29,
-      "text": "Earth is wrapped in a thick layer of gas — that very faint rim — while the Moon right next to it is completely bare: no atmosphere, no glowing edge, nothing. The second image is even more striking: taken from the International Space Station, at night, looking sideways across Earth's limb. At the very bottom of the frame is the darkness of the planet's surface, with scattered yellow pinpricks of city lights; right above the curved horizon line is a thin, faint band of orange and green, glowing softly like a long streak of colored chalk drawn across the frame — that's airglow, the atmosphere faintly glowing on its own at night; and above that faint band, there's nothing left at all — just absolute, deep black, which is outer space itself. Both images tell you the same thing:"
+      "text": "Earth is wrapped in a thick layer of gas — that very faint rim — while the Moon right next to it is completely bare:"
+    },
+    {
+      "t": 602.28,
+      "text": "no atmosphere, no glowing edge, nothing."
+    },
+    {
+      "t": 604.19,
+      "text": "The second image is even more striking:"
+    },
+    {
+      "t": 606.43,
+      "text": "taken from the International Space Station, at night, looking sideways across Earth's limb."
+    },
+    {
+      "t": 610.58,
+      "text": "At the very bottom of the frame is the darkness of the planet's surface,"
+    },
+    {
+      "t": 615.06,
+      "text": "with scattered yellow pinpricks of city lights; right above the curved horizon line is a thin,"
+    },
+    {
+      "t": 620.17,
+      "text": "faint band of orange and green,"
+    },
+    {
+      "t": 622.09,
+      "text": "glowing softly like a long streak of colored chalk drawn across the frame — that's airglow,"
+    },
+    {
+      "t": 627.2,
+      "text": "the atmosphere faintly glowing on its own at night; and above that faint band,"
+    },
+    {
+      "t": 631.68,
+      "text": "there's nothing left at all — just absolute, deep black, which is outer space itself."
+    },
+    {
+      "t": 636.47,
+      "text": "Both images tell you the same thing:"
     },
     {
       "t": 638.71,
-      "text": "the atmosphere is an extremely thin shell — usually only about a hundred kilometers thick from the ground — so thin that in the ISS photo it's just a skinny ribbon of color hugging the horizon — and yet the entire story of what we can and cannot see is contained within that thin shell. Now let's get into the details. The atmosphere opens up two major \"windows\" for ground-based observation — the optical band, and the radio band. Every other wavelength range is heavily attenuated. And just as important, there are three platforms for placing observing equipment: the ground, balloons or aircraft, and space. These three platforms will keep coming up again and again as we go through each wavelength band, so remember them well: ground, balloon-aircraft, space. Let's go band by band, starting with radio."
+      "text": "the atmosphere is an extremely thin shell — usually only about a hundred kilometers thick from the ground — so thin that in the ISS photo it's just a skinny ribbon of color hugging the horizon — and yet the entire story of what we can and cannot see is contained within that thin shell."
+    },
+    {
+      "t": 657.29,
+      "text": "Now let's get into the details."
+    },
+    {
+      "t": 659.31,
+      "text": "The atmosphere opens up two major \"windows\" for ground-based observation — the optical band, and the radio band."
+    },
+    {
+      "t": 665.39,
+      "text": "Every other wavelength range is heavily attenuated."
+    },
+    {
+      "t": 667.76,
+      "text": "And just as important, there are three platforms for placing observing equipment:"
+    },
+    {
+      "t": 671.81,
+      "text": "the ground, balloons or aircraft, and space."
+    },
+    {
+      "t": 674.18,
+      "text": "These three platforms will keep coming up again and again as we go through each wavelength band,"
+    },
+    {
+      "t": 679.92,
+      "text": "so remember them well:"
+    },
+    {
+      "t": 681.27,
+      "text": "ground, balloon-aircraft, space."
+    },
+    {
+      "t": 682.28,
+      "text": "Let's go band by band, starting with radio."
     },
     {
       "t": 684.99,
-      "text": "The atmosphere is transparent to radio waves across a fairly wide range, from about five megahertz up to three hundred gigahertz — the lower limit is because the ionosphere reflects waves above fifty kilometers, and the upper limit is because water vapor and CO2 absorb them. One interesting point: daylight is absolutely not a problem for radio observations — you can observe in radio day or night. But — and here's a classic trap I really want you to remember — the real problem with radio isn't weather, it's human-made interference. The original slides give a wonderfully vivid example: a single cell phone sitting on the Moon would be an EXTREMELY strong radio source, strong enough to seriously jam radio telescopes back on Earth! That's exactly why there are so-called \"radio quiet zones,\" like the National Radio Quiet Zone around the Green Bank Observatory — radio-emitting devices are flatly banned in that area, to protect the telescope."
+      "text": "The atmosphere is transparent to radio waves across a fairly wide range,"
+    },
+    {
+      "t": 689.15,
+      "text": "from about five megahertz up to three hundred gigahertz — the lower limit is because the ionosphere reflects waves above fifty kilometers,"
+    },
+    {
+      "t": 696.79,
+      "text": "and the upper limit is because water vapor and CO2 absorb them."
+    },
+    {
+      "t": 700.96,
+      "text": "One interesting point:"
+    },
+    {
+      "t": 702.0,
+      "text": "daylight is absolutely not a problem for radio observations — you can observe in radio day or night."
+    },
+    {
+      "t": 708.26,
+      "text": "But — and here's a classic trap I really want you to remember — the real problem with radio isn't weather,"
+    },
+    {
+      "t": 715.55,
+      "text": "it's human-made interference."
+    },
+    {
+      "t": 716.59,
+      "text": "The original slides give a wonderfully vivid example:"
+    },
+    {
+      "t": 719.37,
+      "text": "a single cell phone sitting on the Moon would be an EXTREMELY strong radio source,"
+    },
+    {
+      "t": 724.58,
+      "text": "strong enough to seriously jam radio telescopes back on Earth!"
+    },
+    {
+      "t": 728.05,
+      "text": "That's exactly why there are so-called \"radio quiet zones,\" like the National Radio Quiet Zone around the Green Bank Observatory — radio-emitting devices are flatly banned in that area,"
+    },
+    {
+      "t": 738.13,
+      "text": "to protect the telescope."
     },
     {
       "t": 739.52,
-      "text": "So if anyone ever asks you \"is radio immune to interference, since it isn't blocked by clouds?\" — the answer is NO, radio still suffers from interference, just a different source: artificial interference, not natural interference. Some specific radio-window facilities you should know by name — and try to picture each one: the Arecibo telescope in Puerto Rico, which looks like a giant silver bowl lining an entire valley in the rainforest, with a small instrument platform suspended above it on long cables, like a spider's web stretched across the mouth of a sinkhole — it's a giant fixed spherical dish, built right into a natural karst limestone sinkhole."
+      "text": "So if anyone ever asks you \"is radio immune to interference,"
+    },
+    {
+      "t": 743.47,
+      "text": "since it isn't blocked by clouds?\" — the answer is NO, radio still suffers from interference,"
+    },
+    {
+      "t": 749.23,
+      "text": "just a different source:"
+    },
+    {
+      "t": 750.67,
+      "text": "artificial interference, not natural interference."
+    },
+    {
+      "t": 752.47,
+      "text": "Some specific radio-window facilities you should know by name — and try to picture each one:"
+    },
+    {
+      "t": 758.23,
+      "text": "the Arecibo telescope in Puerto Rico,"
+    },
+    {
+      "t": 760.39,
+      "text": "which looks like a giant silver bowl lining an entire valley in the rainforest,"
+    },
+    {
+      "t": 765.42,
+      "text": "with a small instrument platform suspended above it on long cables,"
+    },
+    {
+      "t": 769.38,
+      "text": "like a spider's web stretched across the mouth of a sinkhole — it's a giant fixed spherical dish,"
+    },
+    {
+      "t": 775.86,
+      "text": "built right into a natural karst limestone sinkhole."
     },
     {
       "t": 778.74,
-      "text": "Then there's China's FAST, with a five-hundred-meter aperture — picture it many times larger than the biggest stadium you've ever seen, also a giant bowl, but this time tiled together from thousands of small triangular reflecting panels, currently the largest single-dish radio telescope in the world, also built in a natural depression similar to Arecibo's but much larger. Then the VLBA — a network of ten identical twenty-five-meter dishes, scattered across the US from Hawaii to the Virgin Islands, all working together as a single interferometer. And finally ALMA, currently considered the best interferometric array in the millimeter and submillimeter range. Next, infrared. Most of the infrared band is absorbed by water vapor or CO2, and notably, the atmosphere itself also EMITS infrared radiation, peaking around ten micrometers — so only a few narrow bands, mostly in the near-infrared, can be observed from the ground at all."
+      "text": "Then there's China's FAST,"
+    },
+    {
+      "t": 780.24,
+      "text": "with a five-hundred-meter aperture — picture it many times larger than the biggest stadium you've ever seen,"
+    },
+    {
+      "t": 786.64,
+      "text": "also a giant bowl, but this time tiled together from thousands of small triangular reflecting panels,"
+    },
+    {
+      "t": 792.66,
+      "text": "currently the largest single-dish radio telescope in the world,"
+    },
+    {
+      "t": 796.04,
+      "text": "also built in a natural depression similar to Arecibo's but much larger."
+    },
+    {
+      "t": 800.56,
+      "text": "Then the VLBA — a network of ten identical twenty-five-meter dishes,"
+    },
+    {
+      "t": 804.7,
+      "text": "scattered across the US from Hawaii to the Virgin Islands, all working together as a single interferometer."
+    },
+    {
+      "t": 811.09,
+      "text": "And finally ALMA, currently considered the best interferometric array in the millimeter and submillimeter range."
+    },
+    {
+      "t": 816.74,
+      "text": "Next, infrared."
+    },
+    {
+      "t": 817.49,
+      "text": "Most of the infrared band is absorbed by water vapor or CO2, and notably,"
+    },
+    {
+      "t": 822.76,
+      "text": "the atmosphere itself also EMITS infrared radiation, peaking around ten micrometers — so only a few narrow bands,"
+    },
+    {
+      "t": 829.53,
+      "text": "mostly in the near-infrared, can be observed from the ground at all."
     },
     {
       "t": 834.05,
-      "text": "This is exactly where the second platform — balloons, aircraft — really shows its value: SOFIA, operating since 2010, is a two-point-seven-meter infrared telescope mounted on a Boeing 747, flying above most — not all — of the atmosphere's water vapor, allowing observations from 0.3 up to 1,600 micrometers without the cost of a satellite. And in space, we have Spitzer, operating since 2003, with a mirror of only 0.85 meters but still outperforming every ground-based telescope at wavelengths the atmosphere blocks; WISE, which surveyed the whole sky; Herschel, with a 3.5-meter mirror; and of course JWST — the James Webb Space Telescope, operating since 2022, with a 6.5-meter mirror made of gold-coated hexagonal segments — the very telescope we'll use to analyze the galaxy GNz11 in Part 10, the final part of this series."
+      "text": "This is exactly where the second platform — balloons, aircraft — really shows its value:"
+    },
+    {
+      "t": 840.62,
+      "text": "SOFIA, operating since 2010, is a two-point-seven-meter infrared telescope mounted on a Boeing 747,"
+    },
+    {
+      "t": 846.75,
+      "text": "flying above most — not all — of the atmosphere's water vapor,"
+    },
+    {
+      "t": 852.01,
+      "text": "allowing observations from 0.3 up to 1,600 micrometers without the cost of a satellite."
+    },
+    {
+      "t": 858.14,
+      "text": "And in space, we have Spitzer, operating since 2003,"
+    },
+    {
+      "t": 862.08,
+      "text": "with a mirror of only 0.85 meters but still outperforming every ground-based telescope at wavelengths the atmosphere blocks; WISE,"
+    },
+    {
+      "t": 870.41,
+      "text": "which surveyed the whole sky; Herschel,"
+    },
+    {
+      "t": 873.03,
+      "text": "with a 3.5-meter mirror; and of course JWST — the James Webb Space Telescope, operating since 2022,"
+    },
+    {
+      "t": 880.48,
+      "text": "with a 6.5-meter mirror made of gold-coated hexagonal segments — the very telescope we'll use to analyze the galaxy GNz11 in Part 10,"
+    },
+    {
+      "t": 890.56,
+      "text": "the final part of this series."
     },
     {
       "t": 893.19,
-      "text": "Then comes the optical band — a band I want you to pay special attention to, because it's not just an ordinary atmospheric \"window.\" Light from the near-ultraviolet to the near-infrared, roughly 300 to 1,100 nanometers, passes through the atmosphere — and this is NOT a coincidence: it's precisely the wavelength range that the HUMAN EYE can see! Ask yourself: why did evolution \"choose\" exactly this wavelength range for our vision? The answer is simple: because it's the only band with enough sunlight making it through the atmosphere to Earth's surface — evolution didn't pick \"at random,\" it picked exactly the atmospheric window that was already open for us. Now we get to the part where, if we're not careful, the atmosphere shuts completely: ultraviolet, X-rays, and most of the gamma-ray band. Ultraviolet is almost entirely absorbed by the ozone layer at twenty to thirty kilometers altitude, so UV observation MUST be done from space — satellites like Hubble, FUSE, GALEX."
+      "text": "Then comes the optical band — a band I want you to pay special attention to,"
+    },
+    {
+      "t": 898.98,
+      "text": "because it's not just an ordinary atmospheric \"window.\" Light from the near-ultraviolet to the near-infrared,"
+    },
+    {
+      "t": 904.41,
+      "text": "roughly 300 to 1,100 nanometers, passes through the atmosphere — and this is NOT a coincidence:"
+    },
+    {
+      "t": 910.21,
+      "text": "it's precisely the wavelength range that the HUMAN EYE can see!"
+    },
+    {
+      "t": 914.19,
+      "text": "Ask yourself:"
+    },
+    {
+      "t": 914.92,
+      "text": "why did evolution \"choose\" exactly this wavelength range for our vision?"
+    },
+    {
+      "t": 918.9,
+      "text": "The answer is simple:"
+    },
+    {
+      "t": 920.35,
+      "text": "because it's the only band with enough sunlight making it through the atmosphere to Earth's surface — evolution didn't pick \"at random,\" it picked exactly the atmospheric window that was already open for us."
+    },
+    {
+      "t": 932.67,
+      "text": "Now we get to the part where, if we're not careful, the atmosphere shuts completely:"
+    },
+    {
+      "t": 938.1,
+      "text": "ultraviolet, X-rays, and most of the gamma-ray band."
+    },
+    {
+      "t": 941.0,
+      "text": "Ultraviolet is almost entirely absorbed by the ozone layer at twenty to thirty kilometers altitude,"
+    },
+    {
+      "t": 946.43,
+      "text": "so UV observation MUST be done from space — satellites like Hubble, FUSE, GALEX."
     },
     {
       "t": 951.5,
-      "text": "And here's the point I want you to remember: UV is the FIRST wavelength band in this entire lecture with no ground option, and no balloon or aircraft option either — because the ozone layer sits at an altitude well below SOFIA's flight ceiling. Space is the ONLY option. X-rays are even more absolute — the atmosphere absorbs X-rays atom by atom in the air, thick enough that almost no X-ray photon ever reaches the ground. And here's a lovely bit of history I want to tell you: the first-ever cosmic X-ray source to be discovered, the neutron-star binary named Scorpius X-1, was found in 1962 — using a sounding rocket flight, NOT a satellite, because the satellite era hadn't even started yet! Its discoverer, Riccardo Giacconi, later won the Nobel Prize in 2002, partly for this discovery and for developing X-ray observing instruments."
+      "text": "And here's the point I want you to remember:"
+    },
+    {
+      "t": 954.66,
+      "text": "UV is the FIRST wavelength band in this entire lecture with no ground option,"
+    },
+    {
+      "t": 959.57,
+      "text": "and no balloon or aircraft option either — because the ozone layer sits at an altitude well below SOFIA's flight ceiling."
+    },
+    {
+      "t": 966.94,
+      "text": "Space is the ONLY option."
+    },
+    {
+      "t": 968.7,
+      "text": "X-rays are even more absolute — the atmosphere absorbs X-rays atom by atom in the air,"
+    },
+    {
+      "t": 974.32,
+      "text": "thick enough that almost no X-ray photon ever reaches the ground."
+    },
+    {
+      "t": 978.18,
+      "text": "And here's a lovely bit of history I want to tell you:"
+    },
+    {
+      "t": 982.39,
+      "text": "the first-ever cosmic X-ray source to be discovered, the neutron-star binary named Scorpius X-1,"
+    },
+    {
+      "t": 987.3,
+      "text": "was found in 1962 — using a sounding rocket flight, NOT a satellite,"
+    },
+    {
+      "t": 991.87,
+      "text": "because the satellite era hadn't even started yet!"
+    },
+    {
+      "t": 994.67,
+      "text": "Its discoverer, Riccardo Giacconi, later won the Nobel Prize in 2002,"
+    },
+    {
+      "t": 998.54,
+      "text": "partly for this discovery and for developing X-ray observing instruments."
     },
     {
       "t": 1002.05,
-      "text": "Remember that date, 1962 — it shows you that X-ray astronomy existed before dedicated satellites, thanks to those brief few-minute rocket flights above the atmosphere. And now, the part I call the biggest \"trick question\" of this whole section: gamma rays. The general rule we've just built up is \"the higher the energy, the more you need to go to space\" — true for UV, true for X-rays. But with gamma rays, there's a fascinating EXCEPTION. LOW-energy gamma rays, below about fifty GeV, still follow the rule — absorbed by the atmosphere, must be observed from space, using satellites like Fermi-LAT. But VERY-high-energy gamma rays, from fifty GeV up to a hundred TeV, CAN be observed from the ground! Why? Because here, the atmosphere stops being a \"blocker\" and instead becomes a useful tool:"
+      "text": "Remember that date, 1962 — it shows you that X-ray astronomy existed before dedicated satellites,"
+    },
+    {
+      "t": 1007.42,
+      "text": "thanks to those brief few-minute rocket flights above the atmosphere."
+    },
+    {
+      "t": 1011.0,
+      "text": "And now, the part I call the biggest \"trick question\" of this whole section:"
+    },
+    {
+      "t": 1016.02,
+      "text": "gamma rays."
+    },
+    {
+      "t": 1016.73,
+      "text": "The general rule we've just built up is \"the higher the energy,"
+    },
+    {
+      "t": 1021.03,
+      "text": "the more you need to go to space\" — true for UV, true for X-rays."
+    },
+    {
+      "t": 1026.4,
+      "text": "But with gamma rays, there's a fascinating EXCEPTION."
+    },
+    {
+      "t": 1029.27,
+      "text": "LOW-energy gamma rays, below about fifty GeV, still follow the rule — absorbed by the atmosphere,"
+    },
+    {
+      "t": 1035.0,
+      "text": "must be observed from space, using satellites like Fermi-LAT."
+    },
+    {
+      "t": 1038.23,
+      "text": "But VERY-high-energy gamma rays, from fifty GeV up to a hundred TeV, CAN be observed from the ground!"
+    },
+    {
+      "t": 1044.67,
+      "text": "Why?"
+    },
+    {
+      "t": 1045.03,
+      "text": "Because here, the atmosphere stops being a \"blocker\" and instead becomes a useful tool:"
     },
     {
       "t": 1050.05,
-      "text": "when an extremely high-energy gamma photon slams into the atmosphere at an altitude of ten to twenty kilometers, it triggers a \"shower\" of secondary particles — a cascade of charged particles moving extremely fast, and those particles, when they move faster than the speed of light IN that air medium (note: not faster than the speed of light in vacuum, but faster than the speed of light in air, which is completely allowed), emit a burst of radiation called Cherenkov radiation — and it's that Cherenkov light that ground-based telescopes like HESS, MAGIC, and VERITAS actually detect, not the original gamma ray itself. Let me say this again, very clearly, because this is exactly the kind of question that shows up on exams: across this entire lecture on atmospheric windows, there is ONLY ONE exception to the rule \"higher energy means you must go to space\" — and that's very-high-energy gamma rays, thanks to the secondary particle shower and Cherenkov radiation mechanism."
+      "text": "when an extremely high-energy gamma photon slams into the atmosphere at an altitude of ten to twenty kilometers,"
+    },
+    {
+      "t": 1056.32,
+      "text": "it triggers a \"shower\" of secondary particles — a cascade of charged particles moving extremely fast,"
+    },
+    {
+      "t": 1061.89,
+      "text": "and those particles, when they move faster than the speed of light IN that air medium (note:"
+    },
+    {
+      "t": 1067.81,
+      "text": "not faster than the speed of light in vacuum, but faster than the speed of light in air,"
+    },
+    {
+      "t": 1074.08,
+      "text": "which is completely allowed),"
+    },
+    {
+      "t": 1075.47,
+      "text": "emit a burst of radiation called Cherenkov radiation — and it's that Cherenkov light that ground-based telescopes like HESS,"
+    },
+    {
+      "t": 1082.09,
+      "text": "MAGIC, and VERITAS actually detect, not the original gamma ray itself."
+    },
+    {
+      "t": 1085.92,
+      "text": "Let me say this again, very clearly,"
+    },
+    {
+      "t": 1088.36,
+      "text": "because this is exactly the kind of question that shows up on exams:"
+    },
+    {
+      "t": 1092.89,
+      "text": "across this entire lecture on atmospheric windows,"
+    },
+    {
+      "t": 1095.33,
+      "text": "there is ONLY ONE exception to the rule \"higher energy means you must go to space\" — and that's very-high-energy gamma rays,"
+    },
+    {
+      "t": 1102.99,
+      "text": "thanks to the secondary particle shower and Cherenkov radiation mechanism."
     },
     {
       "t": 1106.47,
-      "text": "If an exam question asks you \"which high-energy band can still be observed from the ground,\" and the choices include X-rays, ultraviolet, low-energy gamma, and very-high-energy gamma — the answer is definitely very-high-energy gamma, not any of the others. And before we move to the next section, ask yourself one last quick review question: \"Why does the human eye see exactly the 300 to 1,100 nanometer range?\" And you already have the answer: it's not random at all — it matches exactly the optical atmospheric window that's already open for us — evolution simply \"took advantage\" of that very window. Now, picture the whole electromagnetic spectrum as a long ladder, each rung a different wavelength band, and we're climbing it step by step — at the lowest frequencies, radio waves: easily observed from the ground, the only issue being man-made interference, not the atmosphere — remember the \"cell phone on the Moon\" example. Step up a bit, microwave and submillimeter:"
+      "text": "If an exam question asks you \"which high-energy band can still be observed from the ground,\" and the choices include X-rays,"
+    },
+    {
+      "t": 1114.12,
+      "text": "ultraviolet, low-energy gamma, and very-high-energy gamma — the answer is definitely very-high-energy gamma, not any of the others."
+    },
+    {
+      "t": 1120.67,
+      "text": "And before we move to the next section, ask yourself one last quick review question:"
+    },
+    {
+      "t": 1126.14,
+      "text": "\"Why does the human eye see exactly the 300 to 1,100 nanometer range?\" And you already have the answer:"
+    },
+    {
+      "t": 1133.05,
+      "text": "it's not random at all — it matches exactly the optical atmospheric window that's already open for us — evolution simply \"took advantage\" of that very window."
+    },
+    {
+      "t": 1142.88,
+      "text": "Now, picture the whole electromagnetic spectrum as a long ladder, each rung a different wavelength band,"
+    },
+    {
+      "t": 1148.71,
+      "text": "and we're climbing it step by step — at the lowest frequencies, radio waves:"
+    },
+    {
+      "t": 1153.81,
+      "text": "easily observed from the ground, the only issue being man-made interference,"
+    },
+    {
+      "t": 1157.81,
+      "text": "not the atmosphere — remember the \"cell phone on the Moon\" example."
+    },
+    {
+      "t": 1162.18,
+      "text": "Step up a bit, microwave and submillimeter:"
     },
     {
       "t": 1164.73,
-      "text": "still observable from the ground, but you need a high, dry site, like ALMA in the Atacama Desert. Step up to infrared: the ground only has a few narrow near-IR bands left, so you need to start using aircraft like SOFIA, or go straight to satellites like Spitzer, JWST. Then optical: this is the peak of the \"ground window,\" matching exactly the band the human eye can see. From here upward — UV, X-ray — the atmosphere SHUTS the window completely, not a single centimeter left for ground or aircraft, space is the only choice left. And finally, at the very top of the energy ladder, gamma rays, there's a surprising \"flip\": low-energy gamma still has to go to space, but VERY-high-energy gamma can be observed from the ground again, thanks to Cherenkov radiation. If you can picture that whole ladder, rung by rung, with the same three platforms — ground, balloon-aircraft, space — repeating over and over and flipping just once at the very top rung, then you've got Section 2 locked in."
+      "text": "still observable from the ground, but you need a high, dry site, like ALMA in the Atacama Desert."
+    },
+    {
+      "t": 1170.96,
+      "text": "Step up to infrared:"
+    },
+    {
+      "t": 1172.34,
+      "text": "the ground only has a few narrow near-IR bands left,"
+    },
+    {
+      "t": 1175.8,
+      "text": "so you need to start using aircraft like SOFIA, or go straight to satellites like Spitzer, JWST."
+    },
+    {
+      "t": 1181.69,
+      "text": "Then optical:"
+    },
+    {
+      "t": 1182.38,
+      "text": "this is the peak of the \"ground window,\" matching exactly the band the human eye can see."
+    },
+    {
+      "t": 1188.26,
+      "text": "From here upward — UV, X-ray — the atmosphere SHUTS the window completely,"
+    },
+    {
+      "t": 1192.76,
+      "text": "not a single centimeter left for ground or aircraft, space is the only choice left."
+    },
+    {
+      "t": 1197.95,
+      "text": "And finally, at the very top of the energy ladder, gamma rays, there's a surprising \"flip\":"
+    },
+    {
+      "t": 1203.49,
+      "text": "low-energy gamma still has to go to space, but VERY-high-energy gamma can be observed from the ground again,"
+    },
+    {
+      "t": 1209.72,
+      "text": "thanks to Cherenkov radiation."
+    },
+    {
+      "t": 1211.1,
+      "text": "If you can picture that whole ladder, rung by rung, with the same three platforms — ground, balloon-aircraft,"
+    },
+    {
+      "t": 1217.33,
+      "text": "space — repeating over and over and flipping just once at the very top rung,"
+    },
+    {
+      "t": 1222.52,
+      "text": "then you've got Section 2 locked in."
     },
     {
       "t": 1224.94,
-      "text": "Section 3 — How Big Can a Telescope Get: A Brief History, and Segmented Mirrors Now that light has made it through the atmosphere, the next question is: how do we actually collect it? The answer, of course, is the telescope. And in this section, I want to tell you a story — the story of how telescopes grew bigger and bigger over history, and why there's a technical \"ceiling\" that humanity had to find a very clever way around. First, let's remember the most basic formula: a telescope has two functions. The first is \"seeing more detail\" — angular resolution, which we'll come back to in detail in Section 4. The second is \"seeing fainter objects\" — the light-gathering power of a telescope scales with the square of its diameter, D squared. This is an EXTREMELY simple formula mathematically, but its consequences are enormous."
+      "text": "Section 3 — How Big Can a Telescope Get:"
+    },
+    {
+      "t": 1227.99,
+      "text": "A Brief History, and Segmented Mirrors Now that light has made it through the atmosphere,"
+    },
+    {
+      "t": 1233.06,
+      "text": "the next question is:"
+    },
+    {
+      "t": 1234.42,
+      "text": "how do we actually collect it?"
+    },
+    {
+      "t": 1236.45,
+      "text": "The answer, of course, is the telescope."
+    },
+    {
+      "t": 1238.82,
+      "text": "And in this section,"
+    },
+    {
+      "t": 1240.17,
+      "text": "I want to tell you a story — the story of how telescopes grew bigger and bigger over history,"
+    },
+    {
+      "t": 1246.6,
+      "text": "and why there's a technical \"ceiling\" that humanity had to find a very clever way around."
+    },
+    {
+      "t": 1252.01,
+      "text": "First, let's remember the most basic formula:"
+    },
+    {
+      "t": 1254.38,
+      "text": "a telescope has two functions."
+    },
+    {
+      "t": 1256.07,
+      "text": "The first is \"seeing more detail\" — angular resolution,"
+    },
+    {
+      "t": 1259.12,
+      "text": "which we'll come back to in detail in Section 4."
+    },
+    {
+      "t": 1262.5,
+      "text": "The second is \"seeing fainter objects\" — the light-gathering power of a telescope scales with the square of its diameter,"
+    },
+    {
+      "t": 1269.27,
+      "text": "D squared."
+    },
+    {
+      "t": 1269.95,
+      "text": "This is an EXTREMELY simple formula mathematically, but its consequences are enormous."
     },
     {
       "t": 1274.01,
-      "text": "The original slides illustrate this with a rather fun example — \"spotting a distant cigarette light\" — ranking the distance at which you could detect that faint light with different instruments: the naked human eye at night, with a pupil of about seven millimeters, can spot it at roughly four kilometers; a fifty-centimeter telescope, about twenty thousand kilometers; the BOAO telescope at 1.8 meters, about two hundred sixty-five thousand kilometers; the ten-meter Keck telescope, two million kilometers; and the future twenty-five-meter GMT telescope, up to fifty-one million kilometers — about a tenth of an astronomical unit! I do have to note, exactly as the original slides point out: this \"cigarette\" example is purely ILLUSTRATIVE, not a strict derivation following the D-squared law — if you try to back-calculate those distances using pure D-squared scaling alone, the ratios won't match perfectly."
+      "text": "The original slides illustrate this with a rather fun example — \"spotting a distant cigarette light\" — ranking the distance at which you could detect that faint light with different instruments:"
+    },
+    {
+      "t": 1285.98,
+      "text": "the naked human eye at night, with a pupil of about seven millimeters,"
+    },
+    {
+      "t": 1290.99,
+      "text": "can spot it at roughly four kilometers; a fifty-centimeter telescope,"
+    },
+    {
+      "t": 1294.85,
+      "text": "about twenty thousand kilometers; the BOAO telescope at 1.8 meters,"
+    },
+    {
+      "t": 1298.71,
+      "text": "about two hundred sixty-five thousand kilometers; the ten-meter Keck telescope,"
+    },
+    {
+      "t": 1302.57,
+      "text": "two million kilometers; and the future twenty-five-meter GMT telescope,"
+    },
+    {
+      "t": 1306.05,
+      "text": "up to fifty-one million kilometers — about a tenth of an astronomical unit!"
+    },
+    {
+      "t": 1311.07,
+      "text": "I do have to note, exactly as the original slides point out:"
+    },
+    {
+      "t": 1315.7,
+      "text": "this \"cigarette\" example is purely ILLUSTRATIVE,"
+    },
+    {
+      "t": 1318.02,
+      "text": "not a strict derivation following the D-squared law — if you try to back-calculate those distances using pure D-squared scaling alone,"
+    },
+    {
+      "t": 1326.12,
+      "text": "the ratios won't match perfectly."
     },
     {
       "t": 1328.05,
-      "text": "But the core idea — \"the bigger the telescope, the more light it gathers, following a square-of-diameter law, and this matters most for spectroscopy, because spectroscopy splits light into many wavelength bins and each bin needs enough photons\" — that part is completely correct, and it will stay with us through the rest of this series. Let me give you a real, hand-calculated number to really drill this D-squared law into your head. This is Exercise 4, verbatim, from the original Part 1 material: the Keck telescope has a diameter of ten meters, the BOAO telescope has a diameter of 1.8 meters. Question: how many times more light does Keck collect than BOAO, over the same exposure time? Let's go step by step. Step one, set up the light-gathering power ratio as (D of Keck divided by D of BOAO), all squared — that is, (ten divided by 1.8) squared. Step two, compute the inner ratio first: ten divided by 1.8 equals 5.556. Step three, square that number: 5.556 squared equals 30.9."
+      "text": "But the core idea — \"the bigger the telescope, the more light it gathers, following a square-of-diameter law,"
+    },
+    {
+      "t": 1334.95,
+      "text": "and this matters most for spectroscopy,"
+    },
+    {
+      "t": 1337.25,
+      "text": "because spectroscopy splits light into many wavelength bins and each bin needs enough photons\" — that part is completely correct,"
+    },
+    {
+      "t": 1344.91,
+      "text": "and it will stay with us through the rest of this series."
+    },
+    {
+      "t": 1349.51,
+      "text": "Let me give you a real, hand-calculated number to really drill this D-squared law into your head."
+    },
+    {
+      "t": 1356.02,
+      "text": "This is Exercise 4, verbatim, from the original Part 1 material:"
+    },
+    {
+      "t": 1360.24,
+      "text": "the Keck telescope has a diameter of ten meters, the BOAO telescope has a diameter of 1.8 meters."
+    },
+    {
+      "t": 1367.13,
+      "text": "Question:"
+    },
+    {
+      "t": 1367.52,
+      "text": "how many times more light does Keck collect than BOAO, over the same exposure time?"
+    },
+    {
+      "t": 1373.26,
+      "text": "Let's go step by step."
+    },
+    {
+      "t": 1375.18,
+      "text": "Step one, set up the light-gathering power ratio as (D of Keck divided by D of BOAO),"
+    },
+    {
+      "t": 1381.69,
+      "text": "all squared — that is, (ten divided by 1.8) squared."
+    },
+    {
+      "t": 1385.52,
+      "text": "Step two, compute the inner ratio first:"
+    },
+    {
+      "t": 1388.21,
+      "text": "ten divided by 1.8 equals 5.556."
+    },
+    {
+      "t": 1390.51,
+      "text": "Step three, square that number:"
+    },
+    {
+      "t": 1392.42,
+      "text": "5.556 squared equals 30.9."
     },
     {
       "t": 1393.95,
-      "text": "So, Keck collects about THIRTY-ONE TIMES more light than BOAO, on the same target, over the same exposure time! Thirty-one times — do you see how powerful that square law is? The diameter is only a little over five times bigger, yet the light-gathering power is already thirty-one times greater. Now the question becomes: so why don't we just keep building bigger and bigger telescopes forever? This is where the historical story begins. The very first telescope in history was built in the Netherlands, in 1608, by Hans Lipperhey. But the first person to use it for astronomy was Galileo Galilei, just ONE YEAR later, in 1609. And here's the thing that genuinely amazes me every time I tell this story:"
+      "text": "So, Keck collects about THIRTY-ONE TIMES more light than BOAO, on the same target,"
+    },
+    {
+      "t": 1398.93,
+      "text": "over the same exposure time!"
+    },
+    {
+      "t": 1400.71,
+      "text": "Thirty-one times — do you see how powerful that square law is?"
+    },
+    {
+      "t": 1404.98,
+      "text": "The diameter is only a little over five times bigger,"
+    },
+    {
+      "t": 1408.54,
+      "text": "yet the light-gathering power is already thirty-one times greater."
+    },
+    {
+      "t": 1411.74,
+      "text": "Now the question becomes:"
+    },
+    {
+      "t": 1413.16,
+      "text": "so why don't we just keep building bigger and bigger telescopes forever?"
+    },
+    {
+      "t": 1417.43,
+      "text": "This is where the historical story begins."
+    },
+    {
+      "t": 1419.92,
+      "text": "The very first telescope in history was built in the Netherlands, in 1608, by Hans Lipperhey."
+    },
+    {
+      "t": 1425.61,
+      "text": "But the first person to use it for astronomy was Galileo Galilei, just ONE YEAR later, in 1609."
+    },
+    {
+      "t": 1432.01,
+      "text": "And here's the thing that genuinely amazes me every time I tell this story:"
     },
     {
       "t": 1436.99,
-      "text": "in that single year, with a telescope whose aperture was only a few centimeters — far smaller even than the fifty-centimeter telescope in our cigarette example earlier — Galileo discovered the FOUR largest moons of Jupiter, craters on the Moon, the phases of Venus, and resolved the Milky Way into individual stars! Those four discoveries, to this very day, remain classic opening examples in almost every astronomy textbook. And all of that with a telescope just a few centimeters across, in the span of one year. This story shows you: a \"large aperture\" isn't always the deciding factor for great discoveries — sometimes, simply being the first person to point a telescope at the sky is enough to make history. But of course, as time went on, aperture became more and more important, and this is where a real technical ceiling appears: refracting telescopes, meaning telescopes that use a lens as the objective, cannot be built larger than about one meter — why?"
+      "text": "in that single year,"
+    },
+    {
+      "t": 1438.38,
+      "text": "with a telescope whose aperture was only a few centimeters — far smaller even than the fifty-centimeter telescope in our cigarette example earlier — Galileo discovered the FOUR largest moons of Jupiter,"
+    },
+    {
+      "t": 1449.51,
+      "text": "craters on the Moon, the phases of Venus, and resolved the Milky Way into individual stars!"
+    },
+    {
+      "t": 1455.07,
+      "text": "Those four discoveries, to this very day, remain classic opening examples in almost every astronomy textbook."
+    },
+    {
+      "t": 1460.63,
+      "text": "And all of that with a telescope just a few centimeters across, in the span of one year."
+    },
+    {
+      "t": 1466.89,
+      "text": "This story shows you:"
+    },
+    {
+      "t": 1468.28,
+      "text": "a \"large aperture\" isn't always the deciding factor for great discoveries — sometimes,"
+    },
+    {
+      "t": 1472.8,
+      "text": "simply being the first person to point a telescope at the sky is enough to make history."
+    },
+    {
+      "t": 1478.71,
+      "text": "But of course, as time went on, aperture became more and more important,"
+    },
+    {
+      "t": 1483.23,
+      "text": "and this is where a real technical ceiling appears:"
+    },
+    {
+      "t": 1486.36,
+      "text": "refracting telescopes, meaning telescopes that use a lens as the objective,"
+    },
+    {
+      "t": 1490.18,
+      "text": "cannot be built larger than about one meter — why?"
     },
     {
       "t": 1493.66,
-      "text": "Because a large glass lens will SAG under its own weight (it's only supported around the rim, with the middle left hanging unsupported), and flaws inside the glass also get rapidly worse as size increases. This one-meter limit is exactly why, starting with the 2.5-meter Hooker telescope at Mount Wilson, EVERY giant telescope built since has been a reflector — using mirrors, not lenses — because a mirror can be supported from behind across its entire area, so it doesn't sag the same way. But even a single solid-cast mirror has its own ceiling: around eight meters — beyond that size, casting, grinding, and maintaining the precise shape of a single solid mirror becomes extremely difficult and expensive. So how did Keck reach ten meters, and how do next-generation telescopes like GMT, TMT, ELT plan to reach twenty-five, thirty, even forty meters? There's a beautiful image that illustrates the answer:"
+      "text": "Because a large glass lens will SAG under its own weight (it's only supported around the rim,"
+    },
+    {
+      "t": 1499.86,
+      "text": "with the middle left hanging unsupported), and flaws inside the glass also get rapidly worse as size increases."
+    },
+    {
+      "t": 1506.43,
+      "text": "This one-meter limit is exactly why, starting with the 2.5-meter Hooker telescope at Mount Wilson,"
+    },
+    {
+      "t": 1511.9,
+      "text": "EVERY giant telescope built since has been a reflector — using mirrors,"
+    },
+    {
+      "t": 1516.28,
+      "text": "not lenses — because a mirror can be supported from behind across its entire area,"
+    },
+    {
+      "t": 1521.75,
+      "text": "so it doesn't sag the same way."
+    },
+    {
+      "t": 1524.3,
+      "text": "But even a single solid-cast mirror has its own ceiling:"
+    },
+    {
+      "t": 1527.95,
+      "text": "around eight meters — beyond that size, casting, grinding,"
+    },
+    {
+      "t": 1531.24,
+      "text": "and maintaining the precise shape of a single solid mirror becomes extremely difficult and expensive."
+    },
+    {
+      "t": 1536.71,
+      "text": "So how did Keck reach ten meters, and how do next-generation telescopes like GMT, TMT,"
+    },
+    {
+      "t": 1542.18,
+      "text": "ELT plan to reach twenty-five, thirty, even forty meters?"
+    },
+    {
+      "t": 1545.46,
+      "text": "There's a beautiful image that illustrates the answer:"
     },
     {
       "t": 1548.38,
-      "text": "imagine three mirrors drawn side by side, exactly to scale — the first, five meters, is the mirror of the famous Hale telescope at Palomar Observatory; the second, double that, ten meters, is the Keck mirror; and the third, double again, thirty meters, is the future mirror of TMT — placed side by side, each one twice the size of the one before, like three concentric circles expanding outward. And right below those three mirrors, the original slides draw another row showing that same growth but in SEGMENTED form: from just a few small hexagonal pieces, growing to hundreds of pieces to tile a thirty-meter aperture. That's the answer: instead of trying to cast one gigantic solid mirror, engineers TILE together many small hexagonal mirror segments."
+      "text": "imagine three mirrors drawn side by side, exactly to scale — the first, five meters,"
+    },
+    {
+      "t": 1553.8,
+      "text": "is the mirror of the famous Hale telescope at Palomar Observatory; the second, double that, ten meters,"
+    },
+    {
+      "t": 1559.95,
+      "text": "is the Keck mirror; and the third, double again, thirty meters,"
+    },
+    {
+      "t": 1563.93,
+      "text": "is the future mirror of TMT — placed side by side,"
+    },
+    {
+      "t": 1567.9,
+      "text": "each one twice the size of the one before, like three concentric circles expanding outward."
+    },
+    {
+      "t": 1573.33,
+      "text": "And right below those three mirrors,"
+    },
+    {
+      "t": 1575.5,
+      "text": "the original slides draw another row showing that same growth but in SEGMENTED form:"
+    },
+    {
+      "t": 1580.56,
+      "text": "from just a few small hexagonal pieces, growing to hundreds of pieces to tile a thirty-meter aperture."
+    },
+    {
+      "t": 1586.7,
+      "text": "That's the answer:"
+    },
+    {
+      "t": 1587.79,
+      "text": "instead of trying to cast one gigantic solid mirror, engineers TILE together many small hexagonal mirror segments."
     },
     {
       "t": 1593.94,
-      "text": "Picture it like tiling a huge floor with tiles — instead of pouring one massive single slab of concrete for the whole floor (which is both difficult and prone to cracking), you lay down small hexagonal tiles, fitted together like a honeycomb, and the overall result still forms one continuous surface, gently curved like a giant dish catching starlight. The Keck telescope, the clearest example, has a primary mirror made of exactly THIRTY-SIX hexagonal segments like this, controlled by a system called \"active optics\" — which continuously and slowly adjusts the overall shape so that all thirty-six pieces keep behaving as a single continuous mirror surface. I have to stop here and emphasize a point that's VERY easy to confuse, one the original slides specifically warn about: \"active optics\" — used to adjust the shape of a segmented mirror — is COMPLETELY different from \"adaptive optics\" — a different, much faster system used to correct atmospheric turbulence in real time."
+      "text": "Picture it like tiling a huge floor with tiles — instead of pouring one massive single slab of concrete for the whole floor (which is both difficult and prone to cracking),"
+    },
+    {
+      "t": 1605.07,
+      "text": "you lay down small hexagonal tiles, fitted together like a honeycomb,"
+    },
+    {
+      "t": 1609.01,
+      "text": "and the overall result still forms one continuous surface, gently curved like a giant dish catching starlight."
+    },
+    {
+      "t": 1615.12,
+      "text": "The Keck telescope, the clearest example, has a primary mirror made of exactly THIRTY-SIX hexagonal segments like this,"
+    },
+    {
+      "t": 1621.58,
+      "text": "controlled by a system called \"active optics\" — which continuously and slowly adjusts the overall shape so that all thirty-six pieces keep behaving as a single continuous mirror surface."
+    },
+    {
+      "t": 1631.99,
+      "text": "I have to stop here and emphasize a point that's VERY easy to confuse,"
+    },
+    {
+      "t": 1637.02,
+      "text": "one the original slides specifically warn about:"
+    },
+    {
+      "t": 1639.53,
+      "text": "\"active optics\" — used to adjust the shape of a segmented mirror — is COMPLETELY different from \"adaptive optics\" — a different,"
+    },
+    {
+      "t": 1647.43,
+      "text": "much faster system used to correct atmospheric turbulence in real time."
     },
     {
       "t": 1651.38,
-      "text": "The two names sound almost identical, \"active\" and \"adaptive,\" but their functions are totally different — one adjusts the mirror's shape (slow, happening over minutes to hours), the other corrects for the atmosphere (fast, happening hundreds of times per second — we'll study this in depth in Part 02). Don't mix these two concepts up on an exam! And here's a beautiful historical pattern I want you to remember: the diameter of the world's largest optical telescopes has, fairly steadily, DOUBLED roughly every thirty years. From five meters (the two-hundred-inch Hale telescope at Palomar), to ten meters (Keck), and now heading toward thirty, even forty meters (TMT, ELT). This isn't some arbitrary jump — it's the natural continuation of a trend that's held for decades. Finally, before we move on, a quick review question for you: where are giant telescopes like the VLT, Keck, and the Gran Telescopio Canarias located, and why?"
+      "text": "The two names sound almost identical,"
+    },
+    {
+      "t": 1653.67,
+      "text": "\"active\" and \"adaptive,\" but their functions are totally different — one adjusts the mirror's shape (slow,"
+    },
+    {
+      "t": 1659.77,
+      "text": "happening over minutes to hours), the other corrects for the atmosphere (fast,"
+    },
+    {
+      "t": 1664.35,
+      "text": "happening hundreds of times per second — we'll study this in depth in Part 02)."
+    },
+    {
+      "t": 1670.07,
+      "text": "Don't mix these two concepts up on an exam!"
+    },
+    {
+      "t": 1673.51,
+      "text": "And here's a beautiful historical pattern I want you to remember:"
+    },
+    {
+      "t": 1677.7,
+      "text": "the diameter of the world's largest optical telescopes has, fairly steadily, DOUBLED roughly every thirty years."
+    },
+    {
+      "t": 1683.8,
+      "text": "From five meters (the two-hundred-inch Hale telescope at Palomar), to ten meters (Keck), and now heading toward thirty,"
+    },
+    {
+      "t": 1690.67,
+      "text": "even forty meters (TMT, ELT)."
+    },
+    {
+      "t": 1692.58,
+      "text": "This isn't some arbitrary jump — it's the natural continuation of a trend that's held for decades."
+    },
+    {
+      "t": 1699.06,
+      "text": "Finally, before we move on, a quick review question for you:"
+    },
+    {
+      "t": 1703.26,
+      "text": "where are giant telescopes like the VLT, Keck, and the Gran Telescopio Canarias located, and why?"
     },
     {
       "t": 1709.36,
-      "text": "To answer, picture NASA's famous map called \"Earth at Night\" — a satellite composite image, with the entire background in black for oceans and uninhabited land, while every city, every populated coastline, lights up in brilliant orange-yellow streaks, as if someone scattered glitter across black fabric — Europe, the US East Coast, Japan glowing almost as one continuous patch. And if you look very closely at the darkest remaining patches on that map — a tiny speck in the middle of the Pacific, a dark streak in the Atacama Desert, a dark dot in the middle of the Atlantic — that's exactly where telescopes are placed: the VLT sits at Paranal (Chile), Keck sits atop the volcano Mauna Kea (Hawaii), the Gran Telescopio Canarias sits at La Palma. Why choose dark places?"
+      "text": "To answer, picture NASA's famous map called \"Earth at Night\" — a satellite composite image,"
+    },
+    {
+      "t": 1714.71,
+      "text": "with the entire background in black for oceans and uninhabited land, while every city, every populated coastline,"
+    },
+    {
+      "t": 1720.77,
+      "text": "lights up in brilliant orange-yellow streaks, as if someone scattered glitter across black fabric — Europe,"
+    },
+    {
+      "t": 1726.47,
+      "text": "the US East Coast, Japan glowing almost as one continuous patch."
+    },
+    {
+      "t": 1730.39,
+      "text": "And if you look very closely at the darkest remaining patches on that map — a tiny speck in the middle of the Pacific,"
+    },
+    {
+      "t": 1738.95,
+      "text": "a dark streak in the Atacama Desert,"
+    },
+    {
+      "t": 1741.44,
+      "text": "a dark dot in the middle of the Atlantic — that's exactly where telescopes are placed:"
+    },
+    {
+      "t": 1747.15,
+      "text": "the VLT sits at Paranal (Chile), Keck sits atop the volcano Mauna Kea (Hawaii),"
+    },
+    {
+      "t": 1752.14,
+      "text": "the Gran Telescopio Canarias sits at La Palma."
+    },
+    {
+      "t": 1754.99,
+      "text": "Why choose dark places?"
     },
     {
       "t": 1756.42,
-      "text": "Because light pollution brightens the sky background, making faint objects much harder to detect — a topic we'll come back to with real, specific, much more detailed numbers in Part 02 of this series, when we talk about sky brightness. I want to close this section by tying the whole logical thread back together, because there were quite a few smaller ideas packed in here: we started from the D-squared law for light-gathering power — the bigger the telescope, the more light it gathers, scaling exactly with the square of the diameter, and the thirty-one-times figure between Keck and BOAO is the numerical proof of that law. Then we saw, historically, that Galileo needed only a few centimeters of aperture to make four monumental discoveries, reminding us that aperture isn't EVERYTHING. Then we hit a real technical ceiling — about eight meters for a solid single-piece mirror — and saw how humanity got past that ceiling with a simple but clever idea:"
+      "text": "Because light pollution brightens the sky background,"
+    },
+    {
+      "t": 1758.75,
+      "text": "making faint objects much harder to detect — a topic we'll come back to with real, specific,"
+    },
+    {
+      "t": 1764.42,
+      "text": "much more detailed numbers in Part 02 of this series, when we talk about sky brightness."
+    },
+    {
+      "t": 1769.76,
+      "text": "I want to close this section by tying the whole logical thread back together,"
+    },
+    {
+      "t": 1774.43,
+      "text": "because there were quite a few smaller ideas packed in here:"
+    },
+    {
+      "t": 1778.1,
+      "text": "we started from the D-squared law for light-gathering power — the bigger the telescope,"
+    },
+    {
+      "t": 1782.77,
+      "text": "the more light it gathers, scaling exactly with the square of the diameter,"
+    },
+    {
+      "t": 1787.11,
+      "text": "and the thirty-one-times figure between Keck and BOAO is the numerical proof of that law."
+    },
+    {
+      "t": 1792.12,
+      "text": "Then we saw, historically, that Galileo needed only a few centimeters of aperture to make four monumental discoveries,"
+    },
+    {
+      "t": 1798.12,
+      "text": "reminding us that aperture isn't EVERYTHING."
+    },
+    {
+      "t": 1800.12,
+      "text": "Then we hit a real technical ceiling — about eight meters for a solid single-piece mirror — and saw how humanity got past that ceiling with a simple but clever idea:"
     },
     {
       "t": 1810.47,
-      "text": "tiling together many small hexagonal mirror segments, like Keck's thirty-six pieces. And finally, we learned that building a big telescope still isn't enough — you have to put it in the right place, in the darkest regions of the planet, or light pollution will swallow up every advantage of that aperture. These four pieces — light-gathering by D-squared, Galileo's history, segmented mirrors, and site selection — together form the complete picture for the question \"how big can a telescope get, and why.\" Section 4 — The Mother Formula: Alt-az ↔ HA-Dec Now we move to a part that, I'd bet, is the single most important part of this entire Part 01 — you could even say it's the single most important part of the whole ten-part series. That's the conversion formula between the horizontal coordinate system, called Alt-az (altitude — azimuth), and the equatorial coordinate system, called HA-Dec (hour angle — declination)."
+      "text": "tiling together many small hexagonal mirror segments, like Keck's thirty-six pieces."
+    },
+    {
+      "t": 1814.53,
+      "text": "And finally,"
+    },
+    {
+      "t": 1815.27,
+      "text": "we learned that building a big telescope still isn't enough — you have to put it in the right place,"
+    },
+    {
+      "t": 1822.66,
+      "text": "in the darkest regions of the planet, or light pollution will swallow up every advantage of that aperture."
+    },
+    {
+      "t": 1829.31,
+      "text": "These four pieces — light-gathering by D-squared, Galileo's history, segmented mirrors,"
+    },
+    {
+      "t": 1833.37,
+      "text": "and site selection — together form the complete picture for the question \"how big can a telescope get,"
+    },
+    {
+      "t": 1840.02,
+      "text": "and why.\" Section 4 — The Mother Formula:"
+    },
+    {
+      "t": 1842.98,
+      "text": "Alt-az ↔ HA-Dec Now we move to a part that, I'd bet,"
+    },
+    {
+      "t": 1847.41,
+      "text": "is the single most important part of this entire Part 01 — you could even say it's the single most important part of the whole ten-part series."
+    },
+    {
+      "t": 1857.39,
+      "text": "That's the conversion formula between the horizontal coordinate system, called Alt-az (altitude — azimuth),"
+    },
+    {
+      "t": 1862.56,
+      "text": "and the equatorial coordinate system, called HA-Dec (hour angle — declination)."
     },
     {
       "t": 1866.62,
-      "text": "I call this the \"mother formula,\" because nearly every \"classic\" problem in spherical astronomy — from finding the maximum altitude of a star as it crosses the meridian, to the condition for a star to never set, to computing airmass from coordinates — all of them are REDUCED cases of this very formula. Let me read the three core formulas to you slowly. The first formula defines the hour angle: H equals t minus alpha — meaning the hour angle H equals the local sidereal time t, minus the right ascension alpha of the object. The second formula computes the altitude a: sine of a equals sine of declination delta times sine of the observer's latitude phi, plus cosine of delta times cosine of phi times cosine of hour angle H. The third formula computes the azimuth A, and can be written two ways:"
+      "text": "I call this the \"mother formula,\" because nearly every \"classic\" problem in spherical astronomy — from finding the maximum altitude of a star as it crosses the meridian,"
+    },
+    {
+      "t": 1875.73,
+      "text": "to the condition for a star to never set,"
+    },
+    {
+      "t": 1878.66,
+      "text": "to computing airmass from coordinates — all of them are REDUCED cases of this very formula."
+    },
+    {
+      "t": 1883.87,
+      "text": "Let me read the three core formulas to you slowly."
+    },
+    {
+      "t": 1887.12,
+      "text": "The first formula defines the hour angle:"
+    },
+    {
+      "t": 1889.4,
+      "text": "H equals t minus alpha — meaning the hour angle H equals the local sidereal time t,"
+    },
+    {
+      "t": 1894.93,
+      "text": "minus the right ascension alpha of the object."
+    },
+    {
+      "t": 1897.53,
+      "text": "The second formula computes the altitude a:"
+    },
+    {
+      "t": 1899.81,
+      "text": "sine of a equals sine of declination delta times sine of the observer's latitude phi,"
+    },
+    {
+      "t": 1904.69,
+      "text": "plus cosine of delta times cosine of phi times cosine of hour angle H."
+    },
+    {
+      "t": 1909.25,
+      "text": "The third formula computes the azimuth A, and can be written two ways:"
     },
     {
       "t": 1913.48,
-      "text": "sine of A equals negative sine of H times cosine of delta, divided by cosine of a; or cosine of A equals, in brackets, sine of delta minus sine of phi times sine of a, all divided by, in brackets, cosine of phi times cosine of a. Sounds a bit overwhelming, right? Don't worry, let me explain it again, this time much more intuitively. Close your eyes for a moment, and imagine you're lying on your back in a dark field, looking straight up. The night sky, to you right now, isn't a distant flat plane — it's like the inner surface of a giant, transparent sphere, wrapping completely around you at the center — every star appears pasted onto the inside of that sphere, all at the same imaginary distance. Now, on the surface of that sphere, draw a triangle connecting three points:"
+      "text": "sine of A equals negative sine of H times cosine of delta,"
+    },
+    {
+      "t": 1917.48,
+      "text": "divided by cosine of a; or cosine of A equals, in brackets,"
+    },
+    {
+      "t": 1921.49,
+      "text": "sine of delta minus sine of phi times sine of a, all divided by, in brackets,"
+    },
+    {
+      "t": 1926.83,
+      "text": "cosine of phi times cosine of a."
+    },
+    {
+      "t": 1929.16,
+      "text": "Sounds a bit overwhelming, right?"
+    },
+    {
+      "t": 1930.83,
+      "text": "Don't worry, let me explain it again, this time much more intuitively."
+    },
+    {
+      "t": 1934.84,
+      "text": "Close your eyes for a moment, and imagine you're lying on your back in a dark field,"
+    },
+    {
+      "t": 1940.51,
+      "text": "looking straight up."
+    },
+    {
+      "t": 1941.51,
+      "text": "The night sky, to you right now,"
+    },
+    {
+      "t": 1943.85,
+      "text": "isn't a distant flat plane — it's like the inner surface of a giant, transparent sphere,"
+    },
+    {
+      "t": 1949.19,
+      "text": "wrapping completely around you at the center — every star appears pasted onto the inside of that sphere,"
+    },
+    {
+      "t": 1955.19,
+      "text": "all at the same imaginary distance."
+    },
+    {
+      "t": 1957.2,
+      "text": "Now, on the surface of that sphere, draw a triangle connecting three points:"
     },
     {
       "t": 1961.53,
-      "text": "the first, directly above your head — called the zenith; the second, a fixed point in the sky that the entire dome of stars seems to rotate around all night — that's the celestial pole, which in the northern hemisphere sits close to the North Star; and the third, the position of the star you're looking at, one specific bright dot among countless others. The three formulas I just read are, in essence, nothing more than the sine rule and cosine rule — the same trigonometric rules you learned in school, for a flat triangle — but applied to a triangle drawn on a SPHERE instead of a flat plane. That's why this field is called \"spherical astronomy.\" And to be clear once more on the variables:"
+      "text": "the first, directly above your head — called the zenith; the second,"
+    },
+    {
+      "t": 1965.11,
+      "text": "a fixed point in the sky that the entire dome of stars seems to rotate around all night — that's the celestial pole,"
+    },
+    {
+      "t": 1971.98,
+      "text": "which in the northern hemisphere sits close to the North Star; and the third,"
+    },
+    {
+      "t": 1976.15,
+      "text": "the position of the star you're looking at, one specific bright dot among countless others."
+    },
+    {
+      "t": 1980.63,
+      "text": "The three formulas I just read are, in essence,"
+    },
+    {
+      "t": 1983.31,
+      "text": "nothing more than the sine rule and cosine rule — the same trigonometric rules you learned in school,"
+    },
+    {
+      "t": 1988.68,
+      "text": "for a flat triangle — but applied to a triangle drawn on a SPHERE instead of a flat plane."
+    },
+    {
+      "t": 1994.35,
+      "text": "That's why this field is called \"spherical astronomy.\" And to be clear once more on the variables:"
     },
     {
       "t": 1999.42,
-      "text": "a is the altitude of the star in the sky; A is the azimuth, the angle measured along the horizon from north; phi is the observer's latitude on Earth; delta is the star's declination, essentially the star's \"latitude\" in the sky; and H is the hour angle, measuring the angular distance from the celestial meridian to the star's current position, following the sky's direction of rotation. Now there's a \"naming trap\" I HAVE to warn you about right away, because it's extremely easy to mix up when reviewing for exams. In the formula, there's a third quantity, denoted q, called the \"parallactic angle\" — in Vietnamese it's also called \"góc thị sai,\" using the same word \"thị sai\" as parallax. And HERE'S THE KEY POINT: the \"parallactic angle\" here is COMPLETELY DIFFERENT from \"parallax\" in the sense of measuring distances to stars, which we'll cover in detail in Section 6 of this very Part 01!"
+      "text": "a is the altitude of the star in the sky; A is the azimuth,"
+    },
+    {
+      "t": 2004.02,
+      "text": "the angle measured along the horizon from north; phi is the observer's latitude on Earth; delta is the star's declination,"
+    },
+    {
+      "t": 2010.58,
+      "text": "essentially the star's \"latitude\" in the sky; and H is the hour angle,"
+    },
+    {
+      "t": 2014.85,
+      "text": "measuring the angular distance from the celestial meridian to the star's current position,"
+    },
+    {
+      "t": 2019.11,
+      "text": "following the sky's direction of rotation."
+    },
+    {
+      "t": 2021.08,
+      "text": "Now there's a \"naming trap\" I HAVE to warn you about right away,"
+    },
+    {
+      "t": 2025.35,
+      "text": "because it's extremely easy to mix up when reviewing for exams."
+    },
+    {
+      "t": 2028.96,
+      "text": "In the formula, there's a third quantity, denoted q,"
+    },
+    {
+      "t": 2031.91,
+      "text": "called the \"parallactic angle\" — in Vietnamese it's also called \"góc thị sai,\" using the same word \"thị sai\" as parallax."
+    },
+    {
+      "t": 2038.81,
+      "text": "And HERE'S THE KEY POINT:"
+    },
+    {
+      "t": 2040.45,
+      "text": "the \"parallactic angle\" here is COMPLETELY DIFFERENT from \"parallax\" in the sense of measuring distances to stars,"
+    },
+    {
+      "t": 2046.03,
+      "text": "which we'll cover in detail in Section 6 of this very Part 01!"
     },
     {
       "t": 2050.29,
-      "text": "These are two concepts that happen to share the same root word — \"parallax\" — but measure two entirely different things. The parallactic angle q we're talking about here is the third vertex of the spherical triangle, and it tells you how the orientation of a spectrograph slit on the sky rotates as you track a moving target — it's related to light loss through the spectrograph slit, and to the phenomenon of differential chromatic refraction, abbreviated DCR, which we'll discuss in more depth in Part 02. Distance-measuring parallax — trigonometric parallax — is a completely different thing, used to figure out how far away a star is, based on the apparent shift in its position as Earth moves around the Sun. I'll repeat this distinction again in Section 6, because it really is a very common trap. To show that this mother formula isn't just abstract theory but has very concrete real-world consequences, the lecturer brings in a real case study, a genuine scientific citation:"
+      "text": "These are two concepts that happen to share the same root word — \"parallax\" — but measure two entirely different things."
+    },
+    {
+      "t": 2057.37,
+      "text": "The parallactic angle q we're talking about here is the third vertex of the spherical triangle,"
+    },
+    {
+      "t": 2062.76,
+      "text": "and it tells you how the orientation of a spectrograph slit on the sky rotates as you track a moving target — it's related to light loss through the spectrograph slit,"
+    },
+    {
+      "t": 2073.21,
+      "text": "and to the phenomenon of differential chromatic refraction, abbreviated DCR,"
+    },
+    {
+      "t": 2076.58,
+      "text": "which we'll discuss in more depth in Part 02."
+    },
+    {
+      "t": 2079.61,
+      "text": "Distance-measuring parallax — trigonometric parallax — is a completely different thing,"
+    },
+    {
+      "t": 2083.31,
+      "text": "used to figure out how far away a star is,"
+    },
+    {
+      "t": 2086.68,
+      "text": "based on the apparent shift in its position as Earth moves around the Sun."
+    },
+    {
+      "t": 2091.4,
+      "text": "I'll repeat this distinction again in Section 6, because it really is a very common trap."
+    },
+    {
+      "t": 2096.79,
+      "text": "To show that this mother formula isn't just abstract theory but has very concrete real-world consequences,"
+    },
+    {
+      "t": 2102.18,
+      "text": "the lecturer brings in a real case study, a genuine scientific citation:"
     },
     {
       "t": 2106.23,
-      "text": "the paper \"The importance of atmospheric differential refraction in spectrophotometry,\" by Filippenko, A., published in 1982, in PASP, volume 94, page 715. This is a classic paper in ground-based spectrophotometry, showing that differential chromatic refraction — DCR for short — isn't just a theoretical correction sitting in a textbook, but a REAL PRACTICAL LIMIT, directly affecting the accuracy of spectroscopic measurements taken from the ground. And DCR, physically, is closely tied to the parallactic angle q we just discussed — because the orientation of the spectrograph slit, relative to the direction in which the atmosphere is \"stretching\" the color of the light along the zenith direction, is exactly what determines how much light is lost. We'll dig fully into DCR, with real data from another paper (Kaczmarczik et al., 2009), in Part 02. There's another way to get a feel for this formula, without memorizing it mechanically: just picture two extreme cases."
+      "text": "the paper \"The importance of atmospheric differential refraction in spectrophotometry,\" by Filippenko, A., published in 1982, in PASP,"
+    },
+    {
+      "t": 2113.58,
+      "text": "volume 94, page 715."
+    },
+    {
+      "t": 2115.22,
+      "text": "This is a classic paper in ground-based spectrophotometry,"
+    },
+    {
+      "t": 2118.49,
+      "text": "showing that differential chromatic refraction — DCR for short — isn't just a theoretical correction sitting in a textbook,"
+    },
+    {
+      "t": 2126.26,
+      "text": "but a REAL PRACTICAL LIMIT, directly affecting the accuracy of spectroscopic measurements taken from the ground."
+    },
+    {
+      "t": 2132.79,
+      "text": "And DCR, physically,"
+    },
+    {
+      "t": 2134.02,
+      "text": "is closely tied to the parallactic angle q we just discussed — because the orientation of the spectrograph slit,"
+    },
+    {
+      "t": 2141.79,
+      "text": "relative to the direction in which the atmosphere is \"stretching\" the color of the light along the zenith direction,"
+    },
+    {
+      "t": 2149.55,
+      "text": "is exactly what determines how much light is lost."
+    },
+    {
+      "t": 2153.23,
+      "text": "We'll dig fully into DCR, with real data from another paper (Kaczmarczik et al., 2009), in Part 02."
+    },
+    {
+      "t": 2160.59,
+      "text": "There's another way to get a feel for this formula, without memorizing it mechanically:"
+    },
+    {
+      "t": 2166.31,
+      "text": "just picture two extreme cases."
     },
     {
       "t": 2168.35,
-      "text": "Why does the altitude a depend on sine(delta)sine(phi), plus cosine(delta)cosine(phi)cosine(H)? Think about two boundary cases: if an observer stands exactly at Earth's North Pole, meaning phi equals ninety degrees, then cosine(phi) equals zero, and the formula reduces to sine(a) equals sine(delta) — meaning the altitude of a star, seen from the North Pole, stays constant all day, depending only on its declination, not on the hour angle H at all — which makes perfect intuitive sense, because at the North Pole, the sky simply SPINS around the zenith, and no star ever rises or sets! And if the observer stands at the equator, phi equals zero, the formula reduces to sine(a) equals cosine(delta)cosine(H) — here the altitude depends VERY STRONGLY on the hour angle H, exactly as you'd expect at the equator, where every star rises and sets straight up and down."
+      "text": "Why does the altitude a depend on sine(delta)sine(phi), plus cosine(delta)cosine(phi)cosine(H)?"
+    },
+    {
+      "t": 2172.59,
+      "text": "Think about two boundary cases:"
+    },
+    {
+      "t": 2174.71,
+      "text": "if an observer stands exactly at Earth's North Pole, meaning phi equals ninety degrees, then cosine(phi) equals zero,"
+    },
+    {
+      "t": 2182.34,
+      "text": "and the formula reduces to sine(a) equals sine(delta) — meaning the altitude of a star,"
+    },
+    {
+      "t": 2188.69,
+      "text": "seen from the North Pole, stays constant all day, depending only on its declination,"
+    },
+    {
+      "t": 2194.63,
+      "text": "not on the hour angle H at all — which makes perfect intuitive sense,"
+    },
+    {
+      "t": 2200.56,
+      "text": "because at the North Pole, the sky simply SPINS around the zenith,"
+    },
+    {
+      "t": 2205.65,
+      "text": "and no star ever rises or sets!"
+    },
+    {
+      "t": 2208.61,
+      "text": "And if the observer stands at the equator, phi equals zero,"
+    },
+    {
+      "t": 2213.27,
+      "text": "the formula reduces to sine(a) equals cosine(delta)cosine(H) — here the altitude depends VERY STRONGLY on the hour angle H,"
+    },
+    {
+      "t": 2221.33,
+      "text": "exactly as you'd expect at the equator, where every star rises and sets straight up and down."
     },
     {
       "t": 2228.53,
-      "text": "The fact that the mother formula automatically \"knows\" how to handle both of these boundary cases correctly, with just one single trigonometric expression, is the mathematical beauty of spherical geometry — and that's exactly why it deserves the name \"mother formula.\" So, to wrap up Section 4, let me repeat it one final time to make it stick: the mother formula — H equals t minus alpha; sine a equals sine delta sine phi plus cosine delta cosine phi cosine H; and the azimuth formula A — is the foundation of EVERY \"classic\" spherical astronomy problem we'll encounter throughout this course. It's like the Pythagorean theorem of spherical astronomy — once you've got a firm grip on it, you can derive almost every other reduced formula yourself, as we're about to see in the very next section. Section 5 — Culmination & Circumpolar Stars: Reducing the Mother Formula In Section 4, I told you the mother formula can be used to derive every other reduced formula."
+      "text": "The fact that the mother formula automatically \"knows\" how to handle both of these boundary cases correctly,"
+    },
+    {
+      "t": 2234.38,
+      "text": "with just one single trigonometric expression,"
+    },
+    {
+      "t": 2236.44,
+      "text": "is the mathematical beauty of spherical geometry — and that's exactly why it deserves the name \"mother formula.\" So,"
+    },
+    {
+      "t": 2242.98,
+      "text": "to wrap up Section 4, let me repeat it one final time to make it stick:"
+    },
+    {
+      "t": 2248.48,
+      "text": "the mother formula — H equals t minus alpha; sine a equals sine delta sine phi plus cosine delta cosine phi cosine H; and the azimuth formula A — is the foundation of EVERY \"classic\" spherical astronomy problem we'll encounter throughout this course."
+    },
+    {
+      "t": 2263.28,
+      "text": "It's like the Pythagorean theorem of spherical astronomy — once you've got a firm grip on it,"
+    },
+    {
+      "t": 2269.13,
+      "text": "you can derive almost every other reduced formula yourself,"
+    },
+    {
+      "t": 2272.22,
+      "text": "as we're about to see in the very next section."
+    },
+    {
+      "t": 2275.66,
+      "text": "Section 5 — Culmination & Circumpolar Stars:"
+    },
+    {
+      "t": 2278.07,
+      "text": "Reducing the Mother Formula In Section 4,"
+    },
+    {
+      "t": 2280.48,
+      "text": "I told you the mother formula can be used to derive every other reduced formula."
     },
     {
       "t": 2285.64,
-      "text": "Now let me prove that to you, with two specific reduced cases that come up extremely often in exams: culmination, the moment a star crosses the celestial meridian, and circumpolar, the condition for a star that never sets. First case: culmination. When a star crosses the celestial meridian — meaning at the moment the hour angle H equals zero — the mother formula, sine a equals sine delta sine phi plus cosine delta cosine phi cosine H, with H equal to zero so cosine H equals one, reduces to: sine a equals sine delta sine phi plus cosine delta cosine phi — and if you remember the trigonometric addition formula, that expression is exactly cosine of (phi minus delta). So sine a equals cosine(phi minus delta), meaning a equals ninety degrees minus the absolute value of (phi minus delta). This is exactly the reduced formula: the maximum altitude, amax, equals ninety degrees, minus the absolute value of the difference between the observer's latitude and the star's declination."
+      "text": "Now let me prove that to you,"
+    },
+    {
+      "t": 2288.29,
+      "text": "with two specific reduced cases that come up extremely often in exams:"
+    },
+    {
+      "t": 2292.83,
+      "text": "culmination, the moment a star crosses the celestial meridian, and circumpolar,"
+    },
+    {
+      "t": 2297.0,
+      "text": "the condition for a star that never sets."
+    },
+    {
+      "t": 2300.03,
+      "text": "First case:"
+    },
+    {
+      "t": 2300.78,
+      "text": "culmination."
+    },
+    {
+      "t": 2301.16,
+      "text": "When a star crosses the celestial meridian — meaning at the moment the hour angle H equals zero — the mother formula,"
+    },
+    {
+      "t": 2309.49,
+      "text": "sine a equals sine delta sine phi plus cosine delta cosine phi cosine H,"
+    },
+    {
+      "t": 2314.79,
+      "text": "with H equal to zero so cosine H equals one, reduces to:"
+    },
+    {
+      "t": 2319.33,
+      "text": "sine a equals sine delta sine phi plus cosine delta cosine phi — and if you remember the trigonometric addition formula,"
+    },
+    {
+      "t": 2327.28,
+      "text": "that expression is exactly cosine of (phi minus delta)."
+    },
+    {
+      "t": 2330.69,
+      "text": "So sine a equals cosine(phi minus delta),"
+    },
+    {
+      "t": 2333.34,
+      "text": "meaning a equals ninety degrees minus the absolute value of (phi minus delta)."
+    },
+    {
+      "t": 2338.26,
+      "text": "This is exactly the reduced formula:"
+    },
+    {
+      "t": 2340.53,
+      "text": "the maximum altitude, amax, equals ninety degrees,"
+    },
+    {
+      "t": 2343.18,
+      "text": "minus the absolute value of the difference between the observer's latitude and the star's declination."
     },
     {
       "t": 2348.86,
-      "text": "Now let's work through a real example by hand, taken verbatim from Exercise 4 of the original Part 2 material: an observer at latitude phi equals 10.4 degrees — that's the latitude of Ho Chi Minh City — is tracking a star with declination delta equal to negative twenty degrees, as it crosses the meridian. Question: what is the star's altitude at that moment? Let's go step by step. Step one, recall the formula: maximum altitude equals ninety degrees minus the absolute value of (phi minus delta). Step two, compute phi minus delta: 10.4 minus negative twenty equals 10.4 PLUS twenty — remember, subtracting a negative is the same as adding a positive — equals 30.4. Step three, take the absolute value: the absolute value of 30.4 is still 30.4, since it's already positive. Step four, subtract from ninety: ninety minus 30.4 equals 59.6 degrees."
+      "text": "Now let's work through a real example by hand,"
+    },
+    {
+      "t": 2352.44,
+      "text": "taken verbatim from Exercise 4 of the original Part 2 material:"
+    },
+    {
+      "t": 2356.82,
+      "text": "an observer at latitude phi equals 10.4 degrees — that's the latitude of Ho Chi Minh City — is tracking a star with declination delta equal to negative twenty degrees,"
+    },
+    {
+      "t": 2368.77,
+      "text": "as it crosses the meridian."
+    },
+    {
+      "t": 2370.76,
+      "text": "Question:"
+    },
+    {
+      "t": 2371.16,
+      "text": "what is the star's altitude at that moment?"
+    },
+    {
+      "t": 2374.34,
+      "text": "Let's go step by step."
+    },
+    {
+      "t": 2376.33,
+      "text": "Step one, recall the formula:"
+    },
+    {
+      "t": 2378.32,
+      "text": "maximum altitude equals ninety degrees minus the absolute value of (phi minus delta)."
+    },
+    {
+      "t": 2383.5,
+      "text": "Step two, compute phi minus delta:"
+    },
+    {
+      "t": 2385.89,
+      "text": "10.4 minus negative twenty equals 10.4 PLUS twenty — remember,"
+    },
+    {
+      "t": 2389.87,
+      "text": "subtracting a negative is the same as adding a positive — equals 30.4."
+    },
+    {
+      "t": 2395.04,
+      "text": "Step three, take the absolute value:"
+    },
+    {
+      "t": 2397.43,
+      "text": "the absolute value of 30.4 is still 30.4, since it's already positive."
+    },
+    {
+      "t": 2402.21,
+      "text": "Step four, subtract from ninety:"
+    },
+    {
+      "t": 2404.2,
+      "text": "ninety minus 30.4 equals 59.6 degrees."
     },
     {
       "t": 2406.59,
-      "text": "So, even at its highest point all night, this southern-declination star only reaches 59.6 degrees above the horizon for an observer this close to the equator — quite a bit lower than the zenith, but still a fairly comfortable altitude to observe at, meaning its airmass is low — we'll return to this airmass concept in more detail in Part 02. Second case: circumpolar stars. You may have seen a kind of long-exposure photograph, exposed for a whole hour, pointed at the night sky near the North Star — in that image, every star appears as a long curved arc, concentric, rotating around one nearly stationary point. The stars whose arcs appear in that image NEVER touch the horizon in the frame — they just keep circling forever, never setting — those are circumpolar stars. This is the condition for a northern-hemisphere star to NEVER set below the horizon, as seen from a location in the northern hemisphere."
+      "text": "So, even at its highest point all night,"
+    },
+    {
+      "t": 2409.28,
+      "text": "this southern-declination star only reaches 59.6 degrees above the horizon for an observer this close to the equator — quite a bit lower than the zenith,"
+    },
+    {
+      "t": 2418.04,
+      "text": "but still a fairly comfortable altitude to observe at,"
+    },
+    {
+      "t": 2421.07,
+      "text": "meaning its airmass is low — we'll return to this airmass concept in more detail in Part 02."
+    },
+    {
+      "t": 2427.12,
+      "text": "Second case:"
+    },
+    {
+      "t": 2427.8,
+      "text": "circumpolar stars."
+    },
+    {
+      "t": 2428.47,
+      "text": "You may have seen a kind of long-exposure photograph, exposed for a whole hour,"
+    },
+    {
+      "t": 2433.18,
+      "text": "pointed at the night sky near the North Star — in that image,"
+    },
+    {
+      "t": 2437.56,
+      "text": "every star appears as a long curved arc, concentric, rotating around one nearly stationary point."
+    },
+    {
+      "t": 2442.61,
+      "text": "The stars whose arcs appear in that image NEVER touch the horizon in the frame — they just keep circling forever,"
+    },
+    {
+      "t": 2449.68,
+      "text": "never setting — those are circumpolar stars."
+    },
+    {
+      "t": 2452.04,
+      "text": "This is the condition for a northern-hemisphere star to NEVER set below the horizon,"
+    },
+    {
+      "t": 2456.75,
+      "text": "as seen from a location in the northern hemisphere."
     },
     {
       "t": 2459.78,
-      "text": "This condition occurs when even the LOWEST altitude that star reaches all night — meaning when it crosses the meridian on the LOWER side, called lower culmination — still stays at or above the horizon. Doing a bit of algebra with the mother formula for the lower-culmination case gives us a very simple threshold: delta must be greater than or equal to ninety degrees minus phi. Here's a real example, Exercise 5 verbatim: in Hanoi, latitude phi equals twenty-one degrees North, what is the minimum declination for a northern star to never set? Applying the formula: the threshold equals ninety minus twenty-one, equals SIXTY-NINE degrees. So, any star with declination delta greater than or equal to sixty-nine degrees North will never set as seen from Hanoi."
+      "text": "This condition occurs when even the LOWEST altitude that star reaches all night — meaning when it crosses the meridian on the LOWER side,"
+    },
+    {
+      "t": 2468.18,
+      "text": "called lower culmination — still stays at or above the horizon."
+    },
+    {
+      "t": 2472.04,
+      "text": "Doing a bit of algebra with the mother formula for the lower-culmination case gives us a very simple threshold:"
+    },
+    {
+      "t": 2478.69,
+      "text": "delta must be greater than or equal to ninety degrees minus phi."
+    },
+    {
+      "t": 2482.89,
+      "text": "Here's a real example, Exercise 5 verbatim:"
+    },
+    {
+      "t": 2485.34,
+      "text": "in Hanoi, latitude phi equals twenty-one degrees North,"
+    },
+    {
+      "t": 2488.15,
+      "text": "what is the minimum declination for a northern star to never set?"
+    },
+    {
+      "t": 2492.35,
+      "text": "Applying the formula:"
+    },
+    {
+      "t": 2493.4,
+      "text": "the threshold equals ninety minus twenty-one, equals SIXTY-NINE degrees."
+    },
+    {
+      "t": 2496.55,
+      "text": "So,"
+    },
+    {
+      "t": 2496.9,
+      "text": "any star with declination delta greater than or equal to sixty-nine degrees North will never set as seen from Hanoi."
     },
     {
       "t": 2503.91,
-      "text": "This is a MUCH stricter condition than the naive idea of \"anything far enough north never sets\" — even stars close to the North Star, with declinations near ninety degrees, easily satisfy this condition, but a star with, say, fifty degrees North declination does NOT — it still rises and sets normally every day, even though it's in the \"north.\" And now, a quick review question to really lock this in: still in Hanoi, a star with declination delta equal to thirty degrees, when it crosses the meridian, reaches what altitude? Try calculating it yourself before I give the answer — use the exact culmination formula we just learned: maximum altitude equals ninety, minus the absolute value of (twenty-one minus thirty). Twenty-one minus thirty equals negative nine, absolute value is nine, so ninety minus nine equals EIGHTY-ONE DEGREES. A star almost directly overhead — very favorable for observation. Let me repeat one final time, the reduced culmination formula:"
+      "text": "This is a MUCH stricter condition than the naive idea of \"anything far enough north never sets\" — even stars close to the North Star,"
+    },
+    {
+      "t": 2513.25,
+      "text": "with declinations near ninety degrees, easily satisfy this condition, but a star with, say,"
+    },
+    {
+      "t": 2518.49,
+      "text": "fifty degrees North declination does NOT — it still rises and sets normally every day,"
+    },
+    {
+      "t": 2524.09,
+      "text": "even though it's in the \"north.\" And now, a quick review question to really lock this in:"
+    },
+    {
+      "t": 2530.45,
+      "text": "still in Hanoi, a star with declination delta equal to thirty degrees, when it crosses the meridian,"
+    },
+    {
+      "t": 2536.8,
+      "text": "reaches what altitude?"
+    },
+    {
+      "t": 2537.93,
+      "text": "Try calculating it yourself before I give the answer — use the exact culmination formula we just learned:"
+    },
+    {
+      "t": 2544.66,
+      "text": "maximum altitude equals ninety, minus the absolute value of (twenty-one minus thirty)."
+    },
+    {
+      "t": 2549.14,
+      "text": "Twenty-one minus thirty equals negative nine, absolute value is nine, so ninety minus nine equals EIGHTY-ONE DEGREES."
+    },
+    {
+      "t": 2555.5,
+      "text": "A star almost directly overhead — very favorable for observation."
+    },
+    {
+      "t": 2559.24,
+      "text": "Let me repeat one final time, the reduced culmination formula:"
     },
     {
       "t": 2562.98,
-      "text": "amax equals ninety degrees minus the absolute value of (phi minus delta) — and the circumpolar condition: delta greater than or equal to ninety minus phi. Both of these formulas are special cases derived directly from the mother formula of Section 4. If you ever forget the reduced formula, don't panic — just remember the mother formula, set H to zero, and you can derive it again yourself. And to make sure these two formulas don't just sit on paper but really \"stick,\" let me run one more check, this time flipping the question around — instead of giving you phi and delta and asking for amax, I'll give you amax and ask for the reverse. Suppose, at a location with latitude phi equal to twenty-one degrees North — still Hanoi — you observe a star reaching a maximum altitude of exactly zero degrees, meaning it just barely touches the horizon right at the moment of culmination. Question: what is that star's declination?"
+      "text": "amax equals ninety degrees minus the absolute value of (phi minus delta) — and the circumpolar condition:"
+    },
+    {
+      "t": 2568.63,
+      "text": "delta greater than or equal to ninety minus phi."
+    },
+    {
+      "t": 2571.63,
+      "text": "Both of these formulas are special cases derived directly from the mother formula of Section 4."
+    },
+    {
+      "t": 2576.95,
+      "text": "If you ever forget the reduced formula, don't panic — just remember the mother formula,"
+    },
+    {
+      "t": 2581.94,
+      "text": "set H to zero, and you can derive it again yourself."
+    },
+    {
+      "t": 2585.6,
+      "text": "And to make sure these two formulas don't just sit on paper but really \"stick,\" let me run one more check,"
+    },
+    {
+      "t": 2592.59,
+      "text": "this time flipping the question around — instead of giving you phi and delta and asking for amax,"
+    },
+    {
+      "t": 2598.58,
+      "text": "I'll give you amax and ask for the reverse."
+    },
+    {
+      "t": 2601.57,
+      "text": "Suppose,"
+    },
+    {
+      "t": 2601.91,
+      "text": "at a location with latitude phi equal to twenty-one degrees North — still Hanoi — you observe a star reaching a maximum altitude of exactly zero degrees,"
+    },
+    {
+      "t": 2610.89,
+      "text": "meaning it just barely touches the horizon right at the moment of culmination."
+    },
+    {
+      "t": 2615.22,
+      "text": "Question:"
+    },
+    {
+      "t": 2615.55,
+      "text": "what is that star's declination?"
     },
     {
       "t": 2617.21,
-      "text": "From the formula amax equals ninety minus the absolute value of (phi minus delta), setting amax to zero: zero equals ninety minus the absolute value of (twenty-one minus delta), so the absolute value of (twenty-one minus delta) equals ninety, so twenty-one minus delta equals plus or minus ninety, meaning delta equals twenty-one minus ninety, equals negative sixty-nine degrees, or delta equals twenty-one plus ninety, equals one hundred eleven degrees — but declination can never exceed ninety degrees, so the only physically valid solution is delta equals NEGATIVE SIXTY-NINE DEGREES. Interesting, isn't it — this is exactly the \"mirror image\" of the sixty-nine-degrees-North circumpolar threshold we just calculated above, but this time on the southern side: a star at declination negative sixty-nine degrees, seen from Hanoi, just barely pokes above the horizon for one single instant each day, right at culmination, then sets immediately."
+      "text": "From the formula amax equals ninety minus the absolute value of (phi minus delta), setting amax to zero:"
+    },
+    {
+      "t": 2624.57,
+      "text": "zero equals ninety minus the absolute value of (twenty-one minus delta),"
+    },
+    {
+      "t": 2629.07,
+      "text": "so the absolute value of (twenty-one minus delta) equals ninety,"
+    },
+    {
+      "t": 2633.16,
+      "text": "so twenty-one minus delta equals plus or minus ninety, meaning delta equals twenty-one minus ninety,"
+    },
+    {
+      "t": 2639.29,
+      "text": "equals negative sixty-nine degrees, or delta equals twenty-one plus ninety,"
+    },
+    {
+      "t": 2643.38,
+      "text": "equals one hundred eleven degrees — but declination can never exceed ninety degrees,"
+    },
+    {
+      "t": 2648.69,
+      "text": "so the only physically valid solution is delta equals NEGATIVE SIXTY-NINE DEGREES."
+    },
+    {
+      "t": 2653.6,
+      "text": "Interesting,"
+    },
+    {
+      "t": 2654.01,
+      "text": "isn't it — this is exactly the \"mirror image\" of the sixty-nine-degrees-North circumpolar threshold we just calculated above,"
+    },
+    {
+      "t": 2661.37,
+      "text": "but this time on the southern side:"
+    },
+    {
+      "t": 2664.23,
+      "text": "a star at declination negative sixty-nine degrees, seen from Hanoi,"
+    },
+    {
+      "t": 2668.32,
+      "text": "just barely pokes above the horizon for one single instant each day, right at culmination, then sets immediately."
     },
     {
       "t": 2675.68,
-      "text": "This is proof that the culmination formula and the circumpolar condition, even though presented as two separate formulas, are really just TWO SIDES of the same geometric phenomenon. Section 6 — Small-Angle Approximation & Parallax: Defining the Parsec from Geometry Now let's move to a different topic, but one that's just as foundational: how do we measure distances in the universe, and where does the unit \"parsec\" — a unit you'll hear over and over throughout this whole series — actually come from. Everything starts from an extremely simple formula, called the small-angle approximation. When an object with true size D sits at a distance d, and that distance is much, much larger than the size D, then the ANGULAR size of that object, measured in arcseconds, is approximately: theta equals 206,265, times D, divided by d — provided D and d use the same unit."
+      "text": "This is proof that the culmination formula and the circumpolar condition, even though presented as two separate formulas,"
+    },
+    {
+      "t": 2682.29,
+      "text": "are really just TWO SIDES of the same geometric phenomenon."
+    },
+    {
+      "t": 2685.96,
+      "text": "Section 6 — Small-Angle Approximation & Parallax:"
+    },
+    {
+      "t": 2688.53,
+      "text": "Defining the Parsec from Geometry Now let's move to a different topic, but one that's just as foundational:"
+    },
+    {
+      "t": 2695.15,
+      "text": "how do we measure distances in the universe,"
+    },
+    {
+      "t": 2698.08,
+      "text": "and where does the unit \"parsec\" — a unit you'll hear over and over throughout this whole series — actually come from."
+    },
+    {
+      "t": 2706.16,
+      "text": "Everything starts from an extremely simple formula, called the small-angle approximation."
+    },
+    {
+      "t": 2710.2,
+      "text": "When an object with true size D sits at a distance d, and that distance is much,"
+    },
+    {
+      "t": 2716.45,
+      "text": "much larger than the size D, then the ANGULAR size of that object, measured in arcseconds, is approximately:"
+    },
+    {
+      "t": 2723.06,
+      "text": "theta equals 206,265, times D, divided by d — provided D and d use the same unit."
     },
     {
       "t": 2729.3,
-      "text": "That number, 206,265, isn't arbitrary — it's exactly the number of arcseconds in one radian, and it will show up again and again throughout this course — in plate scale, in the Rayleigh criterion, in the definition of the parsec — remember it well. Let's try a familiar example: the Moon has a true diameter of 3,474 kilometers, and sits an average of 384,400 kilometers from Earth. Applying the formula: theta equals 206,265, times 3,474, divided by 384,400, approximately equal to 1,864 arcseconds, or about 31.1 arcminutes. And the Sun, with a diameter of 1,392,000 kilometers, at a distance of one astronomical unit from Earth, meaning 149.6 million kilometers, gives theta approximately equal to 1,920 arcseconds, or 32 arcminutes. Notice something: 1,864, and 1,920 — these two numbers are remarkably close to each other! Picture a total solar eclipse:"
+      "text": "That number, 206,265, isn't arbitrary — it's exactly the number of arcseconds in one radian,"
+    },
+    {
+      "t": 2737.18,
+      "text": "and it will show up again and again throughout this course — in plate scale,"
+    },
+    {
+      "t": 2745.05,
+      "text": "in the Rayleigh criterion, in the definition of the parsec — remember it well."
+    },
+    {
+      "t": 2752.4,
+      "text": "Let's try a familiar example:"
+    },
+    {
+      "t": 2755.02,
+      "text": "the Moon has a true diameter of 3,474 kilometers, and sits an average of 384,400 kilometers from Earth."
+    },
+    {
+      "t": 2764.47,
+      "text": "Applying the formula:"
+    },
+    {
+      "t": 2766.04,
+      "text": "theta equals 206,265, times 3,474, divided by 384,400, approximately equal to 1,864 arcseconds, or about 31.1 arcminutes."
+    },
+    {
+      "t": 2774.97,
+      "text": "And the Sun, with a diameter of 1,392,000 kilometers, at a distance of one astronomical unit from Earth,"
+    },
+    {
+      "t": 2784.41,
+      "text": "meaning 149.6 million kilometers, gives theta approximately equal to 1,920 arcseconds, or 32 arcminutes."
+    },
+    {
+      "t": 2791.76,
+      "text": "Notice something:"
+    },
+    {
+      "t": 2792.81,
+      "text": "1,864, and 1,920 — these two numbers are remarkably close to each other!"
+    },
+    {
+      "t": 2799.63,
+      "text": "Picture a total solar eclipse:"
     },
     {
       "t": 2802.26,
-      "text": "the Moon slowly slides in front of the Sun, and at the exact moment of totality, the edges of the two discs line up almost perfectly — not a single sliver of the Sun's blinding light peeks out past the Moon's edge, leaving only a faint, silvery halo glowing around it — that's the Sun's corona. That sight is only possible because those two numbers, 1,864 and 1,920, are so close to each other — if one of those two discs in the sky were noticeably bigger than the other, you'd never get that perfect \"fit\" moment. This is exactly why TOTAL solar eclipses can happen at all, even though the Sun is actually almost four hundred times larger than the Moon in physical diameter: because the Sun is also farther away by a nearly matching ratio, so the ANGULAR diameters of the two, as seen from Earth, end up almost equal — about half a degree each — a purely geometric coincidence of our own solar system, with no deep physical reason behind it."
+      "text": "the Moon slowly slides in front of the Sun, and at the exact moment of totality,"
+    },
+    {
+      "t": 2807.48,
+      "text": "the edges of the two discs line up almost perfectly — not a single sliver of the Sun's blinding light peeks out past the Moon's edge,"
+    },
+    {
+      "t": 2815.95,
+      "text": "leaving only a faint, silvery halo glowing around it — that's the Sun's corona."
+    },
+    {
+      "t": 2820.52,
+      "text": "That sight is only possible because those two numbers, 1,864 and 1,920,"
+    },
+    {
+      "t": 2824.43,
+      "text": "are so close to each other — if one of those two discs in the sky were noticeably bigger than the other,"
+    },
+    {
+      "t": 2831.61,
+      "text": "you'd never get that perfect \"fit\" moment."
+    },
+    {
+      "t": 2833.89,
+      "text": "This is exactly why TOTAL solar eclipses can happen at all,"
+    },
+    {
+      "t": 2837.48,
+      "text": "even though the Sun is actually almost four hundred times larger than the Moon in physical diameter:"
+    },
+    {
+      "t": 2843.02,
+      "text": "because the Sun is also farther away by a nearly matching ratio,"
+    },
+    {
+      "t": 2846.93,
+      "text": "so the ANGULAR diameters of the two, as seen from Earth,"
+    },
+    {
+      "t": 2850.52,
+      "text": "end up almost equal — about half a degree each — a purely geometric coincidence of our own solar system,"
+    },
+    {
+      "t": 2857.04,
+      "text": "with no deep physical reason behind it."
     },
     {
       "t": 2859.32,
-      "text": "Now, from this small-angle formula, we can define a new distance unit, called the parsec — abbreviated \"pc.\" Definition: one parsec is the distance at which one astronomical unit — one AU, the Earth-Sun distance — subtends an angle of EXACTLY one arcsecond. Just remembering this exact definition is enough to derive everything else. From the small-angle formula rewritten as D(AU) equals theta(arcsec) times d(pc) — note this is just a rewritten version of the original formula, with units changed for convenience in stellar astronomy — and substituting D equal to one AU, theta equal to one arcsecond, we get: one equals one times d, so d equals one parsec, exactly matching the definition. And from that definition, we derive: one parsec equals EXACTLY 206,265 astronomical units — that same \"magic\" number again."
+      "text": "Now, from this small-angle formula, we can define a new distance unit,"
+    },
+    {
+      "t": 2864.29,
+      "text": "called the parsec — abbreviated \"pc.\" Definition:"
+    },
+    {
+      "t": 2867.19,
+      "text": "one parsec is the distance at which one astronomical unit — one AU,"
+    },
+    {
+      "t": 2872.58,
+      "text": "the Earth-Sun distance — subtends an angle of EXACTLY one arcsecond."
+    },
+    {
+      "t": 2877.14,
+      "text": "Just remembering this exact definition is enough to derive everything else."
+    },
+    {
+      "t": 2881.69,
+      "text": "From the small-angle formula rewritten as D(AU) equals theta(arcsec) times d(pc) — note this is just a rewritten version of the original formula,"
+    },
+    {
+      "t": 2891.22,
+      "text": "with units changed for convenience in stellar astronomy — and substituting D equal to one AU,"
+    },
+    {
+      "t": 2897.85,
+      "text": "theta equal to one arcsecond, we get:"
+    },
+    {
+      "t": 2900.75,
+      "text": "one equals one times d, so d equals one parsec, exactly matching the definition."
+    },
+    {
+      "t": 2906.55,
+      "text": "And from that definition, we derive:"
+    },
+    {
+      "t": 2909.03,
+      "text": "one parsec equals EXACTLY 206,265 astronomical units — that same \"magic\" number again."
     },
     {
       "t": 2914.42,
-      "text": "Now let's talk about the METHOD of measuring distance using parallax — and this time, true distance-measuring parallax, NOT the parallactic angle from Section 4, please keep that distinction clear. As Earth moves around the Sun, a nearby star appears to shift slightly against the background of more distant stars behind it — that maximum apparent shift angle is the parallax angle p. And the formula linking parallax to distance is extremely compact: d, in parsecs, equals one divided by p, with p measured in arcseconds. Let's use the most famous star for this topic: Proxima Centauri — the NEAREST star to the Sun in the universe, not counting the Sun itself. Its measured parallax angle, p equals 0.768 arcseconds. Applying d equals one over p: d equals one divided by 0.768, approximately equal to 1.302 parsecs. Converting to light-years, using the conversion factor one parsec approximately equal to 3.26 light-years:"
+      "text": "Now let's talk about the METHOD of measuring distance using parallax — and this time, true distance-measuring parallax,"
+    },
+    {
+      "t": 2921.62,
+      "text": "NOT the parallactic angle from Section 4, please keep that distinction clear."
+    },
+    {
+      "t": 2926.43,
+      "text": "As Earth moves around the Sun,"
+    },
+    {
+      "t": 2928.83,
+      "text": "a nearby star appears to shift slightly against the background of more distant stars behind it — that maximum apparent shift angle is the parallax angle p."
+    },
+    {
+      "t": 2939.63,
+      "text": "And the formula linking parallax to distance is extremely compact:"
+    },
+    {
+      "t": 2943.64,
+      "text": "d, in parsecs, equals one divided by p, with p measured in arcseconds."
+    },
+    {
+      "t": 2948.84,
+      "text": "Let's use the most famous star for this topic:"
+    },
+    {
+      "t": 2952.44,
+      "text": "Proxima Centauri — the NEAREST star to the Sun in the universe, not counting the Sun itself."
+    },
+    {
+      "t": 2959.24,
+      "text": "Its measured parallax angle, p equals 0.768 arcseconds."
+    },
+    {
+      "t": 2962.45,
+      "text": "Applying d equals one over p:"
+    },
+    {
+      "t": 2964.85,
+      "text": "d equals one divided by 0.768, approximately equal to 1.302 parsecs."
+    },
+    {
+      "t": 2969.25,
+      "text": "Converting to light-years, using the conversion factor one parsec approximately equal to 3.26 light-years:"
     },
     {
       "t": 2974.85,
-      "text": "1.302 times 3.26, approximately equal to 4.25 LIGHT-YEARS — that familiar number many of you have probably heard somewhere before. But this parallax method has a VERY real limitation that I want you to really absorb, because it's often asked as a \"why\" question: the European Hipparcos satellite, launched in the late 1980s, measured parallax angles with a precision of about ONE MILLIARCSECOND, meaning 0.001 arcseconds. The maximum distance measurable at that precision is d equals one divided by 0.001, equals ONE THOUSAND parsecs. Beyond that distance, the parallax angle you'd need to measure becomes smaller than the measurement error itself — and once the error is larger than the quantity you're trying to measure, the method becomes meaningless."
+      "text": "1.302 times 3.26,"
+    },
+    {
+      "t": 2976.06,
+      "text": "approximately equal to 4.25 LIGHT-YEARS — that familiar number many of you have probably heard somewhere before."
+    },
+    {
+      "t": 2982.92,
+      "text": "But this parallax method has a VERY real limitation that I want you to really absorb,"
+    },
+    {
+      "t": 2989.37,
+      "text": "because it's often asked as a \"why\" question:"
+    },
+    {
+      "t": 2992.6,
+      "text": "the European Hipparcos satellite, launched in the late 1980s,"
+    },
+    {
+      "t": 2996.23,
+      "text": "measured parallax angles with a precision of about ONE MILLIARCSECOND, meaning 0.001 arcseconds."
+    },
+    {
+      "t": 3001.47,
+      "text": "The maximum distance measurable at that precision is d equals one divided by 0.001, equals ONE THOUSAND parsecs."
+    },
+    {
+      "t": 3008.73,
+      "text": "Beyond that distance,"
+    },
+    {
+      "t": 3009.94,
+      "text": "the parallax angle you'd need to measure becomes smaller than the measurement error itself — and once the error is larger than the quantity you're trying to measure,"
+    },
+    {
+      "t": 3021.24,
+      "text": "the method becomes meaningless."
     },
     {
       "t": 3022.85,
-      "text": "This is exactly the answer to \"why can't the parallax method be used to measure distances to stars tens of thousands of parsecs away\" — it's not because the light can't reach us, and it's not because those stars \"don't move,\" it's simply because the parallax angle, at a distance of, say, ten thousand parsecs, is only 0.0001 arcseconds — far below the actual measurement precision of most current instruments. And there's a very subtle mathematical property here, also commonly asked in exams, related to error propagation: if the RELATIVE error in measuring the parallax angle p is, say, ten percent, then the relative error in the derived distance d will ALSO be exactly ten percent — EQUAL to the relative error in p, no more, no less. Why? Because d equals one over p; taking the derivative of both sides gives dd over d equals negative dp over p — meaning the magnitude of the relative error (ignoring the sign, which just indicates opposite direction) is exactly equal between d and p."
+      "text": "This is exactly the answer to \"why can't the parallax method be used to measure distances to stars tens of thousands of parsecs away\" — it's not because the light can't reach us,"
+    },
+    {
+      "t": 3034.51,
+      "text": "and it's not because those stars \"don't move,\" it's simply because the parallax angle, at a distance of,"
+    },
+    {
+      "t": 3040.86,
+      "text": "say, ten thousand parsecs,"
+    },
+    {
+      "t": 3042.28,
+      "text": "is only 0.0001 arcseconds — far below the actual measurement precision of most current instruments."
+    },
+    {
+      "t": 3047.57,
+      "text": "And there's a very subtle mathematical property here, also commonly asked in exams, related to error propagation:"
+    },
+    {
+      "t": 3053.58,
+      "text": "if the RELATIVE error in measuring the parallax angle p is, say, ten percent,"
+    },
+    {
+      "t": 3058.52,
+      "text": "then the relative error in the derived distance d will ALSO be exactly ten percent — EQUAL to the relative error in p,"
+    },
+    {
+      "t": 3066.65,
+      "text": "no more, no less."
+    },
+    {
+      "t": 3068.06,
+      "text": "Why?"
+    },
+    {
+      "t": 3068.41,
+      "text": "Because d equals one over p; taking the derivative of both sides gives dd over d equals negative dp over p — meaning the magnitude of the relative error (ignoring the sign,"
+    },
+    {
+      "t": 3079.72,
+      "text": "which just indicates opposite direction) is exactly equal between d and p."
     },
     {
       "t": 3083.95,
-      "text": "This is why, when measuring parallax for a very distant star — meaning a very small p — even if the absolute error in the angle measurement is tiny, the relative error in the derived distance can still be enormous, because the value of p itself is already small to begin with. To close this section with a truly striking, scientifically current example, picture the image that stunned the entire world in 2019: a glowing orange-yellow ring, shaped like a donut, brighter on one side than the other, surrounding an absolutely black core at the center — that's the shadow of a supermassive black hole, captured directly for the first time, by the Event Horizon Telescope collaboration, abbreviated EHT, published in ApJL, volume 875, paper L1, imaging the black hole at the center of the galaxy M87."
+      "text": "This is why,"
+    },
+    {
+      "t": 3085.04,
+      "text": "when measuring parallax for a very distant star — meaning a very small p — even if the absolute error in the angle measurement is tiny,"
+    },
+    {
+      "t": 3094.44,
+      "text": "the relative error in the derived distance can still be enormous,"
+    },
+    {
+      "t": 3098.42,
+      "text": "because the value of p itself is already small to begin with."
+    },
+    {
+      "t": 3102.76,
+      "text": "To close this section with a truly striking, scientifically current example,"
+    },
+    {
+      "t": 3106.74,
+      "text": "picture the image that stunned the entire world in 2019:"
+    },
+    {
+      "t": 3110.36,
+      "text": "a glowing orange-yellow ring, shaped like a donut, brighter on one side than the other,"
+    },
+    {
+      "t": 3115.78,
+      "text": "surrounding an absolutely black core at the center — that's the shadow of a supermassive black hole,"
+    },
+    {
+      "t": 3121.93,
+      "text": "captured directly for the first time, by the Event Horizon Telescope collaboration, abbreviated EHT, published in ApJL,"
+    },
+    {
+      "t": 3128.08,
+      "text": "volume 875, paper L1, imaging the black hole at the center of the galaxy M87."
     },
     {
       "t": 3133.5,
-      "text": "That glowing ring had a measured angular diameter of only about FORTY-TWO MICROARCSECONDS — forty-two MILLIONTHS of an arcsecond, an almost unimaginably small number — at a distance to the M87 galaxy of approximately 16.8 million parsecs. Using the formula D(AU) equals theta(arcsec) times d(pc): forty-two times ten to the minus six, times 16.8 times ten to the six, approximately equals SEVEN HUNDRED AND SIX astronomical units — and this is ONLY a rough order-of-magnitude estimate using the simple small-angle formula we just learned; the actual scientific papers from the EHT team use a much more complete and complex general-relativity model, but their results also come out to the SAME ORDER OF MAGNITUDE, around ten to the ten to ten to the eleven kilometers."
+      "text": "That glowing ring had a measured angular diameter of only about FORTY-TWO MICROARCSECONDS — forty-two MILLIONTHS of an arcsecond,"
+    },
+    {
+      "t": 3141.03,
+      "text": "an almost unimaginably small number — at a distance to the M87 galaxy of approximately 16.8 million parsecs."
+    },
+    {
+      "t": 3148.17,
+      "text": "Using the formula D(AU) equals theta(arcsec) times d(pc):"
+    },
+    {
+      "t": 3151.34,
+      "text": "forty-two times ten to the minus six, times 16.8 times ten to the six,"
+    },
+    {
+      "t": 3156.89,
+      "text": "approximately equals SEVEN HUNDRED AND SIX astronomical units — and this is ONLY a rough order-of-magnitude estimate using the simple small-angle formula we just learned; the actual scientific papers from the EHT team use a much more complete and complex general-relativity model,"
+    },
+    {
+      "t": 3173.54,
+      "text": "but their results also come out to the SAME ORDER OF MAGNITUDE,"
+    },
+    {
+      "t": 3178.3,
+      "text": "around ten to the ten to ten to the eleven kilometers."
     },
     {
       "t": 3182.66,
-      "text": "A beautiful example showing that, even though the formula we learned today sounds \"basic,\" it's still powerful enough to give a reasonable estimate for one of the most extreme phenomena in the universe — the ring of light around a black hole. Before we leave the topic of parsecs and parallax, picture this whole section as a funnel: the widest opening, at the top, is the most general formula: theta equals 206,265, times D, divided by d — applicable to ANY size-distance pair, from the Moon, to binary star systems, to the glowing ring of the M87 black hole. Narrow it down one level: when D is fixed at exactly one astronomical unit, the formula becomes the definition of the parsec — one AU subtending one arcsecond, at a distance of one parsec. Narrow it down one more level: when Earth itself, as it orbits the Sun, becomes the one-AU \"measuring stick\" baseline, the apparent positional shift of a nearby star is exactly the parallax angle p, and the derived distance is d equals one over p."
+      "text": "A beautiful example showing that,"
+    },
+    {
+      "t": 3184.39,
+      "text": "even though the formula we learned today sounds \"basic,\" it's still powerful enough to give a reasonable estimate for one of the most extreme phenomena in the universe — the ring of light around a black hole."
+    },
+    {
+      "t": 3197.24,
+      "text": "Before we leave the topic of parsecs and parallax, picture this whole section as a funnel:"
+    },
+    {
+      "t": 3202.8,
+      "text": "the widest opening, at the top, is the most general formula:"
+    },
+    {
+      "t": 3206.62,
+      "text": "theta equals 206,265, times D, divided by d — applicable to ANY size-distance pair, from the Moon,"
+    },
+    {
+      "t": 3212.52,
+      "text": "to binary star systems, to the glowing ring of the M87 black hole."
+    },
+    {
+      "t": 3217.03,
+      "text": "Narrow it down one level:"
+    },
+    {
+      "t": 3218.77,
+      "text": "when D is fixed at exactly one astronomical unit,"
+    },
+    {
+      "t": 3221.9,
+      "text": "the formula becomes the definition of the parsec — one AU subtending one arcsecond,"
+    },
+    {
+      "t": 3226.76,
+      "text": "at a distance of one parsec."
+    },
+    {
+      "t": 3228.84,
+      "text": "Narrow it down one more level:"
+    },
+    {
+      "t": 3230.92,
+      "text": "when Earth itself, as it orbits the Sun, becomes the one-AU \"measuring stick\" baseline,"
+    },
+    {
+      "t": 3235.78,
+      "text": "the apparent positional shift of a nearby star is exactly the parallax angle p,"
+    },
+    {
+      "t": 3240.65,
+      "text": "and the derived distance is d equals one over p."
     },
     {
       "t": 3244.12,
-      "text": "These three levels — the general small-angle formula, the parsec definition, and the actual parallax measurement — aren't three separate formulas to memorize independently; they're ONE single idea, progressively narrowed down step by step. If you understand this \"general to specific\" logic, you'll never forget any formula in this entire Section 6, because you can always re-derive it yourself starting from that original small-angle formula. Section 7 — Proper Motion & Space Velocity: Barnard's Star We just learned how to measure the distance to a star that appears fixed in the sky — but actually, no star is truly standing still! Every star is moving through space, and that motion, if observed long enough, reveals itself as a slow apparent drift across the sky, called proper motion — symbol mu. The formula linking proper motion mu to the star's true TANGENTIAL velocity — meaning the velocity component perpendicular to our line of sight — is:"
+      "text": "These three levels — the general small-angle formula, the parsec definition,"
+    },
+    {
+      "t": 3248.05,
+      "text": "and the actual parallax measurement — aren't three separate formulas to memorize independently; they're ONE single idea,"
+    },
+    {
+      "t": 3254.13,
+      "text": "progressively narrowed down step by step."
+    },
+    {
+      "t": 3256.27,
+      "text": "If you understand this \"general to specific\" logic, you'll never forget any formula in this entire Section 6,"
+    },
+    {
+      "t": 3262.7,
+      "text": "because you can always re-derive it yourself starting from that original small-angle formula."
+    },
+    {
+      "t": 3267.35,
+      "text": "Section 7 — Proper Motion & Space Velocity:"
+    },
+    {
+      "t": 3270.21,
+      "text": "Barnard's Star We just learned how to measure the distance to a star that appears fixed in the sky — but actually,"
+    },
+    {
+      "t": 3278.07,
+      "text": "no star is truly standing still!"
+    },
+    {
+      "t": 3280.22,
+      "text": "Every star is moving through space, and that motion, if observed long enough,"
+    },
+    {
+      "t": 3284.86,
+      "text": "reveals itself as a slow apparent drift across the sky, called proper motion — symbol mu."
+    },
+    {
+      "t": 3290.58,
+      "text": "The formula linking proper motion mu to the star's true TANGENTIAL velocity — meaning the velocity component perpendicular to our line of sight — is:"
     },
     {
       "t": 3299.52,
-      "text": "vt, in km/s, equals 4.74, times mu (in arcseconds per year), times d (in parsecs). And I want you to notice right away: this is the TANGENTIAL velocity, vt, completely different from the RADIAL velocity, vr, which is the velocity component along the line of sight, measured through the Doppler effect in spectroscopy (redshift or blueshift of spectral lines) — these two types of velocity are measured by two completely different methods, and you have to combine both to get the true, full three-dimensional space velocity of a star. Where does that constant, 4.74, in the formula come from? It's not some arbitrary experimentally-measured constant — it's simply the result of a pure unit conversion: one astronomical unit per year is approximately equal to 4.7405 km/s — this is just taking the distance 149.6 million kilometers (one AU) and dividing by the number of seconds in a year, then converting to km/s."
+      "text": "vt, in km/s, equals 4.74, times mu (in arcseconds per year), times d (in parsecs)."
+    },
+    {
+      "t": 3305.54,
+      "text": "And I want you to notice right away:"
+    },
+    {
+      "t": 3308.75,
+      "text": "this is the TANGENTIAL velocity, vt, completely different from the RADIAL velocity, vr,"
+    },
+    {
+      "t": 3313.97,
+      "text": "which is the velocity component along the line of sight,"
+    },
+    {
+      "t": 3317.99,
+      "text": "measured through the Doppler effect in spectroscopy (redshift or blueshift of spectral lines) — these two types of velocity are measured by two completely different methods,"
+    },
+    {
+      "t": 3328.43,
+      "text": "and you have to combine both to get the true, full three-dimensional space velocity of a star."
+    },
+    {
+      "t": 3335.25,
+      "text": "Where does that constant, 4.74, in the formula come from?"
+    },
+    {
+      "t": 3339.27,
+      "text": "It's not some arbitrary experimentally-measured constant — it's simply the result of a pure unit conversion:"
+    },
+    {
+      "t": 3345.69,
+      "text": "one astronomical unit per year is approximately equal to 4.7405 km/s — this is just taking the distance 149.6 million kilometers (one AU) and dividing by the number of seconds in a year,"
+    },
+    {
+      "t": 3358.94,
+      "text": "then converting to km/s."
     },
     {
       "t": 3360.55,
-      "text": "Combine that number with the definition of the parsec — that one parsec is exactly the distance at which one AU subtends one arcsecond — and you get exactly the constant 4.74 that appears in the tangential velocity formula. There's nothing mysterious about it — it's just a unit conversion, neatly packaged into one very convenient number. Now, let me tell you the story of Barnard's Star — one of the most famous stars in the history of positional astronomy, even though it's just a faint red dwarf, completely invisible to the naked eye — if you went outside tonight and looked up, no matter how dark the sky, you would never spot it yourself among thousands of other points of light; it only shows up on long-exposure photographs taken through a telescope. What makes Barnard's Star special is that it holds the RECORD for the largest APPARENT proper motion in the entire night sky: mu equals 10.3577 arcseconds per year! An enormous number compared to almost every other star."
+      "text": "Combine that number with the definition of the parsec — that one parsec is exactly the distance at which one AU subtends one arcsecond — and you get exactly the constant 4.74 that appears in the tangential velocity formula."
+    },
+    {
+      "t": 3373.54,
+      "text": "There's nothing mysterious about it — it's just a unit conversion, neatly packaged into one very convenient number."
+    },
+    {
+      "t": 3379.54,
+      "text": "Now,"
+    },
+    {
+      "t": 3379.87,
+      "text": "let me tell you the story of Barnard's Star — one of the most famous stars in the history of positional astronomy,"
+    },
+    {
+      "t": 3387.2,
+      "text": "even though it's just a faint red dwarf,"
+    },
+    {
+      "t": 3389.87,
+      "text": "completely invisible to the naked eye — if you went outside tonight and looked up,"
+    },
+    {
+      "t": 3394.87,
+      "text": "no matter how dark the sky,"
+    },
+    {
+      "t": 3396.86,
+      "text": "you would never spot it yourself among thousands of other points of light; it only shows up on long-exposure photographs taken through a telescope."
+    },
+    {
+      "t": 3404.86,
+      "text": "What makes Barnard's Star special is that it holds the RECORD for the largest APPARENT proper motion in the entire night sky:"
+    },
+    {
+      "t": 3412.19,
+      "text": "mu equals 10.3577 arcseconds per year!"
+    },
+    {
+      "t": 3414.19,
+      "text": "An enormous number compared to almost every other star."
     },
     {
       "t": 3417.19,
-      "text": "Its parallax, p equals 0.549 arcseconds, gives a distance d equals one divided by 0.549, approximately equal to 1.822 parsecs. Let's calculate its tangential velocity, step by step: vt equals 4.74, times 10.3577, times 1.822. Multiplying step by step: 4.74 times 10.3577, approximately 49.1. Then 49.1 times 1.822, approximately equal to EIGHTY-NINE POINT FOUR km/s. That's the tangential velocity — the component moving across the sky. But Barnard's Star also has a radial velocity, measured via the Doppler effect: vr equals negative 110.6 km/s — the negative sign means it's moving TOWARD us, not away. Combining both components using the Pythagorean theorem for three-dimensional space velocity: v equals the square root of (vr squared plus vt squared), equals the square root of (110.6 squared, plus 89.4 squared). 110.6 squared is approximately 12,232; 89.4 squared is approximately 7,992. Adding those, 20,224."
+      "text": "Its parallax, p equals 0.549 arcseconds, gives a distance d equals one divided by 0.549,"
+    },
+    {
+      "t": 3425.76,
+      "text": "approximately equal to 1.822 parsecs."
+    },
+    {
+      "t": 3428.62,
+      "text": "Let's calculate its tangential velocity, step by step:"
+    },
+    {
+      "t": 3433.19,
+      "text": "vt equals 4.74, times 10.3577, times 1.822."
+    },
+    {
+      "t": 3437.19,
+      "text": "Multiplying step by step:"
+    },
+    {
+      "t": 3439.47,
+      "text": "4.74 times 10.3577, approximately 49.1."
+    },
+    {
+      "t": 3442.33,
+      "text": "Then 49.1 times 1.822, approximately equal to EIGHTY-NINE POINT FOUR km/s."
+    },
+    {
+      "t": 3448.61,
+      "text": "That's the tangential velocity — the component moving across the sky."
+    },
+    {
+      "t": 3454.9,
+      "text": "But Barnard's Star also has a radial velocity, measured via the Doppler effect:"
+    },
+    {
+      "t": 3462.33,
+      "text": "vr equals negative 110.6 km/s — the negative sign means it's moving TOWARD us, not away."
+    },
+    {
+      "t": 3471.47,
+      "text": "Combining both components using the Pythagorean theorem for three-dimensional space velocity:"
+    },
+    {
+      "t": 3477.75,
+      "text": "v equals the square root of (vr squared plus vt squared), equals the square root of (110.6 squared,"
+    },
+    {
+      "t": 3488.04,
+      "text": "plus 89.4 squared)."
+    },
+    {
+      "t": 3489.75,
+      "text": "110.6 squared is approximately 12,232; 89.4 squared is approximately 7,992."
+    },
+    {
+      "t": 3495.47,
+      "text": "Adding those, 20,224."
     },
     {
       "t": 3497.18,
-      "text": "The square root of that number is approximately ONE HUNDRED FORTY-TWO POINT TWO km/s. That's the true speed, in three-dimensional space, at which Barnard's Star is moving. And from those two velocity components, we can also compute the angle between the star's true direction of motion in space and our line of sight: arctan of (vt divided by the absolute value of vr), equals arctan of (89.4 divided by 110.6), approximately equal to THIRTY-NINE DEGREES. This angle is smaller than forty-five degrees, meaning the velocity component along the line of sight — vr, at 110.6 — is LARGER than the component perpendicular to the line of sight — vt, at 89.4. In other words: Barnard's Star is mostly moving STRAIGHT TOWARD US, rather than sliding sideways across the sky. At this point, I want to clear up a point that's VERY easy to confuse: Barnard's Star holds the record for the largest APPARENT proper motion — but Proxima Centauri, which we talked about in Section 6, is the NEAREST star to us."
+      "text": "The square root of that number is approximately ONE HUNDRED FORTY-TWO POINT TWO km/s."
+    },
+    {
+      "t": 3502.34,
+      "text": "That's the true speed, in three-dimensional space, at which Barnard's Star is moving."
+    },
+    {
+      "t": 3507.13,
+      "text": "And from those two velocity components,"
+    },
+    {
+      "t": 3509.34,
+      "text": "we can also compute the angle between the star's true direction of motion in space and our line of sight:"
+    },
+    {
+      "t": 3516.71,
+      "text": "arctan of (vt divided by the absolute value of vr), equals arctan of (89.4 divided by 110.6),"
+    },
+    {
+      "t": 3522.98,
+      "text": "approximately equal to THIRTY-NINE DEGREES."
+    },
+    {
+      "t": 3524.82,
+      "text": "This angle is smaller than forty-five degrees, meaning the velocity component along the line of sight — vr,"
+    },
+    {
+      "t": 3531.45,
+      "text": "at 110.6 — is LARGER than the component perpendicular to the line of sight — vt, at 89.4."
+    },
+    {
+      "t": 3538.09,
+      "text": "In other words:"
+    },
+    {
+      "t": 3539.19,
+      "text": "Barnard's Star is mostly moving STRAIGHT TOWARD US, rather than sliding sideways across the sky."
+    },
+    {
+      "t": 3544.72,
+      "text": "At this point, I want to clear up a point that's VERY easy to confuse:"
+    },
+    {
+      "t": 3550.25,
+      "text": "Barnard's Star holds the record for the largest APPARENT proper motion — but Proxima Centauri,"
+    },
+    {
+      "t": 3555.78,
+      "text": "which we talked about in Section 6, is the NEAREST star to us."
     },
     {
       "t": 3560.57,
-      "text": "These are TWO COMPLETELY DIFFERENT records — one about apparent angular drift across the sky, one about distance — and they're very easy to mix up into one if you're not careful, since both are famous \"nearby stars\" that often get mentioned together. And here's another classic trap, related to the relationship between proper motion mu and the true tangential velocity vt: suppose Star A is nearby, at a distance d equal to two parsecs, with mu equal to two arcseconds per year; and Star B is MUCH FARTHER away, at a distance d equal to fifty parsecs, but ALSO has mu equal to two arcseconds per year — meaning, as seen from Earth, both stars appear to drift across the sky at the same angular rate. Question: which star has the larger TRUE tangential velocity, vt? Many people's intuition might say \"they must be equal, since mu is the same\" — but that's WRONG. Because vt equals 4.74 times mu times d, for the SAME value of mu, vt scales DIRECTLY with d."
+      "text": "These are TWO COMPLETELY DIFFERENT records — one about apparent angular drift across the sky,"
+    },
+    {
+      "t": 3565.63,
+      "text": "one about distance — and they're very easy to mix up into one if you're not careful,"
+    },
+    {
+      "t": 3571.36,
+      "text": "since both are famous \"nearby stars\" that often get mentioned together."
+    },
+    {
+      "t": 3575.07,
+      "text": "And here's another classic trap,"
+    },
+    {
+      "t": 3576.76,
+      "text": "related to the relationship between proper motion mu and the true tangential velocity vt:"
+    },
+    {
+      "t": 3581.48,
+      "text": "suppose Star A is nearby, at a distance d equal to two parsecs,"
+    },
+    {
+      "t": 3585.87,
+      "text": "with mu equal to two arcseconds per year; and Star B is MUCH FARTHER away,"
+    },
+    {
+      "t": 3590.93,
+      "text": "at a distance d equal to fifty parsecs,"
+    },
+    {
+      "t": 3593.62,
+      "text": "but ALSO has mu equal to two arcseconds per year — meaning, as seen from Earth,"
+    },
+    {
+      "t": 3599.02,
+      "text": "both stars appear to drift across the sky at the same angular rate."
+    },
+    {
+      "t": 3603.4,
+      "text": "Question:"
+    },
+    {
+      "t": 3603.74,
+      "text": "which star has the larger TRUE tangential velocity, vt?"
+    },
+    {
+      "t": 3606.78,
+      "text": "Many people's intuition might say \"they must be equal, since mu is the same\" — but that's WRONG."
+    },
+    {
+      "t": 3612.85,
+      "text": "Because vt equals 4.74 times mu times d, for the SAME value of mu,"
+    },
+    {
+      "t": 3617.57,
+      "text": "vt scales DIRECTLY with d."
     },
     {
       "t": 3619.26,
-      "text": "Star B, being twenty-five times farther than Star A (fifty divided by two equals twenty-five), must have a TRUE tangential velocity exactly TWENTY-FIVE TIMES LARGER than Star A, in order to produce the same apparent drift angle mu when viewed from such a much greater distance. This is a very important physics lesson: equal APPARENT proper motion does NOT mean equal TRUE velocity — distance always has to be factored in. To close out this section, let me repeat the key numbers one more time: the formula vt equals 4.74 times mu times d; clearly distinguishing vt (tangential, measured from proper motion) from vr (radial, measured from Doppler shift); and remember Barnard's Star with this chain of figures: distance 1.822 parsecs, vt approximately 89.4 km/s, combined space velocity approximately 142.2 km/s, direction angle approximately thirty-nine degrees. Let's run back through this whole calculation chain once, quickly, because it packs almost the entirety of Section 7 into one breath:"
+      "text": "Star B, being twenty-five times farther than Star A (fifty divided by two equals twenty-five),"
+    },
+    {
+      "t": 3625.52,
+      "text": "must have a TRUE tangential velocity exactly TWENTY-FIVE TIMES LARGER than Star A,"
+    },
+    {
+      "t": 3630.95,
+      "text": "in order to produce the same apparent drift angle mu when viewed from such a much greater distance."
+    },
+    {
+      "t": 3638.47,
+      "text": "This is a very important physics lesson:"
+    },
+    {
+      "t": 3641.39,
+      "text": "equal APPARENT proper motion does NOT mean equal TRUE velocity — distance always has to be factored in."
+    },
+    {
+      "t": 3648.91,
+      "text": "To close out this section, let me repeat the key numbers one more time:"
+    },
+    {
+      "t": 3654.76,
+      "text": "the formula vt equals 4.74 times mu times d; clearly distinguishing vt (tangential,"
+    },
+    {
+      "t": 3660.19,
+      "text": "measured from proper motion) from vr (radial,"
+    },
+    {
+      "t": 3663.11,
+      "text": "measured from Doppler shift); and remember Barnard's Star with this chain of figures:"
+    },
+    {
+      "t": 3668.54,
+      "text": "distance 1.822 parsecs, vt approximately 89.4 km/s, combined space velocity approximately 142.2 km/s, direction angle approximately thirty-nine degrees."
+    },
+    {
+      "t": 3676.06,
+      "text": "Let's run back through this whole calculation chain once, quickly,"
+    },
+    {
+      "t": 3680.24,
+      "text": "because it packs almost the entirety of Section 7 into one breath:"
     },
     {
       "t": 3685.25,
-      "text": "we START from parallax, p equals 0.549 arcseconds — that's Section 6's technique. From that we derive distance, d equals one over p, equals 1.822 parsecs — still Section 6. Then we BRIDGE into Section 7: take that distance d, multiply by the proper motion mu equal to 10.3577, multiply by the constant 4.74, and we get the tangential velocity vt, approximately 89.4 km/s. Then we BRING IN a piece of information from a completely different method — Doppler spectroscopy — giving us the radial velocity vr equal to negative 110.6 km/s. And finally, we COMBINE those two pieces, vt and vr, using the Pythagorean theorem, to get the full space velocity, 142.2 km/s. Looking back at this whole chain, you can see:"
+      "text": "we START from parallax, p equals 0.549 arcseconds — that's Section 6's technique."
+    },
+    {
+      "t": 3691.06,
+      "text": "From that we derive distance, d equals one over p, equals 1.822 parsecs — still Section 6."
+    },
+    {
+      "t": 3698.66,
+      "text": "Then we BRIDGE into Section 7:"
+    },
+    {
+      "t": 3701.34,
+      "text": "take that distance d, multiply by the proper motion mu equal to 10.3577, multiply by the constant 4.74,"
+    },
+    {
+      "t": 3709.38,
+      "text": "and we get the tangential velocity vt, approximately 89.4 km/s."
+    },
+    {
+      "t": 3713.85,
+      "text": "Then we BRING IN a piece of information from a completely different method — Doppler spectroscopy — giving us the radial velocity vr equal to negative 110.6 km/s."
+    },
+    {
+      "t": 3726.36,
+      "text": "And finally, we COMBINE those two pieces, vt and vr, using the Pythagorean theorem,"
+    },
+    {
+      "t": 3732.62,
+      "text": "to get the full space velocity, 142.2 km/s."
+    },
+    {
+      "t": 3736.19,
+      "text": "Looking back at this whole chain, you can see:"
     },
     {
       "t": 3740.21,
-      "text": "to know how fast a star is really flying, in true three-dimensional space, we have to combine THREE completely independent measurements — measuring the parallax angle, measuring the apparent drift angle over time, and measuring the Doppler spectrum — three techniques, three tools, but combined together, they produce one complete physical picture. This is exactly the spirit of \"having to reason indirectly from light\" that we talked about back in Section 1 — now you've seen exactly how it works in practice, with a real example, a real star. Section 8 — Measuring Proper Motion from a Real CCD Image; Bridging to Part 02 Now, before we wrap up Part 01, I want to show you that the proper motion formula isn't just something on paper — I want to show you how it's actually measured, using the very tools we'll study in later parts of this series — the CCD camera. Here's a very concrete practical problem: suppose you have two CCD images of the same star, taken exactly ten years apart."
+      "text": "to know how fast a star is really flying, in true three-dimensional space,"
+    },
+    {
+      "t": 3744.64,
+      "text": "we have to combine THREE completely independent measurements — measuring the parallax angle,"
+    },
+    {
+      "t": 3749.07,
+      "text": "measuring the apparent drift angle over time, and measuring the Doppler spectrum — three techniques, three tools,"
+    },
+    {
+      "t": 3754.86,
+      "text": "but combined together, they produce one complete physical picture."
+    },
+    {
+      "t": 3757.93,
+      "text": "This is exactly the spirit of \"having to reason indirectly from light\" that we talked about back in Section 1 — now you've seen exactly how it works in practice,"
+    },
+    {
+      "t": 3768.15,
+      "text": "with a real example, a real star."
+    },
+    {
+      "t": 3770.54,
+      "text": "Section 8 — Measuring Proper Motion from a Real CCD Image; Bridging to Part 02 Now,"
+    },
+    {
+      "t": 3775.99,
+      "text": "before we wrap up Part 01,"
+    },
+    {
+      "t": 3778.03,
+      "text": "I want to show you that the proper motion formula isn't just something on paper — I want to show you how it's actually measured,"
+    },
+    {
+      "t": 3786.55,
+      "text": "using the very tools we'll study in later parts of this series — the CCD camera."
+    },
+    {
+      "t": 3792.0,
+      "text": "Here's a very concrete practical problem:"
+    },
+    {
+      "t": 3794.05,
+      "text": "suppose you have two CCD images of the same star, taken exactly ten years apart."
     },
     {
       "t": 3799.16,
-      "text": "Comparing the two images, you see the star has shifted fifteen pixels on the image plane. And you know the telescope's \"plate scale\" — meaning how many arcseconds on the sky correspond to each pixel — is 0.2 arcseconds per pixel. Question: what is this star's proper motion mu? The calculation is very direct: first, convert the shift from pixels to a true angle on the sky: fifteen pixels, times 0.2 arcseconds per pixel, equals THREE arcseconds — that's the total shift over those ten years. Then divide by the time: three arcseconds, divided by ten years, equals ZERO POINT THREE arcseconds per year. That's this star's mu. This little problem, simple as it is, is actually a very important bridge — it shows you that the concept of \"plate scale,\" which we've only briefly touched on in Section 3 when talking about telescopes, comes back and becomes a real measuring tool, once combined with CCD images taken at two different times."
+      "text": "Comparing the two images, you see the star has shifted fifteen pixels on the image plane."
+    },
+    {
+      "t": 3804.81,
+      "text": "And you know the telescope's \"plate scale\" — meaning how many arcseconds on the sky correspond to each pixel — is 0.2 arcseconds per pixel."
+    },
+    {
+      "t": 3813.65,
+      "text": "Question:"
+    },
+    {
+      "t": 3814.0,
+      "text": "what is this star's proper motion mu?"
+    },
+    {
+      "t": 3816.47,
+      "text": "The calculation is very direct:"
+    },
+    {
+      "t": 3818.24,
+      "text": "first, convert the shift from pixels to a true angle on the sky:"
+    },
+    {
+      "t": 3822.83,
+      "text": "fifteen pixels, times 0.2 arcseconds per pixel,"
+    },
+    {
+      "t": 3825.31,
+      "text": "equals THREE arcseconds — that's the total shift over those ten years."
+    },
+    {
+      "t": 3829.55,
+      "text": "Then divide by the time:"
+    },
+    {
+      "t": 3831.32,
+      "text": "three arcseconds, divided by ten years, equals ZERO POINT THREE arcseconds per year."
+    },
+    {
+      "t": 3835.91,
+      "text": "That's this star's mu."
+    },
+    {
+      "t": 3837.32,
+      "text": "This little problem, simple as it is,"
+    },
+    {
+      "t": 3839.8,
+      "text": "is actually a very important bridge — it shows you that the concept of \"plate scale,\" which we've only briefly touched on in Section 3 when talking about telescopes,"
+    },
+    {
+      "t": 3850.05,
+      "text": "comes back and becomes a real measuring tool, once combined with CCD images taken at two different times."
     },
     {
       "t": 3856.41,
-      "text": "And this is also exactly the real-world method positional astronomers use to build the massive proper-motion catalogs like Hipparcos or Gaia that we've mentioned. And speaking of plate scale, let me plant a seed for the upcoming Part 02: the precise angular resolution formula — the Rayleigh criterion — is written as theta equals 1.22, times lambda (wavelength), divided by D (telescope diameter). If you're curious, let's quickly compute it with D equal to one meter, lambda equal to 550 nanometers: theta equals 1.22 times 550 times ten to the minus nine, divided by one, approximately equal to 6.71 times ten to the minus seven radians — converting to arcseconds by multiplying by 206,265 (that number again!), we get approximately ZERO POINT FOURTEEN arcseconds. We'll learn this number FULLY, in detail, and use it extensively in Part 02 — for now, just think of this as a \"see you again soon.\" I want to spend a bit more time here so you can clearly see:"
+      "text": "And this is also exactly the real-world method positional astronomers use to build the massive proper-motion catalogs like Hipparcos or Gaia that we've mentioned."
+    },
+    {
+      "t": 3865.73,
+      "text": "And speaking of plate scale, let me plant a seed for the upcoming Part 02:"
+    },
+    {
+      "t": 3871.56,
+      "text": "the precise angular resolution formula — the Rayleigh criterion — is written as theta equals 1.22,"
+    },
+    {
+      "t": 3877.77,
+      "text": "times lambda (wavelength), divided by D (telescope diameter)."
+    },
+    {
+      "t": 3880.88,
+      "text": "If you're curious, let's quickly compute it with D equal to one meter, lambda equal to 550 nanometers:"
+    },
+    {
+      "t": 3887.87,
+      "text": "theta equals 1.22 times 550 times ten to the minus nine, divided by one,"
+    },
+    {
+      "t": 3893.31,
+      "text": "approximately equal to 6.71 times ten to the minus seven radians — converting to arcseconds by multiplying by 206,265 (that number again!),"
+    },
+    {
+      "t": 3901.86,
+      "text": "we get approximately ZERO POINT FOURTEEN arcseconds."
+    },
+    {
+      "t": 3904.57,
+      "text": "We'll learn this number FULLY, in detail, and use it extensively in Part 02 — for now,"
+    },
+    {
+      "t": 3911.18,
+      "text": "just think of this as a \"see you again soon.\" I want to spend a bit more time here so you can clearly see:"
     },
     {
       "t": 3920.5,
-      "text": "this CCD-based proper-motion problem, short as it is, is a very compact example of how the topics in this entire course connect to each other. Notice: to solve this problem, you need THREE pieces of knowledge, coming from THREE different parts of the course. The first piece, \"plate scale\" — the relationship between distance on the focal plane (measured in pixels or millimeters) and angle on the sky (measured in arcseconds) — comes from the telescope optics section, which we've only lightly touched in Section 3, and we'll learn the full formula, S equals 206,265 divided by F, in Part 02. The second piece is the concept of pixels and the CCD detector itself — the very \"image\" you're measuring on — a topic that gets its own dedicated part, Part 03 \"CCD Detectors,\" about how these semiconductor chips turn photons into readable electrical signal, pixel by pixel."
+      "text": "this CCD-based proper-motion problem, short as it is,"
+    },
+    {
+      "t": 3923.44,
+      "text": "is a very compact example of how the topics in this entire course connect to each other."
+    },
+    {
+      "t": 3929.69,
+      "text": "Notice:"
+    },
+    {
+      "t": 3930.06,
+      "text": "to solve this problem, you need THREE pieces of knowledge, coming from THREE different parts of the course."
+    },
+    {
+      "t": 3936.68,
+      "text": "The first piece,"
+    },
+    {
+      "t": 3937.78,
+      "text": "\"plate scale\" — the relationship between distance on the focal plane (measured in pixels or millimeters) and angle on the sky (measured in arcseconds) — comes from the telescope optics section,"
+    },
+    {
+      "t": 3949.17,
+      "text": "which we've only lightly touched in Section 3, and we'll learn the full formula,"
+    },
+    {
+      "t": 3954.32,
+      "text": "S equals 206,265 divided by F, in Part 02."
+    },
+    {
+      "t": 3957.63,
+      "text": "The second piece is the concept of pixels and the CCD detector itself — the very \"image\" you're measuring on — a topic that gets its own dedicated part,"
+    },
+    {
+      "t": 3968.29,
+      "text": "Part 03 \"CCD Detectors,\" about how these semiconductor chips turn photons into readable electrical signal, pixel by pixel."
     },
     {
       "t": 3974.9,
-      "text": "And the third piece is exactly the proper motion formula, mu equals delta-theta over delta-t, that we just learned in this very Section 7 of Part 01. Three pieces, from three different parts of the course, coming together just to answer one seemingly simple question: \"how far has this star moved, and over how long?\" This is exactly why I keep telling you not to study each part in isolation — the knowledge in this \"Methods for Astrophysics\" course is designed to STACK on top of itself, with every later part always needing the tools from the part before it. Section 9 — Summary & Bridge to Part 02 We've covered quite a lot of ground in this Part 01, so I want to spend this final section summarizing everything once more — and this time, I'll try to put it as briefly and tightly as possible, like a quick review sheet before we move on to Part 02. Point one:"
+      "text": "And the third piece is exactly the proper motion formula, mu equals delta-theta over delta-t,"
+    },
+    {
+      "t": 3979.65,
+      "text": "that we just learned in this very Section 7 of Part 01."
+    },
+    {
+      "t": 3983.44,
+      "text": "Three pieces, from three different parts of the course, coming together just to answer one seemingly simple question:"
+    },
+    {
+      "t": 3989.14,
+      "text": "\"how far has this star moved,"
+    },
+    {
+      "t": 3991.04,
+      "text": "and over how long?\" This is exactly why I keep telling you not to study each part in isolation — the knowledge in this \"Methods for Astrophysics\" course is designed to STACK on top of itself,"
+    },
+    {
+      "t": 4002.42,
+      "text": "with every later part always needing the tools from the part before it."
+    },
+    {
+      "t": 4006.54,
+      "text": "Section 9 — Summary & Bridge to Part 02 We've covered quite a lot of ground in this Part 01,"
+    },
+    {
+      "t": 4012.86,
+      "text": "so I want to spend this final section summarizing everything once more — and this time,"
+    },
+    {
+      "t": 4017.93,
+      "text": "I'll try to put it as briefly and tightly as possible,"
+    },
+    {
+      "t": 4021.4,
+      "text": "like a quick review sheet before we move on to Part 02."
+    },
+    {
+      "t": 4025.2,
+      "text": "Point one:"
     },
     {
       "t": 4025.83,
-      "text": "The universe is the only laboratory we have — observation only, no intervention; only the past, never the present; only a single snapshot; and the only thing we actually hold is light. This is why astronomy depends so heavily on statistics and error analysis. Point two: The atmosphere is a selective filter, opening two major windows — optical and radio — and there are three observing platforms — ground, balloon-aircraft, space — applied in turn to each wavelength band as we move from radio, infrared, optical, ultraviolet, to X-ray and gamma-ray. And remember the ONE exception: very-high-energy gamma rays can still be observed from the ground, thanks to Cherenkov radiation from secondary particle showers. Point three:"
+      "text": "The universe is the only laboratory we have — observation only, no intervention; only the past,"
+    },
+    {
+      "t": 4032.02,
+      "text": "never the present; only a single snapshot; and the only thing we actually hold is light."
+    },
+    {
+      "t": 4038.21,
+      "text": "This is why astronomy depends so heavily on statistics and error analysis."
+    },
+    {
+      "t": 4042.85,
+      "text": "Point two:"
+    },
+    {
+      "t": 4043.62,
+      "text": "The atmosphere is a selective filter,"
+    },
+    {
+      "t": 4045.94,
+      "text": "opening two major windows — optical and radio — and there are three observing platforms — ground, balloon-aircraft,"
+    },
+    {
+      "t": 4052.9,
+      "text": "space — applied in turn to each wavelength band as we move from radio, infrared, optical, ultraviolet,"
+    },
+    {
+      "t": 4059.48,
+      "text": "to X-ray and gamma-ray."
+    },
+    {
+      "t": 4061.03,
+      "text": "And remember the ONE exception:"
+    },
+    {
+      "t": 4062.96,
+      "text": "very-high-energy gamma rays can still be observed from the ground, thanks to Cherenkov radiation from secondary particle showers."
+    },
+    {
+      "t": 4069.92,
+      "text": "Point three:"
     },
     {
       "t": 4070.69,
-      "text": "A telescope has two functions — seeing more detail (resolution) and seeing fainter objects (light-gathering power scaling as D squared) — and there's a technical ceiling of about eight meters for a single solid-cast mirror, overcome by the trick of segmented mirror tiling, like the thirty-six hexagonal segments of the Keck telescope. Point four, and this is the \"mother formula\" of today's whole lesson: converting Alt-az to HA-Dec, with three spherical trigonometry formulas, from which, by setting the hour angle H to zero, we derive the culmination formula — maximum altitude equals ninety degrees minus the absolute value of (phi minus delta) — and the circumpolar condition. Point five: distances in the universe are measured in parsecs, a unit defined directly from the small-angle formula — one parsec is the distance at which one AU subtends one arcsecond — and measured using the parallax method, with the wonderfully compact formula: d equals one over p. And point six, the last one:"
+      "text": "A telescope has two functions — seeing more detail (resolution) and seeing fainter objects (light-gathering power scaling as D squared) — and there's a technical ceiling of about eight meters for a single solid-cast mirror,"
+    },
+    {
+      "t": 4083.49,
+      "text": "overcome by the trick of segmented mirror tiling, like the thirty-six hexagonal segments of the Keck telescope."
+    },
+    {
+      "t": 4089.71,
+      "text": "Point four, and this is the \"mother formula\" of today's whole lesson:"
+    },
+    {
+      "t": 4094.1,
+      "text": "converting Alt-az to HA-Dec, with three spherical trigonometry formulas, from which,"
+    },
+    {
+      "t": 4098.12,
+      "text": "by setting the hour angle H to zero,"
+    },
+    {
+      "t": 4101.04,
+      "text": "we derive the culmination formula — maximum altitude equals ninety degrees minus the absolute value of (phi minus delta) — and the circumpolar condition."
+    },
+    {
+      "t": 4109.82,
+      "text": "Point five:"
+    },
+    {
+      "t": 4110.55,
+      "text": "distances in the universe are measured in parsecs,"
+    },
+    {
+      "t": 4113.48,
+      "text": "a unit defined directly from the small-angle formula — one parsec is the distance at which one AU subtends one arcsecond — and measured using the parallax method,"
+    },
+    {
+      "t": 4123.72,
+      "text": "with the wonderfully compact formula:"
+    },
+    {
+      "t": 4125.54,
+      "text": "d equals one over p."
+    },
+    {
+      "t": 4127.37,
+      "text": "And point six, the last one:"
     },
     {
       "t": 4129.57,
-      "text": "a star's proper motion, measured as the apparent angular drift mu across the sky, relates to the true tangential velocity through the formula vt equals 4.74 times mu times d — and has to be combined with the radial velocity measured via Doppler to get the full space velocity. Those six points — light as the only direct observation we have, atmospheric windows, telescope size, the Alt-az–HA-Dec mother formula, the definitions of parsec and parallax, and proper motion — are exactly the foundational toolkit I want you to carry forward into Part 02 of this series. Why do I emphasize \"carry forward\"?"
+      "text": "a star's proper motion, measured as the apparent angular drift mu across the sky,"
+    },
+    {
+      "t": 4134.7,
+      "text": "relates to the true tangential velocity through the formula vt equals 4.74 times mu times d — and has to be combined with the radial velocity measured via Doppler to get the full space velocity."
+    },
+    {
+      "t": 4147.55,
+      "text": "Those six points — light as the only direct observation we have, atmospheric windows, telescope size,"
+    },
+    {
+      "t": 4153.42,
+      "text": "the Alt-az–HA-Dec mother formula, the definitions of parsec and parallax,"
+    },
+    {
+      "t": 4157.09,
+      "text": "and proper motion — are exactly the foundational toolkit I want you to carry forward into Part 02 of this series."
+    },
+    {
+      "t": 4164.79,
+      "text": "Why do I emphasize \"carry forward\"?"
     },
     {
       "t": 4166.99,
-      "text": "Because in Part 02, we're going to learn how to SEE a star clearly — meaning, we'll dig deep into telescope optics, into the Rayleigh criterion I just planted a seed for back in Section 8, and especially, into how the atmosphere DISTORTS our images — the phenomenon of differential chromatic refraction, DCR, which we only briefly touched on in Section 4, with the Filippenko 1982 case study, will now be presented in full, with real data from an actual scientific plot. And to understand how the atmosphere distorts the image of a star, you MUST already know where that star is in the sky — meaning, you need exactly the Alt-az and HA-Dec coordinate systems we just learned today. That's exactly why I pulled the coordinate-systems topic forward into this Part 01, instead of leaving it in its original position in the middle of the lecture. Before we part ways, let me leave you with one image to carry with you:"
+      "text": "Because in Part 02, we're going to learn how to SEE a star clearly — meaning,"
+    },
+    {
+      "t": 4172.32,
+      "text": "we'll dig deep into telescope optics,"
+    },
+    {
+      "t": 4174.32,
+      "text": "into the Rayleigh criterion I just planted a seed for back in Section 8, and especially,"
+    },
+    {
+      "t": 4179.65,
+      "text": "into how the atmosphere DISTORTS our images — the phenomenon of differential chromatic refraction, DCR,"
+    },
+    {
+      "t": 4184.65,
+      "text": "which we only briefly touched on in Section 4, with the Filippenko 1982 case study,"
+    },
+    {
+      "t": 4189.64,
+      "text": "will now be presented in full, with real data from an actual scientific plot."
+    },
+    {
+      "t": 4194.3,
+      "text": "And to understand how the atmosphere distorts the image of a star,"
+    },
+    {
+      "t": 4198.3,
+      "text": "you MUST already know where that star is in the sky — meaning,"
+    },
+    {
+      "t": 4202.63,
+      "text": "you need exactly the Alt-az and HA-Dec coordinate systems we just learned today."
+    },
+    {
+      "t": 4206.96,
+      "text": "That's exactly why I pulled the coordinate-systems topic forward into this Part 01,"
+    },
+    {
+      "t": 4211.29,
+      "text": "instead of leaving it in its original position in the middle of the lecture."
+    },
+    {
+      "t": 4215.95,
+      "text": "Before we part ways, let me leave you with one image to carry with you:"
     },
     {
       "t": 4220.95,
-      "text": "next time you happen to stand under a truly dark night sky, no city lights around, try looking at any star, and silently work through it in your head — what altitude and azimuth is it at, relative to you; how far away is it, in parsecs; and it is, quite possibly, quietly drifting through space, at some velocity that someone, at some observatory, once measured. Looking at a star that way — not just as a point of light, but as a coordinate, a distance, a velocity — is exactly what it means to start seeing the sky through the eyes of an observational astronomer. Thank you for listening to all of Part 01 of the \"Methods for Astrophysics\" podcast series. See you in Part 02, where we'll talk about telescope optics, atmospheric refraction, and the phenomenon of seeing — why stars \"twinkle,\" and why that twinkling is the number-one enemy of every ground-based observational astronomer. Technical note for the editor/narrator — not to be read aloud:"
+      "text": "next time you happen to stand under a truly dark night sky, no city lights around,"
+    },
+    {
+      "t": 4226.33,
+      "text": "try looking at any star,"
+    },
+    {
+      "t": 4228.01,
+      "text": "and silently work through it in your head — what altitude and azimuth is it at,"
+    },
+    {
+      "t": 4233.39,
+      "text": "relative to you; how far away is it, in parsecs; and it is, quite possibly,"
+    },
+    {
+      "t": 4238.44,
+      "text": "quietly drifting through space, at some velocity that someone, at some observatory, once measured."
+    },
+    {
+      "t": 4243.15,
+      "text": "Looking at a star that way — not just as a point of light, but as a coordinate,"
+    },
+    {
+      "t": 4249.2,
+      "text": "a distance,"
+    },
+    {
+      "t": 4249.87,
+      "text": "a velocity — is exactly what it means to start seeing the sky through the eyes of an observational astronomer."
+    },
+    {
+      "t": 4256.6,
+      "text": "Thank you for listening to all of Part 01 of the \"Methods for Astrophysics\" podcast series."
+    },
+    {
+      "t": 4261.98,
+      "text": "See you in Part 02, where we'll talk about telescope optics, atmospheric refraction,"
+    },
+    {
+      "t": 4266.35,
+      "text": "and the phenomenon of seeing — why stars \"twinkle,\" and why that twinkling is the number-one enemy of every ground-based observational astronomer."
+    },
+    {
+      "t": 4273.75,
+      "text": "Technical note for the editor/narrator — not to be read aloud:"
     },
     {
       "t": 4277.45,
-      "text": "every figure in this script is taken directly from site/build/buildlecturepart1.py (slides 1-65), site/build/buildlecturepart2.py (slides 37-39), and the question bank site/exercises/spherical-astrometry/bank-data.js (items SA-01 through SA-32, origin \"bosung\" — supplementary questions built on real catalog data, not verbatim slide quotes, as noted in the narration where relevant). No content beyond these sources has been fabricated. The outline's \"Not in the source\" section (cost/timeline of building GMT/TMT/ELT; optical nutation/precession/aberration) was deliberately left out of this script, as the outline specified."
+      "text": "every figure in this script is taken directly from site/build/buildlecturepart1.py (slides 1-65), site/build/buildlecturepart2.py (slides 37-39),"
+    },
+    {
+      "t": 4285.69,
+      "text": "and the question bank site/exercises/spherical-astrometry/bank-data.js (items SA-01 through SA-32,"
+    },
+    {
+      "t": 4290.64,
+      "text": "origin \"bosung\" — supplementary questions built on real catalog data, not verbatim slide quotes,"
+    },
+    {
+      "t": 4298.33,
+      "text": "as noted in the narration where relevant)."
+    },
+    {
+      "t": 4302.18,
+      "text": "No content beyond these sources has been fabricated."
+    },
+    {
+      "t": 4306.57,
+      "text": "The outline's \"Not in the source\" section (cost/timeline of building GMT/TMT/ELT; optical nutation/precession/aberration) was deliberately left out of this script,"
+    },
+    {
+      "t": 4317.57,
+      "text": "as the outline specified."
     }
   ]
 }

@@ -38,14 +38,14 @@
   const partTitleEl = document.getElementById("part-title");
   const partSubEl = document.getElementById("part-sub");
   const partsNav = document.getElementById("parts-nav");
-  const lyrPrev = document.getElementById("lyr-prev");
-  const lyrCurrent = document.getElementById("lyr-current");
-  const lyrNext = document.getElementById("lyr-next");
+  const lyricsBox = document.getElementById("lyrics");
+  const lyricsInner = document.getElementById("lyrics-inner");
 
   let partIndex = 0;
   let cues = [];
   let sessions = [];
-  let lyricsLines = [];
+  let lyricsLines = []; // merged: lyric lines + checkpoint markers, sorted by t
+  let checkpoints = [];
   let currentCueIdx = -1;
   let currentLyricIdx = -1;
   let seeking = false;
@@ -83,9 +83,21 @@
     ]);
     cues = (await cuesRes.json()).cues;
     sessions = (await sessionsRes.json()).sessions;
-    lyricsLines = (await lyricsRes.json()).lines;
+    const rawLines = (await lyricsRes.json()).lines.map((l) => ({ ...l, kind: "lyric" }));
+
+    // Checkpoints are optional: not every part has them yet, and this must not break playback if missing.
+    try {
+      const cpRes = await fetch(`timing/checkpoints-part-${p.n}.json`);
+      checkpoints = cpRes.ok ? (await cpRes.json()).checkpoints || [] : [];
+    } catch (e) {
+      checkpoints = [];
+    }
+    const cpLines = checkpoints.map((c) => ({ ...c, kind: "checkpoint" }));
+
+    lyricsLines = [...rawLines, ...cpLines].sort((a, b) => a.t - b.t);
     currentCueIdx = -1;
     currentLyricIdx = -1;
+    renderLyricsList();
 
     audio.src = `audio/part-${p.n}.mp3`;
     audio.currentTime = 0;
@@ -94,6 +106,96 @@
     if (autoplay) {
       audio.play().catch(() => {});
     }
+  }
+
+  function renderLyricsList() {
+    lyricsInner.innerHTML = "";
+    lyricsLines.forEach((line, i) => {
+      const div = document.createElement("div");
+      if (line.kind === "checkpoint") {
+        div.className = "lyr-line checkpoint-marker";
+        const n = (line.questions || line.essay_questions || []).length;
+        div.textContent = `📝 ${line.label || "Related exercise"} (${n}) — click to answer`;
+        div.onclick = () => openCheckpointModal(line);
+      } else {
+        div.className = "lyr-line";
+        div.textContent = line.text;
+      }
+      div.dataset.idx = i;
+      lyricsInner.appendChild(div);
+    });
+  }
+
+  function openCheckpointModal(cp) {
+    const wasPlaying = !audio.paused;
+    audio.pause();
+    const overlay = document.createElement("div");
+    overlay.id = "quiz-overlay";
+    const box = document.createElement("div");
+    box.id = "quiz-box";
+    overlay.appendChild(box);
+
+    const header = document.createElement("div");
+    header.className = "quiz-header";
+    header.innerHTML = `<span>${cp.label}</span>`;
+    const closeBtn = document.createElement("button");
+    closeBtn.textContent = "✕";
+    closeBtn.className = "quiz-close";
+    closeBtn.onclick = () => { document.body.removeChild(overlay); if (wasPlaying) audio.play().catch(() => {}); };
+    header.appendChild(closeBtn);
+    box.appendChild(header);
+
+    const body = document.createElement("div");
+    body.className = "quiz-body";
+    box.appendChild(body);
+
+    if (cp.questions) {
+      cp.questions.forEach((q, qi) => {
+        const qDiv = document.createElement("div");
+        qDiv.className = "quiz-q";
+        qDiv.innerHTML = `<p class="quiz-qtext"><b>Q${qi + 1}.</b> ${q.q}</p>`;
+        const optsDiv = document.createElement("div");
+        optsDiv.className = "quiz-opts";
+        q.opts.forEach((opt, oi) => {
+          const label = document.createElement("label");
+          label.className = "quiz-opt";
+          label.innerHTML = `<input type="radio" name="q${qi}-${q.id}" value="${oi}"> ${opt}`;
+          optsDiv.appendChild(label);
+        });
+        qDiv.appendChild(optsDiv);
+        const feedback = document.createElement("div");
+        feedback.className = "quiz-feedback";
+        qDiv.appendChild(feedback);
+        optsDiv.addEventListener("change", (e) => {
+          const chosen = Number(e.target.value);
+          const correct = chosen === q.correct;
+          feedback.className = "quiz-feedback " + (correct ? "ok" : "no");
+          feedback.textContent = correct
+            ? `✔ Correct. ${q.explain || ""}`
+            : `✘ Not quite — correct answer: "${q.opts[q.correct]}". ${q.explain || ""}`;
+        });
+        body.appendChild(qDiv);
+      });
+    } else if (cp.essay_questions) {
+      cp.essay_questions.forEach((q, qi) => {
+        const qDiv = document.createElement("div");
+        qDiv.className = "quiz-q";
+        qDiv.innerHTML = `<p class="quiz-qtext"><b>Q${qi + 1}.</b> ${q.q}</p>`;
+        const toggle = document.createElement("button");
+        toggle.className = "quiz-reveal";
+        toggle.textContent = "Show answer outline";
+        const ans = document.createElement("p");
+        ans.className = "quiz-feedback";
+        ans.style.display = "none";
+        ans.textContent = q.answer_outline || "";
+        toggle.onclick = () => { ans.style.display = ans.style.display === "none" ? "block" : "none"; };
+        qDiv.appendChild(toggle);
+        qDiv.appendChild(ans);
+        body.appendChild(qDiv);
+      });
+    }
+
+    document.body.appendChild(overlay);
   }
 
   function applyCue(i) {
@@ -106,10 +208,14 @@
 
   function applyLyric(i) {
     if (i === currentLyricIdx || !lyricsLines[i]) return;
+    const prevEl = lyricsInner.querySelector(".lyr-line.active");
+    if (prevEl) prevEl.classList.remove("active");
     currentLyricIdx = i;
-    lyrPrev.textContent = lyricsLines[i - 1] ? lyricsLines[i - 1].text : "";
-    lyrCurrent.textContent = lyricsLines[i].text;
-    lyrNext.textContent = lyricsLines[i + 1] ? lyricsLines[i + 1].text : "";
+    const el = lyricsInner.children[i];
+    if (el) {
+      el.classList.add("active");
+      el.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
   }
 
   function findIdxForTime(arr, t, key) {

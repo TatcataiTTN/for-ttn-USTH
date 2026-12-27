@@ -4,267 +4,3263 @@
   "lines": [
     {
       "t": 0.0,
-      "text": "Podcast \"Methods for Astrophysics\" — Part 04 CCD Data Reduction (1/2): The Three Signal Sources, Overscan Bias, Dark Full spoken script — single narrator, natural spoken English. Source: podcast/outline/part-04.md, cross-checked directly against site/build/buildlecturepart3.py (slides 31-39) and site/build/buildlecturepart2.py (slides 8, 10, 18, 26, 32), plus the real exercises IMG-EE-2 and IMG-EE-3 in site/exercises/imaging-ccd-data-reduction/bank-data.js. Target read-aloud length: over 2 hours. Section 1 — A transition anchor: a quick recap of CCD history and its advantages Welcome back to \"Methods for Astrophysics\" — the course we're working through together from the beginning, following the original syllabus of the Department of Space and Astrophysics, VNSC/VAST, taught by Phạm Tuấn Anh. This is Part 04 in our ten-part podcast series."
+      "text": "Podcast \"Methods for Astrophysics\" — Part 04 CCD Data Reduction (1/2):"
+    },
+    {
+      "t": 6.04,
+      "text": "The Three Signal Sources, Overscan Bias, Dark Full spoken script — single narrator, natural spoken English."
+    },
+    {
+      "t": 14.83,
+      "text": "Source:"
+    },
+    {
+      "t": 15.37,
+      "text": "podcast/outline/part-04.md, cross-checked directly against site/build/buildlecturepart3.py (slides 31-39) and site/build/buildlecturepart2.py (slides 8, 10, 18, 26, 32),"
+    },
+    {
+      "t": 23.61,
+      "text": "plus the real exercises IMG-EE-2 and IMG-EE-3 in site/exercises/imaging-ccd-data-reduction/bank-data.js."
+    },
+    {
+      "t": 28.55,
+      "text": "Target read-aloud length:"
+    },
+    {
+      "t": 30.2,
+      "text": "over 2 hours."
+    },
+    {
+      "t": 31.85,
+      "text": "Section 1 — A transition anchor:"
+    },
+    {
+      "t": 35.14,
+      "text": "a quick recap of CCD history and its advantages Welcome back to \"Methods for Astrophysics\" — the course we're working through together from the beginning,"
+    },
+    {
+      "t": 48.87,
+      "text": "following the original syllabus of the Department of Space and Astrophysics, VNSC/VAST, taught by Phạm Tuấn Anh."
+    },
+    {
+      "t": 58.2,
+      "text": "This is Part 04 in our ten-part podcast series."
     },
     {
       "t": 63.15,
-      "text": "If you've already listened all the way through Part 03, you've just finished the entire physics of the CCD chip — what it is, how it works, why it became the single most important light detector in modern astronomy, including the story of its different pixel architectures, how it reads out a signal, and its real limitations. And if this is your first time tuning in, that's fine too — I'll recap everything you need to catch up right now, no need to go back and listen from the start. Before we get into the main content of Part 04, I want to spend a few minutes anchoring a few milestones we covered in detail back in Part 03, because everything coming up builds directly on that foundation — if you're not solid on these, the rest of this part will be hard to follow. CCD — short for Charge-Coupled Device — was invented in nineteen sixty-nine, by two scientists, Willard Boyle and George E. Smith, at the famous AT&T Bell Labs."
+      "text": "If you've already listened all the way through Part 03,"
+    },
+    {
+      "t": 66.35,
+      "text": "you've just finished the entire physics of the CCD chip — what it is, how it works,"
+    },
+    {
+      "t": 71.8,
+      "text": "why it became the single most important light detector in modern astronomy,"
+    },
+    {
+      "t": 75.64,
+      "text": "including the story of its different pixel architectures, how it reads out a signal, and its real limitations."
+    },
+    {
+      "t": 81.41,
+      "text": "And if this is your first time tuning in,"
+    },
+    {
+      "t": 84.3,
+      "text": "that's fine too — I'll recap everything you need to catch up right now,"
+    },
+    {
+      "t": 88.78,
+      "text": "no need to go back and listen from the start."
+    },
+    {
+      "t": 91.99,
+      "text": "Before we get into the main content of Part 04,"
+    },
+    {
+      "t": 95.19,
+      "text": "I want to spend a few minutes anchoring a few milestones we covered in detail back in Part 03,"
+    },
+    {
+      "t": 101.28,
+      "text": "because everything coming up builds directly on that foundation — if you're not solid on these,"
+    },
+    {
+      "t": 106.41,
+      "text": "the rest of this part will be hard to follow."
+    },
+    {
+      "t": 109.61,
+      "text": "CCD — short for Charge-Coupled Device — was invented in nineteen sixty-nine, by two scientists,"
+    },
+    {
+      "t": 114.42,
+      "text": "Willard Boyle and George E."
+    },
+    {
+      "t": 116.02,
+      "text": "Smith, at the famous AT&T Bell Labs."
     },
     {
       "t": 118.27,
-      "text": "That was a technology milestone, NOT yet an astronomy milestone — it wasn't until nineteen seventy-four, five years later, that astronomers first mounted a CCD on a telescope to observe the real sky, instead of just using it in the lab. I'm repeating these two numbers — sixty-nine and seventy-four — not to retell the whole story again, since we already told it fully and in detail back in Part 03. Here, I'm only using them as an ANCHOR POINT — a familiar landmark for us to branch off from in a new direction. And this is exactly where I want you to pause and pay very close attention, because it will shape how you listen to the rest of this part: in Part 03, we asked \"why is an astronomical camera built the way it is\" — that's the perspective of an INSTRUMENT PHYSICIST. A CCD is a piece of silicon operating on the photoelectric effect, it has a high quantum efficiency, it has read noise, it has dark current — all of those are PROPERTIES of the chip itself."
+      "text": "That was a technology milestone, NOT yet an astronomy milestone — it wasn't until nineteen seventy-four,"
+    },
+    {
+      "t": 123.29,
+      "text": "five years later, that astronomers first mounted a CCD on a telescope to observe the real sky,"
+    },
+    {
+      "t": 128.63,
+      "text": "instead of just using it in the lab."
+    },
+    {
+      "t": 131.14,
+      "text": "I'm repeating these two numbers — sixty-nine and seventy-four — not to retell the whole story again,"
+    },
+    {
+      "t": 136.47,
+      "text": "since we already told it fully and in detail back in Part 03."
+    },
+    {
+      "t": 140.56,
+      "text": "Here,"
+    },
+    {
+      "t": 140.87,
+      "text": "I'm only using them as an ANCHOR POINT — a familiar landmark for us to branch off from in a new direction."
+    },
+    {
+      "t": 147.78,
+      "text": "And this is exactly where I want you to pause and pay very close attention,"
+    },
+    {
+      "t": 152.48,
+      "text": "because it will shape how you listen to the rest of this part:"
+    },
+    {
+      "t": 156.57,
+      "text": "in Part 03,"
+    },
+    {
+      "t": 157.51,
+      "text": "we asked \"why is an astronomical camera built the way it is\" — that's the perspective of an INSTRUMENT PHYSICIST."
+    },
+    {
+      "t": 163.79,
+      "text": "A CCD is a piece of silicon operating on the photoelectric effect, it has a high quantum efficiency,"
+    },
+    {
+      "t": 169.44,
+      "text": "it has read noise, it has dark current — all of those are PROPERTIES of the chip itself."
     },
     {
       "t": 175.09,
-      "text": "Part 04, which we're starting right now, asks a completely different question: \"what happens to CCD data AFTER it's been captured?\" — this is the perspective of an OBSERVATORY OPERATOR, someone sitting in front of a computer every night, processing hundreds of raw frames. To put it another way, so it really sticks: Part 03 answered the question \"WHAT IS a CCD\". Part 04 answers the question \"WHAT DO WE DO with the data it produces, and in what EXACT ORDER\". This is a core distinction I want you to keep in mind throughout this episode, because it will keep you from confusing the course's two original lecture decks — one belongs to Part 2 of the syllabus, the other to Part 3 — even though both talk about bias, about dark, about the very same familiar concepts. Now, let's quickly recap why CCDs became so popular, because this number is going to come back to us several more times throughout this episode, and in later episodes of the series too."
+      "text": "Part 04, which we're starting right now, asks a completely different question:"
+    },
+    {
+      "t": 179.07,
+      "text": "\"what happens to CCD data AFTER it's been captured?\" — this is the perspective of an OBSERVATORY OPERATOR,"
+    },
+    {
+      "t": 185.04,
+      "text": "someone sitting in front of a computer every night, processing hundreds of raw frames."
+    },
+    {
+      "t": 189.69,
+      "text": "To put it another way, so it really sticks:"
+    },
+    {
+      "t": 192.68,
+      "text": "Part 03 answered the question \"WHAT IS a CCD\"."
+    },
+    {
+      "t": 195.67,
+      "text": "Part 04 answers the question \"WHAT DO WE DO with the data it produces,"
+    },
+    {
+      "t": 200.31,
+      "text": "and in what EXACT ORDER\"."
+    },
+    {
+      "t": 201.97,
+      "text": "This is a core distinction I want you to keep in mind throughout this episode,"
+    },
+    {
+      "t": 206.95,
+      "text": "because it will keep you from confusing the course's two original lecture decks — one belongs to Part 2 of the syllabus,"
+    },
+    {
+      "t": 214.25,
+      "text": "the other to Part 3 — even though both talk about bias, about dark,"
+    },
+    {
+      "t": 218.9,
+      "text": "about the very same familiar concepts."
+    },
+    {
+      "t": 220.89,
+      "text": "Now, let's quickly recap why CCDs became so popular,"
+    },
+    {
+      "t": 223.88,
+      "text": "because this number is going to come back to us several more times throughout this episode,"
+    },
+    {
+      "t": 229.19,
+      "text": "and in later episodes of the series too."
     },
     {
       "t": 231.85,
-      "text": "A CCD has a quantum efficiency — QE for short — of around eighty to ninety percent. That means out of every hundred light photons hitting the chip, eighty to ninety of them get converted into a measurable electrical signal. Meanwhile, the older technology — photographic plates, what astronomers used before CCDs — only reached an efficiency of under five percent. Let me say these two numbers again a different way, with an everyday comparison, so you really feel the true size of that gap. Imagine you're catching rainwater with two different tools. The first tool — like a CCD — catches eighty to ninety percent of the rain that falls, wasting almost nothing. The second tool — like the old photographic plate — catches less than five percent, with the rest, more than ninety-five percent, simply running off, captured by nothing at all. Given the exact same rainfall — meaning the exact same amount of light arriving from the universe — which tool lets you see fainter, more distant objects?"
+      "text": "A CCD has a quantum efficiency — QE for short — of around eighty to ninety percent."
+    },
+    {
+      "t": 237.68,
+      "text": "That means out of every hundred light photons hitting the chip,"
+    },
+    {
+      "t": 241.45,
+      "text": "eighty to ninety of them get converted into a measurable electrical signal."
+    },
+    {
+      "t": 245.57,
+      "text": "Meanwhile, the older technology — photographic plates,"
+    },
+    {
+      "t": 247.97,
+      "text": "what astronomers used before CCDs — only reached an efficiency of under five percent."
+    },
+    {
+      "t": 252.78,
+      "text": "Let me say these two numbers again a different way, with an everyday comparison,"
+    },
+    {
+      "t": 257.58,
+      "text": "so you really feel the true size of that gap."
+    },
+    {
+      "t": 261.01,
+      "text": "Imagine you're catching rainwater with two different tools."
+    },
+    {
+      "t": 263.76,
+      "text": "The first tool — like a CCD — catches eighty to ninety percent of the rain that falls,"
+    },
+    {
+      "t": 269.93,
+      "text": "wasting almost nothing."
+    },
+    {
+      "t": 270.96,
+      "text": "The second tool — like the old photographic plate — catches less than five percent, with the rest,"
+    },
+    {
+      "t": 277.14,
+      "text": "more than ninety-five percent, simply running off, captured by nothing at all."
+    },
+    {
+      "t": 281.26,
+      "text": "Given the exact same rainfall — meaning the exact same amount of light arriving from the universe — which tool lets you see fainter,"
+    },
+    {
+      "t": 289.49,
+      "text": "more distant objects?"
     },
     {
       "t": 290.52,
-      "text": "Obviously, the one that catches more. That's exactly why the arrival of the CCD was a genuine revolution for observational astronomy, not just a small upgrade. Eighty to ninety percent, versus under five percent. That's an enormous leap in sensitivity for an entire telescope system. And that's exactly why, as the classic reference book by Howell, \"Handbook of CCD Astronomy,\" states clearly: by the end of the nineteen-eighties, CCDs had almost completely replaced photographic plates for nearly every astronomical observing purpose, except for a few special cases requiring an extremely wide field of view that CCD technology of that era couldn't yet match. I want to drive this home one more time, this time with a question so you can test your own memory, like a quick self-quiz: which of the two numbers you just heard belongs to the CCD, and which belongs to the old photographic plate?"
+      "text": "Obviously, the one that catches more."
+    },
+    {
+      "t": 292.68,
+      "text": "That's exactly why the arrival of the CCD was a genuine revolution for observational astronomy,"
+    },
+    {
+      "t": 298.07,
+      "text": "not just a small upgrade."
+    },
+    {
+      "t": 299.86,
+      "text": "Eighty to ninety percent, versus under five percent."
+    },
+    {
+      "t": 302.74,
+      "text": "That's an enormous leap in sensitivity for an entire telescope system."
+    },
+    {
+      "t": 306.69,
+      "text": "And that's exactly why, as the classic reference book by Howell, \"Handbook of CCD Astronomy,\" states clearly:"
+    },
+    {
+      "t": 312.8,
+      "text": "by the end of the nineteen-eighties,"
+    },
+    {
+      "t": 314.96,
+      "text": "CCDs had almost completely replaced photographic plates for nearly every astronomical observing purpose,"
+    },
+    {
+      "t": 319.63,
+      "text": "except for a few special cases requiring an extremely wide field of view that CCD technology of that era couldn't yet match."
+    },
+    {
+      "t": 327.54,
+      "text": "I want to drive this home one more time,"
+    },
+    {
+      "t": 330.77,
+      "text": "this time with a question so you can test your own memory, like a quick self-quiz:"
+    },
+    {
+      "t": 336.52,
+      "text": "which of the two numbers you just heard belongs to the CCD,"
+    },
+    {
+      "t": 340.84,
+      "text": "and which belongs to the old photographic plate?"
     },
     {
       "t": 343.71,
-      "text": "If you can answer right away, without having to think long — \"eighty to ninety percent is the CCD, under five percent is the plate\" — then congratulations, you've got a solid grip on one of the most important numbers in this entire course. And I'll give you a heads-up: this number will come back again, near the end of this episode, when we talk about the real sensitivity — the true light-gathering efficiency — of the whole telescope system, not just the chip alone. I also want to pause for a moment to place you on the map of this whole ten-part podcast journey. These ten parts are NOT arranged in the original slide order of the syllabus, but by FOUNDATIONAL IMPORTANCE — the most basic concepts, the ones every later part needs to reuse, come first; the more complex techniques, the ones that combine several foundational concepts at once, come later."
+      "text": "If you can answer right away,"
+    },
+    {
+      "t": 345.64,
+      "text": "without having to think long — \"eighty to ninety percent is the CCD,"
+    },
+    {
+      "t": 349.82,
+      "text": "under five percent is the plate\" — then congratulations,"
+    },
+    {
+      "t": 352.71,
+      "text": "you've got a solid grip on one of the most important numbers in this entire course."
+    },
+    {
+      "t": 357.85,
+      "text": "And I'll give you a heads-up:"
+    },
+    {
+      "t": 359.78,
+      "text": "this number will come back again, near the end of this episode,"
+    },
+    {
+      "t": 363.63,
+      "text": "when we talk about the real sensitivity — the true light-gathering efficiency — of the whole telescope system,"
+    },
+    {
+      "t": 369.41,
+      "text": "not just the chip alone."
+    },
+    {
+      "t": 371.02,
+      "text": "I also want to pause for a moment to place you on the map of this whole ten-part podcast journey."
+    },
+    {
+      "t": 377.44,
+      "text": "These ten parts are NOT arranged in the original slide order of the syllabus,"
+    },
+    {
+      "t": 381.94,
+      "text": "but by FOUNDATIONAL IMPORTANCE — the most basic concepts, the ones every later part needs to reuse,"
+    },
+    {
+      "t": 387.4,
+      "text": "come first; the more complex techniques, the ones that combine several foundational concepts at once, come later."
     },
     {
       "t": 392.87,
-      "text": "The first three parts of the series — the introduction and coordinate systems, optics and atmosphere, then CCD physics — serve as the foundation. The remaining seven parts, starting with this very Part 04 you're listening to right now, go deeper into practical, more advanced techniques: real CCD data reduction, camera systems, telescope sensitivity, and finally, in Part 10, a complete case study of how these exact techniques were used to measure one of the most distant galaxies ever observed, with the James Webb Space Telescope. In other words, you're now entering the stage where the content gets deeper, more detailed, and repeated-and-emphasized in more layers than the first three opening parts. So now we have a solid anchor point. Let's officially step into the central question of all of Part 04: once a telescope finishes taking a picture, that raw data file you get on your computer — what is it actually made of?"
+      "text": "The first three parts of the series — the introduction and coordinate systems, optics and atmosphere,"
+    },
+    {
+      "t": 398.61,
+      "text": "then CCD physics — serve as the foundation."
+    },
+    {
+      "t": 401.49,
+      "text": "The remaining seven parts, starting with this very Part 04 you're listening to right now,"
+    },
+    {
+      "t": 406.88,
+      "text": "go deeper into practical, more advanced techniques:"
+    },
+    {
+      "t": 409.39,
+      "text": "real CCD data reduction, camera systems, telescope sensitivity, and finally, in Part 10,"
+    },
+    {
+      "t": 414.07,
+      "text": "a complete case study of how these exact techniques were used to measure one of the most distant galaxies ever observed,"
+    },
+    {
+      "t": 421.61,
+      "text": "with the James Webb Space Telescope."
+    },
+    {
+      "t": 423.77,
+      "text": "In other words, you're now entering the stage where the content gets deeper, more detailed,"
+    },
+    {
+      "t": 429.16,
+      "text": "and repeated-and-emphasized in more layers than the first three opening parts."
+    },
+    {
+      "t": 433.11,
+      "text": "So now we have a solid anchor point."
+    },
+    {
+      "t": 435.98,
+      "text": "Let's officially step into the central question of all of Part 04:"
+    },
+    {
+      "t": 440.3,
+      "text": "once a telescope finishes taking a picture,"
+    },
+    {
+      "t": 442.81,
+      "text": "that raw data file you get on your computer — what is it actually made of?"
     },
     {
       "t": 448.56,
-      "text": "That's exactly the question Section 2, coming up right now, will answer fully and in detail. Section 2 — Three signal sources: object, dark, bias Imagine you've just taken an astronomical image with a CCD. A data file appears on your computer screen, and inside that file, every single pixel carries a number. In the technical language of the instrument, that number is called an ADU — short for Analog-to-Digital Unit, the unit used to digitize an analog signal into a number. But here's the first critical thing I want you to carve into memory, repeating it in your head until it becomes a reflex: that ADU number is NOT the true brightness of the star, the galaxy, or whatever object you're observing. It's purely an INSTRUMENTAL number — meaning it depends on the measuring device itself, not purely on the object you're pointing at. To find the true brightness — what astronomers call the \"real flux\" — you absolutely must do something called REDUCTION, or \"calibration\":"
+      "text": "That's exactly the question Section 2, coming up right now, will answer fully and in detail."
+    },
+    {
+      "t": 454.05,
+      "text": "Section 2 — Three signal sources:"
+    },
+    {
+      "t": 456.1,
+      "text": "object, dark, bias Imagine you've just taken an astronomical image with a CCD."
+    },
+    {
+      "t": 460.56,
+      "text": "A data file appears on your computer screen, and inside that file, every single pixel carries a number."
+    },
+    {
+      "t": 466.73,
+      "text": "In the technical language of the instrument, that number is called an ADU — short for Analog-to-Digital Unit,"
+    },
+    {
+      "t": 472.9,
+      "text": "the unit used to digitize an analog signal into a number."
+    },
+    {
+      "t": 476.67,
+      "text": "But here's the first critical thing I want you to carve into memory,"
+    },
+    {
+      "t": 481.13,
+      "text": "repeating it in your head until it becomes a reflex:"
+    },
+    {
+      "t": 484.55,
+      "text": "that ADU number is NOT the true brightness of the star, the galaxy, or whatever object you're observing."
+    },
+    {
+      "t": 490.72,
+      "text": "It's purely an INSTRUMENTAL number — meaning it depends on the measuring device itself,"
+    },
+    {
+      "t": 495.52,
+      "text": "not purely on the object you're pointing at."
+    },
+    {
+      "t": 498.27,
+      "text": "To find the true brightness — what astronomers call the \"real flux\" — you absolutely must do something called REDUCTION,"
+    },
+    {
+      "t": 505.12,
+      "text": "or \"calibration\":"
     },
     {
       "t": 505.81,
-      "text": "take that raw ADU number, then correct away the device's OWN characteristics — things like bias, dark current, uneven quantum efficiency between pixels — so that what's left, in the end, is the true light from the object, no longer mixed with instrumental contamination. And here's a detail I want you to pay special attention to, because it reveals just how deliberately and consistently this course's two original lecture decks were put together: the opening slide of the data-reduction section I'm drawing from right now, for Part 04 — has a title that is EXACTLY identical, word for word, to another slide, in the lecture we listened to in full back in Part 03. Both carry the exact same title, \"Data Reduction.\" Why the exact duplication? Not because the lecturer carelessly repeated it by mistake. It's because this is the SHARED GOAL, the final convergence point, that both lectures are aiming for."
+      "text": "take that raw ADU number, then correct away the device's OWN characteristics — things like bias, dark current,"
+    },
+    {
+      "t": 512.22,
+      "text": "uneven quantum efficiency between pixels — so that what's left, in the end,"
+    },
+    {
+      "t": 516.85,
+      "text": "is the true light from the object, no longer mixed with instrumental contamination."
+    },
+    {
+      "t": 521.49,
+      "text": "And here's a detail I want you to pay special attention to,"
+    },
+    {
+      "t": 525.76,
+      "text": "because it reveals just how deliberately and consistently this course's two original lecture decks were put together:"
+    },
+    {
+      "t": 531.82,
+      "text": "the opening slide of the data-reduction section I'm drawing from right now,"
+    },
+    {
+      "t": 536.09,
+      "text": "for Part 04 — has a title that is EXACTLY identical, word for word, to another slide,"
+    },
+    {
+      "t": 542.15,
+      "text": "in the lecture we listened to in full back in Part 03."
+    },
+    {
+      "t": 546.43,
+      "text": "Both carry the exact same title, \"Data Reduction.\" Why the exact duplication?"
+    },
+    {
+      "t": 550.7,
+      "text": "Not because the lecturer carelessly repeated it by mistake."
+    },
+    {
+      "t": 553.91,
+      "text": "It's because this is the SHARED GOAL, the final convergence point, that both lectures are aiming for."
     },
     {
       "t": 559.97,
-      "text": "The lecture in Part 03 explained EACH correction one at a time, separately, from a physics point of view — what is bias, what is dark, what is flat, each concept dissected independently. The lecture that Part 04 is drawing from now takes a completely different approach: it lays out the practical WORKFLOW — meaning the order of operations, how the steps combine with each other, together with real example images and real numbers to illustrate it. Two different lectures, the same final destination. Now, let's get into the core question of this whole Section 2: a raw CCD image is made up of THREE different signal sources, each completely independent of the others in physical terms. I'll go through each one slowly, one at a time, because this is the single most important list in both this Part 04 and the upcoming Part 05 — everything we learn from here through the end of both these parts revolves around these three names. The first source is called \"object\" — the object being observed."
+      "text": "The lecture in Part 03 explained EACH correction one at a time, separately,"
+    },
+    {
+      "t": 564.24,
+      "text": "from a physics point of view — what is bias, what is dark, what is flat,"
+    },
+    {
+      "t": 569.51,
+      "text": "each concept dissected independently."
+    },
+    {
+      "t": 570.82,
+      "text": "The lecture that Part 04 is drawing from now takes a completely different approach:"
+    },
+    {
+      "t": 575.43,
+      "text": "it lays out the practical WORKFLOW — meaning the order of operations,"
+    },
+    {
+      "t": 579.38,
+      "text": "how the steps combine with each other, together with real example images and real numbers to illustrate it."
+    },
+    {
+      "t": 585.3,
+      "text": "Two different lectures, the same final destination."
+    },
+    {
+      "t": 587.6,
+      "text": "Now, let's get into the core question of this whole Section 2:"
+    },
+    {
+      "t": 591.55,
+      "text": "a raw CCD image is made up of THREE different signal sources,"
+    },
+    {
+      "t": 595.49,
+      "text": "each completely independent of the others in physical terms."
+    },
+    {
+      "t": 598.46,
+      "text": "I'll go through each one slowly, one at a time,"
+    },
+    {
+      "t": 601.74,
+      "text": "because this is the single most important list in both this Part 04 and the upcoming Part 05 — everything we learn from here through the end of both these parts revolves around these three names."
+    },
+    {
+      "t": 613.59,
+      "text": "The first source is called \"object\" — the object being observed."
     },
     {
       "t": 617.21,
-      "text": "This is the ONLY thing you actually WANT to keep: real photons of light, traveling from a star, from a galaxy, passing through the atmosphere, through the telescope's optical system, and finally forming an image on each pixel of the CCD. This is the genuine scientific signal — the whole reason you went to the trouble of building an entire telescope system on top of a mountain, in the middle of the night. The second source is called \"dark current.\" These are electrons generated by HEAT, gradually accumulating in each pixel for the entire time the camera's shutter is open for exposure — completely regardless of whether any real light is actually hitting it or not. Even if you keep the shutter fully closed, letting not a single photon in, as long as the chip's temperature is above absolute zero — and in practice, of course, it always is — some electrons will still be thermally excited and generated inside every pixel on their own. And here's the real problem:"
+      "text": "This is the ONLY thing you actually WANT to keep:"
+    },
+    {
+      "t": 620.39,
+      "text": "real photons of light, traveling from a star, from a galaxy, passing through the atmosphere,"
+    },
+    {
+      "t": 625.16,
+      "text": "through the telescope's optical system, and finally forming an image on each pixel of the CCD."
+    },
+    {
+      "t": 630.25,
+      "text": "This is the genuine scientific signal — the whole reason you went to the trouble of building an entire telescope system on top of a mountain,"
+    },
+    {
+      "t": 638.53,
+      "text": "in the middle of the night."
+    },
+    {
+      "t": 640.44,
+      "text": "The second source is called \"dark current.\" These are electrons generated by HEAT,"
+    },
+    {
+      "t": 644.57,
+      "text": "gradually accumulating in each pixel for the entire time the camera's shutter is open for exposure — completely regardless of whether any real light is actually hitting it or not."
+    },
+    {
+      "t": 654.12,
+      "text": "Even if you keep the shutter fully closed, letting not a single photon in,"
+    },
+    {
+      "t": 658.58,
+      "text": "as long as the chip's temperature is above absolute zero — and in practice, of course,"
+    },
+    {
+      "t": 663.67,
+      "text": "it always is — some electrons will still be thermally excited and generated inside every pixel on their own."
+    },
+    {
+      "t": 669.72,
+      "text": "And here's the real problem:"
     },
     {
       "t": 671.31,
-      "text": "the chip itself, and the whole readout system, CANNOT tell the difference between these heat-generated electrons and electrons generated by real light — to the chip, they're just electric charge, nothing more, nothing less. The third source is called \"bias\" — a low-level electrical signal that gets ADDED to every pixel, right at the moment the camera READS the image off the chip. This source has nothing to do with light at all, and nothing to do with exposure time either — it's simply an inherent property of the readout electronics itself. Three sources: object, dark, bias. Now let me flip the question back at you, to lock this in right away: of the three signal sources just mentioned, which one is the thing you actually WANT to keep, and which two are things that MUST be eliminated, subtracted away? The answer, as I just said: only \"object\" is what you want. \"Dark\" and \"bias\" are exactly the two things that must be removed from the final image. And I'll tell you right now:"
+      "text": "the chip itself, and the whole readout system,"
+    },
+    {
+      "t": 673.87,
+      "text": "CANNOT tell the difference between these heat-generated electrons and electrons generated by real light — to the chip,"
+    },
+    {
+      "t": 679.65,
+      "text": "they're just electric charge, nothing more, nothing less."
+    },
+    {
+      "t": 682.21,
+      "text": "The third source is called \"bias\" — a low-level electrical signal that gets ADDED to every pixel,"
+    },
+    {
+      "t": 687.67,
+      "text": "right at the moment the camera READS the image off the chip."
+    },
+    {
+      "t": 691.51,
+      "text": "This source has nothing to do with light at all,"
+    },
+    {
+      "t": 694.72,
+      "text": "and nothing to do with exposure time either — it's simply an inherent property of the readout electronics itself."
+    },
+    {
+      "t": 700.82,
+      "text": "Three sources:"
+    },
+    {
+      "t": 701.46,
+      "text": "object, dark, bias."
+    },
+    {
+      "t": 702.42,
+      "text": "Now let me flip the question back at you, to lock this in right away:"
+    },
+    {
+      "t": 707.23,
+      "text": "of the three signal sources just mentioned, which one is the thing you actually WANT to keep,"
+    },
+    {
+      "t": 712.68,
+      "text": "and which two are things that MUST be eliminated, subtracted away?"
+    },
+    {
+      "t": 716.21,
+      "text": "The answer, as I just said:"
+    },
+    {
+      "t": 718.14,
+      "text": "only \"object\" is what you want."
+    },
+    {
+      "t": 720.06,
+      "text": "\"Dark\" and \"bias\" are exactly the two things that must be removed from the final image."
+    },
+    {
+      "t": 725.19,
+      "text": "And I'll tell you right now:"
     },
     {
       "t": 727.12,
-      "text": "the entire rest of this Part 04 — together with the first half of the upcoming Part 05 — is really just about learning how to remove those two unwanted things correctly and precisely. To make this more vivid, rather than just abstract names, let me invite you to go back to an analogy we used back in Part 03, when we learned how a CCD reads out its signal — the \"bucket brigade\" analogy. Remember: the charge generated by photons, accumulating in each pixel, is like individual raindrops falling and gradually filling up a grid of buckets lined up side by side. Then a step called \"parallel shift\" pushes an entire row of buckets over into a neighboring row of buckets; then a step called \"serial shift\" tips out the buckets of that row ONE AT A TIME, along a conveyor belt, into a single pre-calibrated measuring container — that's the analog-to-digital converter, the ADC. Now, let's try mapping the three signal sources we just learned onto this exact bucket image."
+      "text": "the entire rest of this Part 04 — together with the first half of the upcoming Part 05 — is really just about learning how to remove those two unwanted things correctly and precisely."
+    },
+    {
+      "t": 738.31,
+      "text": "To make this more vivid, rather than just abstract names,"
+    },
+    {
+      "t": 741.6,
+      "text": "let me invite you to go back to an analogy we used back in Part 03,"
+    },
+    {
+      "t": 746.87,
+      "text": "when we learned how a CCD reads out its signal — the \"bucket brigade\" analogy."
+    },
+    {
+      "t": 751.81,
+      "text": "Remember:"
+    },
+    {
+      "t": 752.14,
+      "text": "the charge generated by photons, accumulating in each pixel,"
+    },
+    {
+      "t": 755.1,
+      "text": "is like individual raindrops falling and gradually filling up a grid of buckets lined up side by side."
+    },
+    {
+      "t": 761.02,
+      "text": "Then a step called \"parallel shift\" pushes an entire row of buckets over into a neighboring row of buckets; then a step called \"serial shift\" tips out the buckets of that row ONE AT A TIME,"
+    },
+    {
+      "t": 772.87,
+      "text": "along a conveyor belt, into a single pre-calibrated measuring container — that's the analog-to-digital converter, the ADC."
+    },
+    {
+      "t": 778.47,
+      "text": "Now, let's try mapping the three signal sources we just learned onto this exact bucket image."
     },
     {
       "t": 783.74,
-      "text": "\"Object\" is the REAL rain, falling from the sky, filling the buckets in a meaningful, trustworthy way. \"Dark\" is like every bucket having a tiny leak at the bottom, letting water slowly SEEP IN over time, even when there's no real rain at all — the longer the leak runs, the more water seeps in, exactly like dark current accumulating with exposure time. And \"bias\" is like the measuring container itself already having a little leftover water in it from the previous measurement, before any bucket is even poured in — a fixed baseline level that has nothing to do with the buckets or the rain at all, purely a property of the measuring container itself — exactly like bias, generated right at the readout step, regardless of how long the exposure was. Three images — real rain, a leak that accumulates over time, and a baseline water level already sitting in the measuring container — are exactly the three signal sources object, dark, and bias, just told in a different, more everyday language."
+      "text": "\"Object\" is the REAL rain, falling from the sky, filling the buckets in a meaningful, trustworthy way."
+    },
+    {
+      "t": 789.32,
+      "text": "\"Dark\" is like every bucket having a tiny leak at the bottom,"
+    },
+    {
+      "t": 793.26,
+      "text": "letting water slowly SEEP IN over time,"
+    },
+    {
+      "t": 795.56,
+      "text": "even when there's no real rain at all — the longer the leak runs,"
+    },
+    {
+      "t": 800.16,
+      "text": "the more water seeps in, exactly like dark current accumulating with exposure time."
+    },
+    {
+      "t": 804.43,
+      "text": "And \"bias\" is like the measuring container itself already having a little leftover water in it from the previous measurement,"
+    },
+    {
+      "t": 811.0,
+      "text": "before any bucket is even poured in — a fixed baseline level that has nothing to do with the buckets or the rain at all,"
+    },
+    {
+      "t": 819.21,
+      "text": "purely a property of the measuring container itself — exactly like bias, generated right at the readout step,"
+    },
+    {
+      "t": 825.12,
+      "text": "regardless of how long the exposure was."
+    },
+    {
+      "t": 827.42,
+      "text": "Three images — real rain, a leak that accumulates over time,"
+    },
+    {
+      "t": 831.03,
+      "text": "and a baseline water level already sitting in the measuring container — are exactly the three signal sources object,"
+    },
+    {
+      "t": 837.27,
+      "text": "dark, and bias, just told in a different, more everyday language."
     },
     {
       "t": 840.89,
-      "text": "If you remember this bucket-of-water picture, you'll never forget the different nature of these three signal sources again. And this is exactly the moment I want you to recall the final formula we learned back in Part 03 — the formula that sums up every correction from Part 2: the calibrated image equals the raw image, minus the Pedestal, minus the Master Zero, possibly minus Dark too, all divided by Flat. The three signal sources I just listed are the COMPLETE list of ingredients for that exact formula. \"Object\" is the term you want to keep, sitting in the numerator. \"Dark\" and \"bias\" are exactly the two terms being subtracted. There is nothing in a raw CCD image outside these three types of signal — that's a complete, full statement, with no mysterious \"fourth signal source\" lurking somewhere that you need to worry about. Now, one last thing for this Section 2, and it leads straight into Section 3 right after: most CCD image-processing steps have to be carried out PIXEL BY PIXEL."
+      "text": "If you remember this bucket-of-water picture, you'll never forget the different nature of these three signal sources again."
+    },
+    {
+      "t": 846.82,
+      "text": "And this is exactly the moment I want you to recall the final formula we learned back in Part 03 — the formula that sums up every correction from Part 2:"
+    },
+    {
+      "t": 857.05,
+      "text": "the calibrated image equals the raw image, minus the Pedestal, minus the Master Zero, possibly minus Dark too,"
+    },
+    {
+      "t": 862.99,
+      "text": "all divided by Flat."
+    },
+    {
+      "t": 864.31,
+      "text": "The three signal sources I just listed are the COMPLETE list of ingredients for that exact formula."
+    },
+    {
+      "t": 869.91,
+      "text": "\"Object\" is the term you want to keep, sitting in the numerator."
+    },
+    {
+      "t": 873.87,
+      "text": "\"Dark\" and \"bias\" are exactly the two terms being subtracted."
+    },
+    {
+      "t": 877.17,
+      "text": "There is nothing in a raw CCD image outside these three types of signal — that's a complete,"
+    },
+    {
+      "t": 883.11,
+      "text": "full statement, with no mysterious \"fourth signal source\" lurking somewhere that you need to worry about."
+    },
+    {
+      "t": 888.38,
+      "text": "Now, one last thing for this Section 2, and it leads straight into Section 3 right after:"
+    },
+    {
+      "t": 893.99,
+      "text": "most CCD image-processing steps have to be carried out PIXEL BY PIXEL."
     },
     {
       "t": 897.95,
-      "text": "That might sound obvious, almost not worth mentioning, but let's think carefully together about why this actually matters, rather than just being a minor technical footnote. The simplest example of digital image processing: subtracting one frame from another. It sounds simple, like ordinary arithmetic, like taking ten minus three. But under the hood, here's what the computer actually has to do: take the value at a pixel coordinate — say, row one, column one — of image A, and subtract the value at that EXACT SAME coordinate, row one column one, of image B. Then take the value at row one, column two of image A, subtract the value at that exact same coordinate, row one column two, of image B. And so on, over and over, hundreds of thousands, even millions of times, all the way to the very last pixel in the bottom-right corner of the image. Why go to all this trouble, instead of just taking ONE average number for the whole image and subtracting it once, to keep things simple?"
+      "text": "That might sound obvious, almost not worth mentioning, but let's think carefully together about why this actually matters,"
+    },
+    {
+      "t": 904.06,
+      "text": "rather than just being a minor technical footnote."
+    },
+    {
+      "t": 906.78,
+      "text": "The simplest example of digital image processing:"
+    },
+    {
+      "t": 909.16,
+      "text": "subtracting one frame from another."
+    },
+    {
+      "t": 910.85,
+      "text": "It sounds simple, like ordinary arithmetic, like taking ten minus three."
+    },
+    {
+      "t": 914.59,
+      "text": "But under the hood, here's what the computer actually has to do:"
+    },
+    {
+      "t": 918.66,
+      "text": "take the value at a pixel coordinate — say, row one, column one — of image A,"
+    },
+    {
+      "t": 924.44,
+      "text": "and subtract the value at that EXACT SAME coordinate, row one column one, of image B."
+    },
+    {
+      "t": 929.87,
+      "text": "Then take the value at row one, column two of image A,"
+    },
+    {
+      "t": 933.95,
+      "text": "subtract the value at that exact same coordinate, row one column two, of image B."
+    },
+    {
+      "t": 939.04,
+      "text": "And so on, over and over, hundreds of thousands, even millions of times,"
+    },
+    {
+      "t": 943.46,
+      "text": "all the way to the very last pixel in the bottom-right corner of the image."
+    },
+    {
+      "t": 948.55,
+      "text": "Why go to all this trouble,"
+    },
+    {
+      "t": 950.59,
+      "text": "instead of just taking ONE average number for the whole image and subtracting it once,"
+    },
+    {
+      "t": 955.68,
+      "text": "to keep things simple?"
     },
     {
       "t": 957.04,
-      "text": "The answer lies in exactly what we just learned: each individual pixel carries its OWN bias \"pattern,\" its OWN dark \"pattern,\" and its OWN flat-sensitivity \"pattern\" — not identical to the pixel right next to it. The pixel in the top-left corner might have a slightly different bias level than the pixel right in the center. A pixel near the edge of the chip might accumulate dark current faster than a pixel in the middle. No single \"whole-image average\" operation can ever replace processing each pixel individually like this, because doing so would wipe out those subtle, real differences between pixels. And this exact operation — \"subtract one frame from another, pixel by pixel\" — that I just described is not just a theoretical example. It is the EXACT operation that will be used to subtract bias, in Section 3 right after this. And it's also the EXACT operation that will be used to subtract dark, in Section 4 after that."
+      "text": "The answer lies in exactly what we just learned:"
+    },
+    {
+      "t": 960.01,
+      "text": "each individual pixel carries its OWN bias \"pattern,\" its OWN dark \"pattern,\" and its OWN flat-sensitivity \"pattern\" — not identical to the pixel right next to it."
+    },
+    {
+      "t": 968.9,
+      "text": "The pixel in the top-left corner might have a slightly different bias level than the pixel right in the center."
+    },
+    {
+      "t": 975.49,
+      "text": "A pixel near the edge of the chip might accumulate dark current faster than a pixel in the middle."
+    },
+    {
+      "t": 981.75,
+      "text": "No single \"whole-image average\" operation can ever replace processing each pixel individually like this,"
+    },
+    {
+      "t": 986.36,
+      "text": "because doing so would wipe out those subtle, real differences between pixels."
+    },
+    {
+      "t": 990.31,
+      "text": "And this exact operation — \"subtract one frame from another,"
+    },
+    {
+      "t": 993.6,
+      "text": "pixel by pixel\" — that I just described is not just a theoretical example."
+    },
+    {
+      "t": 998.22,
+      "text": "It is the EXACT operation that will be used to subtract bias, in Section 3 right after this."
+    },
+    {
+      "t": 1004.14,
+      "text": "And it's also the EXACT operation that will be used to subtract dark, in Section 4 after that."
     },
     {
       "t": 1010.07,
-      "text": "One single mechanical operation — subtracting pixel by pixel — applied over and over, for two different purposes, at two different steps of the same workflow. Before we move fully into Section 3, hold onto a simple mental picture: you're holding one single number — the sum of object, plus dark, plus bias, all mixed together, unable to separate on its own. Your job, for the rest of Part 04 and through the upcoming Part 05, is simply this: subtract out dark, subtract out bias, to recover exactly the \"object\" part that remains — that's exactly the first step of the correction formula we mentioned back in Part 03, and we'll come back to it in more detail in Section 6. I also want to add one more thing, so you can picture the bigger picture behind these three signal sources:"
+      "text": "One single mechanical operation — subtracting pixel by pixel — applied over and over, for two different purposes,"
+    },
+    {
+      "t": 1016.25,
+      "text": "at two different steps of the same workflow."
+    },
+    {
+      "t": 1018.99,
+      "text": "Before we move fully into Section 3, hold onto a simple mental picture:"
+    },
+    {
+      "t": 1023.46,
+      "text": "you're holding one single number — the sum of object, plus dark, plus bias, all mixed together,"
+    },
+    {
+      "t": 1029.29,
+      "text": "unable to separate on its own."
+    },
+    {
+      "t": 1031.35,
+      "text": "Your job, for the rest of Part 04 and through the upcoming Part 05, is simply this:"
+    },
+    {
+      "t": 1037.18,
+      "text": "subtract out dark, subtract out bias,"
+    },
+    {
+      "t": 1039.24,
+      "text": "to recover exactly the \"object\" part that remains — that's exactly the first step of the correction formula we mentioned back in Part 03,"
+    },
+    {
+      "t": 1047.47,
+      "text": "and we'll come back to it in more detail in Section 6."
+    },
+    {
+      "t": 1051.59,
+      "text": "I also want to add one more thing,"
+    },
+    {
+      "t": 1054.34,
+      "text": "so you can picture the bigger picture behind these three signal sources:"
     },
     {
       "t": 1058.45,
-      "text": "once you've fully subtracted both dark and bias, the remaining ADU number is STILL NOT the true flux, in proper physical units like watts per square meter, or in magnitude — the unit astronomers use to compare brightness between celestial objects. The remaining ADU number, after subtracting dark and bias, still needs to go through a division by Flat — which we'll learn in Part 05 — and then it still needs one more calibration step, called photometric calibration, to convert from ADU into true physical units. But that's a story for later parts in this podcast series, especially as we get close to Part 09 and Part 10, about telescope sensitivity and the JWST case study. Here, in this Part 04, our goal is much more modest: just correctly removing the two noise sources, dark and bias, from the raw image — and that alone is already an important, necessary step, before we can do anything more complex. Section 3 — Overscan bias:"
+      "text": "once you've fully subtracted both dark and bias, the remaining ADU number is STILL NOT the true flux,"
+    },
+    {
+      "t": 1064.82,
+      "text": "in proper physical units like watts per square meter,"
+    },
+    {
+      "t": 1068.0,
+      "text": "or in magnitude — the unit astronomers use to compare brightness between celestial objects."
+    },
+    {
+      "t": 1072.94,
+      "text": "The remaining ADU number, after subtracting dark and bias,"
+    },
+    {
+      "t": 1076.12,
+      "text": "still needs to go through a division by Flat — which we'll learn in Part 05 — and then it still needs one more calibration step,"
+    },
+    {
+      "t": 1085.31,
+      "text": "called photometric calibration, to convert from ADU into true physical units."
+    },
+    {
+      "t": 1089.2,
+      "text": "But that's a story for later parts in this podcast series,"
+    },
+    {
+      "t": 1093.09,
+      "text": "especially as we get close to Part 09 and Part 10,"
+    },
+    {
+      "t": 1096.98,
+      "text": "about telescope sensitivity and the JWST case study."
+    },
+    {
+      "t": 1099.8,
+      "text": "Here, in this Part 04, our goal is much more modest:"
+    },
+    {
+      "t": 1103.69,
+      "text": "just correctly removing the two noise sources, dark and bias,"
+    },
+    {
+      "t": 1107.22,
+      "text": "from the raw image — and that alone is already an important, necessary step,"
+    },
+    {
+      "t": 1112.17,
+      "text": "before we can do anything more complex."
+    },
+    {
+      "t": 1114.65,
+      "text": "Section 3 — Overscan bias:"
     },
     {
       "t": 1116.41,
-      "text": "tracking bias FRAME BY FRAME, not just one master Now, let's dive into the first unwanted signal source: bias. Recall the definition I just gave in Section 2: bias is a low-level electrical signal, added to every pixel, right at the moment the camera reads the image out. But in this section, I want to explain it in much more depth, because it's a concept that's very easy to misunderstand, or to oversimplify. Imagine a fully idealized situation: suppose your CCD is absolutely perfect, with no real light photons hitting it at all, and no thermally generated dark current either — in other words, the true output of every pixel, physically, is exactly zero electrons, completely empty. And yet, when you read the value out on the computer, you will NOT see zero everywhere, as you might expect."
+      "text": "tracking bias FRAME BY FRAME, not just one master Now, let's dive into the first unwanted signal source:"
+    },
+    {
+      "t": 1122.77,
+      "text": "bias."
+    },
+    {
+      "t": 1123.12,
+      "text": "Recall the definition I just gave in Section 2:"
+    },
+    {
+      "t": 1126.3,
+      "text": "bias is a low-level electrical signal, added to every pixel,"
+    },
+    {
+      "t": 1129.83,
+      "text": "right at the moment the camera reads the image out."
+    },
+    {
+      "t": 1133.37,
+      "text": "But in this section, I want to explain it in much more depth,"
+    },
+    {
+      "t": 1137.96,
+      "text": "because it's a concept that's very easy to misunderstand, or to oversimplify."
+    },
+    {
+      "t": 1142.2,
+      "text": "Imagine a fully idealized situation:"
+    },
+    {
+      "t": 1143.96,
+      "text": "suppose your CCD is absolutely perfect, with no real light photons hitting it at all,"
+    },
+    {
+      "t": 1149.26,
+      "text": "and no thermally generated dark current either — in other words, the true output of every pixel, physically,"
+    },
+    {
+      "t": 1155.62,
+      "text": "is exactly zero electrons, completely empty."
+    },
+    {
+      "t": 1157.74,
+      "text": "And yet, when you read the value out on the computer, you will NOT see zero everywhere,"
+    },
+    {
+      "t": 1163.74,
+      "text": "as you might expect."
     },
     {
       "t": 1165.15,
-      "text": "You'll still see a nonzero signal, varying gently from pixel to pixel, but following a REPEATABLE PATTERN — meaning, if you read it out again, under identical conditions, you'll see almost exactly that same pattern, not a completely different random one. That's exactly bias — a fixed offset voltage, tied to the readout electronics itself, with absolutely nothing to do with light or exposure time. Let me describe what you'd actually see if you opened up a real bias frame on screen: it's not pitch black and perfectly flat the way you might imagine when you hear \"no light.\" Instead, you'd see a grayish image, speckled like an old piece of velvet under dim lighting — no stars, no clear shapes at all, just a very fine, very faint layer of noise grain, sometimes slightly denser along a few particular columns or rows, like very faint stains on an old sheet of paper."
+      "text": "You'll still see a nonzero signal, varying gently from pixel to pixel,"
+    },
+    {
+      "t": 1169.2,
+      "text": "but following a REPEATABLE PATTERN — meaning, if you read it out again, under identical conditions,"
+    },
+    {
+      "t": 1174.59,
+      "text": "you'll see almost exactly that same pattern, not a completely different random one."
+    },
+    {
+      "t": 1178.97,
+      "text": "That's exactly bias — a fixed offset voltage, tied to the readout electronics itself,"
+    },
+    {
+      "t": 1183.69,
+      "text": "with absolutely nothing to do with light or exposure time."
+    },
+    {
+      "t": 1187.06,
+      "text": "Let me describe what you'd actually see if you opened up a real bias frame on screen:"
+    },
+    {
+      "t": 1192.79,
+      "text": "it's not pitch black and perfectly flat the way you might imagine when you hear \"no light.\" Instead,"
+    },
+    {
+      "t": 1198.86,
+      "text": "you'd see a grayish image, speckled like an old piece of velvet under dim lighting — no stars,"
+    },
+    {
+      "t": 1204.93,
+      "text": "no clear shapes at all, just a very fine, very faint layer of noise grain,"
+    },
+    {
+      "t": 1209.99,
+      "text": "sometimes slightly denser along a few particular columns or rows,"
+    },
+    {
+      "t": 1213.36,
+      "text": "like very faint stains on an old sheet of paper."
     },
     {
       "t": 1216.73,
-      "text": "And if you took another bias frame right after, under the same conditions, you'd see almost exactly those same stains, in exactly those same positions — that's exactly the \"repeatable pattern\" I just mentioned. To measure this bias pattern precisely, people take a \"bias frame\" — shutter fully closed, exposure time essentially zero seconds, meaning it's taken almost instantly. And this is a standard practice across the whole field of observational astronomy, not just in this course: people never take just ONE single bias frame and use it for the entire night. Instead, they take a WHOLE SET of bias frames — maybe ten, twenty, or even more — and COMBINE them by taking the AVERAGE of all of them, to create a \"master bias\" — a single representative bias, more stable, for the whole observing night or the whole session. At this point, it might sound like that's already enough, right? You take a few dozen bias frames, average them, done, nothing more to worry about."
+      "text": "And if you took another bias frame right after, under the same conditions,"
+    },
+    {
+      "t": 1221.24,
+      "text": "you'd see almost exactly those same stains,"
+    },
+    {
+      "t": 1223.67,
+      "text": "in exactly those same positions — that's exactly the \"repeatable pattern\" I just mentioned."
+    },
+    {
+      "t": 1228.53,
+      "text": "To measure this bias pattern precisely, people take a \"bias frame\" — shutter fully closed,"
+    },
+    {
+      "t": 1233.74,
+      "text": "exposure time essentially zero seconds, meaning it's taken almost instantly."
+    },
+    {
+      "t": 1237.21,
+      "text": "And this is a standard practice across the whole field of observational astronomy, not just in this course:"
+    },
+    {
+      "t": 1243.46,
+      "text": "people never take just ONE single bias frame and use it for the entire night."
+    },
+    {
+      "t": 1248.67,
+      "text": "Instead, they take a WHOLE SET of bias frames — maybe ten, twenty,"
+    },
+    {
+      "t": 1253.18,
+      "text": "or even more — and COMBINE them by taking the AVERAGE of all of them,"
+    },
+    {
+      "t": 1258.39,
+      "text": "to create a \"master bias\" — a single representative bias, more stable,"
+    },
+    {
+      "t": 1262.55,
+      "text": "for the whole observing night or the whole session."
+    },
+    {
+      "t": 1265.68,
+      "text": "At this point, it might sound like that's already enough, right?"
+    },
+    {
+      "t": 1269.5,
+      "text": "You take a few dozen bias frames, average them, done, nothing more to worry about."
     },
     {
       "t": 1274.7,
-      "text": "But this is exactly where the original lecture raises a much tougher question, one that, if you don't think it through, could lead you straight into a real mistake in your future work: does a SINGLE master bias, taken once at the start of the observing night, remain ACCURATE, still correctly represent, EVERY scientific image you take throughout that entire night? The honest answer is: not quite. And this is a genuine limitation, a real weak point, of the approach just described. Why does this limitation exist? Because the bias level actually varies SLIGHTLY with the temperature of the instrument room, with the exact position the telescope is pointing to in the sky, and a few other environmental factors — and this variation, according to exactly what the original lecture describes, mostly happens ALONG A COLUMN, or along a row, of the chip, rather than being a random, scattered change everywhere across the chip. To put it more concretely:"
+      "text": "But this is exactly where the original lecture raises a much tougher question, one that,"
+    },
+    {
+      "t": 1279.89,
+      "text": "if you don't think it through, could lead you straight into a real mistake in your future work:"
+    },
+    {
+      "t": 1286.12,
+      "text": "does a SINGLE master bias, taken once at the start of the observing night, remain ACCURATE,"
+    },
+    {
+      "t": 1291.66,
+      "text": "still correctly represent, EVERY scientific image you take throughout that entire night?"
+    },
+    {
+      "t": 1295.81,
+      "text": "The honest answer is:"
+    },
+    {
+      "t": 1297.19,
+      "text": "not quite."
+    },
+    {
+      "t": 1297.88,
+      "text": "And this is a genuine limitation, a real weak point, of the approach just described."
+    },
+    {
+      "t": 1303.07,
+      "text": "Why does this limitation exist?"
+    },
+    {
+      "t": 1304.8,
+      "text": "Because the bias level actually varies SLIGHTLY with the temperature of the instrument room,"
+    },
+    {
+      "t": 1309.65,
+      "text": "with the exact position the telescope is pointing to in the sky,"
+    },
+    {
+      "t": 1313.8,
+      "text": "and a few other environmental factors — and this variation, according to exactly what the original lecture describes,"
+    },
+    {
+      "t": 1320.03,
+      "text": "mostly happens ALONG A COLUMN, or along a row, of the chip, rather than being a random,"
+    },
+    {
+      "t": 1325.91,
+      "text": "scattered change everywhere across the chip."
+    },
+    {
+      "t": 1327.99,
+      "text": "To put it more concretely:"
     },
     {
       "t": 1329.72,
-      "text": "a master bias taken at ten at night, when the instrument room is still warm, might no longer be fully accurate for a scientific image taken at three in the morning, when the temperature has dropped considerably after many hours. If you keep applying that old ten-o'clock master bias to an image taken at three a.m., you'll subtract slightly incorrectly — just a small amount, but for measurements that demand high precision, that \"small amount\" can still cause a significant error. So how do you track this subtle drift frame by frame, instead of relying on an old average number taken hours earlier? The solution, as the original lecture names it, is a very clever technique called OVERSCAN. The idea behind overscan is this: the CCD is designed to perform a few extra \"fake reads\" of additional columns, or rows, right at the outer edge of the chip — these columns, these rows, have NO corresponding real physical pixel at all, they receive no light, they accumulate no dark current whatsoever."
+      "text": "a master bias taken at ten at night, when the instrument room is still warm,"
+    },
+    {
+      "t": 1334.72,
+      "text": "might no longer be fully accurate for a scientific image taken at three in the morning,"
+    },
+    {
+      "t": 1340.05,
+      "text": "when the temperature has dropped considerably after many hours."
+    },
+    {
+      "t": 1343.05,
+      "text": "If you keep applying that old ten-o'clock master bias to an image taken at three a.m.,"
+    },
+    {
+      "t": 1348.39,
+      "text": "you'll subtract slightly incorrectly — just a small amount, but for measurements that demand high precision,"
+    },
+    {
+      "t": 1353.72,
+      "text": "that \"small amount\" can still cause a significant error."
+    },
+    {
+      "t": 1356.72,
+      "text": "So how do you track this subtle drift frame by frame,"
+    },
+    {
+      "t": 1360.39,
+      "text": "instead of relying on an old average number taken hours earlier?"
+    },
+    {
+      "t": 1364.06,
+      "text": "The solution, as the original lecture names it, is a very clever technique called OVERSCAN."
+    },
+    {
+      "t": 1369.06,
+      "text": "The idea behind overscan is this:"
+    },
+    {
+      "t": 1371.06,
+      "text": "the CCD is designed to perform a few extra \"fake reads\" of additional columns, or rows,"
+    },
+    {
+      "t": 1376.39,
+      "text": "right at the outer edge of the chip — these columns, these rows,"
+    },
+    {
+      "t": 1380.73,
+      "text": "have NO corresponding real physical pixel at all, they receive no light, they accumulate no dark current whatsoever."
     },
     {
       "t": 1386.73,
-      "text": "They are simply extra readouts of the electronics, entirely simulated, performed right after all the real pixels of that row have already been read. And precisely because there's no real pixel behind them, any signal that shows up in those simulated columns or rows can ONLY possibly be bias — with absolutely no real light mixed in, and no dark current mixed in either. Picture this like printing a photograph, but the printer deliberately extends a blank white strip along both edges of the photo, before the actual picture begins. That strip doesn't capture any scene at all — it's simply the printer \"running empty.\" The overscan region on a CCD image is exactly the same:"
+      "text": "They are simply extra readouts of the electronics, entirely simulated,"
+    },
+    {
+      "t": 1390.01,
+      "text": "performed right after all the real pixels of that row have already been read."
+    },
+    {
+      "t": 1394.61,
+      "text": "And precisely because there's no real pixel behind them,"
+    },
+    {
+      "t": 1397.56,
+      "text": "any signal that shows up in those simulated columns or rows can ONLY possibly be bias — with absolutely no real light mixed in,"
+    },
+    {
+      "t": 1405.43,
+      "text": "and no dark current mixed in either."
+    },
+    {
+      "t": 1407.73,
+      "text": "Picture this like printing a photograph,"
+    },
+    {
+      "t": 1409.7,
+      "text": "but the printer deliberately extends a blank white strip along both edges of the photo,"
+    },
+    {
+      "t": 1414.62,
+      "text": "before the actual picture begins."
+    },
+    {
+      "t": 1416.26,
+      "text": "That strip doesn't capture any scene at all — it's simply the printer \"running empty.\" The overscan region on a CCD image is exactly the same:"
     },
     {
       "t": 1424.8,
-      "text": "if you open the image file and look, you'll see, right along the left and right edges of the frame, a narrow strip that looks quite different from the rest — no stars, no objects, just a fairly uniform band, with a bit of light noise, looking exactly like the texture of a bias frame I just described — because, indeed, that's exactly what it is: a bias measurement, just measured right on the edge of the science frame instead of on a separate frame. Repeat this fake readout across the whole dimension of the chip, and you get one or several extra rows, or columns, of data, usually called \"overscan lines.\" And the truly wonderful thing here is: this overscan region is measured on the SAME scientific frame, at the exact moment you take that image, rather than being an old number measured beforehand, like a master bias."
+      "text": "if you open the image file and look, you'll see,"
+    },
+    {
+      "t": 1428.02,
+      "text": "right along the left and right edges of the frame,"
+    },
+    {
+      "t": 1431.25,
+      "text": "a narrow strip that looks quite different from the rest — no stars, no objects,"
+    },
+    {
+      "t": 1436.09,
+      "text": "just a fairly uniform band, with a bit of light noise,"
+    },
+    {
+      "t": 1439.64,
+      "text": "looking exactly like the texture of a bias frame I just described — because, indeed,"
+    },
+    {
+      "t": 1444.48,
+      "text": "that's exactly what it is:"
+    },
+    {
+      "t": 1446.09,
+      "text": "a bias measurement,"
+    },
+    {
+      "t": 1447.06,
+      "text": "just measured right on the edge of the science frame instead of on a separate frame."
+    },
+    {
+      "t": 1452.22,
+      "text": "Repeat this fake readout across the whole dimension of the chip,"
+    },
+    {
+      "t": 1455.77,
+      "text": "and you get one or several extra rows, or columns, of data,"
+    },
+    {
+      "t": 1459.64,
+      "text": "usually called \"overscan lines.\" And the truly wonderful thing here is:"
+    },
+    {
+      "t": 1463.19,
+      "text": "this overscan region is measured on the SAME scientific frame, at the exact moment you take that image,"
+    },
+    {
+      "t": 1469.0,
+      "text": "rather than being an old number measured beforehand, like a master bias."
     },
     {
       "t": 1472.87,
-      "text": "So if bias drifts slightly over the course of the observing night, overscan catches that drift almost instantly, right on the very frame being taken — something a static master bias, taken only once, would completely miss. I want you to remember this contrast very clearly, and I'll say it again a different way to make sure it sticks: master bias represents TRUSTING THE PAST, assuming the bias pattern measured earlier remains STABLE, unchanged, for the rest of the night. Overscan represents MEASURING RIGHT NOW, measuring a brand-new bias-like signal, fresh, right on the SAME scientific frame being captured. One trusts the past, the other verifies the present. And this is exactly the limitation — the weak point — I mentioned at the start of this section: if you rely only on a single master bias, you'll miss exactly what overscan can catch — the drift happening frame by frame. And I also need to say something honestly here, something that shouldn't be skipped over:"
+      "text": "So if bias drifts slightly over the course of the observing night, overscan catches that drift almost instantly,"
+    },
+    {
+      "t": 1479.1,
+      "text": "right on the very frame being taken — something a static master bias, taken only once,"
+    },
+    {
+      "t": 1484.64,
+      "text": "would completely miss."
+    },
+    {
+      "t": 1485.68,
+      "text": "I want you to remember this contrast very clearly,"
+    },
+    {
+      "t": 1488.79,
+      "text": "and I'll say it again a different way to make sure it sticks:"
+    },
+    {
+      "t": 1493.29,
+      "text": "master bias represents TRUSTING THE PAST, assuming the bias pattern measured earlier remains STABLE, unchanged,"
+    },
+    {
+      "t": 1498.48,
+      "text": "for the rest of the night."
+    },
+    {
+      "t": 1500.56,
+      "text": "Overscan represents MEASURING RIGHT NOW, measuring a brand-new bias-like signal, fresh,"
+    },
+    {
+      "t": 1504.37,
+      "text": "right on the SAME scientific frame being captured."
+    },
+    {
+      "t": 1507.14,
+      "text": "One trusts the past, the other verifies the present."
+    },
+    {
+      "t": 1510.25,
+      "text": "And this is exactly the limitation — the weak point — I mentioned at the start of this section:"
+    },
+    {
+      "t": 1516.83,
+      "text": "if you rely only on a single master bias,"
+    },
+    {
+      "t": 1519.94,
+      "text": "you'll miss exactly what overscan can catch — the drift happening frame by frame."
+    },
+    {
+      "t": 1524.79,
+      "text": "And I also need to say something honestly here, something that shouldn't be skipped over:"
     },
     {
       "t": 1529.98,
-      "text": "NOT every CCD chip in existence has this overscan strip. The original lecture itself states this very clearly: \"most, but not all.\" Whether a given chip has an overscan region or not is entirely a design decision made by the chip manufacturer and the accompanying readout electronics — some chips are built with a few fake-read columns reserved from the start, others have none at all. So when you work with a real astronomical dataset in the future, the first question you need to ask yourself, before writing a single line of processing code, is: does the FITS header of this dataset declare an overscan region — rather than assuming it's always there. And now, let's look at a REAL example, taken directly from actual astronomical observation data, so this overscan concept is no longer an abstract, vague idea that only exists on a slide, but becomes a concrete number you can check for yourself."
+      "text": "NOT every CCD chip in existence has this overscan strip."
+    },
+    {
+      "t": 1533.38,
+      "text": "The original lecture itself states this very clearly:"
+    },
+    {
+      "t": 1536.1,
+      "text": "\"most,"
+    },
+    {
+      "t": 1536.44,
+      "text": "but not all.\" Whether a given chip has an overscan region or not is entirely a design decision made by the chip manufacturer and the accompanying readout electronics — some chips are built with a few fake-read columns reserved from the start,"
+    },
+    {
+      "t": 1550.73,
+      "text": "others have none at all."
+    },
+    {
+      "t": 1552.43,
+      "text": "So when you work with a real astronomical dataset in the future,"
+    },
+    {
+      "t": 1556.51,
+      "text": "the first question you need to ask yourself, before writing a single line of processing code, is:"
+    },
+    {
+      "t": 1562.29,
+      "text": "does the FITS header of this dataset declare an overscan region — rather than assuming it's always there."
+    },
+    {
+      "t": 1568.42,
+      "text": "And now, let's look at a REAL example, taken directly from actual astronomical observation data,"
+    },
+    {
+      "t": 1573.52,
+      "text": "so this overscan concept is no longer an abstract, vague idea that only exists on a slide,"
+    },
+    {
+      "t": 1579.3,
+      "text": "but becomes a concrete number you can check for yourself."
     },
     {
       "t": 1582.7,
-      "text": "Here is a real long-slit spectrum, of a galaxy named ESO four-three-five, dash, G-twenty — ESO 435-G20 — taken with the SSO telescope, two-point-three meters in diameter, using a spectrograph called DBS. Picture what this image looks like: a long, narrow rectangular strip, lying horizontally, with a few thin bright lines running across it, horizontal or slightly tilted — those are the galaxy's emission lines, light emitted at specific wavelengths. And right along the left and right edges of that rectangular strip, you'll see exactly two narrow strips with a slightly different texture from the middle — exactly the two overscan regions I just described. In the FITS file storing this image, the \"header\" — the \"logbook\" section recording technical information, which always accompanies the image data — clearly records two key numbers: first, \"Physical Dimension,\" meaning the true PHYSICAL size of the chip, listed as one thousand seven hundred ninety-eight, by five hundred thirty-two pixels."
+      "text": "Here is a real long-slit spectrum, of a galaxy named ESO four-three-five, dash,"
+    },
+    {
+      "t": 1587.77,
+      "text": "G-twenty — ESO 435-G20 — taken with the SSO telescope, two-point-three meters in diameter,"
+    },
+    {
+      "t": 1593.23,
+      "text": "using a spectrograph called DBS."
+    },
+    {
+      "t": 1595.18,
+      "text": "Picture what this image looks like:"
+    },
+    {
+      "t": 1597.52,
+      "text": "a long, narrow rectangular strip, lying horizontally, with a few thin bright lines running across it,"
+    },
+    {
+      "t": 1603.77,
+      "text": "horizontal or slightly tilted — those are the galaxy's emission lines, light emitted at specific wavelengths."
+    },
+    {
+      "t": 1610.01,
+      "text": "And right along the left and right edges of that rectangular strip,"
+    },
+    {
+      "t": 1614.69,
+      "text": "you'll see exactly two narrow strips with a slightly different texture from the middle — exactly the two overscan regions I just described."
+    },
+    {
+      "t": 1623.66,
+      "text": "In the FITS file storing this image, the \"header\" — the \"logbook\" section recording technical information,"
+    },
+    {
+      "t": 1629.9,
+      "text": "which always accompanies the image data — clearly records two key numbers:"
+    },
+    {
+      "t": 1634.58,
+      "text": "first, \"Physical Dimension,\" meaning the true PHYSICAL size of the chip, listed as one thousand seven hundred ninety-eight,"
+    },
+    {
+      "t": 1641.6,
+      "text": "by five hundred thirty-two pixels."
     },
     {
       "t": 1643.56,
-      "text": "Second, \"Data Dimension,\" meaning the size of the actual DATA ARRAY saved in the file, which is one thousand eight hundred forty-eight, by five hundred thirty-two pixels. Let me read these two column numbers again, slowly, because they are the single most concrete, most convincing piece of evidence for this whole overscan concept we just learned: the real chip, with genuine light sensitivity, has only one thousand seven hundred ninety-eight columns. But the saved data file has as many as one thousand eight hundred forty-eight columns. The data array is LARGER than the chip's true physical size — and that difference is exactly equal to the number of overscan columns added during readout. Let's do the math together to check this, step by step, slowly. One thousand eight hundred forty-eight, minus one thousand seven hundred ninety-eight, equals what? Equals fifty. So there are fifty overscan columns added in total. And these fifty columns are split between two sides of the chip:"
+      "text": "Second, \"Data Dimension,\" meaning the size of the actual DATA ARRAY saved in the file,"
+    },
+    {
+      "t": 1648.85,
+      "text": "which is one thousand eight hundred forty-eight, by five hundred thirty-two pixels."
+    },
+    {
+      "t": 1653.08,
+      "text": "Let me read these two column numbers again, slowly, because they are the single most concrete,"
+    },
+    {
+      "t": 1658.73,
+      "text": "most convincing piece of evidence for this whole overscan concept we just learned:"
+    },
+    {
+      "t": 1663.32,
+      "text": "the real chip, with genuine light sensitivity, has only one thousand seven hundred ninety-eight columns."
+    },
+    {
+      "t": 1668.61,
+      "text": "But the saved data file has as many as one thousand eight hundred forty-eight columns."
+    },
+    {
+      "t": 1673.9,
+      "text": "The data array is LARGER than the chip's true physical size — and that difference is exactly equal to the number of overscan columns added during readout."
+    },
+    {
+      "t": 1683.43,
+      "text": "Let's do the math together to check this, step by step, slowly."
+    },
+    {
+      "t": 1687.66,
+      "text": "One thousand eight hundred forty-eight, minus one thousand seven hundred ninety-eight, equals what?"
+    },
+    {
+      "t": 1692.25,
+      "text": "Equals fifty."
+    },
+    {
+      "t": 1692.96,
+      "text": "So there are fifty overscan columns added in total."
+    },
+    {
+      "t": 1696.13,
+      "text": "And these fifty columns are split between two sides of the chip:"
     },
     {
       "t": 1700.37,
-      "text": "twenty-seven columns on the left side — called \"pre-scan,\" meaning read BEFORE the electronics start reading the real pixel region — and twenty-three columns on the right side — called \"post-scan,\" meaning read AFTER all the real pixel region of the chip has already been read. Let's add these two numbers to cross-check, just to be sure: twenty-seven, plus twenty-three, equals what? Equals exactly fifty. And fifty, computed by adding the left and right overscan blocks, compared to the fifty computed from subtracting the two dimensions above — these two numbers MATCH PERFECTLY, not off by a single unit. This is a very simple cross-check, just basic addition and subtraction, but it's extremely useful in practice:"
+      "text": "twenty-seven columns on the left side — called \"pre-scan,\" meaning read BEFORE the electronics start reading the real pixel region — and twenty-three columns on the right side — called \"post-scan,\" meaning read AFTER all the real pixel region of the chip has already been read."
+    },
+    {
+      "t": 1717.04,
+      "text": "Let's add these two numbers to cross-check, just to be sure:"
+    },
+    {
+      "t": 1721.02,
+      "text": "twenty-seven, plus twenty-three, equals what?"
+    },
+    {
+      "t": 1722.84,
+      "text": "Equals exactly fifty."
+    },
+    {
+      "t": 1723.92,
+      "text": "And fifty, computed by adding the left and right overscan blocks,"
+    },
+    {
+      "t": 1727.91,
+      "text": "compared to the fifty computed from subtracting the two dimensions above — these two numbers MATCH PERFECTLY,"
+    },
+    {
+      "t": 1734.07,
+      "text": "not off by a single unit."
+    },
+    {
+      "t": 1736.24,
+      "text": "This is a very simple cross-check, just basic addition and subtraction, but it's extremely useful in practice:"
     },
     {
       "t": 1742.41,
-      "text": "whenever you read a real FITS header and see overscan regions declared in it, you can always check yourself with this exact simple addition-subtraction, to make sure you've correctly read the file structure, correctly understood how the chip is organized, before writing a single line of subsequent data-processing code. If this addition-subtraction doesn't match, then you've almost certainly misread one of the numbers, or misunderstood the file structure — that's a very valuable early warning sign. I also want to try computing this a different way, just to get you more comfortable \"playing\" with these numbers: fifty overscan columns, compared to one thousand seven hundred ninety-eight real chip columns, is roughly what percentage? Fifty divided by one thousand seven hundred ninety-eight is approximately two-point-eight percent."
+      "text": "whenever you read a real FITS header and see overscan regions declared in it,"
+    },
+    {
+      "t": 1747.58,
+      "text": "you can always check yourself with this exact simple addition-subtraction,"
+    },
+    {
+      "t": 1751.28,
+      "text": "to make sure you've correctly read the file structure, correctly understood how the chip is organized,"
+    },
+    {
+      "t": 1757.2,
+      "text": "before writing a single line of subsequent data-processing code."
+    },
+    {
+      "t": 1760.53,
+      "text": "If this addition-subtraction doesn't match, then you've almost certainly misread one of the numbers,"
+    },
+    {
+      "t": 1765.71,
+      "text": "or misunderstood the file structure — that's a very valuable early warning sign."
+    },
+    {
+      "t": 1770.52,
+      "text": "I also want to try computing this a different way,"
+    },
+    {
+      "t": 1774.21,
+      "text": "just to get you more comfortable \"playing\" with these numbers:"
+    },
+    {
+      "t": 1777.91,
+      "text": "fifty overscan columns, compared to one thousand seven hundred ninety-eight real chip columns, is roughly what percentage?"
+    },
+    {
+      "t": 1784.2,
+      "text": "Fifty divided by one thousand seven hundred ninety-eight is approximately two-point-eight percent."
     },
     {
       "t": 1788.64,
-      "text": "A fairly small number — and that makes sense, since overscan is just an extra auxiliary strip, not the main part of the chip, but it's still enough to provide an independent, reliable bias measurement for each individual frame. There's one practical point I want to add here — and I need to say clearly right away, this is general practical knowledge from the field of CCD image processing, NOT a direct quote from slides 37-38 being discussed — so you don't fall into a very easy mistake when you actually start processing a FITS file with overscan: the overscan region — twenty-seven left columns, twenty-three right columns, in the ESO 435-G20 example — is ONLY used to COMPUTE the bias value for that frame. After using it to compute that value, you must CUT AWAY — called \"trimming\" — these overscan columns from the image, before continuing with the remaining processing steps, like subtracting dark or dividing by flat."
+      "text": "A fairly small number — and that makes sense, since overscan is just an extra auxiliary strip,"
+    },
+    {
+      "t": 1794.58,
+      "text": "not the main part of the chip, but it's still enough to provide an independent,"
+    },
+    {
+      "t": 1799.83,
+      "text": "reliable bias measurement for each individual frame."
+    },
+    {
+      "t": 1802.28,
+      "text": "There's one practical point I want to add here — and I need to say clearly right away,"
+    },
+    {
+      "t": 1808.57,
+      "text": "this is general practical knowledge from the field of CCD image processing,"
+    },
+    {
+      "t": 1812.76,
+      "text": "NOT a direct quote from slides 37-38 being discussed — so you don't fall into a very easy mistake when you actually start processing a FITS file with overscan:"
+    },
+    {
+      "t": 1822.9,
+      "text": "the overscan region — twenty-seven left columns, twenty-three right columns,"
+    },
+    {
+      "t": 1826.4,
+      "text": "in the ESO 435-G20 example — is ONLY used to COMPUTE the bias value for that frame."
+    },
+    {
+      "t": 1832.35,
+      "text": "After using it to compute that value,"
+    },
+    {
+      "t": 1834.79,
+      "text": "you must CUT AWAY — called \"trimming\" — these overscan columns from the image,"
+    },
+    {
+      "t": 1839.69,
+      "text": "before continuing with the remaining processing steps, like subtracting dark or dividing by flat."
     },
     {
       "t": 1844.58,
-      "text": "If you forget to trim it, and leave all one thousand eight hundred forty-eight columns in the image, then later, when you measure the position or brightness of a star, you risk confusing real pixel coordinates with fake pixel coordinates — leading to positioning errors, which is especially serious if your goal is astrometry, meaning measuring the precise position of a celestial object in the sky, one of the two core goals of the entire \"imaging\" work we mentioned at the start of the Part 3 series. And this is also, indirectly, why the ESO 435-G20 example we just analyzed is a spectrum, rather than a simple point-source image: whether it's a spectrum or an ordinary image, any CCD data at all must go through this exact overscan-checking, overscan-trimming step first — no exception for the type of instrument, or the observing purpose. This is a FOUNDATIONAL step of the entire workflow, regardless of whether you're doing photometry, astrometry, or spectroscopy."
+      "text": "If you forget to trim it, and leave all one thousand eight hundred forty-eight columns in the image,"
+    },
+    {
+      "t": 1850.9,
+      "text": "then later, when you measure the position or brightness of a star,"
+    },
+    {
+      "t": 1855.11,
+      "text": "you risk confusing real pixel coordinates with fake pixel coordinates — leading to positioning errors,"
+    },
+    {
+      "t": 1860.38,
+      "text": "which is especially serious if your goal is astrometry,"
+    },
+    {
+      "t": 1863.54,
+      "text": "meaning measuring the precise position of a celestial object in the sky,"
+    },
+    {
+      "t": 1867.75,
+      "text": "one of the two core goals of the entire \"imaging\" work we mentioned at the start of the Part 3 series."
+    },
+    {
+      "t": 1875.12,
+      "text": "And this is also, indirectly, why the ESO 435-G20 example we just analyzed is a spectrum,"
+    },
+    {
+      "t": 1880.74,
+      "text": "rather than a simple point-source image:"
+    },
+    {
+      "t": 1882.84,
+      "text": "whether it's a spectrum or an ordinary image,"
+    },
+    {
+      "t": 1885.65,
+      "text": "any CCD data at all must go through this exact overscan-checking,"
+    },
+    {
+      "t": 1889.51,
+      "text": "overscan-trimming step first — no exception for the type of instrument, or the observing purpose."
+    },
+    {
+      "t": 1894.78,
+      "text": "This is a FOUNDATIONAL step of the entire workflow, regardless of whether you're doing photometry, astrometry, or spectroscopy."
     },
     {
       "t": 1901.1,
-      "text": "And now, let's return to the question \"why doesn't every chip have overscan\" one more time, this time in a quick Q&A style, to close out this section: Why do some CCD chips NOT have an overscan strip? The answer lies in that specific chip's readout circuit design — not every manufacturer sets aside these fake-read columns from the design stage, and if your chip doesn't have overscan, you can still absolutely use the traditional master-bias method, as described at the start of this section — it's just that, in that case, you won't have the extra \"safety net\" against frame-by-frame drift that overscan provides for chips that are equipped with it. Section 4 — Dark: why MEDIAN, not average We just finished the first unwanted signal source — bias — along with the clever overscan technique for tracking it frame by frame. Now, let's move on to the second unwanted signal source: dark current. Recall the definition we learned in Section 2:"
+      "text": "And now, let's return to the question \"why doesn't every chip have overscan\" one more time,"
+    },
+    {
+      "t": 1906.52,
+      "text": "this time in a quick Q&A style, to close out this section:"
+    },
+    {
+      "t": 1910.58,
+      "text": "Why do some CCD chips NOT have an overscan strip?"
+    },
+    {
+      "t": 1913.97,
+      "text": "The answer lies in that specific chip's readout circuit design — not every manufacturer sets aside these fake-read columns from the design stage,"
+    },
+    {
+      "t": 1921.77,
+      "text": "and if your chip doesn't have overscan, you can still absolutely use the traditional master-bias method,"
+    },
+    {
+      "t": 1927.19,
+      "text": "as described at the start of this section — it's just that, in that case,"
+    },
+    {
+      "t": 1932.27,
+      "text": "you won't have the extra \"safety net\" against frame-by-frame drift that overscan provides for chips that are equipped with it."
+    },
+    {
+      "t": 1939.04,
+      "text": "Section 4 — Dark:"
+    },
+    {
+      "t": 1940.4,
+      "text": "why MEDIAN,"
+    },
+    {
+      "t": 1941.08,
+      "text": "not average We just finished the first unwanted signal source — bias — along with the clever overscan technique for tracking it frame by frame."
+    },
+    {
+      "t": 1949.55,
+      "text": "Now, let's move on to the second unwanted signal source:"
+    },
+    {
+      "t": 1952.94,
+      "text": "dark current."
+    },
+    {
+      "t": 1953.61,
+      "text": "Recall the definition we learned in Section 2:"
     },
     {
       "t": 1956.32,
-      "text": "dark current is electrons generated by heat, gradually accumulating in each pixel for the ENTIRE duration the camera is exposing. And recall the bucket-of-water image: it's like every bucket having a small leak, letting water slowly seep in even when there's no real rain at all. To remove this accumulated background, people take a \"dark frame\" — camera with the shutter FULLY CLOSED, but still exposed for the EXACT SAME length of time, and at the SAME camera temperature, just like the real science image you want to correct later. If you open up a dark frame to look at it, it looks a bit different from a bias frame, which we just pictured in Section 3. Instead of just a flat, even layer of noise, you'll see a faint, dim glow spread over almost the entire frame — like a sheet of glass slightly fogged with condensation, no longer perfectly clear — and that faint glow will be a bit stronger if the dark frame was exposed for longer. That's dark current \"revealing itself\" as an image."
+      "text": "dark current is electrons generated by heat,"
+    },
+    {
+      "t": 1958.51,
+      "text": "gradually accumulating in each pixel for the ENTIRE duration the camera is exposing."
+    },
+    {
+      "t": 1962.57,
+      "text": "And recall the bucket-of-water image:"
+    },
+    {
+      "t": 1964.13,
+      "text": "it's like every bucket having a small leak,"
+    },
+    {
+      "t": 1966.63,
+      "text": "letting water slowly seep in even when there's no real rain at all."
+    },
+    {
+      "t": 1970.68,
+      "text": "To remove this accumulated background, people take a \"dark frame\" — camera with the shutter FULLY CLOSED,"
+    },
+    {
+      "t": 1975.99,
+      "text": "but still exposed for the EXACT SAME length of time, and at the SAME camera temperature,"
+    },
+    {
+      "t": 1980.99,
+      "text": "just like the real science image you want to correct later."
+    },
+    {
+      "t": 1984.42,
+      "text": "If you open up a dark frame to look at it,"
+    },
+    {
+      "t": 1987.86,
+      "text": "it looks a bit different from a bias frame, which we just pictured in Section 3."
+    },
+    {
+      "t": 1992.85,
+      "text": "Instead of just a flat, even layer of noise, you'll see a faint,"
+    },
+    {
+      "t": 1996.91,
+      "text": "dim glow spread over almost the entire frame — like a sheet of glass slightly fogged with condensation,"
+    },
+    {
+      "t": 2002.53,
+      "text": "no longer perfectly clear — and that faint glow will be a bit stronger if the dark frame was exposed for longer."
+    },
+    {
+      "t": 2009.4,
+      "text": "That's dark current \"revealing itself\" as an image."
     },
     {
       "t": 2011.9,
-      "text": "The reason you must keep the exact same exposure time and temperature is simple: accumulated dark current depends directly on both of those factors, so if the dark frame is taken with a different time or temperature, it will no longer correctly simulate the actual amount of dark current present in the science image. And just like with bias, standard practice is to take a WHOLE SET of dark frames, then combine them into a single \"master dark.\" But here's the truly interesting part, and also the most important point, of this whole Section 4: when we combined the bias frames back in Section 3, we used the AVERAGE. But now, when combining dark frames, the original lecture clearly states, as a special note right on the slide: you should use the MEDIAN instead — meaning the value sitting right in the MIDDLE, once you sort all the values in increasing order — rather than the average as before."
+      "text": "The reason you must keep the exact same exposure time and temperature is simple:"
+    },
+    {
+      "t": 2016.34,
+      "text": "accumulated dark current depends directly on both of those factors,"
+    },
+    {
+      "t": 2019.52,
+      "text": "so if the dark frame is taken with a different time or temperature,"
+    },
+    {
+      "t": 2023.65,
+      "text": "it will no longer correctly simulate the actual amount of dark current present in the science image."
+    },
+    {
+      "t": 2029.04,
+      "text": "And just like with bias, standard practice is to take a WHOLE SET of dark frames,"
+    },
+    {
+      "t": 2034.13,
+      "text": "then combine them into a single \"master dark.\" But here's the truly interesting part,"
+    },
+    {
+      "t": 2038.57,
+      "text": "and also the most important point, of this whole Section 4:"
+    },
+    {
+      "t": 2042.06,
+      "text": "when we combined the bias frames back in Section 3, we used the AVERAGE."
+    },
+    {
+      "t": 2046.51,
+      "text": "But now, when combining dark frames, the original lecture clearly states,"
+    },
+    {
+      "t": 2050.0,
+      "text": "as a special note right on the slide:"
+    },
+    {
+      "t": 2052.54,
+      "text": "you should use the MEDIAN instead — meaning the value sitting right in the MIDDLE,"
+    },
+    {
+      "t": 2057.31,
+      "text": "once you sort all the values in increasing order — rather than the average as before."
     },
     {
       "t": 2062.39,
-      "text": "This is absolutely not an arbitrary choice, done on a whim — it's a deliberate choice with a clear reason, and that reason is directly tied to an \"uninvited guest\" we only briefly touched on back in Part 03: cosmic rays. Recall: back in Part 03, when listing the real limitations of CCD technology, we said CCDs are quite sensitive to unwanted things like cosmic rays and X-rays, alongside other limitations like small size, pixel saturation causing bleeding, uneven response, and the need for deep cooling. At the time, I only mentioned \"sensitive to cosmic rays\" as ONE line, among a list of five limitations, without going deep. Now, right here, in this Section 4, we'll see EXACTLY how it affects the real nightly data-processing workflow — no longer just a bare, generic line in a list, but a specific, calculable mechanism. Here's the problem:"
+      "text": "This is absolutely not an arbitrary choice,"
+    },
+    {
+      "t": 2064.97,
+      "text": "done on a whim — it's a deliberate choice with a clear reason,"
+    },
+    {
+      "t": 2069.76,
+      "text": "and that reason is directly tied to an \"uninvited guest\" we only briefly touched on back in Part 03:"
+    },
+    {
+      "t": 2076.77,
+      "text": "cosmic rays."
+    },
+    {
+      "t": 2077.5,
+      "text": "Recall:"
+    },
+    {
+      "t": 2077.87,
+      "text": "back in Part 03, when listing the real limitations of CCD technology,"
+    },
+    {
+      "t": 2082.3,
+      "text": "we said CCDs are quite sensitive to unwanted things like cosmic rays and X-rays,"
+    },
+    {
+      "t": 2087.46,
+      "text": "alongside other limitations like small size, pixel saturation causing bleeding, uneven response, and the need for deep cooling."
+    },
+    {
+      "t": 2094.1,
+      "text": "At the time, I only mentioned \"sensitive to cosmic rays\" as ONE line,"
+    },
+    {
+      "t": 2098.89,
+      "text": "among a list of five limitations, without going deep."
+    },
+    {
+      "t": 2102.21,
+      "text": "Now, right here, in this Section 4,"
+    },
+    {
+      "t": 2104.79,
+      "text": "we'll see EXACTLY how it affects the real nightly data-processing workflow — no longer just a bare,"
+    },
+    {
+      "t": 2111.06,
+      "text": "generic line in a list, but a specific, calculable mechanism."
+    },
+    {
+      "t": 2114.74,
+      "text": "Here's the problem:"
     },
     {
       "t": 2115.85,
-      "text": "a dark frame is a LONG exposure — the same length of time as the science image, and science images often need fairly long exposures, to have enough time to collect the very faint light from distant objects. And the longer the exposure time, the higher the probability that a cosmic-ray particle arriving from outer space strikes your chip. When a cosmic ray hits a pixel, it produces an EXTREMELY HIGH value, completely abnormal, with nothing to do with that pixel's true dark current — and worse, this abnormal value can appear at ANY pixel at all, completely randomly, following no pattern. If you look at the actual dark frame that got hit by a cosmic ray, you won't see a blurry smudge spreading out like a normal glowing spot."
+      "text": "a dark frame is a LONG exposure — the same length of time as the science image,"
+    },
+    {
+      "t": 2121.27,
+      "text": "and science images often need fairly long exposures,"
+    },
+    {
+      "t": 2123.82,
+      "text": "to have enough time to collect the very faint light from distant objects."
+    },
+    {
+      "t": 2127.97,
+      "text": "And the longer the exposure time,"
+    },
+    {
+      "t": 2129.89,
+      "text": "the higher the probability that a cosmic-ray particle arriving from outer space strikes your chip."
+    },
+    {
+      "t": 2134.67,
+      "text": "When a cosmic ray hits a pixel, it produces an EXTREMELY HIGH value, completely abnormal,"
+    },
+    {
+      "t": 2139.45,
+      "text": "with nothing to do with that pixel's true dark current — and worse,"
+    },
+    {
+      "t": 2143.6,
+      "text": "this abnormal value can appear at ANY pixel at all, completely randomly, following no pattern."
+    },
+    {
+      "t": 2148.39,
+      "text": "If you look at the actual dark frame that got hit by a cosmic ray,"
+    },
+    {
+      "t": 2153.17,
+      "text": "you won't see a blurry smudge spreading out like a normal glowing spot."
     },
     {
       "t": 2157.32,
-      "text": "Instead, it's usually just ONE or a few pixels, suddenly blazing bright compared to their surroundings, like a sudden glittering speck of dust, or sometimes a short, thin streak, like a tiny bright pencil mark, cutting across some corner of the image — completely different from the round shape, fading gradually at the edges, of a real star. That's exactly the trace left behind when a high-energy charged particle from outer space passes straight through the chip's silicon layer. If you combine five dark frames using a simple AVERAGE, then as soon as just ONE of those five frames gets hit by a cosmic ray at some pixel, that extremely abnormal value gets \"diluted\" down to only one-fifth of its original value — but it does NOT disappear entirely. It still leaves behind an excess, erroneous value, leaking directly into the final master dark, right at that exact pixel location."
+      "text": "Instead, it's usually just ONE or a few pixels, suddenly blazing bright compared to their surroundings,"
+    },
+    {
+      "t": 2162.78,
+      "text": "like a sudden glittering speck of dust, or sometimes a short, thin streak,"
+    },
+    {
+      "t": 2167.21,
+      "text": "like a tiny bright pencil mark,"
+    },
+    {
+      "t": 2169.26,
+      "text": "cutting across some corner of the image — completely different from the round shape,"
+    },
+    {
+      "t": 2174.04,
+      "text": "fading gradually at the edges, of a real star."
+    },
+    {
+      "t": 2177.11,
+      "text": "That's exactly the trace left behind when a high-energy charged particle from outer space passes straight through the chip's silicon layer."
+    },
+    {
+      "t": 2184.28,
+      "text": "If you combine five dark frames using a simple AVERAGE,"
+    },
+    {
+      "t": 2187.69,
+      "text": "then as soon as just ONE of those five frames gets hit by a cosmic ray at some pixel,"
+    },
+    {
+      "t": 2194.17,
+      "text": "that extremely abnormal value gets \"diluted\" down to only one-fifth of its original value — but it does NOT disappear entirely."
+    },
+    {
+      "t": 2201.34,
+      "text": "It still leaves behind an excess, erroneous value, leaking directly into the final master dark,"
+    },
+    {
+      "t": 2206.46,
+      "text": "right at that exact pixel location."
     },
     {
       "t": 2208.5,
-      "text": "Let me build a simple illustrative numerical example, to help you picture this more clearly and concretely — and I need to say this right away, very clearly, so there's no misunderstanding: this is a number I'M CONSTRUCTING MYSELF to illustrate the mathematical mechanism, ABSOLUTELY NOT a figure taken directly from any original lecture slide, since the lecture doesn't provide a specific quantitative number like this. Suppose you have five dark frames, all capturing the same single pixel, to keep things easy to follow. Four of the five frames read a value of one hundred ADU units — fairly consistent with each other, matching that pixel's true dark current under normal conditions. But the fifth frame, unluckily, gets hit by a cosmic ray right at this exact pixel, and reads a value of nine thousand ADU units — ninety times higher than the normal value. If you take the average of these five values, let's compute it together, nice and slow:"
+      "text": "Let me build a simple illustrative numerical example,"
+    },
+    {
+      "t": 2211.25,
+      "text": "to help you picture this more clearly and concretely — and I need to say this right away,"
+    },
+    {
+      "t": 2217.43,
+      "text": "very clearly, so there's no misunderstanding:"
+    },
+    {
+      "t": 2219.49,
+      "text": "this is a number I'M CONSTRUCTING MYSELF to illustrate the mathematical mechanism,"
+    },
+    {
+      "t": 2223.61,
+      "text": "ABSOLUTELY NOT a figure taken directly from any original lecture slide,"
+    },
+    {
+      "t": 2227.39,
+      "text": "since the lecture doesn't provide a specific quantitative number like this."
+    },
+    {
+      "t": 2231.16,
+      "text": "Suppose you have five dark frames, all capturing the same single pixel, to keep things easy to follow."
+    },
+    {
+      "t": 2237.34,
+      "text": "Four of the five frames read a value of one hundred ADU units — fairly consistent with each other,"
+    },
+    {
+      "t": 2243.87,
+      "text": "matching that pixel's true dark current under normal conditions."
+    },
+    {
+      "t": 2246.96,
+      "text": "But the fifth frame, unluckily, gets hit by a cosmic ray right at this exact pixel,"
+    },
+    {
+      "t": 2252.45,
+      "text": "and reads a value of nine thousand ADU units — ninety times higher than the normal value."
+    },
+    {
+      "t": 2258.29,
+      "text": "If you take the average of these five values, let's compute it together, nice and slow:"
     },
     {
       "t": 2263.78,
-      "text": "four times one hundred, plus nine thousand, then divide by five. Four times one hundred equals four hundred. Four hundred, plus nine thousand, equals nine thousand four hundred. Nine thousand four hundred, divided by five, equals one thousand eight hundred eighty ADU units. One thousand eight hundred eighty — compared to the true value of just one hundred — this is an extremely severe error, nearly nineteen times its correct value. Now, if you take the median of those same five values — let's first sort them in increasing order: one hundred, one hundred, one hundred, one hundred, and nine thousand. The value sitting right in the middle, meaning the third value out of the five sorted values, is exactly one hundred. The median gives exactly one hundred — completely eliminating the influence of that abnormal nine-thousand value, as long as that abnormal value only appears in the MINORITY, meaning less than half, of the frames. One hundred, versus one thousand eight hundred eighty."
+      "text": "four times one hundred, plus nine thousand, then divide by five."
+    },
+    {
+      "t": 2267.71,
+      "text": "Four times one hundred equals four hundred."
+    },
+    {
+      "t": 2270.2,
+      "text": "Four hundred, plus nine thousand, equals nine thousand four hundred."
+    },
+    {
+      "t": 2273.77,
+      "text": "Nine thousand four hundred, divided by five, equals one thousand eight hundred eighty ADU units."
+    },
+    {
+      "t": 2279.12,
+      "text": "One thousand eight hundred eighty — compared to the true value of just one hundred — this is an extremely severe error,"
+    },
+    {
+      "t": 2286.97,
+      "text": "nearly nineteen times its correct value."
+    },
+    {
+      "t": 2289.11,
+      "text": "Now,"
+    },
+    {
+      "t": 2289.46,
+      "text": "if you take the median of those same five values — let's first sort them in increasing order:"
+    },
+    {
+      "t": 2295.88,
+      "text": "one hundred, one hundred, one hundred, one hundred, and nine thousand."
+    },
+    {
+      "t": 2299.81,
+      "text": "The value sitting right in the middle, meaning the third value out of the five sorted values,"
+    },
+    {
+      "t": 2305.87,
+      "text": "is exactly one hundred."
+    },
+    {
+      "t": 2307.3,
+      "text": "The median gives exactly one hundred — completely eliminating the influence of that abnormal nine-thousand value,"
+    },
+    {
+      "t": 2313.0,
+      "text": "as long as that abnormal value only appears in the MINORITY, meaning less than half, of the frames."
+    },
+    {
+      "t": 2319.42,
+      "text": "One hundred, versus one thousand eight hundred eighty."
     },
     {
       "t": 2322.27,
-      "text": "This difference is enormous, and this is exactly why the original lecture clearly notes, right on the slide, in a parenthetical remark: you \"should median-combine\" dark frames — not average them, the way you do with bias. And if you'd like an illustration that is NOT something I made up myself, but taken straight from this course's own real exercise bank, there's an essay question that describes almost exactly the situation we just analyzed: a student median-combines five bias frames, but mistakenly uses the average — not the median — for five dark frames that each contain one bright cosmic-ray hit, at DIFFERENT pixel positions in each frame. The question asks: what happens to the final master dark? The full solution to this real exercise states: for bias — because the readout time is so short, there's almost no real risk of a significant cosmic ray in that extremely brief window — so using average or median gives nearly the same result, not really a concern at this step."
+      "text": "This difference is enormous, and this is exactly why the original lecture clearly notes, right on the slide,"
+    },
+    {
+      "t": 2328.41,
+      "text": "in a parenthetical remark:"
+    },
+    {
+      "t": 2329.77,
+      "text": "you \"should median-combine\" dark frames — not average them, the way you do with bias."
+    },
+    {
+      "t": 2334.88,
+      "text": "And if you'd like an illustration that is NOT something I made up myself,"
+    },
+    {
+      "t": 2339.66,
+      "text": "but taken straight from this course's own real exercise bank,"
+    },
+    {
+      "t": 2343.06,
+      "text": "there's an essay question that describes almost exactly the situation we just analyzed:"
+    },
+    {
+      "t": 2347.49,
+      "text": "a student median-combines five bias frames,"
+    },
+    {
+      "t": 2349.54,
+      "text": "but mistakenly uses the average — not the median — for five dark frames that each contain one bright cosmic-ray hit,"
+    },
+    {
+      "t": 2356.7,
+      "text": "at DIFFERENT pixel positions in each frame."
+    },
+    {
+      "t": 2359.08,
+      "text": "The question asks:"
+    },
+    {
+      "t": 2360.1,
+      "text": "what happens to the final master dark?"
+    },
+    {
+      "t": 2362.49,
+      "text": "The full solution to this real exercise states:"
+    },
+    {
+      "t": 2365.22,
+      "text": "for bias — because the readout time is so short,"
+    },
+    {
+      "t": 2368.62,
+      "text": "there's almost no real risk of a significant cosmic ray in that extremely brief window — so using average or median gives nearly the same result,"
+    },
+    {
+      "t": 2377.48,
+      "text": "not really a concern at this step."
     },
     {
       "t": 2379.87,
-      "text": "But for dark — where cosmic rays genuinely do occur, and each frame gets hit at a different random position — if you use the average, each cosmic-ray streak only gets diluted to one-fifth of its original value at that exact pixel, but it still leaves behind an excess, erroneous value, not zero, right at the hit pixels. The final consequence: the master dark will end up with scattered \"fake hot\" pixels — traces of cosmic rays not fully removed — and when you later subtract this flawed master dark from every subsequent science image, the affected pixels get subtracted by a small but SYSTEMATIC amount, repeating at those exact same positions in every image — and this can be mistaken for a real faint source, or cause localized noise streaks, what astronomers call an \"artefact,\" in the final image. Let me extend this example a bit further, so you can see this mechanism holds true not just for five frames, but for any number of frames, as long as cosmic rays stay in the minority."
+      "text": "But for dark — where cosmic rays genuinely do occur,"
+    },
+    {
+      "t": 2383.15,
+      "text": "and each frame gets hit at a different random position — if you use the average,"
+    },
+    {
+      "t": 2388.39,
+      "text": "each cosmic-ray streak only gets diluted to one-fifth of its original value at that exact pixel,"
+    },
+    {
+      "t": 2393.63,
+      "text": "but it still leaves behind an excess, erroneous value, not zero, right at the hit pixels."
+    },
+    {
+      "t": 2398.88,
+      "text": "The final consequence:"
+    },
+    {
+      "t": 2399.86,
+      "text": "the master dark will end up with scattered \"fake hot\" pixels — traces of cosmic rays not fully removed — and when you later subtract this flawed master dark from every subsequent science image,"
+    },
+    {
+      "t": 2411.0,
+      "text": "the affected pixels get subtracted by a small but SYSTEMATIC amount,"
+    },
+    {
+      "t": 2414.6,
+      "text": "repeating at those exact same positions in every image — and this can be mistaken for a real faint source,"
+    },
+    {
+      "t": 2421.16,
+      "text": "or cause localized noise streaks, what astronomers call an \"artefact,\" in the final image."
+    },
+    {
+      "t": 2425.74,
+      "text": "Let me extend this example a bit further,"
+    },
+    {
+      "t": 2428.37,
+      "text": "so you can see this mechanism holds true not just for five frames,"
+    },
+    {
+      "t": 2432.63,
+      "text": "but for any number of frames, as long as cosmic rays stay in the minority."
     },
     {
       "t": 2437.54,
-      "text": "Suppose, instead of five frames, you have ten dark frames — and this time, TWO of those ten frames get hit by a cosmic ray, each at a different pixel on the chip, but we'll focus on just one specific pixel, where one of those two hits occurred. Eight frames read a value of one hundred, one hit frame reads nine thousand, and — to keep things simple — the remaining frame is unaffected at this particular pixel, so it also reads one hundred. So that's nine frames reading one hundred, one frame reading nine thousand, out of ten total. The median of ten values, when the count is even, is usually computed as the average of the two middle values — here, both middle values are one hundred, since nine out of the ten values equal one hundred, so the median still comes out to exactly one hundred, completely unaffected. Meanwhile, if you use the average for these ten values:"
+      "text": "Suppose, instead of five frames, you have ten dark frames — and this time,"
+    },
+    {
+      "t": 2442.08,
+      "text": "TWO of those ten frames get hit by a cosmic ray,"
+    },
+    {
+      "t": 2445.65,
+      "text": "each at a different pixel on the chip, but we'll focus on just one specific pixel,"
+    },
+    {
+      "t": 2450.83,
+      "text": "where one of those two hits occurred."
+    },
+    {
+      "t": 2453.1,
+      "text": "Eight frames read a value of one hundred, one hit frame reads nine thousand,"
+    },
+    {
+      "t": 2457.64,
+      "text": "and — to keep things simple — the remaining frame is unaffected at this particular pixel,"
+    },
+    {
+      "t": 2462.83,
+      "text": "so it also reads one hundred."
+    },
+    {
+      "t": 2464.78,
+      "text": "So that's nine frames reading one hundred, one frame reading nine thousand, out of ten total."
+    },
+    {
+      "t": 2469.96,
+      "text": "The median of ten values, when the count is even,"
+    },
+    {
+      "t": 2473.21,
+      "text": "is usually computed as the average of the two middle values — here,"
+    },
+    {
+      "t": 2477.42,
+      "text": "both middle values are one hundred, since nine out of the ten values equal one hundred,"
+    },
+    {
+      "t": 2482.61,
+      "text": "so the median still comes out to exactly one hundred, completely unaffected."
+    },
+    {
+      "t": 2486.5,
+      "text": "Meanwhile, if you use the average for these ten values:"
     },
     {
       "t": 2489.74,
-      "text": "nine times one hundred, plus nine thousand, equals nine hundred plus nine thousand, equals nine thousand nine hundred, divided by ten, equals nine hundred ninety ADU units — still a very large error compared to the true value of one hundred, even though it's more \"diluted\" than the five-frame case before. This shows: the more frames you combine, the less the average gets affected by any ONE single cosmic-ray hit — but it's still always affected to some degree, while the median, as long as cosmic rays stay in the minority, always gives a completely clean result, with no error at all. And once again, I'll remind you: this ten-frame example, just like the five-frame example before it, is an illustration I constructed myself to clarify the mathematical mechanism, not a figure taken from any slide. Now, a question for you to push back on yourself with, like a bit of self-debate:"
+      "text": "nine times one hundred, plus nine thousand, equals nine hundred plus nine thousand, equals nine thousand nine hundred,"
+    },
+    {
+      "t": 2495.98,
+      "text": "divided by ten,"
+    },
+    {
+      "t": 2497.01,
+      "text": "equals nine hundred ninety ADU units — still a very large error compared to the true value of one hundred,"
+    },
+    {
+      "t": 2503.94,
+      "text": "even though it's more \"diluted\" than the five-frame case before."
+    },
+    {
+      "t": 2507.4,
+      "text": "This shows:"
+    },
+    {
+      "t": 2508.09,
+      "text": "the more frames you combine,"
+    },
+    {
+      "t": 2509.83,
+      "text": "the less the average gets affected by any ONE single cosmic-ray hit — but it's still always affected to some degree,"
+    },
+    {
+      "t": 2517.1,
+      "text": "while the median, as long as cosmic rays stay in the minority, always gives a completely clean result,"
+    },
+    {
+      "t": 2523.33,
+      "text": "with no error at all."
+    },
+    {
+      "t": 2525.06,
+      "text": "And once again, I'll remind you:"
+    },
+    {
+      "t": 2527.14,
+      "text": "this ten-frame example, just like the five-frame example before it,"
+    },
+    {
+      "t": 2530.6,
+      "text": "is an illustration I constructed myself to clarify the mathematical mechanism, not a figure taken from any slide."
+    },
+    {
+      "t": 2536.83,
+      "text": "Now, a question for you to push back on yourself with, like a bit of self-debate:"
     },
     {
       "t": 2542.38,
-      "text": "if the median is this good, this robust against outlier values, why not ALWAYS use the median for everything, including for bias back in Section 3? The answer is: the median needs a sufficiently LARGE number of frames to be truly statistically stable — it needs enough of a clean \"majority\" of unaffected values, so that the value sitting in the middle genuinely represents the true signal, rather than being overtaken by the abnormal values themselves becoming the majority. With bias — since it's taken extremely fast, almost no time at all, taking extra bias frames to combine is very cheap, very easy, and since there's almost no risk of a cosmic ray occurring in such an extremely short readout, both average and median give nearly equivalent results, with no meaningful difference between the two approaches."
+      "text": "if the median is this good, this robust against outlier values,"
+    },
+    {
+      "t": 2546.23,
+      "text": "why not ALWAYS use the median for everything, including for bias back in Section 3?"
+    },
+    {
+      "t": 2551.49,
+      "text": "The answer is:"
+    },
+    {
+      "t": 2552.55,
+      "text": "the median needs a sufficiently LARGE number of frames to be truly statistically stable — it needs enough of a clean \"majority\" of unaffected values,"
+    },
+    {
+      "t": 2561.32,
+      "text": "so that the value sitting in the middle genuinely represents the true signal,"
+    },
+    {
+      "t": 2565.88,
+      "text": "rather than being overtaken by the abnormal values themselves becoming the majority."
+    },
+    {
+      "t": 2570.08,
+      "text": "With bias — since it's taken extremely fast, almost no time at all,"
+    },
+    {
+      "t": 2574.64,
+      "text": "taking extra bias frames to combine is very cheap, very easy,"
+    },
+    {
+      "t": 2578.5,
+      "text": "and since there's almost no risk of a cosmic ray occurring in such an extremely short readout,"
+    },
+    {
+      "t": 2584.47,
+      "text": "both average and median give nearly equivalent results, with no meaningful difference between the two approaches."
     },
     {
       "t": 2590.08,
-      "text": "But with dark — where the risk of a cosmic-ray hit is much higher, precisely because the exposure time is much longer — the median truly BECOMES a necessary requirement, not merely a \"slightly better\" option. Section 5 — A recap comparison: bias versus dark, two subtractions but different natures Now, let's pause for a moment. No new slide appears in this section — this is a deliberate \"pause and reflect\" section, so we can together wrap up, tidy up, everything we just learned in Section 3 and Section 4, before moving further ahead. Bias and dark — both are UNWANTED signals, both must be SUBTRACTED from the final science image. But the physical nature behind them is completely different, and if you don't clearly distinguish these two natures, you'll easily make mistakes when processing real data later on. Bias is an INSTANTANEOUS electrical signal — it appears right at the moment the image is read off the chip, completely independent of whether your exposure was long or short."
+      "text": "But with dark — where the risk of a cosmic-ray hit is much higher,"
+    },
+    {
+      "t": 2594.82,
+      "text": "precisely because the exposure time is much longer — the median truly BECOMES a necessary requirement,"
+    },
+    {
+      "t": 2600.23,
+      "text": "not merely a \"slightly better\" option."
+    },
+    {
+      "t": 2602.26,
+      "text": "Section 5 — A recap comparison:"
+    },
+    {
+      "t": 2604.29,
+      "text": "bias versus dark, two subtractions but different natures Now, let's pause for a moment."
+    },
+    {
+      "t": 2609.03,
+      "text": "No new slide appears in this section — this is a deliberate \"pause and reflect\" section,"
+    },
+    {
+      "t": 2614.44,
+      "text": "so we can together wrap up, tidy up, everything we just learned in Section 3 and Section 4,"
+    },
+    {
+      "t": 2620.54,
+      "text": "before moving further ahead."
+    },
+    {
+      "t": 2621.89,
+      "text": "Bias and dark — both are UNWANTED signals, both must be SUBTRACTED from the final science image."
+    },
+    {
+      "t": 2627.64,
+      "text": "But the physical nature behind them is completely different, and if you don't clearly distinguish these two natures,"
+    },
+    {
+      "t": 2633.74,
+      "text": "you'll easily make mistakes when processing real data later on."
+    },
+    {
+      "t": 2637.12,
+      "text": "Bias is an INSTANTANEOUS electrical signal — it appears right at the moment the image is read off the chip,"
+    },
+    {
+      "t": 2643.89,
+      "text": "completely independent of whether your exposure was long or short."
     },
     {
       "t": 2647.27,
-      "text": "Dark, by contrast, is a signal that ACCUMULATES OVER TIME — the more time heat-generated electrons have to build up, the larger the final measured dark current. Let me ask you three questions in a row, like reviewing right before an important exam, to lock this firmly into your head. First question: does bias depend on exposure time? Answer: no. Whether you expose for just one second, or for an entire hour, bias essentially stays nearly unchanged, because it only happens during that single instant of signal readout, with nothing to do with how long the exposure lasted. Second question: so does dark depend on exposure time? Answer: yes, absolutely — dark accumulates more the longer the exposure runs. And this is exactly why a dark frame must be taken with the SAME exposure time as the science image you want to correct — to accurately simulate exactly how much dark current will accumulate in that exact same time span, no more, no less. Third question:"
+      "text": "Dark, by contrast,"
+    },
+    {
+      "t": 2648.34,
+      "text": "is a signal that ACCUMULATES OVER TIME — the more time heat-generated electrons have to build up,"
+    },
+    {
+      "t": 2654.37,
+      "text": "the larger the final measured dark current."
+    },
+    {
+      "t": 2656.86,
+      "text": "Let me ask you three questions in a row, like reviewing right before an important exam,"
+    },
+    {
+      "t": 2662.54,
+      "text": "to lock this firmly into your head."
+    },
+    {
+      "t": 2665.03,
+      "text": "First question:"
+    },
+    {
+      "t": 2665.74,
+      "text": "does bias depend on exposure time?"
+    },
+    {
+      "t": 2667.87,
+      "text": "Answer:"
+    },
+    {
+      "t": 2668.22,
+      "text": "no."
+    },
+    {
+      "t": 2668.58,
+      "text": "Whether you expose for just one second, or for an entire hour, bias essentially stays nearly unchanged,"
+    },
+    {
+      "t": 2674.62,
+      "text": "because it only happens during that single instant of signal readout,"
+    },
+    {
+      "t": 2678.52,
+      "text": "with nothing to do with how long the exposure lasted."
+    },
+    {
+      "t": 2682.07,
+      "text": "Second question:"
+    },
+    {
+      "t": 2682.78,
+      "text": "so does dark depend on exposure time?"
+    },
+    {
+      "t": 2685.27,
+      "text": "Answer:"
+    },
+    {
+      "t": 2685.63,
+      "text": "yes, absolutely — dark accumulates more the longer the exposure runs."
+    },
+    {
+      "t": 2689.53,
+      "text": "And this is exactly why a dark frame must be taken with the SAME exposure time as the science image you want to correct — to accurately simulate exactly how much dark current will accumulate in that exact same time span,"
+    },
+    {
+      "t": 2704.09,
+      "text": "no more, no less."
+    },
+    {
+      "t": 2705.51,
+      "text": "Third question:"
     },
     {
       "t": 2706.22,
-      "text": "do both bias and dark depend on the temperature of the CCD chip itself? Answer: yes, both depend on temperature to some degree — but dark is FAR MORE sensitive to temperature than bias. And this is exactly the real, underlying reason behind something we learned back in Part 03: why observatories always go to great lengths to \"deep-cool\" their CCDs, down to very low temperatures, sometimes close to the temperature of liquid nitrogen. The main purpose of that deep cooling is mainly to REDUCE dark current to the lowest level possible — not mainly to reduce bias, because, as just mentioned, bias barely changes with temperature compared to dark. Let me say this once more to really lock it in, this time side by side, placed next to each other: bias — an instantaneous signal, generated by the readout process, barely changing with exposure time, only slightly sensitive to temperature."
+      "text": "do both bias and dark depend on the temperature of the CCD chip itself?"
+    },
+    {
+      "t": 2711.14,
+      "text": "Answer:"
+    },
+    {
+      "t": 2711.49,
+      "text": "yes,"
+    },
+    {
+      "t": 2711.84,
+      "text": "both depend on temperature to some degree — but dark is FAR MORE sensitive to temperature than bias."
+    },
+    {
+      "t": 2718.17,
+      "text": "And this is exactly the real, underlying reason behind something we learned back in Part 03:"
+    },
+    {
+      "t": 2723.79,
+      "text": "why observatories always go to great lengths to \"deep-cool\" their CCDs, down to very low temperatures,"
+    },
+    {
+      "t": 2729.41,
+      "text": "sometimes close to the temperature of liquid nitrogen."
+    },
+    {
+      "t": 2732.22,
+      "text": "The main purpose of that deep cooling is mainly to REDUCE dark current to the lowest level possible — not mainly to reduce bias,"
+    },
+    {
+      "t": 2740.65,
+      "text": "because, as just mentioned, bias barely changes with temperature compared to dark."
+    },
+    {
+      "t": 2744.87,
+      "text": "Let me say this once more to really lock it in, this time side by side,"
+    },
+    {
+      "t": 2750.49,
+      "text": "placed next to each other:"
+    },
+    {
+      "t": 2752.25,
+      "text": "bias — an instantaneous signal, generated by the readout process, barely changing with exposure time,"
+    },
+    {
+      "t": 2757.51,
+      "text": "only slightly sensitive to temperature."
     },
     {
       "t": 2759.27,
-      "text": "Dark — an accumulating signal, directly and proportionally dependent on exposure time, and VERY sensitive to the chip's temperature. Two different names, two completely different physical mechanisms, two different combining methods — average for bias, median for dark — but sharing the same final fate: both get subtracted from the science image, before you get the true flux number you actually care about. Section 6 — Rereading the final formula (from Part 03), now with every term understood Now, let's go back together to the formula we learned in Part 03 — the formula summing up the entire correction workflow: the calibrated image equals the raw image, minus the Pedestal, minus the Master Zero, possibly minus Dark too, all divided by Flat. When we first learned this formula, back in Part 03, it might have still felt a bit abstract in your head — just names, without any concrete, vivid picture attached yet."
+      "text": "Dark — an accumulating signal, directly and proportionally dependent on exposure time,"
+    },
+    {
+      "t": 2763.74,
+      "text": "and VERY sensitive to the chip's temperature."
+    },
+    {
+      "t": 2766.34,
+      "text": "Two different names, two completely different physical mechanisms, two different combining methods — average for bias,"
+    },
+    {
+      "t": 2772.3,
+      "text": "median for dark — but sharing the same final fate:"
+    },
+    {
+      "t": 2776.02,
+      "text": "both get subtracted from the science image, before you get the true flux number you actually care about."
+    },
+    {
+      "t": 2782.72,
+      "text": "Section 6 — Rereading the final formula (from Part 03), now with every term understood Now,"
+    },
+    {
+      "t": 2788.67,
+      "text": "let's go back together to the formula we learned in Part 03 — the formula summing up the entire correction workflow:"
+    },
+    {
+      "t": 2796.49,
+      "text": "the calibrated image equals the raw image, minus the Pedestal, minus the Master Zero, possibly minus Dark too,"
+    },
+    {
+      "t": 2803.19,
+      "text": "all divided by Flat."
+    },
+    {
+      "t": 2804.68,
+      "text": "When we first learned this formula, back in Part 03,"
+    },
+    {
+      "t": 2808.4,
+      "text": "it might have still felt a bit abstract in your head — just names, without any concrete,"
+    },
+    {
+      "t": 2814.72,
+      "text": "vivid picture attached yet."
     },
     {
       "t": 2816.21,
-      "text": "But now, after going fully through Section 3 and Section 4 of this Part 04, every term in that formula has a very concrete, very clear PRACTICAL PICTURE in your mind. \"Pedestal\" and \"Master Zero\" — those are the direct result of taking a WHOLE SET of bias frames, then combining them by AVERAGING, exactly as we just learned in detail in Section 3 — and they can be further refined, made even more accurate, thanks to the overscan technique, to catch frame-by-frame drift, something a static master bias cannot do. \"Dark\" in the formula — that's the result of taking a WHOLE SET of dark frames, at the same exposure time, the same temperature as the science image, then combining them by MEDIAN, exactly as we just learned in great detail in Section 4, to avoid cosmic-ray streaks leaking in and causing systematic errors."
+      "text": "But now, after going fully through Section 3 and Section 4 of this Part 04,"
+    },
+    {
+      "t": 2821.21,
+      "text": "every term in that formula has a very concrete, very clear PRACTICAL PICTURE in your mind."
+    },
+    {
+      "t": 2826.55,
+      "text": "\"Pedestal\" and \"Master Zero\" — those are the direct result of taking a WHOLE SET of bias frames,"
+    },
+    {
+      "t": 2832.55,
+      "text": "then combining them by AVERAGING,"
+    },
+    {
+      "t": 2834.22,
+      "text": "exactly as we just learned in detail in Section 3 — and they can be further refined,"
+    },
+    {
+      "t": 2839.89,
+      "text": "made even more accurate, thanks to the overscan technique, to catch frame-by-frame drift,"
+    },
+    {
+      "t": 2844.22,
+      "text": "something a static master bias cannot do."
+    },
+    {
+      "t": 2846.56,
+      "text": "\"Dark\" in the formula — that's the result of taking a WHOLE SET of dark frames,"
+    },
+    {
+      "t": 2851.89,
+      "text": "at the same exposure time, the same temperature as the science image, then combining them by MEDIAN,"
+    },
+    {
+      "t": 2857.56,
+      "text": "exactly as we just learned in great detail in Section 4,"
+    },
+    {
+      "t": 2861.23,
+      "text": "to avoid cosmic-ray streaks leaking in and causing systematic errors."
     },
     {
       "t": 2864.56,
-      "text": "And \"Flat\" — the final term, sitting in the denominator of the formula — we have NOT yet learned in detail in this part, and that will be exactly the main content of Part 05, the very next part right after this one in the podcast series. There's a small question I want you to answer for yourself, to check how well you really understand this, not just heard it and forgot it: why does the formula have BOTH names, \"Pedestal\" AND \"Master Zero,\" appearing together, instead of just using one of the two for simplicity? The answer is: these two concepts are closely related, but they are not entirely identical. \"Pedestal\" is a CONSTANT added in right when the analog-to-digital converter — ADC for short — operates, with the purpose of preventing the final result from dropping into negative numbers, a concept we learned in detail back in Part 03."
+      "text": "And \"Flat\" — the final term,"
+    },
+    {
+      "t": 2866.51,
+      "text": "sitting in the denominator of the formula — we have NOT yet learned in detail in this part,"
+    },
+    {
+      "t": 2872.37,
+      "text": "and that will be exactly the main content of Part 05,"
+    },
+    {
+      "t": 2875.95,
+      "text": "the very next part right after this one in the podcast series."
+    },
+    {
+      "t": 2879.86,
+      "text": "There's a small question I want you to answer for yourself,"
+    },
+    {
+      "t": 2883.44,
+      "text": "to check how well you really understand this, not just heard it and forgot it:"
+    },
+    {
+      "t": 2888.32,
+      "text": "why does the formula have BOTH names, \"Pedestal\" AND \"Master Zero,\" appearing together,"
+    },
+    {
+      "t": 2892.56,
+      "text": "instead of just using one of the two for simplicity?"
+    },
+    {
+      "t": 2895.81,
+      "text": "The answer is:"
+    },
+    {
+      "t": 2896.79,
+      "text": "these two concepts are closely related, but they are not entirely identical."
+    },
+    {
+      "t": 2900.69,
+      "text": "\"Pedestal\" is a CONSTANT added in right when the analog-to-digital converter — ADC for short — operates,"
+    },
+    {
+      "t": 2906.23,
+      "text": "with the purpose of preventing the final result from dropping into negative numbers,"
+    },
+    {
+      "t": 2910.46,
+      "text": "a concept we learned in detail back in Part 03."
     },
     {
       "t": 2913.71,
-      "text": "\"Master Zero\" — that's exactly the \"master bias\" we just discussed in detail in Section 3 — is a SPATIAL PATTERN, varying from pixel to pixel, measured directly from real bias frames, rather than a simple constant. The two concepts are closely related in data-processing practice, but they are not one and the same, and shouldn't be mistaken as completely identical to each other. Section 7 — Not enough yet: there's still \"flat\" in the denominator, and cosmic rays still unhandled Now, let's ask ourselves a straightforward, no-beating-around-the-bush question: after subtracting bias, then subtracting dark, is our science image COMPLETELY CLEAN yet? The honest answer, with no dodging, is: NOT YET. There are still at least two major issues left unresolved. The first issue:"
+      "text": "\"Master Zero\" — that's exactly the \"master bias\" we just discussed in detail in Section 3 — is a SPATIAL PATTERN,"
+    },
+    {
+      "t": 2921.63,
+      "text": "varying from pixel to pixel, measured directly from real bias frames, rather than a simple constant."
+    },
+    {
+      "t": 2927.66,
+      "text": "The two concepts are closely related in data-processing practice, but they are not one and the same,"
+    },
+    {
+      "t": 2934.07,
+      "text": "and shouldn't be mistaken as completely identical to each other."
+    },
+    {
+      "t": 2937.84,
+      "text": "Section 7 — Not enough yet:"
+    },
+    {
+      "t": 2940.1,
+      "text": "there's still \"flat\" in the denominator, and cosmic rays still unhandled Now, let's ask ourselves a straightforward,"
+    },
+    {
+      "t": 2946.51,
+      "text": "no-beating-around-the-bush question:"
+    },
+    {
+      "t": 2947.27,
+      "text": "after subtracting bias, then subtracting dark, is our science image COMPLETELY CLEAN yet?"
+    },
+    {
+      "t": 2952.17,
+      "text": "The honest answer, with no dodging, is:"
+    },
+    {
+      "t": 2954.81,
+      "text": "NOT YET."
+    },
+    {
+      "t": 2955.56,
+      "text": "There are still at least two major issues left unresolved."
+    },
+    {
+      "t": 2959.33,
+      "text": "The first issue:"
     },
     {
       "t": 2960.46,
-      "text": "there's still variation in SENSITIVITY between pixels — some pixels are a bit more sensitive to light than average, some are a bit less sensitive, due to small, unavoidable differences in the chip-manufacturing process, as well as the optical effects of the entire telescope-camera system itself. If you take an image of a perfectly uniformly lit surface — like pointing the telescope at the twilight sky, or at an evenly lit screen inside the dome — the resulting image will not be perfectly smooth and uniform in color the way you might expect, but will instead be speckled with areas slightly brighter, slightly darker, sometimes even with faint round dark blotches, like the shadows of tiny dust specks sitting on a filter — that's exactly the \"flat pattern\" that the division-by-Flat step, in Section 6, is meant to remove. This is exactly the role of the DIVIDE-BY-FLAT step — which, as I just said, we haven't learned about in detail yet. The second issue:"
+      "text": "there's still variation in SENSITIVITY between pixels — some pixels are a bit more sensitive to light than average,"
+    },
+    {
+      "t": 2966.88,
+      "text": "some are a bit less sensitive, due to small, unavoidable differences in the chip-manufacturing process,"
+    },
+    {
+      "t": 2971.96,
+      "text": "as well as the optical effects of the entire telescope-camera system itself."
+    },
+    {
+      "t": 2976.01,
+      "text": "If you take an image of a perfectly uniformly lit surface — like pointing the telescope at the twilight sky,"
+    },
+    {
+      "t": 2982.77,
+      "text": "or at an evenly lit screen inside the dome — the resulting image will not be perfectly smooth and uniform in color the way you might expect,"
+    },
+    {
+      "t": 2991.9,
+      "text": "but will instead be speckled with areas slightly brighter, slightly darker, sometimes even with faint round dark blotches,"
+    },
+    {
+      "t": 2997.99,
+      "text": "like the shadows of tiny dust specks sitting on a filter — that's exactly the \"flat pattern\" that the division-by-Flat step,"
+    },
+    {
+      "t": 3005.09,
+      "text": "in Section 6, is meant to remove."
+    },
+    {
+      "t": 3007.46,
+      "text": "This is exactly the role of the DIVIDE-BY-FLAT step — which, as I just said,"
+    },
+    {
+      "t": 3012.53,
+      "text": "we haven't learned about in detail yet."
+    },
+    {
+      "t": 3014.89,
+      "text": "The second issue:"
     },
     {
       "t": 3015.91,
-      "text": "there are still pixels hit by COSMIC RAYS, completely RANDOMLY, following no predictable pattern at all, and these hit pixels can appear right on the actual science image itself — not just on the dark frames used for calibration that we just learned how to process in Section 4. Both of these important issues — flat-fielding, and removing the remaining cosmic rays on the science image itself — will be the main content of Part 05, the very next part right after this one in the \"Methods for Astrophysics\" podcast series. And I promise you, we won't make you wait long for the full answer. Section 8 — Recap: comparing the two times we learned bias and dark, Part 03 versus Part 04 Before we move on to the quick review, I want to do one last thing, as a wrap-up: place side by side, very clearly, the two times we've learned about bias and dark throughout this podcast journey so far. In Part 03, we learned WHAT bias and dark ARE — purely from a physics standpoint."
+      "text": "there are still pixels hit by COSMIC RAYS, completely RANDOMLY, following no predictable pattern at all,"
+    },
+    {
+      "t": 3021.11,
+      "text": "and these hit pixels can appear right on the actual science image itself — not just on the dark frames used for calibration that we just learned how to process in Section 4."
+    },
+    {
+      "t": 3031.83,
+      "text": "Both of these important issues — flat-fielding,"
+    },
+    {
+      "t": 3034.1,
+      "text": "and removing the remaining cosmic rays on the science image itself — will be the main content of Part 05,"
+    },
+    {
+      "t": 3040.6,
+      "text": "the very next part right after this one in the \"Methods for Astrophysics\" podcast series."
+    },
+    {
+      "t": 3045.48,
+      "text": "And I promise you, we won't make you wait long for the full answer."
+    },
+    {
+      "t": 3050.03,
+      "text": "Section 8 — Recap:"
+    },
+    {
+      "t": 3051.33,
+      "text": "comparing the two times we learned bias and dark,"
+    },
+    {
+      "t": 3054.25,
+      "text": "Part 03 versus Part 04 Before we move on to the quick review,"
+    },
+    {
+      "t": 3058.47,
+      "text": "I want to do one last thing, as a wrap-up:"
+    },
+    {
+      "t": 3061.72,
+      "text": "place side by side, very clearly,"
+    },
+    {
+      "t": 3063.67,
+      "text": "the two times we've learned about bias and dark throughout this podcast journey so far."
+    },
+    {
+      "t": 3068.55,
+      "text": "In Part 03, we learned WHAT bias and dark ARE — purely from a physics standpoint."
     },
     {
       "t": 3073.75,
-      "text": "What is bias, in terms of the nature of the electronics; what is dark, in terms of the nature of the thermodynamic phenomenon; where they come from, inside the structure of the CCD chip. That's the perspective of an INSTRUMENT PHYSICIST, someone interested in the underlying physical mechanism. In this Part 04, we learned HOW to work with bias and dark — from the standpoint of day-to-day practical workflow. Combining bias by averaging, combining dark by median, tracking bias in more detail with the frame-by-frame overscan technique, and reading a real FITS header, with concrete numbers, to see with your own eyes how that overscan region actually exists in a real data file. That's the perspective of an OBSERVATORY OPERATOR, someone who genuinely has to sit in front of a computer, processing batches of data, every observing night. Two completely different perspectives, but talking about the exact same subject."
+      "text": "What is bias, in terms of the nature of the electronics; what is dark,"
+    },
+    {
+      "t": 3078.77,
+      "text": "in terms of the nature of the thermodynamic phenomenon; where they come from,"
+    },
+    {
+      "t": 3083.43,
+      "text": "inside the structure of the CCD chip."
+    },
+    {
+      "t": 3085.94,
+      "text": "That's the perspective of an INSTRUMENT PHYSICIST, someone interested in the underlying physical mechanism."
+    },
+    {
+      "t": 3090.96,
+      "text": "In this Part 04,"
+    },
+    {
+      "t": 3092.39,
+      "text": "we learned HOW to work with bias and dark — from the standpoint of day-to-day practical workflow."
+    },
+    {
+      "t": 3098.48,
+      "text": "Combining bias by averaging, combining dark by median, tracking bias in more detail with the frame-by-frame overscan technique,"
+    },
+    {
+      "t": 3104.94,
+      "text": "and reading a real FITS header, with concrete numbers,"
+    },
+    {
+      "t": 3108.17,
+      "text": "to see with your own eyes how that overscan region actually exists in a real data file."
+    },
+    {
+      "t": 3114.26,
+      "text": "That's the perspective of an OBSERVATORY OPERATOR, someone who genuinely has to sit in front of a computer,"
+    },
+    {
+      "t": 3120.71,
+      "text": "processing batches of data, every observing night."
+    },
+    {
+      "t": 3123.22,
+      "text": "Two completely different perspectives, but talking about the exact same subject."
     },
     {
       "t": 3127.17,
-      "text": "And this is exactly the real, deliberate reason why I brought up the concepts of bias and dark again throughout this part — not because I forgot that we already talked about them in Part 03, but precisely because learning a deep scientific concept usually requires at least TWO separate passes: the first pass, to understand WHAT it is, in essence; and the second pass, to understand HOW TO WORK WITH IT, in actual day-to-day operation. If you only listen once and move on, without coming back for a second pass, you'll forever only grasp half of the full picture — the other half, the practical application, will always remain a gap. Section 9 — Quick review Q&A Now, let's do a lightning round of review together, a series of back-to-back questions, covering everything we just learned throughout this entire Part 04. Try to answer in your head FIRST, before you hear me read out the answer, to test for yourself just how solid your understanding really is. Question one:"
+      "text": "And this is exactly the real,"
+    },
+    {
+      "t": 3129.21,
+      "text": "deliberate reason why I brought up the concepts of bias and dark again throughout this part — not because I forgot that we already talked about them in Part 03,"
+    },
+    {
+      "t": 3139.42,
+      "text": "but precisely because learning a deep scientific concept usually requires at least TWO separate passes:"
+    },
+    {
+      "t": 3144.52,
+      "text": "the first pass, to understand WHAT it is, in essence; and the second pass,"
+    },
+    {
+      "t": 3149.29,
+      "text": "to understand HOW TO WORK WITH IT, in actual day-to-day operation."
+    },
+    {
+      "t": 3153.03,
+      "text": "If you only listen once and move on, without coming back for a second pass,"
+    },
+    {
+      "t": 3158.14,
+      "text": "you'll forever only grasp half of the full picture — the other half, the practical application,"
+    },
+    {
+      "t": 3163.58,
+      "text": "will always remain a gap."
+    },
+    {
+      "t": 3165.29,
+      "text": "Section 9 — Quick review Q&A Now, let's do a lightning round of review together,"
+    },
+    {
+      "t": 3170.39,
+      "text": "a series of back-to-back questions, covering everything we just learned throughout this entire Part 04."
+    },
+    {
+      "t": 3175.5,
+      "text": "Try to answer in your head FIRST, before you hear me read out the answer,"
+    },
+    {
+      "t": 3180.6,
+      "text": "to test for yourself just how solid your understanding really is."
+    },
+    {
+      "t": 3184.35,
+      "text": "Question one:"
     },
     {
       "t": 3185.03,
-      "text": "what are the three signal sources that make up a raw CCD image? Answer: object — the real light, from the actual celestial object you're observing; dark current — thermal electrons, gradually accumulating over exposure time; and bias — a low-level electrical signal, added right at the moment the image is read out. Question two: what problem does overscan solve, that a single master bias cannot? Answer: overscan measures a BRAND-NEW bias-like signal, right on the SAME science frame itself, so it catches the frame-by-frame drift of bias — something a master bias, which assumes stability for the whole night, can completely miss. Question three: why is dark combined using the median, rather than the average like bias? Answer:"
+      "text": "what are the three signal sources that make up a raw CCD image?"
+    },
+    {
+      "t": 3189.9,
+      "text": "Answer:"
+    },
+    {
+      "t": 3190.28,
+      "text": "object — the real light, from the actual celestial object you're observing; dark current — thermal electrons,"
+    },
+    {
+      "t": 3196.65,
+      "text": "gradually accumulating over exposure time; and bias — a low-level electrical signal,"
+    },
+    {
+      "t": 3201.15,
+      "text": "added right at the moment the image is read out."
+    },
+    {
+      "t": 3204.9,
+      "text": "Question two:"
+    },
+    {
+      "t": 3205.65,
+      "text": "what problem does overscan solve, that a single master bias cannot?"
+    },
+    {
+      "t": 3209.78,
+      "text": "Answer:"
+    },
+    {
+      "t": 3210.15,
+      "text": "overscan measures a BRAND-NEW bias-like signal, right on the SAME science frame itself,"
+    },
+    {
+      "t": 3215.03,
+      "text": "so it catches the frame-by-frame drift of bias — something a master bias,"
+    },
+    {
+      "t": 3219.91,
+      "text": "which assumes stability for the whole night, can completely miss."
+    },
+    {
+      "t": 3223.66,
+      "text": "Question three:"
+    },
+    {
+      "t": 3224.41,
+      "text": "why is dark combined using the median, rather than the average like bias?"
+    },
+    {
+      "t": 3229.28,
+      "text": "Answer:"
     },
     {
       "t": 3229.66,
-      "text": "because dark frames have long exposures, so they're prone to being hit by cosmic rays at completely random positions; if you use the average, the abnormal value caused by a cosmic ray partially leaks into the final result; whereas the median completely eliminates that abnormal value, as long as it only appears in the minority of the combined frames. Question four: so how is bias combined, then? Answer: by averaging — because bias is taken extremely quickly, almost instantaneously, so there's almost no risk of encountering a cosmic ray; therefore, averaging and median give nearly equivalent results, and averaging, being the simpler approach, is chosen as the standard. Question five: what steps are still missing from the final correction formula we learned in Part 03, now that we've reached the end of Part 04? Answer:"
+      "text": "because dark frames have long exposures,"
+    },
+    {
+      "t": 3231.9,
+      "text": "so they're prone to being hit by cosmic rays at completely random positions; if you use the average,"
+    },
+    {
+      "t": 3238.64,
+      "text": "the abnormal value caused by a cosmic ray partially leaks into the final result; whereas the median completely eliminates that abnormal value,"
+    },
+    {
+      "t": 3246.87,
+      "text": "as long as it only appears in the minority of the combined frames."
+    },
+    {
+      "t": 3251.74,
+      "text": "Question four:"
+    },
+    {
+      "t": 3252.48,
+      "text": "so how is bias combined, then?"
+    },
+    {
+      "t": 3254.73,
+      "text": "Answer:"
+    },
+    {
+      "t": 3255.1,
+      "text": "by averaging — because bias is taken extremely quickly, almost instantaneously,"
+    },
+    {
+      "t": 3259.22,
+      "text": "so there's almost no risk of encountering a cosmic ray; therefore, averaging and median give nearly equivalent results,"
+    },
+    {
+      "t": 3265.96,
+      "text": "and averaging, being the simpler approach, is chosen as the standard."
+    },
+    {
+      "t": 3270.07,
+      "text": "Question five:"
+    },
+    {
+      "t": 3270.82,
+      "text": "what steps are still missing from the final correction formula we learned in Part 03,"
+    },
+    {
+      "t": 3276.43,
+      "text": "now that we've reached the end of Part 04?"
+    },
+    {
+      "t": 3279.8,
+      "text": "Answer:"
     },
     {
       "t": 3280.18,
-      "text": "we're still missing the DIVIDE-BY-FLAT step, to correct the sensitivity variation between pixels; and we're still missing the step of removing the remaining cosmic rays, showing up right on the science image itself — both of these will be fully covered in the upcoming Part 05. Question six, a more synthesizing one: why does the original lecture bring up bias and dark again in this data-reduction part, even though they were already fully defined earlier? Answer: because in the earlier lesson, the focus was on understanding the PHYSICAL NATURE of what bias and dark are; whereas in this lesson, the focus is completely different — it's about understanding the PRACTICAL WORKFLOW for processing them, including how to combine frames, the overscan technique, and how to read a real FITS header. Question seven, going back to the opening: what is the CCD's quantum efficiency, compared to the old photographic plate? Answer:"
+      "text": "we're still missing the DIVIDE-BY-FLAT step,"
+    },
+    {
+      "t": 3282.32,
+      "text": "to correct the sensitivity variation between pixels; and we're still missing the step of removing the remaining cosmic rays,"
+    },
+    {
+      "t": 3289.09,
+      "text": "showing up right on the science image itself — both of these will be fully covered in the upcoming Part 05."
+    },
+    {
+      "t": 3296.57,
+      "text": "Question six, a more synthesizing one:"
+    },
+    {
+      "t": 3298.71,
+      "text": "why does the original lecture bring up bias and dark again in this data-reduction part,"
+    },
+    {
+      "t": 3304.06,
+      "text": "even though they were already fully defined earlier?"
+    },
+    {
+      "t": 3306.91,
+      "text": "Answer:"
+    },
+    {
+      "t": 3307.27,
+      "text": "because in the earlier lesson,"
+    },
+    {
+      "t": 3309.05,
+      "text": "the focus was on understanding the PHYSICAL NATURE of what bias and dark are; whereas in this lesson,"
+    },
+    {
+      "t": 3315.46,
+      "text": "the focus is completely different — it's about understanding the PRACTICAL WORKFLOW for processing them,"
+    },
+    {
+      "t": 3320.81,
+      "text": "including how to combine frames, the overscan technique, and how to read a real FITS header."
+    },
+    {
+      "t": 3326.51,
+      "text": "Question seven, going back to the opening:"
+    },
+    {
+      "t": 3329.01,
+      "text": "what is the CCD's quantum efficiency, compared to the old photographic plate?"
+    },
+    {
+      "t": 3333.29,
+      "text": "Answer:"
     },
     {
       "t": 3333.64,
-      "text": "a CCD reaches about eighty to ninety percent, while the old photographic plate only reaches under five percent — a very large gap, explaining why CCDs completely replaced the old technology by the end of the nineteen-eighties. Section 10 — Bridge to Part 05 And with that, we've made it all the way through Part 04 — the first half of the story of practical CCD data reduction. Let me summarize one final time, the entire journey we've just walked through together, this time told in a different way, to close out this part in a truly complete way. We started by clearly identifying the three signal sources — object, dark, bias — that make up any raw CCD image, and I borrowed back the familiar \"bucket of water\" picture from Part 03 to help you visualize it: real rain is object, the leak over time is dark, the baseline water level already in the measuring container is bias."
+      "text": "a CCD reaches about eighty to ninety percent,"
+    },
+    {
+      "t": 3336.3,
+      "text": "while the old photographic plate only reaches under five percent — a very large gap,"
+    },
+    {
+      "t": 3341.29,
+      "text": "explaining why CCDs completely replaced the old technology by the end of the nineteen-eighties."
+    },
+    {
+      "t": 3345.95,
+      "text": "Section 10 — Bridge to Part 05 And with that,"
+    },
+    {
+      "t": 3349.27,
+      "text": "we've made it all the way through Part 04 — the first half of the story of practical CCD data reduction."
+    },
+    {
+      "t": 3356.26,
+      "text": "Let me summarize one final time, the entire journey we've just walked through together,"
+    },
+    {
+      "t": 3360.91,
+      "text": "this time told in a different way, to close out this part in a truly complete way."
+    },
+    {
+      "t": 3366.57,
+      "text": "We started by clearly identifying the three signal sources — object, dark,"
+    },
+    {
+      "t": 3370.56,
+      "text": "bias — that make up any raw CCD image,"
+    },
+    {
+      "t": 3373.55,
+      "text": "and I borrowed back the familiar \"bucket of water\" picture from Part 03 to help you visualize it:"
+    },
+    {
+      "t": 3379.54,
+      "text": "real rain is object, the leak over time is dark,"
+    },
+    {
+      "t": 3382.86,
+      "text": "the baseline water level already in the measuring container is bias."
     },
     {
       "t": 3386.52,
-      "text": "Then we dove into the first unwanted source — bias — learning how to combine it by averaging to form a master bias, and learning the clever overscan technique, to track it frame by frame, with a completely real FITS-header example: the number one thousand seven hundred ninety-eight real chip columns, one thousand eight hundred forty-eight data columns, and fifty overscan columns split between two sides, twenty-seven left columns plus twenty-three right columns. After that, we moved to the second unwanted source — dark — and learned the very concrete, calculable reason why it needs to be combined using the median, rather than averaging — a reason directly tied to cosmic rays, which we illustrated with both a self-constructed example and a real exercise, taken straight from this course's own question bank. So, we've now handled TWO of the THREE main correction steps: subtracting bias, and subtracting dark."
+      "text": "Then we dove into the first unwanted source — bias — learning how to combine it by averaging to form a master bias,"
+    },
+    {
+      "t": 3394.87,
+      "text": "and learning the clever overscan technique, to track it frame by frame, with a completely real FITS-header example:"
+    },
+    {
+      "t": 3401.39,
+      "text": "the number one thousand seven hundred ninety-eight real chip columns, one thousand eight hundred forty-eight data columns,"
+    },
+    {
+      "t": 3407.56,
+      "text": "and fifty overscan columns split between two sides, twenty-seven left columns plus twenty-three right columns."
+    },
+    {
+      "t": 3413.0,
+      "text": "After that, we moved to the second unwanted source — dark — and learned the very concrete,"
+    },
+    {
+      "t": 3419.17,
+      "text": "calculable reason why it needs to be combined using the median,"
+    },
+    {
+      "t": 3423.16,
+      "text": "rather than averaging — a reason directly tied to cosmic rays,"
+    },
+    {
+      "t": 3427.15,
+      "text": "which we illustrated with both a self-constructed example and a real exercise,"
+    },
+    {
+      "t": 3431.5,
+      "text": "taken straight from this course's own question bank."
+    },
+    {
+      "t": 3434.4,
+      "text": "So, we've now handled TWO of the THREE main correction steps:"
+    },
+    {
+      "t": 3438.39,
+      "text": "subtracting bias, and subtracting dark."
     },
     {
       "t": 3440.21,
-      "text": "But — as Section 7 made very clear, with nothing hidden — there's still one more important step left, the step of DIVIDING by FLAT, to correct the sensitivity variation between pixels. And along with it, there's still one \"uninvited guest\" not yet fully dealt with: cosmic rays, but this time appearing right on the science image itself, not just on the dark frames used for calibration that we've already learned to process. And that's not all — in the upcoming Part 05, we'll also explore together a genuinely fascinating hardware technique called \"drift scanning,\" a special observing method that, quite surprisingly, automatically takes care of part of the flat-fielding job on its own, right at the moment the image is captured, without needing to wait for the later data-processing step to do it."
+      "text": "But — as Section 7 made very clear,"
+    },
+    {
+      "t": 3442.97,
+      "text": "with nothing hidden — there's still one more important step left, the step of DIVIDING by FLAT,"
+    },
+    {
+      "t": 3448.85,
+      "text": "to correct the sensitivity variation between pixels."
+    },
+    {
+      "t": 3451.27,
+      "text": "And along with it, there's still one \"uninvited guest\" not yet fully dealt with:"
+    },
+    {
+      "t": 3456.11,
+      "text": "cosmic rays, but this time appearing right on the science image itself,"
+    },
+    {
+      "t": 3460.26,
+      "text": "not just on the dark frames used for calibration that we've already learned to process."
+    },
+    {
+      "t": 3465.44,
+      "text": "And that's not all — in the upcoming Part 05,"
+    },
+    {
+      "t": 3468.9,
+      "text": "we'll also explore together a genuinely fascinating hardware technique called \"drift scanning,\" a special observing method that,"
+    },
+    {
+      "t": 3474.78,
+      "text": "quite surprisingly, automatically takes care of part of the flat-fielding job on its own,"
+    },
+    {
+      "t": 3479.62,
+      "text": "right at the moment the image is captured,"
+    },
+    {
+      "t": 3482.38,
+      "text": "without needing to wait for the later data-processing step to do it."
     },
     {
       "t": 3486.53,
-      "text": "All of that — full flat-fielding, how to handle cosmic rays on the science image itself, and the fascinating drift-scanning technique — will be the complete content of Part 05, the very next part right after this one, in the \"Methods for Astrophysics\" podcast series we're going through together. Thank you for patiently following along through all of Part 04 today, and I'll see you in the upcoming Part 05. [End of Part 04.]"
+      "text": "All of that — full flat-fielding, how to handle cosmic rays on the science image itself,"
+    },
+    {
+      "t": 3492.08,
+      "text": "and the fascinating drift-scanning technique — will be the complete content of Part 05,"
+    },
+    {
+      "t": 3496.94,
+      "text": "the very next part right after this one,"
+    },
+    {
+      "t": 3499.72,
+      "text": "in the \"Methods for Astrophysics\" podcast series we're going through together."
+    },
+    {
+      "t": 3503.54,
+      "text": "Thank you for patiently following along through all of Part 04 today,"
+    },
+    {
+      "t": 3507.7,
+      "text": "and I'll see you in the upcoming Part 05."
+    },
+    {
+      "t": 3510.83,
+      "text": "[End of Part 04.]"
     }
   ]
 }

@@ -1,0 +1,389 @@
+{
+  "part": "08",
+  "checkpoints": [
+    {
+      "t": 131.79,
+      "label": "Quiz check — 4 question(s) from imaging-ccd-data-reduction",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/imaging-ccd-data-reduction/index.html",
+      "questions": [
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-25",
+          "q": "Why is the image of a star (a point source) through a telescope still considered a 'point,' regardless of how large the telescope is?",
+          "opts": [
+            "Because a star's image is only a point when observed with the naked eye",
+            "Because only small telescopes give point images; large telescopes give extended images",
+            "Because large telescopes always blur a star's image into a long streak",
+            "Because stars truly have zero angular size, and the telescope does not change that conceptual point-source status, even though the actual image is blurred by the PSF"
+          ],
+          "correct": 3,
+          "explain": "Conceptually, as a source, a star is always treated as a point source (its angular size is unresolvable) — a larger or smaller telescope only changes the AMOUNT of light collected (and the actual PSF/blur), not its fundamental nature as an 'extended source.'"
+        },
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-26",
+          "q": "The signal-to-noise ratio (S/N) due to photon shot noise, when measuring N photons, follows what formula?",
+          "opts": [
+            "S/N = log(N)",
+            "S/N = N × √N",
+            "S/N = N / √N = √N",
+            "S/N = N²"
+          ],
+          "correct": 2,
+          "explain": "Photon-counting statistics follow a Poisson distribution: the uncertainty in measuring N photons is √N, so S/N = N/√N = √N — photon noise never fully vanishes, it only shrinks relative to the signal as N grows."
+        },
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-27",
+          "q": "According to the slide, S/N is directly proportional to what quantity (D=telescope aperture, Δt=integration time)?",
+          "opts": [
+            "D × √Δt",
+            "√D × Δt",
+            "D² / Δt",
+            "D² × Δt"
+          ],
+          "correct": 0,
+          "explain": "The number of photons collected N ∝ D²Δt (light-collecting area ∝D², time ∝Δt) ⟹ S/N=√N ∝ √(D²Δt) = D√Δt."
+        },
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-28",
+          "q": "If the telescope diameter D is doubled (Δt unchanged), by what factor does S/N increase?",
+          "opts": [
+            "×√2",
+            "×1 (unchanged)",
+            "×2",
+            "×4"
+          ],
+          "correct": 2,
+          "explain": "S/N ∝ D (at fixed Δt) ⟹ doubling D gives double (×2) S/N, confirmed by computer."
+        }
+      ]
+    },
+    {
+      "t": 538.65,
+      "label": "Quiz check — 4 question(s) from imaging-ccd-data-reduction",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/imaging-ccd-data-reduction/index.html",
+      "questions": [
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-29",
+          "q": "To double S/N purely by lengthening the exposure time Δt (D unchanged), by what factor must Δt increase?",
+          "opts": [
+            "×√2",
+            "×8",
+            "×2",
+            "×4"
+          ],
+          "correct": 3,
+          "explain": "S/N ∝ √Δt (at fixed D) ⟹ to double S/N, Δt must increase by 2²=×4 — lengthening exposure time is far less efficient than increasing aperture for improving S/N."
+        },
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-30",
+          "q": "According to the slide, the unaided (naked) eye can see stars down to roughly what limiting magnitude?",
+          "opts": [
+            "Magnitude 10",
+            "Magnitude 6",
+            "Magnitude 3",
+            "Magnitude 1"
+          ],
+          "correct": 1,
+          "explain": "The detection limit of the unaided eye is set at around magnitude 6 — this is the basis for computing the limiting magnitude of other telescopes using a formula scaling with aperture."
+        },
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-31",
+          "q": "What is the exact (eye-limited) limiting-magnitude formula given on the slide (D in mm)?",
+          "opts": [
+            "mlim = 5log10(D) - 1.485",
+            "mlim = 1.485 + 5log10(D)",
+            "mlim = 1.485 - 5log10(D)",
+            "mlim = 6 - 5log10(D)"
+          ],
+          "correct": 1,
+          "explain": "mlim = 6 + 5log10(D1) − 5log10(8) = [6−5log10(8)] + 5log10(D1) = 1.485 + 5log10(D) — confirmed by computer (the constant 1.485 is accurate to 3 decimal places)."
+        },
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-32",
+          "q": "Using the exact formula mlim=1.485+5log10(D[mm]), a 50cm telescope (D=500mm) has roughly what limiting magnitude?",
+          "opts": [
+            "≈20.0",
+            "≈6.0",
+            "≈10.0",
+            "≈15.0"
+          ],
+          "correct": 3,
+          "explain": "1.485+5log10(500)=1.485+13.49=14.98≈15.0 — exactly matches the slide's own statement ('For 50cm telescope, mlim is about 15.0'), confirmed."
+        }
+      ]
+    },
+    {
+      "t": 890.64,
+      "label": "Quiz check — 4 question(s) from detectors-optics-atmosphere, imaging-ccd-data-reduction",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/detectors-optics-atmosphere/index.html",
+      "questions": [
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-33",
+          "q": "Using the exposure-time formula mlim=−4.5+5log10(D[mm])+2.5log10(t[s]), how long must a D=500mm telescope expose to reach limiting magnitude 16.5?",
+          "opts": [
+            "≈1005 seconds (~16.7 minutes)",
+            "≈10050 seconds (~2.8 hours)",
+            "≈10 seconds",
+            "≈100 seconds"
+          ],
+          "correct": 0,
+          "explain": "Solving: 16.5=−4.5+5log10(500)+2.5log10(t) ⟹ log10(t)=3.002 ⟹ t≈1005s≈16.75 minutes — this is an open question posed by the slide itself (no answer given on the slide), solved and confirmed by computer here."
+        },
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-34",
+          "q": "Slide 30 computes the IDEAL limiting magnitude of SOAO (D=610mm) for the maximum exposure time without an auto-guider (~200s) — what is this value, and why is it NOT the actual achievable limiting magnitude?",
+          "opts": [
+            "mlim≈15.2 ideal; this number is optimistic because the formula assumes 100% optical+CCD efficiency, ignoring all real-world losses of the telescope/CCD — the slide itself states a 'more sophisticated exposure-time calculator' is needed",
+            "mlim≈25 ideal; there is no issue because the formula already accounts for all losses",
+            "Cannot be computed without spectral data for the star",
+            "mlim≈15.2 ideal; the real number is BETTER because the CCD further amplifies the light"
+          ],
+          "correct": 0,
+          "explain": "mlim=−4.5+5log10(610)+2.5log10(200)≈15.18 — but the slide itself notes clearly: 'this is not considered CCD & Telescope optic efficiency!!! Need more sophisticated an exposure time calculator!' This ideal formula always gives an OPTIMISTIC result (the real mlim will be SMALLER/worse than 15.2, since real efficiency is <100%)."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-34",
+          "q": "Two stars differ in magnitude by Δm=5 (e.g. star A is 5 magnitudes brighter than star B). By Pogson's equation, their flux ratio is:",
+          "opts": [
+            "100 times",
+            "5 times",
+            "10 times",
+            "2.5 times"
+          ],
+          "correct": 0,
+          "explain": "By the very definition of the magnitude scale, a difference of exactly 5 magnitudes always corresponds to a flux ratio of exactly 100 — this is how the modern magnitude scale is standardized (a definition, not a derivation)."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-35",
+          "q": "A difference of exactly 1 magnitude (Δm=1) corresponds to approximately what flux ratio? (the famous Pogson's ratio)",
+          "opts": [
+            "Exactly 2.5 times",
+            "Exactly 10 times",
+            "≈1.26 times",
+            "≈2.512 times"
+          ],
+          "correct": 3,
+          "explain": "2.512=10^(1/2.5) — this is the famous Pogson's ratio (often loosely rounded to 2.5, a small but notable error: 2.512^5=100.0 exactly, while 2.5^5=97.66, not exactly 100)."
+        }
+      ]
+    },
+    {
+      "t": 1325.32,
+      "label": "Quiz check — 4 question(s) from detectors-optics-atmosphere",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/detectors-optics-atmosphere/index.html",
+      "questions": [
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-36",
+          "q": "A star has apparent magnitude m=10 and absolute magnitude M=0. Using the distance modulus m−M=5log₁₀(d/10pc), the distance d is:",
+          "opts": [
+            "100 pc",
+            "10 pc",
+            "1000 pc",
+            "10,000 pc"
+          ],
+          "correct": 2,
+          "explain": "m−M=10 ⟹ log₁₀(d/10)=2 ⟹ d/10=100 ⟹ d=1000 pc. Quick rule of thumb: every 5-unit increase in (m−M) corresponds to a 10-fold increase in distance."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-37",
+          "q": "A NEGATIVE B−V color index (e.g. B−V=−0.2) indicates that the star tends to be:",
+          "opts": [
+            "Hotter, with a blue color (brighter in the B band than the V band)",
+            "Cooler, with a red color",
+            "Gives no information about temperature",
+            "Always a variable star"
+          ],
+          "correct": 0,
+          "explain": "A negative B−V means the B-band magnitude is smaller (i.e. brighter) than the V-band magnitude — the star radiates more strongly at shorter (blue) wavelengths, characteristic of hot stars (spectral classes O, B)."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-38",
+          "q": "A photometric measurement collects N=10,000 photons (counting only photon/shot noise, ignoring other noise sources). The signal-to-noise ratio S/N is approximately:",
+          "opts": [
+            "10,000",
+            "1",
+            "√10,000,000",
+            "100"
+          ],
+          "correct": 3,
+          "explain": "S/N=N/√N=√N=√10,000=100. This is why doubling S/N requires collecting four times as many photons (i.e. a 4× longer exposure under the same conditions) — the well-known 'diminishing returns' rule of photon-limited photometry."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-39",
+          "q": "By the standard definition for stars (not applicable to Solar System objects), the absolute magnitude M is defined as the apparent magnitude a star would have if placed at a distance of:",
+          "opts": [
+            "Exactly 1 AU",
+            "Exactly 1 pc",
+            "Exactly 1 ly",
+            "Exactly 10 pc"
+          ],
+          "correct": 3,
+          "explain": "This is the standard definition of absolute magnitude in STELLAR astronomy — distinct from the 'absolute magnitude H' used for Solar System objects (defined at a distance of 1 AU from both the Sun and the observer) — see the essay question on Jupiter's magnitude paradox."
+        }
+      ]
+    },
+    {
+      "t": 1577.36,
+      "label": "Quiz check — 4 question(s) from aperture-photometry-jwst, detectors-optics-atmosphere",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/aperture-photometry-jwst/index.html",
+      "questions": [
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-40",
+          "q": "What does the formula S(ν)=S₀(ν)×10^(−0.4m) convert between?",
+          "opts": [
+            "From magnitude m to a physical flux density (SI units, e.g. W/m²/Hz)",
+            "From flux density to distance",
+            "From color index to stellar temperature",
+            "From airmass to extinction coefficient"
+          ],
+          "correct": 0,
+          "explain": "S₀(ν) is the reference flux density corresponding to m=0 (the magnitude scale's 'zero point,' which differs between photometric systems/filters) — this formula is the bridge between the (logarithmic, historical) magnitude scale and the SI physical units commonly used in calculations."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-21",
+          "q": "What zero-point flux (in Jansky) defines the AB magnitude scale?",
+          "opts": [
+            "3631 Jy",
+            "1000 Jy",
+            "1 Jy",
+            "10 Jy"
+          ],
+          "correct": 0,
+          "explain": "AB mag is defined so that a source with f_ν = 3631 Jy (constant with frequency) has AB mag = 0 in every filter — unlike the Vega system, which uses the star Vega itself as the reference rather than a fixed physical constant."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-22",
+          "q": "Which AB magnitude corresponds to GNz11's F200W flux of 157±3 nJy (per the exact table on the slide)?",
+          "opts": [
+            "26.8",
+            "26.1",
+            "25.9",
+            "26.0"
+          ],
+          "correct": 2,
+          "explain": "Slide table: F150W=26.8, F200W=25.9, F277W=26.1, F356W=26.1, F444W=26.0. So F200W=25.9, not 26.1 (that belongs to F277W/F356W) — confirmed by the formula: AB=-2.5log10(157e-9/3631)=25.91, matching."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-23",
+          "q": "Using AB=−2.5log10(F_ν[Jy]/3631), what AB magnitude does a source with F_ν=3631 nJy (= 3.631 μJy) have?",
+          "opts": [
+            "0",
+            "22.5",
+            "26.0",
+            "−22.5"
+          ],
+          "correct": 1,
+          "explain": "Watch the units: 3631 NANO-Jy = 3631×10⁻⁹ Jy, very different from 3631 Jy (the zero point, which gives AB=0). AB=−2.5log10(3631×10⁻⁹/3631)=−2.5log10(10⁻⁹)=−2.5×(−9)=22.5 — note the sign flips if the formula is misapplied; the correct answer is +22.5. This is a common unit trap (nJy vs Jy) when working with JWST fluxes."
+        }
+      ]
+    },
+    {
+      "t": 1819.23,
+      "label": "Quiz check — 3 question(s) from aperture-photometry-jwst",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/aperture-photometry-jwst/index.html",
+      "questions": [
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-24",
+          "q": "If a source's AB magnitude INCREASES by 5 (e.g. from AB=20 to AB=25), how does its flux change?",
+          "opts": [
+            "Increases 100-fold",
+            "Decreases to 1/100 (100 times fainter) — exactly the same Pogson rule as the ordinary magnitude system",
+            "Decreases to 1/5",
+            "Unchanged, since AB mag is independent of flux"
+          ],
+          "correct": 1,
+          "explain": "AB magnitude still follows the same logarithmic Pogson scale as ordinary magnitudes (Δm=5 ↔ a flux ratio of 100), differing only in its reference zero point (3631 Jy instead of the star Vega) — exactly the Pogson equation content covered earlier, applied identically to the AB system."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-25",
+          "q": "According to the slide, what is AB magnitude calibrated against, instead of a reference star (like Vega)?",
+          "opts": [
+            "A distance of 10 parsecs",
+            "The Sun's luminosity",
+            "The effective temperature of Vega",
+            "Absolutely calibrated flux measurements (absolute spectral flux densities)"
+          ],
+          "correct": 3,
+          "explain": "Slide: 'The Magnitude AB is based on fluxes measurements that are calibrated in absolute units (spectral flux densities), and it is not using a reference (e.g. Vega)' — this is the core difference between the AB system and the traditional Vega magnitude system."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-26",
+          "q": "F150W=68±3 nJy has AB mag=26.8 (slide), while F277W=135±2 nJy has AB mag=26.1. Is F277W brighter or fainter than F150W, and does the AB-mag difference match that direction?",
+          "opts": [
+            "F277W is fainter (because a smaller AB mag means FAINTER)",
+            "F277W is brighter, with nearly double the flux (135 vs 68 nJy); the SMALLER AB mag (26.1<26.8) correctly matches the rule 'brighter → smaller magnitude'",
+            "The two AB mags are close, so the fluxes should also be close — there's a contradiction in the table",
+            "They cannot be compared because the two filters measure different wavelengths"
+          ],
+          "correct": 1,
+          "explain": "flux(F277W)/flux(F150W)=135/68≈1.99≈2× — matching Δmag=26.8−26.1=0.7, since the flux ratio = 10^(0.7/2.5)=1.995≈2, consistent with the magnitude rule: brighter ⇒ smaller magnitude number."
+        }
+      ]
+    },
+    {
+      "t": 2523.47,
+      "label": "Further practice — 6 essay question(s)",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/imaging-ccd-data-reduction/index.html",
+      "essay_questions": [
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-ED-1",
+          "q": "Fully re-derive the formula mlim=−4.5+5log10(D)+2.5log10(t) from the two expressions Ee (the photon rate the eye needs) and Et (the photon rate arriving from the telescope + exposure time) given on slide 28.",
+          "answer_outline": "Ee=200×(4/π)×D_eye² (D_eye=8mm); Et=50000/(t×D²)×(4/π). mt−me=−2.5log10(Ee/Et); the 4/π cancels. Expanding and substituting me=6 gives mlim=6+5log10D+2.5log10t−2.5log10(1.6×10⁴)=6+5log10D+2.5log10t−10.51≈−4.5+5log10D+2.5log10t, matching the slide's formula (rounding error <0.01)."
+        },
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-ED-2",
+          "q": "Compare: to increase the limiting magnitude by 1 unit (mlim+1, detecting objects 2.512× fainter), by what factor must you change D or t (using the D+t formula)?",
+          "answer_outline": "Via D (t fixed): Δlog10D=1/5=0.2 ⟹ D_new/D_old=10^0.2≈1.585, a 58.5% larger diameter. Via t (D fixed): Δlog10t=1/2.5=0.4 ⟹ t_new/t_old=10^0.4≈2.512× longer exposure (exactly the Pogson ratio for Δm=1). Increasing D is 'cheaper' exponent-wise (coefficient 5 vs 2.5) but far more costly/difficult technologically, which is why observatories usually prefer longer exposures or stacking over building bigger telescopes, unless higher resolution is also required."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-EE-1",
+          "q": "(Kitchin, Exercise 3.1, p.356) Using the stellar definition M=m−5log₁₀(d/10pc), compute the absolute magnitude of: (a) Jupiter, m=2.6 at opposition, d=4.2 AU; (b) the galaxy M31, m=3.5, d=670 kpc. Comment on the result of part (a).",
+          "answer_outline": "Step 1 (convert Jupiter's distance to pc): 1pc=206265 AU ⟹ d=4.2/206265≈2.036×10⁻⁵ pc.\nStep 2 (apply the formula to Jupiter): M=2.6−5log₁₀(2.036×10⁻⁵/10)≈+31.1.\nStep 3 (M31, d=670,000 pc): M=3.5−5log₁₀(670,000/10)≈−20.6.\nComment: the result M≈+31 for Jupiter is physically ABSURD — an extremely faint number that does not reflect Jupiter's real brightness. The reason: the formula M=m−5log(d/10pc) is built for stars at distances of parsecs or more, while Jupiter sits at a distance of only a few AU — a misapplied context. This is exactly why astronomers use a separate quantity for Solar System objects: absolute magnitude H, defined at a distance of 1 AU from both the Sun and the observer (not 10pc) — with this correct definition, Jupiter has H≈−9.4, a sensible number."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-EE-2",
+          "q": "(Kitchin, Exercise 3.2, p.357) A Cepheid variable has mean m=+13, mean M=−4, and suffers interstellar absorption a=1.5×10⁻³ mag/pc. Compute the distance to this star, accounting for absorption.",
+          "answer_outline": "Step 1 (write the distance modulus equation with absorption): m−M=5log₁₀(d/10)+a·d.\nStep 2 (substitute values): 17=5log₁₀(d/10)+0.0015d — a transcendental equation, requiring numerical solution.\nStep 3 (solve numerically): d≈3052 pc.\nStep 4 (compare, ignoring absorption): if a=0, d=10^(17/5+1)≈25,119 pc.\nConclusion: ignoring interstellar absorption makes the computed distance wrong by more than a factor of 8 (25,119 pc versus the true 3,052 pc) — a clear demonstration that correcting for extinction/absorption is mandatory in precision distance photometry."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-EE-3",
+          "q": "Observer A measures a star, m_obs=12.00 at airmass X=2.5, without correcting for extinction. The known extinction coefficient is k_V=0.20 mag/airmass. Compute the 'true' magnitude (at the top of the atmosphere), and the error if Observer A reports m_obs directly as the official magnitude.",
+          "answer_outline": "Step 1 (apply the extinction-correction formula): m_true=m_obs−k·X=12.00−0.20×2.5=12.00−0.50=11.50.\nStep 2 (error if uncorrected): |m_obs−m_true|=|12.00−11.50|=0.50 magnitude.\nComment: a 0.5-magnitude error corresponds to a flux-ratio error of about 10^(0.5/2.5)≈1.585 times — meaning that without extinction correction, the reported brightness would be off by nearly 60% from the true value — completely unacceptable in precision photometry (e.g. exoplanet transit searches, which need precision below 0.01 mag)."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-E5",
+          "q": "Prove algebraically that the AB magnitude system follows the standard Pogson rule (Δm=2.5log10(flux ratio)) exactly like the traditional Vega magnitude system, despite the different zero point.",
+          "answer_outline": "AB mag definition: m_AB = −2.5log10(F_ν/3631 Jy).\nFor two sources with fluxes F1, F2: m1−m2 = −2.5log10(F1/3631) − (−2.5log10(F2/3631)) = −2.5[log10(F1/3631) − log10(F2/3631)] = −2.5log10(F1/F2).\nThe zero-point constant (3631 Jy) CANCELS OUT when taking the difference of two magnitudes — this is exactly why the magnitude-difference formula Δm=m1−m2=−2.5log10(F1/F2) takes the same Pogson form regardless of the reference system (AB or Vega) used, AS LONG AS the same system is used for both sources being compared."
+        }
+      ]
+    }
+  ]
+}

@@ -4,179 +4,2127 @@
   "lines": [
     {
       "t": 0.0,
-      "text": "Part 09 — Case Study GNz11 (1/2): Dropout Signature, DS9, Aperture Photometry, Aperture Correction Full spoken script — single narrator, natural spoken English. Target read-aloud length: over 120 minutes. Sources: site/build/buildlecturepart4.py slides 1-16 (plus reference to slides 17-18), site/exercises/aperture-photometry-jwst/bank-data.js, and the notebook Untitled folder 3/GNz11Photomallbands.ipynb. No invented numbers — every figure below is drawn from these three sources. Section 1  — Introduction: a different lecture, an extremely distant galaxy Welcome back to our self-study podcast series on Methods for Astrophysics. We've now gone through eight parts — from celestial coordinate systems, optics, the atmosphere, all the way through CCD detector physics and the data-reduction pipeline, then camera systems, then telescope sensitivity and the magnitude system."
+      "text": "Part 09 — Case Study GNz11 (1/2):"
+    },
+    {
+      "t": 3.8,
+      "text": "Dropout Signature, DS9, Aperture Photometry, Aperture Correction Full spoken script — single narrator, natural spoken English."
+    },
+    {
+      "t": 12.5,
+      "text": "Target read-aloud length:"
+    },
+    {
+      "t": 14.13,
+      "text": "over 120 minutes."
+    },
+    {
+      "t": 15.76,
+      "text": "Sources:"
+    },
+    {
+      "t": 16.31,
+      "text": "site/build/buildlecturepart4.py slides 1-16 (plus reference to slides 17-18), site/exercises/aperture-photometry-jwst/bank-data.js, and the notebook Untitled folder 3/GNz11Photomallbands.ipynb."
+    },
+    {
+      "t": 24.46,
+      "text": "No invented numbers — every figure below is drawn from these three sources."
+    },
+    {
+      "t": 31.53,
+      "text": "Section 1  — Introduction:"
+    },
+    {
+      "t": 33.7,
+      "text": "a different lecture, an extremely distant galaxy Welcome back to our self-study podcast series on Methods for Astrophysics."
+    },
+    {
+      "t": 43.48,
+      "text": "We've now gone through eight parts — from celestial coordinate systems, optics, the atmosphere,"
+    },
+    {
+      "t": 51.09,
+      "text": "all the way through CCD detector physics and the data-reduction pipeline, then camera systems,"
+    },
+    {
+      "t": 58.7,
+      "text": "then telescope sensitivity and the magnitude system."
     },
     {
       "t": 62.51,
-      "text": "Now we're stepping into the final two parts — Part 09 and Part 10 — and this is the \"summit\" part, the part where every single brick we've laid over the previous eight parts gets assembled into one finished structure: a real measurement, on real data, of a real galaxy — the most distant one human beings have ever seen. But before we get into the content, I need to stop and make something very clear — and this matters enough that I have to say it right from the first sentence, not later. The slide deck that Part 09 and Part 10 are built on — the file is called \"JWSTphotometrypart4.pdf\" — is NOT a lecture by Mr. Phạm Tuấn Anh, who has taught us all the way from Part 01 through Part 08. This is a completely different lecture, by a different lecturer, at a different event. The lecturer is Javier Álvarez-Márquez, and this lecture was given at the \"9th Vietnam School of Astrophysics: Galaxies\" — VSOA9 for short — a summer school on astrophysics held in Quy Nhơn, in July 2025."
+      "text": "Now we're stepping into the final two parts — Part 09 and Part 10 — and this is the \"summit\" part,"
+    },
+    {
+      "t": 69.47,
+      "text": "the part where every single brick we've laid over the previous eight parts gets assembled into one finished structure:"
+    },
+    {
+      "t": 75.78,
+      "text": "a real measurement, on real data,"
+    },
+    {
+      "t": 77.77,
+      "text": "of a real galaxy — the most distant one human beings have ever seen."
+    },
+    {
+      "t": 82.41,
+      "text": "But before we get into the content,"
+    },
+    {
+      "t": 84.73,
+      "text": "I need to stop and make something very clear — and this matters enough that I have to say it right from the first sentence,"
+    },
+    {
+      "t": 93.03,
+      "text": "not later."
+    },
+    {
+      "t": 93.69,
+      "text": "The slide deck that Part 09 and Part 10 are built on — the file is called \"JWSTphotometrypart4.pdf\" — is NOT a lecture by Mr."
+    },
+    {
+      "t": 101.98,
+      "text": "Phạm Tuấn Anh, who has taught us all the way from Part 01 through Part 08."
+    },
+    {
+      "t": 107.29,
+      "text": "This is a completely different lecture, by a different lecturer, at a different event."
+    },
+    {
+      "t": 111.94,
+      "text": "The lecturer is Javier Álvarez-Márquez, and this lecture was given at the \"9th Vietnam School of Astrophysics:"
+    },
+    {
+      "t": 117.57,
+      "text": "Galaxies\" — VSOA9 for short — a summer school on astrophysics held in Quy Nhơn, in July 2025."
     },
     {
       "t": 123.55,
-      "text": "It only got labeled \"Part 4\" in this self-study project by the website-builder's own file-numbering convention — meaning, it was placed here because it teaches exactly the two practical skills that Part 01's own outline slide promised from the very start: image processing and aperture photometry — not because it belongs to the same course as Mr. Phạm Tuấn Anh's. Why do I have to stress this right at the top? Because later, if you ever need to cite this, or credit a source for an assignment or a report, you need to get it right: the content of Part 09 and Part 10 belongs to Javier Álvarez-Márquez at VSOA9, not to Phạm Tuấn Anh, and not to the VNSC/VAST program that the first seven parts belong to. Two lecturers, two different contexts, just happening to be bundled into the same lecture series because the content complements each other so naturally. All right, now let's talk about the main content. The star of these last two parts is a galaxy named GNz11."
+      "text": "It only got labeled \"Part 4\" in this self-study project by the website-builder's own file-numbering convention — meaning,"
+    },
+    {
+      "t": 129.63,
+      "text": "it was placed here because it teaches exactly the two practical skills that Part 01's own outline slide promised from the very start:"
+    },
+    {
+      "t": 137.4,
+      "text": "image processing and aperture photometry — not because it belongs to the same course as Mr."
+    },
+    {
+      "t": 142.8,
+      "text": "Phạm Tuấn Anh's."
+    },
+    {
+      "t": 143.82,
+      "text": "Why do I have to stress this right at the top?"
+    },
+    {
+      "t": 147.53,
+      "text": "Because later, if you ever need to cite this,"
+    },
+    {
+      "t": 150.57,
+      "text": "or credit a source for an assignment or a report, you need to get it right:"
+    },
+    {
+      "t": 155.98,
+      "text": "the content of Part 09 and Part 10 belongs to Javier Álvarez-Márquez at VSOA9,"
+    },
+    {
+      "t": 160.71,
+      "text": "not to Phạm Tuấn Anh, and not to the VNSC/VAST program that the first seven parts belong to."
+    },
+    {
+      "t": 166.79,
+      "text": "Two lecturers, two different contexts,"
+    },
+    {
+      "t": 168.48,
+      "text": "just happening to be bundled into the same lecture series because the content complements each other so naturally."
+    },
+    {
+      "t": 174.56,
+      "text": "All right, now let's talk about the main content."
+    },
+    {
+      "t": 177.6,
+      "text": "The star of these last two parts is a galaxy named GNz11."
     },
     {
       "t": 181.65,
-      "text": "The name sounds dry enough, but GNz11 once held a very special record: before the James Webb Space Telescope — JWST — launched, GNz11 was the most distant galaxy humanity had ever detected, found using the Hubble telescope. How far is that, exactly? The light we're looking at today left GNz11 about 500 million years after the Big Bang. To help you really feel how small that number — \"500 million years after the Big Bang\" — is compared to the entire history of the universe, let me do a very simple calculation right here, and you can follow along in your head. The universe today is thought to be about 13.8 billion years old. So if GNz11 emitted that light when the universe was only 500 million years old, what percentage is that? Take 500, divide by 13,800, multiply by 100 — 500 over 13,800 times 100 — and you get roughly 3.6%. That means: when the light we're analyzing in these two podcast parts left GNz11, the universe was only 3.6% of its current age."
+      "text": "The name sounds dry enough, but GNz11 once held a very special record:"
+    },
+    {
+      "t": 186.61,
+      "text": "before the James Webb Space Telescope — JWST — launched,"
+    },
+    {
+      "t": 190.43,
+      "text": "GNz11 was the most distant galaxy humanity had ever detected, found using the Hubble telescope."
+    },
+    {
+      "t": 196.15,
+      "text": "How far is that, exactly?"
+    },
+    {
+      "t": 198.06,
+      "text": "The light we're looking at today left GNz11 about 500 million years after the Big Bang."
+    },
+    {
+      "t": 204.16,
+      "text": "To help you really feel how small that number — \"500 million years after the Big Bang\" — is compared to the entire history of the universe,"
+    },
+    {
+      "t": 214.46,
+      "text": "let me do a very simple calculation right here, and you can follow along in your head."
+    },
+    {
+      "t": 220.94,
+      "text": "The universe today is thought to be about 13.8 billion years old."
+    },
+    {
+      "t": 225.52,
+      "text": "So if GNz11 emitted that light when the universe was only 500 million years old,"
+    },
+    {
+      "t": 231.24,
+      "text": "what percentage is that?"
+    },
+    {
+      "t": 232.77,
+      "text": "Take 500, divide by 13,800,"
+    },
+    {
+      "t": 234.68,
+      "text": "multiply by 100 — 500 over 13,800 times 100 — and you get roughly 3.6%."
+    },
+    {
+      "t": 240.4,
+      "text": "That means:"
+    },
+    {
+      "t": 241.16,
+      "text": "when the light we're analyzing in these two podcast parts left GNz11,"
+    },
+    {
+      "t": 245.74,
+      "text": "the universe was only 3.6% of its current age."
     },
     {
       "t": 249.17,
-      "text": "Put another way — if you imagine the entire history of the universe as one human life, a hundred years long — we're looking back at a moment when that \"child\" was only... about three and a half years old. That's how \"extremely distant, extremely early\" this galaxy we're about to measure really is. So how do astronomers even know a galaxy is that far away? They can't exactly take out a tape measure. In the next section, we'll talk about the detection technique — a technique with a very vivid name: the \"dropout signature.\" Section 2  — Dropout signature: how you spot an extremely distant galaxy Now picture this, because this is an image you need to \"see\" clearly in your head even though you're only listening to audio. Imagine a strip of seven small image panels, lined up side by side in a row — like seven photographs of the exact same patch of sky, placed next to each other for comparison."
+      "text": "Put another way — if you imagine the entire history of the universe as one human life,"
+    },
+    {
+      "t": 254.5,
+      "text": "a hundred years long — we're looking back at a moment when that \"child\" was only..."
+    },
+    {
+      "t": 259.52,
+      "text": "about three and a half years old."
+    },
+    {
+      "t": 261.72,
+      "text": "That's how \"extremely distant, extremely early\" this galaxy we're about to measure really is."
+    },
+    {
+      "t": 266.11,
+      "text": "So how do astronomers even know a galaxy is that far away?"
+    },
+    {
+      "t": 269.87,
+      "text": "They can't exactly take out a tape measure."
+    },
+    {
+      "t": 272.38,
+      "text": "In the next section, we'll talk about the detection technique — a technique with a very vivid name:"
+    },
+    {
+      "t": 278.02,
+      "text": "the \"dropout signature.\" Section 2  — Dropout signature:"
+    },
+    {
+      "t": 280.53,
+      "text": "how you spot an extremely distant galaxy Now picture this,"
+    },
+    {
+      "t": 283.66,
+      "text": "because this is an image you need to \"see\" clearly in your head even though you're only listening to audio."
+    },
+    {
+      "t": 289.93,
+      "text": "Imagine a strip of seven small image panels,"
+    },
+    {
+      "t": 292.44,
+      "text": "lined up side by side in a row — like seven photographs of the exact same patch of sky,"
+    },
+    {
+      "t": 298.4,
+      "text": "placed next to each other for comparison."
     },
     {
       "t": 300.59,
-      "text": "Each panel shows the exact SAME patch of sky; the only difference is which colored filter it was shot through — seven different filters, ranging from optical light (the kind of light human eyes can see, like blue and red) all the way to near-infrared wavelengths, labeled the [4.5] micron band. In the first five panels on the left, if you look at exactly the spot where GNz11 should be, all you see is a patch of BLACK, empty background — a kind of \"silent hole,\" not a single speck of light, while scattered around it you can still see a few faint gray dots of other galaxies or stars. Then, starting at the sixth panel — around the F140W filter — and even clearer in the seventh panel, the K band, right AT that \"hole,\" a small bright dot suddenly appears, and the further right you go (the longer the wavelength), the sharper and brighter that dot gets."
+      "text": "Each panel shows the exact SAME patch of sky; the only difference is which colored filter it was shot through — seven different filters,"
+    },
+    {
+      "t": 308.58,
+      "text": "ranging from optical light (the kind of light human eyes can see,"
+    },
+    {
+      "t": 312.57,
+      "text": "like blue and red) all the way to near-infrared wavelengths, labeled the [4.5] micron band."
+    },
+    {
+      "t": 317.56,
+      "text": "In the first five panels on the left,"
+    },
+    {
+      "t": 320.22,
+      "text": "if you look at exactly the spot where GNz11 should be,"
+    },
+    {
+      "t": 323.88,
+      "text": "all you see is a patch of BLACK,"
+    },
+    {
+      "t": 326.54,
+      "text": "empty background — a kind of \"silent hole,\" not a single speck of light,"
+    },
+    {
+      "t": 331.2,
+      "text": "while scattered around it you can still see a few faint gray dots of other galaxies or stars."
+    },
+    {
+      "t": 337.19,
+      "text": "Then,"
+    },
+    {
+      "t": 337.52,
+      "text": "starting at the sixth panel — around the F140W filter — and even clearer in the seventh panel,"
+    },
+    {
+      "t": 343.51,
+      "text": "the K band, right AT that \"hole,\" a small bright dot suddenly appears,"
+    },
+    {
+      "t": 347.83,
+      "text": "and the further right you go (the longer the wavelength), the sharper and brighter that dot gets."
     },
     {
       "t": 353.49,
-      "text": "This is the phenomenon astronomers call a \"dropout\" — you could translate it loosely as \"falling out\" or \"disappearing.\" Let me walk you through the physical mechanism behind it properly, because this is the CORE principle of this whole section. Between us and an extremely distant galaxy like GNz11, there's a scattering of neutral hydrogen gas spread through intergalactic space. This neutral hydrogen has one particular property: it absorbs almost ALL light at wavelengths shorter than one very specific threshold, called the Lyman-alpha break, which has a rest wavelength — that is, the wavelength measured right at the source, before any shifting — of 1216 Ångströms. Any photon with a wavelength shorter than 1216 Ångströms, on its way from the galaxy to our telescope, is almost certainly going to get \"eaten\" by that neutral hydrogen. Only photons with a wavelength longer than that threshold make it through to the lens."
+      "text": "This is the phenomenon astronomers call a \"dropout\" — you could translate it loosely as \"falling out\" or \"disappearing.\" Let me walk you through the physical mechanism behind it properly,"
+    },
+    {
+      "t": 364.43,
+      "text": "because this is the CORE principle of this whole section."
+    },
+    {
+      "t": 368.08,
+      "text": "Between us and an extremely distant galaxy like GNz11,"
+    },
+    {
+      "t": 371.36,
+      "text": "there's a scattering of neutral hydrogen gas spread through intergalactic space."
+    },
+    {
+      "t": 375.37,
+      "text": "This neutral hydrogen has one particular property:"
+    },
+    {
+      "t": 377.93,
+      "text": "it absorbs almost ALL light at wavelengths shorter than one very specific threshold, called the Lyman-alpha break,"
+    },
+    {
+      "t": 384.13,
+      "text": "which has a rest wavelength — that is, the wavelength measured right at the source,"
+    },
+    {
+      "t": 389.6,
+      "text": "before any shifting — of 1216 Ångströms."
+    },
+    {
+      "t": 392.15,
+      "text": "Any photon with a wavelength shorter than 1216 Ångströms, on its way from the galaxy to our telescope,"
+    },
+    {
+      "t": 398.72,
+      "text": "is almost certainly going to get \"eaten\" by that neutral hydrogen."
+    },
+    {
+      "t": 402.73,
+      "text": "Only photons with a wavelength longer than that threshold make it through to the lens."
     },
     {
       "t": 408.2,
-      "text": "But — and here's the part to pay attention to — that 1216-Ångström threshold is the REST wavelength, meaning measured right at the galaxy itself. Because the universe is expanding, and this galaxy is extremely far away, its light gets stretched out — redshifted — by a factor of (1+z), where z is that galaxy's redshift. The farther away the galaxy, the larger z is, and the more its light gets stretched. So when WE observe it from Earth, that \"disappearing\" threshold isn't sitting at 1216 Ångströms anymore — it's been pushed out to a much longer wavelength, depending on that galaxy's z. But those seven image panels are only one kind of evidence. There's a really important methodological lesson hidden in the original lecture itself, and I want to tell it to you from a completely different angle — the angle of HOW RELIABLE a piece of scientific evidence actually is. There are two ways to \"see\" this dropout threshold."
+      "text": "But — and here's the part to pay attention to — that 1216-Ångström threshold is the REST wavelength,"
+    },
+    {
+      "t": 414.44,
+      "text": "meaning measured right at the galaxy itself."
+    },
+    {
+      "t": 416.86,
+      "text": "Because the universe is expanding, and this galaxy is extremely far away,"
+    },
+    {
+      "t": 421.02,
+      "text": "its light gets stretched out — redshifted — by a factor of (1+z),"
+    },
+    {
+      "t": 425.53,
+      "text": "where z is that galaxy's redshift."
+    },
+    {
+      "t": 427.61,
+      "text": "The farther away the galaxy, the larger z is, and the more its light gets stretched."
+    },
+    {
+      "t": 433.15,
+      "text": "So when WE observe it from Earth,"
+    },
+    {
+      "t": 435.58,
+      "text": "that \"disappearing\" threshold isn't sitting at 1216 Ångströms anymore — it's been pushed out to a much longer wavelength,"
+    },
+    {
+      "t": 442.16,
+      "text": "depending on that galaxy's z."
+    },
+    {
+      "t": 443.89,
+      "text": "But those seven image panels are only one kind of evidence."
+    },
+    {
+      "t": 447.7,
+      "text": "There's a really important methodological lesson hidden in the original lecture itself,"
+    },
+    {
+      "t": 451.86,
+      "text": "and I want to tell it to you from a completely different angle — the angle of HOW RELIABLE a piece of scientific evidence actually is."
+    },
+    {
+      "t": 460.87,
+      "text": "There are two ways to \"see\" this dropout threshold."
     },
     {
       "t": 463.99,
-      "text": "The first is through MULTI-BAND PHOTOMETRY — exactly like those seven panels: shoot through several filters, measure the brightness in each one, then plot a curve called an SED (spectral energy distribution), and from the SHAPE of that curve, you INFER that a jump must sit somewhere between two adjacent panels. The second way, much stronger, is through SPECTROSCOPY: split the light up by wavelength in very fine slices, much finer than those seven wide panels, then plot a single, continuous curve. Picture that curve like a road you're walking along — nearly flat, hugging the ground, nothing remarkable — until, at one point, the road suddenly rears up like a CLIFF, almost vertical, within a very short stretch. That's the dropout threshold, but this time you SEE it directly on the curve, no inference required. With GNz11, scientists had BOTH kinds of evidence at once."
+      "text": "The first is through MULTI-BAND PHOTOMETRY — exactly like those seven panels:"
+    },
+    {
+      "t": 468.31,
+      "text": "shoot through several filters, measure the brightness in each one,"
+    },
+    {
+      "t": 471.92,
+      "text": "then plot a curve called an SED (spectral energy distribution), and from the SHAPE of that curve,"
+    },
+    {
+      "t": 478.04,
+      "text": "you INFER that a jump must sit somewhere between two adjacent panels."
+    },
+    {
+      "t": 482.37,
+      "text": "The second way, much stronger, is through SPECTROSCOPY:"
+    },
+    {
+      "t": 485.25,
+      "text": "split the light up by wavelength in very fine slices, much finer than those seven wide panels,"
+    },
+    {
+      "t": 491.38,
+      "text": "then plot a single, continuous curve."
+    },
+    {
+      "t": 493.54,
+      "text": "Picture that curve like a road you're walking along — nearly flat, hugging the ground,"
+    },
+    {
+      "t": 498.95,
+      "text": "nothing remarkable — until, at one point, the road suddenly rears up like a CLIFF, almost vertical,"
+    },
+    {
+      "t": 505.07,
+      "text": "within a very short stretch."
+    },
+    {
+      "t": 506.87,
+      "text": "That's the dropout threshold, but this time you SEE it directly on the curve, no inference required."
+    },
+    {
+      "t": 513.0,
+      "text": "With GNz11, scientists had BOTH kinds of evidence at once."
     },
     {
       "t": 516.61,
-      "text": "The multi-band photometry, across Hubble's seven filters, produced the \"silent hole\" picture I just described — that's the INFERRED evidence. And more importantly, they also had a \"grism\" spectrum — a type of slitless spectroscopy — and on the flux-versus-wavelength plot from that grism spectrum, there really is a vertical \"cliff,\" jumping from essentially zero up to a clearly positive flux, within a very narrow wavelength window around 1.47 microns. That cliff, seen DIRECTLY in the spectral data, IS the Lyman-break threshold — a redshifted Lyman-alpha. And here's the principle I want you to carry with you long after this section: when you have two kinds of evidence pointing to the same conclusion, one INFERRED indirectly and one SEEN directly, the directly-seen kind is always more trustworthy, and should be the one you check against first before you trust a scientific conclusion."
+      "text": "The multi-band photometry, across Hubble's seven filters,"
+    },
+    {
+      "t": 519.15,
+      "text": "produced the \"silent hole\" picture I just described — that's the INFERRED evidence."
+    },
+    {
+      "t": 523.87,
+      "text": "And more importantly,"
+    },
+    {
+      "t": 524.96,
+      "text": "they also had a \"grism\" spectrum — a type of slitless spectroscopy — and on the flux-versus-wavelength plot from that grism spectrum,"
+    },
+    {
+      "t": 532.94,
+      "text": "there really is a vertical \"cliff,\" jumping from essentially zero up to a clearly positive flux,"
+    },
+    {
+      "t": 538.75,
+      "text": "within a very narrow wavelength window around 1.47 microns."
+    },
+    {
+      "t": 542.02,
+      "text": "That cliff, seen DIRECTLY in the spectral data, IS the Lyman-break threshold — a redshifted Lyman-alpha."
+    },
+    {
+      "t": 547.83,
+      "text": "And here's the principle I want you to carry with you long after this section:"
+    },
+    {
+      "t": 553.28,
+      "text": "when you have two kinds of evidence pointing to the same conclusion,"
+    },
+    {
+      "t": 557.64,
+      "text": "one INFERRED indirectly and one SEEN directly, the directly-seen kind is always more trustworthy,"
+    },
+    {
+      "t": 562.72,
+      "text": "and should be the one you check against first before you trust a scientific conclusion."
     },
     {
       "t": 568.17,
-      "text": "Based on these SED fits, the original study — by Oesch and collaborators, in 2016 — tried fitting the data against several different hypotheses about what this light source actually was, in order to rule out closer \"impostor\" possibilities. Two candidates came close to being accepted: a galaxy at z=2.1 with an extremely strong emission line, and a galaxy at z=2.5, quiescent but heavily obscured by dust — both types of galaxies can sometimes produce an SED curve that looks superficially like a dropout if you're not careful. But once the full fit was done, the Lyman-break galaxy hypothesis at z=11.09 gave by far the best fit, with the lowest chi-squared of every hypothesis tested. Now, I want to tell you a really fascinating detail here. Javier Álvarez-Márquez's original lecture points out something quite remarkable:"
+      "text": "Based on these SED fits, the original study — by Oesch and collaborators,"
+    },
+    {
+      "t": 573.3,
+      "text": "in 2016 — tried fitting the data against several different hypotheses about what this light source actually was,"
+    },
+    {
+      "t": 580.4,
+      "text": "in order to rule out closer \"impostor\" possibilities."
+    },
+    {
+      "t": 583.56,
+      "text": "Two candidates came close to being accepted:"
+    },
+    {
+      "t": 586.32,
+      "text": "a galaxy at z=2.1 with an extremely strong emission line, and a galaxy at z=2.5,"
+    },
+    {
+      "t": 592.25,
+      "text": "quiescent but heavily obscured by dust — both types of galaxies can sometimes produce an SED curve that looks superficially like a dropout if you're not careful."
+    },
+    {
+      "t": 602.91,
+      "text": "But once the full fit was done,"
+    },
+    {
+      "t": 605.67,
+      "text": "the Lyman-break galaxy hypothesis at z=11.09 gave by far the best fit,"
+    },
+    {
+      "t": 610.41,
+      "text": "with the lowest chi-squared of every hypothesis tested."
+    },
+    {
+      "t": 613.56,
+      "text": "Now, I want to tell you a really fascinating detail here."
+    },
+    {
+      "t": 617.91,
+      "text": "Javier Álvarez-Márquez's original lecture points out something quite remarkable:"
     },
     {
       "t": 621.46,
-      "text": "that exact dropout technique that the Oesch team used to find z=11.09 with Hubble back in 2016 — later on, this very self-study project — specifically the notebook we'll be talking about in the sections ahead — managed to rediscover it COMPLETELY INDEPENDENTLY, in the F115W band, with a refined redshift of 10.6. This is not some random coincidence, by the way — this is ONE SINGLE PIECE OF PHYSICS showing up twice, at two different times, with two different instruments: Hubble, in 2016, saw the dropout at F140W/K, giving z=11.09; then James Webb, with far better sensitivity and resolution, looked at that exact same galaxy, and saw that exact same dropout phenomenon, but this time in the F115W band, giving a refined z of 10.6. The same underlying physics — neutral hydrogen absorbing light below the Lyman threshold — just observed with a better instrument, yielding a more precise number."
+      "text": "that exact dropout technique that the Oesch team used to find z=11.09 with Hubble back in 2016 — later on,"
+    },
+    {
+      "t": 629.86,
+      "text": "this very self-study project — specifically the notebook we'll be talking about in the sections ahead — managed to rediscover it COMPLETELY INDEPENDENTLY,"
+    },
+    {
+      "t": 639.53,
+      "text": "in the F115W band, with a refined redshift of 10.6."
+    },
+    {
+      "t": 643.73,
+      "text": "This is not some random coincidence,"
+    },
+    {
+      "t": 646.25,
+      "text": "by the way — this is ONE SINGLE PIECE OF PHYSICS showing up twice, at two different times,"
+    },
+    {
+      "t": 653.82,
+      "text": "with two different instruments:"
+    },
+    {
+      "t": 655.5,
+      "text": "Hubble, in 2016, saw the dropout at F140W/K, giving z=11.09; then James Webb,"
+    },
+    {
+      "t": 660.96,
+      "text": "with far better sensitivity and resolution, looked at that exact same galaxy,"
+    },
+    {
+      "t": 666.01,
+      "text": "and saw that exact same dropout phenomenon, but this time in the F115W band,"
+    },
+    {
+      "t": 671.89,
+      "text": "giving a refined z of 10.6."
+    },
+    {
+      "t": 674.41,
+      "text": "The same underlying physics — neutral hydrogen absorbing light below the Lyman threshold — just observed with a better instrument,"
+    },
+    {
+      "t": 682.82,
+      "text": "yielding a more precise number."
     },
     {
       "t": 684.92,
-      "text": "To close out this section, let's do a quick exam-style check — answer it in your head before you hear the answer. The question: \"If a source is completely invisible in both the F090W and F115W filters, but starts showing up clearly from F150W onward, roughly where does that source's Lyman-break threshold sit?\" Think about it for a second... The answer: that threshold has to sit SOMEWHERE BETWEEN the F115W passband and the F150W passband — because the source is completely absent before F115W (meaning the threshold hasn't been reached yet), but has already appeared by F150W (meaning the threshold's already been crossed by then) — and that's exactly the real-world case of GNz11 we just worked through. Section 3  — JWST confirms it: a more precise redshift, and one unexplained signal If Hubble was the one who first discovered GNz11, then James Webb is the one who came along later, looked deeper, and sharpened that picture to a level of detail Hubble could never have reached."
+      "text": "To close out this section,"
+    },
+    {
+      "t": 686.88,
+      "text": "let's do a quick exam-style check — answer it in your head before you hear the answer."
+    },
+    {
+      "t": 693.55,
+      "text": "The question:"
+    },
+    {
+      "t": 694.34,
+      "text": "\"If a source is completely invisible in both the F090W and F115W filters,"
+    },
+    {
+      "t": 699.44,
+      "text": "but starts showing up clearly from F150W onward,"
+    },
+    {
+      "t": 702.58,
+      "text": "roughly where does that source's Lyman-break threshold sit?\" Think about it for a second..."
+    },
+    {
+      "t": 708.07,
+      "text": "The answer:"
+    },
+    {
+      "t": 708.86,
+      "text": "that threshold has to sit SOMEWHERE BETWEEN the F115W passband and the F150W passband — because the source is completely absent before F115W (meaning the threshold hasn't been reached yet),"
+    },
+    {
+      "t": 720.63,
+      "text": "but has already appeared by F150W (meaning the threshold's already been crossed by then) — and that's exactly the real-world case of GNz11 we just worked through."
+    },
+    {
+      "t": 731.23,
+      "text": "Section 3  — JWST confirms it:"
+    },
+    {
+      "t": 733.58,
+      "text": "a more precise redshift, and one unexplained signal If Hubble was the one who first discovered GNz11,"
+    },
+    {
+      "t": 740.25,
+      "text": "then James Webb is the one who came along later, looked deeper,"
+    },
+    {
+      "t": 744.96,
+      "text": "and sharpened that picture to a level of detail Hubble could never have reached."
     },
     {
       "t": 750.46,
-      "text": "In this section we'll go through four pieces of data that JWST brought us: a color image, a spectrum that confirms the redshift, a full photometric SED, and one mystery that's still unsolved. First, the color image — and I'll describe it carefully, because this is one of the most beautiful, most memorable images in both of these podcast parts. JWST — specifically its NIRCam camera — photographed GNz11 through three different color channels: the F115W image gets colored blue, the F200W image gets colored green, the F444W image gets colored red — and then all three color layers get stacked on top of each other into a single false-color picture. Picture the background of that image as ink-black, with a scattering of tiny white specks — those are other, very distant, very faint stars or galaxies."
+      "text": "In this section we'll go through four pieces of data that JWST brought us:"
+    },
+    {
+      "t": 755.8,
+      "text": "a color image, a spectrum that confirms the redshift, a full photometric SED,"
+    },
+    {
+      "t": 760.76,
+      "text": "and one mystery that's still unsolved."
+    },
+    {
+      "t": 763.05,
+      "text": "First, the color image — and I'll describe it carefully, because this is one of the most beautiful,"
+    },
+    {
+      "t": 769.92,
+      "text": "most memorable images in both of these podcast parts."
+    },
+    {
+      "t": 773.35,
+      "text": "JWST — specifically its NIRCam camera — photographed GNz11 through three different color channels:"
+    },
+    {
+      "t": 778.69,
+      "text": "the F115W image gets colored blue, the F200W image gets colored green,"
+    },
+    {
+      "t": 783.27,
+      "text": "the F444W image gets colored red — and then all three color layers get stacked on top of each other into a single false-color picture."
+    },
+    {
+      "t": 792.81,
+      "text": "Picture the background of that image as ink-black,"
+    },
+    {
+      "t": 795.86,
+      "text": "with a scattering of tiny white specks — those are other, very distant, very faint stars or galaxies."
     },
     {
       "t": 802.73,
-      "text": "And taking up nearly the center of the frame is one large, soft, spiral- shaped streak of light, white tinted with a pale yellow — that's a foreground spiral galaxy, meaning a galaxy sitting much CLOSER to Earth, which just happens to lie along the same line of sight as the telescope. And right next to that big, prominent \"neighbor,\" tiny — almost easy to miss if there weren't a thin white arrow pointing straight at it — is one tiny speck of light, a warm orange-yellow. That tiny speck is GNz11. Here's a detail worth pausing on: in the picture, that big foreground \"neighbor\" takes up far more area on the sky than GNz11 does — but in real physical distance, GNz11 is tens, even hundreds of times farther away. Big in the picture doesn't mean closer; small in the picture doesn't mean even slightly farther — here, there's a genuinely enormous distance gap hiding behind one tiny speck of light."
+      "text": "And taking up nearly the center of the frame is one large, soft, spiral- shaped streak of light,"
+    },
+    {
+      "t": 808.67,
+      "text": "white tinted with a pale yellow — that's a foreground spiral galaxy,"
+    },
+    {
+      "t": 812.63,
+      "text": "meaning a galaxy sitting much CLOSER to Earth,"
+    },
+    {
+      "t": 815.27,
+      "text": "which just happens to lie along the same line of sight as the telescope."
+    },
+    {
+      "t": 819.89,
+      "text": "And right next to that big,"
+    },
+    {
+      "t": 821.86,
+      "text": "prominent \"neighbor,\" tiny — almost easy to miss if there weren't a thin white arrow pointing straight at it — is one tiny speck of light,"
+    },
+    {
+      "t": 830.44,
+      "text": "a warm orange-yellow."
+    },
+    {
+      "t": 831.43,
+      "text": "That tiny speck is GNz11."
+    },
+    {
+      "t": 833.08,
+      "text": "Here's a detail worth pausing on:"
+    },
+    {
+      "t": 835.06,
+      "text": "in the picture,"
+    },
+    {
+      "t": 836.05,
+      "text": "that big foreground \"neighbor\" takes up far more area on the sky than GNz11 does — but in real physical distance,"
+    },
+    {
+      "t": 842.98,
+      "text": "GNz11 is tens, even hundreds of times farther away."
+    },
+    {
+      "t": 845.94,
+      "text": "Big in the picture doesn't mean closer; small in the picture doesn't mean even slightly farther — here,"
+    },
+    {
+      "t": 851.88,
+      "text": "there's a genuinely enormous distance gap hiding behind one tiny speck of light."
     },
     {
       "t": 856.17,
-      "text": "Analysis of this NIRCam imaging, spanning 1.15 to 4.44 microns, confirms Hubble's earlier discovery and adds a new set of numbers on top: the galaxy's effective radius — denoted reff — comes out to around 68 of some unit, a stellar mass of log(M/M☉) around 9, and a star-formation rate, SFR, of around 30 solar masses per year. Now, I have to stop right here, at exactly that \"68 of some unit,\" because this is one of the most important \"traps\" in all of Part 09 and Part 10 — the kind of common mistake I want you to learn to catch yourself, not just hear me point out. On the original slide, this number is printed as \"68 kpc\" — that is, 68 kiloparsecs. But stop and think about it: how BIG would a galaxy with a 68- kiloparsec effective radius actually be? For comparison, our own galaxy — the Milky Way — has a radius of only about 15 to 20 kiloparsecs."
+      "text": "Analysis of this NIRCam imaging, spanning 1.15 to 4.44 microns,"
+    },
+    {
+      "t": 859.73,
+      "text": "confirms Hubble's earlier discovery and adds a new set of numbers on top:"
+    },
+    {
+      "t": 864.36,
+      "text": "the galaxy's effective radius — denoted reff — comes out to around 68 of some unit,"
+    },
+    {
+      "t": 870.06,
+      "text": "a stellar mass of log(M/M☉) around 9, and a star-formation rate, SFR,"
+    },
+    {
+      "t": 874.34,
+      "text": "of around 30 solar masses per year."
+    },
+    {
+      "t": 876.83,
+      "text": "Now, I have to stop right here,"
+    },
+    {
+      "t": 879.33,
+      "text": "at exactly that \"68 of some unit,\" because this is one of the most important \"traps\" in all of Part 09 and Part 10 — the kind of common mistake I want you to learn to catch yourself,"
+    },
+    {
+      "t": 892.87,
+      "text": "not just hear me point out."
+    },
+    {
+      "t": 895.0,
+      "text": "On the original slide, this number is printed as \"68 kpc\" — that is, 68 kiloparsecs."
+    },
+    {
+      "t": 900.7,
+      "text": "But stop and think about it:"
+    },
+    {
+      "t": 902.84,
+      "text": "how BIG would a galaxy with a 68- kiloparsec effective radius actually be?"
+    },
+    {
+      "t": 907.47,
+      "text": "For comparison,"
+    },
+    {
+      "t": 908.19,
+      "text": "our own galaxy — the Milky Way — has a radius of only about 15 to 20 kiloparsecs."
     },
     {
       "t": 914.6,
-      "text": "So if GNz11 had a 68-kiloparsec radius, it would be MASSIVELY bigger than the Milky Way — and this is a galaxy that had only just formed, 500 million years after the Big Bang, in the very earliest stage of the universe! That makes absolutely no astrophysical sense. And what's more, on that very same slide, in that very same sentence, only two words BEFORE that number, the slide itself calls GNz11 a \"compact\" galaxy. A \"compact\" galaxy with a 68-kiloparsec radius — bigger than the Milky Way — is a logical contradiction within that very sentence, no cross-referencing required to see something's wrong. Most likely, this is simply a typo in the unit on the original slide: the physically sensible number should be 68 PARSECS — \"pc,\" not \"kpc\" — a thousand times smaller. And the correct way to handle this, following exactly the principle this whole self-study project always sticks to, is:"
+      "text": "So if GNz11 had a 68-kiloparsec radius,"
+    },
+    {
+      "t": 917.17,
+      "text": "it would be MASSIVELY bigger than the Milky Way — and this is a galaxy that had only just formed,"
+    },
+    {
+      "t": 924.51,
+      "text": "500 million years after the Big Bang, in the very earliest stage of the universe!"
+    },
+    {
+      "t": 930.02,
+      "text": "That makes absolutely no astrophysical sense."
+    },
+    {
+      "t": 932.22,
+      "text": "And what's more, on that very same slide, in that very same sentence,"
+    },
+    {
+      "t": 936.99,
+      "text": "only two words BEFORE that number, the slide itself calls GNz11 a \"compact\" galaxy."
+    },
+    {
+      "t": 942.13,
+      "text": "A \"compact\" galaxy with a 68-kiloparsec radius — bigger than the Milky Way — is a logical contradiction within that very sentence,"
+    },
+    {
+      "t": 950.21,
+      "text": "no cross-referencing required to see something's wrong."
+    },
+    {
+      "t": 952.78,
+      "text": "Most likely, this is simply a typo in the unit on the original slide:"
+    },
+    {
+      "t": 957.92,
+      "text": "the physically sensible number should be 68 PARSECS — \"pc,\" not \"kpc\" — a thousand times smaller."
+    },
+    {
+      "t": 964.16,
+      "text": "And the correct way to handle this, following exactly the principle this whole self-study project always sticks to,"
+    },
+    {
+      "t": 970.76,
+      "text": "is:"
     },
     {
       "t": 971.13,
-      "text": "FLAG the suspicious error, explain clearly why you think it's wrong, but do NOT silently correct the original source material — because you're not the author, and you don't have the standing to declare with 100% certainty that it's a typo without asking the lecturer directly. Next, the second piece of data: the NIRSpec spectrum. This is a spectrum captured with James Webb's spectrograph, showing the galaxy's narrow emission lines. And the result: NIRSpec CONFIRMS a redshift z of 10.6 — slightly LOWER than the 11.1 figure Hubble had estimated earlier from photometry and the grism spectrum. This is a good place to do a quick review question right now, because this is exactly the question a lot of first-time learners get tripped up on: \"So z=10.6 and z=11.1 — two different numbers — doesn't that mean they CONTRADICT each other? Doesn't that mean one of the two is wrong?\" The answer: NO contradiction. The reason comes down to the PRECISION of the two different measurement methods."
+      "text": "FLAG the suspicious error, explain clearly why you think it's wrong,"
+    },
+    {
+      "t": 975.04,
+      "text": "but do NOT silently correct the original source material — because you're not the author,"
+    },
+    {
+      "t": 980.37,
+      "text": "and you don't have the standing to declare with 100% certainty that it's a typo without asking the lecturer directly."
+    },
+    {
+      "t": 987.47,
+      "text": "Next, the second piece of data:"
+    },
+    {
+      "t": 989.6,
+      "text": "the NIRSpec spectrum."
+    },
+    {
+      "t": 990.67,
+      "text": "This is a spectrum captured with James Webb's spectrograph, showing the galaxy's narrow emission lines."
+    },
+    {
+      "t": 995.99,
+      "text": "And the result:"
+    },
+    {
+      "t": 997.06,
+      "text": "NIRSpec CONFIRMS a redshift z of 10.6 — slightly LOWER than the 11.1 figure Hubble had estimated earlier from photometry and the grism spectrum."
+    },
+    {
+      "t": 1005.58,
+      "text": "This is a good place to do a quick review question right now,"
+    },
+    {
+      "t": 1010.2,
+      "text": "because this is exactly the question a lot of first-time learners get tripped up on:"
+    },
+    {
+      "t": 1015.53,
+      "text": "\"So z=10.6 and z=11.1 — two different numbers — doesn't that mean they CONTRADICT each other?"
+    },
+    {
+      "t": 1021.21,
+      "text": "Doesn't that mean one of the two is wrong?\" The answer:"
+    },
+    {
+      "t": 1025.12,
+      "text": "NO contradiction."
+    },
+    {
+      "t": 1025.83,
+      "text": "The reason comes down to the PRECISION of the two different measurement methods."
     },
     {
       "t": 1030.45,
-      "text": "Photometry and the grism spectrum — Hubble's earlier method — are indirect redshift estimates, or use lower spectral resolution, so they carry larger uncertainty. Meanwhile NIRSpec's narrow-line spectroscopy — James Webb's newer method — measures the exact position of a specific emission line directly, so it's far more precise. When you have two measurements of the same quantity, with different precision, the LATER, MORE PRECISE value REPLACES the earlier one — it doesn't declare the earlier one \"completely wrong,\" it's just a better-refined version of the same measurement. And that's exactly why, for the rest of Part 09 and all of Part 10, we'll use the precise figure z=10.603 — this is the spectroscopic value, used throughout this project's GNz11 analysis notebook. The third piece of data: the full photometric SED, as published by Tacchella and collaborators in 2023."
+      "text": "Photometry and the grism spectrum — Hubble's earlier method — are indirect redshift estimates,"
+    },
+    {
+      "t": 1036.01,
+      "text": "or use lower spectral resolution, so they carry larger uncertainty."
+    },
+    {
+      "t": 1039.98,
+      "text": "Meanwhile NIRSpec's narrow-line spectroscopy — James Webb's newer method — measures the exact position of a specific emission line directly,"
+    },
+    {
+      "t": 1047.92,
+      "text": "so it's far more precise."
+    },
+    {
+      "t": 1049.9,
+      "text": "When you have two measurements of the same quantity, with different precision, the LATER,"
+    },
+    {
+      "t": 1055.46,
+      "text": "MORE PRECISE value REPLACES the earlier one — it doesn't declare the earlier one \"completely wrong,\" it's just a better-refined version of the same measurement."
+    },
+    {
+      "t": 1065.38,
+      "text": "And that's exactly why, for the rest of Part 09 and all of Part 10,"
+    },
+    {
+      "t": 1071.34,
+      "text": "we'll use the precise figure z=10.603 — this is the spectroscopic value,"
+    },
+    {
+      "t": 1076.1,
+      "text": "used throughout this project's GNz11 analysis notebook."
+    },
+    {
+      "t": 1078.88,
+      "text": "The third piece of data:"
+    },
+    {
+      "t": 1080.87,
+      "text": "the full photometric SED, as published by Tacchella and collaborators in 2023."
     },
     {
       "t": 1085.63,
-      "text": "This is a plot of flux density, in units of nano-Janskys, against observed wavelength, with a small postage-stamp cutout image placed right under each data point, for every filter from F090W to F444W. And here's the interesting part: in the first two filters — F090W and F115W — there are only UPPER-LIMIT ARROWS, meaning no specific value could be measured, only \"less than some threshold.\" Look at the corresponding cutout image, and you'll see it's completely EMPTY — nothing there at all. This is the visual embodiment of the dropout we just learned about in the previous section — no longer an abstract concept, but an empty little cutout image you can see with your own eyes. From F150W onward, the flux \"switches on\" abruptly and stays nearly flat all the way to F444W, with the best-fit SED model giving a total chi-squared of 3.2 — a fairly small number, meaning a good fit."
+      "text": "This is a plot of flux density, in units of nano-Janskys, against observed wavelength,"
+    },
+    {
+      "t": 1090.94,
+      "text": "with a small postage-stamp cutout image placed right under each data point,"
+    },
+    {
+      "t": 1095.5,
+      "text": "for every filter from F090W to F444W."
+    },
+    {
+      "t": 1098.15,
+      "text": "And here's the interesting part:"
+    },
+    {
+      "t": 1100.05,
+      "text": "in the first two filters — F090W and F115W — there are only UPPER-LIMIT ARROWS,"
+    },
+    {
+      "t": 1105.74,
+      "text": "meaning no specific value could be measured, only \"less than some threshold.\" Look at the corresponding cutout image,"
+    },
+    {
+      "t": 1112.57,
+      "text": "and you'll see it's completely EMPTY — nothing there at all."
+    },
+    {
+      "t": 1116.74,
+      "text": "This is the visual embodiment of the dropout we just learned about in the previous section — no longer an abstract concept,"
+    },
+    {
+      "t": 1125.09,
+      "text": "but an empty little cutout image you can see with your own eyes."
+    },
+    {
+      "t": 1130.02,
+      "text": "From F150W onward, the flux \"switches on\" abruptly and stays nearly flat all the way to F444W,"
+    },
+    {
+      "t": 1136.47,
+      "text": "with the best-fit SED model giving a total chi-squared of 3.2 — a fairly small number,"
+    },
+    {
+      "t": 1142.55,
+      "text": "meaning a good fit."
     },
     {
       "t": 1144.06,
-      "text": "And the last piece of data in this section — something I really enjoy telling, because it's a lesson in scientific honesty. On that same SED plot, there's a green box with a question mark around it, surrounding a cluster of sharp, very bright peaks, sitting around 5.5 to 6.5 microns — these peaks shoot up well above the smooth continuum underneath, even past the top edge of the plot at the 1000-nano-Jansky mark. And here's the most notable part: the lecturer himself, in the original lecture, explicitly flags this as AN OPEN QUESTION — meaning, as of when this lecture was prepared, NO ONE can explain what that \"red excess\" actually is. I want to stress this to you: even a famous object, studied carefully enough to show up in multiple scientific papers, like GNz11, STILL has features that aren't fully understood."
+      "text": "And the last piece of data in this section — something I really enjoy telling,"
+    },
+    {
+      "t": 1149.35,
+      "text": "because it's a lesson in scientific honesty."
+    },
+    {
+      "t": 1151.81,
+      "text": "On that same SED plot, there's a green box with a question mark around it,"
+    },
+    {
+      "t": 1157.09,
+      "text": "surrounding a cluster of sharp, very bright peaks,"
+    },
+    {
+      "t": 1159.91,
+      "text": "sitting around 5.5 to 6.5 microns — these peaks shoot up well above the smooth continuum underneath,"
+    },
+    {
+      "t": 1165.9,
+      "text": "even past the top edge of the plot at the 1000-nano-Jansky mark."
+    },
+    {
+      "t": 1170.12,
+      "text": "And here's the most notable part:"
+    },
+    {
+      "t": 1172.24,
+      "text": "the lecturer himself, in the original lecture, explicitly flags this as AN OPEN QUESTION — meaning,"
+    },
+    {
+      "t": 1177.87,
+      "text": "as of when this lecture was prepared, NO ONE can explain what that \"red excess\" actually is."
+    },
+    {
+      "t": 1183.86,
+      "text": "I want to stress this to you:"
+    },
+    {
+      "t": 1186.32,
+      "text": "even a famous object, studied carefully enough to show up in multiple scientific papers, like GNz11,"
+    },
+    {
+      "t": 1191.96,
+      "text": "STILL has features that aren't fully understood."
     },
     {
       "t": 1194.42,
-      "text": "And the right way to handle that — the way both the original slide and this self-study project try to follow — is to mark it with a clear, open question mark, instead of quietly \"smoothing it over\" into a pretty-looking fit curve that makes readers think everything's already been explained. To close this section with a quick mental calculation, let's revisit the point from Section 1 from a slightly more concrete angle: if the universe is 13.8 billion years old, and this is \"500 million years after the Big Bang\" — let's redo it: 500 divided by 13,800, times 100, comes out to about 3.6%. Every time you hear z=10.603 from now on, remember: that's 3.6% of the universe's current age — a concrete number to anchor that feeling of \"extremely distant, extremely early\" in your memory. Section 4  — DS9:"
+      "text": "And the right way to handle that — the way both the original slide and this self-study project try to follow — is to mark it with a clear,"
+    },
+    {
+      "t": 1205.14,
+      "text": "open question mark,"
+    },
+    {
+      "t": 1206.25,
+      "text": "instead of quietly \"smoothing it over\" into a pretty-looking fit curve that makes readers think everything's already been explained."
+    },
+    {
+      "t": 1213.27,
+      "text": "To close this section with a quick mental calculation,"
+    },
+    {
+      "t": 1216.59,
+      "text": "let's revisit the point from Section 1 from a slightly more concrete angle:"
+    },
+    {
+      "t": 1221.4,
+      "text": "if the universe is 13.8 billion years old,"
+    },
+    {
+      "t": 1224.35,
+      "text": "and this is \"500 million years after the Big Bang\" — let's redo it:"
+    },
+    {
+      "t": 1229.53,
+      "text": "500 divided by 13,800, times 100, comes out to about 3.6%."
+    },
+    {
+      "t": 1233.59,
+      "text": "Every time you hear z=10.603 from now on, remember:"
+    },
+    {
+      "t": 1236.92,
+      "text": "that's 3.6% of the universe's current age — a concrete number to anchor that feeling of \"extremely distant,"
+    },
+    {
+      "t": 1243.57,
+      "text": "extremely early\" in your memory."
+    },
+    {
+      "t": 1245.42,
+      "text": "Section 4  — DS9:"
     },
     {
       "t": 1246.89,
-      "text": "look with your own eyes BEFORE you write any code After three sections packed with astrophysics and numbers, let's shift to a more hands-on section, shorter this time, but carrying a lesson about WORKFLOW that anyone doing astronomical photometry needs to take to heart. The tool introduced here is called SAOImageDS9 — DS9 for short. It's the standard FITS image viewer in astronomy — FITS being the most common image file format for observational data. Picture what DS9's workspace looks like: in the middle is a large window displaying the galaxy image, dark background, with a few bright green-outlined circles drawn on top — each green circle marks a light source that either the software or the user has identified."
+      "text": "look with your own eyes BEFORE you write any code After three sections packed with astrophysics and numbers,"
+    },
+    {
+      "t": 1253.23,
+      "text": "let's shift to a more hands-on section, shorter this time,"
+    },
+    {
+      "t": 1256.76,
+      "text": "but carrying a lesson about WORKFLOW that anyone doing astronomical photometry needs to take to heart."
+    },
+    {
+      "t": 1262.39,
+      "text": "The tool introduced here is called SAOImageDS9 — DS9 for short."
+    },
+    {
+      "t": 1266.27,
+      "text": "It's the standard FITS image viewer in astronomy — FITS being the most common image file format for observational data."
+    },
+    {
+      "t": 1273.31,
+      "text": "Picture what DS9's workspace looks like:"
+    },
+    {
+      "t": 1275.42,
+      "text": "in the middle is a large window displaying the galaxy image, dark background,"
+    },
+    {
+      "t": 1280.0,
+      "text": "with a few bright green-outlined circles drawn on top — each green circle marks a light source that either the software or the user has identified."
     },
     {
       "t": 1289.16,
-      "text": "In one corner of the screen, usually the top, there's a small separate square panel showing a shrunken map of the whole field, with a little rectangular frame indicating exactly which region of the big picture you're currently zoomed into — like a mini \"radar\" map that always sits in the corner of a video-game screen, telling you where you are within the larger map. And along the menu bars up top, there's a row of controls: a switch for the brightness-scaling mode — linear, log, sqrt, asinh, zscale — each one makes the image look \"brighter or darker\" in a different way, some emphasize very bright regions, some pull faint details out of the dark areas instead; a switch for the display color palette; a toggle for the astronomical WCS coordinate grid; and a way to draw new selection \"regions\" to mark any source you're interested in. The core principle this section wants to get across, in proper academic terms:"
+      "text": "In one corner of the screen, usually the top,"
+    },
+    {
+      "t": 1292.11,
+      "text": "there's a small separate square panel showing a shrunken map of the whole field,"
+    },
+    {
+      "t": 1296.69,
+      "text": "with a little rectangular frame indicating exactly which region of the big picture you're currently zoomed into — like a mini \"radar\" map that always sits in the corner of a video-game screen,"
+    },
+    {
+      "t": 1307.5,
+      "text": "telling you where you are within the larger map."
+    },
+    {
+      "t": 1310.45,
+      "text": "And along the menu bars up top, there's a row of controls:"
+    },
+    {
+      "t": 1314.38,
+      "text": "a switch for the brightness-scaling mode — linear, log, sqrt, asinh,"
+    },
+    {
+      "t": 1317.99,
+      "text": "zscale — each one makes the image look \"brighter or darker\" in a different way,"
+    },
+    {
+      "t": 1322.9,
+      "text": "some emphasize very bright regions,"
+    },
+    {
+      "t": 1324.54,
+      "text": "some pull faint details out of the dark areas instead; a switch for the display color palette; a toggle for the astronomical WCS coordinate grid; and a way to draw new selection \"regions\" to mark any source you're interested in."
+    },
+    {
+      "t": 1337.64,
+      "text": "The core principle this section wants to get across, in proper academic terms:"
     },
     {
       "t": 1341.9,
-      "text": "DS9 is the VISUAL INSPECTION step, and it must ALWAYS be done BEFORE running any automated photometry code. Why does this step matter so much? Because automated code — no matter how correctly the formula is written — can still \"measure the wrong thing\" without throwing any error at all. For example: if the center coordinate of the source is off by even a little, the code will still happily spit out a flux number, but that number might be the flux of an empty patch of sky, or of some other object entirely, not your target galaxy. If you never open the image and look at it with your own eyes first, you'll never know that happened. The human eye, crude as it may be compared to an algorithm, is remarkably good at catching things that a rigid mathematical formula was never programmed to notice. Now, I want to tell you something honest here, in keeping with the transparency this project always tries to maintain:"
+      "text": "DS9 is the VISUAL INSPECTION step, and it must ALWAYS be done BEFORE running any automated photometry code."
+    },
+    {
+      "t": 1347.52,
+      "text": "Why does this step matter so much?"
+    },
+    {
+      "t": 1349.7,
+      "text": "Because automated code — no matter how correctly the formula is written — can still \"measure the wrong thing\" without throwing any error at all."
+    },
+    {
+      "t": 1357.51,
+      "text": "For example:"
+    },
+    {
+      "t": 1358.13,
+      "text": "if the center coordinate of the source is off by even a little,"
+    },
+    {
+      "t": 1362.19,
+      "text": "the code will still happily spit out a flux number,"
+    },
+    {
+      "t": 1365.31,
+      "text": "but that number might be the flux of an empty patch of sky,"
+    },
+    {
+      "t": 1369.37,
+      "text": "or of some other object entirely, not your target galaxy."
+    },
+    {
+      "t": 1372.49,
+      "text": "If you never open the image and look at it with your own eyes first,"
+    },
+    {
+      "t": 1377.17,
+      "text": "you'll never know that happened."
+    },
+    {
+      "t": 1378.73,
+      "text": "The human eye, crude as it may be compared to an algorithm,"
+    },
+    {
+      "t": 1382.48,
+      "text": "is remarkably good at catching things that a rigid mathematical formula was never programmed to notice."
+    },
+    {
+      "t": 1387.47,
+      "text": "Now, I want to tell you something honest here,"
+    },
+    {
+      "t": 1390.28,
+      "text": "in keeping with the transparency this project always tries to maintain:"
     },
     {
       "t": 1393.71,
-      "text": "the actual GNz11 analysis notebook we'll keep referencing throughout both of these podcast parts — the notebook called GNz11Photomallbands.ipynb — did NOT use DS9. Instead, the notebook uses matplotlib to redraw the cutout images, overlay the aperture and annulus circles on top, and save them as static figures. Why does it differ from the standard workflow we just learned? Because this is meant to be a non-interactive report — the goal is to produce a document that can be re-run from start to finish and produce the exact same images and numbers every single time, rather than a live, interactive session poking at each image by hand."
+      "text": "the actual GNz11 analysis notebook we'll keep referencing throughout both of these podcast parts — the notebook called GNz11Photomallbands.ipynb — did NOT use DS9."
+    },
+    {
+      "t": 1402.16,
+      "text": "Instead, the notebook uses matplotlib to redraw the cutout images, overlay the aperture and annulus circles on top,"
+    },
+    {
+      "t": 1408.49,
+      "text": "and save them as static figures."
+    },
+    {
+      "t": 1410.6,
+      "text": "Why does it differ from the standard workflow we just learned?"
+    },
+    {
+      "t": 1414.47,
+      "text": "Because this is meant to be a non-interactive report — the goal is to produce a document that can be re-run from start to finish and produce the exact same images and numbers every single time,"
+    },
+    {
+      "t": 1427.14,
+      "text": "rather than a live, interactive session poking at each image by hand."
     },
     {
       "t": 1431.36,
-      "text": "But — and this is the key point I want you to walk away with — in a REAL workflow, when you receive a new batch of FITS data, the very first step should always be to open it in DS9, look at it with your own eyes, check whether the source is sitting exactly where it should be, check whether there's any strange object nearby, check whether any pixels look abnormal — and only THEN write the automated measurement code. Using matplotlib instead of DS9 here is purely a technical choice for REPORTING purposes, not a replacement for that initial visual-inspection step. Section 5  — The aperture photometry formula: aperture, annulus, Apercorr We've now reached the single most important section in all of Part 09 — the section containing the central formula that every number in Part 10 will depend on. I'm going to go slowly, repeat this several times in several different ways, because this is exactly the kind of content that, if you only half-listen to it once, you'll forget immediately."
+      "text": "But — and this is the key point I want you to walk away with — in a REAL workflow,"
+    },
+    {
+      "t": 1437.91,
+      "text": "when you receive a new batch of FITS data,"
+    },
+    {
+      "t": 1440.86,
+      "text": "the very first step should always be to open it in DS9,"
+    },
+    {
+      "t": 1444.79,
+      "text": "look at it with your own eyes, check whether the source is sitting exactly where it should be,"
+    },
+    {
+      "t": 1450.69,
+      "text": "check whether there's any strange object nearby,"
+    },
+    {
+      "t": 1452.98,
+      "text": "check whether any pixels look abnormal — and only THEN write the automated measurement code."
+    },
+    {
+      "t": 1457.89,
+      "text": "Using matplotlib instead of DS9 here is purely a technical choice for REPORTING purposes,"
+    },
+    {
+      "t": 1462.48,
+      "text": "not a replacement for that initial visual-inspection step."
+    },
+    {
+      "t": 1465.1,
+      "text": "Section 5  — The aperture photometry formula:"
+    },
+    {
+      "t": 1467.39,
+      "text": "aperture, annulus,"
+    },
+    {
+      "t": 1468.05,
+      "text": "Apercorr We've now reached the single most important section in all of Part 09 — the section containing the central formula that every number in Part 10 will depend on."
+    },
+    {
+      "t": 1477.87,
+      "text": "I'm going to go slowly, repeat this several times in several different ways,"
+    },
+    {
+      "t": 1482.13,
+      "text": "because this is exactly the kind of content that, if you only half-listen to it once,"
+    },
+    {
+      "t": 1487.37,
+      "text": "you'll forget immediately."
     },
     {
       "t": 1488.35,
-      "text": "First, some context: the two hands-on notebooks referenced in the original lecture are called PhotomOneband.ipynb and Photomallbands.ipynb. And here's a fun detail I want you to know: the notebook this self-study project wrote to reproduce that workflow — called GNz11Photomallbands.ipynb — was named ALMOST IDENTICALLY to the original lecture's Photomallbands.ipynb. That's not a random coincidence — it's a deliberate naming choice, so that anyone comparing the two notebooks side by side immediately recognizes they're doing the same thing, following the same method. Now, the central formula — listen closely: Flux equals the Sum, over every pixel i, of (the flux at pixel i, minus MedianBack). In other words, for every pixel sitting INSIDE the aperture circle — the measurement circle centered on the light source — you take that pixel's flux value, SUBTRACT an estimated sky-background value (called MedianBack), and ONLY THEN add up all of those background-subtracted values together."
+      "text": "First, some context:"
+    },
+    {
+      "t": 1489.54,
+      "text": "the two hands-on notebooks referenced in the original lecture are called PhotomOneband.ipynb and Photomallbands.ipynb."
+    },
+    {
+      "t": 1495.05,
+      "text": "And here's a fun detail I want you to know:"
+    },
+    {
+      "t": 1498.99,
+      "text": "the notebook this self-study project wrote to reproduce that workflow — called GNz11Photomallbands.ipynb — was named ALMOST IDENTICALLY to the original lecture's Photomallbands.ipynb."
+    },
+    {
+      "t": 1508.04,
+      "text": "That's not a random coincidence — it's a deliberate naming choice,"
+    },
+    {
+      "t": 1512.37,
+      "text": "so that anyone comparing the two notebooks side by side immediately recognizes they're doing the same thing,"
+    },
+    {
+      "t": 1519.07,
+      "text": "following the same method."
+    },
+    {
+      "t": 1520.64,
+      "text": "Now, the central formula — listen closely:"
+    },
+    {
+      "t": 1523.4,
+      "text": "Flux equals the Sum, over every pixel i, of (the flux at pixel i, minus MedianBack)."
+    },
+    {
+      "t": 1529.7,
+      "text": "In other words,"
+    },
+    {
+      "t": 1530.88,
+      "text": "for every pixel sitting INSIDE the aperture circle — the measurement circle centered on the light source — you take that pixel's flux value,"
+    },
+    {
+      "t": 1540.33,
+      "text": "SUBTRACT an estimated sky-background value (called MedianBack), and ONLY THEN add up all of those background-subtracted values together."
     },
     {
       "t": 1547.42,
-      "text": "Pay attention to the order: SUBTRACT THE BACKGROUND FIRST, SUM AFTERWARD — not sum first and subtract the background afterward, and even though mathematically both orders give you the same final result, getting the order right in your head helps you picture the correct physical meaning: every individual pixel is \"contaminated\" by some amount of sky- background light, and you have to \"rinse\" that background out of EACH pixel before adding it into the source's total flux. In the lecture's own illustration, this formula isn't just sitting on paper — it's drawn directly onto a real image. There's one small cutout image of GNz11, and right in the middle of it, exactly on the source, there's a thin, white, DASHED circle, drawn right around the center. In another image, there's a wider field containing as many as three different sources at once — and each one is surrounded by TWO nested circles:"
+      "text": "Pay attention to the order:"
+    },
+    {
+      "t": 1549.06,
+      "text": "SUBTRACT THE BACKGROUND FIRST, SUM AFTERWARD — not sum first and subtract the background afterward,"
+    },
+    {
+      "t": 1553.98,
+      "text": "and even though mathematically both orders give you the same final result,"
+    },
+    {
+      "t": 1557.92,
+      "text": "getting the order right in your head helps you picture the correct physical meaning:"
+    },
+    {
+      "t": 1562.52,
+      "text": "every individual pixel is \"contaminated\" by some amount of sky- background light,"
+    },
+    {
+      "t": 1566.46,
+      "text": "and you have to \"rinse\" that background out of EACH pixel before adding it into the source's total flux."
+    },
+    {
+      "t": 1572.7,
+      "text": "In the lecture's own illustration,"
+    },
+    {
+      "t": 1574.34,
+      "text": "this formula isn't just sitting on paper — it's drawn directly onto a real image."
+    },
+    {
+      "t": 1579.26,
+      "text": "There's one small cutout image of GNz11, and right in the middle of it, exactly on the source,"
+    },
+    {
+      "t": 1585.18,
+      "text": "there's a thin, white, DASHED circle, drawn right around the center."
+    },
+    {
+      "t": 1588.79,
+      "text": "In another image,"
+    },
+    {
+      "t": 1589.77,
+      "text": "there's a wider field containing as many as three different sources at once — and each one is surrounded by TWO nested circles:"
     },
     {
       "t": 1597.32,
-      "text": "a smaller white circle on the inside, hugging the source tightly — that's the aperture circle; and a larger RED circle outside it, set a bit farther out — that's the annulus, used to measure the sky background. White on the inside measures the source, red on the outside measures the background — two colors, two circles, nested inside each other like two rings of different sizes sharing the same center. So what's the radius of that white circle — the aperture? And where exactly does the red one — the annulus — sit? Let me read you the exact numbers used consistently throughout both the original lecture and this project's notebook: the aperture radius, r, equals 0.35 arcseconds — fixed, used for EVERY band. The red annulus has an inner radius, rin, of 0.40 arcseconds, and an outer radius, rout, of 0.80 arcseconds."
+      "text": "a smaller white circle on the inside,"
+    },
+    {
+      "t": 1599.85,
+      "text": "hugging the source tightly — that's the aperture circle; and a larger RED circle outside it,"
+    },
+    {
+      "t": 1605.63,
+      "text": "set a bit farther out — that's the annulus, used to measure the sky background."
+    },
+    {
+      "t": 1611.04,
+      "text": "White on the inside measures the source, red on the outside measures the background — two colors,"
+    },
+    {
+      "t": 1617.18,
+      "text": "two circles, nested inside each other like two rings of different sizes sharing the same center."
+    },
+    {
+      "t": 1622.96,
+      "text": "So what's the radius of that white circle — the aperture?"
+    },
+    {
+      "t": 1626.93,
+      "text": "And where exactly does the red one — the annulus — sit?"
+    },
+    {
+      "t": 1631.26,
+      "text": "Let me read you the exact numbers used consistently throughout both the original lecture and this project's notebook:"
+    },
+    {
+      "t": 1637.76,
+      "text": "the aperture radius, r, equals 0.35 arcseconds — fixed, used for EVERY band."
+    },
+    {
+      "t": 1642.45,
+      "text": "The red annulus has an inner radius, rin, of 0.40 arcseconds, and an outer radius, rout,"
+    },
+    {
+      "t": 1648.23,
+      "text": "of 0.80 arcseconds."
     },
     {
       "t": 1649.31,
-      "text": "So the annulus is a ring shape, sitting between 0.40 and 0.80 arcseconds from the source's center, surrounding the aperture circle on the outside, with a small buffer gap in between — from 0.35 to 0.40 — that belongs to neither region. I want to stop and tell a little story here, because it's a valuable lesson about how to do this kind of work. When this project's notebook was FIRST written, before all the original materials were in hand, the rin and rout values were GUESSED — guessed as 1.0 and 1.5 arcseconds, numbers that sounded \"reasonable\" but weren't grounded in any real source material at all. Only after getting hold of the course's original code — called code2.txt — were the correct values confirmed: 0.40 and 0.80 arcseconds, much smaller than that initial guess. The lesson here is very clear, and I want you to carry it into every piece of research work you ever do yourself: do NOT guess when there's a way to get the exact number from a real source."
+      "text": "So the annulus is a ring shape, sitting between 0.40 and 0.80 arcseconds from the source's center,"
+    },
+    {
+      "t": 1655.25,
+      "text": "surrounding the aperture circle on the outside,"
+    },
+    {
+      "t": 1657.69,
+      "text": "with a small buffer gap in between — from 0.35 to 0.40 — that belongs to neither region."
+    },
+    {
+      "t": 1663.98,
+      "text": "I want to stop and tell a little story here,"
+    },
+    {
+      "t": 1667.47,
+      "text": "because it's a valuable lesson about how to do this kind of work."
+    },
+    {
+      "t": 1672.01,
+      "text": "When this project's notebook was FIRST written, before all the original materials were in hand,"
+    },
+    {
+      "t": 1677.24,
+      "text": "the rin and rout values were GUESSED — guessed as 1.0 and 1.5 arcseconds,"
+    },
+    {
+      "t": 1682.13,
+      "text": "numbers that sounded \"reasonable\" but weren't grounded in any real source material at all."
+    },
+    {
+      "t": 1687.02,
+      "text": "Only after getting hold of the course's original code — called code2.txt — were the correct values confirmed:"
+    },
+    {
+      "t": 1693.31,
+      "text": "0.40 and 0.80 arcseconds, much smaller than that initial guess."
+    },
+    {
+      "t": 1696.8,
+      "text": "The lesson here is very clear,"
+    },
+    {
+      "t": 1698.89,
+      "text": "and I want you to carry it into every piece of research work you ever do yourself:"
+    },
+    {
+      "t": 1704.83,
+      "text": "do NOT guess when there's a way to get the exact number from a real source."
     },
     {
       "t": 1710.42,
-      "text": "A number that \"sounds reasonable\" doesn't mean it's a CORRECT number. Now, let's work through a concrete hand-calculation example, in the same spirit as Exercise 5 in Part 10's exercise bank. Suppose, just to simplify the arithmetic, that a source has a measured flux — AFTER background subtraction — of 100 nano-Janskys in EVERY band — a nice round number, purely to illustrate the calculation, not GNz11's real figures. Now, we need to apply the aperture correction factor — called Apercorr — for each band, and I'll explain shortly exactly why this factor is needed. For the F150W band, Apercorr equals 1.11. The corrected flux is 100 times 1.11, equals 111 nano-Janskys. For the F444W band, Apercorr equals 1.17. The corrected flux is 100 times 1.17, equals 117 nano-Janskys. See that: the same raw flux of 100 to start, but after correction, F444W gives a LARGER number than F150W — 117 versus 111. So here's the most important question of this whole section:"
+      "text": "A number that \"sounds reasonable\" doesn't mean it's a CORRECT number."
+    },
+    {
+      "t": 1715.42,
+      "text": "Now, let's work through a concrete hand-calculation example,"
+    },
+    {
+      "t": 1719.06,
+      "text": "in the same spirit as Exercise 5 in Part 10's exercise bank."
+    },
+    {
+      "t": 1724.52,
+      "text": "Suppose, just to simplify the arithmetic,"
+    },
+    {
+      "t": 1727.26,
+      "text": "that a source has a measured flux — AFTER background subtraction — of 100 nano-Janskys in EVERY band — a nice round number,"
+    },
+    {
+      "t": 1737.72,
+      "text": "purely to illustrate the calculation, not GNz11's real figures."
+    },
+    {
+      "t": 1741.82,
+      "text": "Now, we need to apply the aperture correction factor — called Apercorr — for each band,"
+    },
+    {
+      "t": 1749.1,
+      "text": "and I'll explain shortly exactly why this factor is needed."
+    },
+    {
+      "t": 1753.65,
+      "text": "For the F150W band, Apercorr equals 1.11."
+    },
+    {
+      "t": 1756.84,
+      "text": "The corrected flux is 100 times 1.11, equals 111 nano-Janskys."
+    },
+    {
+      "t": 1761.39,
+      "text": "For the F444W band, Apercorr equals 1.17."
+    },
+    {
+      "t": 1764.58,
+      "text": "The corrected flux is 100 times 1.17, equals 117 nano-Janskys."
+    },
+    {
+      "t": 1769.13,
+      "text": "See that:"
+    },
+    {
+      "t": 1770.04,
+      "text": "the same raw flux of 100 to start, but after correction,"
+    },
+    {
+      "t": 1775.04,
+      "text": "F444W gives a LARGER number than F150W — 117 versus 111."
+    },
+    {
+      "t": 1780.05,
+      "text": "So here's the most important question of this whole section:"
     },
     {
       "t": 1784.6,
-      "text": "WHY does each band need its own correction factor, and why does F444W need a LARGER factor than F150W, when BOTH bands use the EXACT SAME physical aperture radius of 0.35 arcseconds? Try answering it yourself before you hear my explanation. The answer lies in a concept we already learned all the way back in Part 02 and Part 07: diffraction is proportional to wavelength, divided by the telescope's aperture diameter — the formula Δθ approximately equals 1.22 times λ over D. The longer the wavelength, the larger the diffraction angle, which means the smear of a point source on the image — called the PSF, the point spread function — gets WIDER. And to help you picture what a \"wide\" or \"narrow\" PSF actually looks like, the original lecture has a very visual figure: simulated PSFs for fourteen different filters, lined up side by side like a strip of film."
+      "text": "WHY does each band need its own correction factor,"
+    },
+    {
+      "t": 1788.01,
+      "text": "and why does F444W need a LARGER factor than F150W,"
+    },
+    {
+      "t": 1791.79,
+      "text": "when BOTH bands use the EXACT SAME physical aperture radius of 0.35 arcseconds?"
+    },
+    {
+      "t": 1796.72,
+      "text": "Try answering it yourself before you hear my explanation."
+    },
+    {
+      "t": 1800.12,
+      "text": "The answer lies in a concept we already learned all the way back in Part 02 and Part 07:"
+    },
+    {
+      "t": 1807.32,
+      "text": "diffraction is proportional to wavelength,"
+    },
+    {
+      "t": 1809.21,
+      "text": "divided by the telescope's aperture diameter — the formula Δθ approximately equals 1.22 times λ over D."
+    },
+    {
+      "t": 1815.65,
+      "text": "The longer the wavelength, the larger the diffraction angle,"
+    },
+    {
+      "t": 1819.05,
+      "text": "which means the smear of a point source on the image — called the PSF,"
+    },
+    {
+      "t": 1824.73,
+      "text": "the point spread function — gets WIDER."
+    },
+    {
+      "t": 1827.38,
+      "text": "And to help you picture what a \"wide\" or \"narrow\" PSF actually looks like,"
+    },
+    {
+      "t": 1832.68,
+      "text": "the original lecture has a very visual figure:"
+    },
+    {
+      "t": 1835.71,
+      "text": "simulated PSFs for fourteen different filters, lined up side by side like a strip of film."
     },
     {
       "t": 1841.77,
-      "text": "Each PSF isn't a smooth round dot — it's a star shape with SIX sharp points radiating out from the center — a consequence of James Webb's primary mirror being assembled from many small hexagonal mirror segments, like a giant honeycomb, and that very hexagonal shape is what produces exactly six diffraction spikes radiating out whenever a point source passes through. Looking along that strip of images, from short-wavelength filters to long-wavelength ones, that \"six-pointed star\" visibly SWELLS — the points get longer, and the bright halo at the center gets bigger too. If you put the F150W and F444W PSF images side by side to compare: the one on the left (F150W) shows a fairly compact six-pointed star, short points, a tight bright halo; the one on the right (F444W) shows a noticeably bigger six-pointed star, longer points, with the bright halo spreading out over a much wider area — about three times wider, as the numbers coming up will show."
+      "text": "Each PSF isn't a smooth round dot — it's a star shape with SIX sharp points radiating out from the center — a consequence of James Webb's primary mirror being assembled from many small hexagonal mirror segments,"
+    },
+    {
+      "t": 1855.83,
+      "text": "like a giant honeycomb,"
+    },
+    {
+      "t": 1857.35,
+      "text": "and that very hexagonal shape is what produces exactly six diffraction spikes radiating out whenever a point source passes through."
+    },
+    {
+      "t": 1864.94,
+      "text": "Looking along that strip of images, from short-wavelength filters to long-wavelength ones,"
+    },
+    {
+      "t": 1869.5,
+      "text": "that \"six-pointed star\" visibly SWELLS — the points get longer,"
+    },
+    {
+      "t": 1873.3,
+      "text": "and the bright halo at the center gets bigger too."
+    },
+    {
+      "t": 1877.1,
+      "text": "If you put the F150W and F444W PSF images side by side to compare:"
+    },
+    {
+      "t": 1882.42,
+      "text": "the one on the left (F150W) shows a fairly compact six-pointed star, short points,"
+    },
+    {
+      "t": 1887.74,
+      "text": "a tight bright halo; the one on the right (F444W) shows a noticeably bigger six-pointed star, longer points,"
+    },
+    {
+      "t": 1894.58,
+      "text": "with the bright halo spreading out over a much wider area — about three times wider,"
+    },
+    {
+      "t": 1900.65,
+      "text": "as the numbers coming up will show."
     },
     {
       "t": 1903.31,
-      "text": "And F444W's wavelength is about three times longer than F150W's, so its PSF is also about three times wider, matching the formula perfectly, since Δθ scales with λ. When the PSF is wider, a fixed-radius 0.35-arcsecond aperture circle only captures a SMALLER FRACTION of the source's total light — because the \"tail\" of the PSF spreads farther outside that circle. That's exactly why, to estimate the source's true \"total\" flux — compensating for the light that \"leaks\" outside the aperture — a band with a wider PSF needs a LARGER multiplying factor. To make this even more concrete, let's bring in the concept of \"encircled energy.\" This is a curve that tells you: for a given aperture radius, what percentage of the source's total energy you've captured. For F150W, to capture 50% of the energy, you need a radius of 0.032 arcseconds; to capture 80%, you need 0.121 arcseconds."
+      "text": "And F444W's wavelength is about three times longer than F150W's,"
+    },
+    {
+      "t": 1907.49,
+      "text": "so its PSF is also about three times wider, matching the formula perfectly, since Δθ scales with λ."
+    },
+    {
+      "t": 1915.02,
+      "text": "When the PSF is wider,"
+    },
+    {
+      "t": 1917.11,
+      "text": "a fixed-radius 0.35-arcsecond aperture circle only captures a SMALLER FRACTION of the source's total light — because the \"tail\" of the PSF spreads farther outside that circle."
+    },
+    {
+      "t": 1928.4,
+      "text": "That's exactly why,"
+    },
+    {
+      "t": 1929.65,
+      "text": "to estimate the source's true \"total\" flux — compensating for the light that \"leaks\" outside the aperture — a band with a wider PSF needs a LARGER multiplying factor."
+    },
+    {
+      "t": 1941.78,
+      "text": "To make this even more concrete,"
+    },
+    {
+      "t": 1944.28,
+      "text": "let's bring in the concept of \"encircled energy.\" This is a curve that tells you:"
+    },
+    {
+      "t": 1950.56,
+      "text": "for a given aperture radius, what percentage of the source's total energy you've captured."
+    },
+    {
+      "t": 1956.41,
+      "text": "For F150W, to capture 50% of the energy, you need a radius of 0.032 arcseconds; to capture 80%,"
+    },
+    {
+      "t": 1963.93,
+      "text": "you need 0.121 arcseconds."
     },
     {
       "t": 1965.61,
-      "text": "For F444W, to capture 50% of the energy, you need as much as 0.090 arcseconds; and to capture 80%, you need 0.276 arcseconds. Notice: every single F444W number is about three times larger than the corresponding F150W number — 0.090 versus 0.032, 0.276 versus 0.121 — matching exactly the three-times-longer wavelength ratio I just mentioned. And with the fixed 0.35-arcsecond aperture radius used throughout the lecture: at F444W, 0.35 is just a little LARGER than 0.276 — meaning that aperture captures just a bit more than 80% of F444W's energy. At F150W, 0.35 is considerably larger than 0.121 — meaning that same circle captures considerably MORE than 80% of F150W's energy. That's the precise, numerical reason why the exact same physical circle \"eats\" a different fraction of the light in the two bands — and why F444W needs a larger correction factor to make up for the smaller fraction it collects."
+      "text": "For F444W, to capture 50% of the energy,"
+    },
+    {
+      "t": 1969.71,
+      "text": "you need as much as 0.090 arcseconds; and to capture 80%, you need 0.276 arcseconds."
+    },
+    {
+      "t": 1977.41,
+      "text": "Notice:"
+    },
+    {
+      "t": 1977.93,
+      "text": "every single F444W number is about three times larger than the corresponding F150W number — 0.090 versus 0.032,"
+    },
+    {
+      "t": 1987.17,
+      "text": "0.276 versus 0.121 — matching exactly the three-times-longer wavelength ratio I just mentioned."
+    },
+    {
+      "t": 1993.84,
+      "text": "And with the fixed 0.35-arcsecond aperture radius used throughout the lecture:"
+    },
+    {
+      "t": 1999.49,
+      "text": "at F444W,"
+    },
+    {
+      "t": 2000.52,
+      "text": "0.35 is just a little LARGER than 0.276 — meaning that aperture captures just a bit more than 80% of F444W's energy."
+    },
+    {
+      "t": 2011.81,
+      "text": "At F150W,"
+    },
+    {
+      "t": 2012.84,
+      "text": "0.35 is considerably larger than 0.121 — meaning that same circle captures considerably MORE than 80% of F150W's energy."
+    },
+    {
+      "t": 2022.59,
+      "text": "That's the precise,"
+    },
+    {
+      "t": 2024.13,
+      "text": "numerical reason why the exact same physical circle \"eats\" a different fraction of the light in the two bands — and why F444W needs a larger correction factor to make up for the smaller fraction it collects."
     },
     {
       "t": 2043.13,
-      "text": "On the slide, the lecture even draws a red circle, at the exact 0.35-arcsecond scale, overlaid on both the F150W and F444W PSF images, along with a matching red vertical line on the encircled-energy plot — look at it with your own eyes, and at F150W that red circle wraps around almost the entire six-pointed halo, while at F444W, the halo spills out past the red circle a bit, exactly matching the percentages we just calculated. Now for a detail that's very easy to misunderstand. When I say \"annulus\" — the ring used to measure the sky background — don't picture it as some abstract number, a concept that only exists on paper. On the original slide, there's a close-up, zoomed-in image of exactly that annulus region, and nothing else."
+      "text": "On the slide, the lecture even draws a red circle, at the exact 0.35-arcsecond scale,"
+    },
+    {
+      "t": 2048.96,
+      "text": "overlaid on both the F150W and F444W PSF images,"
+    },
+    {
+      "t": 2052.46,
+      "text": "along with a matching red vertical line on the encircled-energy plot — look at it with your own eyes,"
+    },
+    {
+      "t": 2059.84,
+      "text": "and at F150W that red circle wraps around almost the entire six-pointed halo, while at F444W,"
+    },
+    {
+      "t": 2066.06,
+      "text": "the halo spills out past the red circle a bit, exactly matching the percentages we just calculated."
+    },
+    {
+      "t": 2072.66,
+      "text": "Now for a detail that's very easy to misunderstand."
+    },
+    {
+      "t": 2076.16,
+      "text": "When I say \"annulus\" — the ring used to measure the sky background — don't picture it as some abstract number,"
+    },
+    {
+      "t": 2084.32,
+      "text": "a concept that only exists on paper."
+    },
+    {
+      "t": 2087.04,
+      "text": "On the original slide, there's a close-up, zoomed-in image of exactly that annulus region, and nothing else."
     },
     {
       "t": 2093.65,
-      "text": "And it's not smooth and clean like a ring drawn with a compass — it shows up looking like a patchwork quilt stitched from countless tiny little squares, each one a slightly different shade of gray, uneven, blotchy, some darker, some lighter — those are REAL PIXELS, and this figure's axes are measured in PIXELS, not arcseconds like the other figures. Which means: the annulus is a real, finite, countable ring of pixels — and the MedianBack value, along with the standard deviation σBack used in the error formula, is computed DIRECTLY from those actual blotchy, noisy little gray squares. Not some idealized number — the median and standard deviation of a real set of pixels, with real noise, on a real image. And to close this section with the most memorable image possible: picture the aperture circle like a COIN, placed right at the center, on top of the galaxy we want to measure. And the annulus is like a RING, surrounding that coin, but set a bit apart from it — not touching the coin."
+      "text": "And it's not smooth and clean like a ring drawn with a compass — it shows up looking like a patchwork quilt stitched from countless tiny little squares,"
+    },
+    {
+      "t": 2102.73,
+      "text": "each one a slightly different shade of gray, uneven, blotchy, some darker,"
+    },
+    {
+      "t": 2106.63,
+      "text": "some lighter — those are REAL PIXELS, and this figure's axes are measured in PIXELS,"
+    },
+    {
+      "t": 2111.49,
+      "text": "not arcseconds like the other figures."
+    },
+    {
+      "t": 2113.44,
+      "text": "Which means:"
+    },
+    {
+      "t": 2114.09,
+      "text": "the annulus is a real, finite, countable ring of pixels — and the MedianBack value,"
+    },
+    {
+      "t": 2118.95,
+      "text": "along with the standard deviation σBack used in the error formula, is computed DIRECTLY from those actual blotchy,"
+    },
+    {
+      "t": 2124.79,
+      "text": "noisy little gray squares."
+    },
+    {
+      "t": 2126.09,
+      "text": "Not some idealized number — the median and standard deviation of a real set of pixels,"
+    },
+    {
+      "t": 2131.28,
+      "text": "with real noise, on a real image."
+    },
+    {
+      "t": 2133.55,
+      "text": "And to close this section with the most memorable image possible:"
+    },
+    {
+      "t": 2137.12,
+      "text": "picture the aperture circle like a COIN, placed right at the center,"
+    },
+    {
+      "t": 2141.01,
+      "text": "on top of the galaxy we want to measure."
+    },
+    {
+      "t": 2143.93,
+      "text": "And the annulus is like a RING, surrounding that coin,"
+    },
+    {
+      "t": 2147.18,
+      "text": "but set a bit apart from it — not touching the coin."
     },
     {
       "t": 2151.07,
-      "text": "Inside that ring, there's no more light from the galaxy — it's all \"sky background\" — the faint ambient light of the night sky, of surrounding diffuse sources. We measure that \"sky background\" level right there in the ring, then SUBTRACT it from every pixel inside the coin, before adding everything up into the source's flux. The coin measures the source, the ring measures the background — remember this picture, and the formula \"Flux equals the Sum of (Flux minus MedianBack)\" will never feel abstract to you again. Section 6  — Recap of Sections 1-5 & Q&A Before we move to the bridge into Part 10, let's recap all of Sections 1 through 5 with a chain of four questions. I'll ask each one, pause a beat so you can work out the answer in your head, and then give you the answer. Question one: what does \"dropout\" mean? ... Answer:"
+      "text": "Inside that ring,"
+    },
+    {
+      "t": 2152.03,
+      "text": "there's no more light from the galaxy — it's all \"sky background\" — the faint ambient light of the night sky,"
+    },
+    {
+      "t": 2158.75,
+      "text": "of surrounding diffuse sources."
+    },
+    {
+      "t": 2160.03,
+      "text": "We measure that \"sky background\" level right there in the ring,"
+    },
+    {
+      "t": 2163.54,
+      "text": "then SUBTRACT it from every pixel inside the coin, before adding everything up into the source's flux."
+    },
+    {
+      "t": 2168.98,
+      "text": "The coin measures the source, the ring measures the background — remember this picture,"
+    },
+    {
+      "t": 2173.46,
+      "text": "and the formula \"Flux equals the Sum of (Flux minus MedianBack)\" will never feel abstract to you again."
+    },
+    {
+      "t": 2179.22,
+      "text": "Section 6  — Recap of Sections 1-5 & Q&A Before we move to the bridge into Part 10,"
+    },
+    {
+      "t": 2184.97,
+      "text": "let's recap all of Sections 1 through 5 with a chain of four questions."
+    },
+    {
+      "t": 2189.45,
+      "text": "I'll ask each one, pause a beat so you can work out the answer in your head,"
+    },
+    {
+      "t": 2194.89,
+      "text": "and then give you the answer."
+    },
+    {
+      "t": 2196.81,
+      "text": "Question one:"
+    },
+    {
+      "t": 2197.45,
+      "text": "what does \"dropout\" mean?"
+    },
+    {
+      "t": 2198.72,
+      "text": "..."
+    },
+    {
+      "t": 2199.04,
+      "text": "Answer:"
     },
     {
       "t": 2199.36,
-      "text": "it's the phenomenon where a light source is completely invisible at wavelengths shorter than some threshold, but clearly visible at wavelengths longer than that threshold — caused by neutral hydrogen gas absorbing almost all light below the Lyman-alpha threshold, redshifted by a factor of (1+z). Question two: how are z=10.6 and z=11.1 different, and is that a contradiction? ... Answer: no contradiction. z=10.6 is measured from James Webb's narrow-line NIRSpec spectroscopy, more precise; z=11.1 is an older measurement, from Hubble's photometry and grism spectrum, less precise. The later, more precise value REPLACES the earlier one, without invalidating it. Question three: what is DS9 used for in the practical workflow? ... Answer:"
+      "text": "it's the phenomenon where a light source is completely invisible at wavelengths shorter than some threshold,"
+    },
+    {
+      "t": 2206.41,
+      "text": "but clearly visible at wavelengths longer than that threshold — caused by neutral hydrogen gas absorbing almost all light below the Lyman-alpha threshold,"
+    },
+    {
+      "t": 2216.53,
+      "text": "redshifted by a factor of (1+z)."
+    },
+    {
+      "t": 2219.17,
+      "text": "Question two:"
+    },
+    {
+      "t": 2220.05,
+      "text": "how are z=10.6 and z=11.1 different, and is that a contradiction?"
+    },
+    {
+      "t": 2224.9,
+      "text": "..."
+    },
+    {
+      "t": 2225.34,
+      "text": "Answer:"
+    },
+    {
+      "t": 2225.78,
+      "text": "no contradiction."
+    },
+    {
+      "t": 2226.66,
+      "text": "z=10.6 is measured from James Webb's narrow-line NIRSpec spectroscopy, more precise; z=11.1 is an older measurement,"
+    },
+    {
+      "t": 2233.7,
+      "text": "from Hubble's photometry and grism spectrum, less precise."
+    },
+    {
+      "t": 2237.22,
+      "text": "The later, more precise value REPLACES the earlier one, without invalidating it."
+    },
+    {
+      "t": 2242.5,
+      "text": "Question three:"
+    },
+    {
+      "t": 2243.39,
+      "text": "what is DS9 used for in the practical workflow?"
+    },
+    {
+      "t": 2247.35,
+      "text": "..."
+    },
+    {
+      "t": 2247.79,
+      "text": "Answer:"
     },
     {
       "t": 2248.23,
-      "text": "DS9 is a FITS image viewer, used for visual inspection — checking whether the source sits in the right place, whether there's any strange object nearby — BEFORE running any automated photometry code, because automated code can measure the wrong thing without throwing any error. Question four: what does the formula Flux equals the Sum of (Fluxi minus MedianBack) mean? ... Answer: for every pixel inside the aperture circle measuring the source, subtract an estimated sky-background value taken from the surrounding annulus, then sum all those background-subtracted values together, to get the source's \"clean\" total flux, with the sky-background contribution removed. If you can answer all four of those questions smoothly, without needing to hear the answers again, then Part 09 has officially \"sunk in.\" Section 7  — Bridge into Part 10 So, we've come a long way in this Part 09."
+      "text": "DS9 is a FITS image viewer,"
+    },
+    {
+      "t": 2250.41,
+      "text": "used for visual inspection — checking whether the source sits in the right place,"
+    },
+    {
+      "t": 2255.52,
+      "text": "whether there's any strange object nearby — BEFORE running any automated photometry code,"
+    },
+    {
+      "t": 2260.26,
+      "text": "because automated code can measure the wrong thing without throwing any error."
+    },
+    {
+      "t": 2264.63,
+      "text": "Question four:"
+    },
+    {
+      "t": 2265.36,
+      "text": "what does the formula Flux equals the Sum of (Fluxi minus MedianBack) mean?"
+    },
+    {
+      "t": 2270.1,
+      "text": "..."
+    },
+    {
+      "t": 2270.46,
+      "text": "Answer:"
+    },
+    {
+      "t": 2270.83,
+      "text": "for every pixel inside the aperture circle measuring the source,"
+    },
+    {
+      "t": 2274.47,
+      "text": "subtract an estimated sky-background value taken from the surrounding annulus, then sum all those background-subtracted values together,"
+    },
+    {
+      "t": 2280.67,
+      "text": "to get the source's \"clean\" total flux, with the sky-background contribution removed."
+    },
+    {
+      "t": 2285.05,
+      "text": "If you can answer all four of those questions smoothly, without needing to hear the answers again,"
+    },
+    {
+      "t": 2291.24,
+      "text": "then Part 09 has officially \"sunk in.\" Section 7  — Bridge into Part 10 So,"
+    },
+    {
+      "t": 2296.71,
+      "text": "we've come a long way in this Part 09."
     },
     {
       "t": 2299.99,
-      "text": "We've learned how GNz11 was detected through the dropout signature — both through Hubble's multi-band photometry and through direct spectroscopy. We've learned why the two redshift measurements, z=10.6 and z=11.1, aren't actually in conflict with each other. We've learned about DS9 — the visual-inspection step you can never skip. And most importantly, we've gone deep into the central aperture photometry formula: Flux equals the Sum of (Flux minus MedianBack), along with why each NIRCam band needs its own different Apercorr correction factor, based on how wide or narrow its PSF is depending on wavelength. But at this point, we've only measured the RAW flux, and understood how to correct it for each band's PSF characteristics. A whole set of big questions is still wide open: what exactly is that corrected flux, in nano-Janskys, for each of GNz11's bands? And more importantly — does it MATCH the figures officially published by scientists in peer-reviewed journals?"
+      "text": "We've learned how GNz11 was detected through the dropout signature — both through Hubble's multi-band photometry and through direct spectroscopy."
+    },
+    {
+      "t": 2307.77,
+      "text": "We've learned why the two redshift measurements, z=10.6 and z=11.1, aren't actually in conflict with each other."
+    },
+    {
+      "t": 2314.38,
+      "text": "We've learned about DS9 — the visual-inspection step you can never skip."
+    },
+    {
+      "t": 2319.05,
+      "text": "And most importantly, we've gone deep into the central aperture photometry formula:"
+    },
+    {
+      "t": 2323.71,
+      "text": "Flux equals the Sum of (Flux minus MedianBack),"
+    },
+    {
+      "t": 2326.82,
+      "text": "along with why each NIRCam band needs its own different Apercorr correction factor,"
+    },
+    {
+      "t": 2331.88,
+      "text": "based on how wide or narrow its PSF is depending on wavelength."
+    },
+    {
+      "t": 2336.55,
+      "text": "But at this point, we've only measured the RAW flux,"
+    },
+    {
+      "t": 2340.43,
+      "text": "and understood how to correct it for each band's PSF characteristics."
+    },
+    {
+      "t": 2344.71,
+      "text": "A whole set of big questions is still wide open:"
+    },
+    {
+      "t": 2348.6,
+      "text": "what exactly is that corrected flux, in nano-Janskys, for each of GNz11's bands?"
+    },
+    {
+      "t": 2353.66,
+      "text": "And more importantly — does it MATCH the figures officially published by scientists in peer-reviewed journals?"
     },
     {
       "t": 2359.88,
-      "text": "If it does, that would be very strong evidence that the entire measurement procedure we've just learned is CORRECT. And from those confirmed flux numbers, can we go even further — calculate this galaxy's absolute brightness, and from there work out just how fast it's forming new stars? That's exactly the content of Part 10 — the final part of this entire ten-part podcast series. We'll go from the measured flux, through the AB magnitude system, to the absolute ultraviolet luminosity, and finally to the star-formation rate, SFR, of the most distant galaxy humanity has ever analyzed in this much detail. And I promise you, there's a really fascinating story in there about a real mistake — one that this very self-study project made and then caught and fixed itself — a lesson about never stopping asking questions of your own conclusions, even after they've already been \"settled.\" See you in Part 10. (End of Part 09. Recording note:"
+      "text": "If it does,"
+    },
+    {
+      "t": 2360.91,
+      "text": "that would be very strong evidence that the entire measurement procedure we've just learned is CORRECT."
+    },
+    {
+      "t": 2366.43,
+      "text": "And from those confirmed flux numbers, can we go even further — calculate this galaxy's absolute brightness,"
+    },
+    {
+      "t": 2372.29,
+      "text": "and from there work out just how fast it's forming new stars?"
+    },
+    {
+      "t": 2376.43,
+      "text": "That's exactly the content of Part 10 — the final part of this entire ten-part podcast series."
+    },
+    {
+      "t": 2382.29,
+      "text": "We'll go from the measured flux, through the AB magnitude system, to the absolute ultraviolet luminosity,"
+    },
+    {
+      "t": 2387.81,
+      "text": "and finally to the star-formation rate, SFR,"
+    },
+    {
+      "t": 2390.22,
+      "text": "of the most distant galaxy humanity has ever analyzed in this much detail."
+    },
+    {
+      "t": 2394.7,
+      "text": "And I promise you,"
+    },
+    {
+      "t": 2396.08,
+      "text": "there's a really fascinating story in there about a real mistake — one that this very self-study project made and then caught and fixed itself — a lesson about never stopping asking questions of your own conclusions,"
+    },
+    {
+      "t": 2408.84,
+      "text": "even after they've already been \"settled.\" See you in Part 10."
+    },
+    {
+      "t": 2412.63,
+      "text": "(End of Part 09."
+    },
+    {
+      "t": 2414.01,
+      "text": "Recording note:"
     },
     {
       "t": 2414.7,
-      "text": "be sure to repeat, right at the top of the part — as done in Section 1 — that the content of Parts 09-10 is a lecture by Javier Álvarez-Márquez at VSOA9, not by Phạm Tuấn Anh. Do not speculate on a physical mechanism for the \"unexplained red excess\" in Section 3 — the official source flags this explicitly as an open question, unsolved even by the lecturer himself.)"
+      "text": "be sure to repeat,"
+    },
+    {
+      "t": 2416.04,
+      "text": "right at the top of the part — as done in Section 1 — that the content of Parts 09-10 is a lecture by Javier Álvarez-Márquez at VSOA9,"
+    },
+    {
+      "t": 2425.46,
+      "text": "not by Phạm Tuấn Anh."
+    },
+    {
+      "t": 2427.15,
+      "text": "Do not speculate on a physical mechanism for the \"unexplained red excess\" in Section 3 — the official source flags this explicitly as an open question,"
+    },
+    {
+      "t": 2435.89,
+      "text": "unsolved even by the lecturer himself.)"
     }
   ]
 }

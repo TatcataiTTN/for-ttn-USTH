@@ -1,0 +1,434 @@
+{
+  "part": "09",
+  "checkpoints": [
+    {
+      "t": 257.17,
+      "label": "Quiz check — 4 question(s) from aperture-photometry-jwst",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/aperture-photometry-jwst/index.html",
+      "questions": [
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-01",
+          "q": "What is DS9 (SAOImageDS9) used for in this hands-on session?",
+          "opts": [
+            "Downloading JWST data directly from the MAST archive",
+            "Writing Python code instead of Jupyter",
+            "Replacing photutils for aperture photometry measurements",
+            "Visualizing astronomical FITS images (viewing, quick measurements, checking WCS/regions of interest)"
+          ],
+          "correct": 3,
+          "explain": "DS9 is a dedicated FITS image viewer for astronomy (pan/zoom, scaling, region selection, WCS coordinates) — the first step to 'look at' the data before quantitative measurement with Python/photutils in later steps."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-02",
+          "q": "What 3-step order does the slide give for the DS9 part of the session?",
+          "opts": [
+            "Open notebook → Open DS9 → Install DS9",
+            "Install photutils → Open DS9 → Install DS9",
+            "Open DS9 → Install DS9 → Do photometry",
+            "Install DS9 → Open DS9 → Follow the hands-on session"
+          ],
+          "correct": 3,
+          "explain": "The slide's exact 3 steps: 1. Install DS9, 2. Open DS9, 3. Follow the hands-on session."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-03",
+          "q": "What are the two notebooks opened in the 'Aperture Photometry (photutils)' part?",
+          "opts": [
+            "FITS_header.ipynb and WCS_check.ipynb",
+            "DS9_tutorial.ipynb and Photutils_intro.ipynb",
+            "Photom_Oneband.ipynb and Photom_allbands.ipynb",
+            "GNz11_download.ipynb and GNz11_reduce.ipynb"
+          ],
+          "correct": 2,
+          "explain": "The slide explicitly lists 'Open notebooks: Photom_Oneband.ipynb, Photom_allbands.ipynb' — the second one is exactly the notebook this project rebuilt and actually ran (GNz11_Photom_allbands.ipynb)."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-04",
+          "q": "Why should you open a FITS image in a viewer (DS9) before running automated photometry code?",
+          "opts": [
+            "Because photutils cannot read FITS files directly",
+            "To catch by eye issues (off-center source, a nearby contaminating object, abnormal pixel values) that automated code might miss or mismeasure without any error being raised",
+            "Because DS9 computes flux more accurately than photutils",
+            "Because JWST data mandatorily requires DS9 viewing before processing"
+          ],
+          "correct": 1,
+          "explain": "This is this project's own real-world lesson: when automated photometry was run for F115W, the formula gave SNR~6 (looking 'detectable'), but visually inspecting the image showed no source at all — without looking first, it would be easy to publish a wrong number without knowing it."
+        }
+      ]
+    },
+    {
+      "t": 692.92,
+      "label": "Quiz check — 4 question(s) from aperture-photometry-jwst",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/aperture-photometry-jwst/index.html",
+      "questions": [
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-05",
+          "q": "What is the Flux formula on the 'Aperture photometry: photometry (photutils)' slide?",
+          "opts": [
+            "Flux = Sum(Flux_i − Median_Back)",
+            "Flux = Max(Flux_i) − Median_Back",
+            "Flux = Mean(Flux_i) × N_pix",
+            "Flux = Sum(Flux_i) / N_pix"
+          ],
+          "correct": 0,
+          "explain": "Flux = Sum(Flux_i − Median_Back): the sum, over every pixel i inside the aperture, of (pixel value minus median background) — background subtraction is applied per pixel, then summed, not summed first and background-subtracted once."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-06",
+          "q": "What is the Error_Back formula on the same slide?",
+          "opts": [
+            "Error_Back = N_pix × σ_Back",
+            "Error_Back = σ_Back / sqrt(N_pix)",
+            "Error_Back = sqrt(N_pix) × σ_Back",
+            "Error_Back = sqrt(N_pix × σ_Back)"
+          ],
+          "correct": 2,
+          "explain": "Error_Back = sqrt(N_pix) × σ_Back — the background error grows with the square root of the number of pixels in the aperture (independent random background noise per pixel accumulates this way), multiplied by the background standard deviation σ_Back."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-07",
+          "q": "The slide explicitly labels the error calculation '(only background)'. Which noise source does Error_Back NOT include, according to this label?",
+          "opts": [
+            "CCD bias/overscan noise",
+            "Centroiding error",
+            "Aperture-correction noise",
+            "The source's own Poisson noise (photon shot noise from the source itself) and detector read noise"
+          ],
+          "correct": 3,
+          "explain": "'Only background' means the formula only estimates the error coming from random fluctuations of the SKY BACKGROUND — it does not add the Poisson noise of the source's own photons or the detector's electronic (read) noise; a full error budget would need to add these terms."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-08",
+          "q": "In the formula Error_Back = sqrt(N_pix) × σ_Back, what is N_pix?",
+          "opts": [
+            "The total number of pixels in the entire FITS image",
+            "The number of pixels in the background annulus",
+            "The number of pixels (possibly fractional if method='exact' is used) inside the aperture used to measure the source's flux",
+            "The number of pixels discarded for being NaN"
+          ],
+          "correct": 2,
+          "explain": "N_pix here is the area (in pixels, possibly fractional with photutils method='exact') of the SOURCE aperture — not the annulus (the annulus is only used to estimate σ_Back and Median_Back, and does not enter the final error formula directly)."
+        }
+      ]
+    },
+    {
+      "t": 1254.89,
+      "label": "Quiz check — 4 question(s) from aperture-photometry-jwst",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/aperture-photometry-jwst/index.html",
+      "questions": [
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-09",
+          "q": "If you increase the aperture radius r_aper (keeping the background density σ_Back fixed), what happens to N_pix and therefore Error_Back?",
+          "opts": [
+            "It increases (because N_pix = π r² grows as r², so Error_Back = sqrt(N_pix) × σ_Back grows linearly with r)",
+            "It decreases",
+            "It stays the same, since Error_Back only depends on σ_Back",
+            "It decreases then increases again"
+          ],
+          "correct": 0,
+          "explain": "N_pix ∝ r² (circle area), so sqrt(N_pix) ∝ r — widening the aperture always makes Error_Back grow linearly with r, which is why you shouldn't pick a larger aperture than necessary when measuring a compact point source."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-10",
+          "q": "According to the course's actual code (code2.txt/code3.txt, rebuilt in GNz11_Photom_allbands.ipynb), where is σ_Back estimated from?",
+          "opts": [
+            "The standard deviation of the entire FITS image",
+            "The standard deviation (np.std, NOT sigma-clipped) of the pixel values inside the background annulus around the source",
+            "The standard deviation of the source aperture itself",
+            "A fixed value taken from a FITS header keyword (e.g. NOISE or RMS)"
+          ],
+          "correct": 1,
+          "explain": "The original code uses a CircularAnnulus (r_in=0.40″, r_out=0.80″), to_mask(method='center'), then np.std over those annulus pixels (NOT sigma-clipped) — not the standard deviation of the whole image or of the source aperture itself."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-11",
+          "q": "According to code2.txt, what are the real inner/outer radii (r_in/r_out) of the background annulus used for GNz11?",
+          "opts": [
+            "0.35″ / 0.70″",
+            "0.20″ / 0.35″",
+            "0.40″ / 0.80″",
+            "1.0″ / 1.5″"
+          ],
+          "correct": 2,
+          "explain": "r_in = 0.40″, r_out = 0.80″ — these are the course's real numbers (code2.txt), larger than the source aperture (r_aper=0.35″) so the annulus does not mix source light into the background estimate."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-12",
+          "q": "Why use an ANNULUS surrounding the source to measure the background, instead of just a fixed square/circular background region in a corner of the image?",
+          "opts": [
+            "Because an annulus is much faster to compute than a fixed background region",
+            "Because an annulus samples the background IMMEDIATELY AROUND the source (symmetric about its center), better representing the local background right at the source's position — avoiding error if the background varies (a gradient) across the image",
+            "Because photutils only supports annuli, not other background-region shapes",
+            "Because an annulus always gives a smaller error than any other method"
+          ],
+          "correct": 1,
+          "explain": "The sky background or nearby diffuse light can vary (a gradient) across the image — sampling the background right around the source (a concentric annulus) represents the background conditions AT that location far better than a fixed box in a corner, where conditions may differ."
+        }
+      ]
+    },
+    {
+      "t": 1439.36,
+      "label": "Quiz check — 4 question(s) from aperture-photometry-jwst",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/aperture-photometry-jwst/index.html",
+      "questions": [
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-13",
+          "q": "Why must r_in (the annulus's inner radius) be LARGER than r_aper (the source aperture radius), not equal to or smaller than it?",
+          "opts": [
+            "So the annulus does not encroach on the region that still holds real source light (the source's PSF still carries some flux just outside r_aper) — otherwise the background would be overestimated and the source flux over-subtracted",
+            "To make the computation faster",
+            "Because photutils raises an error if r_in ≤ r_aper",
+            "There is no physical reason — it's an arbitrary convention"
+          ],
+          "correct": 0,
+          "explain": "If the annulus encroaches on leftover source light (PSF wings), Median_Back gets pulled above the true background value, causing Flux = Sum(Flux_i − Median_Back) to be over-subtracted — underestimating the source's true flux."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-14",
+          "q": "In code3.txt, what does the line `annulus_data[annulus_data == 0] = np.nan` do?",
+          "opts": [
+            "Remove pixels whose true scientific value is actually 0",
+            "Mark pixels OUTSIDE the annulus region (zeroed out by `.multiply()`) as NaN, so they are not mistakenly included in the background statistics",
+            "Normalize the image to a 0-1 scale",
+            "Erase all sources from the image"
+          ],
+          "correct": 1,
+          "explain": "`ApertureMask.multiply()` returns a cutout of the same bounding-box size, with pixels outside the annulus multiplied by weight 0 — setting them to NaN and then filtering `mask>0` is how the original code correctly isolates only the pixels that belong to the annulus."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-15",
+          "q": "This project actually ran the above formula on the real F115W image (JWST, GNz11), and found what?",
+          "opts": [
+            "F115W gave a formal SNR ≈ 5.85-6 by the formula, BUT visually inspecting the cutout image showed no source at all — suggesting the 'background-only' formula underestimates the true error (the drizzled/resampled image has correlated noise between pixels)",
+            "F115W matched the other bands perfectly, nothing unusual",
+            "F115W could not be measured because the FITS file was corrupted",
+            "F115W gave a negative SNR, proving the formula is entirely wrong"
+          ],
+          "correct": 0,
+          "explain": "This is a real finding from GNz11_Photom_allbands.ipynb: the 'only background' formula formally still gives SNR≈6, but the image itself shows F115W as pure noise — a concrete example of why you should always look at the image (DS9 or matplotlib) before trusting an SNR number."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-16",
+          "q": "What is the aperture-correction factor (Aper Corr) at r=0.35″ for F444W, per the Tacchella+23 table on the slide?",
+          "opts": [
+            "1.10",
+            "1.13",
+            "1.15",
+            "1.17"
+          ],
+          "correct": 3,
+          "explain": "Slide table: F115W=1.10, F150W=1.11, F200W=1.10, F277W=1.15, F356W=1.15, F444W=1.17 — the factor increases with wavelength, consistent with the PSF broadening at longer wavelengths."
+        }
+      ]
+    },
+    {
+      "t": 2159.07,
+      "label": "Quiz check — 4 question(s) from aperture-photometry-jwst",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/aperture-photometry-jwst/index.html",
+      "questions": [
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-17",
+          "q": "Why is a DIFFERENT correction factor needed for each filter, even though the SAME physical aperture radius (0.35″) is used for all of them?",
+          "opts": [
+            "The factor is entirely arbitrary, with no physical basis",
+            "Because each filter has a different quantum efficiency",
+            "Because each filter has a different pixel scale on the detector",
+            "Because the telescope's point spread function (PSF) broadens at longer wavelengths, so the same 0.35″ aperture 'captures' a different fraction of the total flux for each filter — longer wavelengths need a larger correction factor to compensate for flux falling outside the aperture"
+          ],
+          "correct": 3,
+          "explain": "The PSF's diffraction size (~1.22λ/D) grows with wavelength λ — a fixed 0.35″ aperture misses more of the flux in the PSF's 'wings' as λ increases, so the correction factor (always ≥1) must also be larger (1.17 at F444W versus 1.10-1.11 at the shorter bands)."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-18",
+          "q": "This project found a DISCREPANCY between two real sources about F115W's Aper_corr factor. What is it?",
+          "opts": [
+            "The lecture slide (Part 4) gives F115W Aper_corr=1.10, but the 9-element Aper_corr array in the GNz11 notebook's code.txt does NOT include F115W at all (it only starts from F150W)",
+            "Neither source mentions F115W at all",
+            "The slide gives F115W=1.17 while the code gives F115W=1.10",
+            "There is no discrepancy — both sources match exactly"
+          ],
+          "correct": 0,
+          "explain": "The slide table really does list F115W=1.10, but the `Aper_corr = np.array([1.11, 1.10, ...])` array in the course's code.txt has only 9 values matching the 9 filters F150W→F444W, with no F115W — two real documents from the same course disagree at exactly this point, and that is recorded honestly here instead of picking one side silently."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-19",
+          "q": "If the raw flux measured in the aperture (before correction) is multiplied by Aper_corr=1.15, what happens to the flux AFTER correction?",
+          "opts": [
+            "It decreases by 15%",
+            "It stays the same",
+            "It increases by 15% (multiplied by 1.15) — because Aper_corr is always ≥1, compensating for the PSF flux that falls outside the aperture",
+            "It decreases by 85%"
+          ],
+          "correct": 2,
+          "explain": "Aper_corr is always ≥1 because a finite aperture always misses some flux in the PSF wings; multiplying the measured flux by 1.15 ADDS BACK (increases) the estimate to recover the source's 'true' total flux, not subtract from it."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-20",
+          "q": "What specific aperture radius does the Aper Corr table on the slide apply to?",
+          "opts": [
+            "r = 0.20″",
+            "r = 1.0″",
+            "r = 0.35″",
+            "No radius is specified"
+          ],
+          "correct": 2,
+          "explain": "The slide's column header explicitly reads 'Aper Corr (r=0.35″)' — the same 0.35″ radius used in the Flux formula on the earlier slide, so this correction table applies ONLY to r_aper=0.35″; a different radius would need a different correction table."
+        }
+      ]
+    },
+    {
+      "t": 2256.23,
+      "label": "Quiz check — 4 question(s) from aperture-photometry-jwst",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/aperture-photometry-jwst/index.html",
+      "questions": [
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-36",
+          "q": "GNz11 was discovered by HST, with what initial redshift estimate (Oesch+16)?",
+          "opts": [
+            "z ≈ 10.6",
+            "z ≈ 11.1",
+            "z ≈ 7.0",
+            "z ≈ 13.2"
+          ],
+          "correct": 1,
+          "explain": "Slide: 'Photometry and Slitless spectroscopy suggest a redshift of 11.1' (Oesch+16, HST) — the initial estimate from photometry plus 'slitless' spectroscopy, before JWST/NIRSpec refined it to z≈10.6."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-37",
+          "q": "What redshift did JWST/NIRSpec later confirm for GNz11 (Tacchella+23)?",
+          "opts": [
+            "z ≈ 10.6",
+            "z ≈ 11.1 (unchanged from HST)",
+            "z ≈ 9.8",
+            "z ≈ 12.0"
+          ],
+          "correct": 0,
+          "explain": "Slide: 'NIRSpec spectroscopy confirm a redshift of 10.6 (a bit lower than the previous estimates from HST)' — JWST's high-resolution spectroscopy (not 'slitless') refined the initial estimate, a clear real-world example of spectroscopy outperforming photometry in redshift precision."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-38",
+          "q": "According to Tacchella+23 (NIRCam imaging), which characteristics describe GNz11?",
+          "opts": [
+            "A large, diffuse galaxy with low SFR",
+            "No mass or SFR could be measured",
+            "A galaxy with no stars, only gas",
+            "A compact galaxy, with stellar mass log(M*/M☉)~9, SFR~30 M☉/yr"
+          ],
+          "correct": 3,
+          "explain": "Slide: 'Compact galaxy, Massive galaxy (logM*[Msun]~9), High star formation rates (SFR~30 Msun/yr)' — a small, compact galaxy that had already built up substantial stellar mass and was forming stars very actively, just ~400 million years after the Big Bang."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-39",
+          "q": "Using Planck18, what is the age of the universe at z=10.603 (JWST's estimate), approximately — does it match the slide's description of '~500 million years after the Big Bang'?",
+          "opts": [
+            "≈1.4 billion years — no match, a huge discrepancy",
+            "≈4.35 billion years — no match",
+            "≈435 million years — the same order of magnitude as '~500 million years', a reasonable match given the rounding of a summary slide",
+            "≈43.5 million years — far smaller than the slide's description"
+          ],
+          "correct": 2,
+          "explain": "age(z=10.603, Planck18)≈435 Myr (at the initial HST estimate z=11.1, age≈408 Myr) — both are the same order of magnitude as the slide's rounded description of '~500 Myr after the Big Bang', which is a general estimate, not an exact figure."
+        }
+      ]
+    },
+    {
+      "t": 2256.23,
+      "label": "Quiz check — 1 question(s) from aperture-photometry-jwst",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/aperture-photometry-jwst/index.html",
+      "questions": [
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-40",
+          "q": "What did JWST's MIRI (mid-IR) spectroscopy additionally detect in GNz11, per Álvarez-Márquez+25?",
+          "opts": [
+            "Nothing new was detected",
+            "A planetary system orbiting GNz11",
+            "Evidence that GNz11 is a quasar, not a star-forming galaxy",
+            "A bright optical emission line"
+          ],
+          "correct": 3,
+          "explain": "Slide: 'MID-IR MIRI spectroscopy detected the bright optical emission line' (Álvarez-Márquez+25) — the same author as this slide deck, an example showing how mid-infrared spectroscopy (MIRI) can catch emission lines that, at high redshift, have shifted out of the directly observable optical/near-infrared range."
+        }
+      ]
+    },
+    {
+      "t": 2263.23,
+      "label": "Further practice — 8 essay question(s)",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/aperture-photometry-jwst/index.html",
+      "essay_questions": [
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-E1",
+          "q": "Restate the two slide-11 formulas (Flux and Error_Back) in words, explain the MEANING of each symbol (Flux_i, Median_Back, N_pix, σ_Back), and state which noise source Error_Back omits compared to a full error budget.",
+          "answer_outline": "Flux = Sum(Flux_i − Median_Back): for each pixel i inside the source aperture, take that pixel's value (Flux_i) minus the median background value (Median_Back, estimated from the annulus around the source), then SUM all those background-subtracted values — this is the source's background-subtracted flux.\nError_Back = sqrt(N_pix) × σ_Back: N_pix is the number of pixels (possibly fractional if method='exact' is used) in the source aperture; σ_Back is the standard deviation of the pixel values in the background annulus. Since each pixel contributes an independent random background-noise contribution of ~σ_Back, the total noise over N_pix independent pixels adds in quadrature (square root of N), not linearly.\nOMITTED: the slide's own '(only background)' label says it directly — this formula does NOT add (a) the Poisson noise of the source's own emitted photons (shot noise, growing as sqrt(source flux)), (b) the detector's read noise, (c) the uncertainty of Median_Back itself if the annulus has few pixels. A full error budget needs to add these terms in quadrature."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-E2",
+          "q": "Explain the annulus background-measurement procedure exactly as in code3.txt (to_mask, multiply, setting NaN, filtering mask>0, np.nanmedian/np.std WITHOUT sigma-clipping) — why is NOT sigma-clipping a reasonable choice (not an oversight) in the context of a narrow annulus around a SINGLE isolated source?",
+          "answer_outline": "Procedure: (1) create a CircularAnnulus(r_in=0.40″, r_out=0.80″) around the source centroid; (2) `to_mask(method='center')` creates a binary mask (pixels whose center lies inside the annulus = 1, outside = 0); (3) `.multiply(Images[i])` multiplies the original image by the mask, returning a cutout of the annulus's bounding-box size, with pixels outside the annulus = 0; (4) set those =0 pixels to NaN (so they aren't confused with a genuine scientific value of zero); (5) filter by `mask>0` to keep only the true annulus pixels; (6) compute the background with `np.nanmedian`/`np.std`.\nWhy skipping sigma-clipping is still reasonable: sigma-clipping is mainly useful when the background region is likely to be contaminated by other bright sources (stars/galaxies) that need removing through iterative thresholding. With a NARROW annulus (0.40-0.80″, small area) around a single source whose position is already precisely known, the chance of contamination by another unrelated source is much lower than for a large, general background region — using the median (which is already naturally robust to outliers) combined with the small area can be sufficient, and skipping sigma-clipping keeps the procedure simpler and more reproducible without necessarily biasing the result meaningfully at this annulus scale."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-E3",
+          "q": "This project ran the real photometry formula (annulus 0.40″-0.80″, non-sigma-clipped background) on all 9 GNz11 bands that have an Aper_corr value, AND on F115W, which is not in that list. Summarize: how do the resulting Flux_back_corr values (after Aper_corr) compare to the Tacchella+23 table on the slide, and what did F115W show that was distinctive?",
+          "answer_outline": "Matching the slide table (in nJy, Flux×1000 from µJy): F150W computed ≈68.3 (slide 68±3) — matches; F200W≈157.3 (slide 157±3) — matches almost exactly; F277W≈135.2 (slide 135±2) — matches; F356W≈131.1 (slide 131±2) — matches; F444W≈141.2 (slide 141±2) — matches. All five bands fall within (or very close to) the published uncertainty range — a strong independent confirmation that the photometry pipeline (0.35″ aperture, 0.40″-0.80″ annulus, non-sigma-clipped background, Tacchella+23 Aper_corr) was reconstructed CORRECTLY.\nF115W: the formula formally gives SNR≈5.85-6, BUT visually inspecting the cutout shows NO source — the measured flux (~0.0137-0.0146 µJy) is also 7-10 times smaller than the other bands (~0.11-0.15 µJy). This is exactly the Lyman-break/dropout signature expected at z=10.603 (observed Ly-α shifts to ~1.41 µm, while F115W is centered at 1.15 µm, entirely on the blue side of that threshold) — but an SNR~6 number should not be read as a 'real detection', because a 'background-only' formula can underestimate the true error on a resampled/drizzled image (correlated noise between pixels)."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-E4",
+          "q": "Describe (in words) the trend of the Aper Corr table across wavelength and explain that trend using the diffraction principle covered earlier (θ≈1.22λ/D).",
+          "answer_outline": "Trend from the slide table: F115W=1.10, F150W=1.11, F200W=1.10, F277W=1.15, F356W=1.15, F444W=1.17 — overall INCREASING with wavelength (with a few small fluctuations at shorter bands, possibly from details of the real PSF shape differing from a simple idealized diffraction model).\nExplanation: the angular size of the central diffraction disk (and the diffraction rings around it) of the PSF scales with λ/D (Rayleigh's θ≈1.22λ/D, where D here is JWST's fixed ~6.5 m diameter). Longer wavelengths (F444W, 4.44µm) give a broader PSF than shorter wavelengths (F115W, 1.15µm), even with the same telescope. With a flux aperture of FIXED physical radius (0.35″ for every band), a broader PSF leaves a LARGER percentage of flux falling OUTSIDE that aperture — so a larger compensating correction factor is needed to correctly estimate the source's total flux."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-E6",
+          "q": "Two real documents from the same course (the Part 4 slide and the GNz11 notebook's code.txt) disagree on whether F115W has an Aper_corr value. If you had to write a report using F115W data, how would you handle this discrepancy, and why?",
+          "answer_outline": "Suggested approach: (1) EXPLICITLY state both sources and the discrepancy, rather than silently picking one — this is the 'flag, don't silently fix' principle applied throughout this project. (2) Since F115W has already been confirmed (by eye, through the real cutout image) to be a band with NO real source detected (a dropout) at high confidence, whether or not an Aper_corr=1.10 exists for F115W does not change the main scientific conclusion (GNz11 is not detected in F115W) — so for THIS specific purpose, the discrepancy doesn't matter.\n(3) If F115W is needed for a different purpose (e.g. setting a precise upper limit), it would be best to go to the original Tacchella+23 paper itself (cited as the source of both tables) rather than inferring from the slide or the secondary code, since both are only summaries/re-citations, not the primary source."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-E8",
+          "q": "Summarize the 'discovery history' of GNz11 across the slide's three stages (HST/Oesch+16, JWST NIRCam+NIRSpec/Tacchella+23, JWST MIRI/Álvarez-Márquez+25), stating clearly what new information each stage CONTRIBUTED.",
+          "answer_outline": "Stage 1 (HST, Oesch+16): initial detection via near-infrared photometry plus 'slitless' (low-resolution) spectroscopy — a PRELIMINARY redshift estimate of z≈11.1, establishing GNz11 as a candidate for the most distant galaxy known at the time.\nStage 2 (JWST NIRCam+NIRSpec, Tacchella+23): NIRCam re-confirmed the detection across 9 filters (1.15-4.44µm), measured its size (compact), stellar mass (log M*~9), and SFR (~30 M☉/yr); NIRSpec (high-resolution spectroscopy, not slitless) REFINED the redshift down to z≈10.6 — more precise than HST's initial estimate.\nStage 3 (JWST MIRI, Álvarez-Márquez+25): mid-infrared spectroscopy detected an additional bright optical emission line — extending the understanding into a spectral region that, at high z, had shifted out of what NIRCam/NIRSpec can directly observe, showing how combining JWST's different instruments/spectral channels adds complementary information over time."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-E10",
+          "q": "Compare the role of DS9 (image viewing) with the role of Jupyter/photutils (quantitative measurement) in a complete photometry workflow — why can missing EITHER ONE of these steps lead to a wrong conclusion?",
+          "answer_outline": "DS9 (image viewing): allows QUICK visual detection of qualitative issues — is the source real, is it off-center, is there a nearby contaminating object/star, does the image have artifacts (cosmic rays, bad pixels, satellite trails)? This is the 'sanity check' step before trusting any number.\nJupyter/photutils (quantitative measurement): produces a PRECISE, REPRODUCIBLE number (flux, error, SNR) — but a formula/algorithm always rests on assumptions (e.g. 'background-only' error, an annulus assumed free of other sources) that can be WRONG without raising any error at all; it still returns a number regardless.\nThis project's real evidence: the F115W band gave a formal SNR≈6 (via photutils) — a number that looks valid enough to 'confidently' publish as a detection. Only by looking at the cutout image (equivalent to what DS9 would show) was it found that there is NO source there at all. If only photutils were used, skipping the image-viewing step, the scientific conclusion ('GNz11 detected in F115W') would be WRONG; conversely, if only the image were viewed without quantitative measurement, there would be no flux/magnitude number to feed into an SED or compare against the literature."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-E11",
+          "q": "GNz11 has 10 real FITS image bands in this project's data (F115W through F444W), but the flux/AB-mag table published on the slide (JWST_photometry_part4.pdf) only has 5 bands. List those 5 bands and reason about why only 5/10 (or 5/9, excluding F115W) bands might have been chosen for this slide's flux table, while the Aper_corr table has 6 bands.",
+          "answer_outline": "The 5 bands with published flux/AB-mag on slide 16: F150W, F200W, F277W, F356W, F444W — all WIDE filters (the 'W' suffix), with none of the MEDIUM filters (the 'M' suffix: F182M, F210M, F335M, F410M) appearing in this flux table, even though those Medium bands DO appear in code.txt's 9-element Aper_corr array.\nReasonable inference (not stated with certainty, since the slide doesn't explain it): the flux table on slide 16 may just be a reduced SUBSET, chosen to quickly illustrate the SED shape for a short lecture/hands-on session, not necessarily reflecting the full analysis (which uses all 9 bands in code.txt/the notebook). The Aper_corr table (6 bands, including F115W) may have been excerpted from a more complete original table in the Tacchella+23 paper, not trimmed down the same way as the illustrative flux table on slide 16."
+        }
+      ]
+    }
+  ]
+}

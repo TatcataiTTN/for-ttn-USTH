@@ -1,0 +1,162 @@
+{
+  "part": "10",
+  "checkpoints": [
+    {
+      "t": 242.83,
+      "label": "Quiz check — 3 question(s) from aperture-photometry-jwst",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/aperture-photometry-jwst/index.html",
+      "questions": [
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-27",
+          "q": "What is the UV luminosity formula given on the slide?",
+          "opts": [
+            "L_ν = F_ν × 4π D_L² × (1+z)",
+            "L_ν = F_ν / (4π D_L²)",
+            "L_ν = F_ν × 4π D_L² / (1+z)",
+            "L_ν = F_ν × D_L²"
+          ],
+          "correct": 2,
+          "explain": "L_ν = F_ν·4πD_L²/(1+z) — this has an extra factor of 1/(1+z) compared to the 'plain' luminosity-distance relation (F=L/4πD_L²); this is exactly the K-correction for a per-frequency (L_ν, not bolometric) luminosity at redshift z."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-28",
+          "q": "Using Planck18, what is the luminosity distance D_L at z=10.603 (GNz11's redshift per JWST/NIRSpec), roughly?",
+          "opts": [
+            "11.3 Gpc",
+            "9.76 Gpc (this is the COMOVING distance, not D_L)",
+            "113 Gpc",
+            "1130 Gpc"
+          ],
+          "correct": 2,
+          "explain": "D_L(z=10.603, Planck18) ≈ 113.3 Gpc — a very large number because at high z, D_L=(1+z)×D_comoving, and (1+z)≈11.6 times the comoving distance D_C≈9.76 Gpc."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-29",
+          "q": "What is the absolute magnitude formula M given on the slide?",
+          "opts": [
+            "M = m − 5log10(D_L/10pc)",
+            "M = m + 5log10(D_L/10pc)",
+            "M = m × 5log10(D_L/10pc)",
+            "M = m − 2.5log10(D_L/10pc)"
+          ],
+          "correct": 0,
+          "explain": "M = m − 5log10(D_L/10pc), with the slide's extra note: use the K-corrected 'intrinsic' m, m_intrinsic = m + 2.5log10(1+z), before applying this formula."
+        }
+      ]
+    },
+    {
+      "t": 1209.51,
+      "label": "Quiz check — 3 question(s) from aperture-photometry-jwst",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/aperture-photometry-jwst/index.html",
+      "questions": [
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-30",
+          "q": "(Fixed Dec 2026: this question previously used F200W by mistake.) Using AB mag F182M=26.0 (the band genuinely closest to the rest-frame 1600Å at z=10.603 — confirmed via this project's code4.txt, not F200W) together with the two formulas from JPH-27/JPH-29, what is GNz11's M_UV approximately?",
+          "opts": [
+            "M_UV ≈ −30",
+            "M_UV ≈ −15",
+            "M_UV ≈ 0 (a very faint galaxy)",
+            "M_UV ≈ −21.65"
+          ],
+          "correct": 3,
+          "explain": "m_intrinsic=26.0+2.5log10(11.603)≈28.66; M_UV=28.66−5log10(D_L/10pc) with D_L≈113.3Gpc → M_UV≈−21.65 — closely matching code4.txt's real run on the FITS data (−21.649). F182M (pivot 1.845µm) is the band truly closest to 1600Å×(1+z)=1.857µm, not F200W (1.990µm) — mistakenly using F200W previously gave M_UV≈−21.7 (still close, since the two bands aren't far apart) BUT it badly broke the SFR calculation in JPH-34 (off by ~3 orders of magnitude instead of ~2-5×)."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-31",
+          "q": "Why does the formula M = m − 5log10(D_L/10pc) need the 'intrinsic' m (with 2.5log10(1+z) added) rather than the directly observed m (the AB mag measured on the image)?",
+          "opts": [
+            "To compensate for bandwidth compression and the wavelength shift caused by redshift — photons get 'diluted' per unit frequency when observing a distant source at large z (K-correction)",
+            "Because the measured AB mag always has a systematic error that must be fixed",
+            "To convert units from nJy to Jy",
+            "This is purely an arbitrary convention with no physical meaning"
+          ],
+          "correct": 0,
+          "explain": "This is exactly the K-correction: when comparing the INTRINSIC (rest-frame) brightness of sources at different redshifts, you must correct for the fact that observing at large z 'compresses' the frequency spectrum (and the flux per unit observed frequency differs from the rest-frame value) — the (1+z) factor in both the L_ν and M formulas serves exactly this purpose."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-32",
+          "q": "According to the slide, which type of star mainly produces a galaxy's UV radiation, and what does it tell us about star-formation history?",
+          "opts": [
+            "White dwarfs; the galaxy's age",
+            "Red dwarfs; total stellar mass",
+            "Neutron stars; the galaxy's magnetic field",
+            "Massive OB-type stars; the star-formation rate over roughly the last 100 million years"
+          ],
+          "correct": 3,
+          "explain": "Slide: 'UV emission is dominated by the emission of massive OB stars, and could be used to trace the star-formation rate of galaxies over the last 100Myr' — because OB stars are short-lived (a few to a few tens of millions of years), the present-day UV traces the RECENT SFR, not the galaxy's total cumulative star formation."
+        }
+      ]
+    },
+    {
+      "t": 2617.12,
+      "label": "Quiz check — 3 question(s) from aperture-photometry-jwst",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/aperture-photometry-jwst/index.html",
+      "questions": [
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-33",
+          "q": "What form does the Theios+19 formula (constant SFH 100Myr, 0.1 Z☉) take on the slide?",
+          "opts": [
+            "SFR(UV) = 1.0×10⁻⁴⁶ λ L_UV(λ)",
+            "log(SFR(UV)) = log(L_UV(λ)) − 43.46",
+            "SFR(UV) = 4.3×10⁻⁴⁷ λ L_UV(λ)",
+            "log(SFR(UV)) = L_UV(λ) / 43.46"
+          ],
+          "correct": 1,
+          "explain": "This is a LOGARITHMIC-form formula, unlike the three Calzetti+13 formulas above it (which are a direct linear multiplication). log(SFR)=log(L_UV)−43.46 is equivalent to SFR=L_UV×10⁻⁴³·⁴⁶."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-34",
+          "q": "(Fixed Dec 2026.) Applying the Theios+19 formula to UV_Lum_lambda≈3.72×10⁴⁴ erg/s (correctly computed from F182M via code4.txt's real unit-conversion chain, GNz11), what SFR results, and how does it compare to the Tacchella+23 figure quoted on slide 6 (~30 M☉/yr)?",
+          "opts": [
+            "SFR≈12.9 M☉/yr — the same order of magnitude as ~30 M☉/yr (off by a factor of ~2.3, normal between different UV→SFR calibration formulas)",
+            "SFR≈3000 M☉/yr — far larger than 30",
+            "SFR≈0.03 M☉/yr — far smaller than 30",
+            "SFR is exactly 30.0 M☉/yr, an exact match"
+          ],
+          "correct": 0,
+          "explain": "10^(log10(3.72e44)−43.46)≈12.9 M☉/yr — the same order of magnitude (factor ~2.3) as the Tacchella+23 published value, a normal spread between different UV→SFR calibration formulas (different assumed metallicities and star-formation histories) — NOT a sign of a calculation error."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-35",
+          "q": "Why does the SFR(UV) formula for 'Constant SFH over 2Myr' have a LARGER multiplying coefficient (1.0×10⁻⁴⁶) than the one for 'Constant SFH over 100Myr' (3.0×10⁻⁴⁷), for the same input L_UV?",
+          "opts": [
+            "This is a printing error on the slide — the two coefficients should be equal",
+            "Assuming a SHORTER star-formation timescale means the same current UV luminosity corresponds to a higher instantaneous SFR (a young, low-mass-accumulated stellar population shines more 'efficiently' in UV per unit of past SFR)",
+            "Because the units of λ differ between the three formulas",
+            "There is no reason — the three coefficients are entirely independent of the physical meaning of timescale"
+          ],
+          "correct": 1,
+          "explain": "This is a known property of SFR-UV calibration formulas: assuming a shorter star-formation history (2 Myr vs 100 Myr) means the L_UV→SFR conversion coefficient is larger, because a young stellar population needs less accumulated mass to reach the same UV luminosity — confirmed numerically in JPH-E9: 100Myr→17.8, 10Myr→25.6, 2Myr→59.5 M☉/yr, in the correct increasing order."
+        }
+      ]
+    },
+    {
+      "t": 2906.85,
+      "label": "Further practice — 2 essay question(s)",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/aperture-photometry-jwst/index.html",
+      "essay_questions": [
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-E7",
+          "q": "(Fixed Dec 2026: this question previously used F200W by mistake.) Present, step by step, the calculation of GNz11's M_UV from F182M (AB=26.0, the band genuinely closest to the rest-frame 1600Å per code4.txt), using the two formulas from the slide, stating the D_L value used and the cosmology assumption.",
+          "answer_outline": "Step 1 (cosmology & D_L): using Planck18 (astropy.cosmology), at z=10.603: D_L≈113.3 Gpc = 113.3×10⁹ pc.\nStep 2 (K-correction for magnitude): m_intrinsic = m + 2.5log10(1+z) = 26.0 + 2.5log10(11.603) = 26.0 + 2.661 = 28.661.\nStep 3 (apply M=m−5log10(D_L/10pc)): D_L/10pc = 113.3×10⁹/10 = 1.133×10¹⁰; log10(1.133×10¹⁰)=10.054; 5×10.054=50.27.\nStep 4: M_UV = 28.661 − 50.27 = −21.61, close to code4.txt's real run on the FITS data (−21.649; the small difference is from rounding the AB mag to 1 decimal here).\nConclusion: M_UV ≈ −21.65 — cross-checked by computing directly from L_ν (≈1.984×10²⁹ erg/s/Hz) with the standard-AB formula M=−2.5log10(L_ν)+51.60, which also gives M_UV≈−21.65, matching within 0.02 mag.\nWhy F182M and not F200W: at z=10.603, rest-frame 1600Å is observed at 1600×11.603=1.857µm — F182M's pivot (1.845µm) is far closer to that value than F200W's (1.990µm)."
+        },
+        {
+          "source": "aperture-photometry-jwst",
+          "id": "JPH-E9",
+          "q": "(RESOLVED Dec 2026 — a real two-stage story, read both stages) Try applying the first Calzetti+13 formula on the slide (SFR(UV)=3.0×10⁻⁴⁷ λ L_UV(λ), 100Myr) to GNz11 using real numbers, and state whether the result matches the '~30 M☉/yr' (Tacchella+23) figure the slide uses as a benchmark.",
+          "answer_outline": "STAGE 1 (earlier version, WRONG): used F200W as the 1600Å proxy and guessed λL_λ≡νL_ν≈3.89×10⁴⁴ erg/s (from L_ν(F200W)≈2.08×10²⁹ erg/s/Hz). SFR = 3.0×10⁻⁴⁷ × 3.89×10⁴⁴ ≈ 0.0117 M☉/yr — off by ~2500× from 30. The wrong conclusion drawn at the time: 'cannot be verified, the slide might have a wrong exponent.'\n\nSTAGE 2 (Dec 2026, FIXED using code4.txt — the lecturer's own real follow-on practical code): code4.txt revealed two things the earlier version got wrong — (a) F182M (pivot 1.845µm) must be used, not F200W (1.990µm), because 1600Å×(1+z)=1.857µm is far closer to F182M; (b) the L_ν→'L_UV(λ)' unit-conversion chain is not a simple νL_ν identity, but per the real code: UV_Lum_lambda = L_ν × c[km/s]×10¹³/1600 ≈ 3.72×10⁴⁴ erg/s (a close but NOT identical number to νL_ν). Substituting: SFR = 3.0×10⁻⁴⁷ × 1600 × 3.72×10⁴⁴ ≈ 17.8 M☉/yr — only off by ~1.7× from 30, completely normal between different SFR calibrations. The other two Calzetti+13 timescales: 10Myr→25.6, 2Myr→59.5 M☉/yr; Theios+19→12.9 M☉/yr — all four formulas are now reasonable.\n\nThe bigger LESSON here is not the numbers themselves: the first time around, this page did follow the project's own rule correctly (flag instead of silently guessing a 'fixed' exponent) — but it flagged the wrong spot, for lack of enough evidence (code4.txt did not exist yet) to know where the real error actually was. When new evidence (code4.txt) arrived, both the conclusion AND the explanation had to be revisited — not kept unchanged just because they had already been published."
+        }
+      ]
+    }
+  ]
+}

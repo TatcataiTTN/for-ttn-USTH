@@ -4,167 +4,2099 @@
   "lines": [
     {
       "t": 0.0,
-      "text": "Part 06 — Camera Systems & Imaging (1/2): Camera Design, Plate Scale/FOV, Nyquist Sampling Self-study podcast \"Methods for Astrophysics\" (USTH) — Part 06/10. Source: site/build/buildlecturepart3.py slides 1-19 (Phạm Tuấn Anh), cross-checked against data/verify/verifypart3imaging.py and the exercise bank imaging-ccd-data-reduction (IMG-01 through IMG-16). Hey everyone, welcome back to \"Methods for Astrophysics.\" In Part 05, we closed out the whole story of CCD data reduction — bias, dark, flat, cosmic rays, drift scanning. Which means we now have a CLEAN CCD image, fully calibrated. But — and here's the question that actually matters — what good is a clean image on its own? How do we go from an image to measuring a real angle on the sky, a real distance in arcseconds? That's exactly the topic of this Part 06: how do you design and understand a complete CCD camera system, so that every pixel on that chip turns into a number with real physical meaning — an angle on the sky."
+      "text": "Part 06 — Camera Systems & Imaging (1/2):"
+    },
+    {
+      "t": 3.43,
+      "text": "Camera Design, Plate Scale/FOV, Nyquist Sampling Self-study podcast \"Methods for Astrophysics\" (USTH) — Part 06/10."
+    },
+    {
+      "t": 9.85,
+      "text": "Source:"
+    },
+    {
+      "t": 10.28,
+      "text": "site/build/buildlecturepart3.py slides 1-19 (Phạm Tuấn Anh), cross-checked against data/verify/verifypart3imaging.py and the exercise bank imaging-ccd-data-reduction (IMG-01 through IMG-16)."
+    },
+    {
+      "t": 17.56,
+      "text": "Hey everyone, welcome back to \"Methods for Astrophysics.\" In Part 05,"
+    },
+    {
+      "t": 22.28,
+      "text": "we closed out the whole story of CCD data reduction — bias, dark, flat, cosmic rays, drift scanning."
+    },
+    {
+      "t": 29.99,
+      "text": "Which means we now have a CLEAN CCD image, fully calibrated."
+    },
+    {
+      "t": 34.7,
+      "text": "But — and here's the question that actually matters — what good is a clean image on its own?"
+    },
+    {
+      "t": 42.84,
+      "text": "How do we go from an image to measuring a real angle on the sky,"
+    },
+    {
+      "t": 49.27,
+      "text": "a real distance in arcseconds?"
+    },
+    {
+      "t": 51.41,
+      "text": "That's exactly the topic of this Part 06:"
+    },
+    {
+      "t": 54.84,
+      "text": "how do you design and understand a complete CCD camera system,"
+    },
+    {
+      "t": 59.55,
+      "text": "so that every pixel on that chip turns into a number with real physical meaning — an angle on the sky."
     },
     {
       "t": 68.55,
-      "text": "This part, following the 30-70 split we agreed on, belongs to the \"advanced\" group — the group that takes up 70% of the whole podcast's runtime — and it's the first half of the bigger topic \"Camera Systems.\" The second half — PSF, convolution, deconvolution, Lucky Imaging — will be Part 07. Today's Part 06 runs through 9 sections, over 120 minutes, and I'm going to repeat the most important ideas again and again in different ways, so they really stick — not just the bare formulas, but WHY those formulas are correct, plus a genuinely memorable true story about an error in the original source material that we caught ourselves. Alright, let's get started. Section 1 — Three ways to use light: Imaging, Photometry, Spectroscopy Before we dive into cameras, I want you to pause for a second and step way back, to see the big picture. In all of observational astronomy, light is the ONE thing we get to work with. We can't touch a star, we can't bring a galaxy back to the lab and take a sample."
+      "text": "This part, following the 30-70 split we agreed on,"
+    },
+    {
+      "t": 71.64,
+      "text": "belongs to the \"advanced\" group — the group that takes up 70% of the whole podcast's runtime — and it's the first half of the bigger topic \"Camera Systems.\" The second half — PSF,"
+    },
+    {
+      "t": 83.35,
+      "text": "convolution, deconvolution, Lucky Imaging — will be Part 07."
+    },
+    {
+      "t": 86.45,
+      "text": "Today's Part 06 runs through 9 sections, over 120 minutes,"
+    },
+    {
+      "t": 89.9,
+      "text": "and I'm going to repeat the most important ideas again and again in different ways,"
+    },
+    {
+      "t": 95.06,
+      "text": "so they really stick — not just the bare formulas, but WHY those formulas are correct,"
+    },
+    {
+      "t": 100.57,
+      "text": "plus a genuinely memorable true story about an error in the original source material that we caught ourselves."
+    },
+    {
+      "t": 106.77,
+      "text": "Alright, let's get started."
+    },
+    {
+      "t": 108.15,
+      "text": "Section 1 — Three ways to use light:"
+    },
+    {
+      "t": 110.91,
+      "text": "Imaging, Photometry, Spectroscopy Before we dive into cameras,"
+    },
+    {
+      "t": 113.66,
+      "text": "I want you to pause for a second and step way back, to see the big picture."
+    },
+    {
+      "t": 119.52,
+      "text": "In all of observational astronomy, light is the ONE thing we get to work with."
+    },
+    {
+      "t": 124.68,
+      "text": "We can't touch a star, we can't bring a galaxy back to the lab and take a sample."
     },
     {
       "t": 130.88,
-      "text": "Everything we know about the universe travels to us through exactly one channel: the light coming from that object. And with that light, there are exactly three ways to make use of it. The first is Imaging — making pictures — but a picture is missing the quantitative side that serious science needs: look at a pretty picture, you see a galaxy, but you don't have a single number yet — it's like holding a gorgeous postcard of a landscape, you can clearly see the mountain, the river, but there's no ruler anywhere on it to tell you how many meters tall that mountain actually is. The second is Photometry — measuring the relative amount of light in different wavelength bands — but those bands, while narrower than a plain black-and-white picture, are still too broad to give detailed spectral information. And the third, the richest in information, is Spectroscopy — measuring exactly how much light that object emits at EACH individual wavelength, like taking the object's chemical fingerprint."
+      "text": "Everything we know about the universe travels to us through exactly one channel:"
+    },
+    {
+      "t": 135.12,
+      "text": "the light coming from that object."
+    },
+    {
+      "t": 137.08,
+      "text": "And with that light, there are exactly three ways to make use of it."
+    },
+    {
+      "t": 141.65,
+      "text": "The first is Imaging — making pictures — but a picture is missing the quantitative side that serious science needs:"
+    },
+    {
+      "t": 148.17,
+      "text": "look at a pretty picture, you see a galaxy,"
+    },
+    {
+      "t": 151.11,
+      "text": "but you don't have a single number yet — it's like holding a gorgeous postcard of a landscape,"
+    },
+    {
+      "t": 156.98,
+      "text": "you can clearly see the mountain, the river,"
+    },
+    {
+      "t": 159.59,
+      "text": "but there's no ruler anywhere on it to tell you how many meters tall that mountain actually is."
+    },
+    {
+      "t": 165.46,
+      "text": "The second is Photometry — measuring the relative amount of light in different wavelength bands — but those bands,"
+    },
+    {
+      "t": 171.66,
+      "text": "while narrower than a plain black-and-white picture, are still too broad to give detailed spectral information."
+    },
+    {
+      "t": 176.88,
+      "text": "And the third, the richest in information,"
+    },
+    {
+      "t": 179.16,
+      "text": "is Spectroscopy — measuring exactly how much light that object emits at EACH individual wavelength,"
+    },
+    {
+      "t": 184.06,
+      "text": "like taking the object's chemical fingerprint."
     },
     {
       "t": 186.01,
-      "text": "Why am I bringing this up again? Because this, right here, is the TABLE OF CONTENTS for the entire course. Way back in Part 01, on the syllabus slide, these three techniques were already named. And everything in Part 06, 07, 08, 09, 10 today and beyond — all of it sits neatly inside the FIRST technique: Imaging. More specifically, these parts go solve exactly the weakness Imaging gets criticized for — \"missing the quantitative side.\" And how do we solve it? With plate scale, with the PSF, with telescope sensitivity — the things that turn a pretty picture into a real scientific dataset. Let me ask you a quick question, just to check that what I just said actually landed: \"Which weakness of Imaging does this part of the course fix?\" Answer: the missing quantitative side. And specifically, three things fix it:"
+      "text": "Why am I bringing this up again?"
+    },
+    {
+      "t": 188.56,
+      "text": "Because this, right here, is the TABLE OF CONTENTS for the entire course."
+    },
+    {
+      "t": 193.28,
+      "text": "Way back in Part 01, on the syllabus slide, these three techniques were already named."
+    },
+    {
+      "t": 198.73,
+      "text": "And everything in Part 06, 07, 08, 09,"
+    },
+    {
+      "t": 201.64,
+      "text": "10 today and beyond — all of it sits neatly inside the FIRST technique:"
+    },
+    {
+      "t": 206.72,
+      "text": "Imaging."
+    },
+    {
+      "t": 207.09,
+      "text": "More specifically,"
+    },
+    {
+      "t": 207.81,
+      "text": "these parts go solve exactly the weakness Imaging gets criticized for — \"missing the quantitative side.\" And how do we solve it?"
+    },
+    {
+      "t": 215.81,
+      "text": "With plate scale, with the PSF,"
+    },
+    {
+      "t": 217.99,
+      "text": "with telescope sensitivity — the things that turn a pretty picture into a real scientific dataset."
+    },
+    {
+      "t": 223.8,
+      "text": "Let me ask you a quick question, just to check that what I just said actually landed:"
+    },
+    {
+      "t": 229.98,
+      "text": "\"Which weakness of Imaging does this part of the course fix?\" Answer:"
+    },
+    {
+      "t": 234.34,
+      "text": "the missing quantitative side."
+    },
+    {
+      "t": 235.79,
+      "text": "And specifically, three things fix it:"
     },
     {
       "t": 237.97,
-      "text": "plate scale — turning pixels into angles on the sky, which is what we learn today; the PSF — precisely describing how the light from a point gets \"smeared,\" which we'll learn in Part 07; and telescope sensitivity — knowing how much light actually reaches a pixel, which we'll learn in Part 08. Oh, and one more detail while we're at it, just to be thorough: Imaging isn't just \"taking a pretty picture\" in the everyday sense. It serves two specific scientific goals. One is astrometry — mapping where celestial objects sit on the sky, pinpointing a source's exact position, like correctly marking a tree's exact coordinates on a map instead of just saying \"it's around there somewhere.\" The other is morphology — getting information about the shape of that source and its surroundings."
+      "text": "plate scale — turning pixels into angles on the sky,"
+    },
+    {
+      "t": 241.38,
+      "text": "which is what we learn today; the PSF — precisely describing how the light from a point gets \"smeared,\" which we'll learn in Part 07; and telescope sensitivity — knowing how much light actually reaches a pixel,"
+    },
+    {
+      "t": 254.02,
+      "text": "which we'll learn in Part 08."
+    },
+    {
+      "t": 256.07,
+      "text": "Oh, and one more detail while we're at it, just to be thorough:"
+    },
+    {
+      "t": 260.51,
+      "text": "Imaging isn't just \"taking a pretty picture\" in the everyday sense."
+    },
+    {
+      "t": 264.26,
+      "text": "It serves two specific scientific goals."
+    },
+    {
+      "t": 266.31,
+      "text": "One is astrometry — mapping where celestial objects sit on the sky, pinpointing a source's exact position,"
+    },
+    {
+      "t": 272.11,
+      "text": "like correctly marking a tree's exact coordinates on a map instead of just saying \"it's around there somewhere.\" The other is morphology — getting information about the shape of that source and its surroundings."
     },
     {
       "t": 283.72,
-      "text": "A star, no matter how big a telescope you point at it, is still just a dot of light — a point source; a galaxy, on the other hand, spreads out, it has a shape, maybe a curling spiral like a swirl of whipped cream on top of a dessert, or a faint flattened ellipse like a squashed egg. Both of these goals — pinpointing position and capturing shape — need EXACTLY the same thing: knowing how many arcseconds on the real sky correspond to one pixel on the image. And that, right there, is why the rest of today's episode revolves around a single formula called \"plate scale.\" Let me say this one more time to close out Section 1, in the spirit of repeating things on purpose: the three techniques — Imaging, Photometry, Spectroscopy — are ordered by increasing information content, but also increasing complexity. Imaging is the simplest, giving you a pretty picture but the least quantitative information. And our job today is to turn Imaging into a genuinely QUANTITATIVE tool."
+      "text": "A star, no matter how big a telescope you point at it,"
+    },
+    {
+      "t": 287.67,
+      "text": "is still just a dot of light — a point source; a galaxy, on the other hand,"
+    },
+    {
+      "t": 293.25,
+      "text": "spreads out, it has a shape,"
+    },
+    {
+      "t": 295.22,
+      "text": "maybe a curling spiral like a swirl of whipped cream on top of a dessert,"
+    },
+    {
+      "t": 300.15,
+      "text": "or a faint flattened ellipse like a squashed egg."
+    },
+    {
+      "t": 303.11,
+      "text": "Both of these goals — pinpointing position and capturing shape — need EXACTLY the same thing:"
+    },
+    {
+      "t": 308.37,
+      "text": "knowing how many arcseconds on the real sky correspond to one pixel on the image."
+    },
+    {
+      "t": 313.3,
+      "text": "And that, right there,"
+    },
+    {
+      "t": 314.61,
+      "text": "is why the rest of today's episode revolves around a single formula called \"plate scale.\" Let me say this one more time to close out Section 1,"
+    },
+    {
+      "t": 323.48,
+      "text": "in the spirit of repeating things on purpose:"
+    },
+    {
+      "t": 326.11,
+      "text": "the three techniques — Imaging, Photometry, Spectroscopy — are ordered by increasing information content, but also increasing complexity."
+    },
+    {
+      "t": 332.03,
+      "text": "Imaging is the simplest, giving you a pretty picture but the least quantitative information."
+    },
+    {
+      "t": 336.63,
+      "text": "And our job today is to turn Imaging into a genuinely QUANTITATIVE tool."
     },
     {
       "t": 340.9,
-      "text": "Section 2 — A real camera: Dewar, Shutter, Filter Wheel Now, picture yourselves standing underneath a real telescope, looking up at the underside of the main mirror — the big, concave mirror sitting at the far end of the tube. Hanging right below that mirror is a cluster of equipment, shaped roughly like a metal milk can bolted to a smaller square box — that's the CCD camera. Let me walk you through it piece by piece, as if I'm holding the whole assembly in my hands and pointing at each part. At the very top, closest to the telescope's opening, sits a small metal tank of liquid nitrogen — called the LN2 tank — looking like a mini gas canister, with a tube running down into a sealed compartment below called the Dewar. The Dewar keeps the CCD inside deeply cold — cold enough that touching it would instantly give you a cold burn — all night long during observing. Light enters through a small, clear window at the bottom of the Dewar."
+      "text": "Section 2 — A real camera:"
+    },
+    {
+      "t": 342.74,
+      "text": "Dewar, Shutter, Filter Wheel Now, picture yourselves standing underneath a real telescope,"
+    },
+    {
+      "t": 346.42,
+      "text": "looking up at the underside of the main mirror — the big,"
+    },
+    {
+      "t": 350.09,
+      "text": "concave mirror sitting at the far end of the tube."
+    },
+    {
+      "t": 353.16,
+      "text": "Hanging right below that mirror is a cluster of equipment,"
+    },
+    {
+      "t": 356.22,
+      "text": "shaped roughly like a metal milk can bolted to a smaller square box — that's the CCD camera."
+    },
+    {
+      "t": 361.74,
+      "text": "Let me walk you through it piece by piece,"
+    },
+    {
+      "t": 364.5,
+      "text": "as if I'm holding the whole assembly in my hands and pointing at each part."
+    },
+    {
+      "t": 369.09,
+      "text": "At the very top, closest to the telescope's opening,"
+    },
+    {
+      "t": 371.85,
+      "text": "sits a small metal tank of liquid nitrogen — called the LN2 tank — looking like a mini gas canister,"
+    },
+    {
+      "t": 377.98,
+      "text": "with a tube running down into a sealed compartment below called the Dewar."
+    },
+    {
+      "t": 381.97,
+      "text": "The Dewar keeps the CCD inside deeply cold — cold enough that touching it would instantly give you a cold burn — all night long during observing."
+    },
+    {
+      "t": 390.24,
+      "text": "Light enters through a small, clear window at the bottom of the Dewar."
     },
     {
       "t": 394.23,
-      "text": "Right behind that window sits the CCD chip itself — a small square piece of silicon, just a few centimeters across, small enough to fit in your palm. Attached right to the back of the chip is a small circuit board, the preamplifier — the preamp — with a thick, shielded cable running out to a controller box some distance away. Wrapped around the whole light path are black panels called baffles, like the lens hoods around a camera lens, blocking unwanted stray light from sneaking in from the sides. Just in front of the Dewar's window sits the shutter — opening and closing like a mechanical eyelid. In front of the shutter is a flat, round wheel with several differently-colored square slots mounted around its rim — that's the filter wheel, spinning to swap which color filter sits in the light path."
+      "text": "Right behind that window sits the CCD chip itself — a small square piece of silicon,"
+    },
+    {
+      "t": 399.24,
+      "text": "just a few centimeters across, small enough to fit in your palm."
+    },
+    {
+      "t": 403.0,
+      "text": "Attached right to the back of the chip is a small circuit board,"
+    },
+    {
+      "t": 407.08,
+      "text": "the preamplifier — the preamp — with a thick,"
+    },
+    {
+      "t": 409.9,
+      "text": "shielded cable running out to a controller box some distance away."
+    },
+    {
+      "t": 413.35,
+      "text": "Wrapped around the whole light path are black panels called baffles,"
+    },
+    {
+      "t": 416.8,
+      "text": "like the lens hoods around a camera lens, blocking unwanted stray light from sneaking in from the sides."
+    },
+    {
+      "t": 422.44,
+      "text": "Just in front of the Dewar's window sits the shutter — opening and closing like a mechanical eyelid."
+    },
+    {
+      "t": 428.09,
+      "text": "In front of the shutter is a flat,"
+    },
+    {
+      "t": 430.59,
+      "text": "round wheel with several differently-colored square slots mounted around its rim — that's the filter wheel,"
+    },
+    {
+      "t": 435.61,
+      "text": "spinning to swap which color filter sits in the light path."
     },
     {
       "t": 439.06,
-      "text": "And at the very front, closest to the sky, is a corrective lens, the field corrector, sometimes paired with a slow-rotating part called an ADC to correct for the way the atmosphere smears out colors. This whole assembly — from the nitrogen tank at the top to the field corrector at the bottom — is shorter than your arm, but it contains everything needed to turn light from the universe into a digital picture. Did you notice the very first part I mentioned — that Dewar, that LN2 tank? Right, that's exactly the \"deep cooling with liquid nitrogen\" we covered carefully back in Part 03, when we talked about CCD physics. Back then I explained why a CCD needs to be cooled way down, to push dark current down to something close to negligible."
+      "text": "And at the very front, closest to the sky, is a corrective lens, the field corrector,"
+    },
+    {
+      "t": 444.17,
+      "text": "sometimes paired with a slow-rotating part called an ADC to correct for the way the atmosphere smears out colors."
+    },
+    {
+      "t": 450.23,
+      "text": "This whole assembly — from the nitrogen tank at the top to the field corrector at the bottom — is shorter than your arm,"
+    },
+    {
+      "t": 457.89,
+      "text": "but it contains everything needed to turn light from the universe into a digital picture."
+    },
+    {
+      "t": 462.68,
+      "text": "Did you notice the very first part I mentioned — that Dewar, that LN2 tank?"
+    },
+    {
+      "t": 467.46,
+      "text": "Right, that's exactly the \"deep cooling with liquid nitrogen\" we covered carefully back in Part 03,"
+    },
+    {
+      "t": 472.57,
+      "text": "when we talked about CCD physics."
+    },
+    {
+      "t": 474.49,
+      "text": "Back then I explained why a CCD needs to be cooled way down,"
+    },
+    {
+      "t": 478.63,
+      "text": "to push dark current down to something close to negligible."
     },
     {
       "t": 481.83,
-      "text": "Well, the Dewar is the physical \"cold box\" that actually does that — it's basically a giant thermos, except it keeps things COLD instead of keeping water hot, and it also needs to be periodically \"topped up\" with liquid nitrogen the same way you'd refill a thermos. And that preamp with the shielded cable? That's the amplifying electronics and the analog-to-digital converter, the ADC, that we also talked about in Part 03 — the charge accumulated in each pixel gets read out, amplified, then digitized into an ADU number. So you see, a real camera diagram isn't some brand-new topic — it's the physical HOUSE that holds every concept we've learned separately up to now, now assembled into one complete machine. Now let's dig into two especially interesting parts: the shutter, and the filter wheel. The shutter."
+      "text": "Well, the Dewar is the physical \"cold box\" that actually does that — it's basically a giant thermos,"
+    },
+    {
+      "t": 488.0,
+      "text": "except it keeps things COLD instead of keeping water hot,"
+    },
+    {
+      "t": 491.44,
+      "text": "and it also needs to be periodically \"topped up\" with liquid nitrogen the same way you'd refill a thermos."
+    },
+    {
+      "t": 497.96,
+      "text": "And that preamp with the shielded cable?"
+    },
+    {
+      "t": 500.36,
+      "text": "That's the amplifying electronics and the analog-to-digital converter, the ADC,"
+    },
+    {
+      "t": 503.79,
+      "text": "that we also talked about in Part 03 — the charge accumulated in each pixel gets read out,"
+    },
+    {
+      "t": 509.97,
+      "text": "amplified, then digitized into an ADU number."
+    },
+    {
+      "t": 512.37,
+      "text": "So you see,"
+    },
+    {
+      "t": 513.4,
+      "text": "a real camera diagram isn't some brand-new topic — it's the physical HOUSE that holds every concept we've learned separately up to now,"
+    },
+    {
+      "t": 521.3,
+      "text": "now assembled into one complete machine."
+    },
+    {
+      "t": 523.36,
+      "text": "Now let's dig into two especially interesting parts:"
+    },
+    {
+      "t": 526.1,
+      "text": "the shutter, and the filter wheel."
+    },
+    {
+      "t": 528.16,
+      "text": "The shutter."
     },
     {
       "t": 528.85,
-      "text": "For many years, the industry standard was a mechanical iris-style shutter — picture exactly the iris of a human eye, a ring of thin metal blades layered around a center point, closing shut or fanning open, just like your pupil contracting and expanding as you step from a dark room into bright sunlight. This type takes about 50 milliseconds to open fully, going from a tiny dot at the center to a wide-open circle. That sounds fast, right? Fifty-thousandths of a second. But here's the thing: if your exposure is only 1 second long, that 50 milliseconds eats up 5% of the whole exposure. And the problem isn't just the time — it's that it's UNEVEN. Because the iris opens from the center outward, the very middle of the image \"sees\" light sooner and keeps seeing it longer than the edges of the frame — the center ends up exposed up to 10% LONGER than the corners. Ten percent — that's not a small number. To get a feel for how serious this is, let's do the math:"
+      "text": "For many years,"
+    },
+    {
+      "t": 529.79,
+      "text": "the industry standard was a mechanical iris-style shutter — picture exactly the iris of a human eye,"
+    },
+    {
+      "t": 535.12,
+      "text": "a ring of thin metal blades layered around a center point, closing shut or fanning open,"
+    },
+    {
+      "t": 540.15,
+      "text": "just like your pupil contracting and expanding as you step from a dark room into bright sunlight."
+    },
+    {
+      "t": 545.48,
+      "text": "This type takes about 50 milliseconds to open fully,"
+    },
+    {
+      "t": 548.3,
+      "text": "going from a tiny dot at the center to a wide-open circle."
+    },
+    {
+      "t": 552.07,
+      "text": "That sounds fast, right?"
+    },
+    {
+      "t": 553.33,
+      "text": "Fifty-thousandths of a second."
+    },
+    {
+      "t": 554.58,
+      "text": "But here's the thing:"
+    },
+    {
+      "t": 555.84,
+      "text": "if your exposure is only 1 second long, that 50 milliseconds eats up 5% of the whole exposure."
+    },
+    {
+      "t": 561.48,
+      "text": "And the problem isn't just the time — it's that it's UNEVEN."
+    },
+    {
+      "t": 565.25,
+      "text": "Because the iris opens from the center outward,"
+    },
+    {
+      "t": 567.76,
+      "text": "the very middle of the image \"sees\" light sooner and keeps seeing it longer than the edges of the frame — the center ends up exposed up to 10% LONGER than the corners."
+    },
+    {
+      "t": 578.12,
+      "text": "Ten percent — that's not a small number."
+    },
+    {
+      "t": 580.63,
+      "text": "To get a feel for how serious this is, let's do the math:"
     },
     {
       "t": 584.71,
-      "text": "a 4k×4k CCD with 13.5-micron pixels has a physical size of 4096 times 13.5 microns, which works out to about 5.5 by 5.5 centimeters — roughly the size of your palm — with a diagonal of about 7.8 centimeters. For a chip that size, those 50 milliseconds it takes the iris to open from center to edge are no longer a trivial detail — they create a real brightness gradient: if you divide a 1-second exposure by a 30-second exposure, you'll see a faint circular glow appear, brightest in the middle, fading out toward the four corners — like a flashlight beam shining onto the center of a sheet of paper, bright at the core and dimming toward the edges. This is where I want you to really stop and think: that 10% center-to-corner gradient, if you didn't know better, you'd assume it's some property of the CCD itself — like \"the corner pixels are just less sensitive than the center ones.\" But no — it's entirely due to the SHUTTER, not the CCD. So how do you fix it?"
+      "text": "a 4k×4k CCD with 13.5-micron pixels has a physical size of 4096 times 13.5 microns,"
+    },
+    {
+      "t": 589.85,
+      "text": "which works out to about 5.5 by 5.5 centimeters — roughly the size of your palm — with a diagonal of about 7.8 centimeters."
+    },
+    {
+      "t": 598.07,
+      "text": "For a chip that size,"
+    },
+    {
+      "t": 599.78,
+      "text": "those 50 milliseconds it takes the iris to open from center to edge are no longer a trivial detail — they create a real brightness gradient:"
+    },
+    {
+      "t": 608.69,
+      "text": "if you divide a 1-second exposure by a 30-second exposure, you'll see a faint circular glow appear,"
+    },
+    {
+      "t": 614.52,
+      "text": "brightest in the middle,"
+    },
+    {
+      "t": 615.89,
+      "text": "fading out toward the four corners — like a flashlight beam shining onto the center of a sheet of paper,"
+    },
+    {
+      "t": 622.74,
+      "text": "bright at the core and dimming toward the edges."
+    },
+    {
+      "t": 625.83,
+      "text": "This is where I want you to really stop and think:"
+    },
+    {
+      "t": 629.6,
+      "text": "that 10% center-to-corner gradient, if you didn't know better,"
+    },
+    {
+      "t": 632.68,
+      "text": "you'd assume it's some property of the CCD itself — like \"the corner pixels are just less sensitive than the center ones.\" But no — it's entirely due to the SHUTTER,"
+    },
+    {
+      "t": 643.3,
+      "text": "not the CCD."
+    },
+    {
+      "t": 644.33,
+      "text": "So how do you fix it?"
     },
     {
       "t": 646.39,
-      "text": "The answer is sitting right there in Part 05, which we just covered: flat-fielding. And here's the most interesting part — to the data reduction pipeline, this shutter vignette looks EXACTLY like any other pixel-to-pixel sensitivity pattern. Flat-fielding doesn't need to \"know\" what caused the unevenness — optics, dust, or a shutter — it just needs to measure one genuinely UNIFORM field and divide the science image by it. This is exactly why flat-fielding is so powerful and so universal — it handles EVERY source of unevenness, even ones you'd never have thought of, like this 50-millisecond mechanical shutter. The modern fix for the shutter problem:"
+      "text": "The answer is sitting right there in Part 05, which we just covered:"
+    },
+    {
+      "t": 651.02,
+      "text": "flat-fielding."
+    },
+    {
+      "t": 651.38,
+      "text": "And here's the most interesting part — to the data reduction pipeline,"
+    },
+    {
+      "t": 655.66,
+      "text": "this shutter vignette looks EXACTLY like any other pixel-to-pixel sensitivity pattern."
+    },
+    {
+      "t": 659.58,
+      "text": "Flat-fielding doesn't need to \"know\" what caused the unevenness — optics, dust,"
+    },
+    {
+      "t": 663.87,
+      "text": "or a shutter — it just needs to measure one genuinely UNIFORM field and divide the science image by it."
+    },
+    {
+      "t": 671.0,
+      "text": "This is exactly why flat-fielding is so powerful and so universal — it handles EVERY source of unevenness,"
+    },
+    {
+      "t": 677.42,
+      "text": "even ones you'd never have thought of, like this 50-millisecond mechanical shutter."
+    },
+    {
+      "t": 681.7,
+      "text": "The modern fix for the shutter problem:"
     },
     {
       "t": 684.2,
-      "text": "a dual-curtain shutter — a double-slide shutter, similar to old 35mm film cameras — instead of one circular iris opening from the center, picture two black curtains, like window blinds, one sliding open from left to right, the other chasing right behind it, also left to right, forming a narrow gap that TRAVELS across the entire chip, like a flashlight beam sweeping from one edge of a wall to the other. One edge of the detector sees light first when it opens, and gets covered first when it closes. The result? Every point on a large mosaic — several CCDs tiled together — receives the EXACT SAME exposure duration, differing only slightly in WHEN it started, with no more of that radial gradient the old iris shutter produced. That's the direct fix for the problem we just described."
+      "text": "a dual-curtain shutter — a double-slide shutter,"
+    },
+    {
+      "t": 686.58,
+      "text": "similar to old 35mm film cameras — instead of one circular iris opening from the center,"
+    },
+    {
+      "t": 692.01,
+      "text": "picture two black curtains, like window blinds, one sliding open from left to right,"
+    },
+    {
+      "t": 696.77,
+      "text": "the other chasing right behind it, also left to right,"
+    },
+    {
+      "t": 700.17,
+      "text": "forming a narrow gap that TRAVELS across the entire chip,"
+    },
+    {
+      "t": 703.57,
+      "text": "like a flashlight beam sweeping from one edge of a wall to the other."
+    },
+    {
+      "t": 708.32,
+      "text": "One edge of the detector sees light first when it opens, and gets covered first when it closes."
+    },
+    {
+      "t": 714.44,
+      "text": "The result?"
+    },
+    {
+      "t": 715.12,
+      "text": "Every point on a large mosaic — several CCDs tiled together — receives the EXACT SAME exposure duration,"
+    },
+    {
+      "t": 721.23,
+      "text": "differing only slightly in WHEN it started,"
+    },
+    {
+      "t": 723.61,
+      "text": "with no more of that radial gradient the old iris shutter produced."
+    },
+    {
+      "t": 727.69,
+      "text": "That's the direct fix for the problem we just described."
     },
     {
       "t": 731.09,
-      "text": "Now for the filter wheel — picture a flat, round disc, about the size of a small dinner plate, with several square slots cut around its rim, each one holding a differently colored piece of glass, and the whole disc mounted on a motor shaft so it can rotate and bring the desired filter slot right into the middle of the light path. Here's a question: where should this rotating disc sit, close to or far from the focal plane, within the whole optical assembly? Sounds simple, but there's actually a subtle trade-off. If the filter sits CLOSER to the focal plane — closer to where the image is actually at its sharpest — then every speck of dust, every tiny flaw on the filter's surface, will show up IN SHARP FOCUS in the final image — like photographing a dirty pane of glass right up against the film, the smudge shows up perfectly clearly."
+      "text": "Now for the filter wheel — picture a flat, round disc,"
+    },
+    {
+      "t": 734.45,
+      "text": "about the size of a small dinner plate, with several square slots cut around its rim,"
+    },
+    {
+      "t": 739.35,
+      "text": "each one holding a differently colored piece of glass,"
+    },
+    {
+      "t": 742.11,
+      "text": "and the whole disc mounted on a motor shaft so it can rotate and bring the desired filter slot right into the middle of the light path."
+    },
+    {
+      "t": 750.37,
+      "text": "Here's a question:"
+    },
+    {
+      "t": 751.29,
+      "text": "where should this rotating disc sit, close to or far from the focal plane,"
+    },
+    {
+      "t": 755.57,
+      "text": "within the whole optical assembly?"
+    },
+    {
+      "t": 757.1,
+      "text": "Sounds simple, but there's actually a subtle trade-off."
+    },
+    {
+      "t": 759.55,
+      "text": "If the filter sits CLOSER to the focal plane — closer to where the image is actually at its sharpest — then every speck of dust,"
+    },
+    {
+      "t": 767.51,
+      "text": "every tiny flaw on the filter's surface,"
+    },
+    {
+      "t": 769.65,
+      "text": "will show up IN SHARP FOCUS in the final image — like photographing a dirty pane of glass right up against the film,"
+    },
+    {
+      "t": 776.69,
+      "text": "the smudge shows up perfectly clearly."
     },
     {
       "t": 778.53,
-      "text": "On the other hand, if the filter sits FAR from the focal plane, the dust specks will be blurred out, not affecting the image at all — but in exchange, since the light cone is still flared wide out there like the mouth of a horn, the filter has to be BIGGER to cover the whole flare. The exact geometry is: if the filter sits a distance L from the focal plane, measured back against the beam direction, the filter needs to be sized D + 2d, where d = L/f#, with f# being the telescope's focal ratio — the f-number. Let's run through a concrete example to make this easier to picture: say the filter sits L = 50mm from the focal plane, and the telescope has an f-number of 8. Then d = L/f# = 50/8 = 6.25 mm. The filter has to be bigger than the aperture D by exactly 2 times 6.25, that is, 12.5mm on each side, added on top of the base aperture size. See — this isn't some abstract number, it's just a simple division, L over the f-number."
+      "text": "On the other hand, if the filter sits FAR from the focal plane,"
+    },
+    {
+      "t": 782.82,
+      "text": "the dust specks will be blurred out, not affecting the image at all — but in exchange,"
+    },
+    {
+      "t": 788.42,
+      "text": "since the light cone is still flared wide out there like the mouth of a horn,"
+    },
+    {
+      "t": 793.7,
+      "text": "the filter has to be BIGGER to cover the whole flare."
+    },
+    {
+      "t": 797.32,
+      "text": "The exact geometry is:"
+    },
+    {
+      "t": 798.64,
+      "text": "if the filter sits a distance L from the focal plane, measured back against the beam direction,"
+    },
+    {
+      "t": 804.24,
+      "text": "the filter needs to be sized D + 2d, where d = L/f#,"
+    },
+    {
+      "t": 808.53,
+      "text": "with f# being the telescope's focal ratio — the f-number."
+    },
+    {
+      "t": 811.83,
+      "text": "Let's run through a concrete example to make this easier to picture:"
+    },
+    {
+      "t": 815.78,
+      "text": "say the filter sits L = 50mm from the focal plane,"
+    },
+    {
+      "t": 819.41,
+      "text": "and the telescope has an f-number of 8."
+    },
+    {
+      "t": 822.05,
+      "text": "Then d = L/f# = 50/8 = 6.25 mm."
+    },
+    {
+      "t": 825.01,
+      "text": "The filter has to be bigger than the aperture D by exactly 2 times 6.25, that is,"
+    },
+    {
+      "t": 830.62,
+      "text": "12.5mm on each side, added on top of the base aperture size."
+    },
+    {
+      "t": 834.57,
+      "text": "See — this isn't some abstract number, it's just a simple division, L over the f-number."
     },
     {
       "t": 839.85,
-      "text": "This formula explains why, if you look back at the real camera diagram from the start of this section, the filter wheel always sits pretty CLOSE to the shutter, and well ahead of the field corrector — because the closer L is to zero, the smaller the filter can be, the cheaper it is, the easier it is to keep clean, in exchange for accepting that any dust on it will come out almost perfectly in focus if you're not careful about cleaning it. And just so you know this isn't theoretical: the original source material has an actual real photograph — a genuine filter wheel from the SOAO 61cm telescope, opened up for maintenance, with multiple colored filter slots mounted on a wheel along with the motor assembly that rotates it into position. And remember this name, \"SOAO 61cm,\" carefully — it's going to be the MAIN CHARACTER for the rest of today's episode. Section 3 — SOAO 61cm:"
+      "text": "This formula explains why,"
+    },
+    {
+      "t": 841.21,
+      "text": "if you look back at the real camera diagram from the start of this section,"
+    },
+    {
+      "t": 846.3,
+      "text": "the filter wheel always sits pretty CLOSE to the shutter,"
+    },
+    {
+      "t": 849.7,
+      "text": "and well ahead of the field corrector — because the closer L is to zero,"
+    },
+    {
+      "t": 854.8,
+      "text": "the smaller the filter can be, the cheaper it is, the easier it is to keep clean,"
+    },
+    {
+      "t": 860.57,
+      "text": "in exchange for accepting that any dust on it will come out almost perfectly in focus if you're not careful about cleaning it."
+    },
+    {
+      "t": 868.39,
+      "text": "And just so you know this isn't theoretical:"
+    },
+    {
+      "t": 871.1,
+      "text": "the original source material has an actual real photograph — a genuine filter wheel from the SOAO 61cm telescope,"
+    },
+    {
+      "t": 877.56,
+      "text": "opened up for maintenance,"
+    },
+    {
+      "t": 878.92,
+      "text": "with multiple colored filter slots mounted on a wheel along with the motor assembly that rotates it into position."
+    },
+    {
+      "t": 885.37,
+      "text": "And remember this name,"
+    },
+    {
+      "t": 886.73,
+      "text": "\"SOAO 61cm,\" carefully — it's going to be the MAIN CHARACTER for the rest of today's episode."
+    },
+    {
+      "t": 892.51,
+      "text": "Section 3 — SOAO 61cm:"
     },
     {
       "t": 894.2,
-      "text": "a real telescope running through this whole part Let me pause for a short dedicated section to properly introduce SOAO, because from here to the end of Part 06, and again later in Part 08, this name is going to keep coming up. SOAO is the abbreviation for an observatory — a telescope with a 61cm aperture, equivalent to 24 inches. This isn't some abstract number out of a textbook — it's a REAL TELESCOPE, with the real filter wheel we just saw a photo of. Why am I emphasizing this? Because it's very easy, when you're learning a formula, to forget that on the other end of that formula is a real physical machine, with bolts, with wiring, with someone who actually has to climb up and service its filter wheel. And the reason SOAO was picked as our running example isn't random: it's going to show up RIGHT AWAY, in Section 6, for our worked example computing plate scale and field of view, FOV for short."
+      "text": "a real telescope running through this whole part Let me pause for a short dedicated section to properly introduce SOAO,"
+    },
+    {
+      "t": 900.8,
+      "text": "because from here to the end of Part 06, and again later in Part 08,"
+    },
+    {
+      "t": 905.74,
+      "text": "this name is going to keep coming up."
+    },
+    {
+      "t": 908.38,
+      "text": "SOAO is the abbreviation for an observatory — a telescope with a 61cm aperture, equivalent to 24 inches."
+    },
+    {
+      "t": 914.32,
+      "text": "This isn't some abstract number out of a textbook — it's a REAL TELESCOPE,"
+    },
+    {
+      "t": 918.93,
+      "text": "with the real filter wheel we just saw a photo of."
+    },
+    {
+      "t": 922.56,
+      "text": "Why am I emphasizing this?"
+    },
+    {
+      "t": 924.21,
+      "text": "Because it's very easy, when you're learning a formula,"
+    },
+    {
+      "t": 927.17,
+      "text": "to forget that on the other end of that formula is a real physical machine, with bolts,"
+    },
+    {
+      "t": 932.78,
+      "text": "with wiring, with someone who actually has to climb up and service its filter wheel."
+    },
+    {
+      "t": 937.72,
+      "text": "And the reason SOAO was picked as our running example isn't random:"
+    },
+    {
+      "t": 941.68,
+      "text": "it's going to show up RIGHT AWAY, in Section 6,"
+    },
+    {
+      "t": 944.98,
+      "text": "for our worked example computing plate scale and field of view, FOV for short."
     },
     {
       "t": 949.59,
-      "text": "And it'll come back again in Part 08, when we compute the limiting magnitude of a real telescope. So, starting right now, commit this to memory: D = 61cm, F-ratio = 13.5. You're going to use these two numbers again, recompute them again, several more times in the minutes ahead. Let me say it once more just to be sure, in the spirit of \"repeat it to remember it\": SOAO, 61-centimeter aperture, focal ratio 13.5. Remember these two numbers. Section 4 — Nyquist Sampling: 2 pixels minimum, 4-5 for safety Now, before we get to the official plate scale formula, I want to settle another important concept first — the concept of SAMPLING. Why learn this first? Because knowing the plate scale without knowing whether your sampling is right or wrong makes that number meaningless anyway. Here's the issue: pixel sampling has to be properly matched to the telescope's plate scale. There are two completely opposing concerns."
+      "text": "And it'll come back again in Part 08, when we compute the limiting magnitude of a real telescope."
+    },
+    {
+      "t": 956.41,
+      "text": "So, starting right now, commit this to memory:"
+    },
+    {
+      "t": 959.43,
+      "text": "D = 61cm, F-ratio = 13.5."
+    },
+    {
+      "t": 961.71,
+      "text": "You're going to use these two numbers again, recompute them again, several more times in the minutes ahead."
+    },
+    {
+      "t": 968.52,
+      "text": "Let me say it once more just to be sure,"
+    },
+    {
+      "t": 972.3,
+      "text": "in the spirit of \"repeat it to remember it\":"
+    },
+    {
+      "t": 975.71,
+      "text": "SOAO, 61-centimeter aperture, focal ratio 13.5."
+    },
+    {
+      "t": 977.98,
+      "text": "Remember these two numbers."
+    },
+    {
+      "t": 979.5,
+      "text": "Section 4 — Nyquist Sampling:"
+    },
+    {
+      "t": 981.39,
+      "text": "2 pixels minimum, 4-5 for safety Now, before we get to the official plate scale formula,"
+    },
+    {
+      "t": 987.44,
+      "text": "I want to settle another important concept first — the concept of SAMPLING."
+    },
+    {
+      "t": 992.36,
+      "text": "Why learn this first?"
+    },
+    {
+      "t": 993.88,
+      "text": "Because knowing the plate scale without knowing whether your sampling is right or wrong makes that number meaningless anyway."
+    },
+    {
+      "t": 1001.07,
+      "text": "Here's the issue:"
+    },
+    {
+      "t": 1002.21,
+      "text": "pixel sampling has to be properly matched to the telescope's plate scale."
+    },
+    {
+      "t": 1006.75,
+      "text": "There are two completely opposing concerns."
     },
     {
       "t": 1009.02,
-      "text": "On one side is observing efficiency — if a pixel is bigger, it collects more light, so you need less integration time to reach the same signal brightness, which means faster, more efficient observing. But on the other side is photometric accuracy — if a pixel is too big relative to the actual size of a source's image, you're \"compressing\" too much spatial information into one pixel, losing detail, and you can't accurately measure shape or position anymore. This is a trade-off — there's no choice that's perfect on both fronts. To picture this more clearly, imagine the light from a star, after passing through the atmosphere and the telescope's optics, is no longer an infinitesimally tiny mathematical point, but has smeared out into a round, fuzzy blob, fading from the center outward — like a small drop of ink falling onto a damp sheet of paper, spreading into a blurry round smudge."
+      "text": "On one side is observing efficiency — if a pixel is bigger, it collects more light,"
+    },
+    {
+      "t": 1014.36,
+      "text": "so you need less integration time to reach the same signal brightness, which means faster, more efficient observing."
+    },
+    {
+      "t": 1020.38,
+      "text": "But on the other side is photometric accuracy — if a pixel is too big relative to the actual size of a source's image,"
+    },
+    {
+      "t": 1028.39,
+      "text": "you're \"compressing\" too much spatial information into one pixel, losing detail,"
+    },
+    {
+      "t": 1032.07,
+      "text": "and you can't accurately measure shape or position anymore."
+    },
+    {
+      "t": 1035.07,
+      "text": "This is a trade-off — there's no choice that's perfect on both fronts."
+    },
+    {
+      "t": 1039.41,
+      "text": "To picture this more clearly, imagine the light from a star,"
+    },
+    {
+      "t": 1043.09,
+      "text": "after passing through the atmosphere and the telescope's optics, is no longer an infinitesimally tiny mathematical point,"
+    },
+    {
+      "t": 1048.77,
+      "text": "but has smeared out into a round, fuzzy blob,"
+    },
+    {
+      "t": 1051.77,
+      "text": "fading from the center outward — like a small drop of ink falling onto a damp sheet of paper,"
+    },
+    {
+      "t": 1058.12,
+      "text": "spreading into a blurry round smudge."
     },
     {
       "t": 1060.12,
-      "text": "That fuzzy round blob, when it lands on the CCD's pixel grid — a grid of tiny little squares, just like a fine mosquito screen — spreads out and covers a certain number of squares in that grid. The question \"sampling\" is asking is: how many squares SHOULD that blob cover? There's a concept called Nyquist sampling that answers this quantitatively. If the light blob spreads across only about 2 squares — two pixels — this is called \"critically sampled\" — this is the ABSOLUTE MINIMUM under the Nyquist limit, like redrawing a curve using only two or three scattered dots: in theory it's just enough, but it's very fragile — one small slip and you've drawn the wrong shape. If the blob spreads out over about 4 to 5 squares, this is called \"oversampled\" — like redrawing that same curve with many more dots:"
+      "text": "That fuzzy round blob,"
+    },
+    {
+      "t": 1061.39,
+      "text": "when it lands on the CCD's pixel grid — a grid of tiny little squares,"
+    },
+    {
+      "t": 1066.15,
+      "text": "just like a fine mosquito screen — spreads out and covers a certain number of squares in that grid."
+    },
+    {
+      "t": 1072.17,
+      "text": "The question \"sampling\" is asking is:"
+    },
+    {
+      "t": 1074.07,
+      "text": "how many squares SHOULD that blob cover?"
+    },
+    {
+      "t": 1076.29,
+      "text": "There's a concept called Nyquist sampling that answers this quantitatively."
+    },
+    {
+      "t": 1079.46,
+      "text": "If the light blob spreads across only about 2 squares — two pixels — this is called \"critically sampled\" — this is the ABSOLUTE MINIMUM under the Nyquist limit,"
+    },
+    {
+      "t": 1088.66,
+      "text": "like redrawing a curve using only two or three scattered dots:"
+    },
+    {
+      "t": 1092.14,
+      "text": "in theory it's just enough,"
+    },
+    {
+      "t": 1093.73,
+      "text": "but it's very fragile — one small slip and you've drawn the wrong shape."
+    },
+    {
+      "t": 1098.17,
+      "text": "If the blob spreads out over about 4 to 5 squares,"
+    },
+    {
+      "t": 1101.66,
+      "text": "this is called \"oversampled\" — like redrawing that same curve with many more dots:"
     },
     {
       "t": 1106.09,
-      "text": "definitely more faithful to the true shape, safer in terms of information, but in exchange you've \"spent\" more squares than the strict minimum needed for that same blob, meaning you've given up some of your light-collecting efficiency. Let me pull in a real exercise from the course's question bank — question IMG-15 — so you can see this formula applied to real numbers. Suppose our telescope has a pixel scale — the angle one pixel covers on the sky — of 0.2254 arcsec per pixel. This is the CORRECTLY RECOMPUTED number for the SOAO telescope we just introduced in Section 3 — and I'll explain carefully why this number is the right one, in Section 6 right after this. And suppose that observing night had a seeing — the atmospheric blur, exactly the fuzzy blob I just described — with a FWHM of 1.2 arcsec. The question: which sampling regime is this image in? Let's compute: take 1.2 divided by 0.2254. One point two divided by zero point two two five four. That comes out to approximately 5.32."
+      "text": "definitely more faithful to the true shape, safer in terms of information,"
+    },
+    {
+      "t": 1110.43,
+      "text": "but in exchange you've \"spent\" more squares than the strict minimum needed for that same blob,"
+    },
+    {
+      "t": 1116.22,
+      "text": "meaning you've given up some of your light-collecting efficiency."
+    },
+    {
+      "t": 1119.47,
+      "text": "Let me pull in a real exercise from the course's question bank — question IMG-15 — so you can see this formula applied to real numbers."
+    },
+    {
+      "t": 1128.87,
+      "text": "Suppose our telescope has a pixel scale — the angle one pixel covers on the sky — of 0.2254 arcsec per pixel."
+    },
+    {
+      "t": 1136.82,
+      "text": "This is the CORRECTLY RECOMPUTED number for the SOAO telescope we just introduced in Section 3 — and I'll explain carefully why this number is the right one,"
+    },
+    {
+      "t": 1146.94,
+      "text": "in Section 6 right after this."
+    },
+    {
+      "t": 1149.11,
+      "text": "And suppose that observing night had a seeing — the atmospheric blur,"
+    },
+    {
+      "t": 1153.44,
+      "text": "exactly the fuzzy blob I just described — with a FWHM of 1.2 arcsec."
+    },
+    {
+      "t": 1158.5,
+      "text": "The question:"
+    },
+    {
+      "t": 1159.23,
+      "text": "which sampling regime is this image in?"
+    },
+    {
+      "t": 1161.76,
+      "text": "Let's compute:"
+    },
+    {
+      "t": 1162.48,
+      "text": "take 1.2 divided by 0.2254."
+    },
+    {
+      "t": 1164.29,
+      "text": "One point two divided by zero point two two five four."
+    },
+    {
+      "t": 1168.26,
+      "text": "That comes out to approximately 5.32."
     },
     {
       "t": 1170.43,
-      "text": "So there are about 5.32 pixels spread across a star's seeing disc — meaning that fuzzy blob covers roughly five and a half squares on the pixel grid. Going by the definitions we just gave — 2 pixels is the minimum, 4 to 5 is oversampled — this 5.32 pixels sits right at the UPPER EDGE of the oversampled range. In other words, this setup is slightly \"over the top,\" giving up a bit of light-collecting efficiency, but it's completely safe in terms of spatial information — no detail is being lost from under-sampling. Let me ask again: \"Why not always pick as many pixels per resolution element as possible, just to be completely safe?\" The answer, tying back to the trade-off from the start of this section: because doing that wastes light-collecting efficiency — you're splitting the same source's light across too many small pixels, each pixel gets fewer photons, the read noise on each pixel matters relatively more, and you need a longer exposure to reach the same signal-to-noise ratio."
+      "text": "So there are about 5.32 pixels spread across a star's seeing disc — meaning that fuzzy blob covers roughly five and a half squares on the pixel grid."
+    },
+    {
+      "t": 1180.0,
+      "text": "Going by the definitions we just gave — 2 pixels is the minimum,"
+    },
+    {
+      "t": 1184.44,
+      "text": "4 to 5 is oversampled — this 5.32 pixels sits right at the UPPER EDGE of the oversampled range."
+    },
+    {
+      "t": 1190.93,
+      "text": "In other words, this setup is slightly \"over the top,\" giving up a bit of light-collecting efficiency,"
+    },
+    {
+      "t": 1196.73,
+      "text": "but it's completely safe in terms of spatial information — no detail is being lost from under-sampling."
+    },
+    {
+      "t": 1202.54,
+      "text": "Let me ask again:"
+    },
+    {
+      "t": 1203.91,
+      "text": "\"Why not always pick as many pixels per resolution element as possible,"
+    },
+    {
+      "t": 1208.0,
+      "text": "just to be completely safe?\" The answer, tying back to the trade-off from the start of this section:"
+    },
+    {
+      "t": 1214.15,
+      "text": "because doing that wastes light-collecting efficiency — you're splitting the same source's light across too many small pixels,"
+    },
+    {
+      "t": 1220.3,
+      "text": "each pixel gets fewer photons, the read noise on each pixel matters relatively more,"
+    },
+    {
+      "t": 1225.08,
+      "text": "and you need a longer exposure to reach the same signal-to-noise ratio."
     },
     {
       "t": 1229.18,
-      "text": "That's exactly the efficiency-versus-accuracy trade-off from the start of the section, now with a concrete number attached to it. And here's an extremely important point I want you to really take to heart: that \"resolution element\" — the fuzzy blob we just pictured, the unit we're comparing pixel size against — doesn't just appear out of nowhere, it's not something you get to pick to be any size you like. It's determined by WHICHEVER IS WORSE, whichever is more \"blunt,\" between two things: the telescope's own diffraction limit — which we covered in Part 02 when we talked about the Rayleigh criterion — and seeing, the blur caused by the atmosphere — also from Part 02. On the ground, for most mid-sized telescopes and larger, seeing — typically 0.5 to 2 arcsec — is almost ALWAYS worse, blunter, than the telescope's theoretical diffraction limit, which is usually under 0.1 arcsec for large modern telescopes."
+      "text": "That's exactly the efficiency-versus-accuracy trade-off from the start of the section,"
+    },
+    {
+      "t": 1233.09,
+      "text": "now with a concrete number attached to it."
+    },
+    {
+      "t": 1235.94,
+      "text": "And here's an extremely important point I want you to really take to heart:"
+    },
+    {
+      "t": 1240.91,
+      "text": "that \"resolution element\" — the fuzzy blob we just pictured,"
+    },
+    {
+      "t": 1244.47,
+      "text": "the unit we're comparing pixel size against — doesn't just appear out of nowhere,"
+    },
+    {
+      "t": 1249.45,
+      "text": "it's not something you get to pick to be any size you like."
+    },
+    {
+      "t": 1254.07,
+      "text": "It's determined by WHICHEVER IS WORSE, whichever is more \"blunt,\" between two things:"
+    },
+    {
+      "t": 1258.69,
+      "text": "the telescope's own diffraction limit — which we covered in Part 02 when we talked about the Rayleigh criterion — and seeing,"
+    },
+    {
+      "t": 1266.51,
+      "text": "the blur caused by the atmosphere — also from Part 02."
+    },
+    {
+      "t": 1270.42,
+      "text": "On the ground, for most mid-sized telescopes and larger,"
+    },
+    {
+      "t": 1273.62,
+      "text": "seeing — typically 0.5 to 2 arcsec — is almost ALWAYS worse, blunter,"
+    },
+    {
+      "t": 1278.24,
+      "text": "than the telescope's theoretical diffraction limit, which is usually under 0.1 arcsec for large modern telescopes."
     },
     {
       "t": 1283.93,
-      "text": "So in practice, it's seeing — not the mirror's diameter — that decides the resolution element, and from there, decides whether your camera is critically sampled or oversampled. Let me wrap up Section 4 with one sentence to carry with you: 2 pixels per resolution element is the absolute floor — below that you genuinely lose information; 4 to 5 pixels is the common safe zone; and that \"resolution element\" is decided by the atmosphere — not the telescope's optics — in most real-world ground-based cases. Section 5 — The Plate Scale formula: ps=206265/f, theta=ps×dpix Now, the heart of today's whole lesson: the plate scale formula. A telescope's plate scale, written ps, is computed with the formula: ps = 206265 divided by f, where f is the telescope's focal length, in millimeters, and the result ps comes out in arcsec per millimeter. Once you have the plate scale, for direct imaging, the angle on the sky that ONE detector pixel covers, written theta, is computed as:"
+      "text": "So in practice, it's seeing — not the mirror's diameter — that decides the resolution element,"
+    },
+    {
+      "t": 1290.34,
+      "text": "and from there, decides whether your camera is critically sampled or oversampled."
+    },
+    {
+      "t": 1295.15,
+      "text": "Let me wrap up Section 4 with one sentence to carry with you:"
+    },
+    {
+      "t": 1300.36,
+      "text": "2 pixels per resolution element is the absolute floor — below that you genuinely lose information; 4 to 5 pixels is the common safe zone; and that \"resolution element\" is decided by the atmosphere — not the telescope's optics — in most real-world ground-based cases."
+    },
+    {
+      "t": 1318.39,
+      "text": "Section 5 — The Plate Scale formula:"
+    },
+    {
+      "t": 1321.19,
+      "text": "ps=206265/f, theta=ps×dpix Now, the heart of today's whole lesson:"
+    },
+    {
+      "t": 1324.8,
+      "text": "the plate scale formula."
+    },
+    {
+      "t": 1326.4,
+      "text": "A telescope's plate scale, written ps, is computed with the formula:"
+    },
+    {
+      "t": 1330.81,
+      "text": "ps = 206265 divided by f, where f is the telescope's focal length, in millimeters,"
+    },
+    {
+      "t": 1336.82,
+      "text": "and the result ps comes out in arcsec per millimeter."
+    },
+    {
+      "t": 1340.82,
+      "text": "Once you have the plate scale, for direct imaging,"
+    },
+    {
+      "t": 1344.43,
+      "text": "the angle on the sky that ONE detector pixel covers, written theta, is computed as:"
     },
     {
       "t": 1350.44,
-      "text": "theta = ps times dpix, where dpix is the physical size of one pixel, also in millimeters. Picture the optical diagram behind this formula like a giant funnel catching light: parallel light rays, coming from a source very far away, enter the mouth of the funnel — the lens or mirror — tilted at a very small angle theta relative to the funnel's central axis. Those parallel rays converge, meeting at a point, at the bottom of the funnel — the focal plane, where the CCD sits — exactly a distance f from the mouth of the funnel. That convergence point is offset from the center of the funnel's base by a distance y. That tiny tilt angle theta at the mouth of the funnel, by the time it reaches the bottom, has turned into an offset distance y, measured in millimeters — and that exact conversion ratio, from an-angle-in-the-sky to a-distance-on-the-CCD, is precisely the plate scale. To make this even easier to picture, I like to compare plate scale to the scale on a map."
+      "text": "theta = ps times dpix, where dpix is the physical size of one pixel, also in millimeters."
+    },
+    {
+      "t": 1355.94,
+      "text": "Picture the optical diagram behind this formula like a giant funnel catching light:"
+    },
+    {
+      "t": 1360.14,
+      "text": "parallel light rays, coming from a source very far away,"
+    },
+    {
+      "t": 1363.38,
+      "text": "enter the mouth of the funnel — the lens or mirror — tilted at a very small angle theta relative to the funnel's central axis."
+    },
+    {
+      "t": 1371.46,
+      "text": "Those parallel rays converge, meeting at a point, at the bottom of the funnel — the focal plane,"
+    },
+    {
+      "t": 1377.29,
+      "text": "where the CCD sits — exactly a distance f from the mouth of the funnel."
+    },
+    {
+      "t": 1382.14,
+      "text": "That convergence point is offset from the center of the funnel's base by a distance y."
+    },
+    {
+      "t": 1387.32,
+      "text": "That tiny tilt angle theta at the mouth of the funnel, by the time it reaches the bottom,"
+    },
+    {
+      "t": 1393.14,
+      "text": "has turned into an offset distance y, measured in millimeters — and that exact conversion ratio,"
+    },
+    {
+      "t": 1398.32,
+      "text": "from an-angle-in-the-sky to a-distance-on-the-CCD, is precisely the plate scale."
+    },
+    {
+      "t": 1401.23,
+      "text": "To make this even easier to picture,"
+    },
+    {
+      "t": 1403.49,
+      "text": "I like to compare plate scale to the scale on a map."
     },
     {
       "t": 1407.37,
-      "text": "A map that says \"scale 1 to 100,000\" means 1 centimeter on the paper corresponds to 1 kilometer in the real world. Plate scale is the same kind of \"map scale\" — except it converts millimeters on the CCD's focal plane into arcseconds on the real sky. Each pixel is like a tiny little square on that \"map of the sky,\" and the plate scale tells you how wide an angle, on the real sky, that square corresponds to. Did you notice that number 206265 looks familiar? That's right — this is the EXACT SAME constant we used for the Rayleigh criterion back in Part 02, when computing a telescope's diffraction limit. And it's also the EXACT SAME constant in the small-angle formula linking an astronomical distance D in astronomical units, AU, an angle theta, and a distance d in parsecs, which we learned way back in Part 01 — D(AU) = theta × d(pc)."
+      "text": "A map that says \"scale 1 to 100,000\" means 1 centimeter on the paper corresponds to 1 kilometer in the real world."
+    },
+    {
+      "t": 1415.09,
+      "text": "Plate scale is the same kind of \"map scale\" — except it converts millimeters on the CCD's focal plane into arcseconds on the real sky."
+    },
+    {
+      "t": 1423.85,
+      "text": "Each pixel is like a tiny little square on that \"map of the sky,\" and the plate scale tells you how wide an angle,"
+    },
+    {
+      "t": 1432.27,
+      "text": "on the real sky, that square corresponds to."
+    },
+    {
+      "t": 1435.07,
+      "text": "Did you notice that number 206265 looks familiar?"
+    },
+    {
+      "t": 1437.88,
+      "text": "That's right — this is the EXACT SAME constant we used for the Rayleigh criterion back in Part 02,"
+    },
+    {
+      "t": 1444.54,
+      "text": "when computing a telescope's diffraction limit."
+    },
+    {
+      "t": 1446.64,
+      "text": "And it's also the EXACT SAME constant in the small-angle formula linking an astronomical distance D in astronomical units,"
+    },
+    {
+      "t": 1453.3,
+      "text": "AU, an angle theta, and a distance d in parsecs,"
+    },
+    {
+      "t": 1456.81,
+      "text": "which we learned way back in Part 01 — D(AU) = theta × d(pc)."
     },
     {
       "t": 1461.72,
-      "text": "Three formulas, three completely different contexts — parallax in Part 01, diffraction in Part 02, and camera plate scale right here — but the SAME constant, 206265, runs through all of them. Why? Because fundamentally it's just a simple geometric number: the number of arcseconds in ONE radian. Any time you convert between a small angle in radians and that same angle in arcseconds, the number 206265 is going to show up. It's not a coincidence — it's a thread running through the mathematics of this entire course. Let me say it once more, slowly, so it really sticks: ps equals 206265 divided by f, with f in millimeters, giving ps in arcsec per millimeter. And theta — the angle one pixel covers on the sky — equals ps times dpix, the pixel size, also converted to millimeters. These two formulas are the foundation for everything we calculate in the next section — the most important section of today's episode. Section 6 — The SOAO 61cm worked example:"
+      "text": "Three formulas, three completely different contexts — parallax in Part 01, diffraction in Part 02,"
+    },
+    {
+      "t": 1467.77,
+      "text": "and camera plate scale right here — but the SAME constant, 206265, runs through all of them."
+    },
+    {
+      "t": 1474.64,
+      "text": "Why?"
+    },
+    {
+      "t": 1475.04,
+      "text": "Because fundamentally it's just a simple geometric number:"
+    },
+    {
+      "t": 1478.27,
+      "text": "the number of arcseconds in ONE radian."
+    },
+    {
+      "t": 1481.1,
+      "text": "Any time you convert between a small angle in radians and that same angle in arcseconds,"
+    },
+    {
+      "t": 1487.56,
+      "text": "the number 206265 is going to show up."
+    },
+    {
+      "t": 1490.79,
+      "text": "It's not a coincidence — it's a thread running through the mathematics of this entire course."
+    },
+    {
+      "t": 1497.24,
+      "text": "Let me say it once more, slowly, so it really sticks:"
+    },
+    {
+      "t": 1501.69,
+      "text": "ps equals 206265 divided by f, with f in millimeters, giving ps in arcsec per millimeter."
+    },
+    {
+      "t": 1508.15,
+      "text": "And theta — the angle one pixel covers on the sky — equals ps times dpix,"
+    },
+    {
+      "t": 1514.61,
+      "text": "the pixel size, also converted to millimeters."
+    },
+    {
+      "t": 1517.43,
+      "text": "These two formulas are the foundation for everything we calculate in the next section — the most important section of today's episode."
+    },
+    {
+      "t": 1526.31,
+      "text": "Section 6 — The SOAO 61cm worked example:"
     },
     {
       "t": 1529.54,
-      "text": "and a REAL contradiction in the original source material  ★ MOST IMPORTANT SECTION Here it is — the section I've been teasing since the start of the episode. We're going to take the SOAO 61cm telescope, F-ratio 13.5, which we got familiar with in Section 3, and the FLI 4K CCD we saw in the camera diagram back in Section 2, and apply the two formulas we just learned in Section 5. And you're going to see something really interesting — and really important from a methodological standpoint. Let's recall the formulas: ps = 206265/f (f in mm, ps comes out in arcsec/mm); theta = ps × dpix (dpix has to be converted from microns to millimeters, by dividing by 1000). We have: aperture diameter D = 61cm, that's 610mm, equivalent to 24 inches. Focal ratio F-ratio = 13.5. So the focal length f = D times F-ratio = 610 times 13.5. Six hundred ten times thirteen point five. That comes out to 8235. So f = 8235 millimeters. Next step: ps = 206265 divided by f = 206265 divided by 8235."
+      "text": "and a REAL contradiction in the original source material  ★ MOST IMPORTANT SECTION Here it is — the section I've been teasing since the start of the episode."
+    },
+    {
+      "t": 1542.54,
+      "text": "We're going to take the SOAO 61cm telescope, F-ratio 13.5, which we got familiar with in Section 3,"
+    },
+    {
+      "t": 1550.89,
+      "text": "and the FLI 4K CCD we saw in the camera diagram back in Section 2,"
+    },
+    {
+      "t": 1557.85,
+      "text": "and apply the two formulas we just learned in Section 5."
+    },
+    {
+      "t": 1562.96,
+      "text": "And you're going to see something really interesting — and really important from a methodological standpoint."
+    },
+    {
+      "t": 1570.39,
+      "text": "Let's recall the formulas:"
+    },
+    {
+      "t": 1572.24,
+      "text": "ps = 206265/f (f in mm,"
+    },
+    {
+      "t": 1575.03,
+      "text": "ps comes out in arcsec/mm); theta = ps × dpix (dpix has to be converted from microns to millimeters,"
+    },
+    {
+      "t": 1583.85,
+      "text": "by dividing by 1000)."
+    },
+    {
+      "t": 1585.7,
+      "text": "We have:"
+    },
+    {
+      "t": 1586.63,
+      "text": "aperture diameter D = 61cm, that's 610mm, equivalent to 24 inches."
+    },
+    {
+      "t": 1591.74,
+      "text": "Focal ratio F-ratio = 13.5."
+    },
+    {
+      "t": 1594.06,
+      "text": "So the focal length f = D times F-ratio = 610 times 13.5."
+    },
+    {
+      "t": 1600.09,
+      "text": "Six hundred ten times thirteen point five."
+    },
+    {
+      "t": 1603.34,
+      "text": "That comes out to 8235."
+    },
+    {
+      "t": 1605.66,
+      "text": "So f = 8235 millimeters."
+    },
+    {
+      "t": 1607.98,
+      "text": "Next step:"
+    },
+    {
+      "t": 1608.91,
+      "text": "ps = 206265 divided by f = 206265 divided by 8235."
     },
     {
       "t": 1614.01,
-      "text": "Two hundred six thousand two hundred sixty-five, divided by eight thousand two hundred thirty-five. That comes out to approximately 25.047, rounding to 25.05. So ps = 25.05 arcsec per millimeter. Now, the camera uses an FLI 4K CCD: 4096 by 4096 pixels, each pixel 9 microns in size. Converting 9 microns to millimeters: 9 divided by 1000, equals 0.009 millimeters. Applying the formula theta = ps times dpix: theta = 25.05 times 0.009. Twenty-five point zero five, times zero point zero zero nine. That comes out to 0.2254. So theta = 0.2254 arcsec per pixel. And the field of view — FOV — of the entire 4096-pixel chip: FOV = 4096 times theta = 4096 times 0.2254. That comes out to 923.3 arcsec. Converting to arcmin, dividing by 60: 923.3 divided by 60 equals 15.39. So FOV = 923.3 arcsec, about 15.39 arcmin on each side — picture this FOV like a square window opening up onto the night sky:"
+      "text": "Two hundred six thousand two hundred sixty-five, divided by eight thousand two hundred thirty-five."
+    },
+    {
+      "t": 1621.53,
+      "text": "That comes out to approximately 25.047, rounding to 25.05."
+    },
+    {
+      "t": 1626.37,
+      "text": "So ps = 25.05 arcsec per millimeter."
+    },
+    {
+      "t": 1630.13,
+      "text": "Now, the camera uses an FLI 4K CCD:"
+    },
+    {
+      "t": 1634.43,
+      "text": "4096 by 4096 pixels, each pixel 9 microns in size."
+    },
+    {
+      "t": 1639.8,
+      "text": "Converting 9 microns to millimeters:"
+    },
+    {
+      "t": 1642.49,
+      "text": "9 divided by 1000, equals 0.009 millimeters."
+    },
+    {
+      "t": 1646.25,
+      "text": "Applying the formula theta = ps times dpix:"
+    },
+    {
+      "t": 1650.55,
+      "text": "theta = 25.05 times 0.009."
+    },
+    {
+      "t": 1653.23,
+      "text": "Twenty-five point zero five, times zero point zero zero nine."
+    },
+    {
+      "t": 1658.6,
+      "text": "That comes out to 0.2254."
+    },
+    {
+      "t": 1661.29,
+      "text": "So theta = 0.2254 arcsec per pixel."
+    },
+    {
+      "t": 1665.05,
+      "text": "And the field of view — FOV — of the entire 4096-pixel chip:"
+    },
+    {
+      "t": 1672.04,
+      "text": "FOV = 4096 times theta = 4096 times 0.2254."
+    },
+    {
+      "t": 1676.87,
+      "text": "That comes out to 923.3 arcsec."
+    },
+    {
+      "t": 1680.09,
+      "text": "Converting to arcmin, dividing by 60:"
+    },
+    {
+      "t": 1683.32,
+      "text": "923.3 divided by 60 equals 15.39."
+    },
+    {
+      "t": 1686.54,
+      "text": "So FOV = 923.3 arcsec,"
+    },
+    {
+      "t": 1689.23,
+      "text": "about 15.39 arcmin on each side — picture this FOV like a square window opening up onto the night sky:"
     },
     {
       "t": 1699.97,
-      "text": "the whole CCD chip, even though it's only a few centimeters across in your hand, when you look through the telescope it \"sees\" a square patch of sky roughly 15 arcminutes on a side — for comparison, the full moon in the sky is about 30 arcminutes across, so this window is only about half the moon's diameter wide. And now, everyone, here's where I need to stop and really slow down. If you open up slide 17 of the original lecture deck, you'll see that slide WRITE something different from what we just calculated. The original slide states: theta = 25.05 times 9 microns divided by 1000 = 0.2295 arcsec per pixel. And FOV = 4096 times 0.2295 = 940 arcsec, that's 15.7 arcmin on each side. Do you see the difference? We just computed 0.2254, while the slide says 0.2295. We computed the FOV as 923.3 arcsec, while the slide says 940 arcsec. This is NOT a small rounding error — the discrepancy is about 1.8%, nearly 2%. And here's the most important thing I want you to understand:"
+      "text": "the whole CCD chip, even though it's only a few centimeters across in your hand,"
+    },
+    {
+      "t": 1705.98,
+      "text": "when you look through the telescope it \"sees\" a square patch of sky roughly 15 arcminutes on a side — for comparison,"
+    },
+    {
+      "t": 1714.8,
+      "text": "the full moon in the sky is about 30 arcminutes across,"
+    },
+    {
+      "t": 1719.2,
+      "text": "so this window is only about half the moon's diameter wide."
+    },
+    {
+      "t": 1723.61,
+      "text": "And now, everyone, here's where I need to stop and really slow down."
+    },
+    {
+      "t": 1728.82,
+      "text": "If you open up slide 17 of the original lecture deck,"
+    },
+    {
+      "t": 1733.23,
+      "text": "you'll see that slide WRITE something different from what we just calculated."
+    },
+    {
+      "t": 1738.03,
+      "text": "The original slide states:"
+    },
+    {
+      "t": 1739.64,
+      "text": "theta = 25.05 times 9 microns divided by 1000 = 0.2295 arcsec per pixel."
+    },
+    {
+      "t": 1745.25,
+      "text": "And FOV = 4096 times 0.2295 = 940 arcsec, that's 15.7 arcmin on each side."
+    },
+    {
+      "t": 1751.26,
+      "text": "Do you see the difference?"
+    },
+    {
+      "t": 1753.26,
+      "text": "We just computed 0.2254, while the slide says 0.2295."
+    },
+    {
+      "t": 1756.87,
+      "text": "We computed the FOV as 923.3 arcsec, while the slide says 940 arcsec."
+    },
+    {
+      "t": 1762.07,
+      "text": "This is NOT a small rounding error — the discrepancy is about 1.8%, nearly 2%."
+    },
+    {
+      "t": 1768.08,
+      "text": "And here's the most important thing I want you to understand:"
     },
     {
       "t": 1772.49,
-      "text": "THIS IS A REAL ERROR IN THE ORIGINAL LECTURER'S OWN SLIDE DECK — not a reading mistake, not an OCR error from this self-study website, not something I made up to \"test\" you. If you punch 25.05 times 9 divided by 1000 into any calculator yourself, you'll get 0.2254, not 0.2295. The very calculation the slide PRESENTS doesn't actually match the answer that SAME slide presents. This is a genuine arithmetic discrepancy, independently verified with a Python script, in this self-study project's data/verify/verifypart3imaging.py file — not just reading the slide and trusting it, but actually punching every number back into a calculator. Okay, let's run through it one more time, from the top, a bit slower, phrased a different way, so you've got this locked in for sure. We start from the telescope's aperture: six hundred ten millimeters. Multiply by the telescope's focal ratio, thirteen point five. Six hundred ten times thirteen point five gives us the focal length:"
+      "text": "THIS IS A REAL ERROR IN THE ORIGINAL LECTURER'S OWN SLIDE DECK — not a reading mistake,"
+    },
+    {
+      "t": 1779.18,
+      "text": "not an OCR error from this self-study website, not something I made up to \"test\" you."
+    },
+    {
+      "t": 1785.47,
+      "text": "If you punch 25.05 times 9 divided by 1000 into any calculator yourself, you'll get 0.2254, not 0.2295."
+    },
+    {
+      "t": 1792.54,
+      "text": "The very calculation the slide PRESENTS doesn't actually match the answer that SAME slide presents."
+    },
+    {
+      "t": 1798.44,
+      "text": "This is a genuine arithmetic discrepancy, independently verified with a Python script,"
+    },
+    {
+      "t": 1803.16,
+      "text": "in this self-study project's data/verify/verifypart3imaging.py file — not just reading the slide and trusting it,"
+    },
+    {
+      "t": 1809.06,
+      "text": "but actually punching every number back into a calculator."
+    },
+    {
+      "t": 1812.6,
+      "text": "Okay, let's run through it one more time, from the top, a bit slower, phrased a different way,"
+    },
+    {
+      "t": 1819.67,
+      "text": "so you've got this locked in for sure."
+    },
+    {
+      "t": 1822.82,
+      "text": "We start from the telescope's aperture:"
+    },
+    {
+      "t": 1825.18,
+      "text": "six hundred ten millimeters."
+    },
+    {
+      "t": 1826.75,
+      "text": "Multiply by the telescope's focal ratio, thirteen point five."
+    },
+    {
+      "t": 1830.29,
+      "text": "Six hundred ten times thirteen point five gives us the focal length:"
     },
     {
       "t": 1835.01,
-      "text": "eight thousand two hundred thirty-five millimeters. Now, take that familiar geometric constant — two hundred six thousand two hundred sixty-five — and divide it by the focal length we just found, eight thousand two hundred thirty-five. The result is twenty-five point zero four seven, rounding to twenty-five point zero five arcsec per millimeter — that's the SOAO telescope's plate scale. Now, each CCD pixel is nine microns wide. Converting to millimeters — dividing by one thousand — we get zero point zero zero nine millimeters. Multiply this number by the plate scale we just found: twenty-five point zero five, times zero point zero zero nine. And the result — punch it into your own calculator along with me — is NOT zero point two two nine five, it IS zero point two two five four arcsec per pixel. So here's the practical question:"
+      "text": "eight thousand two hundred thirty-five millimeters."
+    },
+    {
+      "t": 1837.19,
+      "text": "Now,"
+    },
+    {
+      "t": 1837.55,
+      "text": "take that familiar geometric constant — two hundred six thousand two hundred sixty-five — and divide it by the focal length we just found,"
+    },
+    {
+      "t": 1846.26,
+      "text": "eight thousand two hundred thirty-five."
+    },
+    {
+      "t": 1848.08,
+      "text": "The result is twenty-five point zero four seven,"
+    },
+    {
+      "t": 1850.98,
+      "text": "rounding to twenty-five point zero five arcsec per millimeter — that's the SOAO telescope's plate scale."
+    },
+    {
+      "t": 1856.79,
+      "text": "Now, each CCD pixel is nine microns wide."
+    },
+    {
+      "t": 1859.69,
+      "text": "Converting to millimeters — dividing by one thousand — we get zero point zero zero nine millimeters."
+    },
+    {
+      "t": 1865.86,
+      "text": "Multiply this number by the plate scale we just found:"
+    },
+    {
+      "t": 1869.49,
+      "text": "twenty-five point zero five, times zero point zero zero nine."
+    },
+    {
+      "t": 1873.12,
+      "text": "And the result — punch it into your own calculator along with me — is NOT zero point two two nine five,"
+    },
+    {
+      "t": 1881.11,
+      "text": "it IS zero point two two five four arcsec per pixel."
+    },
+    {
+      "t": 1885.1,
+      "text": "So here's the practical question:"
     },
     {
       "t": 1886.91,
-      "text": "if you're doing a homework problem, or actually designing an observing setup, which number should you use — 0.2295 arcsec per pixel like the slide states, or 0.2254 arcsec per pixel like the actual arithmetic gives you? This self-study project's answer is very clear: use 0.2254 arcsec per pixel, because that's the number that correctly MATCHES the arithmetic — you can verify it yourself with any calculator. But if some exam, or some other document, quotes the original slide's number verbatim — 0.2295 — you should know that number does exist in the source material, and report both, rather than hiding the contradiction. This is the principle of academic transparency: you don't silently \"fix\" the original source material, you openly present both numbers, along with an explanation of why one of them doesn't check out arithmetically."
+      "text": "if you're doing a homework problem, or actually designing an observing setup,"
+    },
+    {
+      "t": 1891.63,
+      "text": "which number should you use — 0.2295 arcsec per pixel like the slide states,"
+    },
+    {
+      "t": 1897.13,
+      "text": "or 0.2254 arcsec per pixel like the actual arithmetic gives you?"
+    },
+    {
+      "t": 1901.45,
+      "text": "This self-study project's answer is very clear:"
+    },
+    {
+      "t": 1904.2,
+      "text": "use 0.2254 arcsec per pixel,"
+    },
+    {
+      "t": 1906.17,
+      "text": "because that's the number that correctly MATCHES the arithmetic — you can verify it yourself with any calculator."
+    },
+    {
+      "t": 1913.24,
+      "text": "But if some exam, or some other document,"
+    },
+    {
+      "t": 1916.38,
+      "text": "quotes the original slide's number verbatim — 0.2295 — you should know that number does exist in the source material,"
+    },
+    {
+      "t": 1924.24,
+      "text": "and report both, rather than hiding the contradiction."
+    },
+    {
+      "t": 1927.39,
+      "text": "This is the principle of academic transparency:"
+    },
+    {
+      "t": 1930.14,
+      "text": "you don't silently \"fix\" the original source material, you openly present both numbers,"
+    },
+    {
+      "t": 1935.24,
+      "text": "along with an explanation of why one of them doesn't check out arithmetically."
     },
     {
       "t": 1940.35,
-      "text": "You know, what makes this little story worth retelling isn't that the 1.8% error itself is some huge deal — a 1.8% discrepancy in a telescope's field of view isn't usually going to bring down an entire research project. What makes it worth retelling is HOW this error got CAUGHT. This self-study project only caught it because someone ACTIVELY took every number off the slide, wrote it up as a piece of Python code, and made the computer recompute everything from scratch — instead of just reading the slide, seeing a formula, seeing some numbers, and immediately trusting it because \"it's the lecturer's slide, it's probably not wrong.\" That attitude — \"always recompute, always independently verify\" — is the biggest lesson of this whole section, bigger than the number 0.2254 or 0.2295 itself."
+      "text": "You know,"
+    },
+    {
+      "t": 1941.08,
+      "text": "what makes this little story worth retelling isn't that the 1.8% error itself is some huge deal — a 1.8% discrepancy in a telescope's field of view isn't usually going to bring down an entire research project."
+    },
+    {
+      "t": 1954.56,
+      "text": "What makes it worth retelling is HOW this error got CAUGHT."
+    },
+    {
+      "t": 1958.57,
+      "text": "This self-study project only caught it because someone ACTIVELY took every number off the slide,"
+    },
+    {
+      "t": 1964.04,
+      "text": "wrote it up as a piece of Python code,"
+    },
+    {
+      "t": 1967.32,
+      "text": "and made the computer recompute everything from scratch — instead of just reading the slide, seeing a formula,"
+    },
+    {
+      "t": 1973.88,
+      "text": "seeing some numbers, and immediately trusting it because \"it's the lecturer's slide,"
+    },
+    {
+      "t": 1978.25,
+      "text": "it's probably not wrong.\" That attitude — \"always recompute,"
+    },
+    {
+      "t": 1981.53,
+      "text": "always independently verify\" — is the biggest lesson of this whole section,"
+    },
+    {
+      "t": 1985.9,
+      "text": "bigger than the number 0.2254 or 0.2295 itself."
     },
     {
       "t": 1988.82,
-      "text": "And hang on to this methodological lesson tightly, because in Part 10, the very last part of the entire series, we're going to run into EXACTLY this same kind of story again — except that time it won't be a 1.8% discrepancy in a field of view, it'll be an error thousands of times larger in a star-formation-rate calculation for the most distant galaxy ever known, named GNz11 — also caught the exact same way: don't trust it, recompute it. To close out this most important section, let me say it once more, nice and slow: SOAO, 61 centimeters, F-ratio 13.5. Focal length: 8235 millimeters. Plate scale: 25.05 arcsec per millimeter — that number is correct. 9-micron pixels. The correct theta: 0.2254 arcsec per pixel — NOT 0.2295 as the slide states. The correct FOV: 923.3 arcsec, that's 15.39 arcmin — NOT 940 arcsec, 15.7 arcmin, as the slide states."
+      "text": "And hang on to this methodological lesson tightly, because in Part 10,"
+    },
+    {
+      "t": 1994.12,
+      "text": "the very last part of the entire series,"
+    },
+    {
+      "t": 1997.66,
+      "text": "we're going to run into EXACTLY this same kind of story again — except that time it won't be a 1.8% discrepancy in a field of view,"
+    },
+    {
+      "t": 2009.6,
+      "text": "it'll be an error thousands of times larger in a star-formation-rate calculation for the most distant galaxy ever known,"
+    },
+    {
+      "t": 2018.0,
+      "text": "named GNz11 — also caught the exact same way:"
+    },
+    {
+      "t": 2021.98,
+      "text": "don't trust it, recompute it."
+    },
+    {
+      "t": 2024.19,
+      "text": "To close out this most important section, let me say it once more, nice and slow:"
+    },
+    {
+      "t": 2031.27,
+      "text": "SOAO, 61 centimeters, F-ratio 13.5."
+    },
+    {
+      "t": 2033.48,
+      "text": "Focal length:"
+    },
+    {
+      "t": 2034.37,
+      "text": "8235 millimeters."
+    },
+    {
+      "t": 2035.25,
+      "text": "Plate scale:"
+    },
+    {
+      "t": 2036.14,
+      "text": "25.05 arcsec per millimeter — that number is correct."
+    },
+    {
+      "t": 2040.12,
+      "text": "9-micron pixels."
+    },
+    {
+      "t": 2041.0,
+      "text": "The correct theta:"
+    },
+    {
+      "t": 2042.33,
+      "text": "0.2254 arcsec per pixel — NOT 0.2295 as the slide states."
+    },
+    {
+      "t": 2047.19,
+      "text": "The correct FOV:"
+    },
+    {
+      "t": 2048.52,
+      "text": "923.3 arcsec, that's 15.39 arcmin — NOT 940 arcsec, 15.7 arcmin, as the slide states."
     },
     {
       "t": 2055.15,
-      "text": "Section 7 — Recap & quick Q&A Alright, let's do a quick recap of all of Part 06 with a chain of four questions — try answering each one in your head before you hear the answer. Question one: What are the three ways to use light in astronomy? — Imaging, Photometry, Spectroscopy — pictures, relative brightness, full spectra — ordered by increasing information content. Question two: What's the minimum Nyquist sampling, in pixels per resolution element? — Two pixels is the absolute minimum; four to five pixels is the safe, oversampled zone. Question three: What's the plate scale formula? — ps equals 206265 divided by f, with f in millimeters; and theta, the angle per pixel, equals ps times dpix. Question four, the most important one: Where's the contradiction in the SOAO worked example?"
+      "text": "Section 7 — Recap & quick Q&A Alright,"
+    },
+    {
+      "t": 2058.31,
+      "text": "let's do a quick recap of all of Part 06 with a chain of four questions — try answering each one in your head before you hear the answer."
+    },
+    {
+      "t": 2069.78,
+      "text": "Question one:"
+    },
+    {
+      "t": 2070.57,
+      "text": "What are the three ways to use light in astronomy?"
+    },
+    {
+      "t": 2074.52,
+      "text": "— Imaging, Photometry, Spectroscopy — pictures, relative brightness, full spectra — ordered by increasing information content."
+    },
+    {
+      "t": 2080.85,
+      "text": "Question two:"
+    },
+    {
+      "t": 2081.64,
+      "text": "What's the minimum Nyquist sampling, in pixels per resolution element?"
+    },
+    {
+      "t": 2085.59,
+      "text": "— Two pixels is the absolute minimum; four to five pixels is the safe, oversampled zone."
+    },
+    {
+      "t": 2091.92,
+      "text": "Question three:"
+    },
+    {
+      "t": 2092.71,
+      "text": "What's the plate scale formula?"
+    },
+    {
+      "t": 2094.69,
+      "text": "— ps equals 206265 divided by f, with f in millimeters; and theta, the angle per pixel,"
+    },
+    {
+      "t": 2101.41,
+      "text": "equals ps times dpix."
+    },
+    {
+      "t": 2102.99,
+      "text": "Question four, the most important one:"
+    },
+    {
+      "t": 2105.36,
+      "text": "Where's the contradiction in the SOAO worked example?"
     },
     {
       "t": 2108.53,
-      "text": "— The original slide states theta = 0.2295 arcsec/pixel and FOV = 940 arcsec, but the actual arithmetic, using that very same slide's own formula and numbers, gives 0.2254 arcsec/pixel and FOV = 923.3 arcsec — a genuine arithmetic discrepancy of about 1.8%, independently confirmed by computer. If you can answer those four questions smoothly, that means you've got a solid grip on all of Part 06. Section 8 — A known gap: Statistics & Python hasn't been covered Quick section here, just repeating something already mentioned back in Part 01 and Part 02, so you don't get the impression the course \"forgot\" about it. Right from the course's very first syllabus slide, there's a mention of an example about the sheer scale of data in modern astronomy — like the LSST survey, covering up to 20,000 square degrees of sky, across 6 different color bands."
+      "text": "— The original slide states theta = 0.2295 arcsec/pixel and FOV = 940 arcsec, but the actual arithmetic,"
+    },
+    {
+      "t": 2115.64,
+      "text": "using that very same slide's own formula and numbers,"
+    },
+    {
+      "t": 2119.2,
+      "text": "gives 0.2254 arcsec/pixel and FOV = 923.3 arcsec — a genuine arithmetic discrepancy of about 1.8%,"
+    },
+    {
+      "t": 2125.53,
+      "text": "independently confirmed by computer."
+    },
+    {
+      "t": 2127.11,
+      "text": "If you can answer those four questions smoothly,"
+    },
+    {
+      "t": 2130.27,
+      "text": "that means you've got a solid grip on all of Part 06."
+    },
+    {
+      "t": 2135.01,
+      "text": "Section 8 — A known gap:"
+    },
+    {
+      "t": 2137.39,
+      "text": "Statistics & Python hasn't been covered Quick section here,"
+    },
+    {
+      "t": 2140.95,
+      "text": "just repeating something already mentioned back in Part 01 and Part 02,"
+    },
+    {
+      "t": 2145.69,
+      "text": "so you don't get the impression the course \"forgot\" about it."
+    },
+    {
+      "t": 2150.04,
+      "text": "Right from the course's very first syllabus slide,"
+    },
+    {
+      "t": 2153.2,
+      "text": "there's a mention of an example about the sheer scale of data in modern astronomy — like the LSST survey,"
+    },
+    {
+      "t": 2161.11,
+      "text": "covering up to 20,000 square degrees of sky, across 6 different color bands."
     },
     {
       "t": 2166.25,
-      "text": "To handle that volume of data, you need serious Statistics tools and Python programming — not just hand calculations like the ones we just did with SOAO. But, I have to be upfront with you: in the source material this podcast is based on, the actual content on Statistics and Python HASN'T been built out — it's only PROMISED on the syllabus slide, with no real content behind it yet. So, following this entire project's rule against making things up, this podcast isn't going to invent a Statistics/Python lesson that doesn't actually exist. I'm just flagging it briefly here, as a \"known gap,\" so you understand this is a REAL hole in the source material, not something this podcast skipped over. Section 9 — Bridge to Part 07 So, through today's Part 06, we've accomplished something pretty big:"
+      "text": "To handle that volume of data,"
+    },
+    {
+      "t": 2168.36,
+      "text": "you need serious Statistics tools and Python programming — not just hand calculations like the ones we just did with SOAO."
+    },
+    {
+      "t": 2175.74,
+      "text": "But, I have to be upfront with you:"
+    },
+    {
+      "t": 2178.55,
+      "text": "in the source material this podcast is based on,"
+    },
+    {
+      "t": 2181.71,
+      "text": "the actual content on Statistics and Python HASN'T been built out — it's only PROMISED on the syllabus slide,"
+    },
+    {
+      "t": 2188.39,
+      "text": "with no real content behind it yet."
+    },
+    {
+      "t": 2190.85,
+      "text": "So, following this entire project's rule against making things up,"
+    },
+    {
+      "t": 2194.37,
+      "text": "this podcast isn't going to invent a Statistics/Python lesson that doesn't actually exist."
+    },
+    {
+      "t": 2198.94,
+      "text": "I'm just flagging it briefly here,"
+    },
+    {
+      "t": 2201.05,
+      "text": "as a \"known gap,\" so you understand this is a REAL hole in the source material,"
+    },
+    {
+      "t": 2206.67,
+      "text": "not something this podcast skipped over."
+    },
+    {
+      "t": 2208.78,
+      "text": "Section 9 — Bridge to Part 07 So, through today's Part 06, we've accomplished something pretty big:"
     },
     {
       "t": 2214.75,
-      "text": "properly designing a complete camera system — understanding every physical part of it, from the Dewar to the filter wheel; choosing the right pixel sampling, Nyquist; and most importantly, correctly computing the plate scale, turning a lifeless pixel number into a real angle on the sky — plus an extremely valuable methodological lesson about never blindly trusting a number, no matter how \"official\" it looks. But, there's something we've quietly assumed throughout this whole part, without ever saying it out loud: we assumed that the light from a star, a point source, lands neatly on EXACTLY one point on the image. That's not actually how it works. A CCD image, even with the plate scale correctly computed, even with sensible Nyquist sampling, is NEVER a perfectly clean point. It's always \"smeared\" out, blurred, into a characteristic shape determined by the optical system and the atmosphere together — that shape is called the PSF, the Point Spread Function."
+      "text": "properly designing a complete camera system — understanding every physical part of it,"
+    },
+    {
+      "t": 2219.38,
+      "text": "from the Dewar to the filter wheel; choosing the right pixel sampling, Nyquist; and most importantly,"
+    },
+    {
+      "t": 2225.07,
+      "text": "correctly computing the plate scale,"
+    },
+    {
+      "t": 2226.85,
+      "text": "turning a lifeless pixel number into a real angle on the sky — plus an extremely valuable methodological lesson about never blindly trusting a number,"
+    },
+    {
+      "t": 2235.75,
+      "text": "no matter how \"official\" it looks."
+    },
+    {
+      "t": 2237.88,
+      "text": "But, there's something we've quietly assumed throughout this whole part, without ever saying it out loud:"
+    },
+    {
+      "t": 2243.58,
+      "text": "we assumed that the light from a star, a point source,"
+    },
+    {
+      "t": 2247.49,
+      "text": "lands neatly on EXACTLY one point on the image."
+    },
+    {
+      "t": 2250.69,
+      "text": "That's not actually how it works."
+    },
+    {
+      "t": 2252.83,
+      "text": "A CCD image, even with the plate scale correctly computed, even with sensible Nyquist sampling,"
+    },
+    {
+      "t": 2258.17,
+      "text": "is NEVER a perfectly clean point."
+    },
+    {
+      "t": 2260.3,
+      "text": "It's always \"smeared\" out, blurred,"
+    },
+    {
+      "t": 2262.08,
+      "text": "into a characteristic shape determined by the optical system and the atmosphere together — that shape is called the PSF,"
+    },
+    {
+      "t": 2269.2,
+      "text": "the Point Spread Function."
     },
     {
       "t": 2270.62,
-      "text": "And to understand what the PSF actually is, how convolution works, how hard the inverse problem of deconvolution gets, and how a clever technique called \"Lucky Imaging\" fights back against atmospheric turbulence — complete with formulas, complete with real numbers — that's going to be the entire content of Part 07, coming up right after this. See you in Part 07. (End of Part 06 — Camera Systems & Imaging 1/2)"
+      "text": "And to understand what the PSF actually is, how convolution works,"
+    },
+    {
+      "t": 2274.79,
+      "text": "how hard the inverse problem of deconvolution gets,"
+    },
+    {
+      "t": 2277.81,
+      "text": "and how a clever technique called \"Lucky Imaging\" fights back against atmospheric turbulence — complete with formulas,"
+    },
+    {
+      "t": 2284.25,
+      "text": "complete with real numbers — that's going to be the entire content of Part 07,"
+    },
+    {
+      "t": 2289.93,
+      "text": "coming up right after this."
+    },
+    {
+      "t": 2291.83,
+      "text": "See you in Part 07."
+    },
+    {
+      "t": 2293.72,
+      "text": "(End of Part 06 — Camera Systems & Imaging 1/2)"
     }
   ]
 }

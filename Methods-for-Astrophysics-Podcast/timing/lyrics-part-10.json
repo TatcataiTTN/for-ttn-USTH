@@ -4,211 +4,2591 @@
   "lines": [
     {
       "t": 0.0,
-      "text": "Part 10 — Case Study GNz11 (2/2): AB Magnitude, UV Luminosity, MUV, SFR & Wrap-up of the Whole Series Full spoken script — one narrator. Source: site/build/buildlecturepart4.py slides 17-23 (Javier Álvarez-Márquez, VSOA9, Quy Nhơn, July 2025 — not a lecture by Phạm Tuấn Anh), data/verify/verifypart4jwstphotometry.py, the notebook GNz11Photomallbands.ipynb, site/exercises/aperture-photometry-jwst/bank-data.js. Target read-aloud length: over 130 minutes. Section 1 — Picking Up the Thread from Part 09 (8-10 minutes) Welcome back, everyone, to the very last part, Part 10, of the full ten-part \"Methods for Astrophysics\" podcast. If you just finished listening to Part 09, you're exactly where you need to be — and if you jumped straight in here, let me give you a very quick recap, and then we'll move on; I won't re-teach the formulas from scratch, because Part 09 already covered them in full. In Part 09, we did four things."
+      "text": "Part 10 — Case Study GNz11 (2/2):"
+    },
+    {
+      "t": 3.42,
+      "text": "AB Magnitude, UV Luminosity, MUV, SFR & Wrap-up of the Whole Series Full spoken script — one narrator."
+    },
+    {
+      "t": 12.22,
+      "text": "Source:"
+    },
+    {
+      "t": 12.71,
+      "text": "site/build/buildlecturepart4.py slides 17-23 (Javier Álvarez-Márquez, VSOA9, Quy Nhơn, July 2025 — not a lecture by Phạm Tuấn Anh),"
+    },
+    {
+      "t": 21.5,
+      "text": "data/verify/verifypart4jwstphotometry.py, the notebook GNz11Photomallbands.ipynb, site/exercises/aperture-photometry-jwst/bank-data.js."
+    },
+    {
+      "t": 23.94,
+      "text": "Target read-aloud length:"
+    },
+    {
+      "t": 25.41,
+      "text": "over 130 minutes."
+    },
+    {
+      "t": 26.88,
+      "text": "Section 1 — Picking Up the Thread from Part 09 (8-10 minutes) Welcome back, everyone,"
+    },
+    {
+      "t": 34.21,
+      "text": "to the very last part, Part 10, of the full ten-part \"Methods for Astrophysics\" podcast."
+    },
+    {
+      "t": 41.54,
+      "text": "If you just finished listening to Part 09,"
+    },
+    {
+      "t": 45.45,
+      "text": "you're exactly where you need to be — and if you jumped straight in here,"
+    },
+    {
+      "t": 52.78,
+      "text": "let me give you a very quick recap,"
+    },
+    {
+      "t": 56.69,
+      "text": "and then we'll move on; I won't re-teach the formulas from scratch,"
+    },
+    {
+      "t": 62.55,
+      "text": "because Part 09 already covered them in full."
+    },
+    {
+      "t": 66.46,
+      "text": "In Part 09, we did four things."
     },
     {
       "t": 69.88,
-      "text": "One, we identified GNz11 — an extremely distant galaxy, at z around 10.6 — through a phenomenon called \"dropout\": the galaxy completely disappears in the bluer bands, because its ultraviolet light, on its journey of more than 13 billion light-years to reach us, got completely absorbed by neutral hydrogen gas lying between galaxies — this is called the Lyman-break threshold. Two, we opened DS9 to LOOK WITH OUR OWN EYES before trusting any number at all — this \"sanity check\" step can never be skipped. Three, we used the aperture-photometry formula — with an aperture circle of radius 0.35 arcseconds, and an annulus running from 0.40 to 0.80 arcseconds to measure the sky background behind it — think of it like an archery target with a small circle in the middle that scoops up all of the galaxy's light, surrounded by a wider ring, set a little further out, whose only job is to measure how bright the \"empty sky\" around it is, so we can subtract that out."
+      "text": "One, we identified GNz11 — an extremely distant galaxy,"
+    },
+    {
+      "t": 73.08,
+      "text": "at z around 10.6 — through a phenomenon called \"dropout\":"
+    },
+    {
+      "t": 76.65,
+      "text": "the galaxy completely disappears in the bluer bands, because its ultraviolet light,"
+    },
+    {
+      "t": 80.92,
+      "text": "on its journey of more than 13 billion light-years to reach us,"
+    },
+    {
+      "t": 85.19,
+      "text": "got completely absorbed by neutral hydrogen gas lying between galaxies — this is called the Lyman-break threshold."
+    },
+    {
+      "t": 91.24,
+      "text": "Two,"
+    },
+    {
+      "t": 91.6,
+      "text": "we opened DS9 to LOOK WITH OUR OWN EYES before trusting any number at all — this \"sanity check\" step can never be skipped."
+    },
+    {
+      "t": 100.15,
+      "text": "Three, we used the aperture-photometry formula — with an aperture circle of radius 0.35 arcseconds,"
+    },
+    {
+      "t": 105.49,
+      "text": "and an annulus running from 0.40 to 0.80 arcseconds to measure the sky background behind it — think of it like an archery target with a small circle in the middle that scoops up all of the galaxy's light,"
+    },
+    {
+      "t": 119.37,
+      "text": "surrounded by a wider ring, set a little further out,"
+    },
+    {
+      "t": 122.94,
+      "text": "whose only job is to measure how bright the \"empty sky\" around it is,"
+    },
+    {
+      "t": 127.92,
+      "text": "so we can subtract that out."
     },
     {
       "t": 130.06,
-      "text": "Four, we corrected the result with the Apercorr factor, because a 0.35″ aperture doesn't catch 100% of the source's light — it only catches a fraction — so we have to scale back up to compensate. All of those formulas — the annulus, Apercorr, aperture photometry — Part 09 already taught in full. Today, in Part 10, we are NOT going to repeat those formulas again. Part 10 does something different: we take those exact same formulas, apply them for real to GNz11's actual data, and see whether the number we measure ourselves — using this very project's own notebook — matches what the scientific community has already published. And then we go one step further: starting from a simple flux number, we'll work out the absolute brightness of an entire galaxy, and from there, the star formation rate — abbreviated SFR — of a galaxy thirteen billion light-years away from us. Sounds like a stretch, right?"
+      "text": "Four, we corrected the result with the Apercorr factor,"
+    },
+    {
+      "t": 133.31,
+      "text": "because a 0.35″ aperture doesn't catch 100% of the source's light — it only catches a fraction — so we have to scale back up to compensate."
+    },
+    {
+      "t": 143.05,
+      "text": "All of those formulas — the annulus, Apercorr, aperture photometry — Part 09 already taught in full."
+    },
+    {
+      "t": 149.19,
+      "text": "Today, in Part 10, we are NOT going to repeat those formulas again."
+    },
+    {
+      "t": 153.88,
+      "text": "Part 10 does something different:"
+    },
+    {
+      "t": 155.68,
+      "text": "we take those exact same formulas, apply them for real to GNz11's actual data,"
+    },
+    {
+      "t": 160.74,
+      "text": "and see whether the number we measure ourselves — using this very project's own notebook — matches what the scientific community has already published."
+    },
+    {
+      "t": 169.4,
+      "text": "And then we go one step further:"
+    },
+    {
+      "t": 171.93,
+      "text": "starting from a simple flux number, we'll work out the absolute brightness of an entire galaxy,"
+    },
+    {
+      "t": 177.7,
+      "text": "and from there,"
+    },
+    {
+      "t": 178.79,
+      "text": "the star formation rate — abbreviated SFR — of a galaxy thirteen billion light-years away from us."
+    },
+    {
+      "t": 184.92,
+      "text": "Sounds like a stretch, right?"
     },
     {
       "t": 186.73,
-      "text": "But that's exactly the content of Section 4 today, the longest section, and the most important one in all of Part 10 — and honestly, it might be the single most important section in the entire ten-part podcast, because it contains a true story about a mistake that was found and fixed — a methodological lesson that I want you to remember even longer than the formulas themselves. One thing I'll restate briefly, since we already covered it thoroughly in Part 09: the GNz11 content — both Part 09 and Part 10 — is NOT a lecture by Mr. Phạm Tuấn Anh, who taught the first eight parts of this series. This is a lecture by a guest instructor, Javier Álvarez-Márquez, presented at VSOA9, the ninth Vietnam School of Astrophysics, held in Quy Nhơn in July 2025."
+      "text": "But that's exactly the content of Section 4 today, the longest section,"
+    },
+    {
+      "t": 190.94,
+      "text": "and the most important one in all of Part 10 — and honestly,"
+    },
+    {
+      "t": 195.5,
+      "text": "it might be the single most important section in the entire ten-part podcast,"
+    },
+    {
+      "t": 200.07,
+      "text": "because it contains a true story about a mistake that was found and fixed — a methodological lesson that I want you to remember even longer than the formulas themselves."
+    },
+    {
+      "t": 210.6,
+      "text": "One thing I'll restate briefly, since we already covered it thoroughly in Part 09:"
+    },
+    {
+      "t": 215.52,
+      "text": "the GNz11 content — both Part 09 and Part 10 — is NOT a lecture by Mr."
+    },
+    {
+      "t": 221.49,
+      "text": "Phạm Tuấn Anh, who taught the first eight parts of this series."
+    },
+    {
+      "t": 225.7,
+      "text": "This is a lecture by a guest instructor, Javier Álvarez-Márquez, presented at VSOA9,"
+    },
+    {
+      "t": 230.27,
+      "text": "the ninth Vietnam School of Astrophysics, held in Quy Nhơn in July 2025."
     },
     {
       "t": 234.83,
-      "text": "I'm repeating this not because it matters scientifically, but because it matters for being honest about sources — you need to know clearly whose voice you're hearing, so that if you ever need to look up the original material later, you'll know exactly where to look. Alright, let's get to work. In the next section, we're going to look at the real numbers — and this is one of the most exciting moments in this entire case study. Section 2 — The Real Numbers: the Notebook's Own Measurement Matches the Published Science Within 1 Nanojansky (15-18 minutes) Before we dive into the numbers, I want you to pause for a moment — close your eyes for a second if that's convenient — and really picture what I'm about to describe. The light we're about to talk about — the light behind the five flux numbers we're about to read out — left GNz11 when the universe was only about four hundred million years old, which is only \"a few percent\" of the universe's current age."
+      "text": "I'm repeating this not because it matters scientifically,"
+    },
+    {
+      "t": 237.27,
+      "text": "but because it matters for being honest about sources — you need to know clearly whose voice you're hearing,"
+    },
+    {
+      "t": 243.05,
+      "text": "so that if you ever need to look up the original material later,"
+    },
+    {
+      "t": 247.01,
+      "text": "you'll know exactly where to look."
+    },
+    {
+      "t": 248.83,
+      "text": "Alright, let's get to work."
+    },
+    {
+      "t": 250.36,
+      "text": "In the next section,"
+    },
+    {
+      "t": 251.57,
+      "text": "we're going to look at the real numbers — and this is one of the most exciting moments in this entire case study."
+    },
+    {
+      "t": 258.58,
+      "text": "Section 2 — The Real Numbers:"
+    },
+    {
+      "t": 260.4,
+      "text": "the Notebook's Own Measurement Matches the Published Science Within 1 Nanojansky (15-18 minutes) Before we dive into the numbers,"
+    },
+    {
+      "t": 266.19,
+      "text": "I want you to pause for a moment — close your eyes for a second if that's convenient — and really picture what I'm about to describe."
+    },
+    {
+      "t": 274.41,
+      "text": "The light we're about to talk about — the light behind the five flux numbers we're about to read out — left GNz11 when the universe was only about four hundred million years old,"
+    },
+    {
+      "t": 284.76,
+      "text": "which is only \"a few percent\" of the universe's current age."
     },
     {
       "t": 288.11,
-      "text": "It flew through empty space, non-stop, for more than thirteen billion years, before finally landing right on the mirror of the James Webb telescope. In other words, what we \"see\" and are about to measure right now is not GNz11 \"as it is now\" — it may well have turned into something completely different by now, or it may no longer exist in that form at all — what we have is a snapshot, frozen in time, of itself at one extremely distant moment. Every flux number we're about to read out is, therefore, a piece of fossil light, carrying information about a galaxy from when the universe was still very young. And an abbreviation is going to keep popping up from here on: nJy, read as \"nano-jansky,\" a unit for measuring extremely tiny flux, used for extremely faint sources like high-redshift galaxies."
+      "text": "It flew through empty space, non-stop, for more than thirteen billion years,"
+    },
+    {
+      "t": 292.03,
+      "text": "before finally landing right on the mirror of the James Webb telescope."
+    },
+    {
+      "t": 295.95,
+      "text": "In other words,"
+    },
+    {
+      "t": 296.93,
+      "text": "what we \"see\" and are about to measure right now is not GNz11 \"as it is now\" — it may well have turned into something completely different by now,"
+    },
+    {
+      "t": 306.42,
+      "text": "or it may no longer exist in that form at all — what we have is a snapshot,"
+    },
+    {
+      "t": 312.3,
+      "text": "frozen in time, of itself at one extremely distant moment."
+    },
+    {
+      "t": 315.57,
+      "text": "Every flux number we're about to read out is, therefore, a piece of fossil light,"
+    },
+    {
+      "t": 320.48,
+      "text": "carrying information about a galaxy from when the universe was still very young."
+    },
+    {
+      "t": 324.73,
+      "text": "And an abbreviation is going to keep popping up from here on:"
+    },
+    {
+      "t": 328.65,
+      "text": "nJy, read as \"nano-jansky,\" a unit for measuring extremely tiny flux,"
+    },
+    {
+      "t": 332.25,
+      "text": "used for extremely faint sources like high-redshift galaxies."
     },
     {
       "t": 334.87,
-      "text": "A jansky is already a small unit in radio astronomy, and this is a billionth of that — which should give you a sense of just how faint GNz11 is to our telescope, even though it's one of the brightest galaxies known at that distance: its light, after a thirteen-billion-year journey, is so weak by the time it reaches the James Webb mirror that we need a unit as small as one-billionth of a jansky just to measure it. Now, here's the exciting part. Slide 17 of the original lecture, in the true spirit of a hands-on guided session, leaves a question BLANK — a pause for learners to work it out themselves before seeing the answer. Of course, when you're listening to a podcast alone, there's no one standing there waiting for you to finish the calculation, so slide 18 — where the real answer appears — is where we're going to stop and really dig in."
+      "text": "A jansky is already a small unit in radio astronomy,"
+    },
+    {
+      "t": 337.9,
+      "text": "and this is a billionth of that — which should give you a sense of just how faint GNz11 is to our telescope,"
+    },
+    {
+      "t": 344.88,
+      "text": "even though it's one of the brightest galaxies known at that distance:"
+    },
+    {
+      "t": 348.52,
+      "text": "its light, after a thirteen-billion-year journey,"
+    },
+    {
+      "t": 350.34,
+      "text": "is so weak by the time it reaches the James Webb mirror that we need a unit as small as one-billionth of a jansky just to measure it."
+    },
+    {
+      "t": 358.83,
+      "text": "Now, here's the exciting part."
+    },
+    {
+      "t": 360.35,
+      "text": "Slide 17 of the original lecture, in the true spirit of a hands-on guided session,"
+    },
+    {
+      "t": 364.89,
+      "text": "leaves a question BLANK — a pause for learners to work it out themselves before seeing the answer."
+    },
+    {
+      "t": 370.35,
+      "text": "Of course, when you're listening to a podcast alone,"
+    },
+    {
+      "t": 373.08,
+      "text": "there's no one standing there waiting for you to finish the calculation,"
+    },
+    {
+      "t": 376.72,
+      "text": "so slide 18 — where the real answer appears — is where we're going to stop and really dig in."
     },
     {
       "t": 382.79,
-      "text": "The published answer, quoted directly from Tacchella and collaborators, 2023 — this is the team of scientists who published the official JWST analysis results for GNz11 — is five flux numbers, measured in five different filter bands of the James Webb telescope's NIRCam camera: F150W equals 68, plus or minus 3 nanojansky. F200W equals 157, plus or minus 3 nanojansky. F277W equals 135, plus or minus 2 nanojansky. F356W equals 131, plus or minus 2 nanojansky. F444W equals 141, plus or minus 2 nanojansky. That's the data FROM THE PUBLISHED, PEER-REVIEWED SCIENTIFIC PAPER. Now, here's the part I want you to pay special attention to: the project behind this lecture series didn't just COPY those five numbers down from the slide."
+      "text": "The published answer, quoted directly from Tacchella and collaborators,"
+    },
+    {
+      "t": 387.16,
+      "text": "2023 — this is the team of scientists who published the official JWST analysis results for GNz11 — is five flux numbers,"
+    },
+    {
+      "t": 397.86,
+      "text": "measured in five different filter bands of the James Webb telescope's NIRCam camera:"
+    },
+    {
+      "t": 404.17,
+      "text": "F150W equals 68, plus or minus 3 nanojansky."
+    },
+    {
+      "t": 408.06,
+      "text": "F200W equals 157, plus or minus 3 nanojansky."
+    },
+    {
+      "t": 411.95,
+      "text": "F277W equals 135, plus or minus 2 nanojansky."
+    },
+    {
+      "t": 415.84,
+      "text": "F356W equals 131, plus or minus 2 nanojansky."
+    },
+    {
+      "t": 419.73,
+      "text": "F444W equals 141, plus or minus 2 nanojansky."
+    },
+    {
+      "t": 423.61,
+      "text": "That's the data FROM THE PUBLISHED, PEER-REVIEWED SCIENTIFIC PAPER."
+    },
+    {
+      "t": 427.99,
+      "text": "Now, here's the part I want you to pay special attention to:"
+    },
+    {
+      "t": 433.82,
+      "text": "the project behind this lecture series didn't just COPY those five numbers down from the slide."
     },
     {
       "t": 441.6,
-      "text": "This project has its own Jupyter notebook — the file is called GNz11Photomallbands.ipynb — written using the exact same method, the exact same code this course provides, run DIRECTLY on the real FITS image data for all ten NIRCam bands, completely independently, without looking at the published answer beforehand. And the result this notebook measured for itself is: F150W equals 68.3 nanojansky. F200W equals 157.3 nanojansky. F277W equals 135.2 nanojansky. F356W equals 131.1 nanojansky. F444W equals 141.2 nanojansky. Did you catch that? Let me read it again, side by side so it's easy to compare: band F150W, published 68, measured 68.3. Band F200W, published 157, measured 157.3. Band F277W, published 135, measured 135.2. Band F356W, published 131, measured 131.1. Band F444W, published 141, measured 141.2. Every single band, no exceptions, the difference falls within about one nanojansky."
+      "text": "This project has its own Jupyter notebook — the file is called GNz11Photomallbands.ipynb — written using the exact same method,"
+    },
+    {
+      "t": 454.46,
+      "text": "the exact same code this course provides,"
+    },
+    {
+      "t": 458.96,
+      "text": "run DIRECTLY on the real FITS image data for all ten NIRCam bands, completely independently,"
+    },
+    {
+      "t": 468.61,
+      "text": "without looking at the published answer beforehand."
+    },
+    {
+      "t": 473.11,
+      "text": "And the result this notebook measured for itself is:"
+    },
+    {
+      "t": 478.9,
+      "text": "F150W equals 68.3 nanojansky."
+    },
+    {
+      "t": 481.47,
+      "text": "F200W equals 157.3 nanojansky."
+    },
+    {
+      "t": 484.05,
+      "text": "F277W equals 135.2 nanojansky."
+    },
+    {
+      "t": 486.62,
+      "text": "F356W equals 131.1 nanojansky."
+    },
+    {
+      "t": 489.19,
+      "text": "F444W equals 141.2 nanojansky."
+    },
+    {
+      "t": 491.76,
+      "text": "Did you catch that?"
+    },
+    {
+      "t": 494.34,
+      "text": "Let me read it again, side by side so it's easy to compare:"
+    },
+    {
+      "t": 502.7,
+      "text": "band F150W, published 68, measured 68.3."
+    },
+    {
+      "t": 506.56,
+      "text": "Band F200W, published 157, measured 157.3."
+    },
+    {
+      "t": 510.42,
+      "text": "Band F277W, published 135, measured 135.2."
+    },
+    {
+      "t": 514.28,
+      "text": "Band F356W, published 131, measured 131.1."
+    },
+    {
+      "t": 518.14,
+      "text": "Band F444W, published 141, measured 141.2."
+    },
+    {
+      "t": 521.99,
+      "text": "Every single band, no exceptions, the difference falls within about one nanojansky."
     },
     {
       "t": 529.71,
-      "text": "ONE nanojansky, on a number whose magnitude is tens to hundreds of nanojansky — which means a relative difference of under one percent for most of the bands. Try to picture, for me, a curve drawn on a piece of paper in your mind. The horizontal axis is wavelength, running left to right, from bluer light — shorter wavelength — to redder light, longer wavelength. The vertical axis is the height of the flux. Way over on the left, at the F115W band that Part 09 talked about, the curve is practically flat on the floor — almost zero, that's the \"dropout.\" Then at F150W, the curve jumps up to around 68 — but still much lower than the bands to its right. From there, the curve climbs quickly to F200W, peaking at 157 — the highest point on the whole curve — then dips back down slightly, staying roughly flat somewhere between 131 and 141 all the way from F277W to F444W."
+      "text": "ONE nanojansky,"
+    },
+    {
+      "t": 530.45,
+      "text": "on a number whose magnitude is tens to hundreds of nanojansky — which means a relative difference of under one percent for most of the bands."
+    },
+    {
+      "t": 539.97,
+      "text": "Try to picture, for me, a curve drawn on a piece of paper in your mind."
+    },
+    {
+      "t": 545.84,
+      "text": "The horizontal axis is wavelength, running left to right,"
+    },
+    {
+      "t": 549.14,
+      "text": "from bluer light — shorter wavelength — to redder light, longer wavelength."
+    },
+    {
+      "t": 553.53,
+      "text": "The vertical axis is the height of the flux."
+    },
+    {
+      "t": 556.83,
+      "text": "Way over on the left, at the F115W band that Part 09 talked about,"
+    },
+    {
+      "t": 561.96,
+      "text": "the curve is practically flat on the floor — almost zero, that's the \"dropout.\" Then at F150W,"
+    },
+    {
+      "t": 568.19,
+      "text": "the curve jumps up to around 68 — but still much lower than the bands to its right."
+    },
+    {
+      "t": 574.79,
+      "text": "From there, the curve climbs quickly to F200W,"
+    },
+    {
+      "t": 577.72,
+      "text": "peaking at 157 — the highest point on the whole curve — then dips back down slightly,"
+    },
+    {
+      "t": 583.95,
+      "text": "staying roughly flat somewhere between 131 and 141 all the way from F277W to F444W."
     },
     {
       "t": 589.45,
-      "text": "If you can picture that curve — nearly flat at zero on the left, then a sharp vertical jump, a sharp peak, then a flat plateau stretching off to the right — then you're picturing the correct shape of the SED, the spectral energy distribution, of GNz11. That sharp vertical jump, sitting right between the dark region on the left and the bright plateau on the right, is exactly the signature of the Lyman-break threshold that Part 09 taught — and the published numbers alongside the notebook's self-measured numbers that we just read out are, quite literally, the coordinates of each point on that imagined curve, matching each other almost perfectly at every single point. Now let me work through the arithmetic for you in full detail, using the F277W band as our example, because this is exactly Exercise 2 in this part's question bank. Published: 135 nanojansky. Measured: 135.2 nanojansky. Absolute difference: 135.2 minus 135, equals 0.2 nanojansky. Percentage difference:"
+      "text": "If you can picture that curve — nearly flat at zero on the left,"
+    },
+    {
+      "t": 595.08,
+      "text": "then a sharp vertical jump, a sharp peak,"
+    },
+    {
+      "t": 598.3,
+      "text": "then a flat plateau stretching off to the right — then you're picturing the correct shape of the SED,"
+    },
+    {
+      "t": 605.95,
+      "text": "the spectral energy distribution, of GNz11."
+    },
+    {
+      "t": 608.36,
+      "text": "That sharp vertical jump,"
+    },
+    {
+      "t": 609.97,
+      "text": "sitting right between the dark region on the left and the bright plateau on the right,"
+    },
+    {
+      "t": 616.41,
+      "text": "is exactly the signature of the Lyman-break threshold that Part 09 taught — and the published numbers alongside the notebook's self-measured numbers that we just read out are,"
+    },
+    {
+      "t": 627.68,
+      "text": "quite literally, the coordinates of each point on that imagined curve,"
+    },
+    {
+      "t": 632.11,
+      "text": "matching each other almost perfectly at every single point."
+    },
+    {
+      "t": 635.73,
+      "text": "Now let me work through the arithmetic for you in full detail,"
+    },
+    {
+      "t": 640.56,
+      "text": "using the F277W band as our example, because this is exactly Exercise 2 in this part's question bank."
+    },
+    {
+      "t": 647.8,
+      "text": "Published:"
+    },
+    {
+      "t": 648.2,
+      "text": "135 nanojansky."
+    },
+    {
+      "t": 649.01,
+      "text": "Measured:"
+    },
+    {
+      "t": 649.41,
+      "text": "135.2 nanojansky."
+    },
+    {
+      "t": 650.22,
+      "text": "Absolute difference:"
+    },
+    {
+      "t": 651.02,
+      "text": "135.2 minus 135, equals 0.2 nanojansky."
+    },
+    {
+      "t": 653.44,
+      "text": "Percentage difference:"
     },
     {
       "t": 654.24,
-      "text": "take 0.2, divide by 135, multiply by 100, and you get 0.148 percent — rounding, about 0.15 percent. Now, compare that 0.15 percent to what? Compare it to the uncertainty Tacchella and collaborators themselves published for the F277W band: plus or minus 2 nanojansky, on a baseline of 135 nanojansky, which is about 1.5 percent. So the gap between this project's notebook and the published number — 0.15 percent — is more than TEN TIMES SMALLER than the measurement uncertainty the scientific paper itself admits to. In other words, these two numbers aren't just \"close\" to each other — they sit COMFORTABLY inside each other's error bars. This isn't a lucky coincidence from rounding — this is a measurement that genuinely reproduces a scientific result. I want to pause here for a moment, because this — quite literally — is the STRONGEST piece of validation in this entire project's GNz11 work. Think about it: this is a measurement done COMPLETELY FROM SCRATCH."
+      "text": "take 0.2, divide by 135, multiply by 100, and you get 0.148 percent — rounding, about 0.15 percent."
+    },
+    {
+      "t": 661.57,
+      "text": "Now, compare that 0.15 percent to what?"
+    },
+    {
+      "t": 664.42,
+      "text": "Compare it to the uncertainty Tacchella and collaborators themselves published for the F277W band:"
+    },
+    {
+      "t": 670.12,
+      "text": "plus or minus 2 nanojansky, on a baseline of 135 nanojansky, which is about 1.5 percent."
+    },
+    {
+      "t": 676.64,
+      "text": "So the gap between this project's notebook and the published number — 0.15 percent — is more than TEN TIMES SMALLER than the measurement uncertainty the scientific paper itself admits to."
+    },
+    {
+      "t": 689.26,
+      "text": "In other words,"
+    },
+    {
+      "t": 690.48,
+      "text": "these two numbers aren't just \"close\" to each other — they sit COMFORTABLY inside each other's error bars."
+    },
+    {
+      "t": 697.81,
+      "text": "This isn't a lucky coincidence from rounding — this is a measurement that genuinely reproduces a scientific result."
+    },
+    {
+      "t": 705.14,
+      "text": "I want to pause here for a moment,"
+    },
+    {
+      "t": 708.4,
+      "text": "because this — quite literally — is the STRONGEST piece of validation in this entire project's GNz11 work."
+    },
+    {
+      "t": 715.73,
+      "text": "Think about it:"
+    },
+    {
+      "t": 716.95,
+      "text": "this is a measurement done COMPLETELY FROM SCRATCH."
     },
     {
       "t": 720.21,
-      "text": "Not copying numbers from a paper and then claiming \"I've verified it.\" This is a fully INDEPENDENT measurement — run with the exact formula, the exact aperture-and-annulus method this course teaches, on the original raw image data, WITHOUT ever looking at the published answer before running it. And the result reproduces — across EVERY band, not just one lucky match — a result that has already passed peer review and been published in a respected scientific journal. That is the real meaning of the phrase \"verified\" in science — not \"I believe it's correct,\" but \"I redid it independently, and it came out the same.\" To drive this home even further, let me throw in a quick review question, exactly the kind you'll find in this part's multiple-choice question bank: suppose that, instead of a 0.15 percent difference, this project's notebook had come out 50 percent off from the published value. What would that mean? Take a second to think about it before you hear the answer..."
+      "text": "Not copying numbers from a paper and then claiming \"I've verified it.\" This is a fully INDEPENDENT measurement — run with the exact formula,"
+    },
+    {
+      "t": 728.18,
+      "text": "the exact aperture-and-annulus method this course teaches, on the original raw image data,"
+    },
+    {
+      "t": 732.49,
+      "text": "WITHOUT ever looking at the published answer before running it."
+    },
+    {
+      "t": 735.82,
+      "text": "And the result reproduces — across EVERY band,"
+    },
+    {
+      "t": 738.47,
+      "text": "not just one lucky match — a result that has already passed peer review and been published in a respected scientific journal."
+    },
+    {
+      "t": 745.78,
+      "text": "That is the real meaning of the phrase \"verified\" in science — not \"I believe it's correct,\" but \"I redid it independently,"
+    },
+    {
+      "t": 753.08,
+      "text": "and it came out the same.\" To drive this home even further,"
+    },
+    {
+      "t": 757.07,
+      "text": "let me throw in a quick review question,"
+    },
+    {
+      "t": 759.72,
+      "text": "exactly the kind you'll find in this part's multiple-choice question bank:"
+    },
+    {
+      "t": 763.38,
+      "text": "suppose that, instead of a 0.15 percent difference,"
+    },
+    {
+      "t": 766.03,
+      "text": "this project's notebook had come out 50 percent off from the published value."
+    },
+    {
+      "t": 770.35,
+      "text": "What would that mean?"
+    },
+    {
+      "t": 771.68,
+      "text": "Take a second to think about it before you hear the answer..."
     },
     {
       "t": 775.66,
-      "text": "Alright, the answer: if the difference were as large as 50 percent, that would almost certainly mean there's a mistake somewhere in the METHOD or the CODE — maybe the wrong aperture radius, a wrong background-correction formula, a unit error, or some kind of programming bug. And this is exactly why a result that matches the published value MORE closely — meaning a SMALLER difference, like the 0.15 percent here — PROVES the method is correct MORE strongly, not the other way around, as beginners sometimes mistakenly think — that \"matching exactly must mean you just copied it.\" No. Matching almost exactly, when it's achieved through a fully independent, from-scratch measurement, is the strongest possible evidence that a method is correct. A quick word about the F115W band that Part 09 mentioned — that band gave a signal-to-noise ratio that looked formally valid, but when you looked at the cutout image with your own eyes, there was no real source visible there at all."
+      "text": "Alright, the answer:"
+    },
+    {
+      "t": 776.69,
+      "text": "if the difference were as large as 50 percent,"
+    },
+    {
+      "t": 779.78,
+      "text": "that would almost certainly mean there's a mistake somewhere in the METHOD or the CODE — maybe the wrong aperture radius,"
+    },
+    {
+      "t": 786.99,
+      "text": "a wrong background-correction formula, a unit error, or some kind of programming bug."
+    },
+    {
+      "t": 791.46,
+      "text": "And this is exactly why a result that matches the published value MORE closely — meaning a SMALLER difference,"
+    },
+    {
+      "t": 797.98,
+      "text": "like the 0.15 percent here — PROVES the method is correct MORE strongly, not the other way around,"
+    },
+    {
+      "t": 804.16,
+      "text": "as beginners sometimes mistakenly think — that \"matching exactly must mean you just copied it.\" No."
+    },
+    {
+      "t": 809.65,
+      "text": "Matching almost exactly, when it's achieved through a fully independent, from-scratch measurement,"
+    },
+    {
+      "t": 813.78,
+      "text": "is the strongest possible evidence that a method is correct."
+    },
+    {
+      "t": 817.21,
+      "text": "A quick word about the F115W band that Part 09 mentioned — that band gave a signal-to-noise ratio that looked formally valid,"
+    },
+    {
+      "t": 824.76,
+      "text": "but when you looked at the cutout image with your own eyes,"
+    },
+    {
+      "t": 828.88,
+      "text": "there was no real source visible there at all."
     },
     {
       "t": 831.97,
-      "text": "I won't repeat that detail here since Part 09 already covered it thoroughly, but I'm bringing it up so you can connect two lessons together: on one side, \"a number that looks fine on paper but turns out to be wrong\" — that's the F115W case; on the other side, right here in this section, \"a number that matches almost perfectly and really is correct\" — that's the case of the five bands we just worked through. That's what empirical science looks like: sometimes a clean-looking number is a good sign, and sometimes it isn't — you always need a second, independent way to check, and you should never trust a single number on its own. Section 3 — AB Magnitude Applied to GNz11: the Fingerprint of the Lyman-Break Threshold (13-15 minutes) Let's move on to slides 19 through 21 of the original lecture."
+      "text": "I won't repeat that detail here since Part 09 already covered it thoroughly,"
+    },
+    {
+      "t": 836.29,
+      "text": "but I'm bringing it up so you can connect two lessons together:"
+    },
+    {
+      "t": 840.27,
+      "text": "on one side,"
+    },
+    {
+      "t": 841.26,
+      "text": "\"a number that looks fine on paper but turns out to be wrong\" — that's the F115W case; on the other side,"
+    },
+    {
+      "t": 848.56,
+      "text": "right here in this section,"
+    },
+    {
+      "t": 850.22,
+      "text": "\"a number that matches almost perfectly and really is correct\" — that's the case of the five bands we just worked through."
+    },
+    {
+      "t": 857.52,
+      "text": "That's what empirical science looks like:"
+    },
+    {
+      "t": 859.51,
+      "text": "sometimes a clean-looking number is a good sign, and sometimes it isn't — you always need a second,"
+    },
+    {
+      "t": 865.48,
+      "text": "independent way to check, and you should never trust a single number on its own."
+    },
+    {
+      "t": 870.46,
+      "text": "Section 3 — AB Magnitude Applied to GNz11:"
+    },
+    {
+      "t": 873.11,
+      "text": "the Fingerprint of the Lyman-Break Threshold (13-15 minutes) Let's move on to slides 19 through 21 of the original lecture."
     },
     {
       "t": 879.74,
-      "text": "The AB magnitude formula — the apparent-brightness formula for the AB system — we already learned thoroughly back in Part 08, so here I'll only give a very brief, academic-style recap before diving straight into applying it to real data: the formula is mAB is approximately equal to negative two point five times the base-10 logarithm of the flux measured in janskys, plus eight point nine zero. This is one of three equivalent forms of the same formula — Part 08 already showed you all three — here we only need the jansky-based form. Now, let's apply this formula — and this is exactly Exercise 1 in Part 10's question bank — to the five flux numbers we just measured in Section 2. I'll work through the first two bands by hand for you, slowly, step by step. Band F150W, flux 68 nanojansky, which is 68 times ten to the minus nine jansky. Take the base-10 log of that number, and you get about negative sixteen point one six seven."
+      "text": "The AB magnitude formula — the apparent-brightness formula for the AB system — we already learned thoroughly back in Part 08,"
+    },
+    {
+      "t": 887.0,
+      "text": "so here I'll only give a very brief,"
+    },
+    {
+      "t": 889.76,
+      "text": "academic-style recap before diving straight into applying it to real data:"
+    },
+    {
+      "t": 893.56,
+      "text": "the formula is mAB is approximately equal to negative two point five times the base-10 logarithm of the flux measured in janskys,"
+    },
+    {
+      "t": 901.15,
+      "text": "plus eight point nine zero."
+    },
+    {
+      "t": 902.88,
+      "text": "This is one of three equivalent forms of the same formula — Part 08 already showed you all three — here we only need the jansky-based form."
+    },
+    {
+      "t": 912.2,
+      "text": "Now,"
+    },
+    {
+      "t": 912.55,
+      "text": "let's apply this formula — and this is exactly Exercise 1 in Part 10's question bank — to the five flux numbers we just measured in Section 2."
+    },
+    {
+      "t": 922.21,
+      "text": "I'll work through the first two bands by hand for you, slowly, step by step."
+    },
+    {
+      "t": 927.39,
+      "text": "Band F150W, flux 68 nanojansky, which is 68 times ten to the minus nine jansky."
+    },
+    {
+      "t": 932.57,
+      "text": "Take the base-10 log of that number, and you get about negative sixteen point one six seven."
     },
     {
       "t": 938.44,
-      "text": "Multiply by negative two point five, and you get about forty point zero four. But wait — I need to be careful about the step where we convert from nanojansky to jansky before taking the log — the faster and more accurate way to do it, exactly as the course's hands-on code does it, is to take the log directly of the value already converted to JANSKY UNITS, that is, 68 times ten to the minus nine. Doing it in that order, you get a final result of twenty-six point eight two, which rounds to one decimal place as 26.8 — exactly matching the number published on slide 21. Band F200W, flux 157 nanojansky. Doing the same thing, you get twenty-five point nine one, which rounds to 25.9 — also matching the slide exactly. For the remaining three bands, I'll just read out the results, and you can check the formula yourselves at home: F277W gives 26.1; F356W gives 26.1; F444W gives 26.0. Now, here's where it gets interesting — and this is why Section 3 isn't just a dry calculation exercise."
+      "text": "Multiply by negative two point five, and you get about forty point zero four."
+    },
+    {
+      "t": 943.9,
+      "text": "But wait — I need to be careful about the step where we convert from nanojansky to jansky before taking the log — the faster and more accurate way to do it,"
+    },
+    {
+      "t": 956.38,
+      "text": "exactly as the course's hands-on code does it,"
+    },
+    {
+      "t": 959.5,
+      "text": "is to take the log directly of the value already converted to JANSKY UNITS, that is,"
+    },
+    {
+      "t": 965.74,
+      "text": "68 times ten to the minus nine."
+    },
+    {
+      "t": 968.47,
+      "text": "Doing it in that order, you get a final result of twenty-six point eight two,"
+    },
+    {
+      "t": 974.32,
+      "text": "which rounds to one decimal place as 26.8 — exactly matching the number published on slide 21."
+    },
+    {
+      "t": 980.95,
+      "text": "Band F200W, flux 157 nanojansky."
+    },
+    {
+      "t": 982.9,
+      "text": "Doing the same thing, you get twenty-five point nine one,"
+    },
+    {
+      "t": 986.8,
+      "text": "which rounds to 25.9 — also matching the slide exactly."
+    },
+    {
+      "t": 990.7,
+      "text": "For the remaining three bands, I'll just read out the results,"
+    },
+    {
+      "t": 994.99,
+      "text": "and you can check the formula yourselves at home:"
+    },
+    {
+      "t": 998.5,
+      "text": "F277W gives 26.1; F356W gives 26.1; F444W gives 26.0."
+    },
+    {
+      "t": 1002.01,
+      "text": "Now,"
+    },
+    {
+      "t": 1002.4,
+      "text": "here's where it gets interesting — and this is why Section 3 isn't just a dry calculation exercise."
     },
     {
       "t": 1009.42,
-      "text": "Notice this: among those five bands, F200W has the SMALLEST AB brightness number — 25.9 — which means it's the BRIGHTEST, because on the magnitude scale, smaller means brighter; this is the convention we learned back in Part 08 with the Pogson system. Meanwhile, F150W has the LARGEST AB brightness number — 26.8 — meaning it's the FAINTEST of all five bands. The difference between these two bands is 26.8 minus 25.9, equals 0.9 magnitudes — nearly a full magnitude, a fairly noticeable color difference, one that would absolutely be visible with careful measurement. Why does this color difference exist? This is a genuine physical fingerprint — not a coincidence. Remember back in Part 09 when we talked about the dropout phenomenon — the galaxy GNz11 completely disappears in the shorter-wavelength bands, like F115W, because the Lyman-break threshold completely absorbs its ultraviolet light as it travels through the neutral hydrogen gas lying between galaxies."
+      "text": "Notice this:"
+    },
+    {
+      "t": 1010.27,
+      "text": "among those five bands,"
+    },
+    {
+      "t": 1011.97,
+      "text": "F200W has the SMALLEST AB brightness number — 25.9 — which means it's the BRIGHTEST,"
+    },
+    {
+      "t": 1018.35,
+      "text": "because on the magnitude scale,"
+    },
+    {
+      "t": 1020.48,
+      "text": "smaller means brighter; this is the convention we learned back in Part 08 with the Pogson system."
+    },
+    {
+      "t": 1027.71,
+      "text": "Meanwhile,"
+    },
+    {
+      "t": 1028.13,
+      "text": "F150W has the LARGEST AB brightness number — 26.8 — meaning it's the FAINTEST of all five bands."
+    },
+    {
+      "t": 1035.78,
+      "text": "The difference between these two bands is 26.8 minus 25.9, equals 0.9 magnitudes — nearly a full magnitude,"
+    },
+    {
+      "t": 1043.44,
+      "text": "a fairly noticeable color difference, one that would absolutely be visible with careful measurement."
+    },
+    {
+      "t": 1049.39,
+      "text": "Why does this color difference exist?"
+    },
+    {
+      "t": 1051.94,
+      "text": "This is a genuine physical fingerprint — not a coincidence."
+    },
+    {
+      "t": 1056.2,
+      "text": "Remember back in Part 09 when we talked about the dropout phenomenon — the galaxy GNz11 completely disappears in the shorter-wavelength bands,"
+    },
+    {
+      "t": 1065.55,
+      "text": "like F115W,"
+    },
+    {
+      "t": 1066.4,
+      "text": "because the Lyman-break threshold completely absorbs its ultraviolet light as it travels through the neutral hydrogen gas lying between galaxies."
     },
     {
       "t": 1074.91,
-      "text": "The F150W band sits at a wavelength position RIGHT AT THE EDGE of that threshold — so it isn't suppressed COMPLETELY the way F115W is, but it IS partially suppressed, because the break threshold cuts right across F150W's own bandpass. In other words, F150W's 0.9 magnitude of faintness relative to F200W is a SMALLER, partial version of the same full dropout phenomenon that Part 09 taught. Same underlying physical mechanism — the Lyman-break threshold — but showing up differently depending on where a given filter band sits relative to that threshold: sitting entirely inside the absorbed region, it vanishes completely, like F115W; sitting right at the edge, it's only partially dimmed, like F150W; sitting entirely outside, at longer wavelengths, it's unaffected at all, like the remaining four bands. You can picture the Lyman-break threshold as a window curtain, drawn across this galaxy's ultraviolet sky."
+      "text": "The F150W band sits at a wavelength position RIGHT AT THE EDGE of that threshold — so it isn't suppressed COMPLETELY the way F115W is,"
+    },
+    {
+      "t": 1085.79,
+      "text": "but it IS partially suppressed, because the break threshold cuts right across F150W's own bandpass."
+    },
+    {
+      "t": 1092.32,
+      "text": "In other words, F150W's 0.9 magnitude of faintness relative to F200W is a SMALLER,"
+    },
+    {
+      "t": 1098.42,
+      "text": "partial version of the same full dropout phenomenon that Part 09 taught."
+    },
+    {
+      "t": 1103.64,
+      "text": "Same underlying physical mechanism — the Lyman-break threshold — but showing up differently depending on where a given filter band sits relative to that threshold:"
+    },
+    {
+      "t": 1114.53,
+      "text": "sitting entirely inside the absorbed region, it vanishes completely, like F115W; sitting right at the edge,"
+    },
+    {
+      "t": 1121.5,
+      "text": "it's only partially dimmed, like F150W; sitting entirely outside, at longer wavelengths, it's unaffected at all,"
+    },
+    {
+      "t": 1128.46,
+      "text": "like the remaining four bands."
+    },
+    {
+      "t": 1130.64,
+      "text": "You can picture the Lyman-break threshold as a window curtain, drawn across this galaxy's ultraviolet sky."
     },
     {
       "t": 1137.61,
-      "text": "Whichever band sits entirely behind the curtain — like F115W — is pitch dark, with almost no light getting through at all. Whichever band sits entirely in front of the curtain, at a much longer wavelength — like F277W, F356W, F444W — is clearly lit, with nothing blocking it. And F150W is the special case: the edge of that curtain cuts right across the middle of its bandpass — half of F150W's \"window\" is covered by the curtain, the other half still lets light through — so it's only PARTIALLY dimmed, not completely dark like F115W, and not fully bright like the bands to its right. This is exactly why astronomers can use the \"dropout\" technique to get a rough estimate of a galaxy's redshift just by seeing which band it disappears in, which band it dims in — without needing a detailed spectrum at all. And that is, in fact, how GNz11 was originally discovered. Section 4 — UV Luminosity, MUV, SFR:"
+      "text": "Whichever band sits entirely behind the curtain — like F115W — is pitch dark,"
+    },
+    {
+      "t": 1143.1,
+      "text": "with almost no light getting through at all."
+    },
+    {
+      "t": 1146.23,
+      "text": "Whichever band sits entirely in front of the curtain, at a much longer wavelength — like F277W, F356W,"
+    },
+    {
+      "t": 1153.29,
+      "text": "F444W — is clearly lit, with nothing blocking it."
+    },
+    {
+      "t": 1156.82,
+      "text": "And F150W is the special case:"
+    },
+    {
+      "t": 1159.17,
+      "text": "the edge of that curtain cuts right across the middle of its bandpass — half of F150W's \"window\" is covered by the curtain,"
+    },
+    {
+      "t": 1168.19,
+      "text": "the other half still lets light through — so it's only PARTIALLY dimmed, not completely dark like F115W,"
+    },
+    {
+      "t": 1175.25,
+      "text": "and not fully bright like the bands to its right."
+    },
+    {
+      "t": 1179.17,
+      "text": "This is exactly why astronomers can use the \"dropout\" technique to get a rough estimate of a galaxy's redshift just by seeing which band it disappears in,"
+    },
+    {
+      "t": 1189.75,
+      "text": "which band it dims in — without needing a detailed spectrum at all."
+    },
+    {
+      "t": 1194.85,
+      "text": "And that is, in fact, how GNz11 was originally discovered."
+    },
+    {
+      "t": 1198.77,
+      "text": "Section 4 — UV Luminosity, MUV, SFR:"
     },
     {
       "t": 1201.51,
-      "text": "the Story of a Mistake That Was Found AND FIXED (20-24 minutes) — THE CENTERPIECE SECTION Alright, now we've arrived at the section I flagged right at the start of Part 10 — the longest section, and in my view, the most important one for methodological lessons in the entire ten-part podcast. Brace yourselves, because this section has quite a few formulas, quite a few numbers — but I'm going to go through it slowly, repeating things many times, in many different ways, so you don't get lost. Before we get to the formulas, let me pause and ask a question: why do we care about a galaxy's star formation rate measured through its ultraviolet light specifically, rather than some other wavelength? This is a question about PHYSICAL MEANING, not formulas — and it matters, so that you don't treat the string of calculations coming up as just a dry algebra exercise."
+      "text": "the Story of a Mistake That Was Found AND FIXED (20-24 minutes) — THE CENTERPIECE SECTION Alright,"
+    },
+    {
+      "t": 1207.17,
+      "text": "now we've arrived at the section I flagged right at the start of Part 10 — the longest section,"
+    },
+    {
+      "t": 1213.5,
+      "text": "and in my view, the most important one for methodological lessons in the entire ten-part podcast."
+    },
+    {
+      "t": 1218.82,
+      "text": "Brace yourselves, because this section has quite a few formulas,"
+    },
+    {
+      "t": 1222.15,
+      "text": "quite a few numbers — but I'm going to go through it slowly, repeating things many times,"
+    },
+    {
+      "t": 1227.81,
+      "text": "in many different ways, so you don't get lost."
+    },
+    {
+      "t": 1230.81,
+      "text": "Before we get to the formulas, let me pause and ask a question:"
+    },
+    {
+      "t": 1235.13,
+      "text": "why do we care about a galaxy's star formation rate measured through its ultraviolet light specifically,"
+    },
+    {
+      "t": 1240.46,
+      "text": "rather than some other wavelength?"
+    },
+    {
+      "t": 1242.12,
+      "text": "This is a question about PHYSICAL MEANING, not formulas — and it matters,"
+    },
+    {
+      "t": 1246.45,
+      "text": "so that you don't treat the string of calculations coming up as just a dry algebra exercise."
     },
     {
       "t": 1252.11,
-      "text": "A galaxy's ultraviolet light, according to the original slide content, mostly comes from massive stars, spectral types O and B — called OB stars for short. These are heavy, hot stars that shine extremely brightly at short wavelengths, but have VERY SHORT lifespans on an astronomical timescale — only a few million to a few tens of millions of years — before they explode as supernovae or otherwise burn out. Precisely because their lifespans are so short, the presence of strong ultraviolet light tells us almost instantly: this galaxy IS forming new stars, right now, within a relatively recent window — roughly the last hundred million years, depending on the assumption — rather than being leftover light from a burst of star formation that happened a very long time ago."
+      "text": "A galaxy's ultraviolet light, according to the original slide content, mostly comes from massive stars,"
+    },
+    {
+      "t": 1257.36,
+      "text": "spectral types O and B — called OB stars for short."
+    },
+    {
+      "t": 1261.2,
+      "text": "These are heavy, hot stars that shine extremely brightly at short wavelengths,"
+    },
+    {
+      "t": 1265.4,
+      "text": "but have VERY SHORT lifespans on an astronomical timescale — only a few million to a few tens of millions of years — before they explode as supernovae or otherwise burn out."
+    },
+    {
+      "t": 1276.59,
+      "text": "Precisely because their lifespans are so short, the presence of strong ultraviolet light tells us almost instantly:"
+    },
+    {
+      "t": 1282.54,
+      "text": "this galaxy IS forming new stars, right now,"
+    },
+    {
+      "t": 1285.34,
+      "text": "within a relatively recent window — roughly the last hundred million years,"
+    },
+    {
+      "t": 1289.54,
+      "text": "depending on the assumption — rather than being leftover light from a burst of star formation that happened a very long time ago."
     },
     {
       "t": 1297.58,
-      "text": "This is why UV luminosity has become an \"almost-instantaneous star-formation-rate clock\" widely trusted by the astronomical community — and it's also why, for a galaxy from the early universe like GNz11, measuring a large SFR is such a significant finding: it tells us that even when the universe was only four hundred million years old, galaxies were already capable of forming stars at a substantial rate, rather than \"quietly building up slowly,\" as some simple models once predicted. We need four main formulas. Let me read through each one slowly, one at a time. Formula one: luminosity, symbol L with a subscript nu — this is an ABSOLUTE quantity, the total radiated energy per unit time, which does NOT depend on distance, quite unlike flux, which decreases with distance. The formula: Lν equals Fν times four pi DL squared, divided by one plus z. Here, DL is the luminosity distance — a concept from expanding-universe cosmology, different from ordinary \"straight-line\" distance. Formula two:"
+      "text": "This is why UV luminosity has become an \"almost-instantaneous star-formation-rate clock\" widely trusted by the astronomical community — and it's also why,"
+    },
+    {
+      "t": 1306.02,
+      "text": "for a galaxy from the early universe like GNz11, measuring a large SFR is such a significant finding:"
+    },
+    {
+      "t": 1312.92,
+      "text": "it tells us that even when the universe was only four hundred million years old,"
+    },
+    {
+      "t": 1318.67,
+      "text": "galaxies were already capable of forming stars at a substantial rate,"
+    },
+    {
+      "t": 1322.88,
+      "text": "rather than \"quietly building up slowly,\" as some simple models once predicted."
+    },
+    {
+      "t": 1327.48,
+      "text": "We need four main formulas."
+    },
+    {
+      "t": 1329.4,
+      "text": "Let me read through each one slowly, one at a time."
+    },
+    {
+      "t": 1333.62,
+      "text": "Formula one:"
+    },
+    {
+      "t": 1334.38,
+      "text": "luminosity, symbol L with a subscript nu — this is an ABSOLUTE quantity,"
+    },
+    {
+      "t": 1339.37,
+      "text": "the total radiated energy per unit time, which does NOT depend on distance, quite unlike flux,"
+    },
+    {
+      "t": 1345.5,
+      "text": "which decreases with distance."
+    },
+    {
+      "t": 1347.03,
+      "text": "The formula:"
+    },
+    {
+      "t": 1347.8,
+      "text": "Lν equals Fν times four pi DL squared, divided by one plus z."
+    },
+    {
+      "t": 1352.78,
+      "text": "Here, DL is the luminosity distance — a concept from expanding-universe cosmology, different from ordinary \"straight-line\" distance."
+    },
+    {
+      "t": 1359.3,
+      "text": "Formula two:"
     },
     {
       "t": 1360.07,
-      "text": "the absolute ultraviolet magnitude, symbol M, or more fully MUV — defined at a standard distance of ten parsecs. The formula: M equals mintrinsic minus five times the base-10 log of DL divided by ten parsecs. Note: this does not use the directly observed m, but rather mintrinsic — the already-corrected apparent magnitude. Formula three, how to compute that mintrinsic: it equals m plus two point five times the base-10 log of one plus z. This is called the K-correction — a compensation for the fact that observing a source at high redshift \"compresses\" its frequency spectrum. And formula four, the conversion chain into the star formation rate — there are actually FOUR different formulas that apply to the same input quantity, called UVLumlambda: three formulas from Calzetti and collaborators, 2013, of the form SFR equals a constant C, times the wavelength lambda, times UVLumlambda, with three different constants C corresponding to three different assumed constant star-formation timescales:"
+      "text": "the absolute ultraviolet magnitude, symbol M,"
+    },
+    {
+      "t": 1362.42,
+      "text": "or more fully MUV — defined at a standard distance of ten parsecs."
+    },
+    {
+      "t": 1367.53,
+      "text": "The formula:"
+    },
+    {
+      "t": 1368.32,
+      "text": "M equals mintrinsic minus five times the base-10 log of DL divided by ten parsecs."
+    },
+    {
+      "t": 1374.22,
+      "text": "Note:"
+    },
+    {
+      "t": 1374.61,
+      "text": "this does not use the directly observed m, but rather mintrinsic — the already-corrected apparent magnitude."
+    },
+    {
+      "t": 1380.9,
+      "text": "Formula three, how to compute that mintrinsic:"
+    },
+    {
+      "t": 1383.65,
+      "text": "it equals m plus two point five times the base-10 log of one plus z."
+    },
+    {
+      "t": 1389.55,
+      "text": "This is called the K-correction — a compensation for the fact that observing a source at high redshift \"compresses\" its frequency spectrum."
+    },
+    {
+      "t": 1398.2,
+      "text": "And formula four,"
+    },
+    {
+      "t": 1399.38,
+      "text": "the conversion chain into the star formation rate — there are actually FOUR different formulas that apply to the same input quantity,"
+    },
+    {
+      "t": 1408.03,
+      "text": "called UVLumlambda:"
+    },
+    {
+      "t": 1408.81,
+      "text": "three formulas from Calzetti and collaborators, 2013, of the form SFR equals a constant C,"
+    },
+    {
+      "t": 1414.71,
+      "text": "times the wavelength lambda, times UVLumlambda,"
+    },
+    {
+      "t": 1417.07,
+      "text": "with three different constants C corresponding to three different assumed constant star-formation timescales:"
     },
     {
       "t": 1422.18,
-      "text": "for 100 million years, C equals 3.0 times ten to the minus forty-seven; for 10 million years, C equals 4.3 times ten to the minus forty-seven; for 2 million years, C equals 1.0 times ten to the minus forty-six. And the fourth formula, from Theios and collaborators, 2019: the log of SFR equals the log of UVLumlambda minus 43.46. Sounds like a lot, doesn't it? Don't worry, now I'm going to work through this entire chain by hand for you, step by step, nice and slow, as if I were solving it on a blackboard. We're going to start from the F182M band — and I'll explain right after this why it's F182M and not one of the five bands we talked about in Sections 2 and 3. The AB brightness of F182M is 26.0. Step one, computing mintrinsic: 26.0 plus two point five times the base-10 log of one plus 10.603 — that is, the log of 11.603. The log of 11.603 is approximately 1.0646. Multiply by two point five, you get 2.661. Add that to 26.0, you get 28.661. That's mintrinsic."
+      "text": "for 100 million years, C equals 3.0 times ten to the minus forty-seven; for 10 million years,"
+    },
+    {
+      "t": 1429.41,
+      "text": "C equals 4.3 times ten to the minus forty-seven; for 2 million years,"
+    },
+    {
+      "t": 1434.95,
+      "text": "C equals 1.0 times ten to the minus forty-six."
+    },
+    {
+      "t": 1438.78,
+      "text": "And the fourth formula, from Theios and collaborators, 2019:"
+    },
+    {
+      "t": 1442.61,
+      "text": "the log of SFR equals the log of UVLumlambda minus 43.46."
+    },
+    {
+      "t": 1447.29,
+      "text": "Sounds like a lot, doesn't it?"
+    },
+    {
+      "t": 1449.84,
+      "text": "Don't worry, now I'm going to work through this entire chain by hand for you, step by step,"
+    },
+    {
+      "t": 1457.51,
+      "text": "nice and slow, as if I were solving it on a blackboard."
+    },
+    {
+      "t": 1462.61,
+      "text": "We're going to start from the F182M band — and I'll explain right after this why it's F182M and not one of the five bands we talked about in Sections 2 and 3."
+    },
+    {
+      "t": 1476.66,
+      "text": "The AB brightness of F182M is 26.0."
+    },
+    {
+      "t": 1479.64,
+      "text": "Step one, computing mintrinsic:"
+    },
+    {
+      "t": 1481.34,
+      "text": "26.0 plus two point five times the base-10 log of one plus 10.603 — that is,"
+    },
+    {
+      "t": 1488.15,
+      "text": "the log of 11.603."
+    },
+    {
+      "t": 1489.85,
+      "text": "The log of 11.603 is approximately 1.0646."
+    },
+    {
+      "t": 1492.83,
+      "text": "Multiply by two point five, you get 2.661."
+    },
+    {
+      "t": 1496.24,
+      "text": "Add that to 26.0, you get 28.661."
+    },
+    {
+      "t": 1499.22,
+      "text": "That's mintrinsic."
     },
     {
       "t": 1500.07,
-      "text": "Step two, the luminosity distance DL at z equals 10.603, computed using the standard Planck 2018 cosmological model — you can compute this using the astropy library in Python, the command cosmo.luminositydistance — giving a result of approximately 113.3 gigaparsecs. Converting to parsecs: 113.3 gigaparsecs equals 113.3 times ten to the ninth parsecs, that is, 1.133 times ten to the eleventh parsecs. Step three, divide DL by ten parsecs: 1.133 times ten to the eleventh, divided by ten, gives 1.133 times ten to the tenth. Take the base-10 log of that number: the log of 1.133 plus ten, which is approximately 0.0543 plus ten, equals 10.054. Multiply by five, you get 50.27. Step four, apply the formula M equals mintrinsic minus the number we just computed: 28.661 minus 50.27, equals negative 21.61. If you keep unrounded numbers at every step — the way code4.txt, the course's real hands-on code, does when run on the original data — the more precise number is negative 21.649."
+      "text": "Step two, the luminosity distance DL at z equals 10.603,"
+    },
+    {
+      "t": 1504.97,
+      "text": "computed using the standard Planck 2018 cosmological model — you can compute this using the astropy library in Python,"
+    },
+    {
+      "t": 1514.28,
+      "text": "the command cosmo.luminositydistance — giving a result of approximately 113.3 gigaparsecs."
+    },
+    {
+      "t": 1519.67,
+      "text": "Converting to parsecs:"
+    },
+    {
+      "t": 1521.14,
+      "text": "113.3 gigaparsecs equals 113.3 times ten to the ninth parsecs, that is,"
+    },
+    {
+      "t": 1527.01,
+      "text": "1.133 times ten to the eleventh parsecs."
+    },
+    {
+      "t": 1530.44,
+      "text": "Step three, divide DL by ten parsecs:"
+    },
+    {
+      "t": 1533.87,
+      "text": "1.133 times ten to the eleventh, divided by ten, gives 1.133 times ten to the tenth."
+    },
+    {
+      "t": 1541.71,
+      "text": "Take the base-10 log of that number:"
+    },
+    {
+      "t": 1545.14,
+      "text": "the log of 1.133 plus ten, which is approximately 0.0543 plus ten, equals 10.054."
+    },
+    {
+      "t": 1552.0,
+      "text": "Multiply by five, you get 50.27."
+    },
+    {
+      "t": 1554.94,
+      "text": "Step four, apply the formula M equals mintrinsic minus the number we just computed:"
+    },
+    {
+      "t": 1561.8,
+      "text": "28.661 minus 50.27, equals negative 21.61."
+    },
+    {
+      "t": 1564.74,
+      "text": "If you keep unrounded numbers at every step — the way code4.txt, the course's real hands-on code,"
+    },
+    {
+      "t": 1573.06,
+      "text": "does when run on the original data — the more precise number is negative 21.649."
     },
     {
       "t": 1580.41,
-      "text": "These two ways of computing it agree within rounding — only a 0.04-magnitude difference, entirely due to the manual rounding at a couple of intermediate steps. So, GNz11's MUV is approximately negative 21.65. This is an extraordinarily bright number for a galaxy at redshift ten — for comparison, the Sun has an absolute magnitude of about positive 4.8 — meaning GNz11 is, quite literally, billions upon billions of times brighter than the Sun, even though it's just ONE small galaxy in the early universe. Let's keep going. Step five, computing Lν from formula one, using the F182M flux converted to cgs units — the result, according to code4.txt run on the real data, is Lν approximately 1.984 times ten to the twenty-ninth erg per second per hertz. Step six — and this is the step I want you to pay EXTRA close attention to, because this is exactly where the mistake used to happen — computing UVLumlambda. The formula, exactly as code4.txt has it:"
+      "text": "These two ways of computing it agree within rounding — only a 0.04-magnitude difference,"
+    },
+    {
+      "t": 1585.99,
+      "text": "entirely due to the manual rounding at a couple of intermediate steps."
+    },
+    {
+      "t": 1590.76,
+      "text": "So, GNz11's MUV is approximately negative 21.65."
+    },
+    {
+      "t": 1593.55,
+      "text": "This is an extraordinarily bright number for a galaxy at redshift ten — for comparison,"
+    },
+    {
+      "t": 1599.52,
+      "text": "the Sun has an absolute magnitude of about positive 4.8 — meaning GNz11 is, quite literally,"
+    },
+    {
+      "t": 1605.89,
+      "text": "billions upon billions of times brighter than the Sun,"
+    },
+    {
+      "t": 1609.47,
+      "text": "even though it's just ONE small galaxy in the early universe."
+    },
+    {
+      "t": 1613.85,
+      "text": "Let's keep going."
+    },
+    {
+      "t": 1615.04,
+      "text": "Step five, computing Lν from formula one, using the F182M flux converted to cgs units — the result,"
+    },
+    {
+      "t": 1622.21,
+      "text": "according to code4.txt run on the real data,"
+    },
+    {
+      "t": 1625.39,
+      "text": "is Lν approximately 1.984 times ten to the twenty-ninth erg per second per hertz."
+    },
+    {
+      "t": 1630.97,
+      "text": "Step six — and this is the step I want you to pay EXTRA close attention to,"
+    },
+    {
+      "t": 1637.73,
+      "text": "because this is exactly where the mistake used to happen — computing UVLumlambda."
+    },
+    {
+      "t": 1642.91,
+      "text": "The formula, exactly as code4.txt has it:"
     },
     {
       "t": 1645.7,
-      "text": "UVLumlambda equals Lν, times the speed of light c measured in kilometers per second, times ten to the thirteenth, divided by 1600. Plugging in the numbers: 1.984 times ten to the twenty-ninth, times 2.99792458 times ten to the fifth, times ten to the thirteenth, divided by 1600. Result: 3.717 times ten to the forty-fourth, in units of erg per second. Step seven, applying the Calzetti 100-million-year formula: SFR equals 3.0 times ten to the minus forty-seven, times 1600, times 3.717 times ten to the forty-fourth. Working it out: 17.8 solar masses per year — solar masses per year being the standard unit for star formation rate. So, GNz11's SFR, using the Calzetti 100-million-year formula, comes out to about 17.8 times the mass of the Sun per year. Hold onto that number: 17.8."
+      "text": "UVLumlambda equals Lν, times the speed of light c measured in kilometers per second,"
+    },
+    {
+      "t": 1652.32,
+      "text": "times ten to the thirteenth, divided by 1600."
+    },
+    {
+      "t": 1656.1,
+      "text": "Plugging in the numbers:"
+    },
+    {
+      "t": 1657.99,
+      "text": "1.984 times ten to the twenty-ninth, times 2.99792458 times ten to the fifth, times ten to the thirteenth,"
+    },
+    {
+      "t": 1666.51,
+      "text": "divided by 1600."
+    },
+    {
+      "t": 1667.93,
+      "text": "Result:"
+    },
+    {
+      "t": 1668.4,
+      "text": "3.717 times ten to the forty-fourth, in units of erg per second."
+    },
+    {
+      "t": 1674.08,
+      "text": "Step seven, applying the Calzetti 100-million-year formula:"
+    },
+    {
+      "t": 1677.39,
+      "text": "SFR equals 3.0 times ten to the minus forty-seven, times 1600, times 3.717 times ten to the forty-fourth."
+    },
+    {
+      "t": 1685.9,
+      "text": "Working it out:"
+    },
+    {
+      "t": 1687.32,
+      "text": "17.8 solar masses per year — solar masses per year being the standard unit for star formation rate."
+    },
+    {
+      "t": 1695.84,
+      "text": "So, GNz11's SFR, using the Calzetti 100-million-year formula,"
+    },
+    {
+      "t": 1699.62,
+      "text": "comes out to about 17.8 times the mass of the Sun per year."
+    },
+    {
+      "t": 1705.77,
+      "text": "Hold onto that number:"
+    },
+    {
+      "t": 1707.66,
+      "text": "17.8."
     },
     {
       "t": 1708.14,
-      "text": "And now, I want to pause the calculation for a moment, to tell you a true story that happened right in the middle of building this very lecture series that this podcast is based on — probably the most important story in all of Part 10, maybe even in the entire ten-part podcast. There was an EARLIER version of this lecture page. In that version, whoever wrote it — an earlier version of this very project — used the F200W band, not F182M, as the stand-in for the rest-frame 1600-Ångström wavelength. Why pick F200W? It sounds reasonable enough on the surface: \"F200W\" means a band with a central wavelength of about 2 micrometers — which \"sounds close\" to the target value. And at the step converting from Lν to what's called \"UVLumlambda,\" that earlier version GUESSED that the formula needed was the familiar identity from basic astrophysics: lambda times Llambda equals nu times Lnu — a very common formula, so this wrong guess was completely understandable, not careless."
+      "text": "And now, I want to pause the calculation for a moment,"
+    },
+    {
+      "t": 1712.06,
+      "text": "to tell you a true story that happened right in the middle of building this very lecture series that this podcast is based on — probably the most important story in all of Part 10,"
+    },
+    {
+      "t": 1724.55,
+      "text": "maybe even in the entire ten-part podcast."
+    },
+    {
+      "t": 1727.05,
+      "text": "There was an EARLIER version of this lecture page."
+    },
+    {
+      "t": 1730.26,
+      "text": "In that version,"
+    },
+    {
+      "t": 1731.33,
+      "text": "whoever wrote it — an earlier version of this very project — used the F200W band, not F182M,"
+    },
+    {
+      "t": 1737.75,
+      "text": "as the stand-in for the rest-frame 1600-Ångström wavelength."
+    },
+    {
+      "t": 1740.6,
+      "text": "Why pick F200W?"
+    },
+    {
+      "t": 1741.68,
+      "text": "It sounds reasonable enough on the surface:"
+    },
+    {
+      "t": 1744.17,
+      "text": "\"F200W\" means a band with a central wavelength of about 2 micrometers — which \"sounds close\" to the target value."
+    },
+    {
+      "t": 1751.31,
+      "text": "And at the step converting from Lν to what's called \"UVLumlambda,\" that earlier version GUESSED that the formula needed was the familiar identity from basic astrophysics:"
+    },
+    {
+      "t": 1760.58,
+      "text": "lambda times Llambda equals nu times Lnu — a very common formula,"
+    },
+    {
+      "t": 1764.87,
+      "text": "so this wrong guess was completely understandable, not careless."
     },
     {
       "t": 1768.08,
-      "text": "The combined result of those two choices: the computed SFR came out to only about 0.01 to 0.04 solar masses per year — more specifically, one recorded number was 0.0117. Compared to the number the original slide itself cites from Tacchella and collaborators — this galaxy has an SFR of about 30 solar masses per year — 0.0117 is LOWER than 30 by nearly TWENTY-FIVE HUNDRED TIMES. Put in terms of orders of magnitude, a concept familiar in physics: a gap of nearly THREE ORDERS OF MAGNITUDE. This is not a small error you can brush aside — this is an enormous gap. When faced with a gap that large, the earlier version did the right thing according to this project's own general principle:"
+      "text": "The combined result of those two choices:"
+    },
+    {
+      "t": 1770.61,
+      "text": "the computed SFR came out to only about 0.01 to 0.04 solar masses per year — more specifically,"
+    },
+    {
+      "t": 1777.13,
+      "text": "one recorded number was 0.0117."
+    },
+    {
+      "t": 1778.94,
+      "text": "Compared to the number the original slide itself cites from Tacchella and collaborators — this galaxy has an SFR of about 30 solar masses per year — 0.0117 is LOWER than 30 by nearly TWENTY-FIVE HUNDRED TIMES."
+    },
+    {
+      "t": 1792.34,
+      "text": "Put in terms of orders of magnitude, a concept familiar in physics:"
+    },
+    {
+      "t": 1796.68,
+      "text": "a gap of nearly THREE ORDERS OF MAGNITUDE."
+    },
+    {
+      "t": 1799.58,
+      "text": "This is not a small error you can brush aside — this is an enormous gap."
+    },
+    {
+      "t": 1805.37,
+      "text": "When faced with a gap that large,"
+    },
+    {
+      "t": 1807.9,
+      "text": "the earlier version did the right thing according to this project's own general principle:"
     },
     {
       "t": 1812.97,
-      "text": "don't quietly fudge a number to make it fit, but FLAG it openly — stating clearly on the page that this was \"not yet numerically verified, possibly a contradiction within the original lecture material itself.\" This was the right thing to do in principle — better to say \"I'm not sure\" than to quietly tweak a number to \"make it look nicer.\" But — and this is the crux of the story — that conclusion, though honest, was WRONG. The mistake was not in the instructor's original slide. The mistake was in the analyst — that is, in this very project — in two places: picking the wrong stand-in band, and guessing the wrong conversion formula. Everything only got clarified once a new piece of evidence showed up: code4.txt — a FOLLOW-UP piece of hands-on code from the same instructor, clearly showing what the real workflow is supposed to be. That code made clear two things the earlier version had guessed wrong about:"
+      "text": "don't quietly fudge a number to make it fit,"
+    },
+    {
+      "t": 1815.88,
+      "text": "but FLAG it openly — stating clearly on the page that this was \"not yet numerically verified,"
+    },
+    {
+      "t": 1821.37,
+      "text": "possibly a contradiction within the original lecture material itself.\" This was the right thing to do in principle — better to say \"I'm not sure\" than to quietly tweak a number to \"make it look nicer.\" But — and this is the crux of the story — that conclusion,"
+    },
+    {
+      "t": 1837.18,
+      "text": "though honest, was WRONG."
+    },
+    {
+      "t": 1838.47,
+      "text": "The mistake was not in the instructor's original slide."
+    },
+    {
+      "t": 1841.38,
+      "text": "The mistake was in the analyst — that is, in this very project — in two places:"
+    },
+    {
+      "t": 1846.86,
+      "text": "picking the wrong stand-in band, and guessing the wrong conversion formula."
+    },
+    {
+      "t": 1850.42,
+      "text": "Everything only got clarified once a new piece of evidence showed up:"
+    },
+    {
+      "t": 1854.29,
+      "text": "code4.txt — a FOLLOW-UP piece of hands-on code from the same instructor,"
+    },
+    {
+      "t": 1858.16,
+      "text": "clearly showing what the real workflow is supposed to be."
+    },
+    {
+      "t": 1861.39,
+      "text": "That code made clear two things the earlier version had guessed wrong about:"
     },
     {
       "t": 1865.59,
-      "text": "One, the correct stand-in band for the rest-frame 1600-Ångström wavelength at redshift 10.603 is F182M, not F200W — I'll explain why in a moment. Two, the UVLumlambda conversion formula is NOT the familiar lambda-L-lambda-equals-nu-L-nu identity, but rather a chain specific to this particular piece of hands-on code — exactly what I just worked through above: Lν, times the speed of light in kilometers per second, times ten to the thirteenth, divided by 1600. Applying those two corrections and re-running everything for real on the original image data, the results are: Calzetti 100 million years gives 17.8; Calzetti 10 million years gives 25.6; Calzetti 2 million years gives 59.5; and Theios 2019 gives 12.9 — all in solar masses per year. Compared to the 30 the original slide cites, these four numbers differ by a factor of two to five — a PERFECTLY NORMAL amount of spread between different SFR-calibration formulas, no longer a sign of any error at all."
+      "text": "One, the correct stand-in band for the rest-frame 1600-Ångström wavelength at redshift 10.603 is F182M,"
+    },
+    {
+      "t": 1871.81,
+      "text": "not F200W — I'll explain why in a moment."
+    },
+    {
+      "t": 1875.55,
+      "text": "Two, the UVLumlambda conversion formula is NOT the familiar lambda-L-lambda-equals-nu-L-nu identity,"
+    },
+    {
+      "t": 1880.11,
+      "text": "but rather a chain specific to this particular piece of hands-on code — exactly what I just worked through above:"
+    },
+    {
+      "t": 1888.41,
+      "text": "Lν, times the speed of light in kilometers per second, times ten to the thirteenth, divided by 1600."
+    },
+    {
+      "t": 1895.88,
+      "text": "Applying those two corrections and re-running everything for real on the original image data, the results are:"
+    },
+    {
+      "t": 1902.93,
+      "text": "Calzetti 100 million years gives 17.8; Calzetti 10 million years gives 25.6; Calzetti 2 million years gives 59.5; and Theios 2019 gives 12.9 — all in solar masses per year."
+    },
+    {
+      "t": 1915.38,
+      "text": "Compared to the 30 the original slide cites,"
+    },
+    {
+      "t": 1918.7,
+      "text": "these four numbers differ by a factor of two to five — a PERFECTLY NORMAL amount of spread between different SFR-calibration formulas,"
+    },
+    {
+      "t": 1927.83,
+      "text": "no longer a sign of any error at all."
     },
     {
       "t": 1931.57,
-      "text": "The lesson here — and this is the one thing I want you to carry forward longer than any single formula from this entire ten-part podcast — is this: a conclusion that \"looks seriously wrong\" — here, a gap of nearly three orders of magnitude — is sometimes NOT a mistake in the original source material, but a mistake made by the person analyzing the data. And when new evidence shows up — here, code4.txt — a serious scientist has to be WILLING TO REOPEN a conclusion they'd already settled on, even when that conclusion is their own, even when they've already written it down in black and white, publicly. Keeping a warning flag up purely because \"I already said so, and now it feels awkward to change it\" — THAT is the real mistake in science, not the fact of having guessed wrong once. Now let me explain in more detail why F200W sounds reasonable but is actually wrong."
+      "text": "The lesson here — and this is the one thing I want you to carry forward longer than any single formula from this entire ten-part podcast — is this:"
+    },
+    {
+      "t": 1940.72,
+      "text": "a conclusion that \"looks seriously wrong\" — here,"
+    },
+    {
+      "t": 1943.24,
+      "text": "a gap of nearly three orders of magnitude — is sometimes NOT a mistake in the original source material,"
+    },
+    {
+      "t": 1949.23,
+      "text": "but a mistake made by the person analyzing the data."
+    },
+    {
+      "t": 1952.39,
+      "text": "And when new evidence shows up — here,"
+    },
+    {
+      "t": 1954.91,
+      "text": "code4.txt — a serious scientist has to be WILLING TO REOPEN a conclusion they'd already settled on,"
+    },
+    {
+      "t": 1960.27,
+      "text": "even when that conclusion is their own, even when they've already written it down in black and white,"
+    },
+    {
+      "t": 1965.95,
+      "text": "publicly."
+    },
+    {
+      "t": 1966.27,
+      "text": "Keeping a warning flag up purely because \"I already said so,"
+    },
+    {
+      "t": 1969.74,
+      "text": "and now it feels awkward to change it\" — THAT is the real mistake in science,"
+    },
+    {
+      "t": 1974.78,
+      "text": "not the fact of having guessed wrong once."
+    },
+    {
+      "t": 1977.31,
+      "text": "Now let me explain in more detail why F200W sounds reasonable but is actually wrong."
     },
     {
       "t": 1982.04,
-      "text": "This is a trap well worth paying attention to, because it's exactly the kind of trap where something \"looks right\" but you never actually checked the specific numbers. GNz11 has a redshift z equal to 10.603. The rest-frame wavelength we care about is 1600 Ångström, in the ultraviolet. Picture it this way: imagine that 1600-Ångström ultraviolet wavelength as a small rubber band, \"glued\" onto GNz11 itself at the moment it emitted that light. Over the following thirteen billion years, the space between that galaxy and us kept continuously expanding — and that rubber band got stretched along with it, ending up many times longer than it started. This is exactly the phenomenon of redshift: it's not that the galaxy is \"running away\" from us the way an ambulance siren fades as it moves off into the distance, but rather that the space in between is itself expanding, stretching out the wavelength of the light traveling through it."
+      "text": "This is a trap well worth paying attention to,"
+    },
+    {
+      "t": 1985.17,
+      "text": "because it's exactly the kind of trap where something \"looks right\" but you never actually checked the specific numbers."
+    },
+    {
+      "t": 1991.8,
+      "text": "GNz11 has a redshift z equal to 10.603."
+    },
+    {
+      "t": 1994.58,
+      "text": "The rest-frame wavelength we care about is 1600 Ångström, in the ultraviolet."
+    },
+    {
+      "t": 1998.77,
+      "text": "Picture it this way:"
+    },
+    {
+      "t": 2000.16,
+      "text": "imagine that 1600-Ångström ultraviolet wavelength as a small rubber band,"
+    },
+    {
+      "t": 2003.65,
+      "text": "\"glued\" onto GNz11 itself at the moment it emitted that light."
+    },
+    {
+      "t": 2007.48,
+      "text": "Over the following thirteen billion years,"
+    },
+    {
+      "t": 2009.57,
+      "text": "the space between that galaxy and us kept continuously expanding — and that rubber band got stretched along with it,"
+    },
+    {
+      "t": 2016.54,
+      "text": "ending up many times longer than it started."
+    },
+    {
+      "t": 2019.33,
+      "text": "This is exactly the phenomenon of redshift:"
+    },
+    {
+      "t": 2021.77,
+      "text": "it's not that the galaxy is \"running away\" from us the way an ambulance siren fades as it moves off into the distance,"
+    },
+    {
+      "t": 2029.78,
+      "text": "but rather that the space in between is itself expanding,"
+    },
+    {
+      "t": 2033.27,
+      "text": "stretching out the wavelength of the light traveling through it."
     },
     {
       "t": 2036.75,
-      "text": "The formula that quantifies this \"rubber band being stretched\" is: observed wavelength equals rest wavelength times one plus z. Plugging in: 1600 times one plus 10.603, that is, 1600 times 11.603, equals 18,573 Ångström. Converting to micrometers: divide by 10,000, giving 1.857 micrometers. That original 1600-Ångström rubber band, after a thirteen-billion-year journey, has been stretched out by more than eleven times, ending up at a wavelength deep in the near-infrared, no longer visible to the human eye — and that's exactly why we need an infrared telescope like James Webb, not an ordinary optical telescope, to \"catch\" this light that was originally ultraviolet. So, which NIRCam band has a central wavelength — more precisely called the \"pivot wavelength\" — closest to 1.857 micrometers? That's the correct question to be asking, not \"which band's name sounds like it's close to 2 micrometers.\" F182M has a pivot wavelength of 1.845 micrometers."
+      "text": "The formula that quantifies this \"rubber band being stretched\" is:"
+    },
+    {
+      "t": 2041.28,
+      "text": "observed wavelength equals rest wavelength times one plus z."
+    },
+    {
+      "t": 2045.35,
+      "text": "Plugging in:"
+    },
+    {
+      "t": 2046.26,
+      "text": "1600 times one plus 10.603, that is, 1600 times 11.603, equals 18,573 Ångström."
+    },
+    {
+      "t": 2052.14,
+      "text": "Converting to micrometers:"
+    },
+    {
+      "t": 2053.5,
+      "text": "divide by 10,000, giving 1.857 micrometers."
+    },
+    {
+      "t": 2056.22,
+      "text": "That original 1600-Ångström rubber band, after a thirteen-billion-year journey, has been stretched out by more than eleven times,"
+    },
+    {
+      "t": 2064.37,
+      "text": "ending up at a wavelength deep in the near-infrared,"
+    },
+    {
+      "t": 2068.44,
+      "text": "no longer visible to the human eye — and that's exactly why we need an infrared telescope like James Webb,"
+    },
+    {
+      "t": 2077.49,
+      "text": "not an ordinary optical telescope, to \"catch\" this light that was originally ultraviolet."
+    },
+    {
+      "t": 2083.38,
+      "text": "So,"
+    },
+    {
+      "t": 2083.83,
+      "text": "which NIRCam band has a central wavelength — more precisely called the \"pivot wavelength\" — closest to 1.857 micrometers?"
+    },
+    {
+      "t": 2092.43,
+      "text": "That's the correct question to be asking,"
+    },
+    {
+      "t": 2095.6,
+      "text": "not \"which band's name sounds like it's close to 2 micrometers.\" F182M has a pivot wavelength of 1.845 micrometers."
     },
     {
       "t": 2104.2,
-      "text": "F200W has a pivot wavelength of 1.990 micrometers. The gap from 1.857 to 1.845 is 0.012 micrometers. The gap from 1.857 to 1.990 is 0.133 micrometers — more than TEN TIMES FARTHER than the gap to F182M. In other words, if you just look at the name \"F200W\" and think, \"two hundred nanometers, that's two micrometers, sounds close enough to 1.857\" — that's a mistaken intuition, because it skips the step of PRECISELY computing where the redshifted rest wavelength actually lands, and then comparing that real distance against EVERY available band, including \"Medium\" bands like F182M that a beginner can easily overlook simply because its name sounds \"less familiar\" than the more common \"Wide\" bands. The practical lesson here: never pick a stand-in band just by reading its name — always compute the specific wavelength number, then compare it against the full pivot- wavelength table of ALL available bands."
+      "text": "F200W has a pivot wavelength of 1.990 micrometers."
+    },
+    {
+      "t": 2107.56,
+      "text": "The gap from 1.857 to 1.845 is 0.012 micrometers."
+    },
+    {
+      "t": 2111.35,
+      "text": "The gap from 1.857 to 1.990 is 0.133 micrometers — more than TEN TIMES FARTHER than the gap to F182M."
+    },
+    {
+      "t": 2119.77,
+      "text": "In other words, if you just look at the name \"F200W\" and think, \"two hundred nanometers,"
+    },
+    {
+      "t": 2126.5,
+      "text": "that's two micrometers, sounds close enough to 1.857\" — that's a mistaken intuition,"
+    },
+    {
+      "t": 2131.98,
+      "text": "because it skips the step of PRECISELY computing where the redshifted rest wavelength actually lands,"
+    },
+    {
+      "t": 2138.29,
+      "text": "and then comparing that real distance against EVERY available band,"
+    },
+    {
+      "t": 2142.5,
+      "text": "including \"Medium\" bands like F182M that a beginner can easily overlook simply because its name sounds \"less familiar\" than the more common \"Wide\" bands."
+    },
+    {
+      "t": 2152.6,
+      "text": "The practical lesson here:"
+    },
+    {
+      "t": 2154.28,
+      "text": "never pick a stand-in band just by reading its name — always compute the specific wavelength number,"
+    },
+    {
+      "t": 2161.44,
+      "text": "then compare it against the full pivot- wavelength table of ALL available bands."
     },
     {
       "t": 2166.91,
-      "text": "Let me say this once more, in a different way, because this is the single easiest step to get wrong in this entire Section 4 calculation chain. The UVLumlambda formula, and you MUST remember this, is NOT the lambda-L-lambda-equals-nu-L-nu formula that many people who've studied basic astrophysics are used to — that's a different identity, used in a different context. In THIS SPECIFIC piece of hands-on work, code4.txt — the course's real code — defines its OWN separate chain: take Lν, in units of erg per second per hertz, multiply it by the speed of light c, but note, measured in UNITS OF KILOMETERS PER SECOND, not meters per second or centimeters per second, then multiply by an additional factor of ten to the thirteenth — this is a unit-conversion factor folded into this particular exercise's own formula — then divide by 1600, which is the rest wavelength in Ångström. The result comes out in units of erg per second. Why am I emphasizing \"this is not the familiar formula\"?"
+      "text": "Let me say this once more, in a different way,"
+    },
+    {
+      "t": 2170.46,
+      "text": "because this is the single easiest step to get wrong in this entire Section 4 calculation chain."
+    },
+    {
+      "t": 2176.49,
+      "text": "The UVLumlambda formula, and you MUST remember this,"
+    },
+    {
+      "t": 2179.32,
+      "text": "is NOT the lambda-L-lambda-equals-nu-L-nu formula that many people who've studied basic astrophysics are used to — that's a different identity,"
+    },
+    {
+      "t": 2186.41,
+      "text": "used in a different context."
+    },
+    {
+      "t": 2188.19,
+      "text": "In THIS SPECIFIC piece of hands-on work,"
+    },
+    {
+      "t": 2190.67,
+      "text": "code4.txt — the course's real code — defines its OWN separate chain:"
+    },
+    {
+      "t": 2194.92,
+      "text": "take Lν, in units of erg per second per hertz, multiply it by the speed of light c,"
+    },
+    {
+      "t": 2201.31,
+      "text": "but note, measured in UNITS OF KILOMETERS PER SECOND, not meters per second or centimeters per second,"
+    },
+    {
+      "t": 2207.34,
+      "text": "then multiply by an additional factor of ten to the thirteenth — this is a unit-conversion factor folded into this particular exercise's own formula — then divide by 1600,"
+    },
+    {
+      "t": 2217.62,
+      "text": "which is the rest wavelength in Ångström."
+    },
+    {
+      "t": 2220.1,
+      "text": "The result comes out in units of erg per second."
+    },
+    {
+      "t": 2223.65,
+      "text": "Why am I emphasizing \"this is not the familiar formula\"?"
     },
     {
       "t": 2227.19,
-      "text": "Because if a learner, upon seeing the symbol \"UVLumlambda,\" automatically assumes it's the standard physics identity instead of reading the actual line of code carefully — they'll end up with a completely different number, and that is EXACTLY what happened in the mistake story I just told you. The practical lesson here, which applies much more broadly than just this one exercise: whenever a piece of hands-on work defines its own formula, naming variables according to its own convention, always read the actual CODE, line by line — don't guess based on a \"similar-looking\" formula you remember from a textbook. Here's a small question for you to check your own understanding before we move on: we just computed FOUR different SFR values for the same galaxy — 17.8, 25.6, 59.5, and 12.9 solar masses per year. Why is the fact that these four numbers are different NOT a problem, not a sign that something's wrong? Take a moment to think about it... Alright, the answer:"
+      "text": "Because if a learner,"
+    },
+    {
+      "t": 2228.61,
+      "text": "upon seeing the symbol \"UVLumlambda,\" automatically assumes it's the standard physics identity instead of reading the actual line of code carefully — they'll end up with a completely different number,"
+    },
+    {
+      "t": 2239.21,
+      "text": "and that is EXACTLY what happened in the mistake story I just told you."
+    },
+    {
+      "t": 2244.16,
+      "text": "The practical lesson here, which applies much more broadly than just this one exercise:"
+    },
+    {
+      "t": 2249.1,
+      "text": "whenever a piece of hands-on work defines its own formula, naming variables according to its own convention,"
+    },
+    {
+      "t": 2255.11,
+      "text": "always read the actual CODE,"
+    },
+    {
+      "t": 2256.88,
+      "text": "line by line — don't guess based on a \"similar-looking\" formula you remember from a textbook."
+    },
+    {
+      "t": 2262.53,
+      "text": "Here's a small question for you to check your own understanding before we move on:"
+    },
+    {
+      "t": 2267.83,
+      "text": "we just computed FOUR different SFR values for the same galaxy — 17.8, 25.6, 59.5,"
+    },
+    {
+      "t": 2273.13,
+      "text": "and 12.9 solar masses per year."
+    },
+    {
+      "t": 2275.26,
+      "text": "Why is the fact that these four numbers are different NOT a problem,"
+    },
+    {
+      "t": 2279.85,
+      "text": "not a sign that something's wrong?"
+    },
+    {
+      "t": 2281.97,
+      "text": "Take a moment to think about it..."
+    },
+    {
+      "t": 2284.44,
+      "text": "Alright, the answer:"
     },
     {
       "t": 2285.5,
-      "text": "because these four formulas rest on different ASSUMPTIONS. The first three formulas, from Calzetti and collaborators, assume three different constant star-formation timescales — 100 million years, 10 million years, and 2 million years — while the fourth formula, from Theios and collaborators, uses an entirely different calibration, with different assumed metallicity, a different star-formation history. When the input assumptions differ, the output results differ accordingly — this is a NORMAL, long-known feature of the entire field of measuring star formation rate through ultraviolet light. A spread of a factor of two to five between different calibration formulas is the \"expected\" amount of spread within this field itself — completely different from a gap of nearly THREE ORDERS OF MAGNITUDE, like the F200W mistake story we just told — that kind of gap really is a sign of a methodological error. By the way, if you look closely at the numbers:"
+      "text": "because these four formulas rest on different ASSUMPTIONS."
+    },
+    {
+      "t": 2288.44,
+      "text": "The first three formulas, from Calzetti and collaborators, assume three different constant star-formation timescales — 100 million years,"
+    },
+    {
+      "t": 2295.04,
+      "text": "10 million years, and 2 million years — while the fourth formula, from Theios and collaborators,"
+    },
+    {
+      "t": 2300.91,
+      "text": "uses an entirely different calibration, with different assumed metallicity, a different star-formation history."
+    },
+    {
+      "t": 2305.68,
+      "text": "When the input assumptions differ, the output results differ accordingly — this is a NORMAL,"
+    },
+    {
+      "t": 2311.18,
+      "text": "long-known feature of the entire field of measuring star formation rate through ultraviolet light."
+    },
+    {
+      "t": 2316.32,
+      "text": "A spread of a factor of two to five between different calibration formulas is the \"expected\" amount of spread within this field itself — completely different from a gap of nearly THREE ORDERS OF MAGNITUDE,"
+    },
+    {
+      "t": 2329.16,
+      "text": "like the F200W mistake story we just told — that kind of gap really is a sign of a methodological error."
+    },
+    {
+      "t": 2336.86,
+      "text": "By the way, if you look closely at the numbers:"
     },
     {
       "t": 2340.53,
-      "text": "the constant C in the Calzetti formula gets larger as the assumed star-formation timescale gets SHORTER — 2 million years has C equal to 1.0 times ten to the minus forty-six, more than a hundred times larger than the C for 100 million years, 3.0 times ten to the minus forty-seven. This has real physical meaning: if you assume the stellar population only just started forming over a very short window, then to reach the same observed ultraviolet brightness today, the INSTANTANEOUS star formation rate has to be much higher — because a young stellar population, having accumulated little mass so far, is still \"very bright\" per unit of newly formed stellar mass, compared to a population that's been accumulating for a hundred million years. This isn't a typo or some random inconsistency between the three constants — it correctly reflects the real physics of how young stellar populations evolve."
+      "text": "the constant C in the Calzetti formula gets larger as the assumed star-formation timescale gets SHORTER — 2 million years has C equal to 1.0 times ten to the minus forty-six,"
+    },
+    {
+      "t": 2351.37,
+      "text": "more than a hundred times larger than the C for 100 million years,"
+    },
+    {
+      "t": 2355.91,
+      "text": "3.0 times ten to the minus forty-seven."
+    },
+    {
+      "t": 2358.36,
+      "text": "This has real physical meaning:"
+    },
+    {
+      "t": 2360.11,
+      "text": "if you assume the stellar population only just started forming over a very short window,"
+    },
+    {
+      "t": 2365.35,
+      "text": "then to reach the same observed ultraviolet brightness today,"
+    },
+    {
+      "t": 2368.5,
+      "text": "the INSTANTANEOUS star formation rate has to be much higher — because a young stellar population,"
+    },
+    {
+      "t": 2374.09,
+      "text": "having accumulated little mass so far, is still \"very bright\" per unit of newly formed stellar mass,"
+    },
+    {
+      "t": 2380.03,
+      "text": "compared to a population that's been accumulating for a hundred million years."
+    },
+    {
+      "t": 2384.23,
+      "text": "This isn't a typo or some random inconsistency between the three constants — it correctly reflects the real physics of how young stellar populations evolve."
     },
     {
       "t": 2392.97,
-      "text": "To close out this longest section, let me offer an illustration of my own — this is my own analogy, not something in the original slides, just to help you remember this more easily. Imagine you want to measure the height of a very tall tree, without a tape measure long enough to climb to the top. There are two ways: one is to measure the shadow the tree casts on the ground at a given sunny moment, then use similar triangles to work out the real height. The other is to use an angle-measuring device from a distance, standing a known distance away from the tree, and then compute it using trigonometry. Two different methods, using two different physical principles, and they'll almost certainly give you two slightly different height numbers — maybe off by half a meter, a meter."
+      "text": "To close out this longest section,"
+    },
+    {
+      "t": 2394.8,
+      "text": "let me offer an illustration of my own — this is my own analogy,"
+    },
+    {
+      "t": 2399.06,
+      "text": "not something in the original slides, just to help you remember this more easily."
+    },
+    {
+      "t": 2403.33,
+      "text": "Imagine you want to measure the height of a very tall tree,"
+    },
+    {
+      "t": 2406.98,
+      "text": "without a tape measure long enough to climb to the top."
+    },
+    {
+      "t": 2410.34,
+      "text": "There are two ways:"
+    },
+    {
+      "t": 2411.55,
+      "text": "one is to measure the shadow the tree casts on the ground at a given sunny moment,"
+    },
+    {
+      "t": 2416.73,
+      "text": "then use similar triangles to work out the real height."
+    },
+    {
+      "t": 2419.78,
+      "text": "The other is to use an angle-measuring device from a distance,"
+    },
+    {
+      "t": 2423.13,
+      "text": "standing a known distance away from the tree, and then compute it using trigonometry."
+    },
+    {
+      "t": 2427.4,
+      "text": "Two different methods, using two different physical principles,"
+    },
+    {
+      "t": 2429.83,
+      "text": "and they'll almost certainly give you two slightly different height numbers — maybe off by half a meter,"
+    },
+    {
+      "t": 2435.32,
+      "text": "a meter."
     },
     {
       "t": 2435.93,
-      "text": "But both of those numbers are \"correct\" according to the specific definitions and assumptions of their own method — as long as they don't differ by something absurd, like one method giving three meters and the other giving thirty meters. GNz11's SFR is the same: measured with four different \"rulers\" — four different calibration formulas — giving four slightly different numbers, 17.8 up to 59.5, but all of them sitting within a reasonable range, nowhere near a thousand-times gap like the F200W mistake once produced. Section 5 — Wrapping Up Parts 09 and 10: Twenty-Three Slides, One Complete Chain of Reasoning (10-12 minutes) Alright, let's pause for a moment and step back to take in the full picture. Let me be clear: this wrap-up, this section, is content that this lecture-series project itself wrote and added — it is NOT a slide that exists in Javier Álvarez-Márquez's original twenty-three-slide deck."
+      "text": "But both of those numbers are \"correct\" according to the specific definitions and assumptions of their own method — as long as they don't differ by something absurd,"
+    },
+    {
+      "t": 2446.16,
+      "text": "like one method giving three meters and the other giving thirty meters."
+    },
+    {
+      "t": 2450.54,
+      "text": "GNz11's SFR is the same:"
+    },
+    {
+      "t": 2452.37,
+      "text": "measured with four different \"rulers\" — four different calibration formulas — giving four slightly different numbers,"
+    },
+    {
+      "t": 2458.21,
+      "text": "17.8 up to 59.5, but all of them sitting within a reasonable range,"
+    },
+    {
+      "t": 2462.96,
+      "text": "nowhere near a thousand-times gap like the F200W mistake once produced."
+    },
+    {
+      "t": 2466.98,
+      "text": "Section 5 — Wrapping Up Parts 09 and 10:"
+    },
+    {
+      "t": 2470.27,
+      "text": "Twenty-Three Slides, One Complete Chain of Reasoning (10-12 minutes) Alright,"
+    },
+    {
+      "t": 2473.92,
+      "text": "let's pause for a moment and step back to take in the full picture."
+    },
+    {
+      "t": 2479.04,
+      "text": "Let me be clear:"
+    },
+    {
+      "t": 2480.5,
+      "text": "this wrap-up, this section,"
+    },
+    {
+      "t": 2481.96,
+      "text": "is content that this lecture-series project itself wrote and added — it is NOT a slide that exists in Javier Álvarez-Márquez's original twenty-three-slide deck."
     },
     {
       "t": 2490.73,
-      "text": "I'm pointing this out clearly so you can tell apart what's the instructor's original content from what's been added on top to help self-learners follow along more easily. Looking back over the whole journey of Parts 09 and 10 — the entire GNz11 case study — we went through five steps, following one complete chain of scientific reasoning, from raw observation all the way to a deep physical number. Step one: identification. We recognized GNz11 as a galaxy at an extremely high redshift, around 10.6, through the dropout phenomenon — the galaxy disappearing in short-wavelength bands due to Lyman-break absorption. Step two: visual inspection. We opened DS9 and looked directly at the cutout image of the source in each band, to make sure this was a real light source, not noise or some overlapping unrelated object — a \"sanity check\" step that can never be skipped, as the lesson from the F115W band itself taught us. Step three: quantitative measurement."
+      "text": "I'm pointing this out clearly so you can tell apart what's the instructor's original content from what's been added on top to help self-learners follow along more easily."
+    },
+    {
+      "t": 2500.97,
+      "text": "Looking back over the whole journey of Parts 09 and 10 — the entire GNz11 case study — we went through five steps,"
+    },
+    {
+      "t": 2509.39,
+      "text": "following one complete chain of scientific reasoning, from raw observation all the way to a deep physical number."
+    },
+    {
+      "t": 2515.97,
+      "text": "Step one:"
+    },
+    {
+      "t": 2516.7,
+      "text": "identification."
+    },
+    {
+      "t": 2517.07,
+      "text": "We recognized GNz11 as a galaxy at an extremely high redshift, around 10.6,"
+    },
+    {
+      "t": 2521.83,
+      "text": "through the dropout phenomenon — the galaxy disappearing in short-wavelength bands due to Lyman-break absorption."
+    },
+    {
+      "t": 2527.31,
+      "text": "Step two:"
+    },
+    {
+      "t": 2528.05,
+      "text": "visual inspection."
+    },
+    {
+      "t": 2528.78,
+      "text": "We opened DS9 and looked directly at the cutout image of the source in each band,"
+    },
+    {
+      "t": 2534.63,
+      "text": "to make sure this was a real light source,"
+    },
+    {
+      "t": 2537.92,
+      "text": "not noise or some overlapping unrelated object — a \"sanity check\" step that can never be skipped,"
+    },
+    {
+      "t": 2544.14,
+      "text": "as the lesson from the F115W band itself taught us."
+    },
+    {
+      "t": 2547.8,
+      "text": "Step three:"
+    },
+    {
+      "t": 2548.53,
+      "text": "quantitative measurement."
     },
     {
       "t": 2549.26,
-      "text": "We used the aperture-photometry formula, with an annulus to subtract the sky background, to measure the flux in each band. Step four: correction. We multiplied by the Apercorr factor to compensate for the light falling outside the measuring aperture, then converted flux into AB apparent magnitude. Step five: pushing the physics further. Starting from a simple apparent-brightness number, we computed the absolute luminosity at the rest wavelength, the absolute ultraviolet magnitude MUV, and finally, the star formation rate, SFR, of a galaxy more than thirteen billion light-years away from us. Let me emphasize this once more, in keeping with a spirit that has repeated throughout this entire ten-part podcast: EVERY quantitative step in those five steps — not just reading a slide and trusting it — has been INDEPENDENTLY REPRODUCED using this project's own real code and real data. Bands F150W through F444W, matching the published values within one nanojansky."
+      "text": "We used the aperture-photometry formula, with an annulus to subtract the sky background,"
+    },
+    {
+      "t": 2554.45,
+      "text": "to measure the flux in each band."
+    },
+    {
+      "t": 2557.24,
+      "text": "Step four:"
+    },
+    {
+      "t": 2558.04,
+      "text": "correction."
+    },
+    {
+      "t": 2558.44,
+      "text": "We multiplied by the Apercorr factor to compensate for the light falling outside the measuring aperture,"
+    },
+    {
+      "t": 2564.83,
+      "text": "then converted flux into AB apparent magnitude."
+    },
+    {
+      "t": 2567.62,
+      "text": "Step five:"
+    },
+    {
+      "t": 2568.42,
+      "text": "pushing the physics further."
+    },
+    {
+      "t": 2570.01,
+      "text": "Starting from a simple apparent-brightness number, we computed the absolute luminosity at the rest wavelength,"
+    },
+    {
+      "t": 2576.0,
+      "text": "the absolute ultraviolet magnitude MUV, and finally, the star formation rate, SFR,"
+    },
+    {
+      "t": 2580.79,
+      "text": "of a galaxy more than thirteen billion light-years away from us."
+    },
+    {
+      "t": 2585.18,
+      "text": "Let me emphasize this once more,"
+    },
+    {
+      "t": 2587.57,
+      "text": "in keeping with a spirit that has repeated throughout this entire ten-part podcast:"
+    },
+    {
+      "t": 2592.76,
+      "text": "EVERY quantitative step in those five steps — not just reading a slide and trusting it — has been INDEPENDENTLY REPRODUCED using this project's own real code and real data."
+    },
+    {
+      "t": 2604.73,
+      "text": "Bands F150W through F444W, matching the published values within one nanojansky."
     },
     {
       "t": 2609.12,
-      "text": "The AB magnitude formula, matching the slide exactly. MUV, matching code4.txt within 0.02 magnitudes. SFR, after fixing the F200W mistake, matching the Tacchella publication reasonably within a factor of two to five. This is the spirit that has run through all ten parts of this podcast, not just Parts 09 and 10: never just read a number and trust it — always find a way to verify it independently, using at least two different tools or two different methods. Section 6 — Wrapping Up the ENTIRE Ten-Part Series (12-14 minutes) And now, it's time to look back over the entire journey this ten-part podcast has traveled. I'm going to move quickly here, one question and one core formula per part — think of it as a rapid review lap before we close out the whole series. Part 01: Where did we start?"
+      "text": "The AB magnitude formula, matching the slide exactly."
+    },
+    {
+      "t": 2612.05,
+      "text": "MUV, matching code4.txt within 0.02 magnitudes."
+    },
+    {
+      "t": 2614.25,
+      "text": "SFR, after fixing the F200W mistake, matching the Tacchella publication reasonably within a factor of two to five."
+    },
+    {
+      "t": 2620.85,
+      "text": "This is the spirit that has run through all ten parts of this podcast,"
+    },
+    {
+      "t": 2625.98,
+      "text": "not just Parts 09 and 10:"
+    },
+    {
+      "t": 2628.18,
+      "text": "never just read a number and trust it — always find a way to verify it independently,"
+    },
+    {
+      "t": 2634.41,
+      "text": "using at least two different tools or two different methods."
+    },
+    {
+      "t": 2638.08,
+      "text": "Section 6 — Wrapping Up the ENTIRE Ten-Part Series (12-14 minutes) And now,"
+    },
+    {
+      "t": 2642.84,
+      "text": "it's time to look back over the entire journey this ten-part podcast has traveled."
+    },
+    {
+      "t": 2647.98,
+      "text": "I'm going to move quickly here,"
+    },
+    {
+      "t": 2650.18,
+      "text": "one question and one core formula per part — think of it as a rapid review lap before we close out the whole series."
+    },
+    {
+      "t": 2658.97,
+      "text": "Part 01:"
+    },
+    {
+      "t": 2659.71,
+      "text": "Where did we start?"
     },
     {
       "t": 2661.17,
-      "text": "Light is the ONLY direct observational channel humanity has for studying the universe at great distances — and the most fundamental mathematical tool, reused all the way through the following nine parts, is the astronomical coordinate system: distance measured through parallax, d equals one over p; and a star's tangential velocity measured through proper motion, tangential velocity equals 4.74 times mu times d. Part 02: the telescope and the atmosphere come together as a single system that light has to pass through. The telescope's diffraction limit: the Rayleigh criterion, resolving angle equals 1.22 times lambda divided by D. The atmosphere blurs images through the seeing phenomenon, measured by FWHM, and quantifies turbulence through the Fried parameter, r-naught. The atmosphere also absorbs light according to airmass, with the formula m equals m-observed minus k times X. Part 03:"
+      "text": "Light is the ONLY direct observational channel humanity has for studying the universe at great distances — and the most fundamental mathematical tool,"
+    },
+    {
+      "t": 2670.46,
+      "text": "reused all the way through the following nine parts, is the astronomical coordinate system:"
+    },
+    {
+      "t": 2676.11,
+      "text": "distance measured through parallax, d equals one over p; and a star's tangential velocity measured through proper motion,"
+    },
+    {
+      "t": 2683.38,
+      "text": "tangential velocity equals 4.74 times mu times d."
+    },
+    {
+      "t": 2686.61,
+      "text": "Part 02:"
+    },
+    {
+      "t": 2687.41,
+      "text": "the telescope and the atmosphere come together as a single system that light has to pass through."
+    },
+    {
+      "t": 2694.27,
+      "text": "The telescope's diffraction limit:"
+    },
+    {
+      "t": 2695.89,
+      "text": "the Rayleigh criterion, resolving angle equals 1.22 times lambda divided by D."
+    },
+    {
+      "t": 2700.73,
+      "text": "The atmosphere blurs images through the seeing phenomenon, measured by FWHM, and quantifies turbulence through the Fried parameter,"
+    },
+    {
+      "t": 2708.0,
+      "text": "r-naught."
+    },
+    {
+      "t": 2708.4,
+      "text": "The atmosphere also absorbs light according to airmass, with the formula m equals m-observed minus k times X."
+    },
+    {
+      "t": 2715.67,
+      "text": "Part 03:"
     },
     {
       "t": 2716.48,
-      "text": "the CCD detector — where light, after making it past the telescope and the atmosphere, finally gets turned into a digital signal. The gain unit, measured in electrons per ADU, and the \"bucket brigade\" analogy for picturing the readout mechanism of a CCD chip. Parts 04 and 05: the hands-on CCD data-reduction workflow — bias, dark, flat — three signal sources that need to be separated out, the overscan technique for correcting thermal drift, the reason for using the median instead of the arithmetic mean when combining multiple frames to remove cosmic rays, and the drift-scanning technique as a hardware alternative to software flat-field correction. Parts 06 and 07: camera systems and imaging — plate scale, field of view, the Nyquist sampling theorem, along with the roughly two-percent data inconsistency that Part 06 itself discovered and openly flagged in the SOAO telescope example, instead of quietly fudging it to match."
+      "text": "the CCD detector — where light, after making it past the telescope and the atmosphere,"
+    },
+    {
+      "t": 2722.23,
+      "text": "finally gets turned into a digital signal."
+    },
+    {
+      "t": 2724.92,
+      "text": "The gain unit, measured in electrons per ADU,"
+    },
+    {
+      "t": 2727.98,
+      "text": "and the \"bucket brigade\" analogy for picturing the readout mechanism of a CCD chip."
+    },
+    {
+      "t": 2733.36,
+      "text": "Parts 04 and 05:"
+    },
+    {
+      "t": 2734.89,
+      "text": "the hands-on CCD data-reduction workflow — bias, dark,"
+    },
+    {
+      "t": 2737.96,
+      "text": "flat — three signal sources that need to be separated out, the overscan technique for correcting thermal drift,"
+    },
+    {
+      "t": 2744.86,
+      "text": "the reason for using the median instead of the arithmetic mean when combining multiple frames to remove cosmic rays,"
+    },
+    {
+      "t": 2752.15,
+      "text": "and the drift-scanning technique as a hardware alternative to software flat-field correction."
+    },
+    {
+      "t": 2756.75,
+      "text": "Parts 06 and 07:"
+    },
+    {
+      "t": 2758.29,
+      "text": "camera systems and imaging — plate scale, field of view, the Nyquist sampling theorem,"
+    },
+    {
+      "t": 2763.66,
+      "text": "along with the roughly two-percent data inconsistency that Part 06 itself discovered and openly flagged in the SOAO telescope example,"
+    },
+    {
+      "t": 2771.33,
+      "text": "instead of quietly fudging it to match."
     },
     {
       "t": 2774.02,
-      "text": "The PSF — the point spread function — and the convolution operation, g equals h convolved with f, along with the Lucky Imaging technique that takes advantage of those rare, fleeting moments of stable atmosphere. Part 08: telescope sensitivity and the magnitude system — signal-to-noise ratio scaling with telescope diameter times the square root of exposure time, the classical Pogson system, and the modern AB magnitude system. And Parts 09 and 10 — the very two parts we just went through — GNz11, where ALL of the concepts from the previous nine parts get mobilized at once: the telescope's optics for the PSF and Apercorr, the detector physics and data-reduction workflow for the raw FITS image itself, the AB magnitude system for converting flux, and the F182M-versus-F200W story — a methodological lesson about daring to fix your own mistake once new evidence shows up."
+      "text": "The PSF — the point spread function — and the convolution operation, g equals h convolved with f,"
+    },
+    {
+      "t": 2781.0,
+      "text": "along with the Lucky Imaging technique that takes advantage of those rare, fleeting moments of stable atmosphere."
+    },
+    {
+      "t": 2787.59,
+      "text": "Part 08:"
+    },
+    {
+      "t": 2788.37,
+      "text": "telescope sensitivity and the magnitude system — signal-to-noise ratio scaling with telescope diameter times the square root of exposure time,"
+    },
+    {
+      "t": 2796.12,
+      "text": "the classical Pogson system, and the modern AB magnitude system."
+    },
+    {
+      "t": 2800.0,
+      "text": "And Parts 09 and 10 — the very two parts we just went through — GNz11,"
+    },
+    {
+      "t": 2806.2,
+      "text": "where ALL of the concepts from the previous nine parts get mobilized at once:"
+    },
+    {
+      "t": 2811.63,
+      "text": "the telescope's optics for the PSF and Apercorr,"
+    },
+    {
+      "t": 2814.74,
+      "text": "the detector physics and data-reduction workflow for the raw FITS image itself,"
+    },
+    {
+      "t": 2819.39,
+      "text": "the AB magnitude system for converting flux,"
+    },
+    {
+      "t": 2822.1,
+      "text": "and the F182M-versus-F200W story — a methodological lesson about daring to fix your own mistake once new evidence shows up."
     },
     {
       "t": 2829.86,
-      "text": "One thing I want to restate clearly here, because it was a deliberate design decision for this entire ten-part podcast, not an accident: the first three parts — Parts 01, 02, 03 — are the FOUNDATIONAL block of content, making up three-tenths, that is, thirty percent, of the total runtime. The seven parts that follow — from Part 04 through Part 10 — are the ADVANCED block of content, making up seven-tenths, that is, seventy percent, of the total runtime. This is exactly the thirty-seventy ratio that was settled on for the whole series, the same ratio as this course's final exam. The reason: the content of Part 3 and Part 4 of the original lecture, even though it has a much SMALLER NUMBER OF SLIDES — only seventy-one slides, compared to a hundred and forty-eight slides for Parts 1 and 2 combined — is the ADVANCED, SYNTHESIZING material, the kind that needs to be dug into more deeply, repeated across more layers, so that listeners really grasp it solidly instead of just skimming past it."
+      "text": "One thing I want to restate clearly here,"
+    },
+    {
+      "t": 2832.68,
+      "text": "because it was a deliberate design decision for this entire ten-part podcast, not an accident:"
+    },
+    {
+      "t": 2837.96,
+      "text": "the first three parts — Parts 01, 02, 03 — are the FOUNDATIONAL block of content,"
+    },
+    {
+      "t": 2843.6,
+      "text": "making up three-tenths, that is, thirty percent, of the total runtime."
+    },
+    {
+      "t": 2847.47,
+      "text": "The seven parts that follow — from Part 04 through Part 10 — are the ADVANCED block of content,"
+    },
+    {
+      "t": 2854.16,
+      "text": "making up seven-tenths, that is, seventy percent, of the total runtime."
+    },
+    {
+      "t": 2858.04,
+      "text": "This is exactly the thirty-seventy ratio that was settled on for the whole series,"
+    },
+    {
+      "t": 2862.97,
+      "text": "the same ratio as this course's final exam."
+    },
+    {
+      "t": 2865.79,
+      "text": "The reason:"
+    },
+    {
+      "t": 2866.49,
+      "text": "the content of Part 3 and Part 4 of the original lecture,"
+    },
+    {
+      "t": 2870.72,
+      "text": "even though it has a much SMALLER NUMBER OF SLIDES — only seventy-one slides,"
+    },
+    {
+      "t": 2875.65,
+      "text": "compared to a hundred and forty-eight slides for Parts 1 and 2 combined — is the ADVANCED,"
+    },
+    {
+      "t": 2881.63,
+      "text": "SYNTHESIZING material, the kind that needs to be dug into more deeply, repeated across more layers,"
+    },
+    {
+      "t": 2887.27,
+      "text": "so that listeners really grasp it solidly instead of just skimming past it."
     },
     {
       "t": 2891.85,
-      "text": "That's why these latter seven parts were split smaller, made more detailed, even though their original slide source is thinner — we compensate with depth, not breadth. Section 7 — Closing Words (8-10 minutes) And that, everyone, is the complete ten parts of the \"Methods for Astrophysics\" podcast — from that very first session about light being the only direct observational channel we have, through telescopes, through the atmosphere, through the CCD chip, through an entire detailed hands-on data-reduction workflow, through camera systems and telescope sensitivity, all the way to, at the very end, one real, genuine galaxy, more than thirteen billion light-years away from us, with a star-formation-rate number that we ourselves worked out by hand, verified ourselves, found and fixed a real mistake in the analysis process ourselves."
+      "text": "That's why these latter seven parts were split smaller, made more detailed,"
+    },
+    {
+      "t": 2896.44,
+      "text": "even though their original slide source is thinner — we compensate with depth, not breadth."
+    },
+    {
+      "t": 2902.17,
+      "text": "Section 7 — Closing Words (8-10 minutes) And that, everyone,"
+    },
+    {
+      "t": 2905.99,
+      "text": "is the complete ten parts of the \"Methods for Astrophysics\" podcast — from that very first session about light being the only direct observational channel we have,"
+    },
+    {
+      "t": 2916.32,
+      "text": "through telescopes, through the atmosphere, through the CCD chip, through an entire detailed hands-on data-reduction workflow,"
+    },
+    {
+      "t": 2922.43,
+      "text": "through camera systems and telescope sensitivity, all the way to, at the very end, one real, genuine galaxy,"
+    },
+    {
+      "t": 2929.31,
+      "text": "more than thirteen billion light-years away from us,"
+    },
+    {
+      "t": 2932.37,
+      "text": "with a star-formation-rate number that we ourselves worked out by hand, verified ourselves,"
+    },
+    {
+      "t": 2937.34,
+      "text": "found and fixed a real mistake in the analysis process ourselves."
     },
     {
       "t": 2941.55,
-      "text": "If I could leave you with just ONE single lesson to carry away after listening to all ten parts, it wouldn't be any particular formula — even though every single one of them is worth remembering — it would be a way of working, one that has repeated over and over throughout Part 01 all the way to Part 10 today: NEVER make up a number or a fact that you don't have a real source to check against. ALWAYS look for a way to verify a result using at least TWO independent tools or methods — the same way this project's own notebook re-measured GNz11 from scratch and matched the published science within one nanojansky. When you spot something that looks like a CONTRADICTION in the original source material itself, FLAG it openly and clearly, rather than quietly tweaking it to \"look nicer\" — because an honest flag is always better than a tidy-looking but fake number. And, just as important, perhaps the hardest lesson of all:"
+      "text": "If I could leave you with just ONE single lesson to carry away after listening to all ten parts,"
+    },
+    {
+      "t": 2947.34,
+      "text": "it wouldn't be any particular formula — even though every single one of them is worth remembering — it would be a way of working,"
+    },
+    {
+      "t": 2954.95,
+      "text": "one that has repeated over and over throughout Part 01 all the way to Part 10 today:"
+    },
+    {
+      "t": 2960.13,
+      "text": "NEVER make up a number or a fact that you don't have a real source to check against."
+    },
+    {
+      "t": 2965.62,
+      "text": "ALWAYS look for a way to verify a result using at least TWO independent tools or methods — the same way this project's own notebook re-measured GNz11 from scratch and matched the published science within one nanojansky."
+    },
+    {
+      "t": 2976.89,
+      "text": "When you spot something that looks like a CONTRADICTION in the original source material itself,"
+    },
+    {
+      "t": 2981.46,
+      "text": "FLAG it openly and clearly,"
+    },
+    {
+      "t": 2982.98,
+      "text": "rather than quietly tweaking it to \"look nicer\" — because an honest flag is always better than a tidy-looking but fake number."
+    },
+    {
+      "t": 2989.69,
+      "text": "And, just as important, perhaps the hardest lesson of all:"
     },
     {
       "t": 2992.73,
-      "text": "when new evidence comes along, be WILLING TO REOPEN a conclusion you've already settled on, even if it's your own conclusion, even if admitting \"I guessed wrong last time\" feels a little uncomfortable — because the F182M-versus-F200W story in Section 4 today showed us clearly: sometimes, what looks like an \"unexplainable contradiction in the original material\" turns out to be nothing more than the analyst's own mistake — and only by daring to go back, daring to check again from scratch, does the truth come out. Thank you all for sticking with me through all ten parts, from the very first spherical-trigonometry formulas of the astronomical coordinate system, all the way to a galaxy thirteen billion light-years away from us. Wishing you all the best in your studies, and see you next time. [END OF PART 10 — END OF THE ENTIRE TEN-PART SERIES]"
+      "text": "when new evidence comes along, be WILLING TO REOPEN a conclusion you've already settled on,"
+    },
+    {
+      "t": 2997.93,
+      "text": "even if it's your own conclusion,"
+    },
+    {
+      "t": 3000.01,
+      "text": "even if admitting \"I guessed wrong last time\" feels a little uncomfortable — because the F182M-versus-F200W story in Section 4 today showed us clearly:"
+    },
+    {
+      "t": 3008.33,
+      "text": "sometimes,"
+    },
+    {
+      "t": 3008.68,
+      "text": "what looks like an \"unexplainable contradiction in the original material\" turns out to be nothing more than the analyst's own mistake — and only by daring to go back,"
+    },
+    {
+      "t": 3018.73,
+      "text": "daring to check again from scratch, does the truth come out."
+    },
+    {
+      "t": 3022.55,
+      "text": "Thank you all for sticking with me through all ten parts,"
+    },
+    {
+      "t": 3026.36,
+      "text": "from the very first spherical-trigonometry formulas of the astronomical coordinate system,"
+    },
+    {
+      "t": 3030.18,
+      "text": "all the way to a galaxy thirteen billion light-years away from us."
+    },
+    {
+      "t": 3034.34,
+      "text": "Wishing you all the best in your studies, and see you next time."
+    },
+    {
+      "t": 3038.84,
+      "text": "[END OF PART 10 — END OF THE ENTIRE TEN-PART SERIES]"
     }
   ]
 }

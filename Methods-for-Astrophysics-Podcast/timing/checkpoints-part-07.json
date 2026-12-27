@@ -1,0 +1,136 @@
+{
+  "part": "07",
+  "checkpoints": [
+    {
+      "t": 8.0,
+      "label": "Quiz check — 4 question(s) from imaging-ccd-data-reduction",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/imaging-ccd-data-reduction/index.html",
+      "questions": [
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-17",
+          "q": "How is the PSF (Point Spread Function) defined?",
+          "opts": [
+            "The total brightness of the entire image",
+            "The true physical radius of a star",
+            "A measure of CCD noise",
+            "The image of a point source, normalized so its integral over all space equals 1"
+          ],
+          "correct": 3,
+          "explain": "The PSF is the (integral-normalized-to-1) image of a SINGLE ideal point source — every real point of light in an actual image is 'blurred' according to this exact PSF shape; the blur (width) of the PSF is a direct measure of image quality."
+        },
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-18",
+          "q": "The convolution equation g = h∗f describes which relationship in astronomical imaging?",
+          "opts": [
+            "g is the recorded (observed) image, h is the PSF, f is the true light distribution of the source (object)",
+            "g is the PSF, h is the true image, f is the recorded image",
+            "This is the bias-calibration equation and has nothing to do with the PSF",
+            "g, h, and f are all different PSFs at three different wavelengths"
+          ],
+          "correct": 0,
+          "explain": "Every unresolved point of light in the true object (f) is 'replaced' by a copy of the PSF (h), scaled by the corresponding intensity, then summed — the result is the observed image g."
+        },
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-19",
+          "q": "What kind of mathematical problem is deconvolution (image restoration)?",
+          "opts": [
+            "An INVERSE problem: find f (the true object) given g (the recorded image) and h (the PSF), in the presence of unknown noise ε",
+            "A Fourier transform unrelated to the PSF",
+            "A FORWARD problem: compute g given h and f",
+            "Simply blurring the image further to reduce noise"
+          ],
+          "correct": 0,
+          "explain": "The equation h∗f+ε=g: knowing g (measured) and h (the PSF, measurable/modelable), we need to find f (the true object) — this is an 'inverse problem,' difficult because the noise ε makes the problem ill-posed (unstable)."
+        },
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-20",
+          "q": "What is the basic principle behind 'Lucky Imaging'?",
+          "opts": [
+            "Take many long exposures and average them",
+            "Atmospheric turbulence is a statistical process; if you shoot fast enough to 'freeze' the turbulent motion, some frames will, by chance, be very sharp (small statistical fluctuations) — select and combine those frames",
+            "It only works on cloudless nights",
+            "It uses a special type of telescope unaffected by the atmosphere"
+          ],
+          "correct": 1,
+          "explain": "Because atmospheric turbulence fluctuates randomly in time, shooting fast enough (freezing the motion) will 'capture' a meaningful fraction of frames that are sharp, close to the diffraction limit — combining those 'lucky' frames gives a far better final image than an ordinary long exposure."
+        }
+      ]
+    },
+    {
+      "t": 1304.19,
+      "label": "Quiz check — 4 question(s) from imaging-ccd-data-reduction",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/imaging-ccd-data-reduction/index.html",
+      "questions": [
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-21",
+          "q": "What mainly determines the resolution of a ground-based telescope under normal atmospheric conditions (no AO)?",
+          "opts": [
+            "The atmosphere (seeing), not the telescope's aperture",
+            "The telescope's aperture (diameter), always",
+            "The color (observed wavelength) alone",
+            "The type of CCD being used"
+          ],
+          "correct": 0,
+          "explain": "Slide 19 states plainly: ground-based telescope resolution is 'determined by the atmosphere, rather than aperture size' — the PSF is broadened by turbulence into a 'seeing disk,' and this disk's FWHM (typically 0.5-2″) is almost always larger (blunter) than the theoretical diffraction limit of modern large telescopes."
+        },
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-22",
+          "q": "What characterized the Hubble Space Telescope's (HST) PSF, BEFORE the spherical-aberration correction was applied, compared with an ideal PSF?",
+          "opts": [
+            "Better than the ideal PSF because there is no atmosphere",
+            "Completely identical to the ideal PSF, no issues at all",
+            "Significantly distorted/broadened compared with the ideal PSF — a classic example showing that a poor PSF isn't always caused by the atmosphere (HST is in space) but can come from the telescope's own optical flaws",
+            "Only affected at infrared wavelengths"
+          ],
+          "correct": 2,
+          "explain": "This is a classic example: even though HST is in space (no atmospheric seeing), a manufacturing error in the primary mirror (spherical aberration) still distorted the PSF severely — proof that a bad PSF isn't only caused by the atmosphere but can come from the optical hardware itself."
+        },
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-23",
+          "q": "Why is the deconvolution problem called 'ill-posed'?",
+          "opts": [
+            "Because computers aren't fast enough to solve this equation",
+            "Because the noise ε in the equation h∗f+ε=g can be amplified very strongly when inverting, making the recovered solution f extremely sensitive to small errors in g or h",
+            "Because the PSF h is always unknown and can never be measured",
+            "Because this equation has no unique solution in a purely mathematical sense, even with no noise at all"
+          ],
+          "correct": 1,
+          "explain": "High spatial frequencies of f are usually strongly suppressed by the PSF h in g — when inverting (dividing by h's frequency response), any small noise ε at those frequencies gets amplified enormously, making the solution unstable without added constraints/regularization."
+        },
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-24",
+          "q": "What is the fundamental difference between Lucky Imaging and Adaptive Optics (AO, covered in Part 2)?",
+          "opts": [
+            "AO only works during the day, Lucky Imaging only at night",
+            "They are completely identical, just different names",
+            "AO actively corrects the wavefront in real time using a deformable mirror; Lucky Imaging corrects nothing at all — it passively SELECTS frames where the atmosphere 'happened' to be stable",
+            "Lucky Imaging only works at radio wavelengths"
+          ],
+          "correct": 2,
+          "explain": "AO (Part 2, slides 62-64) is an active system that measures and corrects wavefront distortion in real time; Lucky Imaging is entirely passive — it just shoots very fast and afterward SELECTS/COMBINES the best frames, with no complex optical-correction hardware needed."
+        }
+      ]
+    },
+    {
+      "t": 1942.76,
+      "label": "Further practice — 1 essay question(s)",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/imaging-ccd-data-reduction/index.html",
+      "essay_questions": [
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-EC-1",
+          "q": "A colleague proposes: 'Just use deconvolution to completely remove seeing from every ground-based image, so we no longer need Lucky Imaging or Adaptive Optics.' Analyze the flaw in this argument.",
+          "answer_outline": "Deconvolution needs an accurate PSF h and tolerates amplified noise at high spatial frequencies (ill-posed). Atmospheric seeing's PSF is not fixed — it fluctuates on millisecond timescales and with direction, so a long exposure's PSF is an average of thousands of different instantaneous PSFs, impossible to know exactly. A long exposure has already lost high-frequency information that deconvolution cannot restore — this is why Lucky Imaging (near-constant PSF per short frame) and AO (real-time correction before the detector) are genuinely effective, while post-hoc deconvolution only offers limited improvement."
+        }
+      ]
+    }
+  ]
+}

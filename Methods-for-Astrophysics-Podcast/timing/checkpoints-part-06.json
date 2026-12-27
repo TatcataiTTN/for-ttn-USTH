@@ -1,0 +1,272 @@
+{
+  "part": "06",
+  "checkpoints": [
+    {
+      "t": 348.9,
+      "label": "Quiz check — 4 question(s) from imaging-ccd-data-reduction",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/imaging-ccd-data-reduction/index.html",
+      "questions": [
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-01",
+          "q": "A mechanical iris shutter takes 50 milliseconds to open fully. For a 1-second exposure, what is the direct consequence?",
+          "opts": [
+            "The center of the image is exposed about 10% longer than the corners",
+            "The entire image is exposed uniformly, with no difference",
+            "Only the corners of the image are exposed; the center is completely blocked",
+            "The actual exposure time drops to 50 milliseconds"
+          ],
+          "correct": 0,
+          "explain": "Because the shutter opens progressively from the center outward (or in one direction), points that open earlier (usually near the center) accumulate a small additional amount of time compared to points that open later — for a typical design, this difference is about ~10% for a 1-second exposure."
+        },
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-02",
+          "q": "Why have modern large-format/mosaic CCDs generally switched to a '35mm-camera-style' double-slide system instead of the traditional multi-leaf iris shutter?",
+          "opts": [
+            "Because the double-slide system is significantly cheaper",
+            "Because the double-slide system requires no maintenance",
+            "Because a multi-leaf iris shutter cannot be built with a large aperture while still keeping the opening time uniform across the large area of a mosaic/large-format CCD",
+            "Because multi-leaf iris shutters only work with film, not with CCDs"
+          ],
+          "correct": 2,
+          "explain": "As the detector gets larger, the finite opening time and uneven illumination pattern of a multi-leaf iris shutter become an increasingly serious problem — a double-slide (two slits sweeping across the focal plane) gives a more uniform 'opening wavefront' across a large area."
+        },
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-03",
+          "q": "What is the formula, given on the slide, for the size of a filter placed a distance L upbeam (against the direction of incoming light) from the focal plane, for a telescope of aperture D and focal ratio f#?",
+          "opts": [
+            "Filter size = D × f# / L",
+            "Filter size = D + 2L/f#",
+            "Filter size = D − 2L/f#",
+            "Filter size = D / (2L × f#)"
+          ],
+          "correct": 1,
+          "explain": "Because the beam is still converging (not yet at the focal plane) as it passes through a filter placed a distance L from the focal plane, the filter must be wider than the aperture D by an amount 2L/f# (the larger the focal ratio f#, the more 'gently' the beam converges, so the smaller the extra size needed)."
+        },
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-04",
+          "q": "How does drift scanning work?",
+          "opts": [
+            "Park the telescope stationary (or running at a non-sidereal rate), and read out the CCD at exactly the rate the sky drifts by, so that accumulated charge 'follows' the star images along the CCD",
+            "Take thousands of short exposures in a row and stitch them together with software",
+            "Continuously rotate the telescope in a large circle across the sky",
+            "Use a fast-spinning mirror to scan the whole sky in one night"
+          ],
+          "correct": 0,
+          "explain": "This is exactly the TDI (Time Delay and Integration) principle: hold the telescope (nearly) stationary, synchronize the CCD readout clock to the rate the sky drifts by, so the accumulated charge in each column 'tracks' the apparent motion of the stars."
+        }
+      ]
+    },
+    {
+      "t": 902.2,
+      "label": "Quiz check — 4 question(s) from imaging-ccd-data-reduction",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/imaging-ccd-data-reduction/index.html",
+      "questions": [
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-05",
+          "q": "What is the main benefit of drift scanning compared with ordinary point-and-shoot imaging?",
+          "opts": [
+            "It allows observation of objects far too faint for ordinary imaging to detect",
+            "Excellent flat-fielding (each object is measured across many different pixels, averaging out QE variations) and high efficiency (no time lost reading out the CCD/repositioning the telescope between exposures)",
+            "Much higher spatial resolution than ordinary imaging",
+            "It completely removes the need for bias/dark calibration"
+          ],
+          "correct": 1,
+          "explain": "The two main benefits stated on the slide: excellent flat-fielding (because each point on the object successively passes over many different CCD pixels as it drifts by) and high time efficiency (no 'dead time' between exposures to read out the CCD / re-point the telescope)."
+        },
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-06",
+          "q": "What is the main problem (limitation) of drift scanning?",
+          "opts": [
+            "It only works during the day",
+            "It requires an extremely large CCD, larger than any that currently exists",
+            "It cannot be used with reflecting telescopes, only refractors",
+            "Only at the celestial equator does an object move in a straight line; closer to the poles, the apparent path curves more (an arc around the pole), so a straight-line scan strategy is no longer accurate"
+          ],
+          "correct": 3,
+          "explain": "Because the true apparent motion of a star is a circle around the celestial pole (not a straight line), only at the celestial equator is the path nearly straight; the Sloan Digital Sky Survey and the Zaritsky Great Circle Camera are two real-world examples the slide mentions."
+        },
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-07",
+          "q": "What is the sky's 'drift' rate at the celestial equator (δ=0°), the rate that underlies drift scanning?",
+          "opts": [
+            "1 arcsec/second",
+            "15 arcsec/minute",
+            "206265 arcsec/second",
+            "15 arcsec/second"
+          ],
+          "correct": 3,
+          "explain": "Earth rotates 360°=1,296,000″ per sidereal day (~86164s) ⟹ ~15.04″/s — rounded to 15″/s, the foundational number behind every discussion of drift scanning / telescope tracking."
+        },
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-08",
+          "q": "An object at declination δ=60° drifts across the sky at what rate (compared with 15″/s at the equator)?",
+          "opts": [
+            "Faster, ~30″/s",
+            "Slower, ~0″/s (completely stationary)",
+            "Slower, ~7.5″/s (equal to 15×cos60°)",
+            "Exactly the same, still 15″/s"
+          ],
+          "correct": 2,
+          "explain": "The diurnal circle at declination δ shrinks in radius ∝cosδ compared with the equator, so the apparent angular rate across the sky also drops by the same factor: v(δ)=15×cosδ. At δ=60°: 15×cos60°=15×0.5=7.5″/s."
+        }
+      ]
+    },
+    {
+      "t": 957.59,
+      "label": "Quiz check — 4 question(s) from imaging-ccd-data-reduction",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/imaging-ccd-data-reduction/index.html",
+      "questions": [
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-09",
+          "q": "What is the formula for a telescope's plate scale (ps) in terms of focal length f (mm)?",
+          "opts": [
+            "ps = f² / 206265 (″/mm)",
+            "ps = 206265 / f (″/mm)",
+            "ps = f / 206265 (″/mm)",
+            "ps = 206265 × f (″/mm)"
+          ],
+          "correct": 1,
+          "explain": "206265 is the number of arcseconds in 1 radian — the plate scale converts focal length (mm) into the angle on the sky (arcsec) corresponding to 1mm on the focal plane."
+        },
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-10",
+          "q": "The SOAO telescope (D=61cm, f/13.5) has what focal length f?",
+          "opts": [
+            "823.5 mm",
+            "61350 mm",
+            "13500 mm",
+            "8235 mm"
+          ],
+          "correct": 3,
+          "explain": "f = D × F-ratio = 610mm × 13.5 = 8235mm."
+        },
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-11",
+          "q": "What is the plate scale of the SOAO telescope (f=8235mm)?",
+          "opts": [
+            "2.505 arcsec/mm",
+            "250.5 arcsec/mm",
+            "25.05 arcsec/mm",
+            "0.2505 arcsec/mm"
+          ],
+          "correct": 2,
+          "explain": "ps = 206265/8235 = 25.047 ≈ 25.05 arcsec/mm — this number on the slide is CORRECT, verified by computer (verify_part3_imaging_bank.py)."
+        },
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-12",
+          "q": "⚠️ Recompute it yourself: with ps=25.05″/mm and a 9-micron pixel, what is θ = ps×d_pix ACTUALLY equal to (not the number the slide states)?",
+          "opts": [
+            "0.2295 arcsec/pixel (exactly as the slide states)",
+            "0.2254 arcsec/pixel — different from the 0.2295 the slide states, a discrepancy of ~1.8%",
+            "0.02254 arcsec/pixel",
+            "2.295 arcsec/pixel"
+          ],
+          "correct": 1,
+          "explain": "25.047 × (9/1000) = 0.2254, NOT 0.2295 as slide 17 states. This is a real ~1.8% arithmetic error in the original slide itself (confirmed by verify_part3_imaging_bank.py) — not an OCR error introduced by this site. The slide's stated FOV of 940″=15.7′ also inherits this error; the correct value is 923.3″=15.39′."
+        }
+      ]
+    },
+    {
+      "t": 1291.93,
+      "label": "Quiz check — 4 question(s) from imaging-ccd-data-reduction",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/imaging-ccd-data-reduction/index.html",
+      "questions": [
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-13",
+          "q": "'Critically sampled' (the Nyquist limit) means roughly how many pixels span a resolution element?",
+          "opts": [
+            "~0.5 pixel",
+            "~1 pixel",
+            "~2 pixel",
+            "~10 pixel"
+          ],
+          "correct": 2,
+          "explain": "The Nyquist limit: at least ~2 pixels per resolution element (the FWHM of the PSF/seeing) are needed so that no spatial information is lost when digitizing."
+        },
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-14",
+          "q": "'Oversampled' means roughly how many pixels span a resolution element, according to the slide?",
+          "opts": [
+            "~4-5 pixels",
+            "~50 pixels",
+            "~1 pixel",
+            "~2 pixels"
+          ],
+          "correct": 0,
+          "explain": "Oversampled: several pixels (the slide states ~4-5) per resolution element — safer in terms of spatial information but 'wastes' photons across more pixels than the strict minimum, and increases the effect of per-pixel read noise."
+        },
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-15",
+          "q": "With the CORRECT pixel scale of 0.2254″/px (not the slide's erroneous number) and a seeing FWHM=1.2″, what sampling regime is the image in?",
+          "opts": [
+            "Oversampled (~4-5px, specifically ~5.3px)",
+            "Cannot be determined without knowing the wavelength",
+            "Undersampled (<2px)",
+            "Critically sampled (~2px)"
+          ],
+          "correct": 0,
+          "explain": "1.2/0.2254 ≈ 5.32 pixels span the seeing disk — at the upper edge of the 'oversampled' range (~4-5px) per the definition on slide 18, confirmed by computer."
+        },
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-16",
+          "q": "What determines the resolution element in a ground-based image, according to slide 18?",
+          "opts": [
+            "Only the telescope's diffraction limit",
+            "Both the diffraction limit AND atmospheric seeing — whichever is 'blunter' (larger) dominates",
+            "Only the brightness of the object being observed",
+            "Only the CCD's pixel size"
+          ],
+          "correct": 1,
+          "explain": "Slide 18 states plainly: 'The resolution element: diffraction limit and seeing!' — both factors are at play, and from the ground, seeing (typically ~0.5-2″) is almost always 'blunter' than the diffraction limit of a large telescope (typically <0.1″), so seeing is the practically decisive factor (see also slide 19)."
+        }
+      ]
+    },
+    {
+      "t": 2181.25,
+      "label": "Further practice — 4 essay question(s)",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/imaging-ccd-data-reduction/index.html",
+      "essay_questions": [
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-EA-1",
+          "q": "A 4k×4k CCD with 13.5µm pixels has what physical size (side length and diagonal)? Why does this physical size directly affect the choice of shutter design?",
+          "answer_outline": "Step 1 (side length): 4096 pixels × 13.5µm = 55.296mm ≈ 5.53cm — exactly matches the slide's stated number (5.5×5.5cm). Step 2 (diagonal): 55.296×√2 ≈ 78.2mm ≈ 7.8cm — exactly matches the slide's stated number. Step 3 (connection to shutter): a mechanical (iris) shutter must open/close over an area with a diameter of ~7.8cm within a finite time (the slide states ~50ms) — the larger the detector, the harder it is to push this time toward zero, so the uneven illumination pattern (the center exposed ~10% longer than the edges for a 1s exposure) becomes more severe, driving the switch to a double-slide solution for large-format/mosaic CCDs."
+        },
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-EA-2",
+          "q": "Why does drift scanning give 'excellent flat-fielding' but is only truly accurate (straight-line path) at the celestial equator? If forced to drift-scan at declination δ=45° while still using a fixed CCD readout rate of 15″/s, what happens to the image?",
+          "answer_outline": "Step 1: each point on the object successively sweeps across many different CCD pixels as it drifts, averaging out random QE variation. Step 2: the true apparent path is a circular arc around the celestial pole; only at δ=0 is it nearly straight. Step 3: at δ=45° the actual sky rate is only 15×cos45°≈10.6″/s — slower than the fixed 15″/s readout, so the accumulated charge runs ahead of the true star image, smearing the image, while the curved (non-straight) path further distorts it in the perpendicular direction."
+        },
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-EB-1",
+          "q": "Redo the entire SOAO 61cm/4K CCD worked example on slide 17 (plate scale, pixel scale, FOV) yourself and point out EXACTLY which computation step on the slide is wrong, and by how many percent.",
+          "answer_outline": "f=610×13.5=8235mm (correct). ps=206265/8235=25.05″/mm (correct). θ=25.047×0.009=0.2254″/px — the slide states 0.2295″/px, about 1.81% too high: THIS is the wrong step. FOV correct=4096×0.2254=923.3″=15.39′; the slide's 940″=15.7′ inherits the same ~1.8% error. The first two steps (f, ps) are fully correct; the arithmetic error is in the pixel-scale multiplication."
+        },
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-EB-2",
+          "q": "An observatory wants to design an imaging system that is ALWAYS oversampled (4-5px per resolution element), even under the best possible seeing conditions at that site (assume the best seeing is 0.6″). What is the maximum pixel scale they should choose?",
+          "answer_outline": "pixel_scale ≤ seeing/5 = 0.6/5 = 0.12″/px. Designing for the best (sharpest) seeing — the hardest condition to sample adequately — guarantees the system stays oversampled on worse-seeing nights too, since the same pixel scale becomes even more oversampled when seeing is larger."
+        }
+      ]
+    }
+  ]
+}

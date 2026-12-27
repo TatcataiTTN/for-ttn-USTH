@@ -1,0 +1,227 @@
+{
+  "part": "03",
+  "checkpoints": [
+    {
+      "t": 740.07,
+      "label": "Quiz check — 4 question(s) from detectors-optics-atmosphere",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/detectors-optics-atmosphere/index.html",
+      "questions": [
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-19",
+          "q": "Silicon has a band gap Eg=1.11 eV. Using λ_max(μm)=1.24/Eg(eV), the maximum wavelength a silicon CCD can detect is approximately:",
+          "opts": [
+            "0.55 μm (green light)",
+            "2.24 μm (mid-infrared)",
+            "11.2 μm (far infrared)",
+            "1.12 μm (near infrared)"
+          ],
+          "correct": 3,
+          "explain": "λ_max=1.24/1.11≈1.12 μm — this is why standard silicon CCDs are 'blind' to infrared light beyond ~1.1 μm, requiring smaller-band-gap materials (e.g. InSb, HgCdTe) for deeper infrared observation."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-20",
+          "q": "What does a CCD's gain (in e⁻/ADU) tell you?",
+          "opts": [
+            "The number of real electrons corresponding to each ADU unit on readout",
+            "The number of incoming photons corresponding to each generated electron",
+            "The CCD's quantum efficiency",
+            "The CCD's optimal operating temperature"
+          ],
+          "correct": 0,
+          "explain": "Gain converts the raw digital readout unit (ADU) into the actual number of physical electrons — needed to correctly compute shot noise (which follows Poisson statistics on the number of ELECTRONS, not ADUs)."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-21",
+          "q": "A single bias (zero) frame has a readout noise of 3.6 electrons. After co-adding (averaging) 25 such frames, the remaining noise is approximately:",
+          "opts": [
+            "3.6 electrons (unchanged)",
+            "0.144 electrons",
+            "18 electrons",
+            "0.72 electrons"
+          ],
+          "correct": 3,
+          "explain": "noise=3.6/√25=3.6/5=0.72 electrons. This is why observatories always take many bias/dark/flat frames and average them, rather than using just one — noise drops significantly at the cost of extra exposure time."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-22",
+          "q": "Per Module 03's final CCD-correction formula, the correct order for processing a raw image is:",
+          "opts": [
+            "Divide by Flat first, then subtract Pedestal and Zero",
+            "Just subtract Dark, no need for Flat or Zero",
+            "Multiply by Flat, then add Pedestal",
+            "Subtract Pedestal, subtract Master Zero (and Dark if needed), then divide by Flat"
+          ],
+          "correct": 3,
+          "explain": "The formula: corrected image = (raw image − Pedestal − Master Zero [− Dark]) / Flat. The subtraction steps (removing additive background noise) must come first; dividing by Flat (correcting pixel-to-pixel sensitivity, a multiplicative effect) comes last."
+        }
+      ]
+    },
+    {
+      "t": 1564.17,
+      "label": "Quiz check — 4 question(s) from detectors-optics-atmosphere, giua-ky-exam",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/detectors-optics-atmosphere/index.html",
+      "questions": [
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-23",
+          "q": "What does a detector's Quantum Efficiency (QE) measure?",
+          "opts": [
+            "The percentage of incoming photons converted into a measurable electrical (electron) signal",
+            "The percentage of light absorbed by the atmosphere before reaching the detector",
+            "The magnification of the telescope the detector is attached to",
+            "The signal-to-noise ratio of a single measurement"
+          ],
+          "correct": 0,
+          "explain": "QE=100% means every incoming photon produces a signal — modern CCDs typically have peak QE of 80-95% (very high compared to the human eye's ~1-2% or photographic film's ~2-4%), which is why CCDs completely replaced film in modern astronomy."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-24",
+          "q": "What is the fundamental difference between a CCD's 'readout noise' and its 'shot noise (photon noise)'?",
+          "opts": [
+            "Readout noise is fixed (independent of signal level), while shot noise grows with the square root of the signal (due to the Poisson statistical nature of counting photons)",
+            "Readout noise only occurs during the day, shot noise only at night",
+            "Readout noise is caused by the atmosphere, shot noise by the CCD itself",
+            "The two are identical, just different names"
+          ],
+          "correct": 0,
+          "explain": "Readout noise (from the readout electronics) is a constant per readout; shot noise (from the quantum nature of light) grows as √N where N is the number of signal photons/electrons — for a sufficiently strong signal, shot noise always dominates (the 'photon-limited' regime)."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-25",
+          "q": "Why do many astronomical CCDs (especially for faint-light or infrared work) need to be deeply cooled (cryostat, down to liquid-nitrogen temperature or lower)?",
+          "opts": [
+            "To push quantum efficiency above 100%",
+            "To let the telescope slew faster",
+            "To reduce dark current — an electrical signal generated by heat, not by real light, which increases with temperature",
+            "To prevent the CCD from being magnetized by Earth's magnetic field"
+          ],
+          "correct": 2,
+          "explain": "Dark current arises from thermal motion of electrons in the semiconductor and grows exponentially with temperature — deep cooling reduces dark current to a negligible level, letting the CCD detect extremely faint light signals without being 'buried' in thermal noise."
+        },
+        {
+          "source": "giua-ky-exam",
+          "id": "MID-Q15",
+          "q": "The correct order of the CCD image calibration pipeline is:",
+          "opts": [
+            "Divide by the flat → subtract the dark → subtract the bias",
+            "Dividing by the flat alone is enough; bias/dark are not needed",
+            "Subtract the flat → subtract the bias → subtract the dark",
+            "Subtract the bias and the dark → divide by the flat (the flat itself having already had bias/dark subtracted beforehand)"
+          ],
+          "correct": 3,
+          "explain": ""
+        }
+      ]
+    },
+    {
+      "t": 2498.49,
+      "label": "Quiz check — 4 question(s) from giua-ky-exam",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exams/giua-ky/index.html",
+      "questions": [
+        {
+          "source": "giua-ky-exam",
+          "id": "MID-Q16",
+          "q": "What does the Fried parameter r₀, used to describe atmospheric turbulence, represent?",
+          "opts": [
+            "The radius of the patch of sky not obscured by cloud",
+            "The characteristic diameter (coherence length) over which the incoming wavefront remains approximately flat — a telescope with an aperture larger than r₀ will be seeing-limited rather than diffraction-limited",
+            "The radius of the deformable mirror in an adaptive optics system",
+            "The distance from the telescope to the atmospheric layer causing the most turbulence"
+          ],
+          "correct": 1,
+          "explain": ""
+        },
+        {
+          "source": "giua-ky-exam",
+          "id": "MID-Q17",
+          "q": "For a faint source limited by photon shot noise, how does the signal-to-noise ratio (S/N) change as the exposure time Δt is increased (all else held fixed)?",
+          "opts": [
+            "S/N does not depend on Δt",
+            "S/N is directly proportional to Δt",
+            "S/N is inversely proportional to Δt",
+            "S/N is proportional to the square root of Δt (√Δt)"
+          ],
+          "correct": 3,
+          "explain": ""
+        },
+        {
+          "source": "giua-ky-exam",
+          "id": "MID-Q18",
+          "q": "Physically, what is \"seeing\" (atmospheric image blurring)?",
+          "opts": [
+            "The diffraction limit of the telescope's own aperture",
+            "A mechanical misalignment error of the primary mirror",
+            "The width (FWHM) of a point source's image, broadened by atmospheric turbulence (fluctuations in the air's refractive index)",
+            "Electronic noise in the CCD sensor"
+          ],
+          "correct": 2,
+          "explain": ""
+        },
+        {
+          "source": "giua-ky-exam",
+          "id": "MID-Q19",
+          "q": "What is the basic principle of \"lucky imaging\"?",
+          "opts": [
+            "Using a deformable mirror to make real-time corrections thousands of times per second",
+            "Taking a very large number of extremely short exposures, then selecting/stacking only the sharpest frames (from moments when atmospheric turbulence happened to be small)",
+            "Increasing the telescope's aperture to overcome atmospheric turbulence",
+            "Observing from space to avoid the atmosphere entirely"
+          ],
+          "correct": 1,
+          "explain": ""
+        }
+      ]
+    },
+    {
+      "t": 3718.42,
+      "label": "Quiz check — 1 question(s) from giua-ky-exam",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exams/giua-ky/index.html",
+      "questions": [
+        {
+          "source": "giua-ky-exam",
+          "id": "MID-Q20",
+          "q": "According to the course content, how many distinct \"roles\" does Earth's atmosphere simultaneously play in affecting ground-based astronomical observation, and what are they?",
+          "opts": [
+            "3 roles: a refracting lens, a turbulent medium (causing seeing), and an absorbing/emitting gas layer (causing extinction)",
+            "2 roles: absorption and emission",
+            "4 roles, including signal amplification",
+            "Just 1 role: blocking light"
+          ],
+          "correct": 0,
+          "explain": ""
+        }
+      ]
+    },
+    {
+      "t": 3926.35,
+      "label": "Further practice — 3 essay question(s)",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/detectors-optics-atmosphere/index.html",
+      "essay_questions": [
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-EC-1",
+          "q": "Explain why subtracting the Dark and Master Zero frames must happen BEFORE dividing by the Flat frame, and why this order cannot be reversed.",
+          "answer_outline": "Additive background noise (bias/zero offset, dark current) is a quantity added to every pixel regardless of that pixel's sensitivity — it must be removed BEFORE applying any multiplicative correction.\nFlat-fielding corrects uneven sensitivity between pixels (due to dust, pixel-to-pixel sensitivity differences) — this is a multiplication/division step, and is only meaningful when applied to the REAL light signal (with the additive background already removed).\nIf dividing by Flat happens before subtracting Zero/Dark, the background noise (which should not be affected by pixel sensitivity) gets incorrectly scaled by the flat-field, producing systematic data distortion — especially severe at pixels whose sensitivity differs greatly from the average."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-EC-2",
+          "q": "Compare the typical quantum efficiency (QE) of three detector types: the human eye (~1-2%), astronomical photographic film (~2-4%), and a modern CCD (~80-95%). Explain why this difference matters so much in practice for observational astronomy.",
+          "answer_outline": "The exposure time needed to accumulate enough signal to detect a faint object is inversely proportional to QE (for the same light-collecting power of the telescope).\nGoing from the eye (QE~1.5%) to a CCD (QE~90%) is roughly a 60-fold increase in collection efficiency.\nIn practice, the QE jump from film (~3%) to CCD (~90%) — about 30-fold — is one of the biggest technical reasons modern astronomy detects far fainter objects (distant galaxies, exoplanets...) than in the film era, without needing a correspondingly larger telescope."
+        },
+        {
+          "source": "giua-ky-exam",
+          "id": "MID-E5",
+          "q": "Explain qualitatively (no specific numbers needed) why the signal-to-noise ratio (S/N) of a faint, photon-shot-noise-limited source improves as both the telescope diameter and the exposure time are increased, and why doubling the exposure time does NOT double the S/N.",
+          "answer_outline": ""
+        }
+      ]
+    }
+  ]
+}

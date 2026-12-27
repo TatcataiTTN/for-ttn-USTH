@@ -4,311 +4,3823 @@
   "lines": [
     {
       "t": 0.0,
-      "text": "Podcast Methods for Astrophysics — Part 03: CCD Detectors — Physics, Operation & Characteristics Group: Foundations (Part 1-2) — the third and final part of the foundations group, which makes up 30% of the total runtime across all 10 parts. Source: site/build/buildlecturepart2.py slides 2-30 (lecturer Phạm Tuấn Anh). Formulas verified in data/verify/verifypart2andclassicformulas.py. Target length: more than 120 minutes when read aloud. Welcome back to the self-study podcast for Methods for Astrophysics. This is the third part in our run of ten, and also the last part of the \"foundations\" group — the group that makes up 30% of the whole series' runtime. In Part 01, we learned how to locate things in the sky through the celestial coordinate system, through parallax, through proper motion. In Part 02, we learned how light travels through a telescope — getting bent, getting diffracted, getting blurred by the atmosphere — before it ever reaches where it needs to go."
+      "text": "Podcast Methods for Astrophysics — Part 03:"
+    },
+    {
+      "t": 2.85,
+      "text": "CCD Detectors — Physics, Operation & Characteristics Group:"
+    },
+    {
+      "t": 6.12,
+      "text": "Foundations (Part 1-2) — the third and final part of the foundations group,"
+    },
+    {
+      "t": 11.42,
+      "text": "which makes up 30% of the total runtime across all 10 parts."
+    },
+    {
+      "t": 16.31,
+      "text": "Source:"
+    },
+    {
+      "t": 16.72,
+      "text": "site/build/buildlecturepart2.py slides 2-30 (lecturer Phạm Tuấn Anh)."
+    },
+    {
+      "t": 19.58,
+      "text": "Formulas verified in data/verify/verifypart2andclassicformulas.py."
+    },
+    {
+      "t": 21.21,
+      "text": "Target length:"
+    },
+    {
+      "t": 22.02,
+      "text": "more than 120 minutes when read aloud."
+    },
+    {
+      "t": 24.88,
+      "text": "Welcome back to the self-study podcast for Methods for Astrophysics."
+    },
+    {
+      "t": 28.96,
+      "text": "This is the third part in our run of ten,"
+    },
+    {
+      "t": 33.04,
+      "text": "and also the last part of the \"foundations\" group — the group that makes up 30% of the whole series' runtime."
+    },
+    {
+      "t": 41.6,
+      "text": "In Part 01, we learned how to locate things in the sky through the celestial coordinate system,"
+    },
+    {
+      "t": 48.53,
+      "text": "through parallax, through proper motion."
+    },
+    {
+      "t": 50.57,
+      "text": "In Part 02, we learned how light travels through a telescope — getting bent, getting diffracted,"
+    },
+    {
+      "t": 57.1,
+      "text": "getting blurred by the atmosphere — before it ever reaches where it needs to go."
     },
     {
       "t": 63.22,
-      "text": "And \"where it needs to go\" is exactly today's topic: the detector sitting at the telescope's focal plane, the thing that turns light — nothing but invisible photons — into a number a computer can read, into an image a human eye can see. And let's say it up front: that device, in almost every modern telescope, is the CCD — the Charge Coupled Device. So you have a picture in your head right away, before we even get to the detailed construction: imagine a CCD chip like an extremely fine egg carton — except instead of a few dozen slots, it has millions of tiny little squares, much smaller than a grain of sand, packed tightly together into a flat grid. Each tiny square is a \"pixel.\" For the whole time the shutter is open to \"take the picture,\" each square catches the particles of light — photons — that happen to land exactly on it, and holds them there, like catching raindrops, one by one, in a tiny cup. A square that catches more light ends up with a \"fuller\" cup."
+      "text": "And \"where it needs to go\" is exactly today's topic:"
+    },
+    {
+      "t": 66.33,
+      "text": "the detector sitting at the telescope's focal plane,"
+    },
+    {
+      "t": 68.83,
+      "text": "the thing that turns light — nothing but invisible photons — into a number a computer can read,"
+    },
+    {
+      "t": 74.44,
+      "text": "into an image a human eye can see."
+    },
+    {
+      "t": 76.93,
+      "text": "And let's say it up front:"
+    },
+    {
+      "t": 78.8,
+      "text": "that device, in almost every modern telescope, is the CCD — the Charge Coupled Device."
+    },
+    {
+      "t": 83.48,
+      "text": "So you have a picture in your head right away, before we even get to the detailed construction:"
+    },
+    {
+      "t": 89.09,
+      "text": "imagine a CCD chip like an extremely fine egg carton — except instead of a few dozen slots,"
+    },
+    {
+      "t": 94.7,
+      "text": "it has millions of tiny little squares, much smaller than a grain of sand,"
+    },
+    {
+      "t": 99.07,
+      "text": "packed tightly together into a flat grid."
+    },
+    {
+      "t": 101.25,
+      "text": "Each tiny square is a \"pixel.\" For the whole time the shutter is open to \"take the picture,\" each square catches the particles of light — photons — that happen to land exactly on it,"
+    },
+    {
+      "t": 112.16,
+      "text": "and holds them there, like catching raindrops, one by one, in a tiny cup."
+    },
+    {
+      "t": 116.52,
+      "text": "A square that catches more light ends up with a \"fuller\" cup."
     },
     {
       "t": 120.26,
-      "text": "When the exposure time is over, that whole grid of millions of tiny cups gets read out, one cup at a time, in order, and reassembled into one complete image — and that, in a nutshell, is what a CCD does. Everything else in today's episode is really just going deep into the details: what that \"cup\" actually is, why it manages to hold onto those drops of light, and how to read it out accurately. Today we're going to dissect the CCD from A to Z: how close it comes to ideal, where it falls short, where it came from, what physical mechanism makes it work, and finally, how to turn those soulless ADU numbers coming out of a CCD into real light, the real brightness of a real star. This is the last part of our foundations block — after this, we're diving straight into the remaining 70% of the series: real data reduction, real cameras, and a real galaxy out at the edge of the observable universe, the galaxy GNz11."
+      "text": "When the exposure time is over, that whole grid of millions of tiny cups gets read out,"
+    },
+    {
+      "t": 125.73,
+      "text": "one cup at a time, in order, and reassembled into one complete image — and that,"
+    },
+    {
+      "t": 130.87,
+      "text": "in a nutshell, is what a CCD does."
+    },
+    {
+      "t": 133.44,
+      "text": "Everything else in today's episode is really just going deep into the details:"
+    },
+    {
+      "t": 137.62,
+      "text": "what that \"cup\" actually is, why it manages to hold onto those drops of light,"
+    },
+    {
+      "t": 142.44,
+      "text": "and how to read it out accurately."
+    },
+    {
+      "t": 144.7,
+      "text": "Today we're going to dissect the CCD from A to Z:"
+    },
+    {
+      "t": 148.23,
+      "text": "how close it comes to ideal, where it falls short, where it came from,"
+    },
+    {
+      "t": 152.73,
+      "text": "what physical mechanism makes it work, and finally,"
+    },
+    {
+      "t": 155.3,
+      "text": "how to turn those soulless ADU numbers coming out of a CCD into real light,"
+    },
+    {
+      "t": 160.13,
+      "text": "the real brightness of a real star."
+    },
+    {
+      "t": 162.38,
+      "text": "This is the last part of our foundations block — after this,"
+    },
+    {
+      "t": 166.23,
+      "text": "we're diving straight into the remaining 70% of the series:"
+    },
+    {
+      "t": 169.45,
+      "text": "real data reduction, real cameras, and a real galaxy out at the edge of the observable universe,"
+    },
+    {
+      "t": 174.91,
+      "text": "the galaxy GNz11."
     },
     {
       "t": 175.88,
-      "text": "Before we get into the main content, let me warm up with a very brief recap — not going into the numbers again, since you've already studied those carefully in the last two parts — of the road we've just walked. Part 01 gave us the toolkit to KNOW where a star is in the sky, when it's at its highest, when it sets. Part 02 helped us understand how the LIGHT from that star, on its way down from the universe to the ground, gets \"kneaded\" by the telescope and the atmosphere — limited by diffraction, blurred by atmospheric turbulence, dimmed by airmass. But even knowing exactly where a star is, even understanding exactly how its light got distorted along the way, we're still missing one last link: what's sitting at the very END of that path, right at the telescope's focal plane, to turn that faint, already-distorted beam of light into a number, into a picture? That's exactly the question today's Part 03 answers."
+      "text": "Before we get into the main content,"
+    },
+    {
+      "t": 178.1,
+      "text": "let me warm up with a very brief recap — not going into the numbers again,"
+    },
+    {
+      "t": 183.17,
+      "text": "since you've already studied those carefully in the last two parts — of the road we've just walked."
+    },
+    {
+      "t": 188.87,
+      "text": "Part 01 gave us the toolkit to KNOW where a star is in the sky,"
+    },
+    {
+      "t": 193.63,
+      "text": "when it's at its highest, when it sets."
+    },
+    {
+      "t": 196.16,
+      "text": "Part 02 helped us understand how the LIGHT from that star,"
+    },
+    {
+      "t": 199.65,
+      "text": "on its way down from the universe to the ground,"
+    },
+    {
+      "t": 202.82,
+      "text": "gets \"kneaded\" by the telescope and the atmosphere — limited by diffraction, blurred by atmospheric turbulence,"
+    },
+    {
+      "t": 207.89,
+      "text": "dimmed by airmass."
+    },
+    {
+      "t": 208.84,
+      "text": "But even knowing exactly where a star is,"
+    },
+    {
+      "t": 211.38,
+      "text": "even understanding exactly how its light got distorted along the way, we're still missing one last link:"
+    },
+    {
+      "t": 216.77,
+      "text": "what's sitting at the very END of that path, right at the telescope's focal plane,"
+    },
+    {
+      "t": 221.52,
+      "text": "to turn that faint, already-distorted beam of light into a number, into a picture?"
+    },
+    {
+      "t": 225.96,
+      "text": "That's exactly the question today's Part 03 answers."
     },
     {
       "t": 228.5,
-      "text": "Brace yourself a little, this part is fairly dense, more than two hours, because we're going to go slowly, go thoroughly, repeat things many times — and most importantly, we are NOT going to skip a single trade-off. The CCD is not magic. It's very good, but it has its price. By the end of this part, you should be able to answer four questions. One: what does an \"ideal\" detector need, and how close does the CCD get to that ideal, and where does it fall short? Two: what is the band gap, and what does the formula lambda-max equals 1.24 micrometers divided by E-g give for silicon's maximum wavelength? Three: by what mechanism is a CCD's signal read out, and what is that famous \"bucket brigade\" analogy illustrating? Four: what is gain, measured in electrons per ADU, and why do we need it to understand readout noise? If, two hours from now, you can answer all four of those fluently, consider this part a success. Section 1 — The perfect detector:"
+      "text": "Brace yourself a little, this part is fairly dense, more than two hours,"
+    },
+    {
+      "t": 232.95,
+      "text": "because we're going to go slowly, go thoroughly, repeat things many times — and most importantly,"
+    },
+    {
+      "t": 238.44,
+      "text": "we are NOT going to skip a single trade-off."
+    },
+    {
+      "t": 241.53,
+      "text": "The CCD is not magic."
+    },
+    {
+      "t": 243.24,
+      "text": "It's very good, but it has its price."
+    },
+    {
+      "t": 245.98,
+      "text": "By the end of this part, you should be able to answer four questions."
+    },
+    {
+      "t": 250.78,
+      "text": "One:"
+    },
+    {
+      "t": 251.12,
+      "text": "what does an \"ideal\" detector need, and how close does the CCD get to that ideal,"
+    },
+    {
+      "t": 256.61,
+      "text": "and where does it fall short?"
+    },
+    {
+      "t": 258.67,
+      "text": "Two:"
+    },
+    {
+      "t": 259.01,
+      "text": "what is the band gap,"
+    },
+    {
+      "t": 260.72,
+      "text": "and what does the formula lambda-max equals 1.24 micrometers divided by E-g give for silicon's maximum wavelength?"
+    },
+    {
+      "t": 266.55,
+      "text": "Three:"
+    },
+    {
+      "t": 266.89,
+      "text": "by what mechanism is a CCD's signal read out, and what is that famous \"bucket brigade\" analogy illustrating?"
+    },
+    {
+      "t": 273.07,
+      "text": "Four:"
+    },
+    {
+      "t": 273.41,
+      "text": "what is gain, measured in electrons per ADU, and why do we need it to understand readout noise?"
+    },
+    {
+      "t": 279.58,
+      "text": "If, two hours from now, you can answer all four of those fluently, consider this part a success."
+    },
+    {
+      "t": 285.75,
+      "text": "Section 1 — The perfect detector:"
     },
     {
       "t": 287.81,
-      "text": "a yardstick for the whole module (~13 minutes) Let me start with a slightly philosophical question: what would a \"perfect\" light detector actually have to look like? It sounds abstract, but slide 5 of the original lecture answers it very concretely, with exactly six bullet points, and these six bullet points are going to be the yardstick that every single number we meet for the rest of this part is answering one of. Let me read them slowly, carefully, because this is the skeleton of the whole episode: First, quantum efficiency, or QE for short — the percentage of incoming photons that the detector actually registers, and this number depends on both wavelength and the spatial position on the detector's surface. Second, dynamic range — the gap between the faintest and the brightest light flux the detector can still measure meaningfully. Third, linearity: the rate at which a signal is recorded has to be directly, linearly proportional to the actual photon flux hitting it."
+      "text": "a yardstick for the whole module (~13 minutes) Let me start with a slightly philosophical question:"
+    },
+    {
+      "t": 293.24,
+      "text": "what would a \"perfect\" light detector actually have to look like?"
+    },
+    {
+      "t": 296.97,
+      "text": "It sounds abstract, but slide 5 of the original lecture answers it very concretely,"
+    },
+    {
+      "t": 301.72,
+      "text": "with exactly six bullet points,"
+    },
+    {
+      "t": 303.42,
+      "text": "and these six bullet points are going to be the yardstick that every single number we meet for the rest of this part is answering one of."
+    },
+    {
+      "t": 312.58,
+      "text": "Let me read them slowly, carefully, because this is the skeleton of the whole episode:"
+    },
+    {
+      "t": 317.67,
+      "text": "First, quantum efficiency, or QE for short — the percentage of incoming photons that the detector actually registers,"
+    },
+    {
+      "t": 323.78,
+      "text": "and this number depends on both wavelength and the spatial position on the detector's surface."
+    },
+    {
+      "t": 328.87,
+      "text": "Second,"
+    },
+    {
+      "t": 329.21,
+      "text": "dynamic range — the gap between the faintest and the brightest light flux the detector can still measure meaningfully."
+    },
+    {
+      "t": 335.66,
+      "text": "Third, linearity:"
+    },
+    {
+      "t": 336.33,
+      "text": "the rate at which a signal is recorded has to be directly,"
+    },
+    {
+      "t": 340.41,
+      "text": "linearly proportional to the actual photon flux hitting it."
     },
     {
       "t": 343.46,
-      "text": "Double the light has to give double the signal, no more, no less. Fourth, low noise — both noise riding on the signal itself, and the background noise of the instrument when there's no light at all. Fifth, stability: measuring the same light source at two different times has to give the same result, and it has to be something you can calibrate. And sixth, spatial dynamic range — the combination of small pixel size and large total detector area, meaning you can see very fine detail and a very wide patch of sky at the same time. So, six properties. Now, the question the original lecture itself asks, almost verbatim, is: \"Is there a detector that achieves all six of these at once? What about the human eye? What about a photographic plate — the kind nineteenth-century astronomers used, made of silver chemistry?\" Think about it for a second before I give you the answer."
+      "text": "Double the light has to give double the signal, no more, no less."
+    },
+    {
+      "t": 347.83,
+      "text": "Fourth, low noise — both noise riding on the signal itself,"
+    },
+    {
+      "t": 351.53,
+      "text": "and the background noise of the instrument when there's no light at all."
+    },
+    {
+      "t": 355.91,
+      "text": "Fifth, stability:"
+    },
+    {
+      "t": 356.58,
+      "text": "measuring the same light source at two different times has to give the same result,"
+    },
+    {
+      "t": 361.63,
+      "text": "and it has to be something you can calibrate."
+    },
+    {
+      "t": 364.65,
+      "text": "And sixth, spatial dynamic range — the combination of small pixel size and large total detector area,"
+    },
+    {
+      "t": 370.37,
+      "text": "meaning you can see very fine detail and a very wide patch of sky at the same time."
+    },
+    {
+      "t": 376.43,
+      "text": "So, six properties."
+    },
+    {
+      "t": 377.43,
+      "text": "Now, the question the original lecture itself asks, almost verbatim, is:"
+    },
+    {
+      "t": 381.13,
+      "text": "\"Is there a detector that achieves all six of these at once?"
+    },
+    {
+      "t": 385.17,
+      "text": "What about the human eye?"
+    },
+    {
+      "t": 386.85,
+      "text": "What about a photographic plate — the kind nineteenth-century astronomers used,"
+    },
+    {
+      "t": 390.55,
+      "text": "made of silver chemistry?\" Think about it for a second before I give you the answer."
     },
     {
       "t": 395.93,
-      "text": "The human eye — sensitive, reacts very fast, but non-linear (the human eye perceives brightness on something like a logarithmic scale, not a linear one), can't store data for precise later measurement, and most importantly, isn't objective — two people looking at the same thing can describe its brightness differently. What about a photographic plate? It CAN store data, but it's extremely insensitive, and also non-linear — doubling the exposure time doesn't double the darkness on the plate; instead it saturates very fast in bright regions and starts very slowly in dark regions, so the plate's response curve is quite distorted. The answer slide 6 gives is: the CCD. The Charge Coupled Device. But — and this is the point I want you to burn into your memory from the very first minute of this part — the CCD is NOT literally \"the perfect detector.\" It's only the CLOSEST thing to that ideal that humans had built by the time this lecture was written. Close, not perfectly perfect."
+      "text": "The human eye — sensitive, reacts very fast,"
+    },
+    {
+      "t": 398.68,
+      "text": "but non-linear (the human eye perceives brightness on something like a logarithmic scale, not a linear one),"
+    },
+    {
+      "t": 404.53,
+      "text": "can't store data for precise later measurement, and most importantly,"
+    },
+    {
+      "t": 407.97,
+      "text": "isn't objective — two people looking at the same thing can describe its brightness differently."
+    },
+    {
+      "t": 413.12,
+      "text": "What about a photographic plate?"
+    },
+    {
+      "t": 414.84,
+      "text": "It CAN store data, but it's extremely insensitive,"
+    },
+    {
+      "t": 417.59,
+      "text": "and also non-linear — doubling the exposure time doesn't double the darkness on the plate; instead it saturates very fast in bright regions and starts very slowly in dark regions,"
+    },
+    {
+      "t": 427.9,
+      "text": "so the plate's response curve is quite distorted."
+    },
+    {
+      "t": 430.65,
+      "text": "The answer slide 6 gives is:"
+    },
+    {
+      "t": 432.71,
+      "text": "the CCD."
+    },
+    {
+      "t": 433.4,
+      "text": "The Charge Coupled Device."
+    },
+    {
+      "t": 434.78,
+      "text": "But — and this is the point I want you to burn into your memory from the very first minute of this part — the CCD is NOT literally \"the perfect detector.\" It's only the CLOSEST thing to that ideal that humans had built by the time this lecture was written."
+    },
+    {
+      "t": 452.31,
+      "text": "Close, not perfectly perfect."
     },
     {
       "t": 453.68,
-      "text": "Hold onto that word \"close,\" because in Section 2 we're about to see exactly where the CCD falls short, very honestly, with nothing hidden. Now, to make that \"how close\" more concrete, slide 7 gives us two very memorable numbers. The CCD reaches a quantum efficiency of roughly 80 to 90 percent. A photographic plate? Usually under 5 percent. Do the math yourselves: take 85 percent, the midpoint of 80-90, divide by 5 percent, you get 17. Take the low end, 80 divided by 5, you get 16. Take the high end, 90 divided by 5, you get 18. So the CCD is roughly sixteen to eighteen times more sensitive than a photographic plate. Sixteen to eighteen times! This isn't a small \"slightly better\" kind of improvement — this is a genuine leap forward in the sensitivity of the entire field of observational astronomy."
+      "text": "Hold onto that word \"close,\" because in Section 2 we're about to see exactly where the CCD falls short,"
+    },
+    {
+      "t": 460.72,
+      "text": "very honestly, with nothing hidden."
+    },
+    {
+      "t": 462.58,
+      "text": "Now, to make that \"how close\" more concrete, slide 7 gives us two very memorable numbers."
+    },
+    {
+      "t": 468.51,
+      "text": "The CCD reaches a quantum efficiency of roughly 80 to 90 percent."
+    },
+    {
+      "t": 472.95,
+      "text": "A photographic plate?"
+    },
+    {
+      "t": 474.07,
+      "text": "Usually under 5 percent."
+    },
+    {
+      "t": 475.55,
+      "text": "Do the math yourselves:"
+    },
+    {
+      "t": 477.03,
+      "text": "take 85 percent, the midpoint of 80-90, divide by 5 percent, you get 17."
+    },
+    {
+      "t": 482.22,
+      "text": "Take the low end, 80 divided by 5, you get 16."
+    },
+    {
+      "t": 486.3,
+      "text": "Take the high end, 90 divided by 5, you get 18."
+    },
+    {
+      "t": 490.37,
+      "text": "So the CCD is roughly sixteen to eighteen times more sensitive than a photographic plate."
+    },
+    {
+      "t": 495.93,
+      "text": "Sixteen to eighteen times!"
+    },
+    {
+      "t": 497.41,
+      "text": "This isn't a small \"slightly better\" kind of improvement — this is a genuine leap forward in the sensitivity of the entire field of observational astronomy."
     },
     {
       "t": 507.05,
-      "text": "An old telescope with a photographic plate might need, say, a one-hour exposure just to see a faint star clearly; the same telescope with a CCD can see that same star clearly in just a few minutes. That's the real meaning behind that sixteen-to-eighteen-times number. Beyond that, slide 7 also mentions three more points in the CCD's favor, which I'll run through so you have the full picture: relatively low instrument noise, response across a wide range of wavelengths (whereas a photographic plate is only sensitive in the blue part of the spectrum, and is nearly blind to the rest), and a very clean linear response — one count corresponds to one photon, which makes flux calibration far more accurate. And one small historical milestone worth remembering: by the end of the 1980s, the CCD had almost completely replaced the photographic plate in astronomy, except for a few special applications needing an extremely wide field of view that CCDs couldn't yet handle at the time."
+      "text": "An old telescope with a photographic plate might need, say,"
+    },
+    {
+      "t": 510.56,
+      "text": "a one-hour exposure just to see a faint star clearly; the same telescope with a CCD can see that same star clearly in just a few minutes."
+    },
+    {
+      "t": 520.04,
+      "text": "That's the real meaning behind that sixteen-to-eighteen-times number."
+    },
+    {
+      "t": 522.84,
+      "text": "Beyond that, slide 7 also mentions three more points in the CCD's favor,"
+    },
+    {
+      "t": 527.41,
+      "text": "which I'll run through so you have the full picture:"
+    },
+    {
+      "t": 530.91,
+      "text": "relatively low instrument noise,"
+    },
+    {
+      "t": 532.32,
+      "text": "response across a wide range of wavelengths (whereas a photographic plate is only sensitive in the blue part of the spectrum,"
+    },
+    {
+      "t": 539.69,
+      "text": "and is nearly blind to the rest),"
+    },
+    {
+      "t": 542.15,
+      "text": "and a very clean linear response — one count corresponds to one photon,"
+    },
+    {
+      "t": 546.71,
+      "text": "which makes flux calibration far more accurate."
+    },
+    {
+      "t": 549.16,
+      "text": "And one small historical milestone worth remembering:"
+    },
+    {
+      "t": 551.62,
+      "text": "by the end of the 1980s, the CCD had almost completely replaced the photographic plate in astronomy,"
+    },
+    {
+      "t": 557.59,
+      "text": "except for a few special applications needing an extremely wide field of view that CCDs couldn't yet handle at the time."
     },
     {
       "t": 564.96,
-      "text": "Now let me go over this entire Section 1 one more time, but this time as a rapid-fire Q&A, like you're cramming for a multiple-choice exam, so it really sticks. Question: how many properties does a perfect detector need? Answer: six — quantum efficiency, dynamic range, linearity, low noise, stability, spatial dynamic range. Question: is there a detector that achieves all six of those perfectly? Answer: No. The CCD only gets CLOSE to that ideal, not perfectly perfect. Question: is the human eye a good detector in the scientific sense? Answer: No — it's non-linear, it can't store data, it isn't objective. Question: how many times more sensitive is a CCD than a photographic plate? Answer: roughly sixteen to eighteen times, from the ratio of 80-90 percent versus under 5 percent. I want to linger a bit longer on \"why isn't the human eye a good detector,\" because this is a spot that's very easy to misunderstand."
+      "text": "Now let me go over this entire Section 1 one more time,"
+    },
+    {
+      "t": 569.5,
+      "text": "but this time as a rapid-fire Q&A, like you're cramming for a multiple-choice exam, so it really sticks."
+    },
+    {
+      "t": 576.32,
+      "text": "Question:"
+    },
+    {
+      "t": 576.7,
+      "text": "how many properties does a perfect detector need?"
+    },
+    {
+      "t": 579.73,
+      "text": "Answer:"
+    },
+    {
+      "t": 580.11,
+      "text": "six — quantum efficiency, dynamic range, linearity, low noise, stability, spatial dynamic range."
+    },
+    {
+      "t": 585.03,
+      "text": "Question:"
+    },
+    {
+      "t": 585.41,
+      "text": "is there a detector that achieves all six of those perfectly?"
+    },
+    {
+      "t": 589.58,
+      "text": "Answer:"
+    },
+    {
+      "t": 589.96,
+      "text": "No."
+    },
+    {
+      "t": 590.34,
+      "text": "The CCD only gets CLOSE to that ideal, not perfectly perfect."
+    },
+    {
+      "t": 594.5,
+      "text": "Question:"
+    },
+    {
+      "t": 594.88,
+      "text": "is the human eye a good detector in the scientific sense?"
+    },
+    {
+      "t": 599.05,
+      "text": "Answer:"
+    },
+    {
+      "t": 599.43,
+      "text": "No — it's non-linear, it can't store data, it isn't objective."
+    },
+    {
+      "t": 603.59,
+      "text": "Question:"
+    },
+    {
+      "t": 603.97,
+      "text": "how many times more sensitive is a CCD than a photographic plate?"
+    },
+    {
+      "t": 608.52,
+      "text": "Answer:"
+    },
+    {
+      "t": 608.9,
+      "text": "roughly sixteen to eighteen times, from the ratio of 80-90 percent versus under 5 percent."
+    },
+    {
+      "t": 614.58,
+      "text": "I want to linger a bit longer on \"why isn't the human eye a good detector,\" because this is a spot that's very easy to misunderstand."
     },
     {
       "t": 624.43,
-      "text": "It's not that the human eye is \"insensitive\" — in fact, in complete darkness, the human eye can detect just a FEW individual photons, a genuinely astonishing number for biological sensitivity. The problem isn't sensitivity at all; it's the OTHER three properties on the list of six we just covered: the human eye is non-linear (it perceives brightness on something close to a logarithmic scale, not a proportional one — doubling the real light isn't \"read\" by the brain as double the perceived brightness); the human eye isn't stable and can't be calibrated (two different people, or the same person at two different times, might describe the same brightness in two different ways, and there's no way to go back and \"re-read\" that exact number later); and the human eye can't store raw data for later processing. So the lesson here: when judging a detector, you can't look at just ONE property (say, sensitivity) and conclude good or bad — you have to look at ALL six properties at once."
+      "text": "It's not that the human eye is \"insensitive\" — in fact, in complete darkness,"
+    },
+    {
+      "t": 628.98,
+      "text": "the human eye can detect just a FEW individual photons, a genuinely astonishing number for biological sensitivity."
+    },
+    {
+      "t": 634.5,
+      "text": "The problem isn't sensitivity at all; it's the OTHER three properties on the list of six we just covered:"
+    },
+    {
+      "t": 640.67,
+      "text": "the human eye is non-linear (it perceives brightness on something close to a logarithmic scale,"
+    },
+    {
+      "t": 645.54,
+      "text": "not a proportional one — doubling the real light isn't \"read\" by the brain as double the perceived brightness); the human eye isn't stable and can't be calibrated (two different people,"
+    },
+    {
+      "t": 655.61,
+      "text": "or the same person at two different times, might describe the same brightness in two different ways,"
+    },
+    {
+      "t": 661.13,
+      "text": "and there's no way to go back and \"re-read\" that exact number later); and the human eye can't store raw data for later processing."
+    },
+    {
+      "t": 668.92,
+      "text": "So the lesson here:"
+    },
+    {
+      "t": 670.22,
+      "text": "when judging a detector, you can't look at just ONE property (say,"
+    },
+    {
+      "t": 674.12,
+      "text": "sensitivity) and conclude good or bad — you have to look at ALL six properties at once."
     },
     {
       "t": 679.64,
-      "text": "That's exactly why slide 5 lists a whole set, instead of just saying \"a good detector is a sensitive detector.\" And another review question, in the same question-and-answer spirit: what about the photographic plate, why isn't it a good detector either, even though it DOES store data, unlike the human eye? Answer: true, the photographic plate beats the human eye on that one point of storage — that's why nineteenth- and twentieth-century astronomers kept using it for a long time. But it loses to the CCD on both quantum efficiency (under 5 percent versus 80-90 percent — that sixteen-to-eighteen-times number we just calculated) AND linearity (the plate's chemical response curve is quite distorted, not proportional to the incoming light). So, the photographic plate achieves ONE of the six ideal properties — storage, roughly equivalent to part of \"stability\" — but fails at two other important ones."
+      "text": "That's exactly why slide 5 lists a whole set,"
+    },
+    {
+      "t": 682.87,
+      "text": "instead of just saying \"a good detector is a sensitive detector.\" And another review question,"
+    },
+    {
+      "t": 688.26,
+      "text": "in the same question-and-answer spirit:"
+    },
+    {
+      "t": 690.06,
+      "text": "what about the photographic plate, why isn't it a good detector either, even though it DOES store data,"
+    },
+    {
+      "t": 696.52,
+      "text": "unlike the human eye?"
+    },
+    {
+      "t": 697.96,
+      "text": "Answer:"
+    },
+    {
+      "t": 698.32,
+      "text": "true,"
+    },
+    {
+      "t": 698.67,
+      "text": "the photographic plate beats the human eye on that one point of storage — that's why nineteenth- and twentieth-century astronomers kept using it for a long time."
+    },
+    {
+      "t": 708.37,
+      "text": "But it loses to the CCD on both quantum efficiency (under 5 percent versus 80-90 percent — that sixteen-to-eighteen-times number we just calculated) AND linearity (the plate's chemical response curve is quite distorted,"
+    },
+    {
+      "t": 720.22,
+      "text": "not proportional to the incoming light)."
+    },
+    {
+      "t": 722.38,
+      "text": "So, the photographic plate achieves ONE of the six ideal properties — storage,"
+    },
+    {
+      "t": 727.04,
+      "text": "roughly equivalent to part of \"stability\" — but fails at two other important ones."
     },
     {
       "t": 732.07,
-      "text": "This is exactly why, once more for good measure, by the end of the 1980s the CCD had almost entirely replaced the photographic plate in observational astronomy. Good. Now, before we move to Section 2, I want you to ask yourself one question: if the CCD is this good, why do people still have to be so careful with it, still have to \"reduce the data\" so thoroughly before trusting any measured number? The answer lies in the very next section — because the CCD, as good as it is, still has some very real limitations, and those limitations are exactly why the second half of this part (Section 7) has to build an entire three-step calibration procedure. Section 2 — The CCD's real limitations: no hiding the weak points (~15 minutes) If Section 1 was the CCD's \"good side,\" Section 2 here is the other side — and the original lecture, very honestly, doesn't hide these weaknesses at all."
+      "text": "This is exactly why, once more for good measure,"
+    },
+    {
+      "t": 735.17,
+      "text": "by the end of the 1980s the CCD had almost entirely replaced the photographic plate in observational astronomy."
+    },
+    {
+      "t": 741.36,
+      "text": "Good."
+    },
+    {
+      "t": 741.71,
+      "text": "Now, before we move to Section 2, I want you to ask yourself one question:"
+    },
+    {
+      "t": 746.87,
+      "text": "if the CCD is this good, why do people still have to be so careful with it,"
+    },
+    {
+      "t": 752.72,
+      "text": "still have to \"reduce the data\" so thoroughly before trusting any measured number?"
+    },
+    {
+      "t": 757.2,
+      "text": "The answer lies in the very next section — because the CCD, as good as it is,"
+    },
+    {
+      "t": 763.05,
+      "text": "still has some very real limitations,"
+    },
+    {
+      "t": 765.11,
+      "text": "and those limitations are exactly why the second half of this part (Section 7) has to build an entire three-step calibration procedure."
+    },
+    {
+      "t": 772.68,
+      "text": "Section 2 — The CCD's real limitations:"
+    },
+    {
+      "t": 775.09,
+      "text": "no hiding the weak points (~15 minutes) If Section 1 was the CCD's \"good side,\" Section 2 here is the other side — and the original lecture,"
+    },
+    {
+      "t": 784.38,
+      "text": "very honestly, doesn't hide these weaknesses at all."
     },
     {
       "t": 787.14,
-      "text": "Slide 8 lists exactly five limitations, and I'll read through them one by one, along with the fix we'll meet again in later parts — because this is precisely the missing half of the question Section 1 raised, \"does a perfect detector exist\": Section 1 answered \"how close,\" this Section 2 answers \"where does it fall short.\" Limitation one: small physical size. A single CCD chip can't be made infinitely large — manufacturing cost and defect rates both grow very fast as chip area increases. The fix: tile multiple chips together into a mosaic. A real example the lecture gives: the CFHT Megacam, thirty-six chips, each 2k by 4k pixels, tiled together into one enormous focal plane. Another example: KMTNet, four chips, each nine thousand by nine thousand pixels — roughly 9k by 9k. Picture that: a single 9k by 9k chip means up to eighty-one million pixels on one chip, and KMTNet has four chips like that tiled together. Limitation two:"
+      "text": "Slide 8 lists exactly five limitations, and I'll read through them one by one,"
+    },
+    {
+      "t": 792.46,
+      "text": "along with the fix we'll meet again in later parts — because this is precisely the missing half of the question Section 1 raised,"
+    },
+    {
+      "t": 801.58,
+      "text": "\"does a perfect detector exist\":"
+    },
+    {
+      "t": 803.49,
+      "text": "Section 1 answered \"how close,\" this Section 2 answers \"where does it fall short.\" Limitation one:"
+    },
+    {
+      "t": 809.57,
+      "text": "small physical size."
+    },
+    {
+      "t": 810.71,
+      "text": "A single CCD chip can't be made infinitely large — manufacturing cost and defect rates both grow very fast as chip area increases."
+    },
+    {
+      "t": 819.45,
+      "text": "The fix:"
+    },
+    {
+      "t": 820.21,
+      "text": "tile multiple chips together into a mosaic."
+    },
+    {
+      "t": 822.88,
+      "text": "A real example the lecture gives:"
+    },
+    {
+      "t": 825.16,
+      "text": "the CFHT Megacam, thirty-six chips, each 2k by 4k pixels, tiled together into one enormous focal plane."
+    },
+    {
+      "t": 831.62,
+      "text": "Another example:"
+    },
+    {
+      "t": 832.38,
+      "text": "KMTNet, four chips, each nine thousand by nine thousand pixels — roughly 9k by 9k."
+    },
+    {
+      "t": 838.08,
+      "text": "Picture that:"
+    },
+    {
+      "t": 838.84,
+      "text": "a single 9k by 9k chip means up to eighty-one million pixels on one chip,"
+    },
+    {
+      "t": 844.55,
+      "text": "and KMTNet has four chips like that tiled together."
+    },
+    {
+      "t": 847.97,
+      "text": "Limitation two:"
     },
     {
       "t": 848.73,
-      "text": "the CCD is sensitive to things we do NOT want it to be sensitive to — specifically cosmic rays and X-rays. A high-energy cosmic ray particle hitting a CCD leaves behind a fake, very sharp streak of brightness, completely unrelated to the light from whatever celestial object you're observing — and the fix, which I'll mention now as a preview, is actually part of the data reduction process we'll study carefully in Parts 04 and 05 coming up: you have to identify and remove these cosmic-ray hits before trusting the data. Limitation three: a light source that's too bright can saturate a pixel, causing a phenomenon called \"bleeding\" — charge spilling along a column of pixels, producing a long fake streak of light on the image, commonly seen when photographing a very bright star next to faint ones. The concept behind this phenomenon — \"full well capacity,\" meaning the maximum capacity of a single pixel's well — will get its official definition at slide 17, coming up shortly. Limitation four:"
+      "text": "the CCD is sensitive to things we do NOT want it to be sensitive to — specifically cosmic rays and X-rays."
+    },
+    {
+      "t": 856.03,
+      "text": "A high-energy cosmic ray particle hitting a CCD leaves behind a fake, very sharp streak of brightness,"
+    },
+    {
+      "t": 861.93,
+      "text": "completely unrelated to the light from whatever celestial object you're observing — and the fix,"
+    },
+    {
+      "t": 867.14,
+      "text": "which I'll mention now as a preview,"
+    },
+    {
+      "t": 869.57,
+      "text": "is actually part of the data reduction process we'll study carefully in Parts 04 and 05 coming up:"
+    },
+    {
+      "t": 875.83,
+      "text": "you have to identify and remove these cosmic-ray hits before trusting the data."
+    },
+    {
+      "t": 880.34,
+      "text": "Limitation three:"
+    },
+    {
+      "t": 881.04,
+      "text": "a light source that's too bright can saturate a pixel,"
+    },
+    {
+      "t": 884.51,
+      "text": "causing a phenomenon called \"bleeding\" — charge spilling along a column of pixels,"
+    },
+    {
+      "t": 889.03,
+      "text": "producing a long fake streak of light on the image,"
+    },
+    {
+      "t": 892.5,
+      "text": "commonly seen when photographing a very bright star next to faint ones."
+    },
+    {
+      "t": 896.67,
+      "text": "The concept behind this phenomenon — \"full well capacity,\" meaning the maximum capacity of a single pixel's well — will get its official definition at slide 17,"
+    },
+    {
+      "t": 906.05,
+      "text": "coming up shortly."
+    },
+    {
+      "t": 907.1,
+      "text": "Limitation four:"
     },
     {
       "t": 907.79,
-      "text": "uneven response from pixel to pixel, due to very small differences arising during manufacturing. No two pixels are ever exactly identical in sensitivity. And this is exactly why, later on, in Section 7, we'll need a step called \"flat fielding\" to measure and correct for this unevenness precisely. And limitation five: a CCD needs to be cooled deeply — cryogenic cooling — to avoid a phenomenon called dark current. Without cooling, the CCD itself, even with zero photons of light hitting it, will still generate a fake signal purely from heat. We'll dig into this concept at slide 27, in Section 7. Notice something here — I just listed five limitations, and for EACH one, I pointed straight at \"where the fix is, where we'll meet it again\": small size, fixed by mosaics — already answered. Cosmic rays, fixed in the data reduction pipeline of Parts 04-05. Saturation, the concept of full well coming right up at slide 17. Uneven response, fixed by flat fielding in Section 7."
+      "text": "uneven response from pixel to pixel, due to very small differences arising during manufacturing."
+    },
+    {
+      "t": 913.09,
+      "text": "No two pixels are ever exactly identical in sensitivity."
+    },
+    {
+      "t": 916.5,
+      "text": "And this is exactly why, later on, in Section 7,"
+    },
+    {
+      "t": 920.29,
+      "text": "we'll need a step called \"flat fielding\" to measure and correct for this unevenness precisely."
+    },
+    {
+      "t": 925.97,
+      "text": "And limitation five:"
+    },
+    {
+      "t": 927.11,
+      "text": "a CCD needs to be cooled deeply — cryogenic cooling — to avoid a phenomenon called dark current."
+    },
+    {
+      "t": 933.93,
+      "text": "Without cooling, the CCD itself, even with zero photons of light hitting it,"
+    },
+    {
+      "t": 938.85,
+      "text": "will still generate a fake signal purely from heat."
+    },
+    {
+      "t": 942.26,
+      "text": "We'll dig into this concept at slide 27, in Section 7."
+    },
+    {
+      "t": 946.43,
+      "text": "Notice something here — I just listed five limitations, and for EACH one,"
+    },
+    {
+      "t": 951.35,
+      "text": "I pointed straight at \"where the fix is, where we'll meet it again\":"
+    },
+    {
+      "t": 956.28,
+      "text": "small size, fixed by mosaics — already answered."
+    },
+    {
+      "t": 959.31,
+      "text": "Cosmic rays, fixed in the data reduction pipeline of Parts 04-05."
+    },
+    {
+      "t": 963.48,
+      "text": "Saturation, the concept of full well coming right up at slide 17."
+    },
+    {
+      "t": 968.02,
+      "text": "Uneven response, fixed by flat fielding in Section 7."
     },
     {
       "t": 971.43,
-      "text": "And cooling, tied to dark current, also in Section 7. This isn't a coincidence — the entire structure of this Detectors lecture is built as: state the problem first, then solve it later, and we're following that exact order. Now, let me put it a different way, so you can really see the honest spirit of the original material: recall the question from Section 1 — \"does a perfect detector exist? The human eye? The photographic plate? → The CCD.\" If the lecture had stopped there, just saying \"the CCD is the answer,\" it would sound like an advertisement, like the CCD is some miracle cure. But no — right after answering \"CCD,\" the lecture immediately devotes a whole slide to saying, bluntly: the CCD is good, but here are five real prices you pay for it. This is exactly the right scientific spirit: not just saying what's good, but also saying where it's good, where it's weak, and knowing clearly the limits of the tool you're using."
+      "text": "And cooling, tied to dark current, also in Section 7."
+    },
+    {
+      "t": 974.75,
+      "text": "This isn't a coincidence — the entire structure of this Detectors lecture is built as:"
+    },
+    {
+      "t": 979.71,
+      "text": "state the problem first, then solve it later, and we're following that exact order."
+    },
+    {
+      "t": 984.35,
+      "text": "Now, let me put it a different way,"
+    },
+    {
+      "t": 987.0,
+      "text": "so you can really see the honest spirit of the original material:"
+    },
+    {
+      "t": 990.98,
+      "text": "recall the question from Section 1 — \"does a perfect detector exist?"
+    },
+    {
+      "t": 994.95,
+      "text": "The human eye?"
+    },
+    {
+      "t": 995.95,
+      "text": "The photographic plate?"
+    },
+    {
+      "t": 996.94,
+      "text": "→ The CCD.\" If the lecture had stopped there,"
+    },
+    {
+      "t": 999.92,
+      "text": "just saying \"the CCD is the answer,\" it would sound like an advertisement,"
+    },
+    {
+      "t": 1004.23,
+      "text": "like the CCD is some miracle cure."
+    },
+    {
+      "t": 1006.55,
+      "text": "But no — right after answering \"CCD,\" the lecture immediately devotes a whole slide to saying, bluntly:"
+    },
+    {
+      "t": 1012.18,
+      "text": "the CCD is good, but here are five real prices you pay for it."
+    },
+    {
+      "t": 1016.82,
+      "text": "This is exactly the right scientific spirit:"
+    },
+    {
+      "t": 1019.14,
+      "text": "not just saying what's good, but also saying where it's good, where it's weak,"
+    },
+    {
+      "t": 1023.77,
+      "text": "and knowing clearly the limits of the tool you're using."
     },
     {
       "t": 1027.09,
-      "text": "Now, to put a number on that \"limitation three — saturation\" I just mentioned, slide 9 gives us an actual measured graph, not pure theory: the x-axis is exposure time in milliseconds, the y-axis is the measured signal in ADU — the unit for a CCD's raw count, which we'll define carefully in Section 6. This curve has three very distinct stages. Stage one: linear — over most of the measurement range, the signal rises exactly proportionally to exposure time, a straight line sloping steadily upward, exactly matching the \"linearity\" property Section 1 demanded of an ideal detector. Stage two: as the signal approaches the \"full-well\" depth — meaning it's approaching the pixel well's maximum capacity — the curve starts bending downward, no longer linear, the rate of increase slows down. And stage three:"
+      "text": "Now, to put a number on that \"limitation three — saturation\" I just mentioned,"
+    },
+    {
+      "t": 1032.31,
+      "text": "slide 9 gives us an actual measured graph, not pure theory:"
+    },
+    {
+      "t": 1036.41,
+      "text": "the x-axis is exposure time in milliseconds,"
+    },
+    {
+      "t": 1039.02,
+      "text": "the y-axis is the measured signal in ADU — the unit for a CCD's raw count,"
+    },
+    {
+      "t": 1044.99,
+      "text": "which we'll define carefully in Section 6."
+    },
+    {
+      "t": 1047.6,
+      "text": "This curve has three very distinct stages."
+    },
+    {
+      "t": 1050.21,
+      "text": "Stage one:"
+    },
+    {
+      "t": 1050.95,
+      "text": "linear — over most of the measurement range, the signal rises exactly proportionally to exposure time,"
+    },
+    {
+      "t": 1056.92,
+      "text": "a straight line sloping steadily upward, exactly matching the \"linearity\" property Section 1 demanded of an ideal detector."
+    },
+    {
+      "t": 1063.63,
+      "text": "Stage two:"
+    },
+    {
+      "t": 1064.37,
+      "text": "as the signal approaches the \"full-well\" depth — meaning it's approaching the pixel well's maximum capacity — the curve starts bending downward,"
+    },
+    {
+      "t": 1072.58,
+      "text": "no longer linear, the rate of increase slows down."
+    },
+    {
+      "t": 1075.93,
+      "text": "And stage three:"
     },
     {
       "t": 1077.05,
-      "text": "complete saturation — once every pixel well is full, the curve becomes a flat horizontal line; no matter how much more exposure time you add, not a single extra count gets recorded, because there's no room left to hold any more electrons. That's the hard data evidence for the \"limitation three\" we just talked about — saturation isn't an abstract concept, it's a real, measurable curve, on a real CCD. Let me dig a little deeper into the mechanism behind \"bleeding\" — limitation three — because this is a phenomenon you've very likely run into in practice if you've ever looked at an amateur astrophotograph of a sky region containing both bright and faint stars."
+      "text": "complete saturation — once every pixel well is full,"
+    },
+    {
+      "t": 1080.05,
+      "text": "the curve becomes a flat horizontal line; no matter how much more exposure time you add,"
+    },
+    {
+      "t": 1085.39,
+      "text": "not a single extra count gets recorded, because there's no room left to hold any more electrons."
+    },
+    {
+      "t": 1091.06,
+      "text": "That's the hard data evidence for the \"limitation three\" we just talked about — saturation isn't an abstract concept,"
+    },
+    {
+      "t": 1097.39,
+      "text": "it's a real, measurable curve, on a real CCD."
+    },
+    {
+      "t": 1100.39,
+      "text": "Let me dig a little deeper into the mechanism behind \"bleeding\" — limitation three — because this is a phenomenon you've very likely run into in practice if you've ever looked at an amateur astrophotograph of a sky region containing both bright and faint stars."
     },
     {
       "t": 1115.4,
-      "text": "Once a pixel is completely full (reaching full-well, reaching the saturation limit the graph at slide 9 is about to show), any ADDITIONAL electrons generated, because light keeps hitting it, have nowhere left to go in that pixel's own potential well — they're forced to \"spill\" into the potential well of a NEIGHBORING pixel, usually along the column direction (because the physical structure of the gates usually makes spilling easier in one direction than the other). The visible result on the image: a long streak of brightness running down the column, starting from that over-bright star's position — exactly matching the name \"bleeding,\" \"bleeding out\" into the surroundings. And I want to emphasize this once more, in the spirit of \"common mistakes\": many newcomers tend to think these five limitations are \"design flaws\" of the CCD, as if the CCD just wasn't made well enough."
+      "text": "Once a pixel is completely full (reaching full-well,"
+    },
+    {
+      "t": 1118.03,
+      "text": "reaching the saturation limit the graph at slide 9 is about to show), any ADDITIONAL electrons generated,"
+    },
+    {
+      "t": 1123.64,
+      "text": "because light keeps hitting it,"
+    },
+    {
+      "t": 1125.28,
+      "text": "have nowhere left to go in that pixel's own potential well — they're forced to \"spill\" into the potential well of a NEIGHBORING pixel,"
+    },
+    {
+      "t": 1133.19,
+      "text": "usually along the column direction (because the physical structure of the gates usually makes spilling easier in one direction than the other)."
+    },
+    {
+      "t": 1140.44,
+      "text": "The visible result on the image:"
+    },
+    {
+      "t": 1142.41,
+      "text": "a long streak of brightness running down the column,"
+    },
+    {
+      "t": 1145.38,
+      "text": "starting from that over-bright star's position — exactly matching the name \"bleeding,\" \"bleeding out\" into the surroundings."
+    },
+    {
+      "t": 1150.98,
+      "text": "And I want to emphasize this once more, in the spirit of \"common mistakes\":"
+    },
+    {
+      "t": 1155.59,
+      "text": "many newcomers tend to think these five limitations are \"design flaws\" of the CCD,"
+    },
+    {
+      "t": 1160.2,
+      "text": "as if the CCD just wasn't made well enough."
     },
     {
       "t": 1163.17,
-      "text": "That's not the case — these are PHYSICAL limits tied directly to the very operating principle of this kind of device, not a bug you can \"fix once and be done.\" Precisely because they're physical limits tied to the principle itself, astronomers don't \"fix the CCD\" — they BUILD PROCEDURES around those limits: mosaics to work around the size limit, cosmic-ray-removal procedures to work around unwanted sensitivity, flat-field calibration to work around uneven response. This is exactly the spirit of the upcoming Section 7: not \"making the CCD more perfect,\" but \"measuring that imperfection precisely, and then subtracting it out mathematically.\" Let me do one last quick rundown of Section 2 before moving to Section 3:"
+      "text": "That's not the case — these are PHYSICAL limits tied directly to the very operating principle of this kind of device,"
+    },
+    {
+      "t": 1170.72,
+      "text": "not a bug you can \"fix once and be done.\" Precisely because they're physical limits tied to the principle itself,"
+    },
+    {
+      "t": 1177.91,
+      "text": "astronomers don't \"fix the CCD\" — they BUILD PROCEDURES around those limits:"
+    },
+    {
+      "t": 1182.23,
+      "text": "mosaics to work around the size limit, cosmic-ray-removal procedures to work around unwanted sensitivity,"
+    },
+    {
+      "t": 1187.26,
+      "text": "flat-field calibration to work around uneven response."
+    },
+    {
+      "t": 1189.78,
+      "text": "This is exactly the spirit of the upcoming Section 7:"
+    },
+    {
+      "t": 1193.38,
+      "text": "not \"making the CCD more perfect,\" but \"measuring that imperfection precisely,"
+    },
+    {
+      "t": 1197.34,
+      "text": "and then subtracting it out mathematically.\" Let me do one last quick rundown of Section 2 before moving to Section 3:"
     },
     {
       "t": 1204.89,
-      "text": "five CCD limitations — small size (fixed by mosaics), sensitivity to cosmic rays and X-rays (fixed later in data reduction), saturation causing bleeding (full-well, slide 17), uneven response (flat fielding, Section 7), needing deep cooling (dark current, Section 7) — and real graph evidence for saturation: linear, then non-linear, then fully saturated, as exposure time increases. In one sentence before we move to history: the CCD comes closer to the ideal detector than any technology before it, but it has five real prices to pay, and the entire rest of this lecture, from here to slide 30, is the story of paying that price in a controlled way, with physics and with math. Section 3 — A short history of the CCD: invented for one purpose, repurposed for astronomy (~13 minutes) Now let's move to a shorter, more story-like section, before going back to deeper physics in Section 4."
+      "text": "five CCD limitations — small size (fixed by mosaics),"
+    },
+    {
+      "t": 1208.43,
+      "text": "sensitivity to cosmic rays and X-rays (fixed later in data reduction), saturation causing bleeding (full-well, slide 17),"
+    },
+    {
+      "t": 1215.12,
+      "text": "uneven response (flat fielding, Section 7), needing deep cooling (dark current,"
+    },
+    {
+      "t": 1219.45,
+      "text": "Section 7) — and real graph evidence for saturation:"
+    },
+    {
+      "t": 1223.0,
+      "text": "linear, then non-linear, then fully saturated, as exposure time increases."
+    },
+    {
+      "t": 1226.93,
+      "text": "In one sentence before we move to history:"
+    },
+    {
+      "t": 1230.08,
+      "text": "the CCD comes closer to the ideal detector than any technology before it,"
+    },
+    {
+      "t": 1235.2,
+      "text": "but it has five real prices to pay, and the entire rest of this lecture,"
+    },
+    {
+      "t": 1241.11,
+      "text": "from here to slide 30, is the story of paying that price in a controlled way,"
+    },
+    {
+      "t": 1247.4,
+      "text": "with physics and with math."
+    },
+    {
+      "t": 1249.37,
+      "text": "Section 3 — A short history of the CCD:"
+    },
+    {
+      "t": 1252.92,
+      "text": "invented for one purpose, repurposed for astronomy (~13 minutes) Now let's move to a shorter, more story-like section,"
+    },
+    {
+      "t": 1260.0,
+      "text": "before going back to deeper physics in Section 4."
     },
     {
       "t": 1263.54,
-      "text": "This is a brief history of the CCD, straight from slide 10 of the original lecture, with four very specific milestones. 1969: the CCD was invented at Bell Labs, by two scientists named Willard Boyle and George E. Smith. And here's the genuinely fascinating point I want you to remember clearly: they invented the CCD to be a MEMORY device — an electronic component for storing data — with absolutely no connection to astronomy or imaging at all. 1973: NASA JPL — the Jet Propulsion Laboratory — used a CCD as an imaging device for the first time, no longer as memory. 1974: a Fairchild chip, only 100 by 100 pixels — compared to the tens of millions of pixels in KMTNet we just mentioned in Section 2, 100 by 100 is almost laughably small — but that was the very first astronomical observation ever made with a CCD. And 1979: NASA put into service a mobile CCD camera system, called the Traveling CCD Camera System, for real observational use. Four milestones, one more time to make sure it sticks:"
+      "text": "This is a brief history of the CCD, straight from slide 10 of the original lecture,"
+    },
+    {
+      "t": 1269.48,
+      "text": "with four very specific milestones."
+    },
+    {
+      "t": 1271.34,
+      "text": "1969:"
+    },
+    {
+      "t": 1271.71,
+      "text": "the CCD was invented at Bell Labs, by two scientists named Willard Boyle and George E."
+    },
+    {
+      "t": 1277.65,
+      "text": "Smith."
+    },
+    {
+      "t": 1278.02,
+      "text": "And here's the genuinely fascinating point I want you to remember clearly:"
+    },
+    {
+      "t": 1282.47,
+      "text": "they invented the CCD to be a MEMORY device — an electronic component for storing data — with absolutely no connection to astronomy or imaging at all."
+    },
+    {
+      "t": 1292.49,
+      "text": "1973:"
+    },
+    {
+      "t": 1292.86,
+      "text": "NASA JPL — the Jet Propulsion Laboratory — used a CCD as an imaging device for the first time,"
+    },
+    {
+      "t": 1299.91,
+      "text": "no longer as memory."
+    },
+    {
+      "t": 1301.4,
+      "text": "1974:"
+    },
+    {
+      "t": 1301.77,
+      "text": "a Fairchild chip,"
+    },
+    {
+      "t": 1302.88,
+      "text": "only 100 by 100 pixels — compared to the tens of millions of pixels in KMTNet we just mentioned in Section 2,"
+    },
+    {
+      "t": 1311.05,
+      "text": "100 by 100 is almost laughably small — but that was the very first astronomical observation ever made with a CCD."
+    },
+    {
+      "t": 1318.84,
+      "text": "And 1979:"
+    },
+    {
+      "t": 1319.58,
+      "text": "NASA put into service a mobile CCD camera system, called the Traveling CCD Camera System,"
+    },
+    {
+      "t": 1325.15,
+      "text": "for real observational use."
+    },
+    {
+      "t": 1326.64,
+      "text": "Four milestones, one more time to make sure it sticks:"
     },
     {
       "t": 1330.35,
-      "text": "1969, invented as memory. 1973, NASA JPL uses it as an imaging device. 1974, Fairchild 100 by 100, first astronomical observation. 1979, NASA's mobile CCD camera system. Now, let me tell this story a different way — not as a dry list of dates anymore, but by looking at the GAP in time between those milestones, because that gap is telling a really beautiful story. From 1969 to 1974 — a mere five years — a component born to be computer memory had become a tool for recording starlight. Five years! Just picture it: Boyle and Smith, sitting there designing the CCD in 1969, almost certainly never imagined that one day their device would be bolted onto the back of a telescope to photograph a galaxy billions of light-years away. They were thinking about storing electronic data. But the scientific community, within just a few years, realized:"
+      "text": "1969, invented as memory."
+    },
+    {
+      "t": 1331.94,
+      "text": "1973, NASA JPL uses it as an imaging device."
+    },
+    {
+      "t": 1335.51,
+      "text": "1974, Fairchild 100 by 100, first astronomical observation."
+    },
+    {
+      "t": 1338.69,
+      "text": "1979, NASA's mobile CCD camera system."
+    },
+    {
+      "t": 1341.08,
+      "text": "Now, let me tell this story a different way — not as a dry list of dates anymore,"
+    },
+    {
+      "t": 1348.23,
+      "text": "but by looking at the GAP in time between those milestones,"
+    },
+    {
+      "t": 1352.6,
+      "text": "because that gap is telling a really beautiful story."
+    },
+    {
+      "t": 1356.18,
+      "text": "From 1969 to 1974 — a mere five years — a component born to be computer memory had become a tool for recording starlight."
+    },
+    {
+      "t": 1365.72,
+      "text": "Five years!"
+    },
+    {
+      "t": 1366.51,
+      "text": "Just picture it:"
+    },
+    {
+      "t": 1367.71,
+      "text": "Boyle and Smith, sitting there designing the CCD in 1969,"
+    },
+    {
+      "t": 1371.68,
+      "text": "almost certainly never imagined that one day their device would be bolted onto the back of a telescope to photograph a galaxy billions of light-years away."
+    },
+    {
+      "t": 1382.02,
+      "text": "They were thinking about storing electronic data."
+    },
+    {
+      "t": 1384.8,
+      "text": "But the scientific community, within just a few years, realized:"
     },
     {
       "t": 1388.77,
-      "text": "\"Hey, this mechanism of storing charge pixel by pixel — if instead of storing digital data, we let light hit it and count the electrons it generates, this is an extraordinarily sensitive light detector!\" And do you notice something familiar here? Think back to what we learned in Parts 01 and 02 — the telescope, originally, according to many historical records, was also invented for a different purpose (maritime observation, military use), and only later did Galileo and those who came after him repurpose it, pointing it up at the sky. The CCD is the same — a purely electronic invention, \"borrowed\" and repurposed by the astronomical community, for a purpose its original inventors never had in mind. This is a recurring motif throughout the history of scientific instrumentation: the best tool for astronomy isn't always designed specifically for astronomy from the very beginning. And one more thing to close out this history section:"
+      "text": "\"Hey, this mechanism of storing charge pixel by pixel — if instead of storing digital data,"
+    },
+    {
+      "t": 1394.5,
+      "text": "we let light hit it and count the electrons it generates,"
+    },
+    {
+      "t": 1398.44,
+      "text": "this is an extraordinarily sensitive light detector!\" And do you notice something familiar here?"
+    },
+    {
+      "t": 1403.46,
+      "text": "Think back to what we learned in Parts 01 and 02 — the telescope, originally,"
+    },
+    {
+      "t": 1408.83,
+      "text": "according to many historical records, was also invented for a different purpose (maritime observation, military use),"
+    },
+    {
+      "t": 1414.56,
+      "text": "and only later did Galileo and those who came after him repurpose it,"
+    },
+    {
+      "t": 1419.22,
+      "text": "pointing it up at the sky."
+    },
+    {
+      "t": 1421.37,
+      "text": "The CCD is the same — a purely electronic invention, \"borrowed\" and repurposed by the astronomical community,"
+    },
+    {
+      "t": 1427.46,
+      "text": "for a purpose its original inventors never had in mind."
+    },
+    {
+      "t": 1431.04,
+      "text": "This is a recurring motif throughout the history of scientific instrumentation:"
+    },
+    {
+      "t": 1434.98,
+      "text": "the best tool for astronomy isn't always designed specifically for astronomy from the very beginning."
+    },
+    {
+      "t": 1440.35,
+      "text": "And one more thing to close out this history section:"
     },
     {
       "t": 1443.93,
-      "text": "today, the CCD is the most widely used type of detector across an extremely wide range of wavelengths — from the near-infrared all the way to X-rays. From a memory chip in 1969, to a tool covering nearly the entire electromagnetic spectrum that humans use for astronomical observation — that's the CCD's fifty-year journey. One quick round of Q&A to close Section 3, before we go back to deeper physics: when was the CCD invented, by whom, and originally for what purpose? — 1969, by Willard Boyle and George E. Smith at Bell Labs, originally as electronic memory. When did the first astronomical observation with a CCD happen, and with what size chip? — 1974, a Fairchild 100 by 100 pixel chip. And how much time passed between the invention and its first astronomical application? — Five years, from 1969 to 1974 — a surprisingly short time for such a complete shift in purpose. Before we move to Section 4, let me quickly recap the three sections so far, so you can see the thread of logic:"
+      "text": "today,"
+    },
+    {
+      "t": 1444.3,
+      "text": "the CCD is the most widely used type of detector across an extremely wide range of wavelengths — from the near-infrared all the way to X-rays."
+    },
+    {
+      "t": 1453.89,
+      "text": "From a memory chip in 1969,"
+    },
+    {
+      "t": 1456.1,
+      "text": "to a tool covering nearly the entire electromagnetic spectrum that humans use for astronomical observation — that's the CCD's fifty-year journey."
+    },
+    {
+      "t": 1463.85,
+      "text": "One quick round of Q&A to close Section 3, before we go back to deeper physics:"
+    },
+    {
+      "t": 1469.75,
+      "text": "when was the CCD invented, by whom, and originally for what purpose?"
+    },
+    {
+      "t": 1474.17,
+      "text": "— 1969, by Willard Boyle and George E."
+    },
+    {
+      "t": 1477.12,
+      "text": "Smith at Bell Labs, originally as electronic memory."
+    },
+    {
+      "t": 1480.07,
+      "text": "When did the first astronomical observation with a CCD happen, and with what size chip?"
+    },
+    {
+      "t": 1485.6,
+      "text": "— 1974, a Fairchild 100 by 100 pixel chip."
+    },
+    {
+      "t": 1488.92,
+      "text": "And how much time passed between the invention and its first astronomical application?"
+    },
+    {
+      "t": 1493.72,
+      "text": "— Five years,"
+    },
+    {
+      "t": 1494.82,
+      "text": "from 1969 to 1974 — a surprisingly short time for such a complete shift in purpose."
+    },
+    {
+      "t": 1500.72,
+      "text": "Before we move to Section 4, let me quickly recap the three sections so far,"
+    },
+    {
+      "t": 1506.26,
+      "text": "so you can see the thread of logic:"
     },
     {
       "t": 1509.21,
-      "text": "Section 1 told us how close the CCD gets to the ideal (six properties, sixteen to eighteen times more sensitive than film). Section 2 told us where the CCD falls short (five real limitations). Section 3 told us where the CCD came from (1969, memory, then repurposed for astronomy). Now, the coming Section 4 will answer the most fundamental question of all: why, in pure physical terms, does a piece of silicon \"see\" light at all? This is the question that everything we've just learned — 80-90% quantum efficiency, saturation, dark current — has implicitly assumed already has an answer, but no one has explained it explicitly yet. Time to explain it now. Section 4 — The photoelectric effect & band gap:"
+      "text": "Section 1 told us how close the CCD gets to the ideal (six properties,"
+    },
+    {
+      "t": 1514.6,
+      "text": "sixteen to eighteen times more sensitive than film)."
+    },
+    {
+      "t": 1517.67,
+      "text": "Section 2 told us where the CCD falls short (five real limitations)."
+    },
+    {
+      "t": 1522.29,
+      "text": "Section 3 told us where the CCD came from (1969, memory, then repurposed for astronomy)."
+    },
+    {
+      "t": 1528.07,
+      "text": "Now, the coming Section 4 will answer the most fundamental question of all:"
+    },
+    {
+      "t": 1533.07,
+      "text": "why, in pure physical terms, does a piece of silicon \"see\" light at all?"
+    },
+    {
+      "t": 1538.46,
+      "text": "This is the question that everything we've just learned — 80-90% quantum efficiency, saturation,"
+    },
+    {
+      "t": 1543.85,
+      "text": "dark current — has implicitly assumed already has an answer, but no one has explained it explicitly yet."
+    },
+    {
+      "t": 1550.78,
+      "text": "Time to explain it now."
+    },
+    {
+      "t": 1552.71,
+      "text": "Section 4 — The photoelectric effect & band gap:"
     },
     {
       "t": 1556.17,
-      "text": "why silicon is sensitive up to 1.12 micrometers (~16 minutes) In this section we go back to physics, and this is one of the most important sections in the whole part, because it explains WHY the CCD catches light in the first place — the real physical mechanism behind it, not just \"there's some magical sensor.\" That mechanism is called the photoelectric effect. Picture it like this: inside a piece of silicon, most electrons sit at a \"lower floor,\" called the valence band — like being locked tightly inside a sealed room, unable to move freely. There's an \"upper floor,\" called the conduction band — where an electron, if it manages to get up there, becomes completely free to move around, and it's exactly that free movement that produces an electrical signal we can measure. Between those two floors is an energy gap — a \"sky-high well\" that has to be leapt across in one jump, with no steps in between — called the band gap, denoted E-g."
+      "text": "why silicon is sensitive up to 1.12 micrometers (~16 minutes) In this section we go back to physics,"
+    },
+    {
+      "t": 1562.02,
+      "text": "and this is one of the most important sections in the whole part,"
+    },
+    {
+      "t": 1566.25,
+      "text": "because it explains WHY the CCD catches light in the first place — the real physical mechanism behind it,"
+    },
+    {
+      "t": 1572.42,
+      "text": "not just \"there's some magical sensor.\" That mechanism is called the photoelectric effect."
+    },
+    {
+      "t": 1576.65,
+      "text": "Picture it like this:"
+    },
+    {
+      "t": 1577.95,
+      "text": "inside a piece of silicon,"
+    },
+    {
+      "t": 1579.57,
+      "text": "most electrons sit at a \"lower floor,\" called the valence band — like being locked tightly inside a sealed room,"
+    },
+    {
+      "t": 1586.07,
+      "text": "unable to move freely."
+    },
+    {
+      "t": 1587.37,
+      "text": "There's an \"upper floor,\" called the conduction band — where an electron,"
+    },
+    {
+      "t": 1591.27,
+      "text": "if it manages to get up there, becomes completely free to move around,"
+    },
+    {
+      "t": 1595.5,
+      "text": "and it's exactly that free movement that produces an electrical signal we can measure."
+    },
+    {
+      "t": 1600.05,
+      "text": "Between those two floors is an energy gap — a \"sky-high well\" that has to be leapt across in one jump,"
+    },
+    {
+      "t": 1606.87,
+      "text": "with no steps in between — called the band gap, denoted E-g."
     },
     {
       "t": 1610.77,
-      "text": "When a photon of light carrying enough energy hits it, it's like a perfectly timed, perfectly forceful push, just enough to knock an electron straight from the lower floor up to the upper one, escaping the \"sealed room\" and becoming a free, mobile, countable particle. And here's the crucial point: not every photon has enough energy to kick an electron across that gap. The longer a light's wavelength, the lower each photon's energy (recall the familiar formula — photon energy is inversely proportional to wavelength). So there's always a maximum wavelength — lambda-max — corresponding to the minimum energy just barely enough to clear the band gap. Beyond that wavelength (meaning lower energy than required), a photon won't excite any electron at all, and the CCD is effectively \"blind\" to that light. The exact formula, read straight from the slide: lambda-max equals 1.24 micrometers divided by E-g, with E-g measured in electron-volts, abbreviated eV."
+      "text": "When a photon of light carrying enough energy hits it, it's like a perfectly timed, perfectly forceful push,"
+    },
+    {
+      "t": 1617.4,
+      "text": "just enough to knock an electron straight from the lower floor up to the upper one,"
+    },
+    {
+      "t": 1623.29,
+      "text": "escaping the \"sealed room\" and becoming a free, mobile, countable particle."
+    },
+    {
+      "t": 1627.34,
+      "text": "And here's the crucial point:"
+    },
+    {
+      "t": 1629.19,
+      "text": "not every photon has enough energy to kick an electron across that gap."
+    },
+    {
+      "t": 1633.97,
+      "text": "The longer a light's wavelength,"
+    },
+    {
+      "t": 1635.81,
+      "text": "the lower each photon's energy (recall the familiar formula — photon energy is inversely proportional to wavelength)."
+    },
+    {
+      "t": 1642.07,
+      "text": "So there's always a maximum wavelength — lambda-max — corresponding to the minimum energy just barely enough to clear the band gap."
+    },
+    {
+      "t": 1650.17,
+      "text": "Beyond that wavelength (meaning lower energy than required), a photon won't excite any electron at all,"
+    },
+    {
+      "t": 1656.06,
+      "text": "and the CCD is effectively \"blind\" to that light."
+    },
+    {
+      "t": 1659.38,
+      "text": "The exact formula, read straight from the slide:"
+    },
+    {
+      "t": 1662.32,
+      "text": "lambda-max equals 1.24 micrometers divided by E-g, with E-g measured in electron-volts, abbreviated eV."
     },
     {
       "t": 1667.48,
-      "text": "For silicon — the material most optical CCDs are made of — the band gap E-g equals 1.11 eV. Now let me do the math by hand, step by step, exactly the way the slide itself does it: take 1.24 divided by 1.11. Grab your calculator and follow along: 1.24 divided by 1.11 equals 1.117 — one point one one seven. And the slide rounds this to 1.12 micrometers. So, a silicon CCD is sensitive to light from the visible range all the way up to about 1.12 micrometers — the very beginning of the near-infrared — and then becomes completely \"blind\" to longer wavelengths. To make sure this formula has really sunk in, let's work through another example — this is actually Exercise 1 from the original Part 2 exercise bank. The problem: a hypothetical detector material has a band gap E-g of 0.73 eV, close to real germanium. Question: what is this material's maximum detectable wavelength, and would it be more useful than silicon for near-infrared astronomy? Solution:"
+      "text": "For silicon — the material most optical CCDs are made of — the band gap E-g equals 1.11 eV."
+    },
+    {
+      "t": 1674.83,
+      "text": "Now let me do the math by hand, step by step,"
+    },
+    {
+      "t": 1679.09,
+      "text": "exactly the way the slide itself does it:"
+    },
+    {
+      "t": 1682.18,
+      "text": "take 1.24 divided by 1.11."
+    },
+    {
+      "t": 1684.12,
+      "text": "Grab your calculator and follow along:"
+    },
+    {
+      "t": 1686.44,
+      "text": "1.24 divided by 1.11 equals 1.117 — one point one one seven."
+    },
+    {
+      "t": 1691.08,
+      "text": "And the slide rounds this to 1.12 micrometers."
+    },
+    {
+      "t": 1694.18,
+      "text": "So,"
+    },
+    {
+      "t": 1694.56,
+      "text": "a silicon CCD is sensitive to light from the visible range all the way up to about 1.12 micrometers — the very beginning of the near-infrared — and then becomes completely \"blind\" to longer wavelengths."
+    },
+    {
+      "t": 1708.1,
+      "text": "To make sure this formula has really sunk in,"
+    },
+    {
+      "t": 1711.59,
+      "text": "let's work through another example — this is actually Exercise 1 from the original Part 2 exercise bank."
+    },
+    {
+      "t": 1718.55,
+      "text": "The problem:"
+    },
+    {
+      "t": 1719.32,
+      "text": "a hypothetical detector material has a band gap E-g of 0.73 eV, close to real germanium."
+    },
+    {
+      "t": 1725.51,
+      "text": "Question:"
+    },
+    {
+      "t": 1725.9,
+      "text": "what is this material's maximum detectable wavelength, and would it be more useful than silicon for near-infrared astronomy?"
+    },
+    {
+      "t": 1732.86,
+      "text": "Solution:"
     },
     {
       "t": 1733.25,
-      "text": "Step one, plug directly into the formula we just learned: lambda-max equals 1.24 divided by E-g, that is, 1.24 divided by 0.73 micrometers. Step two, do the division: 1.24 divided by 0.73 equals 1.699 — rounded, 1.70 micrometers. Step three, compare with silicon: silicon's lambda-max, as we just calculated, is 1.12 micrometers. So 1.70 is greater than 1.12 — this hypothetical material \"sees\" considerably farther than silicon. Conclusion: yes, it would be more useful than silicon for near-infrared astronomy, precisely because its band gap is smaller — 0.73 compared to 1.11 — so the minimum energy threshold needed to excite an electron is lower, letting it catch even the low-energy infrared photons that silicon misses."
+      "text": "Step one, plug directly into the formula we just learned:"
+    },
+    {
+      "t": 1738.19,
+      "text": "lambda-max equals 1.24 divided by E-g, that is, 1.24 divided by 0.73 micrometers."
+    },
+    {
+      "t": 1744.61,
+      "text": "Step two, do the division:"
+    },
+    {
+      "t": 1747.08,
+      "text": "1.24 divided by 0.73 equals 1.699 — rounded, 1.70 micrometers."
+    },
+    {
+      "t": 1752.02,
+      "text": "Step three, compare with silicon:"
+    },
+    {
+      "t": 1754.49,
+      "text": "silicon's lambda-max, as we just calculated, is 1.12 micrometers."
+    },
+    {
+      "t": 1758.94,
+      "text": "So 1.70 is greater than 1.12 — this hypothetical material \"sees\" considerably farther than silicon."
+    },
+    {
+      "t": 1766.35,
+      "text": "Conclusion:"
+    },
+    {
+      "t": 1766.84,
+      "text": "yes, it would be more useful than silicon for near-infrared astronomy,"
+    },
+    {
+      "t": 1772.28,
+      "text": "precisely because its band gap is smaller — 0.73 compared to 1.11 — so the minimum energy threshold needed to excite an electron is lower,"
+    },
+    {
+      "t": 1784.63,
+      "text": "letting it catch even the low-energy infrared photons that silicon misses."
     },
     {
       "t": 1790.06,
-      "text": "And this is exactly the real-world reason why actual infrared detectors used in astronomy — for example HgCdTe (mercury-cadmium-telluride) or InSb (indium-antimonide) — deliberately choose materials with a smaller band gap than silicon, to extend their reach further into the infrared. Keep an eye on this lambda-max equals 1.24 divided by E-g formula — it isn't going away after this section. When we get to Part 10, about the galaxy GNz11 observed with the James Webb telescope, that telescope uses infrared detectors, not ordinary optical silicon CCDs — and the reason JWST needs a material other than silicon is exactly this band-gap formula, in reverse: to look deep into the infrared and see light from an ancient, heavily redshifted galaxy, you need a material with a small enough band gap. And one quick review question to close out this photoelectric-physics section, in the spirit the original lecture suggests:"
+      "text": "And this is exactly the real-world reason why actual infrared detectors used in astronomy — for example HgCdTe (mercury-cadmium-telluride) or InSb (indium-antimonide) — deliberately choose materials with a smaller band gap than silicon,"
+    },
+    {
+      "t": 1803.09,
+      "text": "to extend their reach further into the infrared."
+    },
+    {
+      "t": 1806.25,
+      "text": "Keep an eye on this lambda-max equals 1.24 divided by E-g formula — it isn't going away after this section."
+    },
+    {
+      "t": 1814.15,
+      "text": "When we get to Part 10, about the galaxy GNz11 observed with the James Webb telescope,"
+    },
+    {
+      "t": 1820.47,
+      "text": "that telescope uses infrared detectors,"
+    },
+    {
+      "t": 1822.44,
+      "text": "not ordinary optical silicon CCDs — and the reason JWST needs a material other than silicon is exactly this band-gap formula,"
+    },
+    {
+      "t": 1830.73,
+      "text": "in reverse:"
+    },
+    {
+      "t": 1831.52,
+      "text": "to look deep into the infrared and see light from an ancient, heavily redshifted galaxy,"
+    },
+    {
+      "t": 1837.44,
+      "text": "you need a material with a small enough band gap."
+    },
+    {
+      "t": 1841.39,
+      "text": "And one quick review question to close out this photoelectric-physics section, in the spirit the original lecture suggests:"
     },
     {
       "t": 1848.5,
-      "text": "what mechanism do X-ray detectors use — is it still a simple band gap like optical silicon? Answer: not quite — X-ray detectors use both the photoelectric absorption mechanism AND Compton scattering, a different, more complex physical mechanism, because each X-ray photon's energy is enormously high, far higher than what's needed to simply kick one electron across a band gap of about one electron-volt like silicon's. Let me flag this clearly: explaining in detail what \"Compton scattering\" is — a very high-energy photon colliding with and transferring part of its energy to an electron, like a high-energy billiard ball striking one that's standing still — is general physics knowledge that falls OUTSIDE the scope of the original slides; the original lecture only names this mechanism without going into depth."
+      "text": "what mechanism do X-ray detectors use — is it still a simple band gap like optical silicon?"
+    },
+    {
+      "t": 1854.75,
+      "text": "Answer:"
+    },
+    {
+      "t": 1855.12,
+      "text": "not quite — X-ray detectors use both the photoelectric absorption mechanism AND Compton scattering, a different,"
+    },
+    {
+      "t": 1861.0,
+      "text": "more complex physical mechanism, because each X-ray photon's energy is enormously high,"
+    },
+    {
+      "t": 1865.41,
+      "text": "far higher than what's needed to simply kick one electron across a band gap of about one electron-volt like silicon's."
+    },
+    {
+      "t": 1872.76,
+      "text": "Let me flag this clearly:"
+    },
+    {
+      "t": 1874.59,
+      "text": "explaining in detail what \"Compton scattering\" is — a very high-energy photon colliding with and transferring part of its energy to an electron,"
+    },
+    {
+      "t": 1883.04,
+      "text": "like a high-energy billiard ball striking one that's standing still — is general physics knowledge that falls OUTSIDE the scope of the original slides; the original lecture only names this mechanism without going into depth."
     },
     {
       "t": 1895.91,
-      "text": "I'm adding one sentence to make it easier to picture, but there's no quantitative number about X-rays in the source material to cite, so we're stopping at the level of \"naming the two mechanisms,\" exactly as the slide does, without digging deeper. Summary of Section 4: the band gap is the energy gap separating the valence band and the conduction band; the formula is lambda-max equals 1.24 divided by E-g (in eV); silicon has E-g equal to 1.11 eV, giving a lambda-max of about 1.12 micrometers; materials with a smaller band gap (like our hypothetical germanium at 0.73 eV, or real HgCdTe and InSb) see farther into the infrared; and X-rays use their own mechanism, not simply a band gap. Now, a bridging question into Section 5: we've just learned how ONE electron gets released, at ONE point, when a photon hits it. But an astronomical image has millions of pixels, each accumulating a different number of electrons over the course of the exposure."
+      "text": "I'm adding one sentence to make it easier to picture,"
+    },
+    {
+      "t": 1899.58,
+      "text": "but there's no quantitative number about X-rays in the source material to cite,"
+    },
+    {
+      "t": 1904.35,
+      "text": "so we're stopping at the level of \"naming the two mechanisms,\" exactly as the slide does,"
+    },
+    {
+      "t": 1910.22,
+      "text": "without digging deeper."
+    },
+    {
+      "t": 1911.32,
+      "text": "Summary of Section 4:"
+    },
+    {
+      "t": 1912.78,
+      "text": "the band gap is the energy gap separating the valence band and the conduction band; the formula is lambda-max equals 1.24 divided by E-g (in eV); silicon has E-g equal to 1.11 eV,"
+    },
+    {
+      "t": 1924.89,
+      "text": "giving a lambda-max of about 1.12 micrometers; materials with a smaller band gap (like our hypothetical germanium at 0.73 eV,"
+    },
+    {
+      "t": 1932.23,
+      "text": "or real HgCdTe and InSb) see farther into the infrared; and X-rays use their own mechanism,"
+    },
+    {
+      "t": 1938.1,
+      "text": "not simply a band gap."
+    },
+    {
+      "t": 1939.93,
+      "text": "Now, a bridging question into Section 5:"
+    },
+    {
+      "t": 1942.5,
+      "text": "we've just learned how ONE electron gets released, at ONE point, when a photon hits it."
+    },
+    {
+      "t": 1948.37,
+      "text": "But an astronomical image has millions of pixels,"
+    },
+    {
+      "t": 1951.31,
+      "text": "each accumulating a different number of electrons over the course of the exposure."
     },
     {
       "t": 1956.08,
-      "text": "How do we get a complete image out of millions of separate \"electron wells\"? That's exactly what the famous \"bucket brigade\" analogy, coming right up, is going to answer. Section 5 — Gates, potential wells, and the \"bucket brigade\" analogy for readout (~15 minutes) So now we know the CCD catches light through the photoelectric effect — one electron released each time a sufficiently energetic photon hits. But that electron, once released, has to be HELD in place exactly where it was born, not allowed to drift over into a neighboring pixel — otherwise the whole image would blur, losing all its spatial information. Remember the \"cup catching rain\" image I gave you right at the start of this episode — now let me describe it more precisely, more physically, what that cup actually is. Underneath each pixel, there's a small piece of metal called a gate, held at a certain voltage."
+      "text": "How do we get a complete image out of millions of separate \"electron wells\"?"
+    },
+    {
+      "t": 1960.78,
+      "text": "That's exactly what the famous \"bucket brigade\" analogy, coming right up, is going to answer."
+    },
+    {
+      "t": 1965.81,
+      "text": "Section 5 — Gates, potential wells,"
+    },
+    {
+      "t": 1967.83,
+      "text": "and the \"bucket brigade\" analogy for readout (~15 minutes) So now we know the CCD catches light through the photoelectric effect — one electron released each time a sufficiently energetic photon hits."
+    },
+    {
+      "t": 1978.57,
+      "text": "But that electron, once released, has to be HELD in place exactly where it was born,"
+    },
+    {
+      "t": 1983.94,
+      "text": "not allowed to drift over into a neighboring pixel — otherwise the whole image would blur,"
+    },
+    {
+      "t": 1989.31,
+      "text": "losing all its spatial information."
+    },
+    {
+      "t": 1990.99,
+      "text": "Remember the \"cup catching rain\" image I gave you right at the start of this episode — now let me describe it more precisely,"
+    },
+    {
+      "t": 1999.04,
+      "text": "more physically, what that cup actually is."
+    },
+    {
+      "t": 2001.39,
+      "text": "Underneath each pixel, there's a small piece of metal called a gate, held at a certain voltage."
     },
     {
       "t": 2007.1,
-      "text": "That voltage creates, just beneath the silicon surface, a region that \"dips down\" in energy — exactly like pressing a finger into a soft rubber mattress, creating a dent right at the point you pressed. An electron, right after being released, \"rolls\" into exactly that energy dip — like a marble rolling and settling at the bottom of a bowl — and gets held tightly there, unable to drift anywhere, for the entire exposure time. That's the \"potential well\" — the real \"cup,\" made of an electric field rather than physical matter, holding each \"drop of light rain\" exactly where it fell. So, by the end of the exposure, we have millions of tiny wells, each holding a number of electrons proportional to the amount of light that fell exactly on that spot. Next question: how do we read out all those wells, turning them into an image?"
+      "text": "That voltage creates, just beneath the silicon surface,"
+    },
+    {
+      "t": 2009.66,
+      "text": "a region that \"dips down\" in energy — exactly like pressing a finger into a soft rubber mattress,"
+    },
+    {
+      "t": 2015.42,
+      "text": "creating a dent right at the point you pressed."
+    },
+    {
+      "t": 2018.3,
+      "text": "An electron, right after being released,"
+    },
+    {
+      "t": 2020.23,
+      "text": "\"rolls\" into exactly that energy dip — like a marble rolling and settling at the bottom of a bowl — and gets held tightly there,"
+    },
+    {
+      "t": 2028.23,
+      "text": "unable to drift anywhere, for the entire exposure time."
+    },
+    {
+      "t": 2031.11,
+      "text": "That's the \"potential well\" — the real \"cup,\" made of an electric field rather than physical matter,"
+    },
+    {
+      "t": 2036.55,
+      "text": "holding each \"drop of light rain\" exactly where it fell."
+    },
+    {
+      "t": 2039.75,
+      "text": "So, by the end of the exposure, we have millions of tiny wells,"
+    },
+    {
+      "t": 2043.91,
+      "text": "each holding a number of electrons proportional to the amount of light that fell exactly on that spot."
+    },
+    {
+      "t": 2049.68,
+      "text": "Next question:"
+    },
+    {
+      "t": 2050.32,
+      "text": "how do we read out all those wells, turning them into an image?"
     },
     {
       "t": 2054.48,
-      "text": "This is where the lecture's most famous analogy shows up — the \"bucket brigade\" analogy, its original name in the source material being the \"Bucket Brigade CCD Analogy.\" I'll read this almost verbatim, because it's a classic textbook analogy for CCDs (from Howell's Handbook of CCD Astronomy), and shouldn't be swapped out for some other metaphor on a whim: imagine the charge generated by photons accumulating like falling rain, gradually filling up a grid of buckets arranged in parallel — each bucket is a pixel, each row of buckets is a row of pixels. Once the exposure is done, a step called the \"parallel register shift\" moves an ENTIRE ROW of buckets, intact, over into a separate row of buckets arranged end to end — called the serial register."
+      "text": "This is where the lecture's most famous analogy shows up — the \"bucket brigade\" analogy,"
+    },
+    {
+      "t": 2059.48,
+      "text": "its original name in the source material being the \"Bucket Brigade CCD Analogy.\" I'll read this almost verbatim,"
+    },
+    {
+      "t": 2065.49,
+      "text": "because it's a classic textbook analogy for CCDs (from Howell's Handbook of CCD Astronomy),"
+    },
+    {
+      "t": 2070.16,
+      "text": "and shouldn't be swapped out for some other metaphor on a whim:"
+    },
+    {
+      "t": 2074.17,
+      "text": "imagine the charge generated by photons accumulating like falling rain,"
+    },
+    {
+      "t": 2077.5,
+      "text": "gradually filling up a grid of buckets arranged in parallel — each bucket is a pixel,"
+    },
+    {
+      "t": 2082.84,
+      "text": "each row of buckets is a row of pixels."
+    },
+    {
+      "t": 2085.85,
+      "text": "Once the exposure is done, a step called the \"parallel register shift\" moves an ENTIRE ROW of buckets,"
+    },
+    {
+      "t": 2091.85,
+      "text": "intact, over into a separate row of buckets arranged end to end — called the serial register."
     },
     {
       "t": 2097.53,
-      "text": "Then, a step called the \"serial register shift\" pours out, ONE BUCKET AT A TIME, from that row, into a precisely calibrated measuring vessel — that measuring vessel being the ADC, the analog-to-digital converter — via a kind of \"conveyor belt.\" Let's picture it again, clearly: rain falls, filling the parallel buckets (that's the exposure — light coming in, electrons accumulating). One step shifts an entire row of buckets over to the serial row (that's the parallel register shift — moving a whole row of pixels at once). Then, pouring out one bucket at a time, via the conveyor belt, into the measuring vessel (that's the serial register shift — reading out one pixel at a time from that row, in sequence, through the ADC). Now, let me describe this exact same process again, this time dropping the analogy entirely, using the real technical language, so you can match the analogy up with the real terms:"
+      "text": "Then, a step called the \"serial register shift\" pours out, ONE BUCKET AT A TIME, from that row,"
+    },
+    {
+      "t": 2104.01,
+      "text": "into a precisely calibrated measuring vessel — that measuring vessel being the ADC,"
+    },
+    {
+      "t": 2108.69,
+      "text": "the analog-to-digital converter — via a kind of \"conveyor belt.\" Let's picture it again, clearly:"
+    },
+    {
+      "t": 2114.09,
+      "text": "rain falls, filling the parallel buckets (that's the exposure — light coming in, electrons accumulating)."
+    },
+    {
+      "t": 2119.48,
+      "text": "One step shifts an entire row of buckets over to the serial row (that's the parallel register shift — moving a whole row of pixels at once)."
+    },
+    {
+      "t": 2129.2,
+      "text": "Then, pouring out one bucket at a time, via the conveyor belt,"
+    },
+    {
+      "t": 2133.52,
+      "text": "into the measuring vessel (that's the serial register shift — reading out one pixel at a time from that row,"
+    },
+    {
+      "t": 2140.72,
+      "text": "in sequence, through the ADC)."
+    },
+    {
+      "t": 2142.52,
+      "text": "Now, let me describe this exact same process again, this time dropping the analogy entirely,"
+    },
+    {
+      "t": 2147.92,
+      "text": "using the real technical language, so you can match the analogy up with the real terms:"
     },
     {
       "t": 2153.68,
-      "text": "a CCD is read out by transferring charge — rows are shifted across the entire chip (that's exactly the \"parallel register shift\" step we just described, under the name \"rows transferred across the chip\"), and then ONE row — just one, the row that has just arrived at the output position — is read out, pixel by pixel (that's exactly the \"serial register shift\" step, under the name \"clocked out pixel by pixel\"). These two technical terms — \"parallel register shift\" and \"serial register shift\" — are the real names for the two steps the bucket-brigade analogy just illustrated. Whenever you hear \"parallel register shift,\" remember: that's the step shifting a whole row of parallel buckets. Whenever you hear \"serial register shift,\" remember: that's the step pouring out one bucket at a time along the conveyor belt. Now, let's go one level deeper technically:"
+      "text": "a CCD is read out by transferring charge — rows are shifted across the entire chip (that's exactly the \"parallel register shift\" step we just described,"
+    },
+    {
+      "t": 2162.6,
+      "text": "under the name \"rows transferred across the chip\"), and then ONE row — just one,"
+    },
+    {
+      "t": 2167.75,
+      "text": "the row that has just arrived at the output position — is read out,"
+    },
+    {
+      "t": 2172.55,
+      "text": "pixel by pixel (that's exactly the \"serial register shift\" step, under the name \"clocked out pixel by pixel\")."
+    },
+    {
+      "t": 2178.72,
+      "text": "These two technical terms — \"parallel register shift\" and \"serial register shift\" — are the real names for the two steps the bucket-brigade analogy just illustrated."
+    },
+    {
+      "t": 2187.64,
+      "text": "Whenever you hear \"parallel register shift,\" remember:"
+    },
+    {
+      "t": 2190.04,
+      "text": "that's the step shifting a whole row of parallel buckets."
+    },
+    {
+      "t": 2193.47,
+      "text": "Whenever you hear \"serial register shift,\" remember:"
+    },
+    {
+      "t": 2195.88,
+      "text": "that's the step pouring out one bucket at a time along the conveyor belt."
+    },
+    {
+      "t": 2200.68,
+      "text": "Now, let's go one level deeper technically:"
     },
     {
       "t": 2203.08,
-      "text": "that \"shifting\" of charge is physically carried out by changing the voltage on the gates in a specific sequence — called \"clocking.\" A common implementation is \"three-phase clocking\" — meaning each pixel has three gates, and the voltage on those three gates is changed one after another, in sequence, to \"push\" the charge gradually from one gate to the next, like a hand-to-hand relay. And because transferring charge is never perfectly, absolutely flawless — there's always a small fraction of electrons \"left behind\" or lost at each transfer step — a quantity is defined called CTE, charge transfer efficiency: the percentage of electrons successfully transferred at each clock step. A review question, phrased like a multiple-choice prompt: how important is CTE, if we assume each transfer step reaches 99.999 percent efficiency — a number that sounds nearly perfect? Answer: extremely important, even though the number sounds nearly perfect. Why:"
+      "text": "that \"shifting\" of charge is physically carried out by changing the voltage on the gates in a specific sequence — called \"clocking.\" A common implementation is \"three-phase clocking\" — meaning each pixel has three gates,"
+    },
+    {
+      "t": 2216.29,
+      "text": "and the voltage on those three gates is changed one after another, in sequence,"
+    },
+    {
+      "t": 2221.57,
+      "text": "to \"push\" the charge gradually from one gate to the next, like a hand-to-hand relay."
+    },
+    {
+      "t": 2227.23,
+      "text": "And because transferring charge is never perfectly,"
+    },
+    {
+      "t": 2229.87,
+      "text": "absolutely flawless — there's always a small fraction of electrons \"left behind\" or lost at each transfer step — a quantity is defined called CTE,"
+    },
+    {
+      "t": 2239.31,
+      "text": "charge transfer efficiency:"
+    },
+    {
+      "t": 2240.44,
+      "text": "the percentage of electrons successfully transferred at each clock step."
+    },
+    {
+      "t": 2244.21,
+      "text": "A review question, phrased like a multiple-choice prompt:"
+    },
+    {
+      "t": 2247.23,
+      "text": "how important is CTE,"
+    },
+    {
+      "t": 2248.74,
+      "text": "if we assume each transfer step reaches 99.999 percent efficiency — a number that sounds nearly perfect?"
+    },
+    {
+      "t": 2255.15,
+      "text": "Answer:"
+    },
+    {
+      "t": 2255.53,
+      "text": "extremely important, even though the number sounds nearly perfect."
+    },
+    {
+      "t": 2258.93,
+      "text": "Why:"
     },
     {
       "t": 2259.3,
-      "text": "reading out an entire CCD isn't just ONE transfer step — it's THOUSANDS of individual transfer steps — one step for every row of pixels that has to shift across the chip (parallel shift), plus one more step for every pixel within a row that has to be read out (serial shift). If a CCD has, say, four thousand rows and four thousand pixels per row, the charge from the pixel in the farthest corner has to go through thousands of transfer steps before it reaches the output amplifier. Each step loses just a little — tiny, 0.001 percent — but those tiny losses ADD UP, multiplying across thousands of steps, and in the end, the signal measured at that far corner pixel can lose a MEASURABLE, statistically significant amount compared to the true signal. This is exactly why CTE gets its own, separate entry in the list of core concepts coming up at slide 24. Let me wrap up Section 5 in proper technical order, one last time, no more analogies:"
+      "text": "reading out an entire CCD isn't just ONE transfer step — it's THOUSANDS of individual transfer steps — one step for every row of pixels that has to shift across the chip (parallel shift),"
+    },
+    {
+      "t": 2270.87,
+      "text": "plus one more step for every pixel within a row that has to be read out (serial shift)."
+    },
+    {
+      "t": 2276.99,
+      "text": "If a CCD has, say, four thousand rows and four thousand pixels per row,"
+    },
+    {
+      "t": 2281.75,
+      "text": "the charge from the pixel in the farthest corner has to go through thousands of transfer steps before it reaches the output amplifier."
+    },
+    {
+      "t": 2289.57,
+      "text": "Each step loses just a little — tiny, 0.001 percent — but those tiny losses ADD UP,"
+    },
+    {
+      "t": 2295.35,
+      "text": "multiplying across thousands of steps, and in the end,"
+    },
+    {
+      "t": 2298.41,
+      "text": "the signal measured at that far corner pixel can lose a MEASURABLE,"
+    },
+    {
+      "t": 2302.49,
+      "text": "statistically significant amount compared to the true signal."
+    },
+    {
+      "t": 2305.21,
+      "text": "This is exactly why CTE gets its own,"
+    },
+    {
+      "t": 2307.93,
+      "text": "separate entry in the list of core concepts coming up at slide 24."
+    },
+    {
+      "t": 2312.35,
+      "text": "Let me wrap up Section 5 in proper technical order, one last time, no more analogies:"
     },
     {
       "t": 2317.79,
-      "text": "gates create a potential well that holds electrons in place during the exposure. Readout consists of two steps: parallel register shift — shifting a whole row of pixels across the chip — then serial register shift — reading out that row's pixels one at a time to the measuring device. The physical mechanism that carries out that shifting is called clocking, usually in three phases. And the efficiency of each transfer step, CTE, although very high, still accumulates across thousands of steps into a meaningful signal loss. To make that \"accumulation\" more than just a bare assertion, let me work through a self-constructed illustrative example — let me say clearly right away: this is NOT a number from the original slide, the original slide only states qualitatively that \"CTE accumulates across thousands of steps\"; I'm building a specific number myself so we can see, concretely, just how large that accumulation can get."
+      "text": "gates create a potential well that holds electrons in place during the exposure."
+    },
+    {
+      "t": 2322.37,
+      "text": "Readout consists of two steps:"
+    },
+    {
+      "t": 2324.13,
+      "text": "parallel register shift — shifting a whole row of pixels across the chip — then serial register shift — reading out that row's pixels one at a time to the measuring device."
+    },
+    {
+      "t": 2335.4,
+      "text": "The physical mechanism that carries out that shifting is called clocking, usually in three phases."
+    },
+    {
+      "t": 2340.68,
+      "text": "And the efficiency of each transfer step, CTE, although very high,"
+    },
+    {
+      "t": 2344.55,
+      "text": "still accumulates across thousands of steps into a meaningful signal loss."
+    },
+    {
+      "t": 2348.43,
+      "text": "To make that \"accumulation\" more than just a bare assertion,"
+    },
+    {
+      "t": 2351.95,
+      "text": "let me work through a self-constructed illustrative example — let me say clearly right away:"
+    },
+    {
+      "t": 2357.23,
+      "text": "this is NOT a number from the original slide,"
+    },
+    {
+      "t": 2360.4,
+      "text": "the original slide only states qualitatively that \"CTE accumulates across thousands of steps\"; I'm building a specific number myself so we can see,"
+    },
+    {
+      "t": 2368.5,
+      "text": "concretely, just how large that accumulation can get."
     },
     {
       "t": 2371.32,
-      "text": "Suppose a CCD has a CTE of exactly 99.999 percent per step, and the charge from the farthest corner pixel has to go through, say, eight thousand total transfer steps (parallel and serial combined, for a medium-sized CCD). Each step loses 0.001 percent, that is, 0.00001 as a fraction; multiplying approximately across eight thousand steps, the total loss is roughly 0.08, or about 8 percent. In other words, even though EACH step only loses 0.001%, which sounds negligible, accumulated across eight thousand steps, the electrons that reach the output amplifier may have lost about 8% compared to when they were first generated — a number that's entirely statistically significant, enough to throw off a photometric measurement that demands high precision. This is exactly why CTE is listed as an independent concept, on equal footing with readout noise or dark current, in the upcoming list of six core concepts at slide 24."
+      "text": "Suppose a CCD has a CTE of exactly 99.999 percent per step,"
+    },
+    {
+      "t": 2376.36,
+      "text": "and the charge from the farthest corner pixel has to go through, say,"
+    },
+    {
+      "t": 2381.82,
+      "text": "eight thousand total transfer steps (parallel and serial combined, for a medium-sized CCD)."
+    },
+    {
+      "t": 2387.27,
+      "text": "Each step loses 0.001 percent, that is, 0.00001 as a fraction; multiplying approximately across eight thousand steps,"
+    },
+    {
+      "t": 2394.41,
+      "text": "the total loss is roughly 0.08, or about 8 percent."
+    },
+    {
+      "t": 2398.61,
+      "text": "In other words, even though EACH step only loses 0.001%, which sounds negligible, accumulated across eight thousand steps,"
+    },
+    {
+      "t": 2406.17,
+      "text": "the electrons that reach the output amplifier may have lost about 8% compared to when they were first generated — a number that's entirely statistically significant,"
+    },
+    {
+      "t": 2417.09,
+      "text": "enough to throw off a photometric measurement that demands high precision."
+    },
+    {
+      "t": 2421.71,
+      "text": "This is exactly why CTE is listed as an independent concept,"
+    },
+    {
+      "t": 2426.33,
+      "text": "on equal footing with readout noise or dark current,"
+    },
+    {
+      "t": 2430.1,
+      "text": "in the upcoming list of six core concepts at slide 24."
     },
     {
       "t": 2434.72,
-      "text": "And to help picture the three-phase clocking mechanism more clearly — another example of my own, not in the slide, purely to aid visualization: imagine a three-person relay race, standing one after another; to pass an object from the first person to the third, you can't throw it directly — it has to go through the second person's hands first — each of a pixel's three gates plays the role of one runner, with high or low voltage determining whether that runner is \"holding the object\" or \"free- handed,\" and changing the voltage in the right sequence, one after another, is exactly \"clocking\" — pushing the charge along, step by tiny step, through three gates, until it exits that pixel and moves into the next one. Before we move to Section 6, a bridging question: the charge has now been shifted, pixel by pixel, all the way out to the CCD's \"exit door.\" But it's still charge — still physical electrons, not yet a number a computer can read. What's the final step?"
+      "text": "And to help picture the three-phase clocking mechanism more clearly — another example of my own,"
+    },
+    {
+      "t": 2439.88,
+      "text": "not in the slide, purely to aid visualization:"
+    },
+    {
+      "t": 2442.46,
+      "text": "imagine a three-person relay race,"
+    },
+    {
+      "t": 2444.07,
+      "text": "standing one after another; to pass an object from the first person to the third,"
+    },
+    {
+      "t": 2448.91,
+      "text": "you can't throw it directly — it has to go through the second person's hands first — each of a pixel's three gates plays the role of one runner,"
+    },
+    {
+      "t": 2458.26,
+      "text": "with high or low voltage determining whether that runner is \"holding the object\" or \"free- handed,\" and changing the voltage in the right sequence,"
+    },
+    {
+      "t": 2465.99,
+      "text": "one after another, is exactly \"clocking\" — pushing the charge along, step by tiny step, through three gates,"
+    },
+    {
+      "t": 2471.8,
+      "text": "until it exits that pixel and moves into the next one."
+    },
+    {
+      "t": 2475.34,
+      "text": "Before we move to Section 6, a bridging question:"
+    },
+    {
+      "t": 2478.24,
+      "text": "the charge has now been shifted, pixel by pixel,"
+    },
+    {
+      "t": 2481.15,
+      "text": "all the way out to the CCD's \"exit door.\" But it's still charge — still physical electrons,"
+    },
+    {
+      "t": 2486.63,
+      "text": "not yet a number a computer can read."
+    },
+    {
+      "t": 2489.2,
+      "text": "What's the final step?"
     },
     {
       "t": 2490.49,
-      "text": "That's exactly the content of Section 6 right after this. Section 6 — From charge to a number: amplifier, ADC, gain, readout noise (~14 minutes) We've just learned how the CCD holds onto charge (gates, potential wells) and how it shifts that charge out (parallel and serial register shift). The final step in the whole physical process: turning that charge, once shifted out, into a NUMBER that a computer can store and process. Picture it again: each \"cup of water\" (each pixel's charge well) has now been poured out, via the conveyor belt, to the final station. This final station works exactly like an electronic scale at a market: it doesn't \"count\" electrons one by one by hand — it measures the AMOUNT of that charge by converting it into a voltage — just like a scale turns the weight of a bag of oranges into a number on a display. And then, that voltage number gets \"rounded\" into an integer for the computer to store — and that's the ADU."
+      "text": "That's exactly the content of Section 6 right after this."
+    },
+    {
+      "t": 2493.83,
+      "text": "Section 6 — From charge to a number:"
+    },
+    {
+      "t": 2496.49,
+      "text": "amplifier, ADC, gain, readout noise (~14 minutes) We've just learned how the CCD holds onto charge (gates,"
+    },
+    {
+      "t": 2502.16,
+      "text": "potential wells) and how it shifts that charge out (parallel and serial register shift)."
+    },
+    {
+      "t": 2506.82,
+      "text": "The final step in the whole physical process:"
+    },
+    {
+      "t": 2509.49,
+      "text": "turning that charge, once shifted out, into a NUMBER that a computer can store and process."
+    },
+    {
+      "t": 2514.82,
+      "text": "Picture it again:"
+    },
+    {
+      "t": 2515.82,
+      "text": "each \"cup of water\" (each pixel's charge well) has now been poured out, via the conveyor belt,"
+    },
+    {
+      "t": 2521.48,
+      "text": "to the final station."
+    },
+    {
+      "t": 2522.82,
+      "text": "This final station works exactly like an electronic scale at a market:"
+    },
+    {
+      "t": 2526.81,
+      "text": "it doesn't \"count\" electrons one by one by hand — it measures the AMOUNT of that charge by converting it into a voltage — just like a scale turns the weight of a bag of oranges into a number on a display."
+    },
+    {
+      "t": 2540.81,
+      "text": "And then,"
+    },
+    {
+      "t": 2541.48,
+      "text": "that voltage number gets \"rounded\" into an integer for the computer to store — and that's the ADU."
     },
     {
       "t": 2547.47,
-      "text": "The process has three stages, read straight from slides 22 and 23. Stage one: the amplifier — turns the charge that was just read out into a voltage. Stage two: this amplifier does one more subtle thing — it adds a baseline value, called bias or pedestal, to that voltage, with the specific purpose of avoiding NEGATIVE numbers. Why worry about negative numbers? Because, digitally speaking, if you allow the signal to possibly go negative, the system has to reserve a whole bit just to store the sign (positive or negative), wasting part of the memory's representational capacity — adding a sufficiently large positive baseline keeps every number positive, making full use of the digital system's dynamic range. And stage three: the analog-to-digital converter — ADC for short — turns that voltage into a count, called an ADU (Analog to Digital Unit, sometimes also called a DN, Digital Number, in other sources)."
+      "text": "The process has three stages, read straight from slides 22 and 23."
+    },
+    {
+      "t": 2551.93,
+      "text": "Stage one:"
+    },
+    {
+      "t": 2552.67,
+      "text": "the amplifier — turns the charge that was just read out into a voltage."
+    },
+    {
+      "t": 2557.86,
+      "text": "Stage two:"
+    },
+    {
+      "t": 2558.61,
+      "text": "this amplifier does one more subtle thing — it adds a baseline value, called bias or pedestal,"
+    },
+    {
+      "t": 2564.91,
+      "text": "to that voltage, with the specific purpose of avoiding NEGATIVE numbers."
+    },
+    {
+      "t": 2569.0,
+      "text": "Why worry about negative numbers?"
+    },
+    {
+      "t": 2570.85,
+      "text": "Because, digitally speaking, if you allow the signal to possibly go negative,"
+    },
+    {
+      "t": 2575.3,
+      "text": "the system has to reserve a whole bit just to store the sign (positive or negative),"
+    },
+    {
+      "t": 2581.24,
+      "text": "wasting part of the memory's representational capacity — adding a sufficiently large positive baseline keeps every number positive,"
+    },
+    {
+      "t": 2587.92,
+      "text": "making full use of the digital system's dynamic range."
+    },
+    {
+      "t": 2591.26,
+      "text": "And stage three:"
+    },
+    {
+      "t": 2592.37,
+      "text": "the analog-to-digital converter — ADC for short — turns that voltage into a count,"
+    },
+    {
+      "t": 2597.57,
+      "text": "called an ADU (Analog to Digital Unit, sometimes also called a DN, Digital Number, in other sources)."
     },
     {
       "t": 2603.88,
-      "text": "And that \"exchange rate\" between the physical world (real electrons) and the digital world (ADU) is called gain, with units of electrons per ADU — abbreviated e-/ADU. Gain tells us: how many real electrons does each single ADU unit read out correspond to. Now, let's work through a hands-on exercise, so gain stops being an abstract concept and becomes a number you can calculate yourself — this is Exercise 2 from the original exercise bank. The problem: a CCD's readout noise is published in both units at once: 3.6 electrons, and equivalently 1.4 ADU. Question: what is this CCD's gain? Solution: apply directly the formula gain equals electrons divided by ADU that we just defined: gain equals 3.6 (electrons) divided by 1.4 (ADU). Punch it into your calculator: 3.6 divided by 1.4 equals 2.571... rounded, 2.57 electrons per ADU."
+      "text": "And that \"exchange rate\" between the physical world (real electrons) and the digital world (ADU) is called gain,"
+    },
+    {
+      "t": 2611.56,
+      "text": "with units of electrons per ADU — abbreviated e-/ADU."
+    },
+    {
+      "t": 2615.4,
+      "text": "Gain tells us:"
+    },
+    {
+      "t": 2616.68,
+      "text": "how many real electrons does each single ADU unit read out correspond to."
+    },
+    {
+      "t": 2622.23,
+      "text": "Now, let's work through a hands-on exercise,"
+    },
+    {
+      "t": 2625.22,
+      "text": "so gain stops being an abstract concept and becomes a number you can calculate yourself — this is Exercise 2 from the original exercise bank."
+    },
+    {
+      "t": 2635.9,
+      "text": "The problem:"
+    },
+    {
+      "t": 2636.75,
+      "text": "a CCD's readout noise is published in both units at once:"
+    },
+    {
+      "t": 2641.45,
+      "text": "3.6 electrons, and equivalently 1.4 ADU."
+    },
+    {
+      "t": 2644.01,
+      "text": "Question:"
+    },
+    {
+      "t": 2644.44,
+      "text": "what is this CCD's gain?"
+    },
+    {
+      "t": 2646.57,
+      "text": "Solution:"
+    },
+    {
+      "t": 2647.0,
+      "text": "apply directly the formula gain equals electrons divided by ADU that we just defined:"
+    },
+    {
+      "t": 2652.97,
+      "text": "gain equals 3.6 (electrons) divided by 1.4 (ADU)."
+    },
+    {
+      "t": 2656.39,
+      "text": "Punch it into your calculator:"
+    },
+    {
+      "t": 2658.52,
+      "text": "3.6 divided by 1.4 equals 2.571..."
+    },
+    {
+      "t": 2661.09,
+      "text": "rounded, 2.57 electrons per ADU."
     },
     {
       "t": 2663.22,
-      "text": "This number — 2.57 e-/ADU — is exactly the conversion factor we'll need again, any time we have to convert a readout-noise figure from raw ADU into real physical electrons, or vice versa — and you'll see this exact same Schmidt CCD figure, readout noise 3.6 electrons / 1.4 ADU, show up again in the upcoming Section 7, when we talk about the zero/bias calibration step. Next, let's go back and complete the definition of readout noise: these are FAKE electrons, not real in terms of actual light, generated by the CCD's own electronic circuitry during the readout process — because the analog-to-digital conversion is never perfectly, identically repeatable at every single readout. And there's a memorable empirical rule: the FASTER you read out a signal, the HIGHER the readout noise usually is — a real practical trade-off observational astronomers always have to weigh: read out fast to save observing time, or read out slowly for cleaner data quality?"
+      "text": "This number — 2.57 e-/ADU — is exactly the conversion factor we'll need again,"
+    },
+    {
+      "t": 2668.38,
+      "text": "any time we have to convert a readout-noise figure from raw ADU into real physical electrons,"
+    },
+    {
+      "t": 2674.28,
+      "text": "or vice versa — and you'll see this exact same Schmidt CCD figure,"
+    },
+    {
+      "t": 2679.07,
+      "text": "readout noise 3.6 electrons / 1.4 ADU, show up again in the upcoming Section 7,"
+    },
+    {
+      "t": 2684.6,
+      "text": "when we talk about the zero/bias calibration step."
+    },
+    {
+      "t": 2687.55,
+      "text": "Next, let's go back and complete the definition of readout noise:"
+    },
+    {
+      "t": 2691.61,
+      "text": "these are FAKE electrons, not real in terms of actual light,"
+    },
+    {
+      "t": 2695.66,
+      "text": "generated by the CCD's own electronic circuitry during the readout process — because the analog-to-digital conversion is never perfectly,"
+    },
+    {
+      "t": 2702.67,
+      "text": "identically repeatable at every single readout."
+    },
+    {
+      "t": 2704.88,
+      "text": "And there's a memorable empirical rule:"
+    },
+    {
+      "t": 2707.09,
+      "text": "the FASTER you read out a signal,"
+    },
+    {
+      "t": 2709.67,
+      "text": "the HIGHER the readout noise usually is — a real practical trade-off observational astronomers always have to weigh:"
+    },
+    {
+      "t": 2716.31,
+      "text": "read out fast to save observing time, or read out slowly for cleaner data quality?"
     },
     {
       "t": 2721.84,
-      "text": "To wrap up the physical picture of the CCD, slide 24 summarizes with a list of six core concepts: Quantum efficiency, Charge diffusion, Charge transfer efficiency — CTE, Readout noise, Dark current, and Gain. Five of these six concepts, we've already defined fully in earlier slides — quantum efficiency at slide 5, CTE at slide 20, readout noise and gain at slide 23. But there is exactly ONE concept on this list we have NOT mentioned yet — a small trap that's easy to miss if you skim: \"charge diffusion.\" This is the first time this concept appears, and it means: an electron, right after being released by the photoelectric effect, can spread out a little bit sideways before it gets fully \"captured\" in a gate's potential well — an effect that slightly reduces the maximum spatial sharpness an image can have, quite different from CTE (which is a loss occurring during the MOVEMENT of charge after it's already been captured). Summary of Section 6:"
+      "text": "To wrap up the physical picture of the CCD,"
+    },
+    {
+      "t": 2725.01,
+      "text": "slide 24 summarizes with a list of six core concepts:"
+    },
+    {
+      "t": 2728.53,
+      "text": "Quantum efficiency, Charge diffusion, Charge transfer efficiency — CTE, Readout noise, Dark current, and Gain."
+    },
+    {
+      "t": 2733.8,
+      "text": "Five of these six concepts, we've already defined fully in earlier slides — quantum efficiency at slide 5,"
+    },
+    {
+      "t": 2740.14,
+      "text": "CTE at slide 20, readout noise and gain at slide 23."
+    },
+    {
+      "t": 2744.01,
+      "text": "But there is exactly ONE concept on this list we have NOT mentioned yet — a small trap that's easy to miss if you skim:"
+    },
+    {
+      "t": 2752.81,
+      "text": "\"charge diffusion.\" This is the first time this concept appears, and it means:"
+    },
+    {
+      "t": 2757.39,
+      "text": "an electron, right after being released by the photoelectric effect,"
+    },
+    {
+      "t": 2760.91,
+      "text": "can spread out a little bit sideways before it gets fully \"captured\" in a gate's potential well — an effect that slightly reduces the maximum spatial sharpness an image can have,"
+    },
+    {
+      "t": 2771.82,
+      "text": "quite different from CTE (which is a loss occurring during the MOVEMENT of charge after it's already been captured)."
+    },
+    {
+      "t": 2778.5,
+      "text": "Summary of Section 6:"
     },
     {
       "t": 2779.91,
-      "text": "three stages turn charge into a number — amplification, adding a pedestal to avoid negative numbers, ADC conversion into ADU. Gain equals electrons divided by ADU — worked example: 3.6 divided by 1.4 equals 2.57 e-/ADU. Readout noise is fake noise generated by the electronic circuitry itself; reading out fast usually means higher noise. And six core concepts sum up the entire CCD physics picture, among which charge diffusion is the one concept appearing here for the first time, not defined earlier. Let me pause a bit longer on the units of gain, because this is a spot that's very easy to get backward when doing exercises. Gain has units of electrons per ADU — e-/ADU — NOT ADU per electron. Why that direction? Because physically, gain answers the question \"how many real electrons does ONE ADU unit correspond to.\" To go from an ADU number (what the computer stores) to electrons (the real physical quantity), you MULTIPLY by gain:"
+      "text": "three stages turn charge into a number — amplification, adding a pedestal to avoid negative numbers,"
+    },
+    {
+      "t": 2785.9,
+      "text": "ADC conversion into ADU."
+    },
+    {
+      "t": 2787.39,
+      "text": "Gain equals electrons divided by ADU — worked example:"
+    },
+    {
+      "t": 2790.76,
+      "text": "3.6 divided by 1.4 equals 2.57 e-/ADU."
+    },
+    {
+      "t": 2793.38,
+      "text": "Readout noise is fake noise generated by the electronic circuitry itself; reading out fast usually means higher noise."
+    },
+    {
+      "t": 2800.11,
+      "text": "And six core concepts sum up the entire CCD physics picture,"
+    },
+    {
+      "t": 2804.23,
+      "text": "among which charge diffusion is the one concept appearing here for the first time, not defined earlier."
+    },
+    {
+      "t": 2810.58,
+      "text": "Let me pause a bit longer on the units of gain,"
+    },
+    {
+      "t": 2814.7,
+      "text": "because this is a spot that's very easy to get backward when doing exercises."
+    },
+    {
+      "t": 2819.94,
+      "text": "Gain has units of electrons per ADU — e-/ADU — NOT ADU per electron."
+    },
+    {
+      "t": 2825.17,
+      "text": "Why that direction?"
+    },
+    {
+      "t": 2826.3,
+      "text": "Because physically,"
+    },
+    {
+      "t": 2827.04,
+      "text": "gain answers the question \"how many real electrons does ONE ADU unit correspond to.\" To go from an ADU number (what the computer stores) to electrons (the real physical quantity),"
+    },
+    {
+      "t": 2838.27,
+      "text": "you MULTIPLY by gain:"
     },
     {
       "t": 2839.76,
-      "text": "number of electrons equals number of ADU times gain (e-/ADU) — the ADU units cancel out, leaving electrons. This is the second common mistake in this Section 6: many newcomers get confused and think you should DIVIDE by gain instead of MULTIPLYING — the surest way to remember: always write the units out on paper, multiply electrons/ADU by ADU, the ADU in the numerator and denominator cancel, leaving only electrons — if you do it backward, the final unit comes out as electrons-squared per ADU, a meaningless unit, which is a sure sign you got the direction wrong. And to help picture charge diffusion more clearly — a small illustration of my own, not in the slide: like a drop of ink falling onto a sheet of blotting paper, right at the point of impact, but before it fully \"soaks in hard\" right there, it has already spread out a little in every direction around it."
+      "text": "number of electrons equals number of ADU times gain (e-/ADU) — the ADU units cancel out, leaving electrons."
+    },
+    {
+      "t": 2845.58,
+      "text": "This is the second common mistake in this Section 6:"
+    },
+    {
+      "t": 2848.8,
+      "text": "many newcomers get confused and think you should DIVIDE by gain instead of MULTIPLYING — the surest way to remember:"
+    },
+    {
+      "t": 2855.26,
+      "text": "always write the units out on paper, multiply electrons/ADU by ADU,"
+    },
+    {
+      "t": 2858.82,
+      "text": "the ADU in the numerator and denominator cancel, leaving only electrons — if you do it backward,"
+    },
+    {
+      "t": 2864.31,
+      "text": "the final unit comes out as electrons-squared per ADU, a meaningless unit,"
+    },
+    {
+      "t": 2868.18,
+      "text": "which is a sure sign you got the direction wrong."
+    },
+    {
+      "t": 2871.41,
+      "text": "And to help picture charge diffusion more clearly — a small illustration of my own,"
+    },
+    {
+      "t": 2876.26,
+      "text": "not in the slide:"
+    },
+    {
+      "t": 2877.55,
+      "text": "like a drop of ink falling onto a sheet of blotting paper, right at the point of impact,"
+    },
+    {
+      "t": 2883.36,
+      "text": "but before it fully \"soaks in hard\" right there,"
+    },
+    {
+      "t": 2886.27,
+      "text": "it has already spread out a little in every direction around it."
     },
     {
       "t": 2890.14,
-      "text": "An electron, right after being released by the photoelectric effect, likewise \"spreads\" a little sideways before getting captured tightly in the nearest gate's potential well — and that amount of spread is exactly charge diffusion, one of the factors that limits the maximum spatial sharpness a CCD can achieve, no matter how perfect the optics in front of it might be. Before moving to Section 7: those six concepts, despite having different physical origins, all serve exactly one purpose — knowing precisely how much of a measured ADU number is real light, and how much is \"noise,\" is \"distortion,\" caused by the instrument itself. That's exactly the topic of the upcoming Section 7: turning that understanding into a concrete calibration formula. Section 7 — Three calibration steps:"
+      "text": "An electron, right after being released by the photoelectric effect,"
+    },
+    {
+      "t": 2893.8,
+      "text": "likewise \"spreads\" a little sideways before getting captured tightly in the nearest gate's potential well — and that amount of spread is exactly charge diffusion,"
+    },
+    {
+      "t": 2902.94,
+      "text": "one of the factors that limits the maximum spatial sharpness a CCD can achieve,"
+    },
+    {
+      "t": 2908.06,
+      "text": "no matter how perfect the optics in front of it might be."
+    },
+    {
+      "t": 2912.45,
+      "text": "Before moving to Section 7:"
+    },
+    {
+      "t": 2914.28,
+      "text": "those six concepts, despite having different physical origins,"
+    },
+    {
+      "t": 2917.21,
+      "text": "all serve exactly one purpose — knowing precisely how much of a measured ADU number is real light,"
+    },
+    {
+      "t": 2923.79,
+      "text": "and how much is \"noise,\" is \"distortion,\" caused by the instrument itself."
+    },
+    {
+      "t": 2928.18,
+      "text": "That's exactly the topic of the upcoming Section 7:"
+    },
+    {
+      "t": 2931.47,
+      "text": "turning that understanding into a concrete calibration formula."
+    },
+    {
+      "t": 2934.4,
+      "text": "Section 7 — Three calibration steps:"
     },
     {
       "t": 2936.59,
-      "text": "Zero/Bias, Dark, Flat (~16 minutes) This is the longest section, and also the \"crowning\" section of the whole CCD-physics part — because it answers the question that, if you remember, I planted all the way back at the end of Section 1: \"The CCD is this good, so why do we still have to reduce the data so thoroughly before trusting a measured number?\" The answer fits in one sentence, slide 25: the value read out from a CCD, in ADU, is purely INSTRUMENTAL — it is NOT the true brightness of the celestial object. We need the \"real flux\" — the true brightness. And to go from an \"instrumental number\" to a \"true brightness,\" we have to REDUCE — convert, calibrate — by removing the detector's own characteristics: bias, dark noise, and uneven quantum efficiency. The ultimate goal: obtain the TRUE magnitude, flux, or intensity of the light source. The procedure has three steps, and I'll go through each one, in order. Step one: subtract Zero, also called Bias. How it's done:"
+      "text": "Zero/Bias, Dark, Flat (~16 minutes) This is the longest section,"
+    },
+    {
+      "t": 2940.14,
+      "text": "and also the \"crowning\" section of the whole CCD-physics part — because it answers the question that,"
+    },
+    {
+      "t": 2946.17,
+      "text": "if you remember, I planted all the way back at the end of Section 1:"
+    },
+    {
+      "t": 2951.49,
+      "text": "\"The CCD is this good,"
+    },
+    {
+      "t": 2953.27,
+      "text": "so why do we still have to reduce the data so thoroughly before trusting a measured number?\" The answer fits in one sentence,"
+    },
+    {
+      "t": 2961.43,
+      "text": "slide 25:"
+    },
+    {
+      "t": 2962.14,
+      "text": "the value read out from a CCD, in ADU,"
+    },
+    {
+      "t": 2965.33,
+      "text": "is purely INSTRUMENTAL — it is NOT the true brightness of the celestial object."
+    },
+    {
+      "t": 2970.3,
+      "text": "We need the \"real flux\" — the true brightness."
+    },
+    {
+      "t": 2973.5,
+      "text": "And to go from an \"instrumental number\" to a \"true brightness,\" we have to REDUCE — convert,"
+    },
+    {
+      "t": 2979.53,
+      "text": "calibrate — by removing the detector's own characteristics:"
+    },
+    {
+      "t": 2982.37,
+      "text": "bias, dark noise, and uneven quantum efficiency."
+    },
+    {
+      "t": 2984.85,
+      "text": "The ultimate goal:"
+    },
+    {
+      "t": 2985.92,
+      "text": "obtain the TRUE magnitude, flux, or intensity of the light source."
+    },
+    {
+      "t": 2989.82,
+      "text": "The procedure has three steps, and I'll go through each one, in order."
+    },
+    {
+      "t": 2994.43,
+      "text": "Step one:"
+    },
+    {
+      "t": 2995.14,
+      "text": "subtract Zero, also called Bias."
+    },
+    {
+      "t": 2996.92,
+      "text": "How it's done:"
     },
     {
       "t": 2997.98,
-      "text": "read out the CCD, but with NO exposure at all — the shutter completely closed, not a single photon let in. The image read out under this condition — called a \"zero frame\" or \"bias frame\" — shows us exactly the readout noise, plus any systematic spatial pattern already present in the instrument itself, unrelated to light. The specific figure the lecture gives: the Schmidt CCD's readout noise is 3.6 electrons, equivalent to about 1.4 ADU — the exact same number we just used to calculate gain in Section 6, remember? 2.57 e-/ADU. And here's an important trick: if you ADD UP many zero frames together — co-add — the readout noise drops, ideally following a square-root-of-N rule, where N is the number of images combined — and this makes the underlying systematic pattern stand out more clearly beneath the layer of random noise, so it can later be subtracted from every image taken. A real example the slide gives:"
+      "text": "read out the CCD, but with NO exposure at all — the shutter completely closed,"
+    },
+    {
+      "t": 3003.26,
+      "text": "not a single photon let in."
+    },
+    {
+      "t": 3005.38,
+      "text": "The image read out under this condition — called a \"zero frame\" or \"bias frame\" — shows us exactly the readout noise,"
+    },
+    {
+      "t": 3013.13,
+      "text": "plus any systematic spatial pattern already present in the instrument itself, unrelated to light."
+    },
+    {
+      "t": 3018.06,
+      "text": "The specific figure the lecture gives:"
+    },
+    {
+      "t": 3020.17,
+      "text": "the Schmidt CCD's readout noise is 3.6 electrons,"
+    },
+    {
+      "t": 3022.99,
+      "text": "equivalent to about 1.4 ADU — the exact same number we just used to calculate gain in Section 6,"
+    },
+    {
+      "t": 3029.68,
+      "text": "remember?"
+    },
+    {
+      "t": 3030.04,
+      "text": "2.57 e-/ADU."
+    },
+    {
+      "t": 3030.74,
+      "text": "And here's an important trick:"
+    },
+    {
+      "t": 3032.5,
+      "text": "if you ADD UP many zero frames together — co-add — the readout noise drops,"
+    },
+    {
+      "t": 3037.79,
+      "text": "ideally following a square-root-of-N rule,"
+    },
+    {
+      "t": 3039.55,
+      "text": "where N is the number of images combined — and this makes the underlying systematic pattern stand out more clearly beneath the layer of random noise,"
+    },
+    {
+      "t": 3048.71,
+      "text": "so it can later be subtracted from every image taken."
+    },
+    {
+      "t": 3052.23,
+      "text": "A real example the slide gives:"
     },
     {
       "t": 3054.34,
-      "text": "twenty-five zero frames from a 4K by 4K Schmidt CCD were combined, and the resulting fluctuation dropped to only about plus or minus 1 ADU. Let me do the math by hand right now, following that square-root-of-N formula: with twenty-five images, the square root of 25 is 5. So the readout noise after combining drops to 3.6 divided by 5, equals 0.72 electrons — from 3.6 electrons originally, down to 0.72, a five-fold improvement. But — and here's the interesting part — there's another exercise in the exercise bank, Exercise 3, using a DIFFERENT number: not 25 images, but 36 images. The problem: if a single zero frame has a readout noise of 3.6 electrons, what's the remaining noise after combining 36 such frames? Solution: the square root of 36 is 6 — a nice clean integer, even easier than the square root of 25. So the noise after combining equals 3.6 divided by 6, equals 0.6 electrons. Notice:"
+      "text": "twenty-five zero frames from a 4K by 4K Schmidt CCD were combined,"
+    },
+    {
+      "t": 3059.18,
+      "text": "and the resulting fluctuation dropped to only about plus or minus 1 ADU."
+    },
+    {
+      "t": 3064.42,
+      "text": "Let me do the math by hand right now, following that square-root-of-N formula:"
+    },
+    {
+      "t": 3069.66,
+      "text": "with twenty-five images, the square root of 25 is 5."
+    },
+    {
+      "t": 3073.69,
+      "text": "So the readout noise after combining drops to 3.6 divided by 5,"
+    },
+    {
+      "t": 3078.53,
+      "text": "equals 0.72 electrons — from 3.6 electrons originally, down to 0.72, a five-fold improvement."
+    },
+    {
+      "t": 3084.17,
+      "text": "But — and here's the interesting part — there's another exercise in the exercise bank, Exercise 3,"
+    },
+    {
+      "t": 3091.03,
+      "text": "using a DIFFERENT number:"
+    },
+    {
+      "t": 3092.64,
+      "text": "not 25 images, but 36 images."
+    },
+    {
+      "t": 3095.06,
+      "text": "The problem:"
+    },
+    {
+      "t": 3095.87,
+      "text": "if a single zero frame has a readout noise of 3.6 electrons,"
+    },
+    {
+      "t": 3100.7,
+      "text": "what's the remaining noise after combining 36 such frames?"
+    },
+    {
+      "t": 3104.33,
+      "text": "Solution:"
+    },
+    {
+      "t": 3104.73,
+      "text": "the square root of 36 is 6 — a nice clean integer,"
+    },
+    {
+      "t": 3109.57,
+      "text": "even easier than the square root of 25."
+    },
+    {
+      "t": 3112.8,
+      "text": "So the noise after combining equals 3.6 divided by 6, equals 0.6 electrons."
+    },
+    {
+      "t": 3118.04,
+      "text": "Notice:"
     },
     {
       "t": 3118.44,
-      "text": "36 images isn't a random choice — it was chosen DELIBERATELY because its square root comes out to the clean integer 6, different from the original slide's own 25-image example (whose square root is also an integer, 5, giving 0.72 electrons). Two examples, two different N values, two different results — 0.72 electrons with 25 images, and 0.6 electrons with 36 images — but the SAME underlying formula: noise after combining equals the noise of one image divided by the square root of N. Don't mix up these two numbers when doing exercises. Let me chain together the results of Section 6 and Section 7 with a small combined exercise, one I'm adding myself for practice — not an original question from the exercise bank, but using two real numbers we already have: readout noise after combining 36 images is 0.6 electrons (just calculated); the Schmidt CCD's gain is 2.57 e-/ADU (calculated in Section 6). Question: what does that 0.6 electrons correspond to in ADU? Solution:"
+      "text": "36 images isn't a random choice — it was chosen DELIBERATELY because its square root comes out to the clean integer 6,"
+    },
+    {
+      "t": 3127.24,
+      "text": "different from the original slide's own 25-image example (whose square root is also an integer, 5,"
+    },
+    {
+      "t": 3133.63,
+      "text": "giving 0.72 electrons)."
+    },
+    {
+      "t": 3134.83,
+      "text": "Two examples, two different N values, two different results — 0.72 electrons with 25 images,"
+    },
+    {
+      "t": 3140.83,
+      "text": "and 0.6 electrons with 36 images — but the SAME underlying formula:"
+    },
+    {
+      "t": 3145.63,
+      "text": "noise after combining equals the noise of one image divided by the square root of N."
+    },
+    {
+      "t": 3152.02,
+      "text": "Don't mix up these two numbers when doing exercises."
+    },
+    {
+      "t": 3155.62,
+      "text": "Let me chain together the results of Section 6 and Section 7 with a small combined exercise,"
+    },
+    {
+      "t": 3162.42,
+      "text": "one I'm adding myself for practice — not an original question from the exercise bank,"
+    },
+    {
+      "t": 3168.41,
+      "text": "but using two real numbers we already have:"
+    },
+    {
+      "t": 3171.61,
+      "text": "readout noise after combining 36 images is 0.6 electrons (just calculated); the Schmidt CCD's gain is 2.57 e-/ADU (calculated in Section 6)."
+    },
+    {
+      "t": 3180.41,
+      "text": "Question:"
+    },
+    {
+      "t": 3180.81,
+      "text": "what does that 0.6 electrons correspond to in ADU?"
+    },
+    {
+      "t": 3184.41,
+      "text": "Solution:"
     },
     {
       "t": 3184.8,
-      "text": "following the direction of units I just flagged at the end of Section 6 — to go from electrons to ADU, you have to DIVIDE by gain, the opposite direction from before. So: 0.6 divided by 2.57, approximately equals 0.233 ADU. In other words, after combining thirty-six zero frames, the remaining noise is less than a quarter of a single ADU unit — small enough to have almost no meaningful effect on the final measurement. This is exactly the practical reason observatories always encourage taking lots of zero/bias frames and combining them into one single \"master zero,\" rather than relying on just a single zero frame. A quick note on naming, to avoid confusion when reading different sources: \"zero\" and \"bias\" are TWO NAMES FOR THE EXACT SAME THING — an image read out with no exposure."
+      "text": "following the direction of units I just flagged at the end of Section 6 — to go from electrons to ADU,"
+    },
+    {
+      "t": 3192.24,
+      "text": "you have to DIVIDE by gain, the opposite direction from before."
+    },
+    {
+      "t": 3196.14,
+      "text": "So:"
+    },
+    {
+      "t": 3196.49,
+      "text": "0.6 divided by 2.57, approximately equals 0.233 ADU."
+    },
+    {
+      "t": 3199.33,
+      "text": "In other words, after combining thirty-six zero frames,"
+    },
+    {
+      "t": 3202.16,
+      "text": "the remaining noise is less than a quarter of a single ADU unit — small enough to have almost no meaningful effect on the final measurement."
+    },
+    {
+      "t": 3211.37,
+      "text": "This is exactly the practical reason observatories always encourage taking lots of zero/bias frames and combining them into one single \"master zero,\" rather than relying on just a single zero frame."
+    },
+    {
+      "t": 3222.35,
+      "text": "A quick note on naming, to avoid confusion when reading different sources:"
+    },
+    {
+      "t": 3226.6,
+      "text": "\"zero\" and \"bias\" are TWO NAMES FOR THE EXACT SAME THING — an image read out with no exposure."
     },
     {
       "t": 3233.33,
-      "text": "The astronomical community uses both names interchangeably depending on each research group's or observatory's habits — there's no physical difference at all between a \"zero frame\" and a \"bias frame.\" If you read some other source and see \"bias frame\" instead of \"zero frame,\" don't panic — it's still exactly step one, the same formula, the same procedure I just described. Step two: subtract Dark. During a long exposure, another phenomenon happens, completely unrelated to light from any celestial object: thermal electrons can spontaneously jump from the valence band to the conduction band, purely due to heat energy within the CCD material itself, creating a fake signal called dark current. The fix: take a \"dark frame\" — an exposure of exactly the same length as the science image, but with the CCD completely shielded from light — then subtract that dark frame from every science image taken."
+      "text": "The astronomical community uses both names interchangeably depending on each research group's or observatory's habits — there's no physical difference at all between a \"zero frame\" and a \"bias frame.\" If you read some other source and see \"bias frame\" instead of \"zero frame,\" don't panic — it's still exactly step one,"
+    },
+    {
+      "t": 3252.06,
+      "text": "the same formula, the same procedure I just described."
+    },
+    {
+      "t": 3255.3,
+      "text": "Step two:"
+    },
+    {
+      "t": 3256.02,
+      "text": "subtract Dark."
+    },
+    {
+      "t": 3256.74,
+      "text": "During a long exposure, another phenomenon happens, completely unrelated to light from any celestial object:"
+    },
+    {
+      "t": 3262.14,
+      "text": "thermal electrons can spontaneously jump from the valence band to the conduction band,"
+    },
+    {
+      "t": 3266.82,
+      "text": "purely due to heat energy within the CCD material itself, creating a fake signal called dark current."
+    },
+    {
+      "t": 3272.95,
+      "text": "The fix:"
+    },
+    {
+      "t": 3273.67,
+      "text": "take a \"dark frame\" — an exposure of exactly the same length as the science image,"
+    },
+    {
+      "t": 3279.43,
+      "text": "but with the CCD completely shielded from light — then subtract that dark frame from every science image taken."
     },
     {
       "t": 3286.27,
-      "text": "Fortunately, modern optical CCDs have very low dark current, but this problem is far more severe for infrared CCDs. And here's a really elegant physical point I want you to notice: the physical mechanism behind dark current — an electron jumping from the valence band to the conduction band — is EXACTLY the same mechanism as the photoelectric effect we studied carefully in Section 4! The ONLY difference is the energy source: in Section 4, the energy source was a light PHOTON; here, the energy source is HEAT. The same underlying physical effect, just a different energy supply. And precisely because it's the same mechanism, there are two corresponding fixes, through two different \"doors\": deep-cooling the CCD (already mentioned in Section 2, limitation five) is the HARDWARE fix — reducing the available thermal energy so electrons have less chance of spontaneously jumping; while subtracting a dark frame is the SOFTWARE fix — measuring that fake signal precisely and subtracting it out."
+      "text": "Fortunately, modern optical CCDs have very low dark current,"
+    },
+    {
+      "t": 3289.56,
+      "text": "but this problem is far more severe for infrared CCDs."
+    },
+    {
+      "t": 3293.22,
+      "text": "And here's a really elegant physical point I want you to notice:"
+    },
+    {
+      "t": 3297.6,
+      "text": "the physical mechanism behind dark current — an electron jumping from the valence band to the conduction band — is EXACTLY the same mechanism as the photoelectric effect we studied carefully in Section 4!"
+    },
+    {
+      "t": 3310.03,
+      "text": "The ONLY difference is the energy source:"
+    },
+    {
+      "t": 3312.59,
+      "text": "in Section 4, the energy source was a light PHOTON; here, the energy source is HEAT."
+    },
+    {
+      "t": 3318.44,
+      "text": "The same underlying physical effect, just a different energy supply."
+    },
+    {
+      "t": 3322.1,
+      "text": "And precisely because it's the same mechanism, there are two corresponding fixes, through two different \"doors\":"
+    },
+    {
+      "t": 3327.94,
+      "text": "deep-cooling the CCD (already mentioned in Section 2,"
+    },
+    {
+      "t": 3330.87,
+      "text": "limitation five) is the HARDWARE fix — reducing the available thermal energy so electrons have less chance of spontaneously jumping; while subtracting a dark frame is the SOFTWARE fix — measuring that fake signal precisely and subtracting it out."
     },
     {
       "t": 3345.12,
-      "text": "Two fixes, one physical root cause, one phenomenon. Put another way, for memorability: dark current is like a continuous \"thermal leak\" into every pixel's charge well, even with absolutely no light present at all — and like any leak, it can be plugged by cooling (reducing the leak at its source), or measured precisely and subtracted out (fixing the consequence). Step three: Flat fielding. This step handles a completely different issue from the previous two: uneven pixel-to-pixel sensitivity — exactly \"limitation four\" mentioned back in Section 2. How it's measured: take a \"flat frame\" — a light source considered perfectly uniform across the entire field of view — and see how unevenly the CCD records it. There are three ways to produce a flat frame:"
+      "text": "Two fixes, one physical root cause, one phenomenon."
+    },
+    {
+      "t": 3348.04,
+      "text": "Put another way, for memorability:"
+    },
+    {
+      "t": 3349.86,
+      "text": "dark current is like a continuous \"thermal leak\" into every pixel's charge well,"
+    },
+    {
+      "t": 3354.6,
+      "text": "even with absolutely no light present at all — and like any leak,"
+    },
+    {
+      "t": 3359.35,
+      "text": "it can be plugged by cooling (reducing the leak at its source),"
+    },
+    {
+      "t": 3363.72,
+      "text": "or measured precisely and subtracted out (fixing the consequence)."
+    },
+    {
+      "t": 3367.0,
+      "text": "Step three:"
+    },
+    {
+      "t": 3367.73,
+      "text": "Flat fielding."
+    },
+    {
+      "t": 3368.46,
+      "text": "This step handles a completely different issue from the previous two:"
+    },
+    {
+      "t": 3372.47,
+      "text": "uneven pixel-to-pixel sensitivity — exactly \"limitation four\" mentioned back in Section 2."
+    },
+    {
+      "t": 3376.85,
+      "text": "How it's measured:"
+    },
+    {
+      "t": 3377.94,
+      "text": "take a \"flat frame\" — a light source considered perfectly uniform across the entire field of view — and see how unevenly the CCD records it."
+    },
+    {
+      "t": 3387.42,
+      "text": "There are three ways to produce a flat frame:"
     },
     {
       "t": 3390.7,
-      "text": "a dome flat (pointing the telescope at an evenly illuminated white screen inside the observatory dome), a twilight flat (photographing the sky at dusk or dawn, when the sky brightness is still relatively uniform and there aren't too many stars), or a dark-sky flat (combining a large number of sparse night-sky images, averaging out the scattered stars so only the systematic sensitivity pattern remains). Once you have the flat frame, normalize it to a mean value of ONE, then DIVIDE the science image by that normalized flat. And one critically important note: because this uneven sensitivity depends on WAVELENGTH, you need a SEPARATE flat frame for EACH filter used during observation — you can't use the same flat frame for every filter. This is exactly the spot where you need a trap firmly fixed in memory, and the original lecture emphasizes it very clearly:"
+      "text": "a dome flat (pointing the telescope at an evenly illuminated white screen inside the observatory dome),"
+    },
+    {
+      "t": 3396.25,
+      "text": "a twilight flat (photographing the sky at dusk or dawn,"
+    },
+    {
+      "t": 3399.72,
+      "text": "when the sky brightness is still relatively uniform and there aren't too many stars),"
+    },
+    {
+      "t": 3404.57,
+      "text": "or a dark-sky flat (combining a large number of sparse night-sky images,"
+    },
+    {
+      "t": 3408.73,
+      "text": "averaging out the scattered stars so only the systematic sensitivity pattern remains)."
+    },
+    {
+      "t": 3412.89,
+      "text": "Once you have the flat frame, normalize it to a mean value of ONE,"
+    },
+    {
+      "t": 3417.74,
+      "text": "then DIVIDE the science image by that normalized flat."
+    },
+    {
+      "t": 3420.86,
+      "text": "And one critically important note:"
+    },
+    {
+      "t": 3422.59,
+      "text": "because this uneven sensitivity depends on WAVELENGTH,"
+    },
+    {
+      "t": 3425.02,
+      "text": "you need a SEPARATE flat frame for EACH filter used during observation — you can't use the same flat frame for every filter."
+    },
+    {
+      "t": 3432.99,
+      "text": "This is exactly the spot where you need a trap firmly fixed in memory,"
+    },
+    {
+      "t": 3437.84,
+      "text": "and the original lecture emphasizes it very clearly:"
     },
     {
       "t": 3440.61,
-      "text": "flat fielding is a DIVISION — a MULTIPLICATIVE correction (since dividing is also multiplying by the inverse) — whereas zero/bias and dark are both SUBTRACTIONS — ADDITIVE corrections. Don't confuse these two kinds of operations. And it's exactly this distinction between \"subtracting\" and \"dividing\" that explains precisely why the final formula — coming up right after this — places the flat field in the DENOMINATOR of the fraction, while zero and dark get SUBTRACTED in the NUMERATOR. Before we get to the final formula, slide 29 gives us a few real, concrete examples of defects that a good flat frame will catch and correct — and I'll describe each one carefully, because these are things you can absolutely picture, as if looking at an actual photograph. First, a blemish on the CCD surface and dust specks sitting on the lens or filter in front of the CCD — both look exactly like what happens when you take a photo on your phone with a tiny speck of dirt on the lens:"
+      "text": "flat fielding is a DIVISION — a MULTIPLICATIVE correction (since dividing is also multiplying by the inverse) — whereas zero/bias and dark are both SUBTRACTIONS — ADDITIVE corrections."
+    },
+    {
+      "t": 3449.71,
+      "text": "Don't confuse these two kinds of operations."
+    },
+    {
+      "t": 3451.98,
+      "text": "And it's exactly this distinction between \"subtracting\" and \"dividing\" that explains precisely why the final formula — coming up right after this — places the flat field in the DENOMINATOR of the fraction,"
+    },
+    {
+      "t": 3462.7,
+      "text": "while zero and dark get SUBTRACTED in the NUMERATOR."
+    },
+    {
+      "t": 3465.62,
+      "text": "Before we get to the final formula, slide 29 gives us a few real,"
+    },
+    {
+      "t": 3470.17,
+      "text": "concrete examples of defects that a good flat frame will catch and correct — and I'll describe each one carefully,"
+    },
+    {
+      "t": 3476.67,
+      "text": "because these are things you can absolutely picture, as if looking at an actual photograph."
+    },
+    {
+      "t": 3481.54,
+      "text": "First,"
+    },
+    {
+      "t": 3481.86,
+      "text": "a blemish on the CCD surface and dust specks sitting on the lens or filter in front of the CCD — both look exactly like what happens when you take a photo on your phone with a tiny speck of dirt on the lens:"
     },
     {
       "t": 3496.16,
-      "text": "they show up on the image as a dim dark spot, or a faint ring, always sitting in exactly the same fixed spot on every subsequent image, no matter where the camera is pointed — because the speck is on the instrument itself, not out in the sky. Second, vignetting and large-scale brightness gradients — picture a photo taken with an old film camera, or an image seen through binoculars: the middle of the image is bright and clear, but it gets progressively darker toward the four corners, like a faint shadow surrounding the edges — that's exactly vignetting. And third, a \"bad column\" — a vertical line, sharp and perfectly straight as if ruled with a straightedge, running the full height of the image, where the sensitivity is completely different from everywhere around it, usually due to a small manufacturing defect in the chip."
+      "text": "they show up on the image as a dim dark spot, or a faint ring,"
+    },
+    {
+      "t": 3500.93,
+      "text": "always sitting in exactly the same fixed spot on every subsequent image,"
+    },
+    {
+      "t": 3504.76,
+      "text": "no matter where the camera is pointed — because the speck is on the instrument itself,"
+    },
+    {
+      "t": 3509.85,
+      "text": "not out in the sky."
+    },
+    {
+      "t": 3511.44,
+      "text": "Second, vignetting and large-scale brightness gradients — picture a photo taken with an old film camera,"
+    },
+    {
+      "t": 3516.54,
+      "text": "or an image seen through binoculars:"
+    },
+    {
+      "t": 3518.45,
+      "text": "the middle of the image is bright and clear, but it gets progressively darker toward the four corners,"
+    },
+    {
+      "t": 3524.18,
+      "text": "like a faint shadow surrounding the edges — that's exactly vignetting."
+    },
+    {
+      "t": 3527.69,
+      "text": "And third, a \"bad column\" — a vertical line,"
+    },
+    {
+      "t": 3530.55,
+      "text": "sharp and perfectly straight as if ruled with a straightedge, running the full height of the image,"
+    },
+    {
+      "t": 3535.97,
+      "text": "where the sensitivity is completely different from everywhere around it,"
+    },
+    {
+      "t": 3539.15,
+      "text": "usually due to a small manufacturing defect in the chip."
     },
     {
       "t": 3542.34,
-      "text": "Without flat-field correction, a faint dust speck could be mistaken for a genuinely very faint star sitting right at that spot, or a bad column could be mistaken for a gap in the data, or worse, a real object blocking the light there. And now, the final formula, where all three steps — zero/bias, dark, flat — and even the pedestal concept from Section 6, converge into exactly ONE single line: the Reduced image equals the Raw image, minus Pedestal, minus Master Zero, [minus Dark if needed], all divided by Flat. Written compactly: Reduced = (Raw − Pedestal − MasterZero [− Dark]) / Flat. Look closely at this formula once more and check for yourself whether you remember the order of operations correctly: everything that gets SUBTRACTED sits in the numerator — pedestal (from Section 6), master zero (step one we just learned), dark (step two) — while flat (step three) sits in the DENOMINATOR, because it's a division."
+      "text": "Without flat-field correction,"
+    },
+    {
+      "t": 3543.45,
+      "text": "a faint dust speck could be mistaken for a genuinely very faint star sitting right at that spot,"
+    },
+    {
+      "t": 3550.12,
+      "text": "or a bad column could be mistaken for a gap in the data, or worse,"
+    },
+    {
+      "t": 3555.68,
+      "text": "a real object blocking the light there."
+    },
+    {
+      "t": 3558.27,
+      "text": "And now, the final formula, where all three steps — zero/bias, dark,"
+    },
+    {
+      "t": 3562.72,
+      "text": "flat — and even the pedestal concept from Section 6, converge into exactly ONE single line:"
+    },
+    {
+      "t": 3568.65,
+      "text": "the Reduced image equals the Raw image, minus Pedestal, minus Master Zero, [minus Dark if needed],"
+    },
+    {
+      "t": 3574.57,
+      "text": "all divided by Flat."
+    },
+    {
+      "t": 3576.06,
+      "text": "Written compactly:"
+    },
+    {
+      "t": 3576.8,
+      "text": "Reduced = (Raw − Pedestal − MasterZero [− Dark]) / Flat."
+    },
+    {
+      "t": 3580.87,
+      "text": "Look closely at this formula once more and check for yourself whether you remember the order of operations correctly:"
+    },
+    {
+      "t": 3587.91,
+      "text": "everything that gets SUBTRACTED sits in the numerator — pedestal (from Section 6),"
+    },
+    {
+      "t": 3592.73,
+      "text": "master zero (step one we just learned),"
+    },
+    {
+      "t": 3595.32,
+      "text": "dark (step two) — while flat (step three) sits in the DENOMINATOR, because it's a division."
     },
     {
       "t": 3601.25,
-      "text": "If you remember it backward — putting flat in the numerator, or adding instead of subtracting zero/dark — the final result will be completely wrong. And I want to give you a heads-up before closing out Section 7: this formula, Reduced equals (Raw minus Pedestal minus Zero minus Dark) divided by Flat, which we've just learned today from a PURELY PHYSICAL angle — meaning explaining WHY each term exists — will come back, intact, in the upcoming Parts 04 and 05. But that next encounter will be from a completely different angle: the PRACTICAL WORKFLOW angle. At that point, we won't just be saying \"what is dark\" anymore; we'll be asking very specific questions: why, when combining multiple bias frames, do people usually take the MEAN, while when combining multiple dark frames, they usually take the MEDIAN instead of the mean? What do real images actually look like, before and after calibration?"
+      "text": "If you remember it backward — putting flat in the numerator,"
+    },
+    {
+      "t": 3605.2,
+      "text": "or adding instead of subtracting zero/dark — the final result will be completely wrong."
+    },
+    {
+      "t": 3610.22,
+      "text": "And I want to give you a heads-up before closing out Section 7:"
+    },
+    {
+      "t": 3614.89,
+      "text": "this formula, Reduced equals (Raw minus Pedestal minus Zero minus Dark) divided by Flat,"
+    },
+    {
+      "t": 3619.91,
+      "text": "which we've just learned today from a PURELY PHYSICAL angle — meaning explaining WHY each term exists — will come back,"
+    },
+    {
+      "t": 3627.44,
+      "text": "intact, in the upcoming Parts 04 and 05."
+    },
+    {
+      "t": 3630.32,
+      "text": "But that next encounter will be from a completely different angle:"
+    },
+    {
+      "t": 3634.26,
+      "text": "the PRACTICAL WORKFLOW angle."
+    },
+    {
+      "t": 3635.7,
+      "text": "At that point, we won't just be saying \"what is dark\" anymore; we'll be asking very specific questions:"
+    },
+    {
+      "t": 3642.16,
+      "text": "why, when combining multiple bias frames, do people usually take the MEAN, while when combining multiple dark frames,"
+    },
+    {
+      "t": 3648.62,
+      "text": "they usually take the MEDIAN instead of the mean?"
+    },
+    {
+      "t": 3651.84,
+      "text": "What do real images actually look like, before and after calibration?"
     },
     {
       "t": 3655.79,
-      "text": "And how do you detect and remove cosmic rays — that second CCD limitation we mentioned in Section 2 — as part of that practical workflow? All the physical groundwork we've just built, from Section 1 all the way to here, is the paving stone for that entire practical workflow. One common mistake worth repeating, because this is the easiest spot to get wrong in the whole formula: confusing flat fielding with zero/dark subtraction, thinking all three steps are subtractions. If you accidentally SUBTRACT the flat field instead of DIVIDING by it, the result will be completely wrong — because the flat field has a mean value of ONE (it's been normalized), so subtracting a number close to one barely changes anything, whereas the real purpose of flat fielding is to divide, to amplify under-sensitive pixel regions and reduce over-sensitive ones, bringing the whole image to one uniform level of response. Summary of Section 7, very briefly:"
+      "text": "And how do you detect and remove cosmic rays — that second CCD limitation we mentioned in Section 2 — as part of that practical workflow?"
+    },
+    {
+      "t": 3664.84,
+      "text": "All the physical groundwork we've just built, from Section 1 all the way to here,"
+    },
+    {
+      "t": 3670.06,
+      "text": "is the paving stone for that entire practical workflow."
+    },
+    {
+      "t": 3673.19,
+      "text": "One common mistake worth repeating, because this is the easiest spot to get wrong in the whole formula:"
+    },
+    {
+      "t": 3679.45,
+      "text": "confusing flat fielding with zero/dark subtraction, thinking all three steps are subtractions."
+    },
+    {
+      "t": 3683.63,
+      "text": "If you accidentally SUBTRACT the flat field instead of DIVIDING by it,"
+    },
+    {
+      "t": 3687.8,
+      "text": "the result will be completely wrong — because the flat field has a mean value of ONE (it's been normalized),"
+    },
+    {
+      "t": 3694.76,
+      "text": "so subtracting a number close to one barely changes anything,"
+    },
+    {
+      "t": 3698.24,
+      "text": "whereas the real purpose of flat fielding is to divide,"
+    },
+    {
+      "t": 3701.72,
+      "text": "to amplify under-sensitive pixel regions and reduce over-sensitive ones,"
+    },
+    {
+      "t": 3704.86,
+      "text": "bringing the whole image to one uniform level of response."
+    },
+    {
+      "t": 3708.34,
+      "text": "Summary of Section 7, very briefly:"
     },
     {
       "t": 3710.42,
-      "text": "three calibration steps, in the exact order of the final formula — subtract zero/bias (original readout noise 3.6 electrons, dropping with the square root of N when combined — 25 images gives 0.72 electrons, 36 images gives 0.6 electrons), subtract dark (the same photoelectric mechanism, just a different energy source, heat instead of photons), and divide by flat (dome, twilight, or dark-sky flat — a division, not a subtraction). Final formula: Reduced equals (Raw minus Pedestal minus Zero minus Dark) divided by Flat. Section 8 — Adaptive optics needs exactly one CCD, tying back to Part 02 (~11 minutes) This section is shorter, more of a \"connecting thread\" — a reminder that the CCD knowledge we just learned doesn't stand alone, but connects directly to what we studied in Part 02."
+      "text": "three calibration steps,"
+    },
+    {
+      "t": 3711.68,
+      "text": "in the exact order of the final formula — subtract zero/bias (original readout noise 3.6 electrons,"
+    },
+    {
+      "t": 3718.37,
+      "text": "dropping with the square root of N when combined — 25 images gives 0.72 electrons,"
+    },
+    {
+      "t": 3724.65,
+      "text": "36 images gives 0.6 electrons), subtract dark (the same photoelectric mechanism, just a different energy source,"
+    },
+    {
+      "t": 3731.35,
+      "text": "heat instead of photons), and divide by flat (dome, twilight, or dark-sky flat — a division,"
+    },
+    {
+      "t": 3738.04,
+      "text": "not a subtraction)."
+    },
+    {
+      "t": 3739.3,
+      "text": "Final formula:"
+    },
+    {
+      "t": 3740.14,
+      "text": "Reduced equals (Raw minus Pedestal minus Zero minus Dark) divided by Flat."
+    },
+    {
+      "t": 3745.16,
+      "text": "Section 8 — Adaptive optics needs exactly one CCD,"
+    },
+    {
+      "t": 3748.93,
+      "text": "tying back to Part 02 (~11 minutes) This section is shorter,"
+    },
+    {
+      "t": 3753.53,
+      "text": "more of a \"connecting thread\" — a reminder that the CCD knowledge we just learned doesn't stand alone,"
+    },
+    {
+      "t": 3761.06,
+      "text": "but connects directly to what we studied in Part 02."
     },
     {
       "t": 3765.25,
-      "text": "Remember, back in Part 02, when we talked about the atmosphere as a turbulent medium, we mentioned adaptive optics — AO for short — a system that uses a deformable mirror to compensate, in real time, for the distortion of the light wavefront caused by the atmosphere? That AO system has four main components: a wavefront sensor to MEASURE the distortion; a phase corrector, usually a deformable mirror with piezoelectric actuators; a beam splitter (which could be a dichroic filter, or a small mirror that splits off the light from a reference star and sends it to the wavefront sensor); a control loop that computes the necessary correction from the sensor data; and finally, the actual science camera that records the now-cleaned-up image. And here's exactly the connecting thread:"
+      "text": "Remember, back in Part 02, when we talked about the atmosphere as a turbulent medium,"
+    },
+    {
+      "t": 3770.57,
+      "text": "we mentioned adaptive optics — AO for short — a system that uses a deformable mirror to compensate,"
+    },
+    {
+      "t": 3776.97,
+      "text": "in real time, for the distortion of the light wavefront caused by the atmosphere?"
+    },
+    {
+      "t": 3781.94,
+      "text": "That AO system has four main components:"
+    },
+    {
+      "t": 3784.43,
+      "text": "a wavefront sensor to MEASURE the distortion; a phase corrector,"
+    },
+    {
+      "t": 3787.98,
+      "text": "usually a deformable mirror with piezoelectric actuators; a beam splitter (which could be a dichroic filter,"
+    },
+    {
+      "t": 3793.66,
+      "text": "or a small mirror that splits off the light from a reference star and sends it to the wavefront sensor); a control loop that computes the necessary correction from the sensor data; and finally,"
+    },
+    {
+      "t": 3805.74,
+      "text": "the actual science camera that records the now-cleaned-up image."
+    },
+    {
+      "t": 3808.94,
+      "text": "And here's exactly the connecting thread:"
     },
     {
       "t": 3811.07,
-      "text": "that wavefront sensor — ITSELF — is simply A CCD, usually of the \"frame-transfer\" type — a CCD variant designed to read out extremely fast, because an AO system needs to measure and correct the wavefront hundreds, even thousands, of times PER SECOND, to keep pace with how fast atmospheric turbulence changes. So, the entire CCD physics we just spent more than an hour and a half learning — gates and potential wells, parallel and serial register shift, gain, readout noise, CTE — applies COMPLETELY UNCHANGED to the very sensor sitting inside that AO system. The only difference is the requirement for extremely fast readout SPEED — that's why a dedicated \"frame-transfer\" type is needed, but the underlying physical mechanism is exactly the same as any other CCD. And this gives us a really nice way of looking at the nature of AO:"
+      "text": "that wavefront sensor — ITSELF — is simply A CCD,"
+    },
+    {
+      "t": 3814.59,
+      "text": "usually of the \"frame-transfer\" type — a CCD variant designed to read out extremely fast,"
+    },
+    {
+      "t": 3819.87,
+      "text": "because an AO system needs to measure and correct the wavefront hundreds, even thousands, of times PER SECOND,"
+    },
+    {
+      "t": 3826.21,
+      "text": "to keep pace with how fast atmospheric turbulence changes."
+    },
+    {
+      "t": 3829.38,
+      "text": "So,"
+    },
+    {
+      "t": 3829.73,
+      "text": "the entire CCD physics we just spent more than an hour and a half learning — gates and potential wells,"
+    },
+    {
+      "t": 3836.77,
+      "text": "parallel and serial register shift, gain, readout noise,"
+    },
+    {
+      "t": 3839.59,
+      "text": "CTE — applies COMPLETELY UNCHANGED to the very sensor sitting inside that AO system."
+    },
+    {
+      "t": 3844.52,
+      "text": "The only difference is the requirement for extremely fast readout SPEED — that's why a dedicated \"frame-transfer\" type is needed,"
+    },
+    {
+      "t": 3851.56,
+      "text": "but the underlying physical mechanism is exactly the same as any other CCD."
+    },
+    {
+      "t": 3856.14,
+      "text": "And this gives us a really nice way of looking at the nature of AO:"
     },
     {
       "t": 3861.42,
-      "text": "an adaptive optics system isn't purely an \"optics problem\" — mirrors, wavefronts, phase — it's simultaneously a \"detector problem\" too — because if the CCD serving as the wavefront sensor isn't fast enough, isn't sensitive enough, the whole AO system, no matter how perfect its optical design, becomes useless. Two bodies of knowledge that seemed separate — Part 02 (optics and the atmosphere) and today's Part 03 (detectors) — actually meet, right inside a real system, exactly at this wavefront-sensing chip. Let me explain a bit more, using the concepts we just learned, why readout speed matters so much for a wavefront sensor. Atmospheric turbulence — remember Part 02 — keeps changing the wavefront's shape continuously, at a very high frequency, on the order of hundreds of times per second."
+      "text": "an adaptive optics system isn't purely an \"optics problem\" — mirrors, wavefronts,"
+    },
+    {
+      "t": 3866.03,
+      "text": "phase — it's simultaneously a \"detector problem\" too — because if the CCD serving as the wavefront sensor isn't fast enough,"
+    },
+    {
+      "t": 3874.09,
+      "text": "isn't sensitive enough, the whole AO system, no matter how perfect its optical design, becomes useless."
+    },
+    {
+      "t": 3880.24,
+      "text": "Two bodies of knowledge that seemed separate — Part 02 (optics and the atmosphere) and today's Part 03 (detectors) — actually meet,"
+    },
+    {
+      "t": 3888.69,
+      "text": "right inside a real system, exactly at this wavefront-sensing chip."
+    },
+    {
+      "t": 3892.53,
+      "text": "Let me explain a bit more, using the concepts we just learned,"
+    },
+    {
+      "t": 3897.14,
+      "text": "why readout speed matters so much for a wavefront sensor."
+    },
+    {
+      "t": 3900.98,
+      "text": "Atmospheric turbulence — remember Part 02 — keeps changing the wavefront's shape continuously, at a very high frequency,"
+    },
+    {
+      "t": 3907.89,
+      "text": "on the order of hundreds of times per second."
     },
     {
       "t": 3911.35,
-      "text": "For the AO system to \"keep up\" with that change and correct the deformable mirror almost instantly, the wavefront sensor has to read out one new image, then another, hundreds of times per second — far faster than an ordinary science camera, which might expose for minutes or even hours for a single image. And remember Section 6: the faster you read out, the higher the readout noise — this is exactly why a \"frame-transfer\" CCD has to be specially designed, with one dedicated region of the chip used to temporarily store the frame just captured while the rest of the chip continues exposing the next one, letting it speed up readout without sacrificing too much in readout noise. Once again, the Section-6 CCD physics is exactly the technical reason behind a specific piece of AO hardware design. Section 9 — Summary & bridge to Part 04 (~11 minutes) We've covered a lot of ground in this part — from the question \"what is a perfect detector\" all the way to a real AO system."
+      "text": "For the AO system to \"keep up\" with that change and correct the deformable mirror almost instantly,"
+    },
+    {
+      "t": 3916.82,
+      "text": "the wavefront sensor has to read out one new image, then another,"
+    },
+    {
+      "t": 3920.68,
+      "text": "hundreds of times per second — far faster than an ordinary science camera,"
+    },
+    {
+      "t": 3924.86,
+      "text": "which might expose for minutes or even hours for a single image."
+    },
+    {
+      "t": 3928.73,
+      "text": "And remember Section 6:"
+    },
+    {
+      "t": 3930.01,
+      "text": "the faster you read out,"
+    },
+    {
+      "t": 3931.62,
+      "text": "the higher the readout noise — this is exactly why a \"frame-transfer\" CCD has to be specially designed,"
+    },
+    {
+      "t": 3937.41,
+      "text": "with one dedicated region of the chip used to temporarily store the frame just captured while the rest of the chip continues exposing the next one,"
+    },
+    {
+      "t": 3945.78,
+      "text": "letting it speed up readout without sacrificing too much in readout noise."
+    },
+    {
+      "t": 3949.64,
+      "text": "Once again,"
+    },
+    {
+      "t": 3950.28,
+      "text": "the Section-6 CCD physics is exactly the technical reason behind a specific piece of AO hardware design."
+    },
+    {
+      "t": 3955.75,
+      "text": "Section 9 — Summary & bridge to Part 04 (~11 minutes) We've covered a lot of ground in this part — from the question \"what is a perfect detector\" all the way to a real AO system."
     },
     {
       "t": 3967.66,
-      "text": "Now, let me summarize the whole of Part 03 one final time, in the same repeat-and-emphasize spirit this whole series follows, and then run through one quick round of Q&A so you can test your own memory before we move to the next part. Let's recap the six properties of an ideal detector: quantum efficiency, dynamic range, linearity, low noise, stability, and spatial dynamic range. The CCD comes much closer to these properties than the human eye or a photographic plate — sixteen to eighteen times more sensitive than a photographic plate — but it isn't perfectly ideal: small size, sensitivity to cosmic rays, saturation, uneven response, needing deep cooling — those are the five real prices to pay. Let's recap the band-gap formula: lambda-max equals 1.24 micrometers divided by E-g (in electron-volts)."
+      "text": "Now, let me summarize the whole of Part 03 one final time,"
+    },
+    {
+      "t": 3972.3,
+      "text": "in the same repeat-and-emphasize spirit this whole series follows,"
+    },
+    {
+      "t": 3975.79,
+      "text": "and then run through one quick round of Q&A so you can test your own memory before we move to the next part."
+    },
+    {
+      "t": 3984.69,
+      "text": "Let's recap the six properties of an ideal detector:"
+    },
+    {
+      "t": 3988.17,
+      "text": "quantum efficiency, dynamic range, linearity, low noise, stability, and spatial dynamic range."
+    },
+    {
+      "t": 3992.82,
+      "text": "The CCD comes much closer to these properties than the human eye or a photographic plate — sixteen to eighteen times more sensitive than a photographic plate — but it isn't perfectly ideal:"
+    },
+    {
+      "t": 4005.59,
+      "text": "small size, sensitivity to cosmic rays, saturation, uneven response,"
+    },
+    {
+      "t": 4009.07,
+      "text": "needing deep cooling — those are the five real prices to pay."
+    },
+    {
+      "t": 4013.72,
+      "text": "Let's recap the band-gap formula:"
+    },
+    {
+      "t": 4015.65,
+      "text": "lambda-max equals 1.24 micrometers divided by E-g (in electron-volts)."
     },
     {
       "t": 4019.13,
-      "text": "Silicon, with E-g equal to 1.11 eV, gives a lambda-max of about 1.12 micrometers — the boundary between the visible range and the near-infrared that a silicon optical CCD can still \"see.\" Let's recap the bucket-brigade analogy: charge accumulates like rain filling parallel buckets, one step shifts an entire row of buckets over into the serial row (that's the parallel register shift), then pours out bucket by bucket through a conveyor belt into the measuring vessel (that's the serial register shift) — these two steps are exactly how a CCD is read out, turning charge wells into a sequential signal. Let's recap gain: equal to electrons divided by ADU, letting us convert between the physical world (real electrons collected) and the digital world (ADU read out) — worked example: readout noise of 3.6 electrons, equivalent to 1.4 ADU, gives a gain of 2.57 e-/ADU. And let's recap the final formula, the one that brings everything together:"
+      "text": "Silicon, with E-g equal to 1.11 eV,"
+    },
+    {
+      "t": 4021.77,
+      "text": "gives a lambda-max of about 1.12 micrometers — the boundary between the visible range and the near-infrared that a silicon optical CCD can still \"see.\" Let's recap the bucket-brigade analogy:"
+    },
+    {
+      "t": 4033.07,
+      "text": "charge accumulates like rain filling parallel buckets,"
+    },
+    {
+      "t": 4035.71,
+      "text": "one step shifts an entire row of buckets over into the serial row (that's the parallel register shift),"
+    },
+    {
+      "t": 4042.49,
+      "text": "then pours out bucket by bucket through a conveyor belt into the measuring vessel (that's the serial register shift) — these two steps are exactly how a CCD is read out,"
+    },
+    {
+      "t": 4054.17,
+      "text": "turning charge wells into a sequential signal."
+    },
+    {
+      "t": 4056.81,
+      "text": "Let's recap gain:"
+    },
+    {
+      "t": 4057.94,
+      "text": "equal to electrons divided by ADU,"
+    },
+    {
+      "t": 4060.2,
+      "text": "letting us convert between the physical world (real electrons collected) and the digital world (ADU read out) — worked example:"
+    },
+    {
+      "t": 4067.73,
+      "text": "readout noise of 3.6 electrons, equivalent to 1.4 ADU, gives a gain of 2.57 e-/ADU."
+    },
+    {
+      "t": 4073.39,
+      "text": "And let's recap the final formula, the one that brings everything together:"
     },
     {
       "t": 4077.91,
-      "text": "the Reduced image equals (the Raw image minus Pedestal minus Master Zero minus Dark) divided by Flat — three calibration steps, zero/bias and dark being subtractions, flat being a division, in the right order, in the right position in the formula. Now, one final lightning round of Q&A — answer each one in your head before hearing the answer: Question one, roughly how many times more sensitive is a CCD than a photographic plate? — Sixteen to eighteen times. Question two, what's the maximum wavelength silicon can see? — About 1.12 micrometers. Question three, what are the two technical names for the steps that read a CCD out? — Parallel register shift, then serial register shift. Question four, what's the final formula for the CCD calibration procedure? — Reduced equals (Raw minus Pedestal minus Zero minus Dark) divided by Flat. If you answered all four of those fluently, this part has achieved exactly the goal it set out with at the very start."
+      "text": "the Reduced image equals (the Raw image minus Pedestal minus Master Zero minus Dark) divided by Flat — three calibration steps,"
+    },
+    {
+      "t": 4085.6,
+      "text": "zero/bias and dark being subtractions, flat being a division, in the right order,"
+    },
+    {
+      "t": 4090.37,
+      "text": "in the right position in the formula."
+    },
+    {
+      "t": 4092.94,
+      "text": "Now, one final lightning round of Q&A — answer each one in your head before hearing the answer:"
+    },
+    {
+      "t": 4099.54,
+      "text": "Question one, roughly how many times more sensitive is a CCD than a photographic plate?"
+    },
+    {
+      "t": 4105.04,
+      "text": "— Sixteen to eighteen times."
+    },
+    {
+      "t": 4106.87,
+      "text": "Question two, what's the maximum wavelength silicon can see?"
+    },
+    {
+      "t": 4110.17,
+      "text": "— About 1.12 micrometers."
+    },
+    {
+      "t": 4111.63,
+      "text": "Question three, what are the two technical names for the steps that read a CCD out?"
+    },
+    {
+      "t": 4117.5,
+      "text": "— Parallel register shift, then serial register shift."
+    },
+    {
+      "t": 4120.43,
+      "text": "Question four, what's the final formula for the CCD calibration procedure?"
+    },
+    {
+      "t": 4124.47,
+      "text": "— Reduced equals (Raw minus Pedestal minus Zero minus Dark) divided by Flat."
+    },
+    {
+      "t": 4129.23,
+      "text": "If you answered all four of those fluently,"
+    },
+    {
+      "t": 4132.16,
+      "text": "this part has achieved exactly the goal it set out with at the very start."
     },
     {
       "t": 4137.66,
-      "text": "And this is also a notable milestone for the whole ten-part series: we have JUST FINISHED the last part of the \"foundations\" group — Part 01 on coordinate systems and introductory observing, Part 02 on telescopes and the atmosphere, and Part 03 on CCDs today. These three parts, together, make up thirty percent of the total runtime of the whole ten-part podcast series — but they are the FOUNDATION that everything else is built on. From Part 04 onward, we move into the second content group — the \"advanced\" group, making up the remaining seventy percent of the series' runtime, spread across seven parts. And right in the upcoming Part 04, we'll come back to exactly this formula, Reduced equals (Raw minus Pedestal minus Zero minus Dark) divided by Flat, that we learned today — but this time, no longer as pure physical theory, but as a real PRACTICAL WORKFLOW:"
+      "text": "And this is also a notable milestone for the whole ten-part series:"
+    },
+    {
+      "t": 4141.92,
+      "text": "we have JUST FINISHED the last part of the \"foundations\" group — Part 01 on coordinate systems and introductory observing,"
+    },
+    {
+      "t": 4149.02,
+      "text": "Part 02 on telescopes and the atmosphere, and Part 03 on CCDs today."
+    },
+    {
+      "t": 4153.63,
+      "text": "These three parts, together,"
+    },
+    {
+      "t": 4155.05,
+      "text": "make up thirty percent of the total runtime of the whole ten-part podcast series — but they are the FOUNDATION that everything else is built on."
+    },
+    {
+      "t": 4164.28,
+      "text": "From Part 04 onward, we move into the second content group — the \"advanced\" group,"
+    },
+    {
+      "t": 4169.6,
+      "text": "making up the remaining seventy percent of the series' runtime, spread across seven parts."
+    },
+    {
+      "t": 4174.57,
+      "text": "And right in the upcoming Part 04, we'll come back to exactly this formula,"
+    },
+    {
+      "t": 4179.54,
+      "text": "Reduced equals (Raw minus Pedestal minus Zero minus Dark) divided by Flat,"
+    },
+    {
+      "t": 4183.79,
+      "text": "that we learned today — but this time, no longer as pure physical theory,"
+    },
+    {
+      "t": 4188.76,
+      "text": "but as a real PRACTICAL WORKFLOW:"
     },
     {
       "t": 4190.89,
-      "text": "three signal sources adding up in one raw image, the overscan technique for re-measuring bias directly on the science image itself, and why astronomers usually choose the median — rather than the mean — when combining multiple dark frames. See you in Part 04."
+      "text": "three signal sources adding up in one raw image,"
+    },
+    {
+      "t": 4194.01,
+      "text": "the overscan technique for re-measuring bias directly on the science image itself,"
+    },
+    {
+      "t": 4198.16,
+      "text": "and why astronomers usually choose the median — rather than the mean — when combining multiple dark frames."
+    },
+    {
+      "t": 4204.39,
+      "text": "See you in Part 04."
     }
   ]
 }

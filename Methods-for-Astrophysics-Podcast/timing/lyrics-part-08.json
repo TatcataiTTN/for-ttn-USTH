@@ -4,171 +4,2363 @@
   "lines": [
     {
       "t": 0.0,
-      "text": "Podcast Methods for Astrophysics — Part 08: Telescope Sensitivity & the Magnitude System (Full spoken script, single narrator. Sources: site/build/buildlecturepart3.py slides 24-30; data/verify/verifyphotometryformulas.py — quoting Bradt's Astronomy Methods ch.8 and Kitchin's Astrophysical Techniques, Module 05 of the site; site/build/buildlecturepart4.py slides 19-21, guest lecture by Javier Álvarez-Márquez, VSOA9.) Opening Welcome back to the Methods for Astrophysics podcast. In Part 07, we just wrapped up the story of the PSF — that smear a perfect point of light, a star infinitely far away, gets \"painted\" into once it passes through the atmosphere and the telescope's optics. We talked about convolution, about Lucky Imaging — that trick of picking out the exact moment the atmosphere \"holds still\" to get the sharpest frame out of thousands. Today, in this Part 08, we're moving to a different but closely related question:"
+      "text": "Podcast Methods for Astrophysics — Part 08:"
+    },
+    {
+      "t": 3.21,
+      "text": "Telescope Sensitivity & the Magnitude System (Full spoken script, single narrator."
+    },
+    {
+      "t": 8.25,
+      "text": "Sources:"
+    },
+    {
+      "t": 8.71,
+      "text": "site/build/buildlecturepart3.py slides 24-30; data/verify/verifyphotometryformulas.py — quoting Bradt's Astronomy Methods ch.8 and Kitchin's Astrophysical Techniques,"
+    },
+    {
+      "t": 15.13,
+      "text": "Module 05 of the site; site/build/buildlecturepart4.py slides 19-21, guest lecture by Javier Álvarez-Márquez,"
+    },
+    {
+      "t": 21.09,
+      "text": "VSOA9.) Opening Welcome back to the Methods for Astrophysics podcast."
+    },
+    {
+      "t": 25.67,
+      "text": "In Part 07,"
+    },
+    {
+      "t": 27.05,
+      "text": "we just wrapped up the story of the PSF — that smear a perfect point of light,"
+    },
+    {
+      "t": 34.84,
+      "text": "a star infinitely far away, gets \"painted\" into once it passes through the atmosphere and the telescope's optics."
+    },
+    {
+      "t": 43.09,
+      "text": "We talked about convolution,"
+    },
+    {
+      "t": 44.93,
+      "text": "about Lucky Imaging — that trick of picking out the exact moment the atmosphere \"holds still\" to get the sharpest frame out of thousands."
+    },
+    {
+      "t": 55.93,
+      "text": "Today, in this Part 08, we're moving to a different but closely related question:"
     },
     {
       "t": 62.35,
-      "text": "not \"is the image sharp,\" but \"how deep can I actually see, how faint can I go, and how do I measure that brightness properly.\" That's really two big topics folded into one part: first, the signal-to-noise ratio — S/N — and the limiting-magnitude formula; second, the entire system astronomers use to measure brightness, from the classical Pogson scale, to the distance modulus, to the modern AB magnitude system that JWST itself uses. It sounds like two separate chunks, but by the end of this part you'll see everything line up into one continuous picture. And there's something I need to flag right at the start: most of the S/N and limiting-magnitude content comes straight from Mr. Phạm Tuấn Anh's own lecture in Part 3, but the Pogson-equation and distance-modulus material I'm pulling from Module 05 of the self-study site, which quotes directly from two classic textbooks — Bradt's Astronomy Methods, chapter 8, and Kitchin's Astrophysical Techniques, pages 330-331."
+      "text": "not \"is the image sharp,\" but \"how deep can I actually see, how faint can I go,"
+    },
+    {
+      "t": 68.91,
+      "text": "and how do I measure that brightness properly.\" That's really two big topics folded into one part:"
+    },
+    {
+      "t": 75.48,
+      "text": "first, the signal-to-noise ratio — S/N — and the limiting-magnitude formula; second,"
+    },
+    {
+      "t": 80.12,
+      "text": "the entire system astronomers use to measure brightness, from the classical Pogson scale, to the distance modulus,"
+    },
+    {
+      "t": 86.69,
+      "text": "to the modern AB magnitude system that JWST itself uses."
+    },
+    {
+      "t": 90.56,
+      "text": "It sounds like two separate chunks,"
+    },
+    {
+      "t": 92.87,
+      "text": "but by the end of this part you'll see everything line up into one continuous picture."
+    },
+    {
+      "t": 99.06,
+      "text": "And there's something I need to flag right at the start:"
+    },
+    {
+      "t": 103.31,
+      "text": "most of the S/N and limiting-magnitude content comes straight from Mr."
+    },
+    {
+      "t": 107.56,
+      "text": "Phạm Tuấn Anh's own lecture in Part 3,"
+    },
+    {
+      "t": 110.65,
+      "text": "but the Pogson-equation and distance-modulus material I'm pulling from Module 05 of the self-study site,"
+    },
+    {
+      "t": 116.45,
+      "text": "which quotes directly from two classic textbooks — Bradt's Astronomy Methods, chapter 8, and Kitchin's Astrophysical Techniques,"
+    },
+    {
+      "t": 123.02,
+      "text": "pages 330-331."
     },
     {
       "t": 123.79,
-      "text": "So, unlike what we've learned straight off the lecture slides so far, this stretch is me teaching textbook material, with page numbers cited clearly — I'll flag this again when we get there, so you can tell apart what's lecture content and what's supplementary textbook material. And one more thing: toward the end of this part, when we reach the AB magnitude system — that's Part 4 content, and remember from the very start of this podcast, Part 4 is NOT Mr. Phạm Tuấn Anh's — it's the guest lecture by Mr. Javier Álvarez-Márquez at the VSOA9 summer school in Quy Nhơn, July 2025. I'll remind you again right when we get there, so nobody walks away thinking this whole course had just one instructor. Section 1 — The telescope as a light bucket, and the S/N formula Let's start. First question: what does a telescope actually DO, at its core? We've said this many times already in earlier parts — a telescope is a funnel for collecting light. Collect more light, and you can see fainter things."
+      "text": "So, unlike what we've learned straight off the lecture slides so far,"
+    },
+    {
+      "t": 127.9,
+      "text": "this stretch is me teaching textbook material,"
+    },
+    {
+      "t": 130.3,
+      "text": "with page numbers cited clearly — I'll flag this again when we get there,"
+    },
+    {
+      "t": 135.09,
+      "text": "so you can tell apart what's lecture content and what's supplementary textbook material."
+    },
+    {
+      "t": 139.54,
+      "text": "And one more thing:"
+    },
+    {
+      "t": 140.91,
+      "text": "toward the end of this part, when we reach the AB magnitude system — that's Part 4 content,"
+    },
+    {
+      "t": 147.08,
+      "text": "and remember from the very start of this podcast, Part 4 is NOT Mr."
+    },
+    {
+      "t": 151.87,
+      "text": "Phạm Tuấn Anh's — it's the guest lecture by Mr."
+    },
+    {
+      "t": 155.29,
+      "text": "Javier Álvarez-Márquez at the VSOA9 summer school in Quy Nhơn, July 2025."
+    },
+    {
+      "t": 159.4,
+      "text": "I'll remind you again right when we get there,"
+    },
+    {
+      "t": 162.49,
+      "text": "so nobody walks away thinking this whole course had just one instructor."
+    },
+    {
+      "t": 166.59,
+      "text": "Section 1 — The telescope as a light bucket, and the S/N formula Let's start."
+    },
+    {
+      "t": 171.73,
+      "text": "First question:"
+    },
+    {
+      "t": 172.42,
+      "text": "what does a telescope actually DO, at its core?"
+    },
+    {
+      "t": 175.5,
+      "text": "We've said this many times already in earlier parts — a telescope is a funnel for collecting light."
+    },
+    {
+      "t": 181.66,
+      "text": "Collect more light, and you can see fainter things."
     },
     {
       "t": 184.74,
-      "text": "But today we're going to pin that down exactly, with a formula. The formula slide 25 gives us, written out in full, looks like this: NT equals (π/4) times D squared, times Δt, times the integral over wavelength λ of Fλ divided by hc, taken from λ1 to λ2. Sounds like a jumble? Let me take it apart piece by piece. First piece: (π/4) D squared. Picture in your head a big round mirror, lying flat at the bottom of the telescope tube — like a shiny metal satellite dish, or more simply, like the mouth of a giant funnel pointed straight up at the night sky. That's the telescope's primary mirror, circular, with diameter D. (π/4) D squared is exactly the AREA of that round funnel mouth. You learned the area of a circle back in middle school: π R squared, and R equals D over 2, so the area is π (D/2) squared, which equals (π/4) D squared. That's exactly the number — nothing mysterious, it's just the area of a circle written in terms of diameter instead of radius. But here's the nice part:"
+      "text": "But today we're going to pin that down exactly, with a formula."
+    },
+    {
+      "t": 189.05,
+      "text": "The formula slide 25 gives us, written out in full, looks like this:"
+    },
+    {
+      "t": 193.72,
+      "text": "NT equals (π/4) times D squared, times Δt,"
+    },
+    {
+      "t": 196.59,
+      "text": "times the integral over wavelength λ of Fλ divided by hc, taken from λ1 to λ2."
+    },
+    {
+      "t": 202.33,
+      "text": "Sounds like a jumble?"
+    },
+    {
+      "t": 203.77,
+      "text": "Let me take it apart piece by piece."
+    },
+    {
+      "t": 206.64,
+      "text": "First piece:"
+    },
+    {
+      "t": 207.36,
+      "text": "(π/4) D squared."
+    },
+    {
+      "t": 208.43,
+      "text": "Picture in your head a big round mirror,"
+    },
+    {
+      "t": 211.31,
+      "text": "lying flat at the bottom of the telescope tube — like a shiny metal satellite dish,"
+    },
+    {
+      "t": 217.05,
+      "text": "or more simply, like the mouth of a giant funnel pointed straight up at the night sky."
+    },
+    {
+      "t": 223.15,
+      "text": "That's the telescope's primary mirror, circular, with diameter D."
+    },
+    {
+      "t": 226.38,
+      "text": "(π/4) D squared is exactly the AREA of that round funnel mouth."
+    },
+    {
+      "t": 230.69,
+      "text": "You learned the area of a circle back in middle school:"
+    },
+    {
+      "t": 234.64,
+      "text": "π R squared, and R equals D over 2, so the area is π (D/2) squared,"
+    },
+    {
+      "t": 240.38,
+      "text": "which equals (π/4) D squared."
+    },
+    {
+      "t": 242.17,
+      "text": "That's exactly the number — nothing mysterious,"
+    },
+    {
+      "t": 244.69,
+      "text": "it's just the area of a circle written in terms of diameter instead of radius."
+    },
+    {
+      "t": 250.07,
+      "text": "But here's the nice part:"
     },
     {
       "t": 251.87,
-      "text": "the wider the funnel mouth, the more light it \"catches\" per unit time — exactly like a wider rain-catching funnel catches more water, under the same rain. Second piece: Δt. This is the exposure time — how long the shutter on our sensor, our CCD, stays open to collect light. The longer you expose, the more light you gather, which is also intuitive — just like leaving a bucket out in the rain longer fills it with more water. Third piece: the wavelength integral, the integral of λ(Fλ/hc) dλ. This one's a bit more involved. Fλ is the flux — the light energy per unit area, per unit time, per unit wavelength — of the source we're observing. h is Planck's constant, c is the speed of light, and λ/hc is exactly the conversion factor from energy to PHOTON COUNT, because each photon at wavelength λ carries exactly hc/λ worth of energy, so the number of photons equals energy divided by hc/λ, which is energy times λ/hc."
+      "text": "the wider the funnel mouth,"
+    },
+    {
+      "t": 253.69,
+      "text": "the more light it \"catches\" per unit time — exactly like a wider rain-catching funnel catches more water,"
+    },
+    {
+      "t": 260.26,
+      "text": "under the same rain."
+    },
+    {
+      "t": 261.72,
+      "text": "Second piece:"
+    },
+    {
+      "t": 262.45,
+      "text": "Δt."
+    },
+    {
+      "t": 262.82,
+      "text": "This is the exposure time — how long the shutter on our sensor, our CCD,"
+    },
+    {
+      "t": 268.3,
+      "text": "stays open to collect light."
+    },
+    {
+      "t": 270.12,
+      "text": "The longer you expose, the more light you gather,"
+    },
+    {
+      "t": 273.41,
+      "text": "which is also intuitive — just like leaving a bucket out in the rain longer fills it with more water."
+    },
+    {
+      "t": 280.71,
+      "text": "Third piece:"
+    },
+    {
+      "t": 281.44,
+      "text": "the wavelength integral, the integral of λ(Fλ/hc) dλ."
+    },
+    {
+      "t": 284.36,
+      "text": "This one's a bit more involved."
+    },
+    {
+      "t": 286.55,
+      "text": "Fλ is the flux — the light energy per unit area, per unit time,"
+    },
+    {
+      "t": 291.66,
+      "text": "per unit wavelength — of the source we're observing."
+    },
+    {
+      "t": 294.95,
+      "text": "h is Planck's constant, c is the speed of light,"
+    },
+    {
+      "t": 298.6,
+      "text": "and λ/hc is exactly the conversion factor from energy to PHOTON COUNT,"
+    },
+    {
+      "t": 302.98,
+      "text": "because each photon at wavelength λ carries exactly hc/λ worth of energy,"
+    },
+    {
+      "t": 307.36,
+      "text": "so the number of photons equals energy divided by hc/λ, which is energy times λ/hc."
     },
     {
       "t": 312.84,
-      "text": "Integrate that over the whole wavelength range our filter lets through, and you get the total photon count per unit area, per unit time. Put all three pieces together: NT — the total photon count — equals the aperture area, times exposure time, times the integrated photon density over wavelength. To simplify, for easier remembering, the slide shortens it to: NT is approximately (π/4) D² Δt (λ/hc) Fλ Δλ — meaning we treat Fλ as roughly constant over a narrow wavelength band Δλ, so the integral collapses into a simple multiplication. Alright, now that we have NT, here's the interesting part: what IS the signal-to-noise ratio, S/N? This is where we need a really important piece of statistics that this whole course will keep coming back to: light arrives as discrete photons, and the arrival of each photon is a STATISTICAL PROCESS — called Poisson statistics."
+      "text": "Integrate that over the whole wavelength range our filter lets through,"
+    },
+    {
+      "t": 317.27,
+      "text": "and you get the total photon count per unit area, per unit time."
+    },
+    {
+      "t": 322.5,
+      "text": "Put all three pieces together:"
+    },
+    {
+      "t": 324.51,
+      "text": "NT — the total photon count — equals the aperture area, times exposure time,"
+    },
+    {
+      "t": 330.14,
+      "text": "times the integrated photon density over wavelength."
+    },
+    {
+      "t": 332.96,
+      "text": "To simplify, for easier remembering, the slide shortens it to:"
+    },
+    {
+      "t": 336.98,
+      "text": "NT is approximately (π/4) D² Δt (λ/hc) Fλ Δλ — meaning we treat Fλ as roughly constant over a narrow wavelength band Δλ,"
+    },
+    {
+      "t": 346.24,
+      "text": "so the integral collapses into a simple multiplication."
+    },
+    {
+      "t": 349.46,
+      "text": "Alright, now that we have NT, here's the interesting part:"
+    },
+    {
+      "t": 353.48,
+      "text": "what IS the signal-to-noise ratio, S/N?"
+    },
+    {
+      "t": 355.89,
+      "text": "This is where we need a really important piece of statistics that this whole course will keep coming back to:"
+    },
+    {
+      "t": 363.94,
+      "text": "light arrives as discrete photons,"
+    },
+    {
+      "t": 365.95,
+      "text": "and the arrival of each photon is a STATISTICAL PROCESS — called Poisson statistics."
     },
     {
       "t": 371.59,
-      "text": "When you count a random number N of events following Poisson statistics, the uncertainty — the error — of that count is exactly equal to the square root of N. Not an approximation — an exact mathematical result of the Poisson distribution. So S/N — signal over noise — equals N divided by the square root of N, and N over root-N is just the square root of N itself. So: S/N equals the square root of NT. And since NT is proportional to D² Δt, the square root of NT is proportional to the square root of (D² Δt), and the square root of D² is D, so finally: S/N is proportional to D times the square root of Δt. This is THE foundational formula — I'll stress it, THE FOUNDATIONAL FORMULA — for any question of the form \"how much longer do I need to expose if I use a smaller telescope, to get the same image quality.\" Keep this in mind: S/N scales directly with D, and with the square root of Δt — not directly with Δt itself."
+      "text": "When you count a random number N of events following Poisson statistics,"
+    },
+    {
+      "t": 375.32,
+      "text": "the uncertainty — the error — of that count is exactly equal to the square root of N."
+    },
+    {
+      "t": 380.92,
+      "text": "Not an approximation — an exact mathematical result of the Poisson distribution."
+    },
+    {
+      "t": 384.66,
+      "text": "So S/N — signal over noise — equals N divided by the square root of N,"
+    },
+    {
+      "t": 389.64,
+      "text": "and N over root-N is just the square root of N itself."
+    },
+    {
+      "t": 393.38,
+      "text": "So:"
+    },
+    {
+      "t": 393.69,
+      "text": "S/N equals the square root of NT."
+    },
+    {
+      "t": 395.87,
+      "text": "And since NT is proportional to D² Δt,"
+    },
+    {
+      "t": 398.36,
+      "text": "the square root of NT is proportional to the square root of (D² Δt),"
+    },
+    {
+      "t": 402.72,
+      "text": "and the square root of D² is D, so finally:"
+    },
+    {
+      "t": 405.83,
+      "text": "S/N is proportional to D times the square root of Δt."
+    },
+    {
+      "t": 409.25,
+      "text": "This is THE foundational formula — I'll stress it,"
+    },
+    {
+      "t": 412.06,
+      "text": "THE FOUNDATIONAL FORMULA — for any question of the form \"how much longer do I need to expose if I use a smaller telescope,"
+    },
+    {
+      "t": 419.53,
+      "text": "to get the same image quality.\" Keep this in mind:"
+    },
+    {
+      "t": 422.64,
+      "text": "S/N scales directly with D, and with the square root of Δt — not directly with Δt itself."
     },
     {
       "t": 428.24,
-      "text": "Now, let me restate this same idea a different way, tying it back to what we just learned in Part 07. Question: why does a narrow-band filter — say, one that only lets through 10 Ångströms around the H-alpha line — need a MUCH longer exposure than a broad-band filter, say one that passes 1000 Ångströms, to reach the same S/N ratio? Answer: look back at the formula — Fλ Δλ is exactly the amount of light getting through the filter. The narrow band has a Δλ 100 times smaller than the broad band (10 versus 1000), so far less light gets through, and NT is far smaller. And since S/N scales with the square root of NT, to compensate for a smaller NT you have to crank up Δt — and because the relationship is a square root, you have to increase exposure time by a factor of 100 to fully make up for losing 100 times the light!"
+      "text": "Now, let me restate this same idea a different way,"
+    },
+    {
+      "t": 431.57,
+      "text": "tying it back to what we just learned in Part 07."
+    },
+    {
+      "t": 435.22,
+      "text": "Question:"
+    },
+    {
+      "t": 435.56,
+      "text": "why does a narrow-band filter — say,"
+    },
+    {
+      "t": 437.88,
+      "text": "one that only lets through 10 Ångströms around the H-alpha line — need a MUCH longer exposure than a broad-band filter,"
+    },
+    {
+      "t": 444.86,
+      "text": "say one that passes 1000 Ångströms, to reach the same S/N ratio?"
+    },
+    {
+      "t": 448.85,
+      "text": "Answer:"
+    },
+    {
+      "t": 449.18,
+      "text": "look back at the formula — Fλ Δλ is exactly the amount of light getting through the filter."
+    },
+    {
+      "t": 455.17,
+      "text": "The narrow band has a Δλ 100 times smaller than the broad band (10 versus 1000),"
+    },
+    {
+      "t": 460.48,
+      "text": "so far less light gets through, and NT is far smaller."
+    },
+    {
+      "t": 464.14,
+      "text": "And since S/N scales with the square root of NT,"
+    },
+    {
+      "t": 467.46,
+      "text": "to compensate for a smaller NT you have to crank up Δt — and because the relationship is a square root,"
+    },
+    {
+      "t": 474.44,
+      "text": "you have to increase exposure time by a factor of 100 to fully make up for losing 100 times the light!"
     },
     {
       "t": 481.42,
-      "text": "That's exactly the price you pay for using a narrow-band filter to isolate one specific spectral feature like H-alpha — you get to see exactly what you want, but you pay for it with a much longer exposure. To get a more intuitive feel for what that N^(1/2) really means, close your eyes and picture this: you're standing outside at night, in a light drizzle, holding a small cup up toward the sky, counting how many raindrops go \"plink, plink\" into the cup in exactly one minute. If it's pouring hard, drops falling nonstop, say 10,000 drops land in the cup in a minute, then the count from one minute to the next will be quite stable — the fluctuation is only about the square root of 10,000, around 100 drops, and 100 out of 10,000 is just 1%, nearly negligible, you'll count almost the same number every single minute."
+      "text": "That's exactly the price you pay for using a narrow-band filter to isolate one specific spectral feature like H-alpha — you get to see exactly what you want,"
+    },
+    {
+      "t": 490.61,
+      "text": "but you pay for it with a much longer exposure."
+    },
+    {
+      "t": 493.9,
+      "text": "To get a more intuitive feel for what that N^(1/2) really means, close your eyes and picture this:"
+    },
+    {
+      "t": 499.8,
+      "text": "you're standing outside at night, in a light drizzle, holding a small cup up toward the sky,"
+    },
+    {
+      "t": 505.38,
+      "text": "counting how many raindrops go \"plink, plink\" into the cup in exactly one minute."
+    },
+    {
+      "t": 509.98,
+      "text": "If it's pouring hard, drops falling nonstop, say 10,000 drops land in the cup in a minute,"
+    },
+    {
+      "t": 515.55,
+      "text": "then the count from one minute to the next will be quite stable — the fluctuation is only about the square root of 10,000,"
+    },
+    {
+      "t": 523.43,
+      "text": "around 100 drops, and 100 out of 10,000 is just 1%, nearly negligible,"
+    },
+    {
+      "t": 527.7,
+      "text": "you'll count almost the same number every single minute."
     },
     {
       "t": 530.65,
-      "text": "But if it's only a light drizzle, just a few drops going \"tick, tick\" into the cup now and then, totaling only 100 drops a minute, then the fluctuation is the square root of 100, which is 10 drops — and 10 out of 100 is 10%, a much more noticeable swing, one minute you might count 95 drops, the next 108! This is exactly the nature of photon noise: light from a faint star is just like that drizzle — arriving sparsely, unevenly, and the fewer the photons arriving, the larger the RELATIVE fluctuation of the count, even though the absolute fluctuation might be smaller than in the heavy-rain case. This is the real physical reason fainter objects are harder to measure precisely — not because of \"bad technology,\" but because of the discrete, sparse, statistical nature of light itself when it arrives in small numbers. Section 2 — Limiting magnitude: derived from D², and the SOAO example Let's move to the second question of this part:"
+      "text": "But if it's only a light drizzle, just a few drops going \"tick,"
+    },
+    {
+      "t": 535.18,
+      "text": "tick\" into the cup now and then, totaling only 100 drops a minute,"
+    },
+    {
+      "t": 539.71,
+      "text": "then the fluctuation is the square root of 100,"
+    },
+    {
+      "t": 542.84,
+      "text": "which is 10 drops — and 10 out of 100 is 10%, a much more noticeable swing,"
+    },
+    {
+      "t": 548.77,
+      "text": "one minute you might count 95 drops, the next 108!"
+    },
+    {
+      "t": 552.25,
+      "text": "This is exactly the nature of photon noise:"
+    },
+    {
+      "t": 555.04,
+      "text": "light from a faint star is just like that drizzle — arriving sparsely, unevenly,"
+    },
+    {
+      "t": 559.91,
+      "text": "and the fewer the photons arriving, the larger the RELATIVE fluctuation of the count,"
+    },
+    {
+      "t": 564.79,
+      "text": "even though the absolute fluctuation might be smaller than in the heavy-rain case."
+    },
+    {
+      "t": 569.32,
+      "text": "This is the real physical reason fainter objects are harder to measure precisely — not because of \"bad technology,\" but because of the discrete,"
+    },
+    {
+      "t": 577.68,
+      "text": "sparse, statistical nature of light itself when it arrives in small numbers."
+    },
+    {
+      "t": 581.86,
+      "text": "Section 2 — Limiting magnitude:"
+    },
+    {
+      "t": 583.61,
+      "text": "derived from D², and the SOAO example Let's move to the second question of this part:"
     },
     {
       "t": 589.18,
-      "text": "for a telescope of given diameter D, what's the FAINTEST magnitude it can detect? This is called the limiting magnitude, denoted mlim. The derivation, following slides 26-27, starts from: the photon power received, call it P, is directly proportional to the source flux f, times the aperture area D². Written: P proportional to f D². Flip it around — if P is the SMALLEST threshold the instrument can still detect, call it Plim — then the faintest detectable flux, flim, is inversely proportional to D²: flim proportional to Plim divided by D². Now switch over to the magnitude scale. Recall the magnitude formula (we'll go deeper into it in Section 4, but let's use it here already): m equals −2.5 log10(f) plus a constant. Substitute flim in: mlim equals −2.5 log10(Plim) plus 5 log10(D) plus a constant — because −2.5 log10(1/D²) equals −2.5 times (−2) log10(D), which equals +5 log10(D)."
+      "text": "for a telescope of given diameter D, what's the FAINTEST magnitude it can detect?"
+    },
+    {
+      "t": 595.96,
+      "text": "This is called the limiting magnitude, denoted mlim."
+    },
+    {
+      "t": 599.83,
+      "text": "The derivation, following slides 26-27, starts from:"
+    },
+    {
+      "t": 603.22,
+      "text": "the photon power received, call it P, is directly proportional to the source flux f,"
+    },
+    {
+      "t": 610.49,
+      "text": "times the aperture area D²."
+    },
+    {
+      "t": 612.91,
+      "text": "Written:"
+    },
+    {
+      "t": 613.39,
+      "text": "P proportional to f D²."
+    },
+    {
+      "t": 615.82,
+      "text": "Flip it around — if P is the SMALLEST threshold the instrument can still detect,"
+    },
+    {
+      "t": 623.08,
+      "text": "call it Plim — then the faintest detectable flux, flim, is inversely proportional to D²:"
+    },
+    {
+      "t": 630.35,
+      "text": "flim proportional to Plim divided by D²."
+    },
+    {
+      "t": 633.74,
+      "text": "Now switch over to the magnitude scale."
+    },
+    {
+      "t": 637.13,
+      "text": "Recall the magnitude formula (we'll go deeper into it in Section 4, but let's use it here already):"
+    },
+    {
+      "t": 645.84,
+      "text": "m equals −2.5 log10(f) plus a constant."
+    },
+    {
+      "t": 649.23,
+      "text": "Substitute flim in:"
+    },
+    {
+      "t": 650.69,
+      "text": "mlim equals −2.5 log10(Plim) plus 5 log10(D) plus a constant — because −2.5 log10(1/D²) equals −2.5 times (−2) log10(D),"
+    },
+    {
+      "t": 659.89,
+      "text": "which equals +5 log10(D)."
     },
     {
       "t": 661.82,
-      "text": "This is exactly why the number \"5 log10(D)\" shows up everywhere in photometric astronomy — it's the algebraic fingerprint of the area scaling as D². Just remember this rule: whenever you see \"5 log(D)\" attached to a magnitude, that's a consequence of the light-collecting area scaling as D² — because −2.5 times the log of D² flips sign into +5 log D, meaning \"the larger D is, the LARGER the achievable limiting magnitude,\" and a larger magnitude number means FAINTER — so a bigger telescope can see fainter objects, which matches intuition. Now, to turn this into an actual number, the slide uses a very clever \"anchor point\": it takes the HUMAN EYE itself as the reference. Picture the magnitude scale as a STAIRCASE going down, the deeper you go the fainter it gets: step 1 is the brightest, most dazzling stars, step 6 is the faintest little speck the naked eye — no telescope, standing in a pitch-dark field — can still barely make out. This is the classic threshold in amateur astronomy."
+      "text": "This is exactly why the number \"5 log10(D)\" shows up everywhere in photometric astronomy — it's the algebraic fingerprint of the area scaling as D²."
+    },
+    {
+      "t": 671.15,
+      "text": "Just remember this rule:"
+    },
+    {
+      "t": 672.64,
+      "text": "whenever you see \"5 log(D)\" attached to a magnitude,"
+    },
+    {
+      "t": 676.0,
+      "text": "that's a consequence of the light-collecting area scaling as D² — because −2.5 times the log of D² flips sign into +5 log D,"
+    },
+    {
+      "t": 684.95,
+      "text": "meaning \"the larger D is,"
+    },
+    {
+      "t": 686.81,
+      "text": "the LARGER the achievable limiting magnitude,\" and a larger magnitude number means FAINTER — so a bigger telescope can see fainter objects,"
+    },
+    {
+      "t": 695.02,
+      "text": "which matches intuition."
+    },
+    {
+      "t": 696.14,
+      "text": "Now, to turn this into an actual number, the slide uses a very clever \"anchor point\":"
+    },
+    {
+      "t": 702.11,
+      "text": "it takes the HUMAN EYE itself as the reference."
+    },
+    {
+      "t": 705.46,
+      "text": "Picture the magnitude scale as a STAIRCASE going down, the deeper you go the fainter it gets:"
+    },
+    {
+      "t": 711.8,
+      "text": "step 1 is the brightest, most dazzling stars,"
+    },
+    {
+      "t": 714.79,
+      "text": "step 6 is the faintest little speck the naked eye — no telescope,"
+    },
+    {
+      "t": 719.64,
+      "text": "standing in a pitch-dark field — can still barely make out."
+    },
+    {
+      "t": 723.74,
+      "text": "This is the classic threshold in amateur astronomy."
     },
     {
       "t": 726.72,
-      "text": "And the \"aperture\" diameter of the human eye — the black pupil hole in the middle of your eye, the tiny opening light passes through to reach the retina — is about 8mm, roughly the size of a small bean. So we have a reference pair: D2 equals 8mm, mlim2 equals 6. Using the general formula mlim1 equals mlim2 plus 5 log10(D1) minus 5 log10(D2) — since everything else is equal, only the diameter differs — we plug in: mlim(D) equals 6 plus 5 log10(D) minus 5 log10(8). Let me work this out by hand for you: what's 5 log10(8)? log10 of 8 is about 0.903, times 5 is 4.515. So 6 minus 4.515 is 1.485. Result: mlim(D) equals 1.485 plus 5 log10(D), with D in millimeters. Let's try D equals 500mm — a half-meter telescope, pretty large for an amateur but modest for a professional observatory. What's 5 log10(500)? log10 of 500 equals log10 of 5 plus log10 of 100, which is 0.699 plus 2, equals 2.699. Times 5 is 13.495. Adding 1.485, we get: mlim equals 1.485 plus 13.495, equals 14.98."
+      "text": "And the \"aperture\" diameter of the human eye — the black pupil hole in the middle of your eye,"
+    },
+    {
+      "t": 735.68,
+      "text": "the tiny opening light passes through to reach the retina — is about 8mm,"
+    },
+    {
+      "t": 742.28,
+      "text": "roughly the size of a small bean."
+    },
+    {
+      "t": 745.58,
+      "text": "So we have a reference pair:"
+    },
+    {
+      "t": 748.41,
+      "text": "D2 equals 8mm, mlim2 equals 6."
+    },
+    {
+      "t": 751.23,
+      "text": "Using the general formula mlim1 equals mlim2 plus 5 log10(D1) minus 5 log10(D2) — since everything else is equal,"
+    },
+    {
+      "t": 760.19,
+      "text": "only the diameter differs — we plug in:"
+    },
+    {
+      "t": 763.96,
+      "text": "mlim(D) equals 6 plus 5 log10(D) minus 5 log10(8)."
+    },
+    {
+      "t": 768.2,
+      "text": "Let me work this out by hand for you:"
+    },
+    {
+      "t": 772.44,
+      "text": "what's 5 log10(8)?"
+    },
+    {
+      "t": 773.86,
+      "text": "log10 of 8 is about 0.903, times 5 is 4.515."
+    },
+    {
+      "t": 778.57,
+      "text": "So 6 minus 4.515 is 1.485."
+    },
+    {
+      "t": 781.4,
+      "text": "Result:"
+    },
+    {
+      "t": 781.87,
+      "text": "mlim(D) equals 1.485 plus 5 log10(D), with D in millimeters."
+    },
+    {
+      "t": 786.59,
+      "text": "Let's try D equals 500mm — a half-meter telescope,"
+    },
+    {
+      "t": 790.83,
+      "text": "pretty large for an amateur but modest for a professional observatory."
+    },
+    {
+      "t": 796.01,
+      "text": "What's 5 log10(500)?"
+    },
+    {
+      "t": 797.43,
+      "text": "log10 of 500 equals log10 of 5 plus log10 of 100, which is 0.699 plus 2, equals 2.699."
+    },
+    {
+      "t": 805.91,
+      "text": "Times 5 is 13.495."
+    },
+    {
+      "t": 807.8,
+      "text": "Adding 1.485, we get:"
+    },
+    {
+      "t": 809.68,
+      "text": "mlim equals 1.485 plus 13.495, equals 14.98."
     },
     {
       "t": 812.98,
-      "text": "Rounded, that's exactly 15.0 — and this is EXACTLY the number the original slide states: a 50cm telescope reaches a limiting magnitude of about 15.0! Not a coincidence — this is a clean cross-check: the exact formula, with the coefficient 1.485, gives exactly the number the slide quotes. But — and this is a trap worth flagging — the ORIGINAL slide also has a different, \"rounded\" version, written as: mlim equals 6 plus 5 log10(D) minus 5, using the rounded constant \"1\" instead of the precise \"1.485.\" Try it again with D equals 500mm using this rounded formula: mlim equals 6 plus 13.495 minus 5, equals 14.495. Compared to the precise result of 14.98, the difference is 0.485 magnitudes — nearly half a magnitude! This is NOT an error in the slide — the slide itself clearly says this is a \"rounded\" version meant to be easy to remember — but for an inattentive learner, a near-half-magnitude discrepancy can cause real confusion in practical estimates. Let me stress this once more:"
+      "text": "Rounded, that's exactly 15.0 — and this is EXACTLY the number the original slide states:"
+    },
+    {
+      "t": 819.09,
+      "text": "a 50cm telescope reaches a limiting magnitude of about 15.0!"
+    },
+    {
+      "t": 823.16,
+      "text": "Not a coincidence — this is a clean cross-check:"
+    },
+    {
+      "t": 826.83,
+      "text": "the exact formula, with the coefficient 1.485, gives exactly the number the slide quotes."
+    },
+    {
+      "t": 832.53,
+      "text": "But — and this is a trap worth flagging — the ORIGINAL slide also has a different,"
+    },
+    {
+      "t": 839.46,
+      "text": "\"rounded\" version, written as:"
+    },
+    {
+      "t": 841.09,
+      "text": "mlim equals 6 plus 5 log10(D) minus 5,"
+    },
+    {
+      "t": 844.35,
+      "text": "using the rounded constant \"1\" instead of the precise \"1.485.\" Try it again with D equals 500mm using this rounded formula:"
+    },
+    {
+      "t": 852.9,
+      "text": "mlim equals 6 plus 13.495 minus 5, equals 14.495."
+    },
+    {
+      "t": 856.57,
+      "text": "Compared to the precise result of 14.98, the difference is 0.485 magnitudes — nearly half a magnitude!"
+    },
+    {
+      "t": 863.49,
+      "text": "This is NOT an error in the slide — the slide itself clearly says this is a \"rounded\" version meant to be easy to remember — but for an inattentive learner,"
+    },
+    {
+      "t": 876.12,
+      "text": "a near-half-magnitude discrepancy can cause real confusion in practical estimates."
+    },
+    {
+      "t": 880.19,
+      "text": "Let me stress this once more:"
     },
     {
       "t": 882.64,
-      "text": "the worked example on the slide, that number 15.0, uses the PRECISE coefficient 1.485, not the rounded one. And now, tying back to the \"character\" we met back in Part 06 when talking about real camera systems: the SOAO observatory, with a 61cm telescope — that's D equals 610mm. Remember SOAO? We've used this number several times already. Here's another real-world fact about SOAO: the longest possible exposure time WITHOUT an auto-guider is about 200 seconds — beyond that, Earth's rotation starts dragging the image into streaks, losing sharpness. That 200-second figure — you'll see it again right in the next section. Section 3 — mlim proportional to D times t: trading exposure time for depth Section 2 only covered the limiting magnitude for the HUMAN EYE looking through a telescope — that is, direct, instantaneous observation. But with a CCD camera, we get one more variable:"
+      "text": "the worked example on the slide, that number 15.0, uses the PRECISE coefficient 1.485, not the rounded one."
+    },
+    {
+      "t": 889.92,
+      "text": "And now,"
+    },
+    {
+      "t": 890.73,
+      "text": "tying back to the \"character\" we met back in Part 06 when talking about real camera systems:"
+    },
+    {
+      "t": 897.6,
+      "text": "the SOAO observatory, with a 61cm telescope — that's D equals 610mm."
+    },
+    {
+      "t": 902.46,
+      "text": "Remember SOAO?"
+    },
+    {
+      "t": 903.26,
+      "text": "We've used this number several times already."
+    },
+    {
+      "t": 906.1,
+      "text": "Here's another real-world fact about SOAO:"
+    },
+    {
+      "t": 908.52,
+      "text": "the longest possible exposure time WITHOUT an auto-guider is about 200 seconds — beyond that,"
+    },
+    {
+      "t": 914.59,
+      "text": "Earth's rotation starts dragging the image into streaks, losing sharpness."
+    },
+    {
+      "t": 918.63,
+      "text": "That 200-second figure — you'll see it again right in the next section."
+    },
+    {
+      "t": 923.89,
+      "text": "Section 3 — mlim proportional to D times t:"
+    },
+    {
+      "t": 927.53,
+      "text": "trading exposure time for depth Section 2 only covered the limiting magnitude for the HUMAN EYE looking through a telescope — that is,"
+    },
+    {
+      "t": 936.84,
+      "text": "direct, instantaneous observation."
+    },
+    {
+      "t": 938.05,
+      "text": "But with a CCD camera, we get one more variable:"
     },
     {
       "t": 942.09,
-      "text": "exposure time t, and we can expose longer to \"accumulate\" more light, seeing deeper than the eye's limit ever could. Slides 28-29 take a similar approach to Section 2, but this time with two different \"anchor points\": the human eye needs about 200 photons per second to PERCEIVE that light is even there — while an old-style photographic plate needs to accumulate about 50,000 photons to RECORD a point of light on film. From these two anchors, through a derivation similar to Section 2 (I won't repeat every algebraic step, since it's essentially identical — just with the added variable t), the slide arrives at the full formula: mlim equals −4.5 plus 5 log10(D) plus 2.5 log10(t), with D in millimeters, t in seconds. Let me break this formula down more carefully: there are THREE terms. The term 5 log10(D) — exactly as in Section 2, coming from the D² area."
+      "text": "exposure time t, and we can expose longer to \"accumulate\" more light,"
+    },
+    {
+      "t": 946.66,
+      "text": "seeing deeper than the eye's limit ever could."
+    },
+    {
+      "t": 949.7,
+      "text": "Slides 28-29 take a similar approach to Section 2, but this time with two different \"anchor points\":"
+    },
+    {
+      "t": 956.17,
+      "text": "the human eye needs about 200 photons per second to PERCEIVE that light is even there — while an old-style photographic plate needs to accumulate about 50,000 photons to RECORD a point of light on film."
+    },
+    {
+      "t": 969.87,
+      "text": "From these two anchors, through a derivation similar to Section 2 (I won't repeat every algebraic step,"
+    },
+    {
+      "t": 976.34,
+      "text": "since it's essentially identical — just with the added variable t), the slide arrives at the full formula:"
+    },
+    {
+      "t": 983.19,
+      "text": "mlim equals −4.5 plus 5 log10(D) plus 2.5 log10(t), with D in millimeters, t in seconds."
+    },
+    {
+      "t": 989.28,
+      "text": "Let me break this formula down more carefully:"
+    },
+    {
+      "t": 992.33,
+      "text": "there are THREE terms."
+    },
+    {
+      "t": 993.85,
+      "text": "The term 5 log10(D) — exactly as in Section 2, coming from the D² area."
     },
     {
       "t": 999.56,
-      "text": "The term 2.5 log10(t) — NEW, coming from the fact that the longer the exposure, the more photons accumulate, and since the magnitude formula carries a −2.5 coefficient in front of the log of flux, and accumulated flux is directly proportional to t (not to the square root of t, as with S/N in Section 1 — here we're talking about the total accumulated photon count, not the signal-to-noise ratio), we get +2.5 log10(t), exactly HALF the coefficient of D (5 versus 2.5) because D appears squared while t appears to the first power. And the third term, the constant −4.5, comes from combining the two anchor points of 200 photons/second and 50,000 photons. Now, the original slide itself poses an OPEN question, with no ready-made answer: for a half-meter telescope — D equals 500mm — how long an exposure is needed to observe a magnitude-16.5 star? This is Exercise 4 in the Part 3 question bank, and I'm going to solve it right now, step by step."
+      "text": "The term 2.5 log10(t) — NEW, coming from the fact that the longer the exposure,"
+    },
+    {
+      "t": 1005.37,
+      "text": "the more photons accumulate,"
+    },
+    {
+      "t": 1006.92,
+      "text": "and since the magnitude formula carries a −2.5 coefficient in front of the log of flux,"
+    },
+    {
+      "t": 1013.13,
+      "text": "and accumulated flux is directly proportional to t (not to the square root of t,"
+    },
+    {
+      "t": 1018.94,
+      "text": "as with S/N in Section 1 — here we're talking about the total accumulated photon count,"
+    },
+    {
+      "t": 1025.14,
+      "text": "not the signal-to-noise ratio), we get +2.5 log10(t),"
+    },
+    {
+      "t": 1028.24,
+      "text": "exactly HALF the coefficient of D (5 versus 2.5) because D appears squared while t appears to the first power."
+    },
+    {
+      "t": 1036.0,
+      "text": "And the third term, the constant −4.5,"
+    },
+    {
+      "t": 1038.71,
+      "text": "comes from combining the two anchor points of 200 photons/second and 50,000 photons."
+    },
+    {
+      "t": 1043.75,
+      "text": "Now, the original slide itself poses an OPEN question, with no ready-made answer:"
+    },
+    {
+      "t": 1048.79,
+      "text": "for a half-meter telescope — D equals 500mm — how long an exposure is needed to observe a magnitude-16.5 star?"
+    },
+    {
+      "t": 1056.54,
+      "text": "This is Exercise 4 in the Part 3 question bank, and I'm going to solve it right now,"
+    },
+    {
+      "t": 1063.52,
+      "text": "step by step."
     },
     {
       "t": 1064.68,
-      "text": "Picture the CCD's shutter open, and each photon from that faint star dripping down one at a time, like water dripping into an empty bottle — we need to figure out how long we have to \"catch\" it before the bottle is full enough to see clearly. Set up the equation: 16.5 equals −4.5 plus 5 log10(500) plus 2.5 log10(t). Step 1: compute 5 log10(500). We already worked this out in Section 2 — it's 13.495. Step 2: substitute in — 16.5 equals −4.5 plus 13.495 plus 2.5 log10(t). Step 3: combine the two known numbers on the right: −4.5 plus 13.495 equals 8.995. Step 4: so 16.5 equals 8.995 plus 2.5 log10(t), which gives 2.5 log10(t) equals 16.5 minus 8.995, equals 7.505. Step 5: divide both sides by 2.5: log10(t) equals 7.505 divided by 2.5, equals 3.002. Step 6: solve for t: t equals 10 to the power of 3.002. 10 to the 3 is 1000, and 10 to the 0.002 is roughly 1.0046 — so t is approximately 1000 times 1.0046, about 1004.75 seconds. Converting to minutes:"
+      "text": "Picture the CCD's shutter open, and each photon from that faint star dripping down one at a time,"
+    },
+    {
+      "t": 1074.31,
+      "text": "like water dripping into an empty bottle — we need to figure out how long we have to \"catch\" it before the bottle is full enough to see clearly."
+    },
+    {
+      "t": 1089.82,
+      "text": "Set up the equation:"
+    },
+    {
+      "t": 1091.96,
+      "text": "16.5 equals −4.5 plus 5 log10(500) plus 2.5 log10(t)."
+    },
+    {
+      "t": 1096.78,
+      "text": "Step 1:"
+    },
+    {
+      "t": 1097.85,
+      "text": "compute 5 log10(500)."
+    },
+    {
+      "t": 1099.45,
+      "text": "We already worked this out in Section 2 — it's 13.495."
+    },
+    {
+      "t": 1105.34,
+      "text": "Step 2:"
+    },
+    {
+      "t": 1106.41,
+      "text": "substitute in — 16.5 equals −4.5 plus 13.495 plus 2.5 log10(t)."
+    },
+    {
+      "t": 1112.29,
+      "text": "Step 3:"
+    },
+    {
+      "t": 1113.36,
+      "text": "combine the two known numbers on the right:"
+    },
+    {
+      "t": 1117.64,
+      "text": "−4.5 plus 13.495 equals 8.995."
+    },
+    {
+      "t": 1120.31,
+      "text": "Step 4:"
+    },
+    {
+      "t": 1121.38,
+      "text": "so 16.5 equals 8.995 plus 2.5 log10(t), which gives 2.5 log10(t) equals 16.5 minus 8.995, equals 7.505."
+    },
+    {
+      "t": 1130.48,
+      "text": "Step 5:"
+    },
+    {
+      "t": 1131.55,
+      "text": "divide both sides by 2.5:"
+    },
+    {
+      "t": 1134.22,
+      "text": "log10(t) equals 7.505 divided by 2.5, equals 3.002."
+    },
+    {
+      "t": 1138.5,
+      "text": "Step 6:"
+    },
+    {
+      "t": 1139.57,
+      "text": "solve for t:"
+    },
+    {
+      "t": 1141.18,
+      "text": "t equals 10 to the power of 3.002."
+    },
+    {
+      "t": 1145.46,
+      "text": "10 to the 3 is 1000,"
+    },
+    {
+      "t": 1148.67,
+      "text": "and 10 to the 0.002 is roughly 1.0046 — so t is approximately 1000 times 1.0046,"
+    },
+    {
+      "t": 1157.23,
+      "text": "about 1004.75 seconds."
+    },
+    {
+      "t": 1158.83,
+      "text": "Converting to minutes:"
     },
     {
       "t": 1160.44,
-      "text": "1004.75 divided by 60 is about 16.75 minutes — roughly 17 minutes of continuous exposure for a half-meter telescope to catch a magnitude-16.5 star. And to double-check — a good habit I always encourage for EVERY algebra problem — let's plug t equals 1004.75 back into the original formula: −4.5 plus 13.495 plus 2.5 log10(1004.75). log10(1004.75) is about 3.002, times 2.5 is 7.505. Adding it all up: −4.5 plus 13.495 plus 7.505 equals 16.5. Matches exactly — the calculation checks out. Now, a second example, using the real SOAO numbers Section 2 just mentioned: D equals 610mm, t equals 200 seconds — exactly the longest exposure without an auto-guider. Compute mlim: 5 log10(610). log10(610) is about 2.785, times 5 is 13.927. Then 2.5 log10(200): log10(200) is about 2.301, times 2.5 is 5.753. Add it all up: −4.5 plus 13.927 plus 5.753, equals 15.18. So, with the real SOAO telescope, exposing for 200 seconds, you could theoretically catch a star down to magnitude 15.18."
+      "text": "1004.75 divided by 60 is about 16.75 minutes — roughly 17 minutes of continuous exposure for a half-meter telescope to catch a magnitude-16.5 star."
+    },
+    {
+      "t": 1175.01,
+      "text": "And to double-check — a good habit I always encourage for EVERY algebra problem — let's plug t equals 1004.75 back into the original formula:"
+    },
+    {
+      "t": 1190.19,
+      "text": "−4.5 plus 13.495 plus 2.5 log10(1004.75)."
+    },
+    {
+      "t": 1193.84,
+      "text": "log10(1004.75) is about 3.002, times 2.5 is 7.505."
+    },
+    {
+      "t": 1198.7,
+      "text": "Adding it all up:"
+    },
+    {
+      "t": 1201.12,
+      "text": "−4.5 plus 13.495 plus 7.505 equals 16.5."
+    },
+    {
+      "t": 1205.38,
+      "text": "Matches exactly — the calculation checks out."
+    },
+    {
+      "t": 1209.63,
+      "text": "Now, a second example, using the real SOAO numbers Section 2 just mentioned:"
+    },
+    {
+      "t": 1217.52,
+      "text": "D equals 610mm, t equals 200 seconds — exactly the longest exposure without an auto-guider."
+    },
+    {
+      "t": 1226.63,
+      "text": "Compute mlim:"
+    },
+    {
+      "t": 1227.85,
+      "text": "5 log10(610)."
+    },
+    {
+      "t": 1229.06,
+      "text": "log10(610) is about 2.785, times 5 is 13.927."
+    },
+    {
+      "t": 1233.92,
+      "text": "Then 2.5 log10(200):"
+    },
+    {
+      "t": 1235.74,
+      "text": "log10(200) is about 2.301, times 2.5 is 5.753."
+    },
+    {
+      "t": 1240.6,
+      "text": "Add it all up:"
+    },
+    {
+      "t": 1243.03,
+      "text": "−4.5 plus 13.927 plus 5.753, equals 15.18."
+    },
+    {
+      "t": 1247.28,
+      "text": "So, with the real SOAO telescope, exposing for 200 seconds,"
+    },
+    {
+      "t": 1253.35,
+      "text": "you could theoretically catch a star down to magnitude 15.18."
     },
     {
       "t": 1259.42,
-      "text": "But — here's an IMPORTANT trap the original slide itself warns about, and I want to tie it back to what we learned in Part 03 about CCD quantum efficiency, QE: this 15.18 figure is \"best case\" — the BEST POSSIBLE scenario, assuming 100% efficiency! But a real CCD, as we've learned, only has a quantum efficiency QE of about 80 to 90%, plus optical losses through lenses, mirrors, and filters. So the limit ACTUALLY ACHIEVED will be SHALLOWER — that is, BRIGHTER — than that 15.18 figure, NOT deeper. This is a direction that's very easy to get backwards: intuition might tell you \"lower efficiency should be compensated by exposing longer to go deeper\" — but no, here we're asking \"for that exact same 200 seconds, a lower real-world efficiency means the achieved limit is less deep than the ideal 15.18 figure.\" Remember carefully which direction this error goes. Section 4 — Pogson:"
+      "text": "But — here's an IMPORTANT trap the original slide itself warns about,"
+    },
+    {
+      "t": 1263.94,
+      "text": "and I want to tie it back to what we learned in Part 03 about CCD quantum efficiency,"
+    },
+    {
+      "t": 1270.7,
+      "text": "QE:"
+    },
+    {
+      "t": 1271.08,
+      "text": "this 15.18 figure is \"best case\" — the BEST POSSIBLE scenario, assuming 100% efficiency!"
+    },
+    {
+      "t": 1276.34,
+      "text": "But a real CCD, as we've learned, only has a quantum efficiency QE of about 80 to 90%,"
+    },
+    {
+      "t": 1283.11,
+      "text": "plus optical losses through lenses, mirrors, and filters."
+    },
+    {
+      "t": 1286.12,
+      "text": "So the limit ACTUALLY ACHIEVED will be SHALLOWER — that is, BRIGHTER — than that 15.18 figure,"
+    },
+    {
+      "t": 1292.51,
+      "text": "NOT deeper."
+    },
+    {
+      "t": 1293.26,
+      "text": "This is a direction that's very easy to get backwards:"
+    },
+    {
+      "t": 1297.02,
+      "text": "intuition might tell you \"lower efficiency should be compensated by exposing longer to go deeper\" — but no,"
+    },
+    {
+      "t": 1303.79,
+      "text": "here we're asking \"for that exact same 200 seconds,"
+    },
+    {
+      "t": 1307.17,
+      "text": "a lower real-world efficiency means the achieved limit is less deep than the ideal 15.18 figure.\" Remember carefully which direction this error goes."
+    },
+    {
+      "t": 1315.82,
+      "text": "Section 4 — Pogson:"
     },
     {
       "t": 1317.32,
-      "text": "one magnitude equals 2.512 times, five magnitudes equals exactly 100 times Now I want to pause and step back to the foundation of the entire magnitude system we've been using for the last three sections — the Pogson equation. And let me repeat what I said at the start of this part: this section's content comes from Module 05 of the self-study site, quoting directly from Bradt chapter 8 and Kitchin pages 330-331 — not directly from the four original lecture slide decks, even though it's the foundation those slides implicitly rely on. The Pogson equation, written precisely following Kitchin's equation 3.1 and Bradt's equation 8.12: Δm equals m2 minus m1, equals −2.5 log10(F2 divided by F1). In other words: the difference between two magnitudes is related to the RATIO of fluxes through a logarithm. Now, the core question: why the number 2.512 — not 2.5, not 3, but precisely 2.512 — when we say \"a difference of 1 magnitude means a flux ratio of 2.512\"?"
+      "text": "one magnitude equals 2.512 times,"
+    },
+    {
+      "t": 1319.34,
+      "text": "five magnitudes equals exactly 100 times Now I want to pause and step back to the foundation of the entire magnitude system we've been using for the last three sections — the Pogson equation."
+    },
+    {
+      "t": 1333.02,
+      "text": "And let me repeat what I said at the start of this part:"
+    },
+    {
+      "t": 1338.25,
+      "text": "this section's content comes from Module 05 of the self-study site,"
+    },
+    {
+      "t": 1342.68,
+      "text": "quoting directly from Bradt chapter 8 and Kitchin pages 330-331 — not directly from the four original lecture slide decks,"
+    },
+    {
+      "t": 1350.73,
+      "text": "even though it's the foundation those slides implicitly rely on."
+    },
+    {
+      "t": 1354.76,
+      "text": "The Pogson equation, written precisely following Kitchin's equation 3.1 and Bradt's equation 8.12:"
+    },
+    {
+      "t": 1359.99,
+      "text": "Δm equals m2 minus m1, equals −2.5 log10(F2 divided by F1)."
+    },
+    {
+      "t": 1364.42,
+      "text": "In other words:"
+    },
+    {
+      "t": 1365.63,
+      "text": "the difference between two magnitudes is related to the RATIO of fluxes through a logarithm."
+    },
+    {
+      "t": 1371.66,
+      "text": "Now, the core question:"
+    },
+    {
+      "t": 1373.27,
+      "text": "why the number 2.512 — not 2.5, not 3,"
+    },
+    {
+      "t": 1376.9,
+      "text": "but precisely 2.512 — when we say \"a difference of 1 magnitude means a flux ratio of 2.512\"?"
     },
     {
       "t": 1384.14,
-      "text": "The answer, straight from Kitchin page 331: \"the energy ratio... for a difference of exactly one magnitude is 2.512.\" And this number is NOT arbitrary — it was CHOSEN, deliberately, by the person who set up the scale — the 19th-century astronomer Norman Pogson — so that EXACTLY 5 magnitudes corresponds to EXACTLY 100 times in flux. Let me prove this by hand: what is 2.512 to the power of 5? Picture a 5-step staircase going down, each step a magnitude, and with each step down, the brightness drops by exactly 2.512 times — one step \"a bit darker\" than the one before. Compute each multiplication in turn: step 1 down to step 2: 2.512 times 2.512 equals 6.31 (rounded). Step 2 down to step 3: 6.31 times 2.512 is about 15.85. Step 3 down to step 4: 15.85 times 2.512 is about 39.8. Step 4 down to step 5 — the last step: 39.8 times 2.512 is about 100.0. Yes, exactly — go down all 5 steps of that staircase, and the brightness has dropped by exactly 100 times!"
+      "text": "The answer, straight from Kitchin page 331:"
+    },
+    {
+      "t": 1387.19,
+      "text": "\"the energy ratio..."
+    },
+    {
+      "t": 1388.49,
+      "text": "for a difference of exactly one magnitude is 2.512.\" And this number is NOT arbitrary — it was CHOSEN,"
+    },
+    {
+      "t": 1396.77,
+      "text": "deliberately,"
+    },
+    {
+      "t": 1397.2,
+      "text": "by the person who set up the scale — the 19th-century astronomer Norman Pogson — so that EXACTLY 5 magnitudes corresponds to EXACTLY 100 times in flux."
+    },
+    {
+      "t": 1408.95,
+      "text": "Let me prove this by hand:"
+    },
+    {
+      "t": 1411.57,
+      "text": "what is 2.512 to the power of 5?"
+    },
+    {
+      "t": 1415.05,
+      "text": "Picture a 5-step staircase going down, each step a magnitude, and with each step down,"
+    },
+    {
+      "t": 1421.58,
+      "text": "the brightness drops by exactly 2.512 times — one step \"a bit darker\" than the one before."
+    },
+    {
+      "t": 1428.98,
+      "text": "Compute each multiplication in turn:"
+    },
+    {
+      "t": 1431.15,
+      "text": "step 1 down to step 2:"
+    },
+    {
+      "t": 1433.77,
+      "text": "2.512 times 2.512 equals 6.31 (rounded)."
+    },
+    {
+      "t": 1436.38,
+      "text": "Step 2 down to step 3:"
+    },
+    {
+      "t": 1438.99,
+      "text": "6.31 times 2.512 is about 15.85."
+    },
+    {
+      "t": 1441.6,
+      "text": "Step 3 down to step 4:"
+    },
+    {
+      "t": 1444.21,
+      "text": "15.85 times 2.512 is about 39.8."
+    },
+    {
+      "t": 1446.82,
+      "text": "Step 4 down to step 5 — the last step:"
+    },
+    {
+      "t": 1451.18,
+      "text": "39.8 times 2.512 is about 100.0."
+    },
+    {
+      "t": 1453.79,
+      "text": "Yes, exactly — go down all 5 steps of that staircase,"
+    },
+    {
+      "t": 1458.58,
+      "text": "and the brightness has dropped by exactly 100 times!"
     },
     {
       "t": 1462.5,
-      "text": "This isn't a random coincidence of an odd number like 2.512 — quite the opposite, the number 2.512 was CHOSEN, backward, from the requirement that \"5 magnitudes must equal exactly 100 times,\" then solved in reverse: 100 to the power of (1/5) equals 2.512. This is the real HISTORICAL order of Pogson's reasoning, not me reverse-engineering it. And this is the moment for a bit of history: the magnitude scale we use today has its ROOTS in ancient Greece — the astronomer Hipparchus (and later Ptolemy, who systematized it) ranked the brightest stars as magnitude 1, and the faintest ones the naked eye could still see as magnitude 6. This was a SUBJECTIVE scale, based on visual judgment, with no precise physical basis. It wasn't until the 19th century that Norman Pogson \"formalized\" this ancient subjective scale with a rigorous MATHEMATICAL definition:"
+      "text": "This isn't a random coincidence of an odd number like 2.512 — quite the opposite,"
+    },
+    {
+      "t": 1468.26,
+      "text": "the number 2.512 was CHOSEN, backward,"
+    },
+    {
+      "t": 1470.57,
+      "text": "from the requirement that \"5 magnitudes must equal exactly 100 times,\" then solved in reverse:"
+    },
+    {
+      "t": 1476.34,
+      "text": "100 to the power of (1/5) equals 2.512."
+    },
+    {
+      "t": 1479.42,
+      "text": "This is the real HISTORICAL order of Pogson's reasoning, not me reverse-engineering it."
+    },
+    {
+      "t": 1484.42,
+      "text": "And this is the moment for a bit of history:"
+    },
+    {
+      "t": 1488.26,
+      "text": "the magnitude scale we use today has its ROOTS in ancient Greece — the astronomer Hipparchus (and later Ptolemy,"
+    },
+    {
+      "t": 1495.57,
+      "text": "who systematized it) ranked the brightest stars as magnitude 1,"
+    },
+    {
+      "t": 1499.42,
+      "text": "and the faintest ones the naked eye could still see as magnitude 6."
+    },
+    {
+      "t": 1504.42,
+      "text": "This was a SUBJECTIVE scale, based on visual judgment, with no precise physical basis."
+    },
+    {
+      "t": 1509.8,
+      "text": "It wasn't until the 19th century that Norman Pogson \"formalized\" this ancient subjective scale with a rigorous MATHEMATICAL definition:"
     },
     {
       "t": 1517.11,
-      "text": "he DEFINED that 5 magnitudes must correspond to EXACTLY 100 times the flux ratio — which both roughly matched the old subjective scale (a magnitude-1 star does look to the human eye about 100 times brighter than a magnitude-6 star, which is indeed approximately true) and gave a clean mathematical formula for precise computation. That's why we're stuck with this odd number \"2.512\" — it's the solution to the equation x to the 5th equals 100, chosen specifically to PRESERVE the spirit of the old scale while making it mathematically exact. Now, a quick review question: if a star is 10 magnitudes fainter than another, how many times fainter is its flux? Let's reason it out: 10 magnitudes is two sets of \"5 magnitudes.\" Each 5 magnitudes is a factor of 100. So 10 magnitudes is 100 times 100, equals 10,000 times!"
+      "text": "he DEFINED that 5 magnitudes must correspond to EXACTLY 100 times the flux ratio — which both roughly matched the old subjective scale (a magnitude-1 star does look to the human eye about 100 times brighter than a magnitude-6 star,"
+    },
+    {
+      "t": 1531.83,
+      "text": "which is indeed approximately true) and gave a clean mathematical formula for precise computation."
+    },
+    {
+      "t": 1536.98,
+      "text": "That's why we're stuck with this odd number \"2.512\" — it's the solution to the equation x to the 5th equals 100,"
+    },
+    {
+      "t": 1545.07,
+      "text": "chosen specifically to PRESERVE the spirit of the old scale while making it mathematically exact."
+    },
+    {
+      "t": 1550.59,
+      "text": "Now, a quick review question:"
+    },
+    {
+      "t": 1552.43,
+      "text": "if a star is 10 magnitudes fainter than another, how many times fainter is its flux?"
+    },
+    {
+      "t": 1558.32,
+      "text": "Let's reason it out:"
+    },
+    {
+      "t": 1559.79,
+      "text": "10 magnitudes is two sets of \"5 magnitudes.\" Each 5 magnitudes is a factor of 100."
+    },
+    {
+      "t": 1565.68,
+      "text": "So 10 magnitudes is 100 times 100, equals 10,000 times!"
     },
     {
       "t": 1569.36,
-      "text": "That's a huge number, and it gives you a real feel for the fact that the magnitude scale is LOGARITHMIC — just a 10-unit difference in magnitude already means a ten-thousand-fold difference in actual brightness. Section 5 — Distance modulus: m minus M and distance Continuing with Module 05, still quoting Bradt, this time equation 8.20. There's an extremely important quantity in astronomy called \"absolute magnitude,\" denoted M (capital, to distinguish it from lowercase m, the APPARENT magnitude — what we actually observe, which depends on distance). Absolute magnitude M is DEFINED as: the magnitude a star WOULD HAVE, IF it were placed at the standard reference distance of exactly 10 parsecs. The relating formula, called the \"distance modulus\": m minus M equals 5 log10(r divided by 10 parsecs), where r is the star's true distance. Bradt, page 232, gives three specific examples that I'll work through by hand for you, because there's a beautiful pattern here. Example 1:"
+      "text": "That's a huge number,"
+    },
+    {
+      "t": 1570.9,
+      "text": "and it gives you a real feel for the fact that the magnitude scale is LOGARITHMIC — just a 10-unit difference in magnitude already means a ten-thousand-fold difference in actual brightness."
+    },
+    {
+      "t": 1582.87,
+      "text": "Section 5 — Distance modulus:"
+    },
+    {
+      "t": 1584.8,
+      "text": "m minus M and distance Continuing with Module 05, still quoting Bradt, this time equation 8.20."
+    },
+    {
+      "t": 1590.98,
+      "text": "There's an extremely important quantity in astronomy called \"absolute magnitude,\" denoted M (capital,"
+    },
+    {
+      "t": 1596.0,
+      "text": "to distinguish it from lowercase m, the APPARENT magnitude — what we actually observe, which depends on distance)."
+    },
+    {
+      "t": 1602.94,
+      "text": "Absolute magnitude M is DEFINED as:"
+    },
+    {
+      "t": 1605.26,
+      "text": "the magnitude a star WOULD HAVE,"
+    },
+    {
+      "t": 1607.58,
+      "text": "IF it were placed at the standard reference distance of exactly 10 parsecs."
+    },
+    {
+      "t": 1612.6,
+      "text": "The relating formula, called the \"distance modulus\":"
+    },
+    {
+      "t": 1615.3,
+      "text": "m minus M equals 5 log10(r divided by 10 parsecs), where r is the star's true distance."
+    },
+    {
+      "t": 1621.86,
+      "text": "Bradt, page 232, gives three specific examples that I'll work through by hand for you,"
+    },
+    {
+      "t": 1627.65,
+      "text": "because there's a beautiful pattern here."
+    },
+    {
+      "t": 1629.97,
+      "text": "Example 1:"
     },
     {
       "t": 1630.74,
-      "text": "if m minus M equals 5, then r equals 10 parsecs times 10 to the power of (5/5), equals 10 parsecs times 10 to the 1, equals 10 times 10, equals 100 parsecs. Example 2: if m minus M equals 10, then r equals 10 parsecs times 10 to the power of (10/5), equals 10 times 10 squared, equals 10 times 100, equals 1000 parsecs. Example 3: if m minus M equals 15, then r equals 10 parsecs times 10 to the power of (15/5), equals 10 times 10 cubed, equals 10 times 1000, equals 10,000 parsecs. Do you notice the PATTERN? Every time (m minus M) increases by 5, the distance multiplies by exactly 10! From 100 up to 1000 (a 10-fold jump as m−M goes from 5 to 10), then from 1000 up to 10,000 (again a 10-fold jump as m−M goes from 10 to 15). This is a direct consequence of the formula having a log10 shape — every time the exponent of 10 increases by 1, the result multiplies by 10 — and because the formula divides by 5, every 5-unit increase in (m minus M) bumps the exponent by exactly 1."
+      "text": "if m minus M equals 5, then r equals 10 parsecs times 10 to the power of (5/5),"
+    },
+    {
+      "t": 1637.57,
+      "text": "equals 10 parsecs times 10 to the 1, equals 10 times 10, equals 100 parsecs."
+    },
+    {
+      "t": 1643.26,
+      "text": "Example 2:"
+    },
+    {
+      "t": 1644.01,
+      "text": "if m minus M equals 10, then r equals 10 parsecs times 10 to the power of (10/5),"
+    },
+    {
+      "t": 1650.84,
+      "text": "equals 10 times 10 squared, equals 10 times 100, equals 1000 parsecs."
+    },
+    {
+      "t": 1655.39,
+      "text": "Example 3:"
+    },
+    {
+      "t": 1656.15,
+      "text": "if m minus M equals 15, then r equals 10 parsecs times 10 to the power of (15/5),"
+    },
+    {
+      "t": 1662.98,
+      "text": "equals 10 times 10 cubed, equals 10 times 1000, equals 10,000 parsecs."
+    },
+    {
+      "t": 1667.53,
+      "text": "Do you notice the PATTERN?"
+    },
+    {
+      "t": 1669.42,
+      "text": "Every time (m minus M) increases by 5, the distance multiplies by exactly 10!"
+    },
+    {
+      "t": 1674.73,
+      "text": "From 100 up to 1000 (a 10-fold jump as m−M goes from 5 to 10),"
+    },
+    {
+      "t": 1680.42,
+      "text": "then from 1000 up to 10,000 (again a 10-fold jump as m−M goes from 10 to 15)."
+    },
+    {
+      "t": 1686.87,
+      "text": "This is a direct consequence of the formula having a log10 shape — every time the exponent of 10 increases by 1,"
+    },
+    {
+      "t": 1695.21,
+      "text": "the result multiplies by 10 — and because the formula divides by 5,"
+    },
+    {
+      "t": 1700.14,
+      "text": "every 5-unit increase in (m minus M) bumps the exponent by exactly 1."
     },
     {
       "t": 1705.08,
-      "text": "Now, an illustrative example to give you a sense of scale — and I have to flag this right away: the number I'm about to use, the Sun's absolute magnitude, MV equals 4.83, is a STANDARD PHYSICAL CONSTANT in astronomy, NOT quoted from any slide in the four original lecture decks of this course — I'm using it as general background knowledge of the field, not content directly taught in this course. If we took our Sun and placed it at a distance of 10,000 parsecs — exactly the distance from example 3 above — what would the Sun's apparent magnitude be? From the formula m minus M equals 15 (at 10,000 parsecs), and M equals 4.83, we get m equals 15 plus 4.83, equals about 19.83, rounding to roughly 20. Just think about that:"
+      "text": "Now,"
+    },
+    {
+      "t": 1705.43,
+      "text": "an illustrative example to give you a sense of scale — and I have to flag this right away:"
+    },
+    {
+      "t": 1712.09,
+      "text": "the number I'm about to use, the Sun's absolute magnitude, MV equals 4.83,"
+    },
+    {
+      "t": 1716.64,
+      "text": "is a STANDARD PHYSICAL CONSTANT in astronomy,"
+    },
+    {
+      "t": 1719.1,
+      "text": "NOT quoted from any slide in the four original lecture decks of this course — I'm using it as general background knowledge of the field,"
+    },
+    {
+      "t": 1727.86,
+      "text": "not content directly taught in this course."
+    },
+    {
+      "t": 1730.32,
+      "text": "If we took our Sun and placed it at a distance of 10,000 parsecs — exactly the distance from example 3 above — what would the Sun's apparent magnitude be?"
+    },
+    {
+      "t": 1740.84,
+      "text": "From the formula m minus M equals 15 (at 10,000 parsecs), and M equals 4.83,"
+    },
+    {
+      "t": 1746.09,
+      "text": "we get m equals 15 plus 4.83, equals about 19.83, rounding to roughly 20."
+    },
+    {
+      "t": 1751.0,
+      "text": "Just think about that:"
     },
     {
       "t": 1752.4,
-      "text": "our Sun — that blinding ball of fire, too bright to look straight at, the source of life for our entire planet — if you pulled it out to 10,000 parsecs, it would shrink from a disk of fire lighting up the whole sky into a TINY SPECK OF LIGHT, so faint it would barely be distinguishable from other dots on the night sky, at magnitude 20! And recall from Section 2: the naked eye can only see down to magnitude 6. So at that distance, the Sun is fainter than the naked-eye limit by 14 magnitudes — and by the rule we just learned in Section 4 (every 5 magnitudes is a factor of 100, and we can derive the general formula 2.512 to the 14th power), this works out to the Sun being about 630,000 times fainter than the naked-eye limit! This is exactly why we need powerful telescopes to see stars at truly cosmological distances. One last question for this section: if we know BOTH the m and M values of a star, how do we work out its distance? Solve the equation in reverse:"
+      "text": "our Sun — that blinding ball of fire, too bright to look straight at,"
+    },
+    {
+      "t": 1756.79,
+      "text": "the source of life for our entire planet — if you pulled it out to 10,000 parsecs,"
+    },
+    {
+      "t": 1762.1,
+      "text": "it would shrink from a disk of fire lighting up the whole sky into a TINY SPECK OF LIGHT,"
+    },
+    {
+      "t": 1768.05,
+      "text": "so faint it would barely be distinguishable from other dots on the night sky, at magnitude 20!"
+    },
+    {
+      "t": 1773.37,
+      "text": "And recall from Section 2:"
+    },
+    {
+      "t": 1774.93,
+      "text": "the naked eye can only see down to magnitude 6."
+    },
+    {
+      "t": 1778.06,
+      "text": "So at that distance,"
+    },
+    {
+      "t": 1779.31,
+      "text": "the Sun is fainter than the naked-eye limit by 14 magnitudes — and by the rule we just learned in Section 4 (every 5 magnitudes is a factor of 100,"
+    },
+    {
+      "t": 1788.7,
+      "text": "and we can derive the general formula 2.512 to the 14th power),"
+    },
+    {
+      "t": 1792.46,
+      "text": "this works out to the Sun being about 630,000 times fainter than the naked-eye limit!"
+    },
+    {
+      "t": 1797.15,
+      "text": "This is exactly why we need powerful telescopes to see stars at truly cosmological distances."
+    },
+    {
+      "t": 1801.84,
+      "text": "One last question for this section:"
+    },
+    {
+      "t": 1803.72,
+      "text": "if we know BOTH the m and M values of a star,"
+    },
+    {
+      "t": 1807.47,
+      "text": "how do we work out its distance?"
+    },
+    {
+      "t": 1809.66,
+      "text": "Solve the equation in reverse:"
     },
     {
       "t": 1811.23,
-      "text": "from m minus M equals 5 log10(r/10pc), we get log10(r/10pc) equals (m minus M) divided by 5, so r/10pc equals 10 to the power of [(m minus M)/5], and finally: r equals 10 parsecs times 10 to the power of [(m minus M) divided by 5]. This is the MOST BASIC tool astronomers use to measure distances to stars and galaxies — just know the measured apparent brightness AND the absolute brightness (inferred from the star's type, its spectrum, or other methods), and you get the distance immediately. Section 6 — The AB magnitude system: no reference star needed Now let's move to a DIFFERENT brightness-measurement system — a more modern one, and this is where I need to repeat the important flag from the start of this part: this section's content comes from Part 4, slide 19, the GUEST lecture by Mr. Javier Álvarez-Márquez at VSOA9, NOT Mr. Phạm Tuấn Anh's. I'm repeating this clearly so you don't mix up these two bodies of knowledge, two instructors, two different contexts within the same course."
+      "text": "from m minus M equals 5 log10(r/10pc), we get log10(r/10pc) equals (m minus M) divided by 5,"
+    },
+    {
+      "t": 1817.68,
+      "text": "so r/10pc equals 10 to the power of [(m minus M)/5], and finally:"
+    },
+    {
+      "t": 1822.62,
+      "text": "r equals 10 parsecs times 10 to the power of [(m minus M) divided by 5]."
+    },
+    {
+      "t": 1828.7,
+      "text": "This is the MOST BASIC tool astronomers use to measure distances to stars and galaxies — just know the measured apparent brightness AND the absolute brightness (inferred from the star's type,"
+    },
+    {
+      "t": 1840.47,
+      "text": "its spectrum, or other methods), and you get the distance immediately."
+    },
+    {
+      "t": 1844.65,
+      "text": "Section 6 — The AB magnitude system:"
+    },
+    {
+      "t": 1847.31,
+      "text": "no reference star needed Now let's move to a DIFFERENT brightness-measurement system — a more modern one,"
+    },
+    {
+      "t": 1853.76,
+      "text": "and this is where I need to repeat the important flag from the start of this part:"
+    },
+    {
+      "t": 1860.22,
+      "text": "this section's content comes from Part 4, slide 19, the GUEST lecture by Mr."
+    },
+    {
+      "t": 1865.53,
+      "text": "Javier Álvarez-Márquez at VSOA9, NOT Mr."
+    },
+    {
+      "t": 1867.81,
+      "text": "Phạm Tuấn Anh's."
+    },
+    {
+      "t": 1868.95,
+      "text": "I'm repeating this clearly so you don't mix up these two bodies of knowledge, two instructors,"
+    },
+    {
+      "t": 1875.03,
+      "text": "two different contexts within the same course."
     },
     {
       "t": 1877.69,
-      "text": "The classic magnitude system we usually hear about — the UBVRI system, or more broadly the Vega system — DEFINES the zero point of the scale based on ONE SPECIFIC STAR: Vega, which by convention is assigned magnitude 0 in every color band. This is the traditional approach, but it has one limitation: you always need a \"reference star\" to compare against, and precisely re-measuring Vega's true brightness, for every instrument, every wavelength band, is no simple task. The AB magnitude system was created to solve exactly that problem. It's defined from an ABSOLUTE FLUX CALIBRATION — meaning the zero point isn't tied to any particular star, but to ONE FIXED PHYSICAL NUMBER: 3631 Jansky (a unit of radio/infrared flux, abbreviated Jy). The formula: mAB is approximately −2.5 log10(fν divided by 3631 Jy). And this formula can be written in THREE EQUIVALENT FORMS, depending on which units you plug the flux in as — I'll read out all three, exactly as the slide states them:"
+      "text": "The classic magnitude system we usually hear about — the UBVRI system,"
+    },
+    {
+      "t": 1882.36,
+      "text": "or more broadly the Vega system — DEFINES the zero point of the scale based on ONE SPECIFIC STAR:"
+    },
+    {
+      "t": 1889.76,
+      "text": "Vega, which by convention is assigned magnitude 0 in every color band."
+    },
+    {
+      "t": 1894.43,
+      "text": "This is the traditional approach, but it has one limitation:"
+    },
+    {
+      "t": 1898.32,
+      "text": "you always need a \"reference star\" to compare against, and precisely re-measuring Vega's true brightness, for every instrument,"
+    },
+    {
+      "t": 1905.33,
+      "text": "every wavelength band, is no simple task."
+    },
+    {
+      "t": 1908.06,
+      "text": "The AB magnitude system was created to solve exactly that problem."
+    },
+    {
+      "t": 1912.34,
+      "text": "It's defined from an ABSOLUTE FLUX CALIBRATION — meaning the zero point isn't tied to any particular star,"
+    },
+    {
+      "t": 1919.35,
+      "text": "but to ONE FIXED PHYSICAL NUMBER:"
+    },
+    {
+      "t": 1921.69,
+      "text": "3631 Jansky (a unit of radio/infrared flux, abbreviated Jy)."
+    },
+    {
+      "t": 1925.19,
+      "text": "The formula:"
+    },
+    {
+      "t": 1925.97,
+      "text": "mAB is approximately −2.5 log10(fν divided by 3631 Jy)."
+    },
+    {
+      "t": 1929.48,
+      "text": "And this formula can be written in THREE EQUIVALENT FORMS,"
+    },
+    {
+      "t": 1933.37,
+      "text": "depending on which units you plug the flux in as — I'll read out all three,"
+    },
+    {
+      "t": 1939.6,
+      "text": "exactly as the slide states them:"
     },
     {
       "t": 1941.94,
-      "text": "the first form, as just stated, dividing by 3631 Jy. The second form, if you plug in flux directly in Jansky units (without dividing), the equivalent formula is: mAB equals −2.5 log10(fν in Jy) PLUS 8.90 — that 8.90 is exactly −2.5 log10(1/3631), with the zero-point constant already folded in. The third form, if your flux is in cgs units — erg per second, per square centimeter, per Hertz — the formula is: mAB equals −2.5 log10(fν in cgs) MINUS 48.60. These three formulas are completely mathematically equivalent — they only differ in how the zero-point constant gets folded in depending on the input unit, not in any underlying physical difference. And here's a point worth EMPHASIZING: the AB mag system does NOT need a reference star like Vega in the classic UBVRI system."
+      "text": "the first form, as just stated, dividing by 3631 Jy."
+    },
+    {
+      "t": 1946.38,
+      "text": "The second form, if you plug in flux directly in Jansky units (without dividing), the equivalent formula is:"
+    },
+    {
+      "t": 1954.37,
+      "text": "mAB equals −2.5 log10(fν in Jy) PLUS 8.90 — that 8.90 is exactly −2.5 log10(1/3631),"
+    },
+    {
+      "t": 1961.03,
+      "text": "with the zero-point constant already folded in."
+    },
+    {
+      "t": 1964.13,
+      "text": "The third form, if your flux is in cgs units — erg per second, per square centimeter,"
+    },
+    {
+      "t": 1971.68,
+      "text": "per Hertz — the formula is:"
+    },
+    {
+      "t": 1974.35,
+      "text": "mAB equals −2.5 log10(fν in cgs) MINUS 48.60."
+    },
+    {
+      "t": 1977.9,
+      "text": "These three formulas are completely mathematically equivalent — they only differ in how the zero-point constant gets folded in depending on the input unit,"
+    },
+    {
+      "t": 1988.55,
+      "text": "not in any underlying physical difference."
+    },
+    {
+      "t": 1991.22,
+      "text": "And here's a point worth EMPHASIZING:"
+    },
+    {
+      "t": 1993.88,
+      "text": "the AB mag system does NOT need a reference star like Vega in the classic UBVRI system."
     },
     {
       "t": 2001.43,
-      "text": "Picture a physical lab scale, with a \"0 grams\" mark engraved right into the body of the scale, built in, permanent — you don't need to carry around some reference weight to compare against every time you weigh something, you just put the object on and read the number right off. The zero point of AB mag, at 3631 Jy, is exactly like that built-in \"0 grams\" mark — a fixed PHYSICAL NUMBER, not \"the brightness of some particular star\" that you have to go re-observe every time you measure. This is exactly why it's called an \"absolute flux calibration\" — you don't need to re-observe Vega every single time, you just need to know the true physical flux, in standard physical units (Jansky or cgs), and you can compute the AB magnitude right away. Now, a concrete numerical example, and this is a special occasion because we'll be REUSING these exact numbers — the flux of the galaxy GNz11 — in the final two parts of this whole podcast, Part 09 and Part 10."
+      "text": "Picture a physical lab scale, with a \"0 grams\" mark engraved right into the body of the scale,"
+    },
+    {
+      "t": 2007.39,
+      "text": "built in,"
+    },
+    {
+      "t": 2008.06,
+      "text": "permanent — you don't need to carry around some reference weight to compare against every time you weigh something,"
+    },
+    {
+      "t": 2014.35,
+      "text": "you just put the object on and read the number right off."
+    },
+    {
+      "t": 2018.33,
+      "text": "The zero point of AB mag, at 3631 Jy,"
+    },
+    {
+      "t": 2021.31,
+      "text": "is exactly like that built-in \"0 grams\" mark — a fixed PHYSICAL NUMBER,"
+    },
+    {
+      "t": 2025.62,
+      "text": "not \"the brightness of some particular star\" that you have to go re-observe every time you measure."
+    },
+    {
+      "t": 2031.26,
+      "text": "This is exactly why it's called an \"absolute flux calibration\" — you don't need to re-observe Vega every single time,"
+    },
+    {
+      "t": 2037.88,
+      "text": "you just need to know the true physical flux, in standard physical units (Jansky or cgs),"
+    },
+    {
+      "t": 2043.19,
+      "text": "and you can compute the AB magnitude right away."
+    },
+    {
+      "t": 2046.17,
+      "text": "Now, a concrete numerical example,"
+    },
+    {
+      "t": 2047.83,
+      "text": "and this is a special occasion because we'll be REUSING these exact numbers — the flux of the galaxy GNz11 — in the final two parts of this whole podcast,"
+    },
+    {
+      "t": 2057.77,
+      "text": "Part 09 and Part 10."
     },
     {
       "t": 2059.43,
-      "text": "According to Exercise 1 of Part 4, with a measured flux of F150W equals 68 nanoJansky (abbreviated nJy — that is, 68 times 10 to the minus 9 Jansky): converting to Jy, 68 nJy equals 6.8 times 10 to the minus 8 Jy. Applying the second form of the formula: m equals −2.5 log10(6.8 times 10 to the minus 8) plus 8.90. log10(6.8 times 10 to the minus 8) equals log10(6.8) plus (−8), equals 0.833 minus 8, equals −7.167. Times −2.5: −2.5 times (−7.167) equals 17.919. Add 8.90: 17.919 plus 8.90 equals 26.819, rounding to 26.8 — and this is EXACTLY the number the original slide states for F150W! A perfect match. Let's do another one with flux F200W equals 157 nJy: converting to Jy, that's 1.57 times 10 to the minus 7. log10(1.57) is about 0.196, plus (−7) equals −6.804. Times −2.5: 17.010. Add 8.90: 25.91, rounding to 25.9 — again matching exactly what the slide states! These two calculations confirm:"
+      "text": "According to Exercise 1 of Part 4,"
+    },
+    {
+      "t": 2063.6,
+      "text": "with a measured flux of F150W equals 68 nanoJansky (abbreviated nJy — that is,"
+    },
+    {
+      "t": 2071.93,
+      "text": "68 times 10 to the minus 9 Jansky):"
+    },
+    {
+      "t": 2076.7,
+      "text": "converting to Jy, 68 nJy equals 6.8 times 10 to the minus 8 Jy."
+    },
+    {
+      "t": 2085.03,
+      "text": "Applying the second form of the formula:"
+    },
+    {
+      "t": 2089.2,
+      "text": "m equals −2.5 log10(6.8 times 10 to the minus 8) plus 8.90."
+    },
+    {
+      "t": 2096.35,
+      "text": "log10(6.8 times 10 to the minus 8) equals log10(6.8) plus (−8), equals 0.833 minus 8, equals −7.167."
+    },
+    {
+      "t": 2106.47,
+      "text": "Times −2.5:"
+    },
+    {
+      "t": 2107.67,
+      "text": "−2.5 times (−7.167) equals 17.919."
+    },
+    {
+      "t": 2110.64,
+      "text": "Add 8.90:"
+    },
+    {
+      "t": 2111.83,
+      "text": "17.919 plus 8.90 equals 26.819,"
+    },
+    {
+      "t": 2114.81,
+      "text": "rounding to 26.8 — and this is EXACTLY the number the original slide states for F150W!"
+    },
+    {
+      "t": 2124.34,
+      "text": "A perfect match."
+    },
+    {
+      "t": 2126.13,
+      "text": "Let's do another one with flux F200W equals 157 nJy:"
+    },
+    {
+      "t": 2132.08,
+      "text": "converting to Jy, that's 1.57 times 10 to the minus 7."
+    },
+    {
+      "t": 2138.63,
+      "text": "log10(1.57) is about 0.196, plus (−7) equals −6.804."
+    },
+    {
+      "t": 2143.4,
+      "text": "Times −2.5:"
+    },
+    {
+      "t": 2144.59,
+      "text": "17.010."
+    },
+    {
+      "t": 2145.18,
+      "text": "Add 8.90:"
+    },
+    {
+      "t": 2146.37,
+      "text": "25.91, rounding to 25.9 — again matching exactly what the slide states!"
+    },
+    {
+      "t": 2153.52,
+      "text": "These two calculations confirm:"
     },
     {
       "t": 2155.9,
-      "text": "the AB-magnitude formula, AND the GNz11 flux table the slide publishes, are CONSISTENT with each other — a beautiful cross-check, exactly the \"trust but verify\" spirit this whole learning project has followed throughout. And one last question for this section: why do modern astronomical surveys, like JWST, prefer the AB mag system over the classic Vega system? Answer: because AB mag doesn't depend on having to re-measure some specific reference star for every new instrument, every new wavelength band — it's a PURELY PHYSICAL definition, the easiest to apply consistently across a huge range of different instruments, a huge range of different wavelength bands, without ever worrying about \"what Vega looks like\" in each of those bands. Section 7 — Reading color from the AB-mag table: a spectral fingerprint Now let's look at the full GNz11 AB-mag table that slide 21 publishes — with 5 different JWST/NIRCam color bands."
+      "text": "the AB-magnitude formula, AND the GNz11 flux table the slide publishes,"
+    },
+    {
+      "t": 2160.07,
+      "text": "are CONSISTENT with each other — a beautiful cross-check,"
+    },
+    {
+      "t": 2163.49,
+      "text": "exactly the \"trust but verify\" spirit this whole learning project has followed throughout."
+    },
+    {
+      "t": 2168.41,
+      "text": "And one last question for this section:"
+    },
+    {
+      "t": 2171.07,
+      "text": "why do modern astronomical surveys, like JWST, prefer the AB mag system over the classic Vega system?"
+    },
+    {
+      "t": 2177.51,
+      "text": "Answer:"
+    },
+    {
+      "t": 2177.89,
+      "text": "because AB mag doesn't depend on having to re-measure some specific reference star for every new instrument,"
+    },
+    {
+      "t": 2184.34,
+      "text": "every new wavelength band — it's a PURELY PHYSICAL definition,"
+    },
+    {
+      "t": 2188.13,
+      "text": "the easiest to apply consistently across a huge range of different instruments,"
+    },
+    {
+      "t": 2192.68,
+      "text": "a huge range of different wavelength bands,"
+    },
+    {
+      "t": 2195.33,
+      "text": "without ever worrying about \"what Vega looks like\" in each of those bands."
+    },
+    {
+      "t": 2200.26,
+      "text": "Section 7 — Reading color from the AB-mag table:"
+    },
+    {
+      "t": 2203.68,
+      "text": "a spectral fingerprint Now let's look at the full GNz11 AB-mag table that slide 21 publishes — with 5 different JWST/NIRCam color bands."
     },
     {
       "t": 2212.4,
-      "text": "Among them, F150W has an AB magnitude of 26.8 — the FAINTEST of the five bands. And F200W has an AB magnitude of 25.9 — the BRIGHTEST of the five. The difference between the two bands: 26.8 minus 25.9, equals 0.9 magnitudes. And I want to REPEAT, deliberately, a convention that trips people up a lot: a SMALLER magnitude number means BRIGHTER. This is EXACTLY the same trap we ran into back in Part 02, talking about sky brightness — \"a smaller mag/arcsec² means a BRIGHTER sky,\" a convention that runs opposite to normal intuition, and now it shows up again here: F200W, with the smaller number 25.9, compared to F150W's larger number 26.8, is BRIGHTER. I'm repeating this again because it's ONE convention that runs through the entire course, easy to get confused anywhere a magnitude value shows up."
+      "text": "Among them, F150W has an AB magnitude of 26.8 — the FAINTEST of the five bands."
+    },
+    {
+      "t": 2219.12,
+      "text": "And F200W has an AB magnitude of 25.9 — the BRIGHTEST of the five."
+    },
+    {
+      "t": 2225.01,
+      "text": "The difference between the two bands:"
+    },
+    {
+      "t": 2227.53,
+      "text": "26.8 minus 25.9, equals 0.9 magnitudes."
+    },
+    {
+      "t": 2230.06,
+      "text": "And I want to REPEAT, deliberately, a convention that trips people up a lot:"
+    },
+    {
+      "t": 2235.94,
+      "text": "a SMALLER magnitude number means BRIGHTER."
+    },
+    {
+      "t": 2238.47,
+      "text": "This is EXACTLY the same trap we ran into back in Part 02,"
+    },
+    {
+      "t": 2243.93,
+      "text": "talking about sky brightness — \"a smaller mag/arcsec² means a BRIGHTER sky,\" a convention that runs opposite to normal intuition,"
+    },
+    {
+      "t": 2252.34,
+      "text": "and now it shows up again here:"
+    },
+    {
+      "t": 2255.29,
+      "text": "F200W, with the smaller number 25.9, compared to F150W's larger number 26.8, is BRIGHTER."
+    },
+    {
+      "t": 2261.17,
+      "text": "I'm repeating this again because it's ONE convention that runs through the entire course,"
+    },
+    {
+      "t": 2267.06,
+      "text": "easy to get confused anywhere a magnitude value shows up."
     },
     {
       "t": 2271.27,
-      "text": "This 0.9-magnitude difference isn't random — it's exactly the photometric FINGERPRINT of a physical phenomenon called the \"Lyman break.\" Picture in your head a light curve, drawn across a page, with the horizontal axis being wavelength, from left (blue, short) to right (red, long): that curve runs almost perfectly FLAT, smooth, from the middle of the page onward — that's the galaxy's light at the longer-wavelength bands. But at a certain point, toward the left, the curve suddenly DROPS nearly to the floor, like a sheer cliff, like a light switch flicked off — that's exactly the Lyman-break \"cliff,\" sitting right in the middle of the F150W filter's passband, which is why that band measures so much fainter than the bands to its right. We'll learn the FULL physical mechanism behind this \"cliff of light\" in the upcoming Part 09 — for now, I just want you to hold onto that image:"
+      "text": "This 0.9-magnitude difference isn't random — it's exactly the photometric FINGERPRINT of a physical phenomenon called the \"Lyman break.\" Picture in your head a light curve,"
+    },
+    {
+      "t": 2280.23,
+      "text": "drawn across a page, with the horizontal axis being wavelength, from left (blue, short) to right (red, long):"
+    },
+    {
+      "t": 2286.43,
+      "text": "that curve runs almost perfectly FLAT, smooth,"
+    },
+    {
+      "t": 2288.85,
+      "text": "from the middle of the page onward — that's the galaxy's light at the longer-wavelength bands."
+    },
+    {
+      "t": 2294.36,
+      "text": "But at a certain point, toward the left, the curve suddenly DROPS nearly to the floor,"
+    },
+    {
+      "t": 2299.88,
+      "text": "like a sheer cliff,"
+    },
+    {
+      "t": 2301.25,
+      "text": "like a light switch flicked off — that's exactly the Lyman-break \"cliff,\" sitting right in the middle of the F150W filter's passband,"
+    },
+    {
+      "t": 2308.84,
+      "text": "which is why that band measures so much fainter than the bands to its right."
+    },
+    {
+      "t": 2314.01,
+      "text": "We'll learn the FULL physical mechanism behind this \"cliff of light\" in the upcoming Part 09 — for now,"
+    },
+    {
+      "t": 2320.56,
+      "text": "I just want you to hold onto that image:"
     },
     {
       "t": 2323.66,
-      "text": "the BRIGHTNESS DIFFERENCE between color bands, that sudden \"cliff,\" is exactly how astronomers DETECT extremely distant galaxies like GNz11, even before any detailed spectrum is available. It's a beautiful example of how one simple photometric number — just the subtraction of two AB magnitudes — carries deep physical information about a galaxy's cosmological distance. Section 8 — Measuring proper motion with a real camera Now, let's rewind a bit, back to Part 01 of this podcast — the very first part, where we learned the formula for a star's proper motion, denoted μ. Back then, we used Exercise SA-28, and the formula was given to us without fully explaining WHY it works. Now, having gone through Part 02 and Part 06 (camera systems, plate scale), and Part 07 (PSF, positional precision), we finally have all the tools to understand that formula completely. The formula is: μ equals (Δpixel times plate scale) divided by Δtime."
+      "text": "the BRIGHTNESS DIFFERENCE between color bands,"
+    },
+    {
+      "t": 2326.1,
+      "text": "that sudden \"cliff,\" is exactly how astronomers DETECT extremely distant galaxies like GNz11,"
+    },
+    {
+      "t": 2331.38,
+      "text": "even before any detailed spectrum is available."
+    },
+    {
+      "t": 2334.22,
+      "text": "It's a beautiful example of how one simple photometric number — just the subtraction of two AB magnitudes — carries deep physical information about a galaxy's cosmological distance."
+    },
+    {
+      "t": 2345.59,
+      "text": "Section 8 — Measuring proper motion with a real camera Now, let's rewind a bit,"
+    },
+    {
+      "t": 2351.68,
+      "text": "back to Part 01 of this podcast — the very first part,"
+    },
+    {
+      "t": 2356.56,
+      "text": "where we learned the formula for a star's proper motion, denoted μ."
+    },
+    {
+      "t": 2361.43,
+      "text": "Back then, we used Exercise SA-28,"
+    },
+    {
+      "t": 2363.87,
+      "text": "and the formula was given to us without fully explaining WHY it works."
+    },
+    {
+      "t": 2369.15,
+      "text": "Now, having gone through Part 02 and Part 06 (camera systems, plate scale), and Part 07 (PSF,"
+    },
+    {
+      "t": 2376.05,
+      "text": "positional precision), we finally have all the tools to understand that formula completely."
+    },
+    {
+      "t": 2381.33,
+      "text": "The formula is:"
+    },
+    {
+      "t": 2382.55,
+      "text": "μ equals (Δpixel times plate scale) divided by Δtime."
     },
     {
       "t": 2386.2,
-      "text": "For this formula to work correctly, you need THREE conditions, each corresponding to a separate part we've already covered. Condition one: you must know the camera's plate scale PRECISELY — that is, how many arcseconds correspond to one pixel — this is Part 02 and Part 06 content. Condition two: you must be able to measure the star's position on the image with high PRECISION — and that precision is limited by the PSF, by the fact that light from a point gets \"smeared\" into a blob of finite size — this is Part 07 content. Condition three: you need a sufficiently long TIME SPAN between the two exposures — called the time baseline — so that the proper motion μ, which is tiny each year, accumulates enough to be measurable clearly, above the positional noise — this is exactly the opening lesson of Part 01. See that? A formula that looks deceptively simple, μ equals Δpixel times plate scale divided by Δtime, is actually a SYNTHESIS of three seemingly separate bodies of knowledge:"
+      "text": "For this formula to work correctly, you need THREE conditions,"
+    },
+    {
+      "t": 2389.69,
+      "text": "each corresponding to a separate part we've already covered."
+    },
+    {
+      "t": 2392.83,
+      "text": "Condition one:"
+    },
+    {
+      "t": 2393.52,
+      "text": "you must know the camera's plate scale PRECISELY — that is,"
+    },
+    {
+      "t": 2397.36,
+      "text": "how many arcseconds correspond to one pixel — this is Part 02 and Part 06 content."
+    },
+    {
+      "t": 2402.93,
+      "text": "Condition two:"
+    },
+    {
+      "t": 2403.63,
+      "text": "you must be able to measure the star's position on the image with high PRECISION — and that precision is limited by the PSF,"
+    },
+    {
+      "t": 2411.99,
+      "text": "by the fact that light from a point gets \"smeared\" into a blob of finite size — this is Part 07 content."
+    },
+    {
+      "t": 2419.66,
+      "text": "Condition three:"
+    },
+    {
+      "t": 2420.36,
+      "text": "you need a sufficiently long TIME SPAN between the two exposures — called the time baseline — so that the proper motion μ,"
+    },
+    {
+      "t": 2428.37,
+      "text": "which is tiny each year, accumulates enough to be measurable clearly,"
+    },
+    {
+      "t": 2432.21,
+      "text": "above the positional noise — this is exactly the opening lesson of Part 01."
+    },
+    {
+      "t": 2437.09,
+      "text": "See that?"
+    },
+    {
+      "t": 2437.78,
+      "text": "A formula that looks deceptively simple, μ equals Δpixel times plate scale divided by Δtime,"
+    },
+    {
+      "t": 2443.01,
+      "text": "is actually a SYNTHESIS of three seemingly separate bodies of knowledge:"
     },
     {
       "t": 2446.84,
-      "text": "astronomical coordinate systems and position measurement, camera design, and the optical physics of the PSF. This is exactly the spirit of this whole course — every body of knowledge, however separately it's taught, eventually HAS to come back together when you do real science. Section 9 — Summary of ratios and limits: the big picture Before wrapping up this part, let's do a quick, rapid-fire review round, exam-style — I'll ask, then answer immediately, and you check in your own head as you listen whether you remember it. Question one: what does the signal-to-noise ratio S/N scale with? — Answer: S/N scales directly with D, and with the square root of Δt. Not directly with Δt itself. Question two: according to the Pogson equation, a 5-magnitude difference corresponds to what flux ratio? — Answer: exactly 100 times — this is the ORIGINAL DEFINITION behind the coefficient 2.512, not a coincidence. Question three: how does the limiting magnitude mlim depend on telescope diameter D?"
+      "text": "astronomical coordinate systems and position measurement, camera design, and the optical physics of the PSF."
+    },
+    {
+      "t": 2452.51,
+      "text": "This is exactly the spirit of this whole course — every body of knowledge, however separately it's taught,"
+    },
+    {
+      "t": 2459.32,
+      "text": "eventually HAS to come back together when you do real science."
+    },
+    {
+      "t": 2463.48,
+      "text": "Section 9 — Summary of ratios and limits:"
+    },
+    {
+      "t": 2466.5,
+      "text": "the big picture Before wrapping up this part, let's do a quick, rapid-fire review round,"
+    },
+    {
+      "t": 2472.17,
+      "text": "exam-style — I'll ask, then answer immediately,"
+    },
+    {
+      "t": 2474.82,
+      "text": "and you check in your own head as you listen whether you remember it."
+    },
+    {
+      "t": 2480.11,
+      "text": "Question one:"
+    },
+    {
+      "t": 2480.87,
+      "text": "what does the signal-to-noise ratio S/N scale with?"
+    },
+    {
+      "t": 2483.89,
+      "text": "— Answer:"
+    },
+    {
+      "t": 2484.65,
+      "text": "S/N scales directly with D, and with the square root of Δt."
+    },
+    {
+      "t": 2489.19,
+      "text": "Not directly with Δt itself."
+    },
+    {
+      "t": 2491.08,
+      "text": "Question two:"
+    },
+    {
+      "t": 2491.83,
+      "text": "according to the Pogson equation, a 5-magnitude difference corresponds to what flux ratio?"
+    },
+    {
+      "t": 2496.75,
+      "text": "— Answer:"
+    },
+    {
+      "t": 2497.5,
+      "text": "exactly 100 times — this is the ORIGINAL DEFINITION behind the coefficient 2.512, not a coincidence."
+    },
+    {
+      "t": 2503.55,
+      "text": "Question three:"
+    },
+    {
+      "t": 2504.31,
+      "text": "how does the limiting magnitude mlim depend on telescope diameter D?"
     },
     {
       "t": 2508.47,
-      "text": "— Answer: mlim scales directly with 5 log10(D) — plus, if you include exposure time, another 2.5 log10(t). Question four: where is the zero point of the AB magnitude system defined? — Answer: at 3631 Jansky — a fixed physical flux constant, not tied to any reference star. If you can answer all four of these without replaying anything, that means you've got the core of Part 08 down solid. Section 10 — Wrap-up and bridge to Part 09 So, we've covered a long stretch: from the photon-counting formula and the S/N ratio in Section 1, to the limiting magnitude depending on D, and then on both D and t, in Sections 2 and 3, then back to the historical and mathematical foundation of the magnitude scale itself through the Pogson equation and the distance modulus in Sections 4 and 5, and finally over to the more modern system — AB magnitude — that new-generation space telescopes like JWST are using, in Sections 6 and 7. And looking back at this whole podcast journey so far, you'll see:"
+      "text": "— Answer:"
+    },
+    {
+      "t": 2509.2,
+      "text": "mlim scales directly with 5 log10(D) — plus, if you include exposure time, another 2.5 log10(t)."
+    },
+    {
+      "t": 2515.05,
+      "text": "Question four:"
+    },
+    {
+      "t": 2515.78,
+      "text": "where is the zero point of the AB magnitude system defined?"
+    },
+    {
+      "t": 2519.81,
+      "text": "— Answer:"
+    },
+    {
+      "t": 2520.54,
+      "text": "at 3631 Jansky — a fixed physical flux constant, not tied to any reference star."
+    },
+    {
+      "t": 2526.03,
+      "text": "If you can answer all four of these without replaying anything,"
+    },
+    {
+      "t": 2530.05,
+      "text": "that means you've got the core of Part 08 down solid."
+    },
+    {
+      "t": 2534.07,
+      "text": "Section 10 — Wrap-up and bridge to Part 09 So, we've covered a long stretch:"
+    },
+    {
+      "t": 2539.56,
+      "text": "from the photon-counting formula and the S/N ratio in Section 1, to the limiting magnitude depending on D,"
+    },
+    {
+      "t": 2546.15,
+      "text": "and then on both D and t, in Sections 2 and 3,"
+    },
+    {
+      "t": 2550.54,
+      "text": "then back to the historical and mathematical foundation of the magnitude scale itself through the Pogson equation and the distance modulus in Sections 4 and 5,"
+    },
+    {
+      "t": 2560.05,
+      "text": "and finally over to the more modern system — AB magnitude — that new-generation space telescopes like JWST are using,"
+    },
+    {
+      "t": 2567.36,
+      "text": "in Sections 6 and 7."
+    },
+    {
+      "t": 2569.19,
+      "text": "And looking back at this whole podcast journey so far, you'll see:"
     },
     {
       "t": 2573.58,
-      "text": "we now have EVERY tool we need. Telescope and atmospheric optics — learned in Part 02. CCD detector physics — Part 03. The practical data-reduction pipeline — Parts 04 and 05. Camera systems, plate scale, PSF — Parts 06 and 07. And now, the complete brightness-measurement system — this Part 08. Now it's time to use ALL of those tools AT ONCE, applied to ONE real scientific target — not a hypothetical exercise, but an actual galaxy, the most distant one confirmed at the time it was observed: GNz11, at redshift z equals 10.6, its light having traveled more than 13 billion years to reach JWST. This is exactly the subject of Part 09 and Part 10 — the final two parts of this whole 10-part podcast series — where we'll use DS9 to identify the galaxy, carry out real aperture photometry, compute the AB magnitude, derive the absolute UV luminosity, and finally — calculate the star-formation rate of a galaxy from when the universe was still very young."
+      "text": "we now have EVERY tool we need."
+    },
+    {
+      "t": 2576.34,
+      "text": "Telescope and atmospheric optics — learned in Part 02."
+    },
+    {
+      "t": 2579.89,
+      "text": "CCD detector physics — Part 03."
+    },
+    {
+      "t": 2582.25,
+      "text": "The practical data-reduction pipeline — Parts 04 and 05."
+    },
+    {
+      "t": 2585.8,
+      "text": "Camera systems, plate scale, PSF — Parts 06 and 07."
+    },
+    {
+      "t": 2589.74,
+      "text": "And now, the complete brightness-measurement system — this Part 08."
+    },
+    {
+      "t": 2593.68,
+      "text": "Now it's time to use ALL of those tools AT ONCE,"
+    },
+    {
+      "t": 2598.01,
+      "text": "applied to ONE real scientific target — not a hypothetical exercise, but an actual galaxy,"
+    },
+    {
+      "t": 2603.92,
+      "text": "the most distant one confirmed at the time it was observed:"
+    },
+    {
+      "t": 2608.26,
+      "text": "GNz11, at redshift z equals 10.6, its light having traveled more than 13 billion years to reach JWST."
+    },
+    {
+      "t": 2615.35,
+      "text": "This is exactly the subject of Part 09 and Part 10 — the final two parts of this whole 10-part podcast series — where we'll use DS9 to identify the galaxy,"
+    },
+    {
+      "t": 2627.56,
+      "text": "carry out real aperture photometry, compute the AB magnitude, derive the absolute UV luminosity,"
+    },
+    {
+      "t": 2633.08,
+      "text": "and finally — calculate the star-formation rate of a galaxy from when the universe was still very young."
     },
     {
       "t": 2640.17,
-      "text": "And along the way, you'll hear a really interesting true story: about how this very learning project DISCOVERED and FIXED a mistake it had made in choosing a color band — switching from F200W to F182M — a valuable lesson about always re-checking a conclusion when new evidence comes in. See you in Part 09. (End of Part 08.)"
+      "text": "And along the way, you'll hear a really interesting true story:"
+    },
+    {
+      "t": 2644.07,
+      "text": "about how this very learning project DISCOVERED and FIXED a mistake it had made in choosing a color band — switching from F200W to F182M — a valuable lesson about always re-checking a conclusion when new evidence comes in."
+    },
+    {
+      "t": 2657.89,
+      "text": "See you in Part 09."
+    },
+    {
+      "t": 2659.66,
+      "text": "(End of Part 08.)"
     }
   ]
 }

@@ -1,0 +1,64 @@
+{
+  "part": "05",
+  "checkpoints": [
+    {
+      "t": 8.0,
+      "label": "Quiz check — 4 question(s) from imaging-ccd-data-reduction",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/imaging-ccd-data-reduction/index.html",
+      "questions": [
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-40",
+          "q": "Why is a flat image smoothed (e.g., with a 25×25 pixel filter) and the original flat then DIVIDED by that smoothed version, rather than using the raw flat directly?",
+          "opts": [
+            "To strip the high-frequency PIXEL-TO-PIXEL variation (the thing that actually needs correcting) away from the low-frequency variation across the whole chip (vignetting, illumination gradient) — the result is a 'pixel flat' that retains only the per-pixel sensitivity variation",
+            "This step is unnecessary, just a cosmetic option",
+            "To reduce the file size of the flat image",
+            "To increase the overall brightness of the flat image"
+          ],
+          "correct": 0,
+          "explain": "The raw flat contains BOTH types of variation: low-frequency (vignetting/uneven illumination across the whole chip — NOT a pixel defect) and high-frequency (per-pixel sensitivity — THIS is what the 'pixel flat' needs to fix). Dividing by the smoothed version (which keeps only the low frequencies) removes the low-frequency part, leaving exactly the pixel-to-pixel component that needs correcting."
+        },
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-41",
+          "q": "The final flat-field image (the 'pixel flat') is typically normalized to what value at the center of the image?",
+          "opts": [
+            "100",
+            "0.00",
+            "255",
+            "1.00"
+          ],
+          "correct": 3,
+          "explain": "Normalizing to 1.00 at the center means dividing a science image by the flat does not change the overall average brightness scale, it only removes the relative pixel-to-pixel variations around a value of 1."
+        },
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-42",
+          "q": "According to the final summary slide, what is the CORRECT order of the standard CCD calibration process?",
+          "opts": [
+            "Just divide by the flat; bias/dark aren't needed if the CCD is new",
+            "Divide by the flat → subtract the dark → subtract the bias",
+            "Start with the raw image → subtract the dark and bias (using the master bias/dark) → divide by the flat (using the master flat, which has itself already been dark/bias-subtracted)",
+            "Subtract the flat first, then subtract the bias and dark in any order"
+          ],
+          "correct": 2,
+          "explain": "The correct order: (1) raw image, (2) subtract the master bias + master dark (an ADDITION/SUBTRACTION operation, must be done first), (3) divide by the master flat (a MULTIPLICATION/DIVISION operation, only meaningful once applied to a signal with its additive background already cleaned) — and the flat itself must also be dark/bias-subtracted before being used as the master flat."
+        },
+        {
+          "source": "imaging-ccd-data-reduction",
+          "id": "IMG-43",
+          "q": "What does the final slide (47) remind the person processing images not to forget?",
+          "opts": [
+            "Don't forget to rename the image file",
+            "Don't forget cosmic ray events — they create false bright spots, very different from ordinary Gaussian noise, and need to be handled separately (e.g., median-combining multiple frames)",
+            "Don't forget to turn off the darkroom lights",
+            "Don't forget to check the camera battery"
+          ],
+          "correct": 1,
+          "explain": "Cosmic rays striking the CCD directly create sudden bright points/streaks (not following the normal Poisson statistics of photons) — this is why median-combining (rather than averaging) is preferred when combining multiple dark/flat/science frames, since the median effectively rejects these outlier values."
+        }
+      ]
+    }
+  ]
+}

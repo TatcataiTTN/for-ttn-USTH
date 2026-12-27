@@ -1,0 +1,809 @@
+{
+  "part": "01",
+  "checkpoints": [
+    {
+      "t": 177.97,
+      "label": "Quiz check — 4 question(s) from spherical-astrometry",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/spherical-astrometry/index.html",
+      "questions": [
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-01",
+          "q": "The Moon has diameter D=3474 km, at distance d=384,400 km from Earth. Using θ(arcsec)=206265×D/d, the Moon's angular diameter is:",
+          "opts": [
+            "≈1864\" (≈31.1′)",
+            "≈3474\"",
+            "≈932\"",
+            "≈206265\""
+          ],
+          "correct": 0,
+          "explain": "θ = 206265 × 3474/384400 ≈ 1864\". The Moon's true measured value ranges 1775–2000\" depending on its orbital (elliptical) position; 1864\" is the value at mean distance."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-02",
+          "q": "The Sun has diameter D=1.392 million km, at distance d=1 AU=1.496×10⁸ km from Earth. The Sun's angular diameter is:",
+          "opts": [
+            "≈960\" (16′)",
+            "≈3840\" (64′)",
+            "≈1920\" (32′)",
+            "≈206265\""
+          ],
+          "correct": 2,
+          "explain": "θ = 206265 × 1.392e6/1.496e8 ≈ 1919\" ≈ 1920\" = 32′, matching the real observed value."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-03",
+          "q": "Why can a TOTAL solar eclipse happen, even though the Sun's physical diameter is about 400 times the Moon's?",
+          "opts": [
+            "Because the Sun and Moon actually have the same physical size",
+            "Because the Moon is very far from the Sun so it's irrelevant",
+            "Because Earth's atmosphere magnifies the Moon's apparent size",
+            "Because the distance ratio (the Sun being about 400 times farther than the Moon) nearly cancels the size ratio, so the two bodies' angular diameters as seen from Earth come out approximately equal (~0.5°)"
+          ],
+          "correct": 3,
+          "explain": "This is a direct application of the small-angle formula to both bodies: θ_Sun≈1920\", θ_Moon≈1864-2000\" (varying with its elliptical orbit) — astronomically close to equal, by coincidence."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-04",
+          "q": "A feature in an image has angular size 2\" at distance d=10 pc. Using D(AU)=θ(arcsec)×d(pc), its true physical size is:",
+          "opts": [
+            "2 AU",
+            "0.2 AU",
+            "200 AU",
+            "20 AU"
+          ],
+          "correct": 3,
+          "explain": "D(AU) = 2 × 10 = 20 AU. This formula is just a rewritten form of the small-angle formula, using pc and AU units convenient for stellar astronomy."
+        }
+      ]
+    },
+    {
+      "t": 494.3,
+      "label": "Quiz check — 4 question(s) from spherical-astrometry",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/spherical-astrometry/index.html",
+      "questions": [
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-05",
+          "q": "Two stars in a binary system are separated by 0.1\" as seen from d=10 pc. Their true physical separation is:",
+          "opts": [
+            "1 AU",
+            "10 AU",
+            "0.1 AU",
+            "100 AU"
+          ],
+          "correct": 0,
+          "explain": "D(AU) = 0.1 × 10 = 1 AU — exactly the Earth-Sun distance, a figure often used as an intuition check."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-06",
+          "q": "By the exact definition of the parsec, an object of size 1 AU placed at a distance of 1 pc has an angular diameter of:",
+          "opts": [
+            "1 arcmin",
+            "1 degree",
+            "206265 arcsec",
+            "1 arcsec (exactly, by the definition of the pc)"
+          ],
+          "correct": 3,
+          "explain": "This IS the definition of the parsec: the distance at which 1 AU subtends exactly one arcsecond."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-07",
+          "q": "The small-angle approximation (θ≈tanθ, in radians) starts to deviate by more than 1% once the angle θ exceeds about:",
+          "opts": [
+            "≈10°",
+            "≈0.001°",
+            "≈90°",
+            "It is never wrong, it's always exact"
+          ],
+          "correct": 0,
+          "explain": "Direct calculation: tan(10°)=0.17633 rad-equivalent, while 10° = 0.17453 rad — a deviation of about 1.03%. In astronomy, almost all angles of interest (arcseconds up to a few degrees) are far below this threshold, so the approximation is always safe."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-08",
+          "q": "The image of the 'photon ring' around the supermassive black hole M87* (Event Horizon Telescope, 2019) has an angular diameter of ≈42 micro-arcseconds (μas), at the distance of the M87 galaxy, ≈16.8 Mpc. Using D(AU)=θ(arcsec)×d(pc), the estimated physical size of the ring is:",
+          "opts": [
+            "≈7 AU",
+            "≈70,000 AU",
+            "≈700 AU",
+            "≈0.7 AU"
+          ],
+          "correct": 2,
+          "explain": "D(AU) = 42×10⁻⁶ × 16.8×10⁶ ≈ 706 AU. This is an ORDER-OF-MAGNITUDE ESTIMATE using the simple small-angle formula; the actual EHT papers use a full general-relativistic model but arrive at results of the same order of magnitude (10¹⁰-10¹¹ km)."
+        }
+      ]
+    },
+    {
+      "t": 1232.94,
+      "label": "Quiz check — 4 question(s) from spherical-astrometry",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/spherical-astrometry/index.html",
+      "questions": [
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-09",
+          "q": "Proxima Centauri has a measured parallax angle p=0.768\". Its distance (using d(pc)=1/p) is:",
+          "opts": [
+            "≈0.768 pc",
+            "≈1.0 pc",
+            "≈1.302 pc",
+            "≈7.68 pc"
+          ],
+          "correct": 2,
+          "explain": "d = 1/0.768 ≈ 1.302 pc — the nearest star to the Sun (other than the Sun itself)."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-10",
+          "q": "Convert Proxima Centauri's distance of 1.302 pc to light-years (1 pc ≈ 3.26 ly):",
+          "opts": [
+            "≈1.302 ly",
+            "≈4.25 ly",
+            "≈13.0 ly",
+            "≈326 ly"
+          ],
+          "correct": 1,
+          "explain": "1.302 × 3.26 ≈ 4.245 ly, matching the commonly cited ~4.24-4.25 ly."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-11",
+          "q": "If Proxima Centauri were observed from a station on Mars (orbital radius 1.52 AU, instead of Earth's 1 AU baseline), the measured parallax angle would be:",
+          "opts": [
+            "≈0.768\" (unchanged)",
+            "≈0.505\" (decreased)",
+            "≈1.52\"",
+            "≈1.167\" (1.52 times larger)"
+          ],
+          "correct": 3,
+          "explain": "Parallax is directly proportional to baseline: p_Mars = p_Earth × 1.52 = 0.768 × 1.52 ≈ 1.167\"."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-12",
+          "q": "Similarly, if observed from Jupiter (orbital radius 5.2 AU), Proxima Centauri's measured parallax angle would be:",
+          "opts": [
+            "≈0.768\"",
+            "≈0.148\"",
+            "≈3.99\"",
+            "≈5.2\""
+          ],
+          "correct": 2,
+          "explain": "p_Jupiter = 0.768 × 5.2 ≈ 3.994\" — the idea of 'interplanetary parallax' with a baseline much larger than Earth's orbit."
+        }
+      ]
+    },
+    {
+      "t": 1818.47,
+      "label": "Quiz check — 4 question(s) from spherical-astrometry",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/spherical-astrometry/index.html",
+      "questions": [
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-13",
+          "q": "The Hipparcos astrometric satellite measured parallax angles with a precision of about 1 milli-arcsecond (0.001\"). The maximum distance measurable by the parallax method at this precision is:",
+          "opts": [
+            "100 pc",
+            "1000 pc",
+            "1 pc",
+            "1,000,000 pc"
+          ],
+          "correct": 1,
+          "explain": "d_max = 1/0.001 = 1000 pc — beyond that, the measurement error in the parallax exceeds the parallax value itself, and the method loses meaning."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-14",
+          "q": "By its exact definition, how many astronomical units (AU) is one parsec equal to?",
+          "opts": [
+            "≈1 AU",
+            "≈3.26 AU",
+            "≈206,265 AU",
+            "≈1000 AU"
+          ],
+          "correct": 2,
+          "explain": "1 pc = 206265 AU — exactly the 'arcsec per radian' constant that appears in every small-angle formula in this course."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-15",
+          "q": "If the relative error in measuring the parallax angle p is 10%, the relative error in the derived distance d=1/p (to first order) is about:",
+          "opts": [
+            "≈1%",
+            "≈100%",
+            "≈0.1%",
+            "≈10%"
+          ],
+          "correct": 3,
+          "explain": "Since d=1/p, differentiating gives dd/d = -dp/p, so the relative error in d equals exactly the relative error in p (to first order) — this is why parallax measurements of distant stars (small p, large relative error) give very uncertain distances."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-16",
+          "q": "Why can't trigonometric parallax be used to measure distances to stars tens of thousands of pc away?",
+          "opts": [
+            "Because light from them cannot reach Earth",
+            "Because the parallax angle becomes too small, below the angular resolution/measurement precision of any existing telescope",
+            "Because those stars don't move, so they have no parallax",
+            "Because the formula d=1/p is purely theoretical and doesn't apply in practice"
+          ],
+          "correct": 1,
+          "explain": "p=1/d decreases inversely with distance; at d=10,000 pc, p is only 0.0001\" (0.1 mas) — below the practical measurement precision of most instruments (see SA-13)."
+        }
+      ]
+    },
+    {
+      "t": 2236.53,
+      "label": "Quiz check — 4 question(s) from spherical-astrometry",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/spherical-astrometry/index.html",
+      "questions": [
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-17",
+          "q": "Using the Rayleigh criterion θ=1.22λ/D, the angular resolution of a D=1 m telescope at λ=550 nm is:",
+          "opts": [
+            "≈1.4\"",
+            "≈14\"",
+            "≈0.014\"",
+            "≈0.14\""
+          ],
+          "correct": 3,
+          "explain": "θ = 1.22×550e-9/1 (rad) × 206265 ≈ 0.138\" ≈ 0.14\"."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-18",
+          "q": "A binary star system has two components with a true physical separation of 1 AU, at distance d=10 pc. Their apparent angular separation is:",
+          "opts": [
+            "≈1\"",
+            "≈0.01\"",
+            "≈10\"",
+            "≈0.1\""
+          ],
+          "correct": 3,
+          "explain": "θ = 206265 × 1 AU / (10×206265 AU) = 1/10 = 0.1\" — quickly computable using the inverse of the D(AU)=θ×d(pc) formula."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-19",
+          "q": "To resolve the binary system above (separation 0.1\") at λ=550 nm, the minimum telescope diameter needed is:",
+          "opts": [
+            "≈0.14 m",
+            "≈1.38 m",
+            "≈13.8 m",
+            "≈138 m"
+          ],
+          "correct": 1,
+          "explain": "D = 1.22λ/θ(rad) = 1.22×550e-9/(0.1/206265) ≈ 1.384 m."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-20",
+          "q": "The Earth-Sun system geometry (1 AU) placed at d=10 pc is identical to the binary-star problem SA-18/19 above. In terms of pure ANGULAR RESOLUTION alone, is a ~1.4 m telescope at visible wavelength enough to separate the planet's image from its host star?",
+          "opts": [
+            "No, a telescope larger than 1 km is needed",
+            "Yes, and no other technology is needed",
+            "Yes, in terms of angular resolution alone it's enough — but in practice a coronagraph is also needed because of the enormous contrast ratio",
+            "Cannot be determined, insufficient data"
+          ],
+          "correct": 2,
+          "explain": "The angular resolution (1.38 m) is indeed smaller than the separation (0.1\"), but the Sun is about 10 billion times brighter than Earth (which only reflects starlight) in visible light — scattered starlight would completely overwhelm the planet unless a coronagraph or nulling interferometry technique is used."
+        }
+      ]
+    },
+    {
+      "t": 2683.68,
+      "label": "Quiz check — 4 question(s) from spherical-astrometry",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/spherical-astrometry/index.html",
+      "questions": [
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-21",
+          "q": "The EHT (Event Horizon Telescope) uses a baseline B≈10,700 km at λ=1.3 mm. Estimating the angular resolution with the Rayleigh formula θ≈1.22λ/B gives:",
+          "opts": [
+            "≈30 milli-arcseconds",
+            "≈30 arcseconds",
+            "≈3000 μas",
+            "≈30 μas (the same order of magnitude as the actual published resolution of ~20-25 μas)"
+          ],
+          "correct": 3,
+          "explain": "θ = 1.22×1.3e-3/1.07e7 (rad) × 206265 × 10⁶ ≈ 30.6 μas — this is only an ORDER-OF-MAGNITUDE ESTIMATE using the Rayleigh formula for a single circular aperture; the actual interferometer's resolution depends on the full distribution of baselines (u-v coverage), not just the longest one, so it differs from the published ~20-25 μas by about 20-30%."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-22",
+          "q": "ALMA has a longest baseline of about 16 km, observing at λ=1 mm. The estimated (Rayleigh) angular resolution is:",
+          "opts": [
+            "≈16 arcsec",
+            "≈1.6 arcsec",
+            "≈16 milli-arcsec",
+            "≈160 micro-arcsec"
+          ],
+          "correct": 2,
+          "explain": "θ = 1.22×1e-3/16000 (rad) × 206265 × 1000 ≈ 15.7 mas ≈ 16 mas."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-23",
+          "q": "The human eye (daytime pupil D≈2 mm) at λ=550 nm has a Rayleigh diffraction limit of about:",
+          "opts": [
+            "≈6.9\"",
+            "≈690\"",
+            "≈69\" (≈1.15′)",
+            "≈0.69\""
+          ],
+          "correct": 2,
+          "explain": "θ = 1.22×550e-9/0.002 (rad) × 206265 ≈ 69.2\" — the same order of magnitude as the eye's actual visual resolution (~1 arcmin), although in practice the eye is also limited by retinal cell density, not just diffraction."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-24",
+          "q": "Why do linked radio-telescope networks (VLBI, like the EHT) use many telescopes spread far apart on Earth instead of building one single giant telescope?",
+          "opts": [
+            "Because Rayleigh resolution depends on the distance BETWEEN telescopes (the baseline), not the diameter of any single telescope — a baseline of thousands of km gives a resolution that a single monolithic telescope of that size would be physically impossible to build",
+            "Because many small telescopes are always cheaper, with no connection to resolution at all",
+            "Because the atmosphere completely blocks radio waves, requiring many measurement points to compensate",
+            "Because radio waves don't follow the Rayleigh formula"
+          ],
+          "correct": 0,
+          "explain": "The formula θ=1.22λ/D applies with D being the baseline (effective separation) of the interferometer array — a single 'telescope' 10,700 km across is mechanically impossible, but using many small antennas spread over that distance is feasible."
+        }
+      ]
+    },
+    {
+      "t": 3252.12,
+      "label": "Quiz check — 4 question(s) from spherical-astrometry",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/spherical-astrometry/index.html",
+      "questions": [
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-25",
+          "q": "A star has proper motion μ=0.5\"/year at distance d=20 pc. Using v_t=4.74×μ×d, its tangential velocity is:",
+          "opts": [
+            "≈4.74 km/s",
+            "≈474 km/s",
+            "≈0.474 km/s",
+            "≈47.4 km/s"
+          ],
+          "correct": 3,
+          "explain": "v_t = 4.74 × 0.5 × 20 = 47.4 km/s."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-26",
+          "q": "Barnard's Star (the star with the largest known proper motion) has μ=10.3577\"/year and parallax p=0.549\" (d=1/p≈1.822 pc). Its tangential velocity v_t is:",
+          "opts": [
+            "≈89.4 km/s",
+            "≈8.94 km/s",
+            "≈894 km/s",
+            "≈49.1 km/s"
+          ],
+          "correct": 0,
+          "explain": "d = 1/0.549 ≈ 1.822 pc; v_t = 4.74 × 10.3577 × 1.822 ≈ 89.4 km/s."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-27",
+          "q": "Barnard's Star also has a radial velocity, measured by the Doppler effect, of v_r=-110.6 km/s (approaching us). Combined with v_t≈89.4 km/s (above), its total space velocity v=√(v_r²+v_t²) is:",
+          "opts": [
+            "≈142 km/s",
+            "≈200 km/s",
+            "≈110.6 km/s",
+            "≈89.4 km/s"
+          ],
+          "correct": 0,
+          "explain": "v = √(110.6² + 89.4²) ≈ √(12232+7992) ≈ √20225 ≈ 142.2 km/s."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-28",
+          "q": "Two CCD images of the same star, taken 10 years apart, show the star shifted by 15 pixels; the telescope's plate scale is 0.2\"/pixel. The star's proper motion μ is:",
+          "opts": [
+            "3\"/year",
+            "0.3\"/year",
+            "0.03\"/year",
+            "1.5\"/year"
+          ],
+          "correct": 1,
+          "explain": "μ = (15 pixels × 0.2\"/pixel) / 10 years = 3\"/10 years = 0.3\"/year."
+        }
+      ]
+    },
+    {
+      "t": 3748.21,
+      "label": "Quiz check — 4 question(s) from spherical-astrometry",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/spherical-astrometry/index.html",
+      "questions": [
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-29",
+          "q": "Where does the constant 4.74 in v_t(km/s)=4.74×μ(\"/year)×d(pc) come from?",
+          "opts": [
+            "Converting the unit 1 AU/year to km/s, combined with the definition of the parsec/arcsec",
+            "An empirically measured constant with no derivable formula",
+            "The speed of light divided by 63241",
+            "Earth's radius expressed in AU"
+          ],
+          "correct": 0,
+          "explain": "1 AU/year ≈ 4.7405 km/s (a pure time-distance unit conversion); combined with the fact that 1 pc×1\"(rad) = 1 AU by the definition of the parsec, this gives exactly the constant 4.74."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-30",
+          "q": "Star A is nearby (d=2 pc) with μ=2\"/year; Star B is much farther (d=50 pc) and ALSO has μ=2\"/year (equal). Which star has the larger true tangential velocity (v_t)?",
+          "opts": [
+            "Star A has the larger v_t",
+            "Star B has a much larger v_t (25 times Star A's), even though the measured μ is equal, because v_t ∝ d",
+            "Both stars have exactly equal v_t",
+            "Not enough data to compare, radial velocity is also needed"
+          ],
+          "correct": 1,
+          "explain": "v_t=4.74×μ×d — for the same μ, v_t is directly proportional to d, so Star B (25 times farther) must have a TRUE tangential velocity 25 times larger than Star A's to produce the same apparent μ."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-31",
+          "q": "The angle between Barnard's Star's 3D space-motion direction and the line of sight, computed as arctan(v_t/|v_r|)=arctan(89.4/110.6), is:",
+          "opts": [
+            "≈90° — the star is moving entirely perpendicular to the line of sight",
+            "≈39° — the star is moving mostly along the line of sight (approaching us) rather than across the sky",
+            "≈0° — the star is stationary along the line of sight",
+            "Cannot be determined without spectroscopic data"
+          ],
+          "correct": 1,
+          "explain": "arctan(89.4/110.6) ≈ 39.0°, less than 45°, so the velocity component along the line of sight (v_r=110.6) is larger than the perpendicular component (v_t=89.4)."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-32",
+          "q": "Which star (among those mentioned in the exercises above) is known to have the largest APPARENT proper motion in the entire sky (μ≈10.3577\"/year)?",
+          "opts": [
+            "Proxima Centauri",
+            "Sirius",
+            "Barnard's Star",
+            "Polaris"
+          ],
+          "correct": 2,
+          "explain": "Barnard's Star holds the record for the largest apparent proper motion ever measured, even though Proxima Centauri is the nearest star."
+        }
+      ]
+    },
+    {
+      "t": 3982.9,
+      "label": "Quiz check — 4 question(s) from spherical-astrometry",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/spherical-astrometry/index.html",
+      "questions": [
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-33",
+          "q": "When a star crosses the celestial meridian (hour angle H=0), its maximum altitude (at culmination) is given by the reduced formula:",
+          "opts": [
+            "a_max = 90° − |φ−δ|",
+            "a_max = 90° + |φ−δ|",
+            "a_max = |φ−δ|",
+            "a_max = 180° − φ − δ"
+          ],
+          "correct": 0,
+          "explain": "Reduced from the general formula sin(a)=sinδsinφ+cosδcosφcos(H) at H=0 (see essay question SA-E5-1 for the full derivation)."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-34",
+          "q": "In Hanoi (φ=21°N), a star with declination δ=30° reaches its maximum altitude at the celestial meridian of:",
+          "opts": [
+            "69°",
+            "51°",
+            "81°",
+            "30°"
+          ],
+          "correct": 2,
+          "explain": "a_max = 90 − |21−30| = 90 − 9 = 81°."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-35",
+          "q": "At latitude φ=21°N (Hanoi), what is the declination threshold δ for a Northern-hemisphere star to be circumpolar (NEVER SETS)?",
+          "opts": [
+            "δ ≥ 21°N",
+            "δ ≥ 69°N",
+            "δ ≥ 90°N",
+            "δ ≥ 0°"
+          ],
+          "correct": 1,
+          "explain": "Circumpolar condition: a_min (altitude at lower culmination) ≥ 0, which gives δ ≥ 90°−φ = 69°."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-36",
+          "q": "In Ho Chi Minh City (φ≈10.4°N), a star with declination δ=−20° (Southern declination) reaches this altitude at the celestial meridian:",
+          "opts": [
+            "69.6°",
+            "59.6°",
+            "30.4°",
+            "10.4°"
+          ],
+          "correct": 1,
+          "explain": "a_max = 90 − |10.4−(−20)| = 90 − 30.4 = 59.6°."
+        }
+      ]
+    },
+    {
+      "t": 3982.9,
+      "label": "Quiz check — 4 question(s) from spherical-astrometry",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/spherical-astrometry/index.html",
+      "questions": [
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-37",
+          "q": "Still in Hanoi (φ=21°N), the condition for a Southern-hemisphere star (negative δ) to NEVER RISE is:",
+          "opts": [
+            "δ < −69°N (Southern declination exceeding 69°)",
+            "δ > 69°",
+            "δ < 21°",
+            "δ > −21°"
+          ],
+          "correct": 0,
+          "explain": "Never-rises condition: a_max (upper culmination) < 0, which gives δ < φ−90 = 21−90 = −69°."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-38",
+          "q": "Under the plane-parallel approximation, airmass X relates to altitude a (or zenith angle z=90°−a) by the formula:",
+          "opts": [
+            "X = sin(a)",
+            "X = 1/sin(a) = sec(z)",
+            "X = cos(a)",
+            "X = tan(a)"
+          ],
+          "correct": 1,
+          "explain": "X = sec(z) = 1/cos(z) = 1/sin(a) (since cos(z)=cos(90−a)=sin(a))."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-39",
+          "q": "When is a celestial object's hour angle H equal to 0?",
+          "opts": [
+            "When the object is crossing the celestial meridian (culmination/transit)",
+            "When the object is rising",
+            "When the object is setting",
+            "When the object is at the anti-zenith (nadir)"
+          ],
+          "correct": 0,
+          "explain": "By definition H=t−α (local sidereal time minus right ascension), H=0 occurs exactly when the object crosses the celestial meridian — the moment its altitude is at its daily maximum."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-40",
+          "q": "The airmass at altitude a=30° (using the plane-parallel approximation X=1/sin(a)) is:",
+          "opts": [
+            "1",
+            "0.5",
+            "30",
+            "2"
+          ],
+          "correct": 3,
+          "explain": "X = 1/sin(30°) = 1/0.5 = 2."
+        }
+      ]
+    },
+    {
+      "t": 3982.9,
+      "label": "Quiz check — 4 question(s) from giua-ky-exam",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exams/giua-ky/index.html",
+      "questions": [
+        {
+          "source": "giua-ky-exam",
+          "id": "MID-Q1",
+          "q": "According to the Rayleigh criterion θ ≈ 1.22λ/D, if the aperture diameter D is doubled (keeping λ fixed), the telescope's angular resolution will:",
+          "opts": [
+            "Stay unchanged",
+            "Improve (θ is halved)",
+            "Get worse (θ doubles)",
+            "Improve, but quadratically (θ drops to one quarter)"
+          ],
+          "correct": 1,
+          "explain": ""
+        },
+        {
+          "source": "giua-ky-exam",
+          "id": "MID-Q2",
+          "q": "The light-gathering power of a telescope is proportional to:",
+          "opts": [
+            "The aperture diameter D",
+            "The focal length F",
+            "The focal ratio f/D",
+            "The square of the aperture diameter, D²"
+          ],
+          "correct": 3,
+          "explain": ""
+        },
+        {
+          "source": "giua-ky-exam",
+          "id": "MID-Q3",
+          "q": "Why are refracting telescopes rarely built larger than about 1 meter, while reflecting telescopes can reach 8-10 meters?",
+          "opts": [
+            "A lens can only be supported at its rim (light must pass through it), while a mirror only needs a perfect front surface and so can be supported across its entire back",
+            "Lenses are far more expensive than mirrors",
+            "Lenses cannot form sharp images at all wavelengths",
+            "Reflectors always have higher resolution than refractors of the same size"
+          ],
+          "correct": 0,
+          "explain": ""
+        },
+        {
+          "source": "giua-ky-exam",
+          "id": "MID-Q4",
+          "q": "What does the Strehl ratio of an adaptive optics system measure?",
+          "opts": [
+            "The fraction of light absorbed by the atmosphere",
+            "The number of times per second the deformable mirror is adjusted",
+            "The ratio of the actual peak intensity to the theoretical peak intensity of a diffraction-limited point source",
+            "The percentage of the mirror's area that is corrected"
+          ],
+          "correct": 2,
+          "explain": ""
+        }
+      ]
+    },
+    {
+      "t": 3982.9,
+      "label": "Quiz check — 3 question(s) from giua-ky-exam",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exams/giua-ky/index.html",
+      "questions": [
+        {
+          "source": "giua-ky-exam",
+          "id": "MID-Q5",
+          "q": "What does a telescope's \"plate scale\" (ps = 206265/f, with f in mm) tell you?",
+          "opts": [
+            "The physical size of the primary mirror",
+            "The maximum number of pixels a camera attached to the telescope can have",
+            "The minimum exposure time needed to avoid vibration blur",
+            "The angle on the sky that each millimeter on the focal plane corresponds to"
+          ],
+          "correct": 3,
+          "explain": ""
+        },
+        {
+          "source": "giua-ky-exam",
+          "id": "MID-Q6",
+          "q": "What is the main advantage of an equatorial mount over an alt-az (altitude-azimuth) mount?",
+          "opts": [
+            "It only needs to rotate about one axis (the polar axis, parallel to Earth's rotation axis) to compensate for diurnal motion, and the field of view does not rotate over time",
+            "Equatorial mounts are always cheaper and easier to build than alt-az mounts",
+            "Equatorial mounts give higher resolution than alt-az mounts of the same aperture",
+            "Equatorial mounts do not need a tracking motor"
+          ],
+          "correct": 0,
+          "explain": ""
+        },
+        {
+          "source": "giua-ky-exam",
+          "id": "MID-Q7",
+          "q": "Compared to traditional photographic plates, how does the quantum efficiency (QE) of a CCD compare?",
+          "opts": [
+            "CCD QE is much lower (CCD <5%, photographic plate 80-90%)",
+            "CCD QE is much higher (80-90% versus <5% for photographic plates)",
+            "The two are roughly equal",
+            "CCD QE is only higher in the infrared, and lower elsewhere"
+          ],
+          "correct": 1,
+          "explain": ""
+        }
+      ]
+    },
+    {
+      "t": 3989.9,
+      "label": "Further practice — 17 essay question(s)",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/spherical-astrometry/index.html",
+      "essay_questions": [
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-E1-1",
+          "q": "Prove that the constant 206265 in θ(arcsec) = 206265 × D/d comes from the definition of the radian and the relation between radians, degrees, and arcseconds.",
+          "answer_outline": "1 radian = (180/π)° ≈ 57.29578°.\n1° = 3600\" (arcseconds), so 1 radian = 57.29578 × 3600 ≈ 206264.8\" ≈ 206265\".\nFor small angles (a few arcsec up to a few degrees), θ(rad) ≈ sin θ ≈ tan θ = D/d (D is the size of/distance between two objects, d is the distance to the observer).\nTherefore θ(arcsec) = θ(rad) × 206265 = 206265 × D/d."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-E1-2",
+          "q": "Jupiter has diameter D=142,984 km. Compute its angular diameter when Earth-Jupiter distance is at its closest (opposition, d≈588 million km) and farthest (conjunction, d≈968 million km). Explain why Jupiter's apparent size changes over the year.",
+          "answer_outline": "θ_near = 206265 × 142984/588,000,000 ≈ 50.2\".\nθ_far = 206265 × 142984/968,000,000 ≈ 30.5\".\nBecause both Earth and Jupiter orbit the Sun with different periods, their relative distance changes continuously through the year (closest when the two planets are on the same side of the Sun — opposition; farthest when on opposite sides — conjunction), so the angular size varies inversely with distance (small-angle formula)."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-E1-3",
+          "q": "A galaxy has a true physical diameter D=30 kpc, observed with an angular size θ=1.2′ (arcminutes). Estimate the distance to this galaxy, in Mpc.",
+          "answer_outline": "Convert θ to arcsec: θ = 1.2′ × 60 = 72\".\nUsing d(pc) = D(pc) × 206265/θ(arcsec):\nd = 30,000 × 206265/72 ≈ 85,943,750 pc ≈ 85.9 Mpc."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-E2-1",
+          "q": "Barnard's Star has a measured true parallax angle p=0.549\". Compute its distance, in pc and in light-years.",
+          "answer_outline": "d(pc) = 1/p = 1/0.549 ≈ 1.822 pc.\nd(ly) = 1.822 × 3.26 ≈ 5.94 ly."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-E2-2",
+          "q": "Prove why 1 parsec = 206265 AU, starting directly from the DEFINITION of the parallax angle (p=1\" corresponds to a baseline of 1 AU).",
+          "answer_outline": "By definition: 1 pc is the distance d such that a baseline of 1 AU (Earth's orbital radius) produces a parallax angle of exactly p=1\".\nUsing the small-angle formula θ(rad) = baseline/d:\n1\" (converted to radians) = 1/206265 rad = 1 AU / d(AU)\n=> d(AU) = 206265.\nSo 1 pc = 206265 AU, exactly the arcsec-per-radian constant used in every small-angle formula in Exercise Set 1."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-E2-3",
+          "q": "Why would additionally observing from Mars (baseline 1.52 AU) or Jupiter (baseline 5.2 AU) help measure the parallax of stars FARTHER AWAY than using Earth's orbit alone? Discuss the practical feasibility of this idea.",
+          "answer_outline": "Because parallax is directly proportional to baseline (p=baseline/d from the small-angle formula), a larger baseline (1.52 AU or 5.2 AU) gives a LARGER parallax angle for the same star at distance d — easier to measure precisely, or allowing measurement to a greater distance at the same angular precision of the instrument.\nFeasibility: this 'interplanetary parallax' idea requires two telescopes far apart observing the same star simultaneously with synchronized data — technically far more complex than simply waiting for Earth to move half an orbit (6 months), but it is the principle behind proposals to use interplanetary spacecraft as an extremely large 'baseline' for parallax measurement in the future."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-E3-1",
+          "q": "Compare Hubble's diffraction limit (0.04\", D=2.4m, λ=4000Å) with the ground-based atmospheric seeing limit (0.4-0.5\"). Explain why a ground telescope LARGER than Hubble can still produce LESS sharp images without adaptive optics (AO).",
+          "answer_outline": "The diffraction limit θ=1.22λ/D decreases (gets sharper) as D increases — so in theory, a ground telescope larger than Hubble should produce sharper images.\nBut the atmosphere imposes an additional limit INDEPENDENT of D: seeing ~0.4-0.5\", which does not decrease as D increases.\nWhen the seeing limit (0.4-0.5\") is LARGER than the ground telescope's theoretical diffraction limit (which is very small for large D), the actual image quality is determined by the atmosphere ('seeing-limited'), not by the telescope ('diffraction-limited'). Hubble, despite its smaller D, is unaffected by the atmosphere and so achieves its true theoretical diffraction limit — this is why ground telescopes need adaptive optics to 'reclaim' the advantage of their large D."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-E3-2",
+          "q": "Compute the EHT's estimated angular resolution using the Rayleigh formula (B=10,700 km, λ=1.3 mm), compare it with the actual published figure (~20-25 μas), and explain why the two values don't match exactly.",
+          "answer_outline": "θ = 1.22λ/B = 1.22×1.3×10⁻³/1.07×10⁷ (rad) × 206265 × 10⁶ ≈ 30.6 μas.\nCompared to the actual published figure of ~20-25 μas, the difference is about 20-50%.\nReason: an interferometer array's resolution depends on the ENTIRE distribution of baselines between every pair of antennas (called 'u-v coverage'), not just the longest baseline; imaging techniques (CLEAN deconvolution, optimization algorithms) can also 'super-resolve' beyond the crude Rayleigh limit in some cases; and the 1.22 coefficient is specifically derived for a single MONOLITHIC circular aperture, which isn't entirely valid for a sparse array of discrete antennas. The Rayleigh formula here gives only a reasonable order-of-magnitude estimate, not an exact figure."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-E3-3",
+          "q": "Compute the minimum telescope diameter needed to resolve the Earth-Sun distance (1 AU) if that system were at distance d=10 pc, observed at λ=550 nm. Discuss why large ground telescopes (like the 25 m GMT) remain hard to use directly to image an Earth-like planet around another star, even though they are theoretically capable of resolving the angle.",
+          "answer_outline": "Apparent separation: θ = 206265 × 1 AU/(10 pc × 206265 AU/pc) = 1/10 = 0.1\".\nD_minimum = 1.22λ/θ(rad) = 1.22×550×10⁻⁹/(0.1/206265) ≈ 1.38 m.\nIn terms of pure ANGULAR RESOLUTION, even a 1.4 m telescope (much smaller than the 25 m GMT) would be enough. But the real-world problem is not resolution but CONTRAST: a Sun-like star is about 10 billion times brighter than an Earth-like planet (which only reflects starlight) in visible light — diffracted/scattered light from the star itself would completely swamp the planet's faint signal even if the angle is resolved. This is why large telescopes like the GMT/TMT/ELT need to be combined with a coronagraph (to directly block the starlight) or nulling-interferometry techniques to directly image exoplanets."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-E4-1",
+          "q": "Comprehensive problem: Barnard's Star has parallax p=0.549\", proper motion μ=10.3577\"/year, and radial velocity (measured by Doppler) v_r=−110.6 km/s. Compute: (a) distance d; (b) tangential velocity v_t; (c) total space velocity v; (d) the angle between its 3D motion direction and the line of sight.",
+          "answer_outline": "(a) d = 1/p = 1/0.549 ≈ 1.822 pc.\n(b) v_t = 4.74 × μ × d = 4.74 × 10.3577 × 1.822 ≈ 89.4 km/s.\n(c) v = √(v_r² + v_t²) = √(110.6² + 89.4²) = √(12232+7992) = √20225 ≈ 142.2 km/s.\n(d) angle to line of sight = arctan(v_t/|v_r|) = arctan(89.4/110.6) ≈ 39.0°.\nConclusion: Barnard's Star is rushing toward the Solar System with a total space velocity of ~142 km/s, directed mostly along the line of sight (angle 39° < 45° from the line of sight)."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-E4-2",
+          "q": "Two CCD images of the same star, taken 15 years apart, show the star's position shifted by 20 pixels between the two images; the telescope's plate scale is 0.15\"/pixel. Assume the star's measured parallax is p=0.2\" (d=5 pc). Compute the proper motion μ, then derive the tangential velocity v_t.",
+          "answer_outline": "μ = (20 pixels × 0.15\"/pixel) / 15 years = 3\"/15 years = 0.2\"/year.\nd = 1/p = 1/0.2 = 5 pc.\nv_t = 4.74 × μ × d = 4.74 × 0.2 × 5 = 4.74 km/s."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-E4-3",
+          "q": "Derive the constant 4.74 in the formula v_t(km/s) = 4.74 × μ(\"/year) × d(pc), starting from a pure unit conversion (1 AU/year to km/s) and the definition of the parsec.",
+          "answer_outline": "Step 1 — convert 1 AU/year to km/s:\n1 AU = 1.496×10⁸ km; 1 year (Julian) = 365.25×24×3600 ≈ 3.1557×10⁷ s.\n1 AU/year = 1.496×10⁸/3.1557×10⁷ ≈ 4.7405 km/s.\n\nStep 2 — at distance d (pc), a proper motion μ (arcsec/year) corresponds to a perpendicular (to the line of sight) physical displacement per year of:\nD_perp (AU/year) = d(AU) × μ(rad/year) = [d(pc)×206265] × [μ(arcsec/year)/206265] = d(pc) × μ(arcsec/year) [AU/year]\n(the two factors of 206265 cancel exactly, per the definition of the parsec).\n\nStep 3 — convert AU/year to km/s using the factor from Step 1:\nv_t(km/s) = d(pc) × μ(arcsec/year) × 4.7405 ≈ 4.74 × μ × d.\n\nThis is exactly the origin of the constant 4.74 — purely from unit conversion, not an empirical constant."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-E5-1",
+          "q": "Starting from the general spherical-trigonometry formula sin(a) = sin(δ)sin(φ) + cos(δ)cos(φ)cos(H), fully derive the formula for the maximum altitude when a star crosses the celestial meridian: a_max = 90° − |φ − δ|.",
+          "answer_outline": "At the moment of culmination (crossing the celestial meridian), the hour angle H = 0, so cos(H) = 1. Substituting into the general formula:\nsin(a) = sin(δ)sin(φ) + cos(δ)cos(φ).\n\nUsing the trigonometric angle-addition identity cos(x−y) = cos(x)cos(y) + sin(x)sin(y), with x=φ, y=δ:\ncos(φ−δ) = cos(φ)cos(δ) + sin(φ)sin(δ).\n\nThe right-hand sides of both expressions are identical, so:\nsin(a) = cos(φ−δ).\n\nUsing the identity cos(θ) = sin(90°−θ):\nsin(a) = sin(90° − (φ−δ)) = sin(90° − φ + δ).\n\nSo a = 90° − φ + δ = 90° − (φ−δ).\n\nWhen φ > δ (observing at a latitude higher than the star's declination), this result is 90°−(φ−δ) = 90°−|φ−δ|. When φ < δ, considering the symmetric case (the star crossing the meridian on the opposite side of the zenith) gives an equivalent result with the absolute value: a_max = 90° − |φ−δ|, matching the reduced formula used in the exercises above."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-E5-2",
+          "q": "At an observatory in Hanoi (φ=21°N), classify the following three stars into one of three cases: circumpolar (never sets), rises-and-sets normally, or never-rises. Star A: δ=75°. Star B: δ=0° (on the celestial equator). Star C: δ=−75°.",
+          "answer_outline": "Circumpolar threshold (Northern hemisphere): δ ≥ 90−φ = 69°.\nNever-rises threshold (Southern hemisphere): δ < φ−90 = −69°.\nBetween the two thresholds: rises and sets normally every day.\n\nStar A (δ=75°): 75° ≥ 69° → CIRCUMPOLAR, never sets, always above the horizon.\nStar B (δ=0°): lies between −69° and 69° → RISES AND SETS NORMALLY every day (maximum altitude = 90−|21−0|=69°).\nStar C (δ=−75°): −75° < −69° → NEVER RISES, never visible from Hanoi."
+        },
+        {
+          "source": "spherical-astrometry",
+          "id": "SA-E5-3",
+          "q": "An observatory at φ=21°N wants to observe a target with declination δ=10° under the condition airmass X≤2 (i.e. altitude a≥30°). Compute the range of hour angle H over which the target satisfies this condition, then derive the length of the 'observing window' (in hours) around the time of meridian crossing.",
+          "answer_outline": "From sin(a) = sin(δ)sin(φ) + cos(δ)cos(φ)cos(H), set a=30°, δ=10°, φ=21°, and solve for cos(H):\ncos(H) = [sin(30°) − sin(10°)sin(21°)] / [cos(10°)cos(21°)]\n= [0.5 − 0.1736×0.3584] / [0.9848×0.9336]\n= [0.5 − 0.0622] / 0.9193\n= 0.4378/0.9193 ≈ 0.4762.\n\nH = arccos(0.4762) ≈ 61.57° = 61.57/15 ≈ 4.10 hours.\n\nSince the formula is symmetric around H=0, the target has a≥30° when H lies within [−4.10h, +4.10h] around meridian crossing — an OBSERVING WINDOW of about 2×4.10 ≈ 8.2 hours per night (if the night is long enough and the target isn't blocked by the Sun). Since H = LST − RA, this is also the range of local sidereal time (LST) from RA−4.10h to RA+4.10h over which the target meets the airmass requirement."
+        },
+        {
+          "source": "giua-ky-exam",
+          "id": "MID-E1",
+          "q": "Explain why the resolution of ground-based telescopes in practice is usually limited by atmospheric \"seeing\" rather than by the telescope's own diffraction limit. Name ONE technique (from the course content) used to overcome this and explain its basic principle.",
+          "answer_outline": ""
+        },
+        {
+          "source": "giua-ky-exam",
+          "id": "MID-E2",
+          "q": "Present the correct order of the CCD image processing/calibration pipeline (bias/dark/flat), clearly stating which physical effect each step removes, and why that order matters.",
+          "answer_outline": ""
+        }
+      ]
+    }
+  ]
+}

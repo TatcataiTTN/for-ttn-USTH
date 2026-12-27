@@ -1,0 +1,576 @@
+{
+  "part": "02",
+  "checkpoints": [
+    {
+      "t": 167.26,
+      "label": "Quiz check — 4 question(s) from detectors-optics-atmosphere",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/detectors-optics-atmosphere/index.html",
+      "questions": [
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-01",
+          "q": "The Earth's atmosphere is nearly transparent to radio waves over roughly what frequency range?",
+          "opts": [
+            "About 5 Hz to 300 MHz",
+            "About 5 GHz to 300 THz",
+            "About 5 MHz to 300 GHz",
+            "The entire radio band, with no limit"
+          ],
+          "correct": 2,
+          "explain": "The lower bound (~5 MHz) is set by the ionosphere reflecting longer waves back into space; the upper bound (~300 GHz) is set by increasing absorption from atmospheric water vapor. This is the 'radio window,' one of the two largest windows for ground-based observation (slides 10, 12, Part 1)."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-02",
+          "q": "The optical window (visible light plus neighboring bands) for ground-based observation spans roughly what wavelength range?",
+          "opts": [
+            "≈10-400 nm (ultraviolet)",
+            "≈300-1100 nm (near-UV to near-infrared)",
+            "≈1-100 μm (infrared)",
+            "≈1 mm - 10 m (radio)"
+          ],
+          "correct": 1,
+          "explain": "The 300-1100 nm range coincides (not by coincidence) with the sensitivity range of the human eye itself — this is why optical astronomy historically developed before other branches."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-03",
+          "q": "Why must X-ray telescopes almost ALWAYS be placed on satellites, and never on the ground even atop the highest mountains?",
+          "opts": [
+            "Because X-rays travel too fast for ground-based telescopes to catch",
+            "Because X-rays are almost completely absorbed by atoms in the atmosphere, even at the highest mountain altitudes",
+            "Because X-rays are only emitted at night",
+            "Because X-ray telescopes are too heavy to place on a mountain"
+          ],
+          "correct": 1,
+          "explain": "Unlike selective molecular absorption (such as ozone absorbing UV), atmospheric absorption of X-ray photons is nearly non-selective and extremely strong — almost no X-rays reach the ground at any practical altitude."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-04",
+          "q": "Which atmospheric layer is mainly responsible for absorbing ultraviolet (UV) light, forcing UV observations to be made from satellites or very high altitude?",
+          "opts": [
+            "The ozone layer at 20-30 km altitude",
+            "The troposphere at 0-10 km altitude",
+            "The ionosphere above 80 km altitude",
+            "No layer absorbs UV significantly"
+          ],
+          "correct": 0,
+          "explain": "Ozone absorbs UV very effectively at 20-30 km altitude — this is the same ozone layer that protects life on Earth from harmful UV."
+        }
+      ]
+    },
+    {
+      "t": 810.02,
+      "label": "Quiz check — 4 question(s) from detectors-optics-atmosphere",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/detectors-optics-atmosphere/index.html",
+      "questions": [
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-05",
+          "q": "Why CAN very high-energy gamma rays (above roughly 50 GeV) be observed from the ground, even though the atmosphere absorbs almost all lower-energy gamma rays?",
+          "opts": [
+            "Because higher-energy gamma rays pass through the atmosphere more easily than lower-energy ones",
+            "Because at very high energy, the atmosphere produces secondary particle showers that ground-based Cherenkov telescopes can detect indirectly",
+            "Because high-energy gamma rays only appear at night when the atmosphere is thinner",
+            "Because satellites cannot detect high-energy gamma rays"
+          ],
+          "correct": 1,
+          "explain": "This is the principle behind Atmospheric Cherenkov Telescopes — the atmosphere, while 'blocking' direct gamma rays, becomes part of an indirect detector at this high-energy regime."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-06",
+          "q": "What causes the LOW-FREQUENCY limit (~5 MHz) of the radio window?",
+          "opts": [
+            "Atmospheric water vapor strongly absorbs low-frequency waves",
+            "Interplanetary dust blocks low-frequency waves",
+            "The ionosphere reflects back waves with frequency below this threshold",
+            "Earth's magnetic field bends low-frequency waves away from the ground"
+          ],
+          "correct": 2,
+          "explain": "The ionosphere acts as a mirror for radio waves below its plasma frequency threshold (~5-10 MHz depending on conditions) — this is also the principle that lets AM radio waves travel long distances along the ground."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-07",
+          "q": "What mainly causes the HIGH-FREQUENCY limit (~300 GHz) of the radio/microwave window?",
+          "opts": [
+            "Water vapor and other atmospheric gas molecules absorb increasingly strongly as frequency rises",
+            "The ionosphere reflects high-frequency waves back",
+            "Free-electron density in space blocks the waves",
+            "The interplanetary magnetic field blocks high-frequency waves"
+          ],
+          "correct": 0,
+          "explain": "This is why sub-mm observatories (such as ALMA) must be sited in extremely dry, high-altitude locations (Atacama, Chile, ~5000 m) to minimize water-vapor absorption."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-08",
+          "q": "A frequency of 300 GHz (the upper limit of the radio window) corresponds to approximately what wavelength? (use λ=c/f)",
+          "opts": [
+            "1 cm",
+            "1 m",
+            "1 μm",
+            "1 mm"
+          ],
+          "correct": 3,
+          "explain": "λ = c/f = 3×10⁸/3×10¹¹ = 10⁻³ m = 1 mm. This is the conventional boundary between 'microwave' and 'far infrared.'"
+        }
+      ]
+    },
+    {
+      "t": 1556.22,
+      "label": "Quiz check — 4 question(s) from detectors-optics-atmosphere",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/detectors-optics-atmosphere/index.html",
+      "questions": [
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-09",
+          "q": "A frequency of 5 MHz (the lower limit of the radio window) corresponds to approximately what wavelength?",
+          "opts": [
+            "6 m",
+            "600 m",
+            "60 m",
+            "6 km"
+          ],
+          "correct": 2,
+          "explain": "λ=c/f=3×10⁸/5×10⁶=60 m — this is why low-frequency radio-astronomy antennas (such as LOFAR) need very large physical sizes (tens to hundreds of meters) to capture wavelengths of this scale."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-10",
+          "q": "By the Rayleigh criterion θ≈1.22λ/D, if the wavelength λ is held fixed and the aperture diameter D is doubled, the angular resolution θ (in arcsec) will:",
+          "opts": [
+            "Double (the image is blurrier)",
+            "Stay the same",
+            "Be cut in half (the image is sharper)",
+            "Be cut to one quarter"
+          ],
+          "correct": 2,
+          "explain": "θ is inversely proportional to D — a larger telescope gives a smaller resolution angle, meaning it can distinguish closer-together details (sharper). Numerically: D=1m→θ=0.138″; D=2m→θ=0.069″ (exactly halved)."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-11",
+          "q": "If a telescope's focal length F is increased (keeping D fixed), the plate scale S=206265/F (arcsec/mm) will:",
+          "opts": [
+            "Increase (each mm corresponds to a larger patch of sky)",
+            "Decrease (each mm on the image corresponds to a smaller patch of sky — the image is more 'zoomed in')",
+            "Stay unchanged, since plate scale does not depend on F",
+            "Double if F doubles"
+          ],
+          "correct": 1,
+          "explain": "S is inversely proportional to F — a longer focal length 'spreads' the same patch of sky over a larger sensor area (more magnification), so each physical mm corresponds to a smaller angle on the sky."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-12",
+          "q": "The focal ratio (f-ratio) of a telescope is defined as:",
+          "opts": [
+            "D/F (diameter divided by focal length)",
+            "F/D (focal length divided by aperture diameter)",
+            "F×D (focal length times diameter)",
+            "F²/D"
+          ],
+          "correct": 1,
+          "explain": "f-ratio=F/D, exactly like the 'f-number' concept in photography — a small f-ratio means a 'brighter' image per unit sensor area (wide field of view), while a large f-ratio gives more magnification but a dimmer image."
+        }
+      ]
+    },
+    {
+      "t": 1775.52,
+      "label": "Quiz check — 4 question(s) from detectors-optics-atmosphere",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/detectors-optics-atmosphere/index.html",
+      "questions": [
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-13",
+          "q": "A D=8m telescope compared to a D=4m telescope (same optical efficiency) collects how many times more light power?",
+          "opts": [
+            "2 times",
+            "8 times",
+            "16 times",
+            "4 times"
+          ],
+          "correct": 3,
+          "explain": "Light-collecting power ∝ D² (aperture area) → (8/4)²=4 times. This is why giant telescopes (GMT, ELT) are built — not (only) for resolution, but for light-gathering power toward faint objects."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-14",
+          "q": "For the same diameter D, shorter-wavelength light (e.g. X-rays versus optical light) gives a diffraction limit θ=1.22λ/D that is:",
+          "opts": [
+            "Larger (worse theoretical resolution)",
+            "Unchanged, θ does not depend on λ",
+            "Dependent only on D, not on λ",
+            "Smaller (better theoretical resolution)"
+          ],
+          "correct": 3,
+          "explain": "θ is directly proportional to λ — a shorter wavelength gives a smaller (sharper) θ in theory. In practice, however, manufacturing mirrors/lenses precise enough for X-rays is far harder, so X-ray telescopes tend to be small and use a different focusing technique (grazing incidence) instead of ordinary mirrors."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-15",
+          "q": "In practice, the resolution of most large ground-based optical telescopes (without AO) is mainly limited by:",
+          "opts": [
+            "The telescope's own 1.22λ/D diffraction limit",
+            "Atmospheric seeing (~0.4-1″), not the telescope's theoretical diffraction limit",
+            "The sensitivity of the CCD detector",
+            "The color of the observed light"
+          ],
+          "correct": 1,
+          "explain": "For large D (e.g. 8-10 m), the theoretical diffraction limit (around 0.01-0.05″) is much smaller than typical atmospheric seeing (0.4-1″) — so real images are 'seeing-limited,' not 'diffraction-limited,' unless AO is used."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-16",
+          "q": "Per Bradt Problem 5.42, if two radio telescopes of the same wavelength are placed a 'baseline' B apart instead of using a single dish, the angular resolution (θ=1.22λ/B) will:",
+          "opts": [
+            "Be unchanged compared to a single dish of diameter B",
+            "Be better (smaller θ) the larger B is — this is the principle of VLBI",
+            "Always be worse than a single solid dish",
+            "Depend on B only if the wavelength λ also changes"
+          ],
+          "correct": 1,
+          "explain": "VLBI (Very Long Baseline Interferometry) uses exactly this principle: two Arecibo dishes 10 km apart give θ≈0.5″, but 7500 km apart (different continents) give θ≈0.0007″ — about 700 times better than a single Arecibo dish (300 m, θ≈17″)."
+        }
+      ]
+    },
+    {
+      "t": 2080.69,
+      "label": "Quiz check — 4 question(s) from detectors-optics-atmosphere",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/detectors-optics-atmosphere/index.html",
+      "questions": [
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-17",
+          "q": "What does the Strehl ratio S=I_actual/I_theoretical measure?",
+          "opts": [
+            "The fraction of light lost to atmospheric absorption",
+            "The telescope's magnification factor",
+            "How closely a real image (with aberrations/turbulence) approaches the perfect theoretical diffraction limit",
+            "The signal-to-noise ratio (S/N) of a photometric measurement"
+          ],
+          "correct": 2,
+          "explain": "A Strehl ratio of 1 means the image reaches the exact theoretical diffraction limit (perfect); the smaller the Strehl ratio is below 1, the more aberrations/atmospheric turbulence degrade image quality. This is a standard measure of AO system performance."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-18",
+          "q": "Per Bradt Problem 5.41, why is an aperture diameter of ~0.40 m often cited as 'the best achievable' for a traditional (non-AO) optical telescope?",
+          "opts": [
+            "Because mirrors larger than 0.40 m cannot be manufactured",
+            "Because international law limits amateur telescope size",
+            "It is the diameter at which the diffraction limit already becomes smaller than typical atmospheric seeing, so increasing D further no longer improves actual resolution (though it still improves light-gathering power)",
+            "Because a 0.40 m aperture always gives a perfectly sharp image with no room for improvement"
+          ],
+          "correct": 2,
+          "explain": "This is the key point of the problem: once the diffraction limit (which shrinks with D) becomes smaller than the (fixed, D-independent) seeing limit, increasing D no longer sharpens the image further — but it still gathers more light (∝D²), so larger telescopes remain very worthwhile for faint targets."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-26",
+          "q": "The airmass X at zenith angle z=60° (using the plane-parallel approximation X=sec z) is:",
+          "opts": [
+            "1.5",
+            "2.0",
+            "1.0",
+            "0.5"
+          ],
+          "correct": 1,
+          "explain": "X=sec(60°)=1/cos(60°)=1/0.5=2.0 — meaning the light passes through twice as much atmosphere as an observation at the zenith (z=0°, X=1)."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-27",
+          "q": "By the extinction-correction formula m_true=m_obs−k·X, if the airmass X increases (observing closer to the horizon), the OBSERVED magnitude (m_obs, before correction) will:",
+          "opts": [
+            "Be smaller (the star appears brighter)",
+            "Stay unchanged, since extinction does not affect m_obs",
+            "Be larger (the star appears fainter than its true magnitude at the top of the atmosphere)",
+            "Always equal m_true exactly"
+          ],
+          "correct": 2,
+          "explain": "Since m_true=m_obs−kX ⟺ m_obs=m_true+kX — as X increases, m_obs increases (recall: a larger magnitude number means a fainter star). This is why stars near the horizon always look fainter (and redder) than when near the zenith."
+        }
+      ]
+    },
+    {
+      "t": 3126.65,
+      "label": "Quiz check — 4 question(s) from detectors-optics-atmosphere",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/detectors-optics-atmosphere/index.html",
+      "questions": [
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-28",
+          "q": "The plane-parallel airmass approximation X=sec(z) stays accurate only over what range of zenith angle?",
+          "opts": [
+            "z ≤ 60° (near the zenith, far from the horizon)",
+            "z ≥ 80° (near the horizon)",
+            "Accurate at every angle z, including z=90°",
+            "Accurate only exactly at z=45°"
+          ],
+          "correct": 0,
+          "explain": "As z approaches 90° (the horizon), sec(z) diverges to infinity — a physically absurd result (the atmosphere has finite thickness). A more complex spherical-shell formula is needed near the horizon — Module 01 gives a concrete example: at z=90°, the true airmass is about 38 (not infinite)."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-29",
+          "q": "How does Adaptive Optics (AO) work to improve an image blurred by atmospheric turbulence?",
+          "opts": [
+            "By heating the atmosphere above the telescope to reduce turbulence",
+            "By simply exposing longer to average out the turbulence",
+            "By using a deformable mirror that continuously and very rapidly adjusts to compensate for wavefront distortion caused by the atmosphere, measured by a wavefront sensor",
+            "By moving the telescope into space"
+          ],
+          "correct": 2,
+          "explain": "AO needs an extremely fast measure-and-correct loop (on the order of milliseconds, faster than the atmosphere's own variation timescale τ0) to 'keep up' with constantly changing atmospheric turbulence — completely unlike simply 'exposing longer' (which would blur the image further, not sharpen it)."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-30",
+          "q": "Why does image quality (seeing) typically get WORSE when observing an object near the horizon compared to near the zenith?",
+          "opts": [
+            "Because stars near the horizon are inherently physically fainter",
+            "Because the light must pass through more atmosphere (larger airmass X), accumulating more turbulence along the path",
+            "Because the Earth rotates faster near the horizon",
+            "Because the telescope cannot focus properly near the horizon"
+          ],
+          "correct": 1,
+          "explain": "Increased airmass (X=sec z) means a longer light path through turbulent atmosphere — accumulating more wavefront distortion, both worsening seeing (blurrier image) and increasing extinction (dimmer image)."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-31",
+          "q": "What does the Fried parameter r0 in atmospheric-seeing theory represent?",
+          "opts": [
+            "The characteristic size (diameter) of an atmospheric 'cell' within which the light wavefront remains relatively coherent, with little distortion",
+            "The diameter of the telescope itself",
+            "The distance from the telescope to the turbulent atmospheric layer",
+            "The average wind speed atop the mountain hosting the telescope"
+          ],
+          "correct": 0,
+          "explain": "A larger r0 means a 'calmer' (less turbulent) atmosphere — a telescope with D≤r0 essentially still reaches close to its theoretical diffraction limit without AO; a telescope with D>r0 (most modern large telescopes) is atmosphere-limited unless AO is used."
+        }
+      ]
+    },
+    {
+      "t": 3377.61,
+      "label": "Quiz check — 4 question(s) from detectors-optics-atmosphere, giua-ky-exam",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/detectors-optics-atmosphere/index.html",
+      "questions": [
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-32",
+          "q": "What does the atmospheric coherence time (τ0) tell you, and why does it matter for AO system design?",
+          "opts": [
+            "The time needed for light from a star to reach Earth",
+            "The optimal exposure time for any astronomical image",
+            "The average lifespan of a deformable AO mirror",
+            "The time span over which the atmospheric turbulence pattern remains roughly unchanged — an AO system must measure and correct the wavefront faster than τ0 to keep pace with the ever-changing atmosphere"
+          ],
+          "correct": 3,
+          "explain": "τ0 is typically only a few to a few tens of milliseconds — this is why AO systems need measure-and-correct loops running at hundreds to thousands of Hz, a major engineering challenge (sensors, computers, and deformable mirrors must all be fast enough)."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-33",
+          "q": "A star with declination δ=0° (on the celestial equator) is observed from Hanoi (latitude φ=21°N). What is the star's altitude at culmination (when it crosses the meridian)?",
+          "opts": [
+            "21°",
+            "69°",
+            "90°",
+            "42°"
+          ],
+          "correct": 1,
+          "explain": "a_max=90°−|φ−δ|=90°−|21−0|=69°. General rule: a star on the celestial equator always reaches a culmination altitude of (90°−observer's latitude)."
+        },
+        {
+          "source": "giua-ky-exam",
+          "id": "MID-Q8",
+          "q": "The CCD (Charge-Coupled Device) was invented in 1969 by whom, and where?",
+          "opts": [
+            "Edwin Hubble and Milton Humason",
+            "Charles Townes and Arthur Schawlow",
+            "Willard Boyle and George E. Smith (Bell Labs)",
+            "Carl Sagan and Frank Drake"
+          ],
+          "correct": 2,
+          "explain": ""
+        },
+        {
+          "source": "giua-ky-exam",
+          "id": "MID-Q9",
+          "q": "What does a \"bias frame\" in CCD image processing measure?",
+          "opts": [
+            "The fixed voltage offset added to every pixel during readout, even at a 0-second exposure",
+            "The difference in sensitivity between pixels",
+            "The thermal dark current accumulated over exposure time",
+            "The optical decentering of the telescope"
+          ],
+          "correct": 0,
+          "explain": ""
+        }
+      ]
+    },
+    {
+      "t": 4085.66,
+      "label": "Quiz check — 4 question(s) from giua-ky-exam",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exams/giua-ky/index.html",
+      "questions": [
+        {
+          "source": "giua-ky-exam",
+          "id": "MID-Q10",
+          "q": "Silicon CCDs have a cutoff wavelength in the near-infrared (corresponding to Silicon's band gap Eg≈1.11 eV). Why are CCDs insensitive to light with a wavelength longer than this threshold?",
+          "opts": [
+            "Because the protective window in front of the CCD blocks all long-wavelength light",
+            "Because the readout electronics cannot process low frequencies",
+            "Because the telescope's secondary mirror reflects poorly at that wavelength",
+            "Because the energy of each photon at a wavelength longer than this threshold is smaller than Silicon's band gap, not enough to excite an electron across the gap (to create an electron-hole pair)"
+          ],
+          "correct": 3,
+          "explain": ""
+        },
+        {
+          "source": "giua-ky-exam",
+          "id": "MID-Q11",
+          "q": "Under what conditions must a \"dark frame\" be taken to correctly subtract from a science image?",
+          "opts": [
+            "A shorter exposure time than the science image, to save time",
+            "With the shutter open, pointed at the twilight sky",
+            "The same exposure time and camera temperature as the science image, but with the shutter closed",
+            "A higher-than-normal camera temperature, so the dark current shows up more clearly"
+          ],
+          "correct": 2,
+          "explain": ""
+        },
+        {
+          "source": "giua-ky-exam",
+          "id": "MID-Q12",
+          "q": "What effect does \"flat fielding\" mainly correct for?",
+          "opts": [
+            "Read noise from the amplifier",
+            "Pixel-to-pixel sensitivity differences (and vignetting) caused by variation in pixel size/QE",
+            "Cosmic rays hitting the sensor",
+            "Bias level drifting over time"
+          ],
+          "correct": 1,
+          "explain": ""
+        },
+        {
+          "source": "giua-ky-exam",
+          "id": "MID-Q13",
+          "q": "Compare dome flats and sky flats:",
+          "opts": [
+            "Dome flats correct vignetting well but are poor for pixel-to-pixel variation; sky flats are the opposite",
+            "Both correct every effect equally well",
+            "Dome flats correct pixel-to-pixel variation well but are poor for vignetting; sky flats correct vignetting well but are poor for pixel-to-pixel variation",
+            "Dome flats are unnecessary if a sky flat is already available"
+          ],
+          "correct": 2,
+          "explain": ""
+        }
+      ]
+    },
+    {
+      "t": 4411.9,
+      "label": "Quiz check — 1 question(s) from giua-ky-exam",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exams/giua-ky/index.html",
+      "questions": [
+        {
+          "source": "giua-ky-exam",
+          "id": "MID-Q14",
+          "q": "Why are bias/dark/flat frames usually combined using the median rather than a simple mean?",
+          "opts": [
+            "The median rejects outliers such as cosmic ray hits, which would skew the mean",
+            "The median computes faster on older computers",
+            "The median always gives a larger value than the mean, so it is safer",
+            "There is no particular reason — the two methods give identical results"
+          ],
+          "correct": 0,
+          "explain": ""
+        }
+      ]
+    },
+    {
+      "t": 4669.97,
+      "label": "Further practice — 12 essay question(s)",
+      "url": "https://tatcataittn.github.io/for-ttn-USTH/Methods-for-Astrophysics/exercises/detectors-optics-atmosphere/index.html",
+      "essay_questions": [
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-EA-1",
+          "q": "(Bradt, Problem 2.42, p.33) Find the number of 'half-absorption lengths' needed for atmospheric transmission of 100 MeV gamma rays to drop to 1%, under the model where each half-absorption length cuts transmission in half, repeated successively.",
+          "answer_outline": "Step 1 (successive halving model): after N layers, remaining transmission = 0.5^N.\nStep 2 (set the condition): 0.5^N ≤ 0.01.\nStep 3 (take the log of both sides): N ≥ log(0.01)/log(0.5) = ln(0.01)/ln(0.5).\nStep 4 (compute): N ≥ 6.64, rounded up to N=7 layers.\nConclusion: about 7 successive 'half-absorption lengths' are needed for transmission to drop to 1%. To find the specific ALTITUDE corresponding to this, one would need to read the altitude at the 50% transmission level from Bradt's original Figure 2 (not available in the OCR text used for this site, so this exercise stops at the layer-count step — reading the graph requires the original textbook; no figure is fabricated here)."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-EA-2",
+          "q": "Build a short comparison table for each waveband (radio, infrared, optical, ultraviolet, X-ray, gamma-ray): (a) is it observable from the ground, and under what conditions; (b) what is the main physical cause of absorption/obstruction.",
+          "answer_outline": "Radio (5 MHz-300 GHz): observable from the ground; high-frequency microwaves near 300 GHz need a dry/high-altitude site (water vapor absorption).\nInfrared: partly observable from high, dry mountains (e.g. Mauna Kea, Atacama) to avoid water vapor/CO2 absorption — but the atmosphere itself emits IR, so sky-background subtraction is still needed; far-IR is almost only observable from space.\nOptical (300-1100 nm): observes well from the ground; high altitude reduces seeing/extinction but is not mandatory the way it is for IR/UV.\nUltraviolet: near-UV is partly observable from high altitude, but most UV (especially far-UV) is completely absorbed by the ozone layer (20-30 km) -> needs a satellite.\nX-ray: almost completely absorbed by the atmosphere (atomic absorption) at any practical altitude -> always needs a satellite.\nGamma-ray: low-to-medium energy is blocked by the atmosphere -> needs a satellite; very high energy (>50 GeV) can be observed INDIRECTLY from the ground via the Cherenkov technique (the atmosphere produces secondary particle showers)."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-EB-1",
+          "q": "(Kitchin, Exercise 1.1, p.130) Compute the theoretical (Rayleigh-criterion) resolution of the naked eye (pupil D=2 mm) and the dark-adapted eye (D=6 mm). Assume an effective wavelength λ≈555 nm (the textbook gives no specific wavelength; this is a reasonable assumption that should be stated explicitly).",
+          "answer_outline": "Step 1 (Rayleigh formula): θ(rad)=1.22λ/D.\nStep 2 (D=2mm=0.002m): θ=1.22×555×10⁻⁹/0.002=3.386×10⁻⁴ rad.\nStep 3 (convert to arcsec, ×206265): θ≈69.8″.\nStep 4 (D=6mm=0.006m): θ=1.22×555×10⁻⁹/0.006=1.129×10⁻⁴ rad ≈23.3″.\nConclusion: the naked eye resolves about 70″ (~1.2′), while the dark-adapted eye resolves better (~23″) thanks to the wider pupil — but note this is only the theoretical diffraction limit; actual eye resolution is also limited by the density of photoreceptor cells on the retina, typically giving a practical figure near 60″ (~1′) at 20/20 vision."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-EB-2",
+          "q": "(Kitchin, Exercise 1.4, p.131) Compute the maximum usable eyepiece focal length of the 5 m Mount Palomar telescope, with primary f/3.3, at the f/16 Cassegrain focus, and derive the lowest visual magnification. Assume a maximum dark-adapted pupil of ~7 mm.",
+          "answer_outline": "Step 1 (effective focal length at Cassegrain): F_Cassegrain=(f-ratio)×D=16×5m=80m=80,000mm.\nStep 2 (exit-pupil condition): the exit pupil diameter = f_eyepiece/(f-ratio) must not exceed the eye's pupil diameter (~7mm). So f_eyepiece_max=7mm×16=112mm.\nStep 3 (lowest magnification): M_min=F_telescope/f_eyepiece_max=80,000/112≈714×.\n(Note: if instead a 6mm pupil is assumed — as in Exercise 1.1 of the same book — then f_eyepiece_max=96mm and M_min≈833×. The result is quite sensitive to the assumed pupil value, which should be stated clearly in the solution.)"
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-EB-3",
+          "q": "(Kitchin, Exercise 1.7, p.153) Compute the size (arm length) of a 'Mills cross' — a cross-shaped radio antenna — needed to achieve a Rayleigh resolution of 0.25° when observing at a wavelength of 0.3 m.",
+          "answer_outline": "Step 1 (resolution formula for a linear array, different from the 1.22λ/D formula for a circular aperture): θ(rad)≈λ/L, where L is the antenna arm length.\nStep 2 (convert θ to radians): θ=0.25°×π/180=4.363×10⁻³ rad.\nStep 3 (solve for L): L=λ/θ=0.3/4.363×10⁻³≈68.75m.\nConclusion: each arm of the Mills cross needs to be about 69 m long. This example shows the Rayleigh-type formula (resolution ∝ λ/aperture size) applies exactly as in this site's Module 02, but at a radio wavelength (0.3 m) instead of optical (~500 nm) — because the wavelength is about 600,000 times longer, radio antennas need far larger physical sizes (meters instead of cm) to reach comparable resolution."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-EB-4",
+          "q": "(Bradt, Problem 5.41, p.129) Why is it still worth building ground-based optical telescopes larger than the ~0.40 m diameter said to be 'the best achievable' for resolution with a traditional (non-adaptive-optics) telescope?",
+          "answer_outline": "Step 1 (identify the apparent paradox): the diffraction limit θ=1.22λ/D decreases (improves) as D increases — so why is 0.40m considered 'good enough'?\nStep 2 (the real reason): once the diffraction limit θ_diffraction(D=0.40m, λ≈550nm)≈0.35″ already becomes smaller than typical atmospheric seeing (~0.5-1″), the image's actual resolution is already determined by the atmosphere (not the telescope) — increasing D further does not sharpen the image any more (unless AO is used).\nStep 3 (the real reason to build larger telescopes): light-collecting power ∝ D² — a D=8m telescope collects (8/0.4)²=400 times more light than a 0.4m telescope, allowing observation of much fainter objects even though sharpness (without AO) does not improve correspondingly.\nConclusion: in the pre-AO era, the reason to build larger telescopes was not to 'see more sharply' but to 'see fainter objects' — only light-gathering power benefits directly and without limit from a larger D."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-EB-5",
+          "q": "(Bradt, Problem 5.42, p.129) Compute the diffraction-limited resolution of: (a) a single Arecibo dish (D=300m) at a wavelength of 20mm; (b) two such dishes 10km apart, and 7500km apart (different continents); (c) a 1m-diameter X-ray telescope for 1 keV photons.",
+          "answer_outline": "Step 1 (general formula): θ(arcsec)=1.22λ/D×206265.\nStep 2 (a, single Arecibo dish): θ=1.22×0.02/300×206265≈16.8″.\nStep 3 (b, 10km baseline): θ=1.22×0.02/10,000×206265≈0.50″ — about 34 times better than a single dish.\nStep 4 (b continued, 7500km baseline): θ=1.22×0.02/7,500,000×206265≈0.0007″ (0.7 milliarcsecond) — about 24,000 times better than a single dish.\nStep 5 (c, 1 keV X-ray): photon wavelength at 1 keV: λ=hc/E≈1.24nm. With D=1m: θ=1.22×1.24×10⁻⁹/1×206265≈3.1×10⁻⁴″ — even sharper than the 7500km VLBI baseline, despite only a 1m aperture.\nConclusion: resolution depends on the ratio λ/D, not D alone — a small X-ray telescope (1m) can outperform a huge radio array (7500km) in theoretical resolution, because the X-ray wavelength is roughly 10 million times shorter than the radio wavelength."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-ED-1",
+          "q": "(Bradt, Problem 5.51, p.129) Describe the nature of the time-varying 'speckle' pattern from a large telescope (D=2.4m) compared to a small one (D=50mm), given that typical atmospheric turbulence 'cells' have a diameter of ~0.1m.",
+          "answer_outline": "Step 1 (compare D to the 0.1m turbulence-cell size): the small telescope D=50mm=0.05m is smaller than one turbulence cell (0.1m) — the entire telescope aperture lies within a single atmospheric cell at any instant, so the image is only SHIFTED (tilted/jittered in position) over time, not broken into multiple speckles.\nStep 2 (large telescope D=2.4m): this aperture contains about (2.4/0.1)²≈576 independent turbulence cells at once — each contributing a randomly phase-shifted wave 'patch,' interfering to produce a pattern of many small bright speckles spread over a region the size of the seeing disk.\nStep 3 (variation over time): because the atmospheric cells continuously move (with the wind) and change shape, the large telescope's speckle pattern keeps changing on a timescale of order τ0 (a few to a few tens of ms) — this is the basis of speckle interferometry and part of the basis of Lucky Imaging."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-ED-2",
+          "q": "An observatory at 4200m altitude (e.g. Mauna Kea) and another at sea level observe the same star at the same zenith angle. Are extinction and seeing at the two sites guaranteed to be the same? Explain.",
+          "answer_outline": "NOT guaranteed to be the same, even though the geometric airmass formula X=sec(z) depends only on z, not on the observatory's altitude.\nReason: the extinction coefficient k_λ (mag/airmass) depends on the actual amount and composition of atmosphere ABOVE the observatory — a site at 4200m already sits above most water vapor and a significant fraction of the atmosphere, so its actual k_λ is much smaller, especially in wavebands sensitive to water vapor.\nSimilarly, seeing (Fried r0) depends on the actual atmospheric turbulence along the light path — high-mountain sites are often chosen because they have a larger r0 (better seeing), being above the strongly turbulent planetary boundary layer near the ground.\nConclusion: the geometric airmass formula is only part of the story — the extinction coefficient k and the parameter r0 are site-specific 'constants' that must be measured empirically at each location."
+        },
+        {
+          "source": "detectors-optics-atmosphere",
+          "id": "DOA-ED-3",
+          "q": "Explain with a formula why stars near the horizon often appear noticeably redder (the 'reddening' effect) compared to when they are near the zenith, even though the star's intrinsic physics has not changed.",
+          "answer_outline": "The extinction coefficient k_λ depends strongly on wavelength — blue light is absorbed/scattered much more strongly than red light when passing through the atmosphere (e.g. kU≈0.50, kI≈0.05 mag/airmass — a 10-fold difference).\nAs the airmass X increases (a star near the horizon), extinction in the blue band (k_U·X) grows much faster than extinction in the red band (k_I·X).\nResult: the observed color index (e.g. B−V or U−I) increases with X — the color 'appears' redder — even though the star's TRUE spectrum (at the top of the atmosphere) has not changed at all. This is why photometrists must correct for extinction separately in each color band before comparing colors of stars observed at different airmasses."
+        },
+        {
+          "source": "giua-ky-exam",
+          "id": "MID-E3",
+          "q": "Compare refracting and reflecting telescopes in terms of the maximum size practically achievable, explaining the mechanical/physical reason for the difference.",
+          "answer_outline": ""
+        },
+        {
+          "source": "giua-ky-exam",
+          "id": "MID-E4",
+          "q": "Present the 3 different \"roles\" that Earth's atmosphere plays in ground-based astronomical observation (according to the course content), giving one concrete consequence for the observer for each role.",
+          "answer_outline": ""
+        }
+      ]
+    }
+  ]
+}
