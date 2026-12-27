@@ -1,0 +1,45 @@
+{
+  "part": "05",
+  "sessions": [
+    {
+      "t": 0.0,
+      "title": "Section 1 — Picking Up the Thread from Part 04 (~9 min)"
+    },
+    {
+      "t": 0.0,
+      "title": "Section 2 — Flat Fielding: Why We Need It, and Where to Start (~16 min)"
+    },
+    {
+      "t": 466.14,
+      "title": "Section 3 — Three Kinds of Flat: No Single One Fixes Everything (~17 min)"
+    },
+    {
+      "t": 859.63,
+      "title": "Section 4 — The Flat-Making Procedure, Step by Step, and the Easiest Trap in This Whole Part to Miss (~17 min)"
+    },
+    {
+      "t": 1118.5,
+      "title": "Section 5 — Real Evidence: Before/After Images, and the Final Summary Formula (~15 min)"
+    },
+    {
+      "t": 1333.99,
+      "title": "Section 6 — Don't Forget Cosmic Rays! The One Thing That Follows None of the Rules Above (~14 min)"
+    },
+    {
+      "t": 1589.0,
+      "title": "Section 7 — Drift Scanning: A Hardware Trick That Does Part of Flat-Fielding's Job for Free (~13 min)"
+    },
+    {
+      "t": 1835.13,
+      "title": "Section 8 — Summarizing Both Parts (04 and 05): The Complete Calibration Chain (~9 min)"
+    },
+    {
+      "t": 2109.54,
+      "title": "Section 9 — Quick Review Q&A for Both Parts (~10 min)"
+    },
+    {
+      "t": 2356.21,
+      "title": "Section 10 — Bridge to Part 06 (~6 min)"
+    }
+  ]
+}

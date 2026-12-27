@@ -1,0 +1,41 @@
+{
+  "part": "03",
+  "sessions": [
+    {
+      "t": 287.81,
+      "title": "Section 1 — The perfect detector: a yardstick for the whole module (~13 minutes)"
+    },
+    {
+      "t": 732.07,
+      "title": "Section 2 — The CCD's real limitations: no hiding the weak points (~15 minutes)"
+    },
+    {
+      "t": 1204.89,
+      "title": "Section 3 — A short history of the CCD: invented for one purpose, repurposed for astronomy (~13 minutes)"
+    },
+    {
+      "t": 1556.17,
+      "title": "Section 4 — The photoelectric effect & band gap: why silicon is sensitive up to 1.12 micrometers (~16 minutes)"
+    },
+    {
+      "t": 1956.08,
+      "title": "Section 5 — Gates, potential wells, and the \"bucket brigade\" analogy for readout (~15 minutes)"
+    },
+    {
+      "t": 2490.49,
+      "title": "Section 6 — From charge to a number: amplifier, ADC, gain, readout noise (~14 minutes)"
+    },
+    {
+      "t": 2936.59,
+      "title": "Section 7 — Three calibration steps: Zero/Bias, Dark, Flat (~16 minutes)"
+    },
+    {
+      "t": 3710.42,
+      "title": "Section 8 — Adaptive optics needs exactly one CCD, tying back to Part 02 (~11 minutes)"
+    },
+    {
+      "t": 3911.35,
+      "title": "Section 9 — Summary & bridge to Part 04 (~11 minutes)"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "part": "06",
+  "sessions": [
+    {
+      "t": 68.55,
+      "title": "Section 1 — Three ways to use light: Imaging, Photometry, Spectroscopy (~14 min)"
+    },
+    {
+      "t": 340.9,
+      "title": "Section 2 — A real camera: Dewar, Shutter, Filter Wheel (~17 min)"
+    },
+    {
+      "t": 894.2,
+      "title": "Section 3 — SOAO 61cm: a real telescope running through this whole part (~12 min)"
+    },
+    {
+      "t": 949.59,
+      "title": "Section 4 — Nyquist Sampling: 2 pixels minimum, 4-5 for safety (~16 min)"
+    },
+    {
+      "t": 1283.93,
+      "title": "Section 5 — The Plate Scale formula: ps=206265/f, theta=ps×d_pix (~15 min)"
+    },
+    {
+      "t": 1283.93,
+      "title": "Section 6 — The SOAO 61cm worked example: and a REAL contradiction in the original source material (~19 min) ★ MOST IMPORTANT SECTION"
+    },
+    {
+      "t": 2055.15,
+      "title": "Section 7 — Recap & quick Q&A (~9 min)"
+    },
+    {
+      "t": 2108.53,
+      "title": "Section 8 — A known gap: Statistics & Python hasn't been covered (~9 min)"
+    },
+    {
+      "t": 2166.25,
+      "title": "Section 9 — Bridge to Part 07 (~11 min)"
+    }
+  ]
+}

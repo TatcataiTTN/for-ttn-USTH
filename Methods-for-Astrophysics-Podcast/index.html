@@ -35,17 +35,30 @@
     color:#fff;padding:30px 18px 12px;font-size:.92rem;pointer-events:none;
   }
   #controls{margin-top:14px;background:#fff;border-radius:10px;padding:14px 18px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-  #row1{display:flex;align-items:center;gap:12px}
-  #row1 button{
-    background:var(--navy);color:#fff;border:none;border-radius:50%;width:40px;height:40px;
-    font-size:1.05rem;cursor:pointer;flex:none;
+  .ctrl-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .ctrl-row:first-of-type{margin-top:10px}
+  .ctrl-row button{
+    background:var(--navy);color:#fff;border:none;border-radius:999px;min-width:40px;height:40px;
+    font-size:.95rem;cursor:pointer;flex:none;padding:0 14px;
   }
-  #row1 button:hover{background:var(--navy-2)}
-  #btn-playpause{width:48px;height:48px;font-size:1.25rem}
-  #seek{flex:1;accent-color:var(--accent)}
-  #time{font-size:.8rem;color:#556;white-space:nowrap}
+  .ctrl-row button:hover{background:var(--navy-2)}
+  #btn-playpause{min-width:52px;height:52px;font-size:1.3rem;border-radius:50%!important;padding:0}
+  .skip-btn{font-size:.82rem!important;font-weight:700}
+  #seek-row{width:100%}
+  #seek{width:100%;accent-color:var(--accent)}
+  #time{font-size:.8rem;color:#556;white-space:nowrap;margin-left:6px}
+  #speed-row{font-size:.82rem;color:#445;gap:8px}
+  #speed-row input[type=range]{accent-color:var(--accent);width:160px}
+  #speed-val{font-weight:700;color:var(--navy);min-width:38px;display:inline-block}
   #part-title{font-weight:700;color:var(--navy);margin:10px 0 2px}
   #part-sub{font-size:.85rem;color:#667}
+  #lyrics{
+    margin-top:14px;background:#10204a;color:#e7ecfa;border-radius:10px;padding:18px 22px;
+    font-size:1.02rem;line-height:1.55;min-height:70px;
+  }
+  #lyrics .lyr-prev{opacity:.45;font-size:.88rem;margin-bottom:8px}
+  #lyrics .lyr-current{font-weight:600}
+  #lyrics .lyr-next{opacity:.45;font-size:.88rem;margin-top:8px}
   #parts-nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
   .part-chip{
     border:1px solid #cdd6e8;background:#fff;border-radius:999px;padding:4px 12px;font-size:.78rem;
@@ -73,14 +86,32 @@
   <div id="controls">
     <div id="part-title">Loading…</div>
     <div id="part-sub"></div>
-    <div id="row1" style="margin-top:10px">
-      <button id="btn-prev-part" title="Previous part">⏮</button>
+    <div class="ctrl-row" id="row-transport">
+      <button id="btn-prev-part" title="Previous part">⏮ Part</button>
+      <button id="btn-prev-session" title="Restart section / previous section">⏮ Section</button>
+      <button id="btn-back10" class="skip-btn" title="Back 10s">⟲ 10s</button>
+      <button id="btn-back5" class="skip-btn" title="Back 5s">⟲ 5s</button>
       <button id="btn-playpause" title="Play/Pause">▶</button>
-      <button id="btn-next-part" title="Next part">⏭</button>
+      <button id="btn-fwd5" class="skip-btn" title="Forward 5s">⟳ 5s</button>
+      <button id="btn-fwd10" class="skip-btn" title="Forward 10s">⟳ 10s</button>
+      <button id="btn-next-session" title="Next section">Section ⏭</button>
+      <button id="btn-next-part" title="Next part">Part ⏭</button>
+    </div>
+    <div class="ctrl-row" id="seek-row">
       <input id="seek" type="range" min="0" max="1000" value="0">
       <span id="time">0:00 / 0:00</span>
     </div>
+    <div class="ctrl-row" id="speed-row">
+      <label for="speed">Speed</label>
+      <input id="speed" type="range" min="0.5" max="3" step="0.05" value="1">
+      <span id="speed-val">1.00×</span>
+    </div>
     <div id="parts-nav"></div>
+  </div>
+  <div id="lyrics">
+    <div class="lyr-prev" id="lyr-prev"></div>
+    <div class="lyr-current" id="lyr-current">Lyrics / transcript will appear here once playing.</div>
+    <div class="lyr-next" id="lyr-next"></div>
   </div>
 </main>
 <footer>

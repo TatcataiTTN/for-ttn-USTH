@@ -1,0 +1,49 @@
+{
+  "part": "02",
+  "sessions": [
+    {
+      "t": 0.0,
+      "title": "Telescopes & the Atmosphere: Optics, Refraction, Seeing, Extinction"
+    },
+    {
+      "t": 159.26,
+      "title": "Section 1 — Rayleigh, f-ratio, plate scale: three pillar formulas of optics (13-16 min)"
+    },
+    {
+      "t": 802.02,
+      "title": "Section 2 — The five Seidel aberrations & Keck/VLT: a telescope needs instruments (13-16 min)"
+    },
+    {
+      "t": 1548.22,
+      "title": "Section 3 — The atmosphere's three roles: a map for the rest of this part (12-15 min)"
+    },
+    {
+      "t": 1767.52,
+      "title": "Section 4 — Differential Chromatic Refraction (DCR): visible optics versus near-infrared (14-17 min)"
+    },
+    {
+      "t": 2072.69,
+      "title": "Section 5 — Seeing: the precise definition, the Fried parameter r0, adaptive optics (15-18 min)"
+    },
+    {
+      "t": 3118.65,
+      "title": "Section 6 — Lucky Imaging: introducing the concept, to be explored further in Part 07 (10-12 min)"
+    },
+    {
+      "t": 3369.61,
+      "title": "Section 7 — Airmass & extinction: true magnitude equals observed magnitude minus kX (13-16 min)"
+    },
+    {
+      "t": 4077.66,
+      "title": "Section 8 — Interstellar extinction & sky background brightness (12-14 min)"
+    },
+    {
+      "t": 4403.9,
+      "title": "Section 9 — Rapid-fire recap (8-10 min)"
+    },
+    {
+      "t": 4654.97,
+      "title": "Section 10 — Bridge to Part 03 (10-12 min)"
+    }
+  ]
+}

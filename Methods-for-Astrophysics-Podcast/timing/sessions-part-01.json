@@ -1,0 +1,45 @@
+{
+  "part": "01",
+  "sessions": [
+    {
+      "t": 0.0,
+      "title": "Introduction to Astronomical Observation & Astronomical Coordinate Systems (Parallax, Proper Motion)"
+    },
+    {
+      "t": 169.97,
+      "title": "Section 1 — The Universe Is the Only Laboratory We Have"
+    },
+    {
+      "t": 486.3,
+      "title": "Section 2 — The Atmosphere as a Filter: Three Observing Platforms, and the Gamma-Ray Exception"
+    },
+    {
+      "t": 1224.94,
+      "title": "Section 3 — How Big Can a Telescope Get: A Brief History, and Segmented Mirrors"
+    },
+    {
+      "t": 1810.47,
+      "title": "Section 4 — The Mother Formula: Alt-az ↔ HA-Dec"
+    },
+    {
+      "t": 2228.53,
+      "title": "Section 5 — Culmination & Circumpolar Stars: Reducing the Mother Formula"
+    },
+    {
+      "t": 2675.68,
+      "title": "Section 6 — Small-Angle Approximation & Parallax: Defining the Parsec from Geometry"
+    },
+    {
+      "t": 3244.12,
+      "title": "Section 7 — Proper Motion & Space Velocity: Barnard's Star"
+    },
+    {
+      "t": 3740.21,
+      "title": "Section 8 — Measuring Proper Motion from a Real CCD Image; Bridging to Part 02"
+    },
+    {
+      "t": 3974.9,
+      "title": "Section 9 — Summary & Bridge to Part 02"
+    }
+  ]
+}

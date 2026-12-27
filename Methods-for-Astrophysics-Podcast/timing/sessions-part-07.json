@@ -1,0 +1,49 @@
+{
+  "part": "07",
+  "sessions": [
+    {
+      "t": 0.0,
+      "title": "Camera Systems & Imaging (2/2): PSF, Convolution/Deconvolution, Lucky Imaging"
+    },
+    {
+      "t": 0.0,
+      "title": "Section 1 — Picking Up From Part 06 (about 9 minutes)"
+    },
+    {
+      "t": 0.0,
+      "title": "Section 2 — The PSF: The Building Block of Every Image (about 17 minutes)"
+    },
+    {
+      "t": 451.64,
+      "title": "Section 3 — Convolution: g equals h convolved with f, every source stamped with the same PSF (about 17 minutes)"
+    },
+    {
+      "t": 785.24,
+      "title": "Section 4 — Deconvolution: The Reverse Problem, and Why It's Never Perfect (about 16 minutes)"
+    },
+    {
+      "t": 1021.73,
+      "title": "Section 5 — Lucky Imaging: The Second Encounter, Now With Full Numbers (about 11 minutes)"
+    },
+    {
+      "t": 1296.19,
+      "title": "Section 6 — The JWST's PSF and the Aperture Correction Factor: A Preview of Parts 09–10 (about 13 minutes)"
+    },
+    {
+      "t": 1585.04,
+      "title": "Section 7 — Three Ways to Use Photometric Results: Point Sources, Extended Sources, Star-Galaxy Separation (about 11 minutes)"
+    },
+    {
+      "t": 1750.97,
+      "title": "Section 8 — Summarizing Both Parts: A Complete Camera System (about 9 minutes)"
+    },
+    {
+      "t": 1808.9,
+      "title": "Section 9 — Quick Review Q&A (about 9 minutes)"
+    },
+    {
+      "t": 1927.76,
+      "title": "Section 10 — Bridge to Part 08 (about 11 minutes)"
+    }
+  ]
+}

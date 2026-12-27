@@ -1,0 +1,49 @@
+{
+  "part": "08",
+  "sessions": [
+    {
+      "t": 0.0,
+      "title": "Opening"
+    },
+    {
+      "t": 123.79,
+      "title": "Section 1 — The telescope as a light bucket, and the S/N formula"
+    },
+    {
+      "t": 530.65,
+      "title": "Section 2 — Limiting magnitude: derived from D², and the SOAO example"
+    },
+    {
+      "t": 882.64,
+      "title": "Section 3 — m_lim proportional to D times t: trading exposure time for depth"
+    },
+    {
+      "t": 1317.32,
+      "title": "Section 4 — Pogson: one magnitude equals 2.512 times, five magnitudes equals exactly 100 times"
+    },
+    {
+      "t": 1569.36,
+      "title": "Section 5 — Distance modulus: m minus M and distance"
+    },
+    {
+      "t": 1811.23,
+      "title": "Section 6 — The AB magnitude system: no reference star needed"
+    },
+    {
+      "t": 2155.9,
+      "title": "Section 7 — Reading color from the AB-mag table: a spectral fingerprint"
+    },
+    {
+      "t": 2323.66,
+      "title": "Section 8 — Measuring proper motion with a real camera"
+    },
+    {
+      "t": 2446.84,
+      "title": "Section 9 — Summary of ratios and limits: the big picture"
+    },
+    {
+      "t": 2508.47,
+      "title": "Section 10 — Wrap-up and bridge to Part 09"
+    }
+  ]
+}

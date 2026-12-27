@@ -1,0 +1,49 @@
+{
+  "part": "04",
+  "sessions": [
+    {
+      "t": 0.0,
+      "title": "CCD Data Reduction (1/2): The Three Signal Sources, Overscan Bias, Dark"
+    },
+    {
+      "t": 0.0,
+      "title": "Section 1 — A transition anchor: a quick recap of CCD history and its advantages (~12 min)"
+    },
+    {
+      "t": 448.56,
+      "title": "Section 2 — Three signal sources: object, dark, bias (~17 min)"
+    },
+    {
+      "t": 1116.41,
+      "title": "Section 3 — Overscan bias: tracking bias FRAME BY FRAME, not just one master (~18 min)"
+    },
+    {
+      "t": 1901.1,
+      "title": "Section 4 — Dark: why MEDIAN, not average (~17 min)"
+    },
+    {
+      "t": 2590.08,
+      "title": "Section 5 — A recap comparison: bias versus dark, two subtractions but different natures (~14 min)"
+    },
+    {
+      "t": 2759.27,
+      "title": "Section 6 — Rereading the final formula (from Part 03), now with every term understood (~12 min)"
+    },
+    {
+      "t": 2913.71,
+      "title": "Section 7 — Not enough yet: there's still \"flat\" in the denominator, and cosmic rays still unhandled (~10 min)"
+    },
+    {
+      "t": 3015.91,
+      "title": "Section 8 — Recap: comparing the two times we learned bias and dark, Part 03 versus Part 04 (~12 min)"
+    },
+    {
+      "t": 3127.17,
+      "title": "Section 9 — Quick review Q&A (~10 min)"
+    },
+    {
+      "t": 3333.64,
+      "title": "Section 10 — Bridge to Part 05 (~10 min)"
+    }
+  ]
+}
