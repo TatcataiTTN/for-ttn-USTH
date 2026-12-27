@@ -21,6 +21,68 @@
     });
   }
 
+  // Side-by-side split (EN|VI instead of EN-above-VI) + order swap (VI-first vs
+  // EN-first), per build-complete-self-study-system 22-lecture-walkthrough-
+  // standard.md §6. Stored on <html>, mirrored in localStorage, applied early
+  // (see the inline <head> script in the page) to avoid a layout flash on load.
+  const SPLIT_KEY = "astro_pta_split";
+  const ORDER_KEY = "astro_pta_order";
+
+  function applyOrder(order) {
+    document.querySelectorAll(".l-en").forEach((en) => {
+      const next = en.nextElementSibling;
+      const prev = en.previousElementSibling;
+      const vi = next && next.classList.contains("l-vi") ? next
+        : (prev && prev.classList.contains("l-vi") ? prev : null);
+      if (!vi) return;
+      if (order === "vi-en") en.parentNode.insertBefore(vi, en);
+      else en.parentNode.insertBefore(en, vi);
+    });
+  }
+
+  function setSplitButtonState() {
+    const html = document.documentElement;
+    document.querySelectorAll(".split-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.split === html.getAttribute("data-split"));
+    });
+    document.querySelectorAll(".order-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.order === html.getAttribute("data-order"));
+    });
+  }
+
+  function initSplitOrder() {
+    const html = document.documentElement;
+    // Buttons stay visible even outside "both" mode (see pitfalls.md): clicking
+    // one switches language to "both" in the same handler, so the effect is
+    // visible immediately without a separate "EN+VI" click first.
+    document.querySelectorAll(".split-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        localStorage.setItem(SPLIT_KEY, btn.dataset.split);
+        html.setAttribute("data-split", btn.dataset.split);
+        if (localStorage.getItem(LANG_KEY) !== "both") {
+          localStorage.setItem(LANG_KEY, "both");
+          applyLang("both");
+        }
+        setSplitButtonState();
+      });
+    });
+    document.querySelectorAll(".order-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        localStorage.setItem(ORDER_KEY, btn.dataset.order);
+        html.setAttribute("data-order", btn.dataset.order);
+        applyOrder(btn.dataset.order);
+        if (localStorage.getItem(LANG_KEY) !== "both") {
+          localStorage.setItem(LANG_KEY, "both");
+          applyLang("both");
+        }
+        setSplitButtonState();
+      });
+    });
+    // Apply the saved order to the DOM once on load (split is pure CSS, no DOM change needed).
+    applyOrder(localStorage.getItem(ORDER_KEY) || "en-vi");
+    setSplitButtonState();
+  }
+
   const LEVEL_KEY = "astro_pta_level_filter";
 
   function countVisible() {
@@ -140,6 +202,7 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     initLangSwitch();
+    initSplitOrder();
     initLevelFilter();
     initToggleAllSolutions();
     initLightbox();

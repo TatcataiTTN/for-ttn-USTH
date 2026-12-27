@@ -7,6 +7,31 @@ h1 .l-en, h1 .l-vi { display: block; }
 h3 .l-en, h3 .l-vi { display: block; }
 .level-badge .l-en, .level-badge .l-vi, .why b.l-en, .why b.l-vi { display: inline; margin-right: 4px; }
 
+/* Side-by-side split + EN/VI order swap, per build-complete-self-study-system
+   22-lecture-walkthrough-standard.md §6. Generic :has() selector catches every
+   bilingual block (narration, "why it matters", exercise prompt, solution)
+   without needing a shared wrapper class. flex-basis MUST be 0 (not a fixed
+   px value) or flex-wrap decides to wrap before grow/shrink gets a chance. */
+html[data-split="side"] *:not(details):has(>.l-en):has(>.l-vi) { display: flex; flex-wrap: wrap; column-gap: 14px; }
+html[data-split="side"] *:not(details):has(>.l-en):has(>.l-vi) > .l-en,
+html[data-split="side"] *:not(details):has(>.l-en):has(>.l-vi) > .l-vi { flex: 1 1 0; min-width: 0; }
+html[data-split="side"] *:not(details):has(>.l-en):has(>.l-vi) > :not(.l-en):not(.l-vi) { flex-basis: 100%; }
+/* display:flex on <details> itself has no effect in Chromium — its children (besides
+   <summary>) live in the anonymous ::details-content box, which is the real layout
+   context. Style that pseudo-element, but address the real DOM children (>.l-en /
+   >.l-vi) as children of <details> itself, not chained off ::details-content. */
+html[data-split="side"] details:has(>.l-en):has(>.l-vi)::details-content { display: flex; flex-wrap: wrap; column-gap: 14px; }
+html[data-split="side"] details:has(>.l-en):has(>.l-vi) > .l-en,
+html[data-split="side"] details:has(>.l-en):has(>.l-vi) > .l-vi { flex: 1 1 0; min-width: 0; }
+html[data-split="side"] details:has(>.l-en):has(>.l-vi) > :not(.l-en):not(.l-vi):not(summary) { flex-basis: 100%; }
+
+@media (max-width: 640px) {
+  html[data-split="side"] *:not(details):has(>.l-en):has(>.l-vi) { display: block; }
+  html[data-split="side"] details:has(>.l-en):has(>.l-vi)::details-content { display: block; }
+}
+
+.lang-switch .split-btn, .lang-switch .order-btn { margin-left: 6px; }
+
 .lang-switch{
   display:flex; gap:8px; align-items:center; flex-wrap:wrap;
   margin:14px 0 22px;
