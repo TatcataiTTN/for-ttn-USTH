@@ -1,0 +1,61 @@
+{
+  "part": "10",
+  "audio_duration_sec": 3042.66,
+  "cues": [
+    {
+      "t": 0.0,
+      "slide": "slides-part4/slide-17.webp",
+      "label": "Section 1 — Recap from Part 09 (lead-in to slide 17)"
+    },
+    {
+      "t": 239.15,
+      "slide": "slides-part4/slide-17.webp",
+      "label": "Section 2a — Slide 17: question left blank"
+    },
+    {
+      "t": 512.85,
+      "slide": "slides-part4/slide-18.webp",
+      "label": "Section 2b — Slide 18: the real answer / 5-band flux table"
+    },
+    {
+      "t": 847.38,
+      "slide": "slides-part4/slide-19.webp",
+      "label": "Section 3a — Slide 19: AB magnitude formula recap"
+    },
+    {
+      "t": 952.96,
+      "slide": "slides-part4/slide-20.webp",
+      "label": "Section 3b — Slide 20: worked F150W/F200W AB mag example"
+    },
+    {
+      "t": 1058.54,
+      "slide": "slides-part4/slide-21.webp",
+      "label": "Section 3c — Slide 21: color difference / Lyman-break physics"
+    },
+    {
+      "t": 1164.13,
+      "slide": "slides-part4/slide-22.webp",
+      "label": "Section 4a — Slide 22: L_nu, M_UV, m_intrinsic formulas"
+    },
+    {
+      "t": 1614.2,
+      "slide": "slides-part4/slide-23.webp",
+      "label": "Section 4b — Slide 23: UV_Lum_lambda, SFR, F200W-mistake story"
+    },
+    {
+      "t": 2450.05,
+      "slide": "slides-part4/slide-23.webp",
+      "label": "Section 5 — Wrap-up Parts 09-10 (project-written, not a slide)"
+    },
+    {
+      "t": 2619.02,
+      "slide": "slides-part4/slide-23.webp",
+      "label": "Section 6 — Wrap-up of entire 10-part series (project-written)"
+    },
+    {
+      "t": 2885.14,
+      "slide": "slides-part4/slide-23.webp",
+      "label": "Section 7 — Closing words (project-written)"
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "part": "02",
+  "audio_duration_sec": 4784.43,
+  "cues": [
+    {
+      "t": 156.5,
+      "slide": "slides-part1/slide-39.webp",
+      "label": "Section 1 — Rayleigh, f-ratio, plate scale"
+    },
+    {
+      "t": 379.0,
+      "slide": "slides-part1/slide-48.webp",
+      "label": "Section 1 — Rayleigh, f-ratio, plate scale"
+    },
+    {
+      "t": 601.4,
+      "slide": "slides-part1/slide-52.webp",
+      "label": "Section 1 — Rayleigh, f-ratio, plate scale"
+    },
+    {
+      "t": 823.9,
+      "slide": "slides-part1/slide-40.webp",
+      "label": "Section 2 — Seidel aberrations & Keck/VLT"
+    },
+    {
+      "t": 971.0,
+      "slide": "slides-part1/slide-53.webp",
+      "label": "Section 2 — Seidel aberrations & Keck/VLT"
+    },
+    {
+      "t": 1118.0,
+      "slide": "slides-part1/slide-55.webp",
+      "label": "Section 2 — Seidel aberrations & Keck/VLT"
+    },
+    {
+      "t": 1265.1,
+      "slide": "slides-part1/slide-58.webp",
+      "label": "Section 2 — Seidel aberrations & Keck/VLT"
+    },
+    {
+      "t": 1412.1,
+      "slide": "slides-part1/slide-60.webp",
+      "label": "Section 2 — Seidel aberrations & Keck/VLT"
+    },
+    {
+      "t": 1559.2,
+      "slide": "slides-part2/slide-32.webp",
+      "label": "Section 3 — Atmosphere three roles map"
+    },
+    {
+      "t": 1698.2,
+      "slide": "slides-part2/slide-33.webp",
+      "label": "Section 3 — Atmosphere three roles map"
+    },
+    {
+      "t": 1837.2,
+      "slide": "slides-part2/slide-34.webp",
+      "label": "Section 4 — DCR"
+    },
+    {
+      "t": 1889.1,
+      "slide": "slides-part2/slide-35.webp",
+      "label": "Section 4 — DCR"
+    },
+    {
+      "t": 1941.0,
+      "slide": "slides-part2/slide-36.webp",
+      "label": "Section 4 — DCR"
+    },
+    {
+      "t": 1992.9,
+      "slide": "slides-part2/slide-37.webp",
+      "label": "Section 4 — DCR"
+    },
+    {
+      "t": 2044.9,
+      "slide": "slides-part2/slide-38.webp",
+      "label": "Section 4 — DCR"
+    },
+    {
+      "t": 2096.8,
+      "slide": "slides-part2/slide-39.webp",
+      "label": "Section 4 — DCR"
+    },
+    {
+      "t": 2148.7,
+      "slide": "slides-part2/slide-41.webp",
+      "label": "Section 5 — Seeing, Fried r0, AO"
+    },
+    {
+      "t": 2275.8,
+      "slide": "slides-part2/slide-46.webp",
+      "label": "Section 5 — Seeing, Fried r0, AO"
+    },
+    {
+      "t": 2402.9,
+      "slide": "slides-part2/slide-48.webp",
+      "label": "Section 5 — Seeing, Fried r0, AO"
+    },
+    {
+      "t": 2530.0,
+      "slide": "slides-part2/slide-50.webp",
+      "label": "Section 5 — Seeing, Fried r0, AO"
+    },
+    {
+      "t": 2657.1,
+      "slide": "slides-part2/slide-53.webp",
+      "label": "Section 5 — Seeing, Fried r0, AO"
+    },
+    {
+      "t": 2784.1,
+      "slide": "slides-part2/slide-56.webp",
+      "label": "Section 5 — Seeing, Fried r0, AO"
+    },
+    {
+      "t": 2911.2,
+      "slide": "slides-part2/slide-59.webp",
+      "label": "Section 5 — Seeing, Fried r0, AO"
+    },
+    {
+      "t": 3038.3,
+      "slide": "slides-part2/slide-63.webp",
+      "label": "Section 5 — Seeing, Fried r0, AO"
+    },
+    {
+      "t": 3165.4,
+      "slide": "slides-part2/slide-64.webp",
+      "label": "Section 6 — Lucky Imaging intro"
+    },
+    {
+      "t": 3473.0,
+      "slide": "slides-part2/slide-66.webp",
+      "label": "Section 7 — Airmass & extinction"
+    },
+    {
+      "t": 3560.4,
+      "slide": "slides-part2/slide-67.webp",
+      "label": "Section 7 — Airmass & extinction"
+    },
+    {
+      "t": 3647.7,
+      "slide": "slides-part2/slide-68.webp",
+      "label": "Section 7 — Airmass & extinction"
+    },
+    {
+      "t": 3735.1,
+      "slide": "slides-part2/slide-69.webp",
+      "label": "Section 7 — Airmass & extinction"
+    },
+    {
+      "t": 3822.4,
+      "slide": "slides-part2/slide-70.webp",
+      "label": "Section 7 — Airmass & extinction"
+    },
+    {
+      "t": 3909.8,
+      "slide": "slides-part2/slide-71.webp",
+      "label": "Section 7 — Airmass & extinction"
+    },
+    {
+      "t": 3997.1,
+      "slide": "slides-part2/slide-72.webp",
+      "label": "Section 7 — Airmass & extinction"
+    },
+    {
+      "t": 4084.5,
+      "slide": "slides-part2/slide-77.webp",
+      "label": "Section 8 — Interstellar extinction & sky brightness"
+    },
+    {
+      "t": 4147.5,
+      "slide": "slides-part2/slide-78.webp",
+      "label": "Section 8 — Interstellar extinction & sky brightness"
+    },
+    {
+      "t": 4210.5,
+      "slide": "slides-part2/slide-79.webp",
+      "label": "Section 8 — Interstellar extinction & sky brightness"
+    },
+    {
+      "t": 4273.4,
+      "slide": "slides-part2/slide-80.webp",
+      "label": "Section 8 — Interstellar extinction & sky brightness"
+    },
+    {
+      "t": 4336.4,
+      "slide": "slides-part2/slide-81.webp",
+      "label": "Section 8 — Interstellar extinction & sky brightness"
+    },
+    {
+      "t": 4399.4,
+      "slide": "slides-part2/slide-82.webp",
+      "label": "Section 8 — Interstellar extinction & sky brightness"
+    },
+    {
+      "t": 4462.4,
+      "slide": "slides-part2/slide-82.webp",
+      "label": "Section 9 — Rapid recap (reuses last slide)"
+    },
+    {
+      "t": 4686.8,
+      "slide": "slides-part2/slide-02.webp",
+      "label": "Section 10 — Bridge to Part 03 (CCD preview)"
+    }
+  ]
+}

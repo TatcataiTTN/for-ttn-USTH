@@ -1,0 +1,86 @@
+{
+  "part": "06",
+  "audio_duration_sec": 2297.51,
+  "cues": [
+    {
+      "t": 0.0,
+      "slide": "slides-part3/slide-01.webp",
+      "label": "Intro / recap of Part 05"
+    },
+    {
+      "t": 102.0,
+      "slide": "slides-part3/slide-04.webp",
+      "label": "Section 1 — Imaging/Photometry/Spectroscopy"
+    },
+    {
+      "t": 226.3,
+      "slide": "slides-part3/slide-05.webp",
+      "label": "Section 1 — Imaging serves astrometry + morphology"
+    },
+    {
+      "t": 350.6,
+      "slide": "slides-part3/slide-07.webp",
+      "label": "Section 2 — real camera diagram (Dewar/LN2)"
+    },
+    {
+      "t": 474.1,
+      "slide": "slides-part3/slide-08.webp",
+      "label": "Section 2 — iris shutter, 50ms, 10% gradient"
+    },
+    {
+      "t": 597.6,
+      "slide": "slides-part3/slide-09.webp",
+      "label": "Section 2 — dual-curtain shutter fix"
+    },
+    {
+      "t": 721.1,
+      "slide": "slides-part3/slide-10.webp",
+      "label": "Section 2 — filter wheel geometry D+2d"
+    },
+    {
+      "t": 844.6,
+      "slide": "slides-part3/slide-11.webp",
+      "label": "Section 2 — real SOAO 61cm filter wheel photo"
+    },
+    {
+      "t": 968.3,
+      "slide": "slides-part3/slide-11.webp",
+      "label": "Section 3 — SOAO 61cm intro (same photo, reused)"
+    },
+    {
+      "t": 1056.4,
+      "slide": "slides-part3/slide-06.webp",
+      "label": "Section 4 — Nyquist sampling concept"
+    },
+    {
+      "t": 1232.2,
+      "slide": "slides-part3/slide-18.webp",
+      "label": "Section 4 — Nyquist worked example IMG-15"
+    },
+    {
+      "t": 1408.0,
+      "slide": "slides-part3/slide-16.webp",
+      "label": "Section 5 — plate scale formula diagram"
+    },
+    {
+      "t": 1615.2,
+      "slide": "slides-part3/slide-17.webp",
+      "label": "Section 6 — SOAO worked example + source-deck contradiction (MOST IMPORTANT)"
+    },
+    {
+      "t": 2068.6,
+      "slide": "slides-part3/slide-17.webp",
+      "label": "Section 7 — recap Q&A (reuses slide 17, no new slide)"
+    },
+    {
+      "t": 2140.7,
+      "slide": "slides-part3/slide-17.webp",
+      "label": "Section 8 — known Statistics/Python gap (reuses slide 17, no new slide)"
+    },
+    {
+      "t": 2209.8,
+      "slide": "slides-part3/slide-17.webp",
+      "label": "Section 9 — bridge to Part 07 (reuses slide 17, no new slide)"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "part": "04",
+  "audio_duration_sec": 3512.21,
+  "cues": [
+    {
+      "t": 0.0,
+      "slide": "slides-part3/slide-31.webp",
+      "label": "Section 1 — transition anchor"
+    },
+    {
+      "t": 210.6,
+      "slide": "slides-part3/slide-32.webp",
+      "label": "Section 1 — transition anchor"
+    },
+    {
+      "t": 421.2,
+      "slide": "slides-part3/slide-33.webp",
+      "label": "Section 2 — three signal sources"
+    },
+    {
+      "t": 647.5,
+      "slide": "slides-part3/slide-34.webp",
+      "label": "Section 2 — three signal sources"
+    },
+    {
+      "t": 873.8,
+      "slide": "slides-part3/slide-35.webp",
+      "label": "Section 2 — three signal sources"
+    },
+    {
+      "t": 1100.2,
+      "slide": "slides-part3/slide-36.webp",
+      "label": "Section 3 — overscan bias"
+    },
+    {
+      "t": 1371.6,
+      "slide": "slides-part3/slide-37.webp",
+      "label": "Section 3 — overscan bias"
+    },
+    {
+      "t": 1643.0,
+      "slide": "slides-part3/slide-38.webp",
+      "label": "Section 3 — overscan bias"
+    },
+    {
+      "t": 1914.3,
+      "slide": "slides-part3/slide-39.webp",
+      "label": "Section 4 — dark: median not average"
+    },
+    {
+      "t": 2590.5,
+      "slide": "slides-part3/slide-39.webp",
+      "label": "Section 5 — recap comparison (no new slide)"
+    },
+    {
+      "t": 2767.5,
+      "slide": "slides-part2/slide-30.webp",
+      "label": "Section 6 — rereading the final formula (Part 03)"
+    },
+    {
+      "t": 2923.2,
+      "slide": "slides-part2/slide-30.webp",
+      "label": "Section 7 — bridge: flat and cosmic rays still missing"
+    },
+    {
+      "t": 3037.4,
+      "slide": "slides-part2/slide-30.webp",
+      "label": "Section 8 — recap: Part 03 vs Part 04"
+    },
+    {
+      "t": 3153.4,
+      "slide": "slides-part2/slide-30.webp",
+      "label": "Section 9 — quick review Q&A"
+    },
+    {
+      "t": 3326.0,
+      "slide": "slides-part2/slide-30.webp",
+      "label": "Section 10 — bridge to Part 05"
+    }
+  ]
+}

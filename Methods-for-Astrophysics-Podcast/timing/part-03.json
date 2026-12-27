@@ -1,0 +1,136 @@
+{
+  "part": "03",
+  "audio_duration_sec": 4206.13,
+  "cues": [
+    {
+      "t": 0.0,
+      "slide": "slides-part2/slide-02.webp",
+      "label": "Intro"
+    },
+    {
+      "t": 307.6,
+      "slide": "slides-part2/slide-05.webp",
+      "label": "Section 1 — The perfect detector: a yardstick for the whole module (~13 minutes)"
+    },
+    {
+      "t": 474.8,
+      "slide": "slides-part2/slide-06.webp",
+      "label": "Section 1 — The perfect detector: a yardstick for the whole module (~13 minutes)"
+    },
+    {
+      "t": 642.1,
+      "slide": "slides-part2/slide-07.webp",
+      "label": "Section 1 — The perfect detector: a yardstick for the whole module (~13 minutes)"
+    },
+    {
+      "t": 809.3,
+      "slide": "slides-part2/slide-08.webp",
+      "label": "Section 2 — The CCD's real limitations: no hiding the weak points (~15 minutes)"
+    },
+    {
+      "t": 1049.1,
+      "slide": "slides-part2/slide-09.webp",
+      "label": "Section 2 — The CCD's real limitations: no hiding the weak points (~15 minutes)"
+    },
+    {
+      "t": 1288.9,
+      "slide": "slides-part2/slide-10.webp",
+      "label": "Section 3 — A short history of the CCD: invented for one purpose, repurposed for astronomy (~13 minutes)"
+    },
+    {
+      "t": 1575.7,
+      "slide": "slides-part2/slide-11.webp",
+      "label": "Section 4 — The photoelectric effect & band gap: why silicon is sensitive up to 1.12 micrometers (~16 minutes)"
+    },
+    {
+      "t": 1769.7,
+      "slide": "slides-part2/slide-12.webp",
+      "label": "Section 4 — The photoelectric effect & band gap: why silicon is sensitive up to 1.12 micrometers (~16 minutes)"
+    },
+    {
+      "t": 1963.6,
+      "slide": "slides-part2/slide-13.webp",
+      "label": "Section 5 — Gates, potential wells, and the \"bucket brigade\" analogy for readout (~15 minutes)"
+    },
+    {
+      "t": 2054.0,
+      "slide": "slides-part2/slide-18.webp",
+      "label": "Section 5 — Gates, potential wells, and the \"bucket brigade\" analogy for readout (~15 minutes)"
+    },
+    {
+      "t": 2144.5,
+      "slide": "slides-part2/slide-19.webp",
+      "label": "Section 5 — Gates, potential wells, and the \"bucket brigade\" analogy for readout (~15 minutes)"
+    },
+    {
+      "t": 2234.9,
+      "slide": "slides-part2/slide-20.webp",
+      "label": "Section 5 — Gates, potential wells, and the \"bucket brigade\" analogy for readout (~15 minutes)"
+    },
+    {
+      "t": 2325.3,
+      "slide": "slides-part2/slide-21.webp",
+      "label": "Section 5 — Gates, potential wells, and the \"bucket brigade\" analogy for readout (~15 minutes)"
+    },
+    {
+      "t": 2415.7,
+      "slide": "slides-part2/slide-22.webp",
+      "label": "Section 5 — Gates, potential wells, and the \"bucket brigade\" analogy for readout (~15 minutes)"
+    },
+    {
+      "t": 2506.1,
+      "slide": "slides-part2/slide-22.webp",
+      "label": "Section 6 — From charge to a number: amplifier, ADC, gain, readout noise (~14 minutes)"
+    },
+    {
+      "t": 2651.3,
+      "slide": "slides-part2/slide-23.webp",
+      "label": "Section 6 — From charge to a number: amplifier, ADC, gain, readout noise (~14 minutes)"
+    },
+    {
+      "t": 2796.5,
+      "slide": "slides-part2/slide-24.webp",
+      "label": "Section 6 — From charge to a number: amplifier, ADC, gain, readout noise (~14 minutes)"
+    },
+    {
+      "t": 2941.6,
+      "slide": "slides-part2/slide-25.webp",
+      "label": "Section 7 — Three calibration steps: Zero/Bias, Dark, Flat (~16 minutes)"
+    },
+    {
+      "t": 3077.0,
+      "slide": "slides-part2/slide-26.webp",
+      "label": "Section 7 — Three calibration steps: Zero/Bias, Dark, Flat (~16 minutes)"
+    },
+    {
+      "t": 3212.4,
+      "slide": "slides-part2/slide-27.webp",
+      "label": "Section 7 — Three calibration steps: Zero/Bias, Dark, Flat (~16 minutes)"
+    },
+    {
+      "t": 3347.7,
+      "slide": "slides-part2/slide-28.webp",
+      "label": "Section 7 — Three calibration steps: Zero/Bias, Dark, Flat (~16 minutes)"
+    },
+    {
+      "t": 3483.1,
+      "slide": "slides-part2/slide-29.webp",
+      "label": "Section 7 — Three calibration steps: Zero/Bias, Dark, Flat (~16 minutes)"
+    },
+    {
+      "t": 3618.5,
+      "slide": "slides-part2/slide-30.webp",
+      "label": "Section 7 — Three calibration steps: Zero/Bias, Dark, Flat (~16 minutes)"
+    },
+    {
+      "t": 3753.9,
+      "slide": "slides-part2/slide-57.webp",
+      "label": "Section 8 — Adaptive optics needs exactly one CCD, tying back to Part 02 (~11 minutes)"
+    },
+    {
+      "t": 3961.8,
+      "slide": "slides-part2/slide-30.webp",
+      "label": "Section 9 — Summary & bridge to Part 04 (~11 minutes)"
+    }
+  ]
+}

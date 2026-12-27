@@ -1,0 +1,91 @@
+{
+  "part": "01",
+  "audio_duration_sec": 4319.76,
+  "cues": [
+    {
+      "t": 0.0,
+      "slide": "slides-part1/slide-01.webp",
+      "label": "Introduction"
+    },
+    {
+      "t": 175.4,
+      "slide": "slides-part1/slide-05.webp",
+      "label": "Section 1 — The Universe Is the Only Laboratory We Have"
+    },
+    {
+      "t": 546.8,
+      "slide": "slides-part1/slide-07.webp",
+      "label": "Section 2 — The Atmosphere as a Filter (ground platforms)"
+    },
+    {
+      "t": 727.1,
+      "slide": "slides-part1/slide-12.webp",
+      "label": "Section 2 — The Atmosphere as a Filter (radio/IR windows)"
+    },
+    {
+      "t": 907.4,
+      "slide": "slides-part1/slide-23.webp",
+      "label": "Section 2 — The Atmosphere as a Filter (optical window)"
+    },
+    {
+      "t": 1087.7,
+      "slide": "slides-part1/slide-30.webp",
+      "label": "Section 2 — The Atmosphere as a Filter (UV/X-ray/gamma, Cherenkov exception)"
+    },
+    {
+      "t": 1268.0,
+      "slide": "slides-part1/slide-25.webp",
+      "label": "Section 3 — How Big Can a Telescope Get (large telescope list)"
+    },
+    {
+      "t": 1392.5,
+      "slide": "slides-part1/slide-44.webp",
+      "label": "Section 3 — How Big Can a Telescope Get (Galileo 1609, doubling rule)"
+    },
+    {
+      "t": 1517.0,
+      "slide": "slides-part1/slide-51.webp",
+      "label": "Section 3 — How Big Can a Telescope Get (segmented mirrors)"
+    },
+    {
+      "t": 1641.4,
+      "slide": "slides-part1/slide-57.webp",
+      "label": "Section 3 — How Big Can a Telescope Get (mirror size limits)"
+    },
+    {
+      "t": 1765.9,
+      "slide": "slides-part1/slide-28.webp",
+      "label": "Section 3 — How Big Can a Telescope Get (light pollution, site selection)"
+    },
+    {
+      "t": 1890.4,
+      "slide": "slides-part2/slide-37.webp",
+      "label": "Section 4 — The Mother Formula: Alt-az ↔ HA-Dec"
+    },
+    {
+      "t": 2343.6,
+      "slide": "slides-part2/slide-37.webp",
+      "label": "Section 5 — Culmination & Circumpolar Stars"
+    },
+    {
+      "t": 2751.6,
+      "slide": "slides-part2/slide-37.webp",
+      "label": "Section 6 — Small-Angle Approximation & Parallax (supplementary, no dedicated original slide — reusing slide 37)"
+    },
+    {
+      "t": 3304.6,
+      "slide": "slides-part2/slide-37.webp",
+      "label": "Section 7 — Proper Motion & Space Velocity (supplementary, reusing slide 37)"
+    },
+    {
+      "t": 3768.0,
+      "slide": "slides-part2/slide-37.webp",
+      "label": "Section 8 — Measuring Proper Motion from a Real CCD Image (supplementary, reusing slide 37)"
+    },
+    {
+      "t": 4009.9,
+      "slide": "slides-part2/slide-37.webp",
+      "label": "Section 9 — Summary & Bridge to Part 02 (reusing slide 37)"
+    }
+  ]
+}
