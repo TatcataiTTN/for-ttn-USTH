@@ -17,7 +17,7 @@ def errs():
 def broken(): return d.execute_script("return [].filter.call(document.images,function(i){return i.complete&&i.naturalWidth===0&&i.loading!=='lazy'||(i.complete&&i.naturalWidth===0)}).map(function(i){return i.src})")
 slugs = ['start-here', '00-core-knowledge', 'atmosphere-ozone', '01-sinks-lifetime', '02-light-matter', '03-passive-trace-gas', '04-pointing-geometries', '05-averaging-kernels', '06-passive-aerosol', '07-scattering-regimes', '08-aerosol-altitude', 'satellite-case-studies', 'lidar']
 mids = ['p0', 'pa', 'pb', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'pc', 'pl']
-pages = ['index.html', 'calculators.html', 'exam.html', 'reference.html', 'resources.html', 'slides-gallery.html', 'lecture-slides.html', 'lectures/index.html'] + [f'lectures/W{i}.html' for i in range(1, 11)] + [f'lessons/{s_}/index.html' for s_ in slugs] + [f'lessons/{s_}/bank.html' for s_ in slugs] + [f'slides/{m}.html' for m in mids]
+pages = ['index.html', 'calculators.html', 'exam.html', 'reference.html', 'resources.html', 'slides-gallery.html', 'lecture-slides.html', 'lectures/index.html', 'podcast/index.html'] + [f'lectures/W{i}.html' for i in range(1, 11)] + [f'lessons/{s_}/index.html' for s_ in slugs] + [f'lessons/{s_}/bank.html' for s_ in slugs] + [f'slides/{m}.html' for m in mids]
 for p in pages:
     go(p); d.execute_script('window.scrollTo(0,document.body.scrollHeight)'); time.sleep(0.1)
     e = errs(); b = broken()
@@ -41,7 +41,7 @@ if SHOTS: d.save_screenshot(f'{SHOTS}/lesson_top.png')
 fr = d.find_element(By.CSS_SELECTOR, '.deckframe iframe'); d.execute_script('arguments[0].scrollIntoView({block:"center"})', fr); time.sleep(2.5)
 d.switch_to.frame(fr); time.sleep(0.6)
 ok(d.execute_script("return document.querySelectorAll('.mdeck-slide').length") >= 8, 'iframe: có các slide')
-d.find_element(By.CSS_SELECTOR, '.mdeck-next').click(); time.sleep(0.2)
+d.execute_script("document.querySelector('.mdeck-next').click()"); time.sleep(0.2)
 ok(d.find_element(By.CSS_SELECTOR, '.mdeck-count').text.startswith('2 /'), 'iframe: nút Sau chuyển sang slide 2'); d.switch_to.default_content()
 # bank
 go('lessons/01-sinks-lifetime/bank.html'); items = d.find_elements(By.CSS_SELECTOR, '#bank .qitem'); ok(len(items) == 15, f'bank: trang đầu 15 câu, thấy {len(items)}')

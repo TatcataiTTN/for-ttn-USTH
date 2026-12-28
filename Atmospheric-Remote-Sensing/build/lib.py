@@ -37,7 +37,7 @@ MODULES = [  # (id, slug, short title, English title)
 SRCLAB = {'p0': 'Course synthesis', 'pb': 'Lecture master (Cuesta)', 'pc': 'Lecture master (Cuesta)', 'pl': 'Lecture master (Cuesta)'}
 LABELS = {'p0': 'Start here', 'pa': 'Part A', 'pb': 'Part B', 'pc': 'Part C', 'pl': 'Part D'}
 NAV = [('Home', '{r}index.html'), ('Start here', '{r}lessons/start-here/index.html'), ('Calculators', '{r}calculators.html'), ('Mock exam', '{r}exam.html'),
-       ('Formulas & acronyms', '{r}reference.html'), ('Lecture walkthrough', '{r}lectures/index.html'), ('Lecture pages', '{r}lecture-slides.html'), ('Lecture photos', '{r}slides-gallery.html'), ('Resources', '{r}resources.html')]
+       ('Formulas & acronyms', '{r}reference.html'), ('Lecture walkthrough', '{r}lectures/index.html'), ('Podcast', '{r}podcast/index.html'), ('Lecture pages', '{r}lecture-slides.html'), ('Lecture photos', '{r}slides-gallery.html'), ('Resources', '{r}resources.html')]
 FOOT = ('<p><b>Source:</b> the study pack <i>Satellite Remote Sensing of Atmospheric Composition — Study Guide</i> (8 theory questions with model answers, a mock exam, figures and the code that draws them) supplied by the student. '
         'Every calculated number on this site is recomputed in Python (numpy/scipy) and cross-checked with a second, independent method; see <code>notebooks/</code> and <code>data/verified.json</code>. '
         'This is unofficial self-study material by a USTH student and does not replace the lecturer\'s course. Official USTH logo; blue #273896 and red #ED1C24 were read from the logo pixels.</p>')

@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Podcast · Atmospheric Remote Sensing · USTH</title><meta name="description" content="Slideshow podcast with quizzes for Atmospheric Remote Sensing">
+<link rel="icon" href="../assets/images/usth_logo.png">
+<script>(function(){try{var t=localStorage.getItem('site-theme');if(t&&t!=='light')document.documentElement.setAttribute('data-theme',t);var f=localStorage.getItem('site-font');if(f)document.documentElement.style.fontSize=f}catch(e){}})();</script>
+<link rel="stylesheet" href="../_shared/common.css"><link rel="stylesheet" href="../_shared/usth_theme.css"><link rel="stylesheet" href="../_shared/ars.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><img src="../assets/images/usth_logo.png" alt="USTH"> Atmospheric Remote Sensing</a><nav><a href="../index.html">Home</a><a href="../lessons/start-here/index.html">Start here</a><a href="../calculators.html">Calculators</a><a href="../exam.html">Mock exam</a><a href="../reference.html">Formulas & acronyms</a><a href="../lectures/index.html">Lecture walkthrough</a><a href="../podcast/index.html">Podcast</a><a href="../lecture-slides.html">Lecture pages</a><a href="../slides-gallery.html">Lecture photos</a><a href="../resources.html">Resources</a>
+<details class="menu"><summary>🎨 Appearance</summary><div class="pop"><button data-set-theme="light">Light</button><button data-set-theme="dark">Dark</button><button data-set-theme="sepia">Sepia</button><hr><button data-set-font="14px">Small text</button><button data-set-font="16px">Medium text</button><button data-set-font="19px">Large text</button></div></details></nav></div></header>
+<main class="wrap"><p class="crumbs"><a href="../index.html">Home</a> › Podcast</p>
+<h1>Atmospheric Remote Sensing — slideshow podcast</h1>
+<p class="lead">English narration synchronised with the lecturer’s original slides, in ten parts and short sessions. At the end of every session the player stops and asks a few questions from the question bank (instant explanations); at the end of each part you get the essay questions with model answers, including the eight key exam questions. <b>Built so far: 1 of 10 parts, 0.7 hours.</b></p>
+<div id="pod" data-built="01">
+ <div class="pod-main">
+  <div id="stage"><img id="slide-img" alt="Lecture slide" src=""><div id="caption"></div>
+   <div id="overlay-start"><h2>Press play to start</h2><p>The slides change by themselves as the voice goes on. At the end of each session the player pauses and shows a short quiz.</p><button id="btn-start" class="btn">▶ Start the podcast</button></div></div>
+  <div id="controls">
+   <div id="part-title">Loading…</div><div id="part-sub"></div>
+   <div class="ctrl-row" id="row-transport">
+    <button id="btn-prev-part" title="Previous part">⏮ Part</button><button id="btn-prev-session" title="Restart this session / previous session">⏮ Session</button>
+    <button id="btn-back10" class="skip-btn">⟲ 10s</button><button id="btn-back5" class="skip-btn">⟲ 5s</button>
+    <button id="btn-playpause" title="Play / pause">▶</button>
+    <button id="btn-fwd5" class="skip-btn">5s ⟳</button><button id="btn-fwd10" class="skip-btn">10s ⟳</button>
+    <button id="btn-next-session" title="Next session">Session ⏭</button><button id="btn-next-part" title="Next part">Part ⏭</button></div>
+   <div class="ctrl-row" id="seek-row"><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position"><span id="time">0:00 / 0:00</span></div>
+   <div class="ctrl-row" id="speed-row"><label for="speed">Speed</label><input id="speed" type="range" min="0.5" max="3" step="0.05" value="1"><span id="speed-val">1.00×</span>
+    <label class="auto"><input type="checkbox" id="autoquiz" checked> Quiz at the end of each session</label></div>
+  </div>
+  <div id="lyrics" aria-live="off"><div id="lyrics-inner"></div></div>
+ </div>
+ <aside id="outline"><h2>Parts and sessions</h2><div id="outline-list"></div></aside>
+</div>
+<link rel="stylesheet" href="podcast.css"><script src="podcast.js"></script>
+<p style="font-size:.85rem;color:var(--muted)">Voice: synthetic neural voice (Microsoft Edge TTS, en-US Andrew). Slides: the lecture master of J. Cuesta (UPEC), shown for private study with credit; the script is the student’s own writing. Seeking in the audio needs a server with HTTP range support (GitHub Pages has it).</p></main>
+<footer class="foot"><div class="wrap"><p><b>Source:</b> the study pack <i>Satellite Remote Sensing of Atmospheric Composition — Study Guide</i> (8 theory questions with model answers, a mock exam, figures and the code that draws them) supplied by the student. Every calculated number on this site is recomputed in Python (numpy/scipy) and cross-checked with a second, independent method; see <code>notebooks/</code> and <code>data/verified.json</code>. This is unofficial self-study material by a USTH student and does not replace the lecturer's course. Official USTH logo; blue #273896 and red #ED1C24 were read from the logo pixels.</p></div></footer>
+<script src="../_shared/theme.js"></script><script src="../_shared/theme.js"></script></body></html>

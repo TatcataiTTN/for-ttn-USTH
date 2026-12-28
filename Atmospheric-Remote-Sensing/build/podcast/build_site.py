@@ -1,0 +1,117 @@
+# -*- coding: utf-8 -*-
+"""ARS podcast: bank + quiz allocation + the player page.  Run after make_part.py:  python3 build/podcast/build_site.py
+- reads every question of the site banks (lessons/*/bank.html) -> site/podcast/data/bank.json
+- gives every multiple-choice question to exactly one session (module + topic match from the session header, leftovers spread over the sessions of the same part)
+- the essays of a part's modules form the practice block at the end of the part; the eight key exam questions are tagged KEY
+- writes site/podcast/index.html (+ podcast.css / podcast.js are static files in site/podcast/)
+- checks: no question twice; for every built part all multiple-choice questions of its modules are used."""
+import json, pathlib, re, sys, collections
+
+HERE = pathlib.Path(__file__).resolve().parent
+ARS = HERE.parents[1]
+SITE = ARS / "site"
+PDIR = SITE / "podcast"
+sys.path.insert(0, str(ARS / "build"))
+
+PARTS = [  # number, title, subtitle, modules of the question bank
+    ("01", "The Big Twelve and the core toolbox", "Start here · key points, formulas, concepts, principles", ["p0", "pa"]),
+    ("02", "Atmosphere and ozone", "Pressure, layers, composition, ozone chemistry", ["pb"]),
+    ("03", "Sinks and lifetime", "Key question 1 · pollutants, sinks, lifetimes", ["m1"]),
+    ("04", "Light–matter interaction and scattering regimes", "Key questions 2 and 7", ["m2", "m7"]),
+    ("05", "Trace-gas retrieval and pointing geometries", "Key questions 3 and 4", ["m3", "m4"]),
+    ("06", "Sensitivity: averaging kernels", "Key question 5 · DOFS, ideal and realistic kernels", ["m5"]),
+    ("07", "Satellite case studies: ozone from space", "IASI, GOME-2, multispectral retrieval", ["pc"]),
+    ("08", "Passive aerosol sensing", "Key question 6 · AOD, Ångström, AAI, polarisation", ["m6"]),
+    ("09", "Aerosol altitude", "Key question 8 · thermal infrared and O₂ A band", ["m8"]),
+    ("10", "Lidar and exam clinic", "Active sensing, conclusions, the eight key questions", ["pl"]),
+]
+KEY = {"m1-E01": 1, "m1-E02": 1, "m2-E02": 2, "m3-E02": 3, "m4-E01": 4, "m4-E02": 4, "m5-E01": 5, "m5-E02": 5, "m6-E02": 6, "m7-E02": 7, "m8-E01": 8, "m8-E02": 8}
+
+
+def load_bank():
+    mcq, ess = {}, {}
+    for f in sorted((SITE / "lessons").glob("*/bank.html")):
+        d = json.loads(re.search(r'id="bank-data" type="application/json">(.*?)</script>', f.read_text(encoding="utf-8"), re.S).group(1))
+        for it in d["items"]:
+            mcq[it["id"]] = dict(id=it["id"], mod=d["module"], q=it["q"], opts=it["opts"], correct=it["correct"], explain=it["explain"], topic=it["topic"])
+        for e in d.get("essays", []):
+            ess[e["id"]] = dict(id=e["id"], mod=d["module"], q=e["q"], sol=e["sol"], key=KEY.get(e["id"], 0))
+    return mcq, ess
+
+
+def main():
+    mcq, ess = load_bank()
+    used = {}
+    built = []
+    for n, title, sub, mods in PARTS:
+        pf = PDIR / "data" / f"part-{n}.json"
+        if not pf.exists():
+            continue
+        d = json.loads(pf.read_text(encoding="utf-8"))
+        sess = d["sessions"]
+        pool = {i: m for i, m in mcq.items() if m["mod"] in mods}
+        for s in sess:
+            s["quiz"] = []
+        for i, m in sorted(pool.items()):
+            for s in sess:
+                if m["mod"] in s["modules"] and m["topic"] in s["topics"]:
+                    s["quiz"].append(i); used[i] = n; break
+        rest = [i for i in sorted(pool) if i not in used]
+        for i in rest:  # leftovers: the session of the same module with the shortest quiz
+            cands = [s for s in sess if pool[i]["mod"] in s["modules"]] or sess
+            s = min(cands, key=lambda s: len(s["quiz"])); s["quiz"].append(i); used[i] = n
+        d["practice"] = sorted(e for e, v in ess.items() if v["mod"] in mods)
+        d["modules"] = mods
+        pf.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        built.append(n)
+        print(f"part {n}: {sum(len(s['quiz']) for s in sess)} multiple-choice in {len(sess)} sessions {[len(s['quiz']) for s in sess]}, {len(d['practice'])} essays")
+        assert sum(len(s["quiz"]) for s in sess) == len(pool), "some multiple-choice question was lost"
+    cnt = collections.Counter()
+    for n in built:
+        d = json.loads((PDIR / "data" / f"part-{n}.json").read_text(encoding="utf-8"))
+        for s in d["sessions"]:
+            cnt.update(s["quiz"])
+    assert all(v == 1 for v in cnt.values()), "a question is used twice"
+    (PDIR / "data").mkdir(parents=True, exist_ok=True)
+    (PDIR / "data" / "bank.json").write_text(json.dumps(dict(mcq=mcq, essays=ess), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    meta = [dict(n=n, title=t, sub=s, modules=m, built=n in built) for n, t, s, m in PARTS]
+    (PDIR / "data" / "parts.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+    print(f"ALL CHECKS PASSED: {len(cnt)} of {len(mcq)} multiple-choice questions placed once, parts built: {built}")
+    write_page(meta, built)
+
+
+def write_page(meta, built):
+    import lib
+    hours = 0.0
+    for n in built:
+        hours += json.loads((PDIR / "data" / f"part-{n}.json").read_text(encoding="utf-8"))["duration"] / 3600
+    body = f'''<p class="crumbs"><a href="../index.html">Home</a> › Podcast</p>
+<h1>Atmospheric Remote Sensing — slideshow podcast</h1>
+<p class="lead">English narration synchronised with the lecturer’s original slides, in ten parts and short sessions. At the end of every session the player stops and asks a few questions from the question bank (instant explanations); at the end of each part you get the essay questions with model answers, including the eight key exam questions. <b>Built so far: {len(built)} of 10 parts, {hours:.1f} hours.</b></p>
+<div id="pod" data-built="{','.join(built)}">
+ <div class="pod-main">
+  <div id="stage"><img id="slide-img" alt="Lecture slide" src=""><div id="caption"></div>
+   <div id="overlay-start"><h2>Press play to start</h2><p>The slides change by themselves as the voice goes on. At the end of each session the player pauses and shows a short quiz.</p><button id="btn-start" class="btn">▶ Start the podcast</button></div></div>
+  <div id="controls">
+   <div id="part-title">Loading…</div><div id="part-sub"></div>
+   <div class="ctrl-row" id="row-transport">
+    <button id="btn-prev-part" title="Previous part">⏮ Part</button><button id="btn-prev-session" title="Restart this session / previous session">⏮ Session</button>
+    <button id="btn-back10" class="skip-btn">⟲ 10s</button><button id="btn-back5" class="skip-btn">⟲ 5s</button>
+    <button id="btn-playpause" title="Play / pause">▶</button>
+    <button id="btn-fwd5" class="skip-btn">5s ⟳</button><button id="btn-fwd10" class="skip-btn">10s ⟳</button>
+    <button id="btn-next-session" title="Next session">Session ⏭</button><button id="btn-next-part" title="Next part">Part ⏭</button></div>
+   <div class="ctrl-row" id="seek-row"><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position"><span id="time">0:00 / 0:00</span></div>
+   <div class="ctrl-row" id="speed-row"><label for="speed">Speed</label><input id="speed" type="range" min="0.5" max="3" step="0.05" value="1"><span id="speed-val">1.00×</span>
+    <label class="auto"><input type="checkbox" id="autoquiz" checked> Quiz at the end of each session</label></div>
+  </div>
+  <div id="lyrics" aria-live="off"><div id="lyrics-inner"></div></div>
+ </div>
+ <aside id="outline"><h2>Parts and sessions</h2><div id="outline-list"></div></aside>
+</div>
+<link rel="stylesheet" href="podcast.css"><script src="podcast.js"></script>
+<p style="font-size:.85rem;color:var(--muted)">Voice: synthetic neural voice (Microsoft Edge TTS, en-US Andrew). Slides: the lecture master of J. Cuesta (UPEC), shown for private study with credit; the script is the student’s own writing. Seeking in the audio needs a server with HTTP range support (GitHub Pages has it).</p>'''
+    lib.write("podcast/index.html", lib.page("Podcast", body, 1, desc="Slideshow podcast with quizzes for Atmospheric Remote Sensing", scripts=["theme.js"]))
+
+
+if __name__ == "__main__":
+    main()

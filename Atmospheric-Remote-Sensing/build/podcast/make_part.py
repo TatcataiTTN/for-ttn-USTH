@@ -1,0 +1,211 @@
+# -*- coding: utf-8 -*-
+"""ARS podcast: one Part = script (podcast/scripts/part-NN.md) -> TTS chunks -> one mp3 -> timing json.
+Usage:  python3 build/podcast/make_part.py 01            (parse + check only, no audio)
+        python3 build/podcast/make_part.py 01 --tts      (render missing chunks with edge-tts, assemble the mp3, write site/podcast/data/part-01.json)
+Script format (see podcast/scripts/part-01.md):
+  # Part 01 | Title | Subtitle
+  ## 1.1 | Session title | modules: p0,pa | topics: Beer–Lambert; Optical depth     (modules and topics decide the quiz of the session)
+  @62            <- from here on the slide shown is lecture page 62 (until the next @)
+  Paragraph text ...
+Everything spoken is plain English words: numbers and symbols are written as they are said."""
+import asyncio, hashlib, json, os, pathlib, re, subprocess, sys, time
+
+HERE = pathlib.Path(__file__).resolve().parent
+ARS = HERE.parents[1]
+PODCAST = ARS / "podcast"                 # sources (scripts, chunks) – not published
+SITE = ARS / "site" / "podcast"           # published
+CHUNKS = ARS / "work" / "podcast" / "chunks"
+VOICE = "en-US-AndrewNeural"
+RATE = "+0%"
+GAP_PARA, GAP_SESSION = 0.35, 1.6         # seconds of silence between paragraphs / sessions
+MAXCH = 650                               # characters per TTS chunk
+sys.path.insert(0, str(ARS / "build"))
+
+GLOSSARY = [  # written form -> spoken form (TTS only; the transcript keeps the written form)
+    (r"\bIASI\b", "Yazee"), (r"\bAEROIASI\b", "Aero Yazee"), (r"\bAEROS5P\b", "Aero S five P"), (r"\bGOME-2\b", "Gome two"), (r"\bGOME\b", "Gome"),
+    (r"\bTROPOMI\b", "Tropomee"), (r"\bCALIOP\b", "Cal ee op"), (r"\bCALIPSO\b", "Ca lip so"), (r"\bDOAS\b", "doe as"), (r"\bDOFS\b", "dofs"),
+    (r"\bAERONET\b", "Aero net"), (r"\bMODIS\b", "Mo diss"), (r"\bPOLDER\b", "Polder"), (r"\bMetOp\b", "Met Op"), (r"\bAAI\b", "A A I"),
+    (r"\bAOD\b", "A O D"), (r"\bSSA\b", "S S A"), (r"\bAMF\b", "A M F"), (r"\bSCD\b", "S C D"), (r"\bVCD\b", "V C D"), (r"\bDIAL\b", "dial"),
+    (r"\bLIDAR\b", "lie dar"), (r"\bUPEC\b", "U P E C"), (r"\bCHIMERE\b", "Shee mare"), (r"\bLISA\b", "Lisa"), (r"\bNO2\b", "N O two"), (r"\bNOx\b", "N O x"),
+    (r"\bO3\b", "O three"), (r"\bCO2\b", "C O two"), (r"\bSO2\b", "S O two"), (r"\bCH4\b", "methane"), (r"\bH2O\b", "H two O"), (r"\bO2\b", "O two"),
+    (r"\bUV\b", "U V"), (r"\bIR\b", "I R"), (r"\bTIR\b", "T I R"), (r"\bNIR\b", "N I R"), (r"\bPM\b", "P M"), (r"\bCNRS\b", "C N R S"),
+    (r"\bkm\b", "kilometres"), (r"\bµm\b", "micrometres"), (r"\bnm\b", "nanometres"), (r"\bnW\b", "nanowatts"), (r"\bppb\b", "parts per billion"),
+    (r"\bppm\b", "parts per million"), (r"\bppt\b", "parts per trillion"), (r"\bBig 12\b", "Big Twelve"), (r"\bK1\b", "K one"), (r"\bK2\b", "K two"), (r"\bK3\b", "K three"),
+    (r"\bF1\b", "F one"), (r"\bF2\b", "F two"), (r"\bF3\b", "F three"), (r"\bC1\b", "C one"), (r"\bC2\b", "C two"), (r"\bC3\b", "C three"),
+    (r"\bR1\b", "R one"), (r"\bR2\b", "R two"), (r"\bR3\b", "R three"), (r"\bM(\d)\b", r"Module \1"), (r"\bQ(\d)\b", r"Question \1"),
+    (r"–", " to "), (r"—", ", "), (r"≈", " about "), (r"×", " times "), (r"%", " percent"),
+]
+
+
+def spoken(t):
+    for a, b in GLOSSARY:
+        t = re.sub(a, b, t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def parse(n):
+    src = (PODCAST / "scripts" / f"part-{n}.md").read_text(encoding="utf-8")
+    part = dict(n=n, title="", sub="", sessions=[])
+    cur = None
+    slide = None
+    for raw in src.splitlines():
+        line = raw.rstrip()
+        if not line.strip():
+            continue
+        if line.startswith("# "):
+            bits = [b.strip() for b in line[2:].split("|")]
+            part["title"] = bits[1] if len(bits) > 1 else bits[0]
+            part["sub"] = bits[2] if len(bits) > 2 else ""
+        elif line.startswith("## "):
+            bits = [b.strip() for b in line[3:].split("|")]
+            cur = dict(id=bits[0], title=bits[1], modules=[], topics=[], paras=[])
+            for b in bits[2:]:
+                k, _, v = b.partition(":")
+                if k.strip() == "modules":
+                    cur["modules"] = [x.strip() for x in v.split(",") if x.strip()]
+                elif k.strip() == "topics":
+                    cur["topics"] = [x.strip() for x in v.split(";") if x.strip()]
+            part["sessions"].append(cur)
+        elif line.startswith("@"):
+            slide = int(line[1:].strip())
+        else:
+            assert cur is not None and slide is not None, f"text before a session or a slide marker: {line[:60]}"
+            cur["paras"].append(dict(slide=slide, text=line.strip()))
+    return part
+
+
+def sentences(text):
+    s = re.split(r"(?<=[.!?])\s+(?=[A-Z“\"(0-9])", text)
+    return [x.strip() for x in s if x.strip()]
+
+
+def chunks_of(part):
+    out = []
+    for si, s in enumerate(part["sessions"]):
+        for pi, p in enumerate(s["paras"]):
+            cur = ""
+            for sent in sentences(p["text"]):
+                if cur and len(cur) + len(sent) + 1 > MAXCH:
+                    out.append(dict(s=si, p=pi, slide=p["slide"], text=cur)); cur = ""
+                cur = (cur + " " + sent).strip()
+            if cur:
+                out.append(dict(s=si, p=pi, slide=p["slide"], text=cur))
+    return out
+
+
+def chunk_path(n, i, text):
+    h = hashlib.md5((VOICE + RATE + spoken(text)).encode()).hexdigest()[:8]
+    return CHUNKS / f"part-{n}" / f"c{i:04d}-{h}.mp3"
+
+
+def dur(path):
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)], capture_output=True, text=True)
+    try:
+        return float(r.stdout.strip())
+    except ValueError:
+        return 0.0
+
+
+async def render(n, chs, conc=4):
+    sem = asyncio.Semaphore(conc)
+    todo = [(i, c) for i, c in enumerate(chs) if not (chunk_path(n, i, c["text"]).exists() and dur(chunk_path(n, i, c["text"])) > 0.5)]
+    print(f"part {n}: {len(chs)} chunks, {len(todo)} to render", flush=True)
+    if not todo:
+        return
+    import edge_tts
+    done = 0
+    fails = []
+
+    async def one(i, c):
+        nonlocal done
+        p = chunk_path(n, i, c["text"]); p.parent.mkdir(parents=True, exist_ok=True)
+        tmp = p.with_suffix(".tmp.mp3")
+        async with sem:
+            for attempt in range(6):
+                try:
+                    await asyncio.wait_for(edge_tts.Communicate(spoken(c["text"]), VOICE, rate=RATE).save(str(tmp)), timeout=90)
+                    if dur(tmp) > 0.5:
+                        tmp.rename(p); done += 1
+                        if done % 25 == 0: print(f"  {done}/{len(todo)}", flush=True)
+                        return
+                except Exception as e:
+                    await asyncio.sleep(2 + attempt * 4)
+            fails.append(i)
+    await asyncio.gather(*[one(i, c) for i, c in todo])
+    if fails:
+        raise SystemExit(f"FAILED chunks {fails[:10]} (run again to retry)")
+
+
+def silence(sec, path):
+    if not path.exists():
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", str(sec), "-c:a", "libmp3lame", "-b:a", "48k", str(path)], check=True)
+
+
+def lecture_img(page):
+    import lecture_walkthrough as LW
+    lid = LW.lecture_of_page(page)
+    return f"../lectures/img/{lid}/{page:03d}.webp"
+
+
+def assemble(part, chs):
+    n = part["n"]
+    sd = CHUNKS / f"part-{n}"
+    g1, g2 = sd / "gap_p.mp3", sd / "gap_s.mp3"
+    silence(GAP_PARA, g1); silence(GAP_SESSION, g2)
+    t = 0.0
+    files, cues, lyrics = [], [], []
+    for s in part["sessions"]:
+        s["t"] = None
+    last_slide = None
+    prev = None
+    for i, c in enumerate(chs):
+        p = chunk_path(n, i, c["text"])
+        d = dur(p)
+        if prev is not None:
+            gap = g2 if c["s"] != prev["s"] else (g1 if c["p"] != prev["p"] else None)
+            if gap:
+                files.append(gap); t += dur(gap)
+        s = part["sessions"][c["s"]]
+        if s["t"] is None:
+            s["t"] = round(t, 2)
+        if c["slide"] != last_slide:
+            cues.append(dict(t=round(t, 2), slide=c["slide"], img=lecture_img(c["slide"]))); last_slide = c["slide"]
+        sents = sentences(c["text"]); words = [len(x.split()) for x in sents]; tw = sum(words) or 1
+        acc = 0
+        for sent, w in zip(sents, words):
+            lyrics.append(dict(t=round(t + d * acc / tw, 2), s=c["s"], text=sent)); acc += w
+        files.append(p); t += d; prev = c
+    for k, s in enumerate(part["sessions"]):
+        s["end"] = round(part["sessions"][k + 1]["t"] - GAP_SESSION, 2) if k + 1 < len(part["sessions"]) else round(t, 2)
+    listf = sd / "list.txt"
+    listf.write_text("".join(f"file '{f}'\n" for f in files))
+    out = SITE / "audio" / f"part-{n}.mp3"; out.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(listf), "-c:a", "libmp3lame", "-b:a", "48k", "-ac", "1", "-ar", "24000", str(out)], check=True)
+    real = dur(out)
+    assert abs(real - t) < max(2.0, 0.003 * t), f"timing drift: computed {t:.1f}s, real {real:.1f}s"
+    return out, real, cues, lyrics
+
+
+def main():
+    n = sys.argv[1].zfill(2)
+    part = parse(n)
+    chs = chunks_of(part)
+    words = sum(len(p["text"].split()) for s in part["sessions"] for p in s["paras"])
+    print(f"Part {n} '{part['title']}': {len(part['sessions'])} sessions, {words} words (about {words / 150:.0f} min), {len(chs)} chunks")
+    for s in part["sessions"]:
+        w = sum(len(p["text"].split()) for p in s["paras"])
+        print(f"  {s['id']} {s['title'][:60]:60s} {w:5d} words  slides {sorted(set(p['slide'] for p in s['paras']))}")
+    if "--tts" not in sys.argv:
+        return
+    asyncio.run(render(n, chs))
+    out, real, cues, lyrics = assemble(part, chs)
+    data = dict(n=n, title=part["title"], sub=part["sub"], audio=f"audio/part-{n}.mp3", duration=round(real, 2), cues=cues, lyrics=lyrics,
+                sessions=[dict(id=s["id"], title=s["title"], t=s["t"], end=s["end"], modules=s["modules"], topics=s["topics"],
+                               slides=sorted(set(p["slide"] for p in s["paras"]))) for s in part["sessions"]])
+    (SITE / "data").mkdir(parents=True, exist_ok=True)
+    (SITE / "data" / f"part-{n}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"OK {out.name}: {real / 60:.1f} min, {out.stat().st_size / 1e6:.1f} MB, {len(cues)} slide cues, {len(lyrics)} transcript lines")
+
+
+if __name__ == "__main__":
+    main()

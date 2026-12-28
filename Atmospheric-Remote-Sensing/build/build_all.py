@@ -31,5 +31,7 @@ SP.gallery_page(); SP.lecture_gallery_page(); SP.calculators_page(); SP.exam_pag
 import lecture_walkthrough as LW
 LWN = LW.build()
 print('LECTURE WALKTHROUGH lectures', LWN[0], 'exercises checked', LWN[1], 'conceptual', LWN[2])
+import subprocess
+subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), 'podcast', 'build_site.py')], check=True)
 json.dump(report, open(os.path.join(ROOT, 'data', 'build_report.json'), 'w'), ensure_ascii=False, indent=1)
 print('TOTAL slides', sum(s['slides'] for s in stats), 'mcq', sum(s['mcq'] for s in stats), 'essays', sum(s['ess'] for s in stats))
