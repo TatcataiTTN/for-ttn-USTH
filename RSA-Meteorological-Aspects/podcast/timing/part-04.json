@@ -1,0 +1,301 @@
+{
+  "part": "04",
+  "audio_duration_sec": 6095.18,
+  "cues": [
+    {
+      "t": 6.59,
+      "slide": "L4/001.webp",
+      "label": "Slide 1"
+    },
+    {
+      "t": 43.92,
+      "slide": "L4/002.webp",
+      "label": "Slide 2"
+    },
+    {
+      "t": 81.26,
+      "slide": "L4/003.webp",
+      "label": "Slide 3"
+    },
+    {
+      "t": 176.43,
+      "slide": "L4/004.webp",
+      "label": "Slide 4"
+    },
+    {
+      "t": 271.61,
+      "slide": "L4/005.webp",
+      "label": "Slide 5"
+    },
+    {
+      "t": 310.26,
+      "slide": "L4/006.webp",
+      "label": "Slide 6"
+    },
+    {
+      "t": 348.92,
+      "slide": "L4/007.webp",
+      "label": "Slide 7"
+    },
+    {
+      "t": 387.58,
+      "slide": "L4/008.webp",
+      "label": "Slide 8"
+    },
+    {
+      "t": 426.24,
+      "slide": "L4/009.webp",
+      "label": "Slide 9"
+    },
+    {
+      "t": 492.85,
+      "slide": "L4/010.webp",
+      "label": "Slide 10"
+    },
+    {
+      "t": 564.36,
+      "slide": "L4/011.webp",
+      "label": "Slide 11"
+    },
+    {
+      "t": 711.85,
+      "slide": "L4/012.webp",
+      "label": "Slide 12"
+    },
+    {
+      "t": 940.71,
+      "slide": "L4/013.webp",
+      "label": "Slide 13"
+    },
+    {
+      "t": 1007.76,
+      "slide": "L4/014.webp",
+      "label": "Slide 14"
+    },
+    {
+      "t": 1188.05,
+      "slide": "L4/015.webp",
+      "label": "Slide 15"
+    },
+    {
+      "t": 1235.25,
+      "slide": "L4/016.webp",
+      "label": "Slide 16"
+    },
+    {
+      "t": 1319.96,
+      "slide": "L4/017.webp",
+      "label": "Slide 17"
+    },
+    {
+      "t": 1404.67,
+      "slide": "L4/018.webp",
+      "label": "Slide 18"
+    },
+    {
+      "t": 1489.38,
+      "slide": "L4/019.webp",
+      "label": "Slide 19"
+    },
+    {
+      "t": 1518.01,
+      "slide": "L4/020.webp",
+      "label": "Slide 20"
+    },
+    {
+      "t": 1546.63,
+      "slide": "L4/021.webp",
+      "label": "Slide 21"
+    },
+    {
+      "t": 1678.36,
+      "slide": "L4/022.webp",
+      "label": "Slide 22"
+    },
+    {
+      "t": 1725.94,
+      "slide": "L4/023.webp",
+      "label": "Slide 23"
+    },
+    {
+      "t": 1766.47,
+      "slide": "L4/024.webp",
+      "label": "Slide 24"
+    },
+    {
+      "t": 1807.0,
+      "slide": "L4/025.webp",
+      "label": "Slide 25"
+    },
+    {
+      "t": 1847.53,
+      "slide": "L4/026.webp",
+      "label": "Slide 26"
+    },
+    {
+      "t": 1972.48,
+      "slide": "L4/027.webp",
+      "label": "Slide 27"
+    },
+    {
+      "t": 2041.3,
+      "slide": "L4/028.webp",
+      "label": "Slide 28"
+    },
+    {
+      "t": 2248.9,
+      "slide": "L4/029.webp",
+      "label": "Slide 29"
+    },
+    {
+      "t": 2421.17,
+      "slide": "L4/030.webp",
+      "label": "Slide 30"
+    },
+    {
+      "t": 2513.69,
+      "slide": "L4/031.webp",
+      "label": "Slide 31"
+    },
+    {
+      "t": 2629.39,
+      "slide": "L4/032.webp",
+      "label": "Slide 32"
+    },
+    {
+      "t": 2745.8,
+      "slide": "L4/033.webp",
+      "label": "Slide 33"
+    },
+    {
+      "t": 2981.28,
+      "slide": "L4/034.webp",
+      "label": "Slide 34"
+    },
+    {
+      "t": 3258.45,
+      "slide": "L4/035.webp",
+      "label": "Slide 35"
+    },
+    {
+      "t": 3314.07,
+      "slide": "L4/036.webp",
+      "label": "Slide 36"
+    },
+    {
+      "t": 3382.81,
+      "slide": "L4/037.webp",
+      "label": "Slide 37"
+    },
+    {
+      "t": 3451.56,
+      "slide": "L4/038.webp",
+      "label": "Slide 38"
+    },
+    {
+      "t": 3520.3,
+      "slide": "L4/039.webp",
+      "label": "Slide 39"
+    },
+    {
+      "t": 3578.16,
+      "slide": "L4/040.webp",
+      "label": "Slide 40"
+    },
+    {
+      "t": 3636.02,
+      "slide": "L4/041.webp",
+      "label": "Slide 41"
+    },
+    {
+      "t": 3857.57,
+      "slide": "L4/042.webp",
+      "label": "Slide 42"
+    },
+    {
+      "t": 3923.09,
+      "slide": "L4/043.webp",
+      "label": "Slide 43"
+    },
+    {
+      "t": 4055.22,
+      "slide": "L4/044.webp",
+      "label": "Slide 44"
+    },
+    {
+      "t": 4166.31,
+      "slide": "L4/045.webp",
+      "label": "Slide 45"
+    },
+    {
+      "t": 4258.02,
+      "slide": "L4/046.webp",
+      "label": "Slide 46"
+    },
+    {
+      "t": 4273.05,
+      "slide": "L4/047.webp",
+      "label": "Slide 47"
+    },
+    {
+      "t": 4288.08,
+      "slide": "L4/048.webp",
+      "label": "Slide 48"
+    },
+    {
+      "t": 4349.95,
+      "slide": "L4/049.webp",
+      "label": "Slide 49"
+    },
+    {
+      "t": 4388.27,
+      "slide": "L4/050.webp",
+      "label": "Slide 50"
+    },
+    {
+      "t": 4426.58,
+      "slide": "L4/051.webp",
+      "label": "Slide 51"
+    },
+    {
+      "t": 4587.66,
+      "slide": "L4/052.webp",
+      "label": "Slide 52"
+    },
+    {
+      "t": 4748.74,
+      "slide": "L4/053.webp",
+      "label": "Slide 53"
+    },
+    {
+      "t": 4840.45,
+      "slide": "L4/054.webp",
+      "label": "Slide 54"
+    },
+    {
+      "t": 4907.34,
+      "slide": "L4/055.webp",
+      "label": "Slide 55"
+    },
+    {
+      "t": 4945.87,
+      "slide": "L4/056.webp",
+      "label": "Slide 56"
+    },
+    {
+      "t": 4984.39,
+      "slide": "L4/057.webp",
+      "label": "Slide 57"
+    },
+    {
+      "t": 5235.38,
+      "slide": "L4/058.webp",
+      "label": "Slide 58"
+    },
+    {
+      "t": 5665.28,
+      "slide": "L4/059.webp",
+      "label": "Slide 59"
+    }
+  ]
+}

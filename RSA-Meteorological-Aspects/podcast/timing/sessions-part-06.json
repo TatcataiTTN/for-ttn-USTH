@@ -1,0 +1,21 @@
+{
+  "part": "06",
+  "sessions": [
+    {
+      "t": 148.11,
+      "title": "Session 1 — Planck's law, Beer-Bouguer-Lambert, optical depth, Exercise 1 (slides 1-8)"
+    },
+    {
+      "t": 1629.94,
+      "title": "Session 2 — Schwarzschild's equation, Exercise 2, channels, Exercise 3 (slides 9-12)"
+    },
+    {
+      "t": 3068.42,
+      "title": "Session 3 — Weighting functions, AMSU, microwave absorption (slides 13-16)"
+    },
+    {
+      "t": 3899.17,
+      "title": "Session 4 — Forward/inverse problem, optimal estimation (slides 17-18)"
+    }
+  ]
+}

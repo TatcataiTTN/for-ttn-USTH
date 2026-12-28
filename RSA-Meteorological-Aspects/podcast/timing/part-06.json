@@ -1,0 +1,96 @@
+{
+  "part": "06",
+  "audio_duration_sec": 4722.35,
+  "cues": [
+    {
+      "t": 0.0,
+      "slide": "L6/001.webp",
+      "label": "Cover"
+    },
+    {
+      "t": 123.33,
+      "slide": "L6/002.webp",
+      "label": "Outline: item 5, satellite soundings"
+    },
+    {
+      "t": 155.7,
+      "slide": "L6/003.webp",
+      "label": "A real sounding retrieval: Harvard Yard, 1 Jul 2024"
+    },
+    {
+      "t": 304.0,
+      "slide": "L6/004.webp",
+      "label": "Level 1b vs. Level 2"
+    },
+    {
+      "t": 470.21,
+      "slide": "L6/005.webp",
+      "label": "Radiance and brightness temperature: Planck's law"
+    },
+    {
+      "t": 769.48,
+      "slide": "L6/006.webp",
+      "label": "Beer-Bouguer-Lambert law of extinction"
+    },
+    {
+      "t": 1004.05,
+      "slide": "L6/007.webp",
+      "label": "Optical depth & transmittance"
+    },
+    {
+      "t": 1176.46,
+      "slide": "L6/008.webp",
+      "label": "Exercise #1: radiation through an aerosol layer"
+    },
+    {
+      "t": 1680.65,
+      "slide": "L6/009.webp",
+      "label": "Schwarzschild's equation for emission & transfer"
+    },
+    {
+      "t": 1943.74,
+      "slide": "L6/010.webp",
+      "label": "Exercise #2: upwelling IR through one layer"
+    },
+    {
+      "t": 2388.87,
+      "slide": "L6/011.webp",
+      "label": "Infrared and microwave channels"
+    },
+    {
+      "t": 2649.38,
+      "slide": "L6/012.webp",
+      "label": "Emission and absorption in one layer; Exercise #3"
+    },
+    {
+      "t": 3184.77,
+      "slide": "L6/013.webp",
+      "label": "Where does most radiation come from?"
+    },
+    {
+      "t": 3333.1,
+      "slide": "L6/014.webp",
+      "label": "From transmission to a weighting function"
+    },
+    {
+      "t": 3501.87,
+      "slide": "L6/015.webp",
+      "label": "AMSU weighting functions"
+    },
+    {
+      "t": 3656.14,
+      "slide": "L6/016.webp",
+      "label": "Microwave absorption by H2O and O2"
+    },
+    {
+      "t": 3971.75,
+      "slide": "L6/017.webp",
+      "label": "The forward and inverse problems"
+    },
+    {
+      "t": 4166.69,
+      "slide": "L6/018.webp",
+      "label": "How optimal estimation balances errors"
+    }
+  ]
+}

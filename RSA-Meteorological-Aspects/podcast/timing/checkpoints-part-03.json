@@ -1,0 +1,404 @@
+{
+  "part": "03",
+  "checkpoints": [
+    {
+      "t": 1260.76,
+      "label": "Quiz check — 4 question(s) on radiometric resolution (Session 1)",
+      "url": "../lectures/L3.html",
+      "questions": [
+        {
+          "source": "L3",
+          "id": "e01",
+          "q": "A 2-bit imager has 4 possible gray shades (darkest=00, dark gray=01, light gray=10, brightest=11). How many gray shades does an 8-bit imager have?",
+          "opts": [
+            "16 (2x8) (a common misreading of this section of the lecture)",
+            "256 (2^8)",
+            "8 (a common misreading of this section of the lecture)",
+            "64 (2^6) (a common misreading of this section of the lecture)"
+          ],
+          "correct": 1,
+          "explain": "An n-bit digital number can represent 2^n values; 2^8 = 256, verified in verify_lecture3.py section 5."
+        },
+        {
+          "source": "L3",
+          "id": "e02",
+          "q": "Following the same 2^n rule, how many gray shades does a 16-bit imager have?",
+          "opts": [
+            "256 (a common misreading of this section of the lecture)",
+            "32,768 (a common misreading of this section of the lecture)",
+            "16,384 (a common misreading of this section of the lecture)",
+            "65,536"
+          ],
+          "correct": 3,
+          "explain": "2^16 = 65,536, verified in verify_lecture3.py section 5 (2**n vs. exp(n*ln2) agree)."
+        },
+        {
+          "source": "L3",
+          "id": "e03",
+          "q": "Per the slide's real examples, the Himawari AHI bands B03, B13 and B07 have, respectively:",
+          "opts": [
+            "11-bit (2,048 levels), 12-bit (4,096 levels), 14-bit (16,384 levels)",
+            "8-bit, 8-bit, 8-bit (all the same) (a common misreading of this section of the lecture)",
+            "14-bit, 12-bit, 11-bit (the reverse order) (a common misreading of this section of the lecture)",
+            "16-bit, 16-bit, 16-bit (a common misreading of this section of the lecture)"
+          ],
+          "correct": 0,
+          "explain": "The slide's radiometric-resolution figure labels AHI B03 as 11-bit/2,048 levels, B13 as 12-bit/4,096 levels, and B07 as 14-bit/16,384 levels -- all verified as exact powers of two in verify_lecture3.py."
+        },
+        {
+          "source": "L3",
+          "id": "e04",
+          "q": "The slide notes that in practice, the human eye distinguishes only a limited number of gray steps, which is one reason that:",
+          "opts": [
+            "radiometric resolution has no practical effect on image interpretation (a common misreading of this section of the lecture)",
+            "satellites always transmit images already converted to 2-bit depth (a common misreading of this section of the lecture)",
+            "the human eye needs more than 16,384 distinguishable levels to see an image clearly (a common misreading of this section of the lecture)",
+            "displaying a 12-bit or 14-bit scene on an 8-bit (256-level) display still looks visually smooth to a human viewer"
+          ],
+          "correct": 3,
+          "explain": "The slide explicitly says 'In practice, the eye distinguishes only a limited number of adjacent gray steps. Luminance and viewing conditions matter' -- this is exactly why a standard 8-bit/256-level display is normally enough margin for a human viewer, even though the raw sensor data may have far higher bit depth (11-14 bit for real AHI bands)."
+        }
+      ]
+    },
+    {
+      "t": 2424.38,
+      "label": "Quiz check — 4 question(s) on linear stretch & piecewise stretch (Session 2)",
+      "url": "../lectures/L3.html",
+      "questions": [
+        {
+          "source": "L3",
+          "id": "e05",
+          "q": "Per the slide, the purposes of image enhancement in remote sensing include all of the following EXCEPT:",
+          "opts": [
+            "Making images more interpretable for a particular application",
+            "Increasing the sensor's actual radiometric bit depth",
+            "Reducing noise",
+            "Contrast enhancement and highlighting features"
+          ],
+          "correct": 1,
+          "explain": "Enhancement techniques transform the DISPLAYED values of an already-acquired image; they cannot add radiometric information the sensor never recorded. The slide lists contrast enhancement, highlighting features and reducing noise as the typical enhancements, all working on the existing data, not creating new bit depth."
+        },
+        {
+          "source": "L3",
+          "id": "e06",
+          "q": "The slide's linear-stretch enhancement curve maps input DN 50-200 to output 0-255 (flat below 50, flat at 255 above 200). For input DN=125 (the midpoint of 50-200), the verified output is:",
+          "opts": [
+            "0 (a common misreading of this section of the lecture)",
+            "125 (a common misreading of this section of the lecture)",
+            "127.5",
+            "200 (a common misreading of this section of the lecture)"
+          ],
+          "correct": 2,
+          "explain": "f(125) = (255/150)*(125-50) = 127.5, verified by two independent methods (closed-form piecewise formula and np.interp) in verify_lecture3.py section 1."
+        },
+        {
+          "source": "L3",
+          "id": "e07",
+          "q": "For the same linear-stretch curve (input 50-200 to output 0-255), what is the verified output for input DN=180?",
+          "opts": [
+            "180.0 (a common misreading of this section of the lecture)",
+            "255.0 (a common misreading of this section of the lecture)",
+            "221.0",
+            "200.0 (a common misreading of this section of the lecture)"
+          ],
+          "correct": 2,
+          "explain": "f(180) = (255/150)*(180-50) = 221.0, verified in verify_lecture3.py section 1 (two independent methods agree)."
+        },
+        {
+          "source": "L3",
+          "id": "e08",
+          "q": "The slide's own exercise asks what detail disappears at either end of the 50-200 linear stretch. The correct answer is:",
+          "opts": [
+            "Every input DN below 50 maps to the same output (0), and every input at/above 200 maps to the same output (255), so distinct values there become indistinguishable",
+            "Detail is lost only in the middle of the range (50-200), not at the ends (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "The stretch deletes every even-numbered input DN value (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "No detail is ever lost; the stretch is fully reversible (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide"
+          ],
+          "correct": 0,
+          "explain": "Because f(DN) is flat (constant) outside [50,200), every distinct input below 50 (or at/above 200) is compressed onto the single output value 0 (or 255) -- that is an irreversible loss of distinguishability, verified directly from the piecewise formula."
+        }
+      ]
+    },
+    {
+      "t": 2816.38,
+      "label": "Quiz check — 4 question(s) on gamma & histogram equalization (Session 2)",
+      "url": "../lectures/L3.html",
+      "questions": [
+        {
+          "source": "L3",
+          "id": "e09",
+          "q": "The piecewise temperature-stretch example gives cold cloud tops (-80 to -30 degC) about 4 DN per degC, and the warmer background (-30 to +40 degC) about 0.64 DN per degC. This means the display contrast given to cold cloud tops, relative to the warm background, is roughly:",
+          "opts": [
+            "About 0.16x (less contrast for cold cloud tops)",
+            "Exactly the same (1x)",
+            "About 6x more (4 / 0.64 is approximately 6.25)",
+            "About 40x more"
+          ],
+          "correct": 2,
+          "explain": "4 / 0.64 = 6.25, so this piecewise stretch deliberately spends about 6x more display levels per degree on the cold-cloud-top range than on the warmer-background range, concentrating contrast where meteorologists need to distinguish convective cloud-top temperatures."
+        },
+        {
+          "source": "L3",
+          "id": "e10",
+          "q": "For the gamma-correction formula s = c * r^gamma (c=1, 0<=r<=1), a gamma value of 0.45 (gamma < 1):",
+          "opts": [
+            "Brightens the image and expands dark tones",
+            "Leaves the image completely unchanged (a common misreading of this section of the lecture)",
+            "Only affects pixels where r=1 (a common misreading of this section of the lecture)",
+            "Darkens the image and expands bright tones (a common misreading of this section of the lecture)"
+          ],
+          "correct": 0,
+          "explain": "The slide states gamma<1 brightens the image and expands dark tones; verified numerically in verify_lecture3.py section 3, e.g. at r=0.5, gamma=0.45 gives s=0.7320 > r (brighter)."
+        },
+        {
+          "source": "L3",
+          "id": "e11",
+          "q": "Conversely, a gamma value of 2.2 (gamma > 1):",
+          "opts": [
+            "Is mathematically identical to gamma=1 (a common misreading of this section of the lecture)",
+            "Produces a negative output for all inputs (a common misreading of this section of the lecture)",
+            "Brightens the image and expands dark tones (a common misreading of this section of the lecture)",
+            "Darkens the image and expands bright tones"
+          ],
+          "correct": 3,
+          "explain": "Verified in verify_lecture3.py section 3: at r=0.5, gamma=2.2 gives s=0.2176 < r, i.e. darker; the slide states gamma>1 darkens the image and expands bright tones."
+        },
+        {
+          "source": "L3",
+          "id": "e12",
+          "q": "Histogram equalization, s = round[255*(F(r)-Fmin)/(1-Fmin)], applied to a low-contrast input image whose real DN values are clustered in a narrow range, produces an output whose:",
+          "opts": [
+            "Values become random noise unrelated to the input (a common misreading of this section of the lecture)",
+            "Values are spread out across much more of the 0-255 range than the input",
+            "Values are all set to exactly 128 (a common misreading of this section of the lecture)",
+            "Values stay compressed in exactly the same narrow range as the input (a common misreading of this section of the lecture)"
+          ],
+          "correct": 1,
+          "explain": "Demonstrated in verify_lecture3.py section 4 on a toy histogram clustered in DN 100-140 (std=11.8): after equalization the output spans the full 0-255 range (std=75.4) -- F(r) is the cumulative distribution, so stretching by it spreads out whichever narrow range held most of the pixels."
+        }
+      ]
+    },
+    {
+      "t": 3236.87,
+      "label": "Quiz check — 3 question(s) on the ZA curve & BD breakpoint table (Session 3)",
+      "url": "../lectures/L3.html",
+      "questions": [
+        {
+          "source": "L3",
+          "id": "e13",
+          "q": "The user-defined ZA enhancement curve for IR imagery is designed to:",
+          "opts": [
+            "Darken the warm areas and brighten the cold areas, to better identify cold cloud related to deep convection",
+            "Brighten the warm areas and darken the cold areas (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "Convert the IR image to a visible-light composite (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "Apply gamma correction with gamma=1 (no change) (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide"
+          ],
+          "correct": 0,
+          "explain": "The slide states directly: the warm areas are darkened, the cold areas are brightened, to better identify cold cloud related to deep convection."
+        },
+        {
+          "source": "L3",
+          "id": "e14",
+          "q": "The BD (Brightness and Darkness) enhancement curve is also known as the:",
+          "opts": [
+            "Skew-T log-P diagram (a common misreading of this section of the lecture)",
+            "Dvorak Hurricane Curve for Tropical Cyclone Classification",
+            "Planck radiation curve (a common misreading of this section of the lecture)",
+            "ISCCP cloud classification diagram (a common misreading of this section of the lecture)"
+          ],
+          "correct": 1,
+          "explain": "The slide's own subtitle: 'also called \"Dvorak Hurricane Curve for Tropical Cyclone Classification\"'."
+        },
+        {
+          "source": "L3",
+          "id": "e15",
+          "q": "The BD curve is useful for tropical cyclone analysis because it:",
+          "opts": [
+            "Converts brightness temperature into wind speed directly (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "Removes all clouds from the image entirely (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "Enhances the contrast between the dark (warm) eye and the bright (cold) cloud tops, making the TC eye more visible",
+            "Only works on visible-channel (VIS) images, never IR (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide"
+          ],
+          "correct": 2,
+          "explain": "The slide: 'BD curve enhances the contrast between the dark (warm) eye and the bright (cold) cloud tops -- making the TC eyes more visible' -- this is an IR-image enhancement technique, per the slide's own heading."
+        }
+      ]
+    },
+    {
+      "t": 3528.87,
+      "label": "Quiz check — 2 question(s) on the MB curve & 3-curve comparison (Session 3)",
+      "url": "../lectures/L3.html",
+      "questions": [
+        {
+          "source": "L3",
+          "id": "e16",
+          "q": "A BD breakpoint text file stores lookup values in which format, and what does the real (excerpted) EU TABLE BD entry for brightness range 215-220 map to?",
+          "opts": [
+            "\"Hue-Saturation-Value\" format; 215-220 maps to (0,0,0) (a common misreading of this section of the lecture)",
+            "\"Brightness-Blue-Green-Red\" format; 215-220 maps to (255,255,255)",
+            "\"Brightness-Blue-Green-Red\" format; 215-220 maps to (0,0,0) (a common misreading of this section of the lecture)",
+            "\"Brightness-Blue-Green-Red\" format; 215-220 maps to (136,136,136) (a common misreading of this section of the lecture)"
+          ],
+          "correct": 1,
+          "explain": "Slide 23 states the file format is 'Brightness-Blue-Green-Red'; slide 24's real excerpt of EU TABLE BD gives row 215-220 -> Blue=255, Green=255, Red=255 (not the 209-214 row, which maps to (0,0,0), or the 221-225 row, which maps to (136,136,136) -- only these 4 rows are confirmed from the real slide, no other rows are invented here)."
+        },
+        {
+          "source": "L3",
+          "id": "e17",
+          "q": "The MB (Modified Brightness) curve is described on the slide as particularly useful for:",
+          "opts": [
+            "Measuring sea-surface salinity (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "Visible-channel daytime albedo calibration (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "Detecting volcanic ash only, never clouds (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "Tropical cyclone monitoring, by showing cold cloud tops for brightness temperatures below about -35 degC"
+          ],
+          "correct": 3,
+          "explain": "The slide: MB curve for IR enhancement, with user-defined values for brightness temperature less than -35 degC to show cold cloud tops, preferred by meteorologists, particularly for tropical cyclone monitoring."
+        }
+      ]
+    },
+    {
+      "t": 4038.07,
+      "label": "Quiz check — 3 question(s) on color composites & band math (Session 4)",
+      "url": "../lectures/L3.html",
+      "questions": [
+        {
+          "source": "L3",
+          "id": "e18",
+          "q": "In the VIS (tinted yellow) + IR (tinted blue) overlay composite, a pixel that appears gray-blue most likely indicates:",
+          "opts": [
+            "Ocean",
+            "Thick/cold cloud",
+            "Warm, low cloud",
+            "Cirrus"
+          ],
+          "correct": 3,
+          "explain": "The slide's reading key: yellow-gray = warm/low cloud, white-to-gray = thick/cold cloud, gray-blue = cirrus, blue = ocean. This exact VIS-yellow/IR-blue composite is implemented on real Himawari images in practice/L2-02-himawari-vis-ir/ and practice/L2-03-image-enhancement/."
+        },
+        {
+          "source": "L3",
+          "id": "e19",
+          "q": "For the Himawari AHI Dust RGB band-math recipe, the Blue channel (B) is set to:",
+          "opts": [
+            "BT(B13) - BT(B11) (a common misreading of this section of the lecture)",
+            "BT(B15) - BT(B13) (a common misreading of this section of the lecture)",
+            "BT(B07) - BT(B13) (a common misreading of this section of the lecture)",
+            "BT(B13) alone (the brightness temperature of band 13)"
+          ],
+          "correct": 3,
+          "explain": "The slide's recipe for Himawari AHI Dust RGB: R = BT(B15)-BT(B13), G = BT(B13)-BT(B11), B = BT(B13) alone -- only R and G use brightness-temperature differences (BTD); B uses a single band's brightness temperature directly."
+        },
+        {
+          "source": "L3",
+          "id": "e20",
+          "q": "In the 2-VIS+1-IR composite example (VIS1=0.7um in red, VIS2=0.95um in green, IR=11um in blue), a pixel appearing white most likely indicates:",
+          "opts": [
+            "Ocean (a common misreading of this section of the lecture)",
+            "Low cloud or snow (a common misreading of this section of the lecture)",
+            "Thick & high cloud",
+            "Land (a common misreading of this section of the lecture)"
+          ],
+          "correct": 2,
+          "explain": "The slide's reading key for this composite: green/yellow = land, dark blue = ocean, white = thick & high cloud, yellow = low cloud or snow, purple/blue = cirrus."
+        }
+      ]
+    },
+    {
+      "t": 5330.07,
+      "label": "Quiz check — 5 question(s) on spatial filters & Python practice (Session 5)",
+      "url": "../lectures/L3.html",
+      "questions": [
+        {
+          "source": "L3",
+          "id": "e21",
+          "q": "The difference between a point operation and a spatial operation, per the slide, is that:",
+          "opts": [
+            "They are two names for exactly the same operation (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "A point operation maps only the center pixel; a spatial operation uses a neighborhood (e.g. 3x3) to produce the output center pixel",
+            "A point operation always uses more neighboring pixels than a spatial operation (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "Only spatial operations can be used for linear stretch (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide"
+          ],
+          "correct": 1,
+          "explain": "The slide: a point operation example is linear stretch (only the center pixel p enters the mapping); spatial operation examples are mean, median, Laplacian (a 3x3 neighborhood enters the output at the center)."
+        },
+        {
+          "source": "L3",
+          "id": "e22",
+          "q": "For the slide's real 3x3 IR window [[-40,-42,-41],[-43,-10,-42],[-41,-40,-43]] degC, where the center -10 degC is an isolated warm error, the verified mean-filter and median-filter outputs are:",
+          "opts": [
+            "mean = -38.00 degC, median = -41.00 degC",
+            "mean = -41.00 degC, median = -38.00 degC (a common misreading of this section of the lecture)",
+            "mean = -10.00 degC, median = -10.00 degC (a common misreading of this section of the lecture)",
+            "mean = -43.00 degC, median = -40.00 degC (a common misreading of this section of the lecture)"
+          ],
+          "correct": 0,
+          "explain": "Verified in verify_lecture3.py section 2 by two independent methods (manual sum/sort and numpy): mean of all 9 values = -38.00 degC, median (5th of 9 sorted values) = -41.00 degC."
+        },
+        {
+          "source": "L3",
+          "id": "e23",
+          "q": "For that same 3x3 window, which filter's output is closer to the true neighboring air temperatures, and why?",
+          "opts": [
+            "Neither filter is related to the neighboring values at all (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "The mean (-38.00 degC); it is robust to the outlier because it uses every value equally (a common misreading of this section of the lecture)",
+            "The median (-41.00 degC); it is robust to the single -10 degC outlier because it ignores extreme values rather than averaging them in",
+            "Both filters are equally close to the true neighboring values (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide"
+          ],
+          "correct": 2,
+          "explain": "Verified in verify_lecture3.py section 2: excluding the -10 degC outlier, the 8 real neighboring values average -41.50 degC; the median (-41.00) differs by only 0.50 degC from that, while the mean (-38.00) differs by 3.50 degC, because the mean is pulled toward the single outlier while the median (the 5th of 9 sorted values) ignores it entirely."
+        },
+        {
+          "source": "L3",
+          "id": "e24",
+          "q": "Per the slide, which statement correctly contrasts mean vs. median low-pass filters?",
+          "opts": [
+            "Median always blurs edges more than mean (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "Both filters have identical effects on every image (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "Mean smooths random noise but can blur cloud boundaries; median suppresses isolated spikes and often preserves sharper edges",
+            "Mean always preserves edges better than median (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide"
+          ],
+          "correct": 2,
+          "explain": "The slide's own wording: mean averages nine pixels and smooths random noise but can blur cloud boundaries; median selects the fifth of the nine sorted values, suppresses isolated spikes, and often preserves sharper edges."
+        },
+        {
+          "source": "L3",
+          "id": "e25",
+          "q": "This lecture's own \"Practice #2\" (slides 41-42) asks students to download images from the JMA Himawari real-time viewer and practice all of the following EXCEPT:",
+          "opts": [
+            "Cloud convection viewing via VIS (R&G) + IR (B)",
+            "Image enhancements: linear shift, linear contrast, ZA/MB/BD curves",
+            "Colour enhancement (IR in yellow + VIS in blue)",
+            "Training a machine-learning cloud classifier"
+          ],
+          "correct": 3,
+          "explain": "Slides 41-42 list: download VIS/IR/WV images from the JMA viewer (area se1/se2), practice colour enhancement (IR yellow + VIS blue), cloud convection viewing (VIS R&G + IR B), and image enhancements (linear shift, linear contrast, ZA/MB/BD curves, colour enhancement) -- training a machine-learning classifier is not part of this exercise. This exact practice is carried out with real downloaded data in practice/L2-02-himawari-vis-ir/ and practice/L2-03-image-enhancement/."
+        }
+      ]
+    },
+    {
+      "t": 5647.08,
+      "label": "Further practice — 3 essay question(s)",
+      "url": "../lectures/L3.html",
+      "essay_questions": [
+        {
+          "source": "L3",
+          "id": "ee01",
+          "q": "Derive f(DN) for the linear-stretch enhancement curve (input breakpoints at DN 50 and 200, output 0-255), then compute f(30), f(125), f(180) and f(220), and explain what detail is lost at the two ends of the stretch.",
+          "answer_outline": "<p>The curve is flat at 0 for DN&lt;50, a straight line from (50,0) to (200,255) for 50&le;DN&lt;200, and flat at 255 for DN&ge;200. The line's slope is (255-0)/(200-50) = 255/150 = 1.7, so <b>f(DN) = (255/150)(DN-50)</b> on the middle segment.</p><p>Verified values (two independent methods: the closed-form piecewise formula and <code>np.interp</code> against the breakpoints, see <code>data/verify/verify_lecture3.py</code> section 1): f(30)=0 (below 50, flat), f(125)=127.5, f(180)=221.0, f(220)=255 (at/above 200, flat).</p><p>Because the curve is flat outside [50,200), every distinct input DN below 50 is compressed onto the single output value 0, and every distinct input at or above 200 is compressed onto 255 -- those input differences become permanently indistinguishable in the displayed (8-bit) image; only the 50-200 band keeps a one-to-one, reversible mapping to distinct output levels.</p>"
+        },
+        {
+          "source": "L3",
+          "id": "ee02",
+          "q": "Using the real 3x3 IR window on slide 39, compute the mean-filter and median-filter outputs for the center pixel, and explain which one is the better estimate of the true local temperature and why, in terms of point vs. spatial operations and the nature of the -10 degC value.",
+          "answer_outline": "<p>The window is [[-40,-42,-41],[-43,-10,-42],[-41,-40,-43]] degC -- a spatial (3x3 neighborhood) operation, unlike a point operation such as linear stretch which only touches the center pixel. <b>Mean</b> = sum of all 9 values / 9 = -342/9 = <b>-38.00 degC</b>. <b>Median</b> = the 5th of the 9 sorted values = <b>-41.00 degC</b> (verified by both manual calculation and numpy in <code>data/verify/verify_lecture3.py</code> section 2).</p><p>The center value -10 degC is clearly an isolated \"warm error\" -- every one of its 8 neighbors lies between -40 and -43 degC, so -10 is an outlier, not real local structure. The 8 real neighbors average -41.50 degC; the median (-41.00) is only 0.50 degC away from that, while the mean (-38.00) is 3.50 degC away, because averaging pulls the result toward the single extreme value, while the median (ranking, not averaging) ignores an isolated extreme entirely as long as it is not one of the middle values. The median is therefore the better, more robust estimate here.</p>"
+        },
+        {
+          "source": "L3",
+          "id": "ee03",
+          "q": "Compare the ZA, MB and BD user-defined enhancement curves: what meteorological problem does each one address, and why are user-defined curves needed at all when a simple linear stretch already exists?",
+          "answer_outline": "<p><b>ZA</b> darkens warm areas and brightens cold areas, to better identify cold cloud tops associated with deep convection. <b>MB</b> (Modified Brightness) uses user-defined values to specifically highlight brightness temperatures below about -35 degC, showing cold cloud tops in a way meteorologists prefer, particularly for tropical cyclone monitoring. <b>BD</b> (also called the Dvorak Hurricane Curve) enhances contrast specifically between a tropical cyclone's dark/warm eye and its bright/cold surrounding cloud tops, making the eye more visible for TC classification.</p><p>A single linear stretch applies one constant slope across its whole input range, so it cannot give extra contrast to one specific, meteorologically important temperature band (e.g. only the coldest convective tops, or only the TC-eye-vs-wall contrast) without giving the same boost everywhere else too. User-defined piecewise curves like ZA/MB/BD let forecasters deliberately concentrate display contrast exactly where a specific phenomenon (deep convection, a cold cloud shield, a hurricane eye) needs to stand out, at the cost of compressing contrast elsewhere -- a tradeoff a single linear stretch cannot make.</p>"
+        }
+      ]
+    }
+  ]
+}

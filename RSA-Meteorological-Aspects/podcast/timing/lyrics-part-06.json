@@ -1,0 +1,4254 @@
+{
+  "part": "06",
+  "total_sec": 4722.35,
+  "lines": [
+    {
+      "t": 0.0,
+      "text": "Part 06 — RSA Lecture 6:"
+    },
+    {
+      "t": 1.97,
+      "text": "Satellite Soundings and Atmospheric Profile Retrievals Welcome back."
+    },
+    {
+      "t": 4.6,
+      "text": "This is Part six of your self-study podcast series on Remote Sensing of the Atmosphere,"
+    },
+    {
+      "t": 9.53,
+      "text": "and today we're doing something a little different from the lectures before this one."
+    },
+    {
+      "t": 14.14,
+      "text": "Up to now,"
+    },
+    {
+      "t": 15.12,
+      "text": "the course has mostly been about looking down at clouds and the surface and reading pictures."
+    },
+    {
+      "t": 20.38,
+      "text": "Today we're going to learn how a satellite, sitting hundreds of kilometers above the atmosphere,"
+    },
+    {
+      "t": 25.32,
+      "text": "can tell you the temperature and the humidity at a whole stack of different altitudes,"
+    },
+    {
+      "t": 30.25,
+      "text": "just by measuring the brightness of infrared and microwave light."
+    },
+    {
+      "t": 33.54,
+      "text": "That's called sounding the atmosphere, and it's one of the real triumphs of satellite meteorology,"
+    },
+    {
+      "t": 38.47,
+      "text": "because it gives us a three dimensional picture of the air using an instrument that never actually goes up there."
+    },
+    {
+      "t": 45.04,
+      "text": "Before we dive in, a quick note on naming,"
+    },
+    {
+      "t": 48.0,
+      "text": "because if you go look at the slide deck yourself you might get confused."
+    },
+    {
+      "t": 52.6,
+      "text": "The lecturer's own slides say \"Lecture 5\" at the top,"
+    },
+    {
+      "t": 55.99,
+      "text": "and they refer to \"item 5\" of his five-part course outline."
+    },
+    {
+      "t": 59.71,
+      "text": "But on this website, this material is filed as Lecture 6,"
+    },
+    {
+      "t": 63.44,
+      "text": "because it's simply the sixth PDF file that was received and turned into a lecture page,"
+    },
+    {
+      "t": 68.85,
+      "text": "and the convention on this site is:"
+    },
+    {
+      "t": 71.22,
+      "text": "one PDF equals one lecture, numbered in the order it arrived."
+    },
+    {
+      "t": 74.94,
+      "text": "So don't worry if you see \"Lecture 5\" printed on a slide image and \"L6\" in the page title — they're the same deck,"
+    },
+    {
+      "t": 83.07,
+      "text": "just numbered two different ways for two different reasons."
+    },
+    {
+      "t": 86.11,
+      "text": "The content itself, radiative transfer theory, the Beer-Bouguer-Lambert law, Schwarzschild's equation, weighting functions, the forward and inverse problem,"
+    },
+    {
+      "t": 92.21,
+      "text": "optimal estimation — none of that overlaps with anything in Lectures 1 through 5."
+    },
+    {
+      "t": 96.94,
+      "text": "It's genuinely new material, and it happens to be, out of all six lectures in this course,"
+    },
+    {
+      "t": 102.7,
+      "text": "the one with the fewest slides — just eighteen — but also, slide for slide,"
+    },
+    {
+      "t": 107.77,
+      "text": "the densest mathematics of the whole series."
+    },
+    {
+      "t": 110.14,
+      "text": "So we're going to go slowly and carefully, term by term, through every formula,"
+    },
+    {
+      "t": 115.74,
+      "text": "because this is exactly the kind of material where rushing past an equation costs you understanding three slides later."
+    },
+    {
+      "t": 123.33,
+      "text": "Now, the outline slide itself."
+    },
+    {
+      "t": 125.33,
+      "text": "It lists the same five topics that every lecture in this course has been built around:"
+    },
+    {
+      "t": 131.72,
+      "text": "first, satellite meteorology and conventional soundings; second, cloud classification; third, image enhancement; fourth,"
+    },
+    {
+      "t": 136.92,
+      "text": "precipitation and tropical cyclones; and fifth — highlighted in red on this slide,"
+    },
+    {
+      "t": 142.11,
+      "text": "because it's today's topic — satellite soundings."
+    },
+    {
+      "t": 144.91,
+      "text": "That's the whole deck you're about to hear."
+    },
+    {
+      "t": 148.11,
+      "text": "SESSION 1 — Planck's law, brightness temperature, the Beer-Bouguer-Lambert law, optical depth,"
+    },
+    {
+      "t": 152.9,
+      "text": "and Exercise 1 (slides 1 through 8) Let's start with something concrete,"
+    },
+    {
+      "t": 157.7,
+      "text": "because the lecturer himself starts with something concrete, before any of the theory."
+    },
+    {
+      "t": 162.89,
+      "text": "On slide three there's a real chart — not a cartoon, not a schematic,"
+    },
+    {
+      "t": 168.41,
+      "text": "an actual retrieval product pulled from a real satellite on a real day."
+    },
+    {
+      "t": 173.53,
+      "text": "It's from NOAA's GOES-16 satellite, the ABI instrument, Level 2 processing, taken on July 1st, 2024,"
+    },
+    {
+      "t": 179.83,
+      "text": "at 15 UTC, over a specific spot on the map:"
+    },
+    {
+      "t": 183.77,
+      "text": "Harvard Yard, in Cambridge, Massachusetts."
+    },
+    {
+      "t": 185.74,
+      "text": "The chart has two panels side by side."
+    },
+    {
+      "t": 188.89,
+      "text": "The left panel plots temperature in Kelvin against atmospheric pressure,"
+    },
+    {
+      "t": 192.83,
+      "text": "running from 300 hectopascals up to 800 hectopascals — remember, in meteorology, pressure substitutes for altitude,"
+    },
+    {
+      "t": 199.13,
+      "text": "and because pressure decreases as you go up, the top of the chart, at 300 hectopascals,"
+    },
+    {
+      "t": 205.43,
+      "text": "is actually high in the atmosphere,"
+    },
+    {
+      "t": 207.79,
+      "text": "while 800 hectopascals near the bottom of the chart is close to the ground."
+    },
+    {
+      "t": 213.31,
+      "text": "The right panel plots relative humidity, as a percentage, against that same pressure axis."
+    },
+    {
+      "t": 218.82,
+      "text": "The lecturer poses a simple reading exercise right on this slide, in red text,"
+    },
+    {
+      "t": 223.74,
+      "text": "the way he does throughout this deck whenever he wants you to stop and actually look at a figure instead of just nodding along."
+    },
+    {
+      "t": 232.18,
+      "text": "The question is:"
+    },
+    {
+      "t": 233.23,
+      "text": "what is the relative humidity at 850 hectopascals, and what is it at 500 hectopascals?"
+    },
+    {
+      "t": 238.5,
+      "text": "Now,"
+    },
+    {
+      "t": 238.85,
+      "text": "there's no table of numbers printed next to this chart — you're meant to read the curve by eye,"
+    },
+    {
+      "t": 245.53,
+      "text": "so this is an approximate answer, not an exact one."
+    },
+    {
+      "t": 249.04,
+      "text": "Reading the right-hand relative humidity panel, down near 850 hectopascals — which is low in the atmosphere,"
+    },
+    {
+      "t": 255.02,
+      "text": "close to the surface — the humidity curve is sitting at roughly eighty to eighty-five percent."
+    },
+    {
+      "t": 260.64,
+      "text": "That's near its lowest-altitude peak, just below an even sharper near-surface maximum."
+    },
+    {
+      "t": 264.86,
+      "text": "Then,"
+    },
+    {
+      "t": 265.21,
+      "text": "up near 500 hectopascals — much higher in the atmosphere — the curve has dropped to something like ten to fifteen percent,"
+    },
+    {
+      "t": 272.94,
+      "text": "after a smaller secondary bump somewhere around 550 to 600 hectopascals."
+    },
+    {
+      "t": 276.8,
+      "text": "So the physical story this chart is telling you is:"
+    },
+    {
+      "t": 280.34,
+      "text": "moist air near the surface, and much drier air up in the mid-troposphere,"
+    },
+    {
+      "t": 284.93,
+      "text": "which is exactly the vertical structure you'd expect on a summer day over land."
+    },
+    {
+      "t": 289.87,
+      "text": "Keep this chart in your head,"
+    },
+    {
+      "t": 291.99,
+      "text": "because everything else in this lecture is building toward explaining how a satellite, which can only measure light,"
+    },
+    {
+      "t": 298.35,
+      "text": "manages to produce a curve like this one."
+    },
+    {
+      "t": 301.18,
+      "text": "So how does the satellite actually see this?"
+    },
+    {
+      "t": 304.0,
+      "text": "That's slide four."
+    },
+    {
+      "t": 305.06,
+      "text": "There's a real annotated photograph of the GOES-16 spacecraft itself on this slide,"
+    },
+    {
+      "t": 309.66,
+      "text": "showing its solar panels and a whole suite of instruments:"
+    },
+    {
+      "t": 313.19,
+      "text": "a Solar Ultraviolet Imager, a magnetometer, an Extreme Ultraviolet and X-ray Irradiance Sensor, a Space Environment In-Situ Suite,"
+    },
+    {
+      "t": 319.55,
+      "text": "a Geostationary Lightning Mapper, and the instrument that matters most for us, the Advanced Baseline Imager, or ABI."
+    },
+    {
+      "t": 325.91,
+      "text": "Here's the key distinction the slide wants you to understand,"
+    },
+    {
+      "t": 329.44,
+      "text": "and it's a distinction that runs through everything in satellite meteorology:"
+    },
+    {
+      "t": 333.32,
+      "text": "there's a difference between what the instrument directly measures, and what we actually want to know."
+    },
+    {
+      "t": 339.61,
+      "text": "Let's actually linger on that photograph for a second, because it's worth knowing what's bolted onto this spacecraft,"
+    },
+    {
+      "t": 346.68,
+      "text": "and why."
+    },
+    {
+      "t": 347.47,
+      "text": "GOES-16 carries a whole suite of instruments beyond the imager we care about."
+    },
+    {
+      "t": 352.58,
+      "text": "There's a Solar Ultraviolet Imager, which watches the sun itself for flares and eruptions,"
+    },
+    {
+      "t": 358.08,
+      "text": "because space weather matters for communications and satellite operations, not just terrestrial weather."
+    },
+    {
+      "t": 363.19,
+      "text": "There's a magnetometer, measuring the local magnetic field, again for space-weather monitoring."
+    },
+    {
+      "t": 367.9,
+      "text": "There's an Extreme Ultraviolet and X-ray Irradiance Sensor,"
+    },
+    {
+      "t": 371.05,
+      "text": "watching how much of the sun's most energetic radiation is currently arriving."
+    },
+    {
+      "t": 375.76,
+      "text": "There's a Space Environment In-Situ Suite, directly sampling the charged particles in the spacecraft's immediate environment."
+    },
+    {
+      "t": 382.05,
+      "text": "There's a Geostationary Lightning Mapper, which does exactly what it sounds like,"
+    },
+    {
+      "t": 386.24,
+      "text": "watching for lightning flashes across an entire hemisphere continuously."
+    },
+    {
+      "t": 389.39,
+      "text": "And then there's the one instrument this whole lecture actually revolves around:"
+    },
+    {
+      "t": 393.58,
+      "text": "the Advanced Baseline Imager, the ABI."
+    },
+    {
+      "t": 395.68,
+      "text": "Everything else on that spacecraft is there to monitor the sun and the space environment around the satellite itself; the ABI is the one instrument pointed down at the Earth's atmosphere,"
+    },
+    {
+      "t": 406.52,
+      "text": "and it's the one producing the radiances we're about to spend the rest of this lecture learning how to interpret."
+    },
+    {
+      "t": 413.51,
+      "text": "What the ABI directly measures is called Level 1b data:"
+    },
+    {
+      "t": 417.01,
+      "text": "radiance, in a set of specific spectral bands."
+    },
+    {
+      "t": 419.8,
+      "text": "That's the raw, directly observed quantity — literally, how bright is the scene in this wavelength channel."
+    },
+    {
+      "t": 425.74,
+      "text": "Nobody looks at raw radiance numbers and sees a temperature profile."
+    },
+    {
+      "t": 429.59,
+      "text": "What we actually want — temperature and humidity at a whole stack of pressure levels,"
+    },
+    {
+      "t": 434.46,
+      "text": "like that chart on slide three — is called Level 2 data,"
+    },
+    {
+      "t": 438.36,
+      "text": "and it isn't measured directly at all."
+    },
+    {
+      "t": 440.64,
+      "text": "It's retrieved, meaning it's computed, by combining the measured infrared radiances with a forecast,"
+    },
+    {
+      "t": 445.19,
+      "text": "sometimes called a background or a prior guess, and running that combination through a mathematical procedure."
+    },
+    {
+      "t": 450.39,
+      "text": "That procedure is exactly the optimal-estimation machinery we'll build up to at the very end of this lecture,"
+    },
+    {
+      "t": 456.24,
+      "text": "on slide eighteen."
+    },
+    {
+      "t": 457.21,
+      "text": "So slide three's real chart is a finished Level 2 product,"
+    },
+    {
+      "t": 460.79,
+      "text": "and everything between here and slide eighteen is building the machinery that produces it."
+    },
+    {
+      "t": 465.33,
+      "text": "Now we get into the physics,"
+    },
+    {
+      "t": 467.28,
+      "text": "and the first piece of physics we need is Planck's law — slide five."
+    },
+    {
+      "t": 471.83,
+      "text": "You've probably seen Planck's law before in other contexts, because it's one of the foundational results of physics,"
+    },
+    {
+      "t": 477.68,
+      "text": "but let's walk through exactly what it says and why we need it here."
+    },
+    {
+      "t": 482.23,
+      "text": "Planck's law gives the spectral radiance of a blackbody — an idealized object that absorbs and re-emits all radiation perfectly — at some temperature T."
+    },
+    {
+      "t": 490.22,
+      "text": "The formula is:"
+    },
+    {
+      "t": 491.18,
+      "text": "B, with a subscript nu for frequency, as a function of T,"
+    },
+    {
+      "t": 495.01,
+      "text": "equals two h nu cubed over c squared,"
+    },
+    {
+      "t": 497.56,
+      "text": "multiplied by one over the quantity e to the power h nu over k T, minus one."
+    },
+    {
+      "t": 502.99,
+      "text": "Let's take that apart piece by piece."
+    },
+    {
+      "t": 505.23,
+      "text": "h is Planck's constant, nu is the frequency of the light you're looking at,"
+    },
+    {
+      "t": 509.7,
+      "text": "c is the speed of light, k is Boltzmann's constant,"
+    },
+    {
+      "t": 512.9,
+      "text": "and T is the absolute temperature of the object."
+    },
+    {
+      "t": 515.77,
+      "text": "It's worth remembering, briefly,"
+    },
+    {
+      "t": 517.19,
+      "text": "why this formula has that particular lumpy shape with an exponential minus one in the denominator,"
+    },
+    {
+      "t": 522.89,
+      "text": "rather than some smoother classical expression — it's because light itself comes in discrete packets, photons,"
+    },
+    {
+      "t": 528.58,
+      "text": "each carrying energy h nu, and Planck's whole historical insight, the one that effectively started quantum mechanics,"
+    },
+    {
+      "t": 534.63,
+      "text": "was that you have to treat the energy in each frequency of light as coming in those discrete chunks rather than as a smooth continuum,"
+    },
+    {
+      "t": 543.52,
+      "text": "or you get nonsensical, infinite answers for how much energy a hot object should radiate at high frequencies."
+    },
+    {
+      "t": 549.93,
+      "text": "You don't need to re-derive any of that quantum statistics here — just know that the exponential term is doing real physical work,"
+    },
+    {
+      "t": 558.11,
+      "text": "not just decoration, and that it's precisely what makes Planck's law match reality where simpler, pre-quantum formulas failed."
+    },
+    {
+      "t": 564.52,
+      "text": "The combination two h nu cubed over c squared is just a scaling factor that depends only on frequency,"
+    },
+    {
+      "t": 571.28,
+      "text": "not on temperature."
+    },
+    {
+      "t": 572.34,
+      "text": "The interesting part is the second factor,"
+    },
+    {
+      "t": 574.6,
+      "text": "the one over e to the h nu over k T minus one — and this is what encodes the physics:"
+    },
+    {
+      "t": 581.35,
+      "text": "it says that as temperature T goes up, for a fixed frequency nu,"
+    },
+    {
+      "t": 585.54,
+      "text": "the exponent h nu over k T gets smaller, which makes the denominator smaller,"
+    },
+    {
+      "t": 590.04,
+      "text": "which makes the whole fraction bigger."
+    },
+    {
+      "t": 591.97,
+      "text": "In plain words:"
+    },
+    {
+      "t": 592.94,
+      "text": "hotter objects at the same frequency radiate more brightly."
+    },
+    {
+      "t": 595.83,
+      "text": "That's the whole content of Planck's law, and it's a completely general,"
+    },
+    {
+      "t": 599.7,
+      "text": "completely reliable physical law — if you know an object's physical temperature and you know it behaves like a blackbody,"
+    },
+    {
+      "t": 606.13,
+      "text": "Planck's law tells you exactly how much radiance it emits at any given frequency."
+    },
+    {
+      "t": 610.64,
+      "text": "But here's the trick the slide wants you to notice:"
+    },
+    {
+      "t": 613.86,
+      "text": "in remote sensing, we almost always have the problem backwards."
+    },
+    {
+      "t": 617.07,
+      "text": "We don't start by knowing the temperature and want to predict the radiance — we start by measuring the radiance,"
+    },
+    {
+      "t": 623.51,
+      "text": "with the satellite's instrument, and we want to infer a temperature."
+    },
+    {
+      "t": 627.05,
+      "text": "So the slide defines a second quantity, called brightness temperature, written T with a subscript B,"
+    },
+    {
+      "t": 632.54,
+      "text": "and it's defined through this equation:"
+    },
+    {
+      "t": 634.6,
+      "text": "B nu of T sub B equals I nu."
+    },
+    {
+      "t": 637.69,
+      "text": "In words:"
+    },
+    {
+      "t": 638.38,
+      "text": "the brightness temperature is whatever temperature you'd have to plug into Planck's law to reproduce the radiance I nu that you actually measured."
+    },
+    {
+      "t": 646.28,
+      "text": "It's the inverse mapping — radiance in,"
+    },
+    {
+      "t": 648.68,
+      "text": "temperature out — and it's the single most important conceptual tool in this entire lecture,"
+    },
+    {
+      "t": 653.83,
+      "text": "because literally everything downstream, including the microwave exercise we'll do on slide twelve,"
+    },
+    {
+      "t": 658.29,
+      "text": "works in terms of brightness temperature rather than raw radiance."
+    },
+    {
+      "t": 661.73,
+      "text": "Now, right here on slide five,"
+    },
+    {
+      "t": 663.79,
+      "text": "the lecturer asks an open question that's worth sitting with before we move on,"
+    },
+    {
+      "t": 668.59,
+      "text": "because it previews the whole problem this lecture exists to solve."
+    },
+    {
+      "t": 672.37,
+      "text": "The question is:"
+    },
+    {
+      "t": 673.4,
+      "text": "several layers of the atmosphere can all contribute to the same measured radiance — so which layer's temperature should you actually assign to that brightness temperature?"
+    },
+    {
+      "t": 682.33,
+      "text": "Think about that for a second."
+    },
+    {
+      "t": 684.27,
+      "text": "The satellite measures one number, I nu, at one frequency."
+    },
+    {
+      "t": 687.52,
+      "text": "But the atmosphere between the satellite and the ground is not one uniform slab — it's a whole column of air at many different altitudes,"
+    },
+    {
+      "t": 695.64,
+      "text": "and in principle,"
+    },
+    {
+      "t": 696.61,
+      "text": "warm air near the ground and cooler air higher up could both be contributing some of that radiance."
+    },
+    {
+      "t": 702.46,
+      "text": "So which one gets to claim the brightness temperature you computed?"
+    },
+    {
+      "t": 706.03,
+      "text": "The honest answer — and this is an answer we won't be able to state precisely until slide fourteen — is that strictly speaking,"
+    },
+    {
+      "t": 713.83,
+      "text": "none of the individual layers' true temperatures is \"the\" answer on its own."
+    },
+    {
+      "t": 718.05,
+      "text": "The measured radiance is a weighted combination of emission coming from many different altitudes at once."
+    },
+    {
+      "t": 723.24,
+      "text": "We'll formalize that weighting later with something called the weighting function, written W nu of z,"
+    },
+    {
+      "t": 728.44,
+      "text": "and a related quantity called the contribution-to-radiance curve,"
+    },
+    {
+      "t": 731.04,
+      "text": "which multiplies the Planck radiance at each altitude by that weighting function."
+    },
+    {
+      "t": 734.93,
+      "text": "For now, just hold onto this idea:"
+    },
+    {
+      "t": 737.45,
+      "text": "assigning a single brightness temperature to \"a layer\" is only a useful approximation in the special case where one particular layer's weighting function completely dominates the integral — and designing instrument channels so that happens on purpose,"
+    },
+    {
+      "t": 750.76,
+      "text": "for different altitudes, is exactly the engineering problem we'll see on slides thirteen through fifteen,"
+    },
+    {
+      "t": 756.16,
+      "text": "when we pick channels whose sensitivity peaks are spread out and well separated in altitude."
+    },
+    {
+      "t": 761.56,
+      "text": "Alright."
+    },
+    {
+      "t": 761.92,
+      "text": "Let's move from radiance in general to the specific physical process that changes radiance as it travels through the atmosphere:"
+    },
+    {
+      "t": 769.12,
+      "text": "extinction."
+    },
+    {
+      "t": 769.48,
+      "text": "This is slide six, the Beer-Bouguer-Lambert law,"
+    },
+    {
+      "t": 771.99,
+      "text": "and I want to flag something about this slide before we even get to the physics."
+    },
+    {
+      "t": 777.75,
+      "text": "If you open the actual lecture file and look at the text layer underneath the slide — the hidden,"
+    },
+    {
+      "t": 783.66,
+      "text": "selectable text that a PDF carries along with its picture — you'll find that it contains only the two section headings,"
+    },
+    {
+      "t": 790.2,
+      "text": "and no formulas at all."
+    },
+    {
+      "t": 791.76,
+      "text": "That's not a mistake in this lecture specifically; it's the exact same thing that's happened repeatedly across this whole course,"
+    },
+    {
+      "t": 797.98,
+      "text": "on slides in Lecture three, Lecture four, Lecture five,"
+    },
+    {
+      "t": 800.78,
+      "text": "and even slides seven and nine of this very deck."
+    },
+    {
+      "t": 803.89,
+      "text": "The formulas are all there, visibly,"
+    },
+    {
+      "t": 805.76,
+      "text": "on the slide image itself — they're just not in the extractable text,"
+    },
+    {
+      "t": 809.8,
+      "text": "so if you were trying to search the PDF for \"Beer-Lambert\" by text,"
+    },
+    {
+      "t": 813.85,
+      "text": "you'd come up empty even though the law is drawn right there in front of you."
+    },
+    {
+      "t": 818.83,
+      "text": "Good thing we're looking at the actual image and not just the raw text."
+    },
+    {
+      "t": 823.19,
+      "text": "So, the physics."
+    },
+    {
+      "t": 824.12,
+      "text": "Imagine a parallel beam of light — specifically, monochromatic radiance, meaning light of one single wavelength,"
+    },
+    {
+      "t": 829.57,
+      "text": "written I with a subscript lambda for wavelength — traveling through the atmosphere."
+    },
+    {
+      "t": 834.0,
+      "text": "It passes through a thin layer of the atmosphere, with thickness d s,"
+    },
+    {
+      "t": 838.43,
+      "text": "a very small slice along the beam's path."
+    },
+    {
+      "t": 841.15,
+      "text": "That thin layer contains some density of absorbing or scattering material, call it rho, the mass density."
+    },
+    {
+      "t": 846.94,
+      "text": "The physical claim the Beer-Bouguer-Lambert law makes is this:"
+    },
+    {
+      "t": 850.01,
+      "text": "the amount by which the intensity gets reduced as it crosses that thin slice is proportional to three things at once — proportional to the intensity itself,"
+    },
+    {
+      "t": 859.21,
+      "text": "which makes sense,"
+    },
+    {
+      "t": 860.23,
+      "text": "because you can't lose more light than you have; proportional to the mass density of the absorbing material,"
+    },
+    {
+      "t": 866.36,
+      "text": "because more stuff in the way means more absorption; and proportional to the path length d s,"
+    },
+    {
+      "t": 872.16,
+      "text": "because a thicker slice absorbs more than a thinner one."
+    },
+    {
+      "t": 875.56,
+      "text": "Written as an equation, that's:"
+    },
+    {
+      "t": 877.27,
+      "text": "d I sub lambda equals negative kappa sub lambda, times rho, times I sub lambda, times d s."
+    },
+    {
+      "t": 883.43,
+      "text": "The minus sign is there because this is a loss — the intensity is decreasing as s increases."
+    },
+    {
+      "t": 889.6,
+      "text": "And kappa sub lambda is called the mass extinction coefficient,"
+    },
+    {
+      "t": 893.03,
+      "text": "measured in square meters per kilogram — think of it as \"how much cross-sectional area of absorption or scattering does one kilogram of this stuff present to the beam.\" That coefficient itself splits into two physically distinct pieces:"
+    },
+    {
+      "t": 906.05,
+      "text": "kappa sub lambda absorption, which is light actually being absorbed and converted to heat or re-emitted later,"
+    },
+    {
+      "t": 911.87,
+      "text": "plus kappa sub lambda scattering, which is light being deflected off in some other direction without being absorbed."
+    },
+    {
+      "t": 918.04,
+      "text": "Either way, from the beam's point of view, both processes remove light from the straight-through path,"
+    },
+    {
+      "t": 923.52,
+      "text": "so they just add together into one total extinction coefficient."
+    },
+    {
+      "t": 926.95,
+      "text": "Now we integrate this differential equation over the whole path length, from the start of the beam,"
+    },
+    {
+      "t": 932.04,
+      "text": "where the intensity is I sub lambda of zero,"
+    },
+    {
+      "t": 934.73,
+      "text": "to wherever it ends up after travelling a distance s,"
+    },
+    {
+      "t": 937.73,
+      "text": "where the intensity is I sub lambda of s."
+    },
+    {
+      "t": 940.42,
+      "text": "We separate variables — divide both sides by I sub lambda,"
+    },
+    {
+      "t": 943.72,
+      "text": "and you get d I sub lambda over I sub lambda on the left,"
+    },
+    {
+      "t": 947.91,
+      "text": "equals negative kappa sub lambda times rho, d s, on the right."
+    },
+    {
+      "t": 951.5,
+      "text": "Integrate the left side from I sub lambda of zero up to I sub lambda of s — that's a standard logarithmic integral — and integrate the right side along the path from zero to s."
+    },
+    {
+      "t": 962.29,
+      "text": "What you get, after undoing the logarithm by exponentiating both sides, is the closed-form solution:"
+    },
+    {
+      "t": 966.78,
+      "text": "I sub lambda of s equals I sub lambda of zero,"
+    },
+    {
+      "t": 970.07,
+      "text": "times e to the power of negative the integral from zero to s of kappa sub lambda times rho d s prime."
+    },
+    {
+      "t": 976.66,
+      "text": "In words:"
+    },
+    {
+      "t": 977.26,
+      "text": "the intensity decays exponentially as it travels through absorbing or scattering material,"
+    },
+    {
+      "t": 981.28,
+      "text": "and the thing sitting in that exponent — the integral of extinction coefficient times density along the path — is going to get its own name on the very next slide,"
+    },
+    {
+      "t": 991.66,
+      "text": "because it's important enough to deserve one."
+    },
+    {
+      "t": 994.0,
+      "text": "That exponent is the direct foundation for optical depth, which we're about to define,"
+    },
+    {
+      "t": 998.69,
+      "text": "and it's also exactly what we'll need to solve Exercise one, two slides from now."
+    },
+    {
+      "t": 1003.71,
+      "text": "So, slide seven:"
+    },
+    {
+      "t": 1004.72,
+      "text": "optical depth and transmittance."
+    },
+    {
+      "t": 1006.06,
+      "text": "Same text-layer situation as before — the slide's hidden text only has the title,"
+    },
+    {
+      "t": 1010.74,
+      "text": "but the formulas are right there on the image."
+    },
+    {
+      "t": 1013.76,
+      "text": "We give that integral from the end of the Beer-Lambert derivation its own symbol:"
+    },
+    {
+      "t": 1018.45,
+      "text": "tau, with subscript lambda, as a function of the two altitude limits z one and z two."
+    },
+    {
+      "t": 1024.14,
+      "text": "Monochromatic optical depth is defined as tau sub lambda of z one, z two,"
+    },
+    {
+      "t": 1028.56,
+      "text": "equals the integral from z one to z two of kappa sub lambda times rho,"
+    },
+    {
+      "t": 1033.3,
+      "text": "d z prime — essentially the same integral as before,"
+    },
+    {
+      "t": 1036.45,
+      "text": "but now estimated specifically along the vertical coordinate z, straight up and down through the atmosphere,"
+    },
+    {
+      "t": 1041.51,
+      "text": "rather than along some arbitrary path."
+    },
+    {
+      "t": 1043.4,
+      "text": "But satellites don't always look straight down,"
+    },
+    {
+      "t": 1045.61,
+      "text": "and the sun doesn't always sit directly overhead — so we need to handle oblique paths too,"
+    },
+    {
+      "t": 1050.98,
+      "text": "paths that cut through the atmosphere at an angle."
+    },
+    {
+      "t": 1053.82,
+      "text": "If the beam is traveling at a zenith angle theta-zero — meaning the angle measured from straight up — then a little bit of geometry tells you that the actual path length d s relates to the vertical thickness d z by:"
+    },
+    {
+      "t": 1067.08,
+      "text": "d s equals d z over cosine of theta-zero,"
+    },
+    {
+      "t": 1069.92,
+      "text": "which is the same as d z times the secant of theta-zero."
+    },
+    {
+      "t": 1073.71,
+      "text": "Secant is just one over cosine, and it's bigger than one for any angle away from straight up,"
+    },
+    {
+      "t": 1079.4,
+      "text": "which makes intuitive sense:"
+    },
+    {
+      "t": 1080.66,
+      "text": "if you tilt your path away from vertical,"
+    },
+    {
+      "t": 1083.16,
+      "text": "you have to travel farther to cross the same vertical slice of atmosphere,"
+    },
+    {
+      "t": 1087.23,
+      "text": "so the path length — and therefore the optical depth along that path — gets stretched by that secant factor."
+    },
+    {
+      "t": 1093.49,
+      "text": "With that geometry in hand, we can define monochromatic transmittance:"
+    },
+    {
+      "t": 1096.62,
+      "text": "capital T sub lambda,"
+    },
+    {
+      "t": 1097.87,
+      "text": "equal to I sub lambda of s over I sub lambda of zero — that is,"
+    },
+    {
+      "t": 1102.88,
+      "text": "what fraction of the original intensity survives the trip — and from the Beer-Lambert solution,"
+    },
+    {
+      "t": 1107.57,
+      "text": "that fraction works out to e to the power of negative tau sub lambda times secant of theta-zero."
+    },
+    {
+      "t": 1113.2,
+      "text": "This single formula — transmittance equals e to the minus tau times secant theta — is going to come up again and again for the rest of this lecture,"
+    },
+    {
+      "t": 1122.28,
+      "text": "in several different disguises, so make sure you're comfortable with it before we move on."
+    },
+    {
+      "t": 1126.97,
+      "text": "The slide also gives us a useful way to classify how \"thick\" a layer is, optically speaking."
+    },
+    {
+      "t": 1132.29,
+      "text": "If tau sub lambda is less than one, we call the layer optically thin:"
+    },
+    {
+      "t": 1136.67,
+      "text": "most of the radiation gets through, and in that regime,"
+    },
+    {
+      "t": 1139.86,
+      "text": "the exponential e to the minus tau is well approximated by one minus tau — a linear approximation,"
+    },
+    {
+      "t": 1145.59,
+      "text": "useful for quick estimates."
+    },
+    {
+      "t": 1146.86,
+      "text": "If tau sub lambda is greater than one, we call the layer optically thick:"
+    },
+    {
+      "t": 1151.31,
+      "text": "virtually all of the radiation gets absorbed or scattered away,"
+    },
+    {
+      "t": 1154.5,
+      "text": "and e to the minus tau heads toward zero."
+    },
+    {
+      "t": 1157.36,
+      "text": "This thin-versus-thick distinction isn't just vocabulary — it's going to directly answer part of the exercise we're about to do,"
+    },
+    {
+      "t": 1163.73,
+      "text": "and it's also going to come back in a much bigger way in Exercise two,"
+    },
+    {
+      "t": 1168.5,
+      "text": "when we ask what happens in the extreme limits of very thin and very thick layers."
+    },
+    {
+      "t": 1173.59,
+      "text": "Okay — time to actually use all of this."
+    },
+    {
+      "t": 1176.46,
+      "text": "Slide eight is Exercise number one, and it's a full numerical problem with five parts,"
+    },
+    {
+      "t": 1181.23,
+      "text": "so let's work through it exactly as a student would, one part at a time,"
+    },
+    {
+      "t": 1186.0,
+      "text": "because every single one of these numbers has been independently verified two different ways,"
+    },
+    {
+      "t": 1190.46,
+      "text": "and I'm going to restate them to you exactly."
+    },
+    {
+      "t": 1193.32,
+      "text": "Here's the setup."
+    },
+    {
+      "t": 1194.47,
+      "text": "A vertical beam of monochromatic solar radiation travels straight upward through a uniform layer of atmospheric aerosol."
+    },
+    {
+      "t": 1200.98,
+      "text": "The beam's initial radiance is I sub lambda of zero equals one hundred watts per square meter per steradian per micrometer — don't worry too much about memorizing those units,"
+    },
+    {
+      "t": 1212.47,
+      "text": "just know it's a radiance value, a brightness."
+    },
+    {
+      "t": 1215.54,
+      "text": "The aerosol layer has a thickness, delta s, of two kilometers."
+    },
+    {
+      "t": 1219.75,
+      "text": "Inside that layer, we're given three numbers:"
+    },
+    {
+      "t": 1222.43,
+      "text": "the mass density of the aerosol particles, rho,"
+    },
+    {
+      "t": 1225.49,
+      "text": "equals five times ten to the negative fifth kilograms per cubic meter; the mass absorption coefficient,"
+    },
+    {
+      "t": 1231.62,
+      "text": "kappa sub lambda absorption, equals one point five square meters per kilogram; and the mass scattering coefficient,"
+    },
+    {
+      "t": 1238.13,
+      "text": "kappa sub lambda scattering, equals three point five square meters per kilogram."
+    },
+    {
+      "t": 1242.72,
+      "text": "Question one:"
+    },
+    {
+      "t": 1243.49,
+      "text": "what's the total mass extinction coefficient?"
+    },
+    {
+      "t": 1245.79,
+      "text": "We established earlier that total extinction is just absorption plus scattering added together."
+    },
+    {
+      "t": 1250.77,
+      "text": "So kappa extinction equals one point five plus three point five,"
+    },
+    {
+      "t": 1254.6,
+      "text": "which equals five point zero square meters per kilogram."
+    },
+    {
+      "t": 1257.73,
+      "text": "Simple addition, but it's the number everything else depends on."
+    },
+    {
+      "t": 1261.22,
+      "text": "Question two:"
+    },
+    {
+      "t": 1261.91,
+      "text": "what's the optical depth of this two-kilometer layer?"
+    },
+    {
+      "t": 1264.7,
+      "text": "We use the optical depth formula from slide seven:"
+    },
+    {
+      "t": 1267.84,
+      "text": "tau equals kappa extinction, times rho, times delta s."
+    },
+    {
+      "t": 1270.97,
+      "text": "Let's plug in the numbers,"
+    },
+    {
+      "t": 1272.72,
+      "text": "being careful with units — and this unit check is exactly the kind of step that's easy to skip past and then get a wrong answer anyway."
+    },
+    {
+      "t": 1282.12,
+      "text": "Our mass extinction coefficient was given in square meters per kilogram,"
+    },
+    {
+      "t": 1285.95,
+      "text": "and our density was given in kilograms per cubic meter,"
+    },
+    {
+      "t": 1289.44,
+      "text": "so for those units to cancel down to something sensible,"
+    },
+    {
+      "t": 1292.92,
+      "text": "the path length delta s needs to be in meters, not kilometers."
+    },
+    {
+      "t": 1297.1,
+      "text": "So before doing anything else, convert two kilometers into two thousand meters."
+    },
+    {
+      "t": 1301.28,
+      "text": "Skipping that conversion,"
+    },
+    {
+      "t": 1302.3,
+      "text": "and plugging in \"two\" instead of \"two thousand,\" is a classic way to get an answer that's off by a factor of a thousand without any obvious arithmetic mistake — so always pause on unit conversions like this one before you multiply."
+    },
+    {
+      "t": 1316.49,
+      "text": "With everything in consistent units, that gives us:"
+    },
+    {
+      "t": 1319.19,
+      "text": "five point zero, times five times ten to the negative fifth, times two thousand."
+    },
+    {
+      "t": 1323.92,
+      "text": "Multiply that through and you get tau equals zero point five."
+    },
+    {
+      "t": 1327.63,
+      "text": "That's a clean, round number, and notice — zero point five is less than one,"
+    },
+    {
+      "t": 1332.7,
+      "text": "so by the thin-versus-thick rule from slide seven, this is an optically thin layer."
+    },
+    {
+      "t": 1337.43,
+      "text": "Question three:"
+    },
+    {
+      "t": 1338.11,
+      "text": "what fraction, and what percentage, of the radiation passes straight through?"
+    },
+    {
+      "t": 1341.82,
+      "text": "That's the transmittance formula, fraction equals e to the minus tau,"
+    },
+    {
+      "t": 1345.54,
+      "text": "equals e to the minus zero point five."
+    },
+    {
+      "t": 1348.24,
+      "text": "If you work that out,"
+    },
+    {
+      "t": 1349.93,
+      "text": "e to the minus zero point five comes to zero point six zero six five,"
+    },
+    {
+      "t": 1355.0,
+      "text": "or sixty point six five percent."
+    },
+    {
+      "t": 1357.03,
+      "text": "So about sixty percent of the light makes it through this layer un-attenuated — which, again,"
+    },
+    {
+      "t": 1362.54,
+      "text": "is consistent with calling this an optically thin layer; most of the light gets through,"
+    },
+    {
+      "t": 1367.7,
+      "text": "but not quite all of it."
+    },
+    {
+      "t": 1369.77,
+      "text": "Question four:"
+    },
+    {
+      "t": 1370.46,
+      "text": "what's the actual radiance leaving the top of the layer?"
+    },
+    {
+      "t": 1373.9,
+      "text": "We just multiply the incoming radiance by that transmitted fraction:"
+    },
+    {
+      "t": 1377.35,
+      "text": "I out equals I sub lambda of zero, times e to the minus tau, equals one hundred,"
+    },
+    {
+      "t": 1383.2,
+      "text": "times zero point six zero six five,"
+    },
+    {
+      "t": 1385.61,
+      "text": "which gives sixty point six five watts per square meter per steradian per micrometer."
+    },
+    {
+      "t": 1390.43,
+      "text": "So out of our original one hundred units of radiance, sixty-point-six-five units survive the trip through the aerosol."
+    },
+    {
+      "t": 1396.63,
+      "text": "And now question five, which is the interesting conceptual one,"
+    },
+    {
+      "t": 1400.08,
+      "text": "because the lecturer specifically tells you not to use a calculator for this part — it's meant to be reasoned through,"
+    },
+    {
+      "t": 1407.31,
+      "text": "not computed."
+    },
+    {
+      "t": 1408.0,
+      "text": "The question is:"
+    },
+    {
+      "t": 1409.03,
+      "text": "if the beam instead travelled through the same layer at a zenith angle of sixty degrees,"
+    },
+    {
+      "t": 1414.52,
+      "text": "instead of straight up at zero degrees, would the new transmittance be larger, smaller, or exactly the same?"
+    },
+    {
+      "t": 1420.7,
+      "text": "Think about the geometry we just covered on slide seven:"
+    },
+    {
+      "t": 1424.13,
+      "text": "tilting the path away from vertical stretches the path length by a factor of secant theta-zero."
+    },
+    {
+      "t": 1429.62,
+      "text": "At sixty degrees, cosine of sixty degrees is exactly one half,"
+    },
+    {
+      "t": 1433.4,
+      "text": "so secant of sixty degrees is exactly two."
+    },
+    {
+      "t": 1436.15,
+      "text": "That means the slant optical depth doubles:"
+    },
+    {
+      "t": 1438.55,
+      "text": "tau slant equals tau vertical times two, equals zero point five times two, equals one point zero."
+    },
+    {
+      "t": 1444.38,
+      "text": "And a bigger optical depth always means less light gets through — remember,"
+    },
+    {
+      "t": 1448.85,
+      "text": "transmittance is e to the minus tau,"
+    },
+    {
+      "t": 1451.25,
+      "text": "and e to the minus-something gets smaller as that something gets bigger."
+    },
+    {
+      "t": 1455.37,
+      "text": "So without even calculating the exact new transmittance, you already know the answer to question five:"
+    },
+    {
+      "t": 1460.86,
+      "text": "it has to be smaller."
+    },
+    {
+      "t": 1462.58,
+      "text": "And if you do want the exact number:"
+    },
+    {
+      "t": 1465.32,
+      "text": "e to the minus one point zero comes out to zero point three six seven nine,"
+    },
+    {
+      "t": 1470.45,
+      "text": "or thirty-six point seven nine percent — smaller than the vertical case's sixty point six five percent,"
+    },
+    {
+      "t": 1475.89,
+      "text": "exactly as the reasoning predicted."
+    },
+    {
+      "t": 1477.5,
+      "text": "The physical lesson here,"
+    },
+    {
+      "t": 1478.78,
+      "text": "and it's a lesson that's going to apply throughout the rest of satellite remote sensing:"
+    },
+    {
+      "t": 1483.58,
+      "text": "a longer,"
+    },
+    {
+      "t": 1484.22,
+      "text": "more oblique path through the same layer of atmosphere always attenuates the signal more than a shorter,"
+    },
+    {
+      "t": 1489.67,
+      "text": "more direct path through that same layer."
+    },
+    {
+      "t": 1491.91,
+      "text": "Before we move on, let's do one quick sanity check on question three,"
+    },
+    {
+      "t": 1496.08,
+      "text": "because it's a good habit to build when you're working with exponentials under exam pressure and you don't fully trust your calculator."
+    },
+    {
+      "t": 1503.12,
+      "text": "Back on slide seven, we said that for an optically thin layer, where tau is less than one,"
+    },
+    {
+      "t": 1508.89,
+      "text": "the exponential e to the minus tau is well approximated by the simpler expression, one minus tau."
+    },
+    {
+      "t": 1514.34,
+      "text": "Our tau here was zero point five,"
+    },
+    {
+      "t": 1516.85,
+      "text": "so that approximation predicts a transmitted fraction of roughly one minus zero point five,"
+    },
+    {
+      "t": 1521.87,
+      "text": "which is zero point five, or fifty percent."
+    },
+    {
+      "t": 1524.75,
+      "text": "Our exact answer, using the real exponential, was sixty point six five percent."
+    },
+    {
+      "t": 1529.41,
+      "text": "Those two numbers are in the same ballpark, which is reassuring,"
+    },
+    {
+      "t": 1533.36,
+      "text": "but they're not identical — and that's exactly what you'd expect,"
+    },
+    {
+      "t": 1537.31,
+      "text": "because the linear approximation e to the minus tau is approximately one minus tau is really only accurate for very small tau,"
+    },
+    {
+      "t": 1545.21,
+      "text": "say tau much less than zero point one; at tau equals zero point five,"
+    },
+    {
+      "t": 1550.23,
+      "text": "the approximation is already noticeably off, because the exponential curve is bending away from its straight-line tangent."
+    },
+    {
+      "t": 1556.33,
+      "text": "This is a useful two-sided lesson:"
+    },
+    {
+      "t": 1558.49,
+      "text": "the linear approximation is a fine way to sanity-check that you're in the right ballpark and haven't made some gross arithmetic error,"
+    },
+    {
+      "t": 1565.91,
+      "text": "but for tau anywhere close to one,"
+    },
+    {
+      "t": 1568.27,
+      "text": "you do need the actual exponential to get the precise number — which is exactly why the formal thin-versus-thick classification on slide seven uses tau equals one as its dividing line,"
+    },
+    {
+      "t": 1578.73,
+      "text": "rather than some smaller number."
+    },
+    {
+      "t": 1580.42,
+      "text": "That wraps up Exercise one and the first session of this lecture."
+    },
+    {
+      "t": 1584.46,
+      "text": "We've now got three tools in our kit:"
+    },
+    {
+      "t": 1587.16,
+      "text": "Planck's law and brightness temperature, which connect radiance to an equivalent blackbody temperature; the Beer-Bouguer-Lambert law,"
+    },
+    {
+      "t": 1592.56,
+      "text": "which tells you how a beam of light gets weaker as it passes through absorbing or scattering material; and optical depth and transmittance,"
+    },
+    {
+      "t": 1600.32,
+      "text": "the specific bookkeeping for how much weaker, expressed as a clean exponential formula."
+    },
+    {
+      "t": 1604.71,
+      "text": "In the next session, we're going to add the piece that's been conspicuously missing so far:"
+    },
+    {
+      "t": 1610.1,
+      "text": "emission."
+    },
+    {
+      "t": 1610.44,
+      "text": "Up to now we've only talked about radiation getting absorbed or scattered away as it travels — but the atmosphere itself is warm,"
+    },
+    {
+      "t": 1618.75,
+      "text": "and warm things emit their own radiation too."
+    },
+    {
+      "t": 1621.64,
+      "text": "Combining extinction with emission is going to give us Schwarzschild's equation,"
+    },
+    {
+      "t": 1625.61,
+      "text": "which is really the single most important equation in this entire lecture."
+    },
+    {
+      "t": 1629.94,
+      "text": "SESSION 2 — Schwarzschild's equation, Exercise 2, satellite sounding channels, emission in a layer,"
+    },
+    {
+      "t": 1635.0,
+      "text": "and Exercise 3 (slides 9 through 12) Let's pick up exactly where we left off."
+    },
+    {
+      "t": 1640.42,
+      "text": "The Beer-Bouguer-Lambert law told us how radiation gets weaker — attenuated — as it crosses a layer of atmosphere that absorbs or scatters it."
+    },
+    {
+      "t": 1649.08,
+      "text": "But here's the thing:"
+    },
+    {
+      "t": 1650.53,
+      "text": "any layer of atmosphere that's capable of absorbing thermal radiation is, by the same physical token,"
+    },
+    {
+      "t": 1656.31,
+      "text": "also capable of emitting thermal radiation, because it has some physical temperature above absolute zero,"
+    },
+    {
+      "t": 1661.72,
+      "text": "and anything with a temperature radiates."
+    },
+    {
+      "t": 1663.89,
+      "text": "So the full picture of what happens to a beam of light crossing a layer of atmosphere has two competing effects:"
+    },
+    {
+      "t": 1670.93,
+      "text": "the beam loses some of its original intensity to extinction, exactly as before,"
+    },
+    {
+      "t": 1675.29,
+      "text": "but the layer also adds its own freshly emitted radiation into the beam along the way."
+    },
+    {
+      "t": 1680.65,
+      "text": "Slide nine, Schwarzschild's equation,"
+    },
+    {
+      "t": 1681.99,
+      "text": "is about combining both of those effects into one equation — and just like slides six and seven,"
+    },
+    {
+      "t": 1688.02,
+      "text": "the hidden text layer on this slide only has the explanatory captions, not the two boxed equations,"
+    },
+    {
+      "t": 1693.72,
+      "text": "so again, look at the image, not the extracted text."
+    },
+    {
+      "t": 1697.07,
+      "text": "Let's build it up piece by piece."
+    },
+    {
+      "t": 1699.42,
+      "text": "We already have the loss term from Beer-Lambert:"
+    },
+    {
+      "t": 1702.1,
+      "text": "minus kappa sub lambda, times rho, times I sub lambda,"
+    },
+    {
+      "t": 1705.45,
+      "text": "times d s — radiation disappearing proportional to how much is there, how much absorbing material there is,"
+    },
+    {
+      "t": 1711.48,
+      "text": "and how far it travels."
+    },
+    {
+      "t": 1713.16,
+      "text": "Now we add a gain term, for the layer's own thermal emission."
+    },
+    {
+      "t": 1717.18,
+      "text": "By the same physical reasoning — the amount of new radiation a thin slice of atmosphere emits is proportional to how much absorbing material is in that slice,"
+    },
+    {
+      "t": 1725.67,
+      "text": "how far the beam travels through it,"
+    },
+    {
+      "t": 1727.79,
+      "text": "and how bright that material would glow as a blackbody at its own temperature T,"
+    },
+    {
+      "t": 1732.34,
+      "text": "which is exactly B sub lambda of T from Planck's law."
+    },
+    {
+      "t": 1735.67,
+      "text": "So the gain term is:"
+    },
+    {
+      "t": 1737.19,
+      "text": "plus kappa sub lambda, times rho, times B sub lambda of T, times d s."
+    },
+    {
+      "t": 1741.74,
+      "text": "Put the loss and the gain together, and you get the full differential equation:"
+    },
+    {
+      "t": 1745.98,
+      "text": "d I sub lambda equals minus kappa sub lambda times rho times I sub lambda times d s,"
+    },
+    {
+      "t": 1751.43,
+      "text": "plus kappa sub lambda times rho times B sub lambda of T times d s."
+    },
+    {
+      "t": 1755.98,
+      "text": "Now here's a nice simplification."
+    },
+    {
+      "t": 1757.5,
+      "text": "Notice that kappa sub lambda times rho times d s is exactly the little increment of optical depth we defined back on slide seven — let's call that d tau prime sub lambda,"
+    },
+    {
+      "t": 1768.33,
+      "text": "using a prime just to mark that this is the increment measured along the beam's actual path,"
+    },
+    {
+      "t": 1773.91,
+      "text": "which could be a slant path, not necessarily straight up and down."
+    },
+    {
+      "t": 1777.85,
+      "text": "If we divide the whole equation through by that increment d tau prime,"
+    },
+    {
+      "t": 1782.12,
+      "text": "we get a beautifully compact result, and this is Schwarzschild's equation:"
+    },
+    {
+      "t": 1785.73,
+      "text": "d I sub lambda, over d tau prime sub lambda, equals minus I sub lambda,"
+    },
+    {
+      "t": 1790.66,
+      "text": "plus B sub lambda of T."
+    },
+    {
+      "t": 1792.63,
+      "text": "It's worth pointing out, before we interpret it,"
+    },
+    {
+      "t": 1795.25,
+      "text": "that this equation is not some specialized trick just for satellite meteorology — it's the general radiative transfer equation that shows up,"
+    },
+    {
+      "t": 1802.47,
+      "text": "in essentially this exact same form, in stellar atmosphere physics, in combustion and furnace engineering,"
+    },
+    {
+      "t": 1807.4,
+      "text": "in medical imaging through tissue,"
+    },
+    {
+      "t": 1809.04,
+      "text": "anywhere a beam of light travels through a medium that both absorbs and emits."
+    },
+    {
+      "t": 1813.64,
+      "text": "We happen to be applying it to Earth's atmosphere, with kappa and rho describing atmospheric gases,"
+    },
+    {
+      "t": 1818.77,
+      "text": "but the mathematical object itself is universal."
+    },
+    {
+      "t": 1821.02,
+      "text": "That's part of why this is the single equation worth memorizing out of this entire lecture,"
+    },
+    {
+      "t": 1826.15,
+      "text": "if you only memorize one."
+    },
+    {
+      "t": 1827.76,
+      "text": "Let's sit with that for a moment, because it's genuinely the heart of this entire lecture."
+    },
+    {
+      "t": 1832.89,
+      "text": "Read it in words:"
+    },
+    {
+      "t": 1834.18,
+      "text": "the rate of change of the radiance, per unit of optical depth travelled along the beam's path,"
+    },
+    {
+      "t": 1839.63,
+      "text": "equals negative the current radiance, plus the Planck blackbody radiance of the local atmospheric gas."
+    },
+    {
+      "t": 1844.45,
+      "text": "What this equation is really telling you is a kind of tug-of-war."
+    },
+    {
+      "t": 1848.3,
+      "text": "As the beam travels further into the layer — as tau prime increases — the radiance I sub lambda gets pulled away from whatever it currently is,"
+    },
+    {
+      "t": 1856.97,
+      "text": "and pulled toward B sub lambda of T, the layer's own blackbody emission value."
+    },
+    {
+      "t": 1861.46,
+      "text": "If I sub lambda starts out bigger than B sub lambda of T, the derivative is negative,"
+    },
+    {
+      "t": 1866.91,
+      "text": "so I sub lambda decreases, heading down toward B sub lambda of T."
+    },
+    {
+      "t": 1871.09,
+      "text": "If I sub lambda starts out smaller than B sub lambda of T, the derivative is positive,"
+    },
+    {
+      "t": 1876.54,
+      "text": "so I sub lambda increases, heading up toward B sub lambda of T."
+    },
+    {
+      "t": 1880.71,
+      "text": "Either way,"
+    },
+    {
+      "t": 1881.35,
+      "text": "radiance always moves toward the layer's own emission value as it crosses the layer — it never overshoots past it."
+    },
+    {
+      "t": 1887.77,
+      "text": "We'll solve this equation explicitly for a single, isothermal — meaning constant-temperature — layer in just a moment,"
+    },
+    {
+      "t": 1893.55,
+      "text": "in Exercise two."
+    },
+    {
+      "t": 1894.51,
+      "text": "But first,"
+    },
+    {
+      "t": 1895.15,
+      "text": "there's an open question sitting right here on slide nine that's worth answering with the physical picture we just built,"
+    },
+    {
+      "t": 1901.57,
+      "text": "before we even do the math:"
+    },
+    {
+      "t": 1903.49,
+      "text": "when does adding an absorbing layer actually increase the outgoing radiance?"
+    },
+    {
+      "t": 1907.02,
+      "text": "Think back to the tug-of-war."
+    },
+    {
+      "t": 1908.63,
+      "text": "The layer pulls the radiance toward its own blackbody value, B sub lambda of T,"
+    },
+    {
+      "t": 1913.55,
+      "text": "and away from whatever radiance was coming in before the layer was added, call that I-in."
+    },
+    {
+      "t": 1918.8,
+      "text": "So adding the layer increases the outgoing radiance exactly when the layer's own emission is bigger than what was there before — in other words,"
+    },
+    {
+      "t": 1927.0,
+      "text": "when B sub lambda of T is greater than I-in."
+    },
+    {
+      "t": 1930.29,
+      "text": "Physically:"
+    },
+    {
+      "t": 1930.61,
+      "text": "the layer has to be warmer than whatever source it's replacing."
+    },
+    {
+      "t": 1934.22,
+      "text": "We're going to check this prediction numerically in just a minute, with a specific worked example,"
+    },
+    {
+      "t": 1939.47,
+      "text": "and you'll see it confirmed exactly."
+    },
+    {
+      "t": 1941.44,
+      "text": "So let's do that worked example — slide ten, Exercise two, upwelling infrared through one layer,"
+    },
+    {
+      "t": 1946.69,
+      "text": "and this one has seven parts, so take your time and follow along."
+    },
+    {
+      "t": 1950.96,
+      "text": "The setup:"
+    },
+    {
+      "t": 1951.62,
+      "text": "a thermal infrared satellite is looking straight down — nadir view,"
+    },
+    {
+      "t": 1955.23,
+      "text": "meaning zenith angle zero degrees — at a warm surface that radiates like a blackbody,"
+    },
+    {
+      "t": 1960.15,
+      "text": "at a wavelength of eleven micrometers."
+    },
+    {
+      "t": 1962.12,
+      "text": "Between that surface and the satellite sits a single layer of atmosphere:"
+    },
+    {
+      "t": 1966.32,
+      "text": "uniform, isothermal, made of water vapor."
+    },
+    {
+      "t": 1968.42,
+      "text": "Here are our given numbers, all at eleven micrometers:"
+    },
+    {
+      "t": 1971.57,
+      "text": "the surface radiance, I sub lambda of zero, which equals B sub lambda of the surface temperature,"
+    },
+    {
+      "t": 1977.53,
+      "text": "is ten point zero watts per square meter per steradian per micrometer — that corresponds to a surface temperature of roughly three hundred Kelvin."
+    },
+    {
+      "t": 1985.94,
+      "text": "The layer's own blackbody emission, B sub lambda of the layer's temperature,"
+    },
+    {
+      "t": 1990.14,
+      "text": "is six point zero watts per square meter per steradian per micrometer — corresponding to a layer temperature of roughly two hundred sixty-five Kelvin."
+    },
+    {
+      "t": 1998.55,
+      "text": "And the optical depth of that layer, tau sub lambda, is zero point seven."
+    },
+    {
+      "t": 2003.45,
+      "text": "Question one:"
+    },
+    {
+      "t": 2004.15,
+      "text": "find the transmittance and the emissivity of the layer."
+    },
+    {
+      "t": 2007.31,
+      "text": "Transmittance, from our earlier formula, is e to the minus tau,"
+    },
+    {
+      "t": 2011.16,
+      "text": "equals e to the minus zero point seven, which works out to zero point four nine six six."
+    },
+    {
+      "t": 2017.47,
+      "text": "And here's an important physical relationship called Kirchhoff's law:"
+    },
+    {
+      "t": 2020.72,
+      "text": "for a layer in local thermodynamic equilibrium, emissivity equals absorptivity, and for a layer that doesn't scatter,"
+    },
+    {
+      "t": 2026.87,
+      "text": "absorptivity is simply one minus transmittance."
+    },
+    {
+      "t": 2029.04,
+      "text": "So emissivity, epsilon sub lambda, equals one minus zero point four nine six six,"
+    },
+    {
+      "t": 2034.1,
+      "text": "equals zero point five zero three four."
+    },
+    {
+      "t": 2036.63,
+      "text": "Notice these two numbers add up to exactly one — every bit of radiation hitting the layer either gets transmitted through,"
+    },
+    {
+      "t": 2044.22,
+      "text": "or gets absorbed by it; there's no third option here since we're ignoring scattering."
+    },
+    {
+      "t": 2049.28,
+      "text": "As an independent check on that transmittance number,"
+    },
+    {
+      "t": 2052.18,
+      "text": "you can also compute e to the minus tau by expanding it as its infinite Taylor series — one,"
+    },
+    {
+      "t": 2059.05,
+      "text": "minus tau, plus tau squared over two, minus tau cubed over six, and so on,"
+    },
+    {
+      "t": 2064.47,
+      "text": "carried out to enough terms — and that series, summed numerically,"
+    },
+    {
+      "t": 2068.45,
+      "text": "lands on exactly the same zero point four nine six six."
+    },
+    {
+      "t": 2072.42,
+      "text": "It's a slower way to get the answer, but it's a genuinely independent arithmetic path,"
+    },
+    {
+      "t": 2077.73,
+      "text": "which is exactly the kind of cross-check this lecture's own verification script insists on for every single number we're quoting you."
+    },
+    {
+      "t": 2085.16,
+      "text": "Question two:"
+    },
+    {
+      "t": 2085.86,
+      "text": "how much of the surface's ten point zero actually makes it out the top of the layer?"
+    },
+    {
+      "t": 2091.88,
+      "text": "That's just the incoming radiance times the transmittance:"
+    },
+    {
+      "t": 2094.71,
+      "text": "ten point zero, times zero point four nine six six,"
+    },
+    {
+      "t": 2098.24,
+      "text": "equals four point nine six six watts per square meter per steradian per micrometer."
+    },
+    {
+      "t": 2103.2,
+      "text": "So less than half of the original surface signal survives the trip through this particular layer."
+    },
+    {
+      "t": 2108.85,
+      "text": "Question three:"
+    },
+    {
+      "t": 2109.56,
+      "text": "how much does the layer itself contribute, from its own emission, going upward?"
+    },
+    {
+      "t": 2114.16,
+      "text": "That's the emissivity times the layer's blackbody emission:"
+    },
+    {
+      "t": 2116.99,
+      "text": "zero point five zero three four, times six point zero,"
+    },
+    {
+      "t": 2120.53,
+      "text": "equals three point zero two zero watts per square meter per steradian per micrometer."
+    },
+    {
+      "t": 2125.48,
+      "text": "Question four:"
+    },
+    {
+      "t": 2126.19,
+      "text": "what's the total radiance the satellite actually measures, adding both contributions together?"
+    },
+    {
+      "t": 2130.63,
+      "text": "Four point nine six six, plus three point zero two zero,"
+    },
+    {
+      "t": 2134.7,
+      "text": "equals seven point nine eight six watts per square meter per steradian per micrometer."
+    },
+    {
+      "t": 2139.89,
+      "text": "And this is exactly the Schwarzschild equation's solution for a single isothermal layer — total measured radiance equals transmittance times the incoming radiance,"
+    },
+    {
+      "t": 2148.4,
+      "text": "plus emissivity times the layer's own blackbody emission."
+    },
+    {
+      "t": 2151.37,
+      "text": "This result has been double-checked by an entirely independent numerical method too — stepping Schwarzschild's differential equation forward through tiny increments of optical depth,"
+    },
+    {
+      "t": 2160.25,
+      "text": "all the way across the layer, and confirming it lands on the exact same answer,"
+    },
+    {
+      "t": 2165.81,
+      "text": "seven point nine eight six."
+    },
+    {
+      "t": 2167.66,
+      "text": "Now here's something worth pausing on,"
+    },
+    {
+      "t": 2169.88,
+      "text": "because it connects directly back to the open question we asked on slide nine."
+    },
+    {
+      "t": 2175.07,
+      "text": "The surface alone, with nothing in the way,"
+    },
+    {
+      "t": 2178.03,
+      "text": "would have given the satellite ten point zero units of radiance."
+    },
+    {
+      "t": 2182.1,
+      "text": "But with this particular layer in the way,"
+    },
+    {
+      "t": 2184.73,
+      "text": "the satellite only measures seven point nine eight six — less than before."
+    },
+    {
+      "t": 2189.01,
+      "text": "According to our rule from slide nine,"
+    },
+    {
+      "t": 2191.31,
+      "text": "adding a layer increases the outgoing radiance only when the layer's own blackbody emission is greater than what was coming in."
+    },
+    {
+      "t": 2198.22,
+      "text": "Here, the layer's blackbody emission, six point zero,"
+    },
+    {
+      "t": 2200.85,
+      "text": "is less than the incoming surface radiance of ten point zero — the layer is colder than the surface it's partially blocking."
+    },
+    {
+      "t": 2208.08,
+      "text": "So the rule predicts the layer should decrease the radiance, and sure enough, that's exactly what happened:"
+    },
+    {
+      "t": 2213.68,
+      "text": "seven point nine eight six is less than ten point zero."
+    },
+    {
+      "t": 2217.29,
+      "text": "The physics and the open-ended reasoning from slide nine agree perfectly."
+    },
+    {
+      "t": 2220.91,
+      "text": "Question five:"
+    },
+    {
+      "t": 2221.57,
+      "text": "what happens in the optically thin limit, as tau goes toward zero?"
+    },
+    {
+      "t": 2225.52,
+      "text": "As tau shrinks toward zero, the transmittance e to the minus tau heads toward one,"
+    },
+    {
+      "t": 2230.42,
+      "text": "meaning essentially all of the surface signal gets through untouched,"
+    },
+    {
+      "t": 2233.68,
+      "text": "and essentially none of the layer's own emission contributes,"
+    },
+    {
+      "t": 2236.63,
+      "text": "because there's almost no absorbing material left to emit anything."
+    },
+    {
+      "t": 2239.89,
+      "text": "So the measured radiance in this limit heads toward I-in,"
+    },
+    {
+      "t": 2243.16,
+      "text": "which is ten point zero — you're just seeing the bare surface,"
+    },
+    {
+      "t": 2247.08,
+      "text": "as if the layer weren't there at all."
+    },
+    {
+      "t": 2249.7,
+      "text": "Question six:"
+    },
+    {
+      "t": 2250.35,
+      "text": "the opposite limit — optically thick, as tau goes toward infinity."
+    },
+    {
+      "t": 2253.94,
+      "text": "Now the transmittance e to the minus tau heads toward zero:"
+    },
+    {
+      "t": 2257.54,
+      "text": "essentially none of the surface signal gets through, the layer is completely opaque."
+    },
+    {
+      "t": 2261.79,
+      "text": "In this limit, the measured radiance heads toward B sub lambda of the layer's temperature,"
+    },
+    {
+      "t": 2266.69,
+      "text": "which is six point zero — you're seeing only the layer's own blackbody glow,"
+    },
+    {
+      "t": 2271.26,
+      "text": "and the surface underneath is completely hidden from view, as if it weren't there."
+    },
+    {
+      "t": 2275.84,
+      "text": "These two limits together tell a nice physical story:"
+    },
+    {
+      "t": 2278.78,
+      "text": "a thin layer is nearly invisible and you see straight through to whatever's behind it; a thick layer is like a wall,"
+    },
+    {
+      "t": 2286.04,
+      "text": "and you only see the wall's own temperature, with no information at all about what's hiding behind it."
+    },
+    {
+      "t": 2291.99,
+      "text": "Question seven, the last one, and it's a lovely result:"
+    },
+    {
+      "t": 2295.29,
+      "text": "suppose the layer had exactly the same temperature as the surface — meaning B sub lambda of the layer's temperature equals I-in exactly."
+    },
+    {
+      "t": 2302.89,
+      "text": "How does changing tau affect the measured radiance in that special case?"
+    },
+    {
+      "t": 2306.85,
+      "text": "The answer is:"
+    },
+    {
+      "t": 2307.84,
+      "text": "it doesn't affect it at all."
+    },
+    {
+      "t": 2309.82,
+      "text": "The measured radiance stays exactly equal to I-in,"
+    },
+    {
+      "t": 2312.47,
+      "text": "for any value of tau whatsoever — this has been checked numerically for tau equal to zero point one,"
+    },
+    {
+      "t": 2318.74,
+      "text": "zero point seven, two, and five, and in every single case,"
+    },
+    {
+      "t": 2322.37,
+      "text": "the answer comes out to exactly ten point zero, with no variation at all."
+    },
+    {
+      "t": 2327.0,
+      "text": "This is actually the physically correct, and quite elegant, \"no information\" result:"
+    },
+    {
+      "t": 2330.96,
+      "text": "if the atmosphere and the surface beneath it are at exactly the same temperature,"
+    },
+    {
+      "t": 2335.93,
+      "text": "it makes absolutely no difference how you split the credit for the radiance between \"coming from the surface\" and \"coming from the layer\" — a uniformly isothermal atmosphere-plus-surface system just radiates like one single blackbody at that one temperature,"
+    },
+    {
+      "t": 2349.79,
+      "text": "full stop, regardless of how deep any particular layer happens to be."
+    },
+    {
+      "t": 2354.05,
+      "text": "There's no texture in the vertical temperature profile for a sounding channel to detect, so naturally,"
+    },
+    {
+      "t": 2359.73,
+      "text": "the satellite can't extract any vertical information in this scenario."
+    },
+    {
+      "t": 2363.29,
+      "text": "Those seven questions give you a complete, worked picture of radiative transfer through one layer,"
+    },
+    {
+      "t": 2368.61,
+      "text": "in every limiting case that matters."
+    },
+    {
+      "t": 2370.75,
+      "text": "Now let's talk about how real satellites choose which wavelengths, which channels,"
+    },
+    {
+      "t": 2375.18,
+      "text": "to actually measure — because in practice,"
+    },
+    {
+      "t": 2377.77,
+      "text": "you don't just pick one wavelength at random; you deliberately choose multiple channels that are each sensitive to a different gas,"
+    },
+    {
+      "t": 2385.54,
+      "text": "in order to disentangle different pieces of atmospheric information."
+    },
+    {
+      "t": 2388.87,
+      "text": "That's slide eleven."
+    },
+    {
+      "t": 2389.98,
+      "text": "This slide has a real reference table, drawing on sources like the CIMSS ABI band guides,"
+    },
+    {
+      "t": 2395.9,
+      "text": "NOAA's STAR documentation for the ATMS instrument,"
+    },
+    {
+      "t": 2398.49,
+      "text": "and a classic 1998 paper by Solheim and colleagues in the journal Radio Science."
+    },
+    {
+      "t": 2403.67,
+      "text": "The table has five rows, each one a different channel, paired with the gas it's sensitive to,"
+    },
+    {
+      "t": 2409.96,
+      "text": "and a short note on the character of that signal."
+    },
+    {
+      "t": 2413.66,
+      "text": "First:"
+    },
+    {
+      "t": 2414.03,
+      "text": "the ABI channel at ten point three micrometers, sensitive to water vapor, but weakly — at this wavelength,"
+    },
+    {
+      "t": 2420.69,
+      "text": "surface temperature and surface emissivity often dominate the signal instead,"
+    },
+    {
+      "t": 2424.39,
+      "text": "so it's not a clean water-vapor channel on its own."
+    },
+    {
+      "t": 2428.09,
+      "text": "Second:"
+    },
+    {
+      "t": 2428.46,
+      "text": "three separate ABI channels, at six point two, six point nine, and seven point three micrometers,"
+    },
+    {
+      "t": 2434.61,
+      "text": "all sensitive to water vapor, but these three bands sample slightly different, overlapping layers of the atmosphere,"
+    },
+    {
+      "t": 2441.13,
+      "text": "which is useful because comparing them can give you some vertical structure in the humidity field."
+    },
+    {
+      "t": 2447.27,
+      "text": "Third:"
+    },
+    {
+      "t": 2447.66,
+      "text": "infrared channels near fifteen micrometers,"
+    },
+    {
+      "t": 2449.58,
+      "text": "sensitive to carbon dioxide — and because carbon dioxide is well-mixed throughout the atmosphere, in a known,"
+    },
+    {
+      "t": 2456.1,
+      "text": "nearly constant concentration, channels spread across this band are the classic way to constrain the temperature profile,"
+    },
+    {
+      "t": 2462.63,
+      "text": "since any brightness variation you see must be coming from temperature, not from varying amounts of the gas."
+    },
+    {
+      "t": 2469.54,
+      "text": "Fourth:"
+    },
+    {
+      "t": 2469.92,
+      "text": "microwave channels near sixty gigahertz, sensitive to oxygen — and again, because oxygen is well-mixed,"
+    },
+    {
+      "t": 2475.78,
+      "text": "this band is a microwave analogue of the carbon dioxide temperature-sounding channels,"
+    },
+    {
+      "t": 2480.47,
+      "text": "useful especially because microwave channels can see through most clouds, which infrared channels cannot."
+    },
+    {
+      "t": 2485.94,
+      "text": "Fifth:"
+    },
+    {
+      "t": 2486.33,
+      "text": "microwave channels near one hundred eighty-three gigahertz,"
+    },
+    {
+      "t": 2489.07,
+      "text": "sensitive to water vapor — and here the trick is comparing the wings of this absorption line against its center,"
+    },
+    {
+      "t": 2496.88,
+      "text": "because the center and the wings have different opacities and therefore sample different depths,"
+    },
+    {
+      "t": 2502.35,
+      "text": "giving you some vertical structure in humidity even within one spectral feature."
+    },
+    {
+      "t": 2507.04,
+      "text": "The lecturer's open question on this slide is:"
+    },
+    {
+      "t": 2510.16,
+      "text": "which channels would you actually combine, in practice, to separate temperature information from moisture information?"
+    },
+    {
+      "t": 2516.02,
+      "text": "Think about what each channel is mainly sensitive to."
+    },
+    {
+      "t": 2519.54,
+      "text": "You want to pair up a temperature-sounding channel that's largely blind to moisture — the carbon dioxide band near fifteen micrometers,"
+    },
+    {
+      "t": 2526.84,
+      "text": "or the oxygen band near sixty gigahertz — with a moisture-sensitive channel that's largely blind to the temperature profile,"
+    },
+    {
+      "t": 2533.45,
+      "text": "something like the one hundred eighty-three gigahertz water vapor line,"
+    },
+    {
+      "t": 2536.93,
+      "text": "or those six point two to seven point three micrometer water vapor bands."
+    },
+    {
+      "t": 2541.46,
+      "text": "The logic here is elegant:"
+    },
+    {
+      "t": 2543.2,
+      "text": "if each half of your pair constrains mostly one unknown quantity, temperature or moisture,"
+    },
+    {
+      "t": 2548.07,
+      "text": "and is nearly insensitive to the other one,"
+    },
+    {
+      "t": 2550.85,
+      "text": "then you can invert the pair of measurements together and solve for both profiles at once,"
+    },
+    {
+      "t": 2556.42,
+      "text": "without them interfering with each other."
+    },
+    {
+      "t": 2558.5,
+      "text": "This is exactly the channel-selection logic that sits underneath the forward and inverse problem,"
+    },
+    {
+      "t": 2563.42,
+      "text": "and the optimal-estimation machinery we're building toward on slides seventeen and eighteen — right now it's just an intuitive design principle,"
+    },
+    {
+      "t": 2570.8,
+      "text": "but by the end of this lecture it'll be a precise mathematical statement."
+    },
+    {
+      "t": 2575.37,
+      "text": "It's worth also contrasting these sounding channels with something you may remember from earlier in this course:"
+    },
+    {
+      "t": 2581.34,
+      "text": "atmospheric window channels,"
+    },
+    {
+      "t": 2582.39,
+      "text": "the wavelengths where the atmosphere is nearly transparent and you're mostly seeing straight through to the surface or to cloud tops."
+    },
+    {
+      "t": 2589.77,
+      "text": "Window channels are exactly what you want for imaging cloud and surface features cleanly,"
+    },
+    {
+      "t": 2594.69,
+      "text": "with minimal atmospheric interference — but they're nearly useless for sounding,"
+    },
+    {
+      "t": 2598.55,
+      "text": "precisely because they don't interact much with the gas you're trying to measure."
+    },
+    {
+      "t": 2603.12,
+      "text": "Sounding channels are the opposite design choice on purpose:"
+    },
+    {
+      "t": 2606.28,
+      "text": "you deliberately pick wavelengths sitting right on top of a gas absorption feature,"
+    },
+    {
+      "t": 2611.07,
+      "text": "like the carbon dioxide band near fifteen micrometers or the oxygen band near sixty gigahertz,"
+    },
+    {
+      "t": 2616.59,
+      "text": "precisely because you want the atmosphere to interact strongly with the beam,"
+    },
+    {
+      "t": 2621.01,
+      "text": "since that interaction is the only reason the measured radiance carries any information about the vertical temperature or moisture structure at all."
+    },
+    {
+      "t": 2629.12,
+      "text": "A perfectly transparent channel would show you the ground every time,"
+    },
+    {
+      "t": 2633.17,
+      "text": "no matter what the air above it was doing — useful for imaging, useless for sounding."
+    },
+    {
+      "t": 2639.06,
+      "text": "Alright, let's bring Schwarzschild's equation into the microwave domain specifically,"
+    },
+    {
+      "t": 2642.75,
+      "text": "because microwave sounding has its own convenient simplification that's worth knowing, and it's the basis of Exercise three."
+    },
+    {
+      "t": 2649.38,
+      "text": "That's slide twelve."
+    },
+    {
+      "t": 2650.48,
+      "text": "Under local thermodynamic equilibrium,"
+    },
+    {
+      "t": 2652.02,
+      "text": "and assuming scattering is negligible — a good assumption for most microwave sounding situations — an isothermal layer with transmission t produces an outgoing radiance given by:"
+    },
+    {
+      "t": 2662.44,
+      "text": "I out equals t, times I-in, plus the quantity one minus t, times B sub nu of T."
+    },
+    {
+      "t": 2669.39,
+      "text": "This should look familiar — it's exactly the same structure as the Schwarzschild solution we used in Exercise two,"
+    },
+    {
+      "t": 2676.72,
+      "text": "just written with a lowercase t for transmission instead of the full transmittance formula,"
+    },
+    {
+      "t": 2682.12,
+      "text": "and with B sub nu instead of B sub lambda,"
+    },
+    {
+      "t": 2685.98,
+      "text": "since microwave work is usually done in frequency rather than wavelength."
+    },
+    {
+      "t": 2690.23,
+      "text": "Now here's the convenient simplification."
+    },
+    {
+      "t": 2692.16,
+      "text": "At microwave frequencies specifically, there's something called the Rayleigh-Jeans approximation, which says that in this particular frequency range,"
+    },
+    {
+      "t": 2699.1,
+      "text": "Planck's law becomes very nearly linear in temperature — radiance becomes directly proportional to physical temperature."
+    },
+    {
+      "t": 2705.28,
+      "text": "Because of that proportionality,"
+    },
+    {
+      "t": 2706.82,
+      "text": "we can rewrite the whole equation directly in terms of brightness temperatures instead of radiances,"
+    },
+    {
+      "t": 2712.63,
+      "text": "and the structure stays exactly the same:"
+    },
+    {
+      "t": 2715.34,
+      "text": "T brightness out, equals t, times T brightness in, plus the quantity one minus t, times T,"
+    },
+    {
+      "t": 2721.93,
+      "text": "where T here is the layer's actual physical temperature."
+    },
+    {
+      "t": 2725.41,
+      "text": "This is a wonderfully convenient feature of microwave radiometry — you can work entirely in units of temperature,"
+    },
+    {
+      "t": 2732.38,
+      "text": "in Kelvin, without ever having to convert back and forth to radiance units,"
+    },
+    {
+      "t": 2737.42,
+      "text": "because the Rayleigh-Jeans approximation makes temperature and radiance interchangeable, to a very good approximation, at these frequencies."
+    },
+    {
+      "t": 2744.0,
+      "text": "It's worth noticing, by the way,"
+    },
+    {
+      "t": 2746.09,
+      "text": "that this is also exactly why microwave sounders report their raw measurements as \"brightness temperature\" in the first place,"
+    },
+    {
+      "t": 2752.73,
+      "text": "directly in Kelvin,"
+    },
+    {
+      "t": 2753.78,
+      "text": "rather than in the more awkward radiance units we had to use back in Exercise two for the infrared case — the linearity that the Rayleigh-Jeans approximation gives you at microwave frequencies isn't just a mathematical convenience for us as students; it's the actual reason the instrument engineers calibrate and report their microwave data in temperature units to begin with."
+    },
+    {
+      "t": 2774.73,
+      "text": "Let's use this directly, in Exercise three."
+    },
+    {
+      "t": 2777.17,
+      "text": "The setup:"
+    },
+    {
+      "t": 2777.87,
+      "text": "a layer of atmosphere, at a physical temperature of two hundred sixty Kelvin,"
+    },
+    {
+      "t": 2782.41,
+      "text": "sits above — meaning between the satellite and — a warm background whose brightness temperature is two hundred ninety Kelvin."
+    },
+    {
+      "t": 2789.39,
+      "text": "We're asked to calculate the outgoing brightness temperature for two different transmission values, t equals zero point seven,"
+    },
+    {
+      "t": 2796.05,
+      "text": "and t equals zero point two,"
+    },
+    {
+      "t": 2798.28,
+      "text": "and then think about what happens if the background were actually colder than the layer, rather than warmer."
+    },
+    {
+      "t": 2804.94,
+      "text": "For t equals zero point seven:"
+    },
+    {
+      "t": 2807.16,
+      "text": "T brightness out equals zero point seven, times two hundred ninety, plus zero point three,"
+    },
+    {
+      "t": 2812.71,
+      "text": "times two hundred sixty."
+    },
+    {
+      "t": 2814.19,
+      "text": "Let's compute each piece:"
+    },
+    {
+      "t": 2815.67,
+      "text": "zero point seven times two hundred ninety is two hundred three; zero point three times two hundred sixty is seventy-eight."
+    },
+    {
+      "t": 2823.08,
+      "text": "Add those together:"
+    },
+    {
+      "t": 2824.19,
+      "text": "two hundred three plus seventy-eight equals two hundred eighty-one point zero Kelvin."
+    },
+    {
+      "t": 2828.63,
+      "text": "For t equals zero point two:"
+    },
+    {
+      "t": 2830.85,
+      "text": "T brightness out equals zero point two, times two hundred ninety, plus zero point eight,"
+    },
+    {
+      "t": 2836.4,
+      "text": "times two hundred sixty."
+    },
+    {
+      "t": 2837.88,
+      "text": "zero point two times two hundred ninety is fifty-eight; zero point eight times two hundred sixty is two hundred eight."
+    },
+    {
+      "t": 2845.29,
+      "text": "Add those:"
+    },
+    {
+      "t": 2846.03,
+      "text": "fifty-eight plus two hundred eight equals two hundred sixty-six point zero Kelvin."
+    },
+    {
+      "t": 2850.22,
+      "text": "Notice the pattern:"
+    },
+    {
+      "t": 2851.27,
+      "text": "when t drops from zero point seven to zero point two — meaning the layer becomes less transparent,"
+    },
+    {
+      "t": 2857.57,
+      "text": "more opaque — the outgoing brightness temperature drops from two hundred eighty-one Kelvin down to two hundred sixty-six Kelvin,"
+    },
+    {
+      "t": 2864.22,
+      "text": "moving further away from the warm background's two hundred ninety Kelvin,"
+    },
+    {
+      "t": 2868.06,
+      "text": "and closer toward the layer's own two hundred sixty Kelvin."
+    },
+    {
+      "t": 2871.56,
+      "text": "That makes complete sense:"
+    },
+    {
+      "t": 2872.96,
+      "text": "a less transparent layer lets less of the background's signal through, and contributes more of its own,"
+    },
+    {
+      "t": 2878.91,
+      "text": "colder signal instead,"
+    },
+    {
+      "t": 2879.96,
+      "text": "so the apparent brightness temperature gets pulled harder toward the layer's own two hundred sixty Kelvin value."
+    },
+    {
+      "t": 2885.9,
+      "text": "And now the last part of the question:"
+    },
+    {
+      "t": 2888.7,
+      "text": "what if the background were colder than the layer, instead of warmer?"
+    },
+    {
+      "t": 2892.9,
+      "text": "Let's test this numerically with a background brightness temperature of two hundred forty Kelvin — which is indeed colder than the two hundred sixty Kelvin layer."
+    },
+    {
+      "t": 2902.1,
+      "text": "Something interesting happens:"
+    },
+    {
+      "t": 2903.16,
+      "text": "the correction flips sign."
+    },
+    {
+      "t": 2904.58,
+      "text": "At t equals zero point seven,"
+    },
+    {
+      "t": 2906.7,
+      "text": "the outgoing brightness temperature comes out to two hundred forty-six point zero Kelvin; at t equals zero point two,"
+    },
+    {
+      "t": 2913.43,
+      "text": "it comes out to two hundred fifty-six point zero Kelvin."
+    },
+    {
+      "t": 2916.97,
+      "text": "In both cases,"
+    },
+    {
+      "t": 2918.03,
+      "text": "the outgoing temperature is now higher than the two hundred forty Kelvin background — the layer is warming the apparent brightness temperature,"
+    },
+    {
+      "t": 2925.82,
+      "text": "instead of cooling it, the way it did in our first two calculations."
+    },
+    {
+      "t": 2930.42,
+      "text": "The general rule underneath all of this,"
+    },
+    {
+      "t": 2932.9,
+      "text": "and it's worth stating explicitly because it unifies everything we just computed:"
+    },
+    {
+      "t": 2937.14,
+      "text": "the outgoing brightness temperature always moves from the background's brightness temperature toward the layer's own physical temperature,"
+    },
+    {
+      "t": 2943.16,
+      "text": "regardless of which one happens to be warmer."
+    },
+    {
+      "t": 2945.99,
+      "text": "If the background is warmer than the layer, the layer cools the apparent signal."
+    },
+    {
+      "t": 2950.38,
+      "text": "If the background is colder than the layer, the exact same layer warms the apparent signal."
+    },
+    {
+      "t": 2955.38,
+      "text": "The direction of the correction isn't a fixed property of the layer — it depends entirely on the relationship between the layer's temperature and whatever's behind it."
+    },
+    {
+      "t": 2963.83,
+      "text": "Here's a simple way to hold onto this if the algebra ever slips your mind mid-exam:"
+    },
+    {
+      "t": 2968.84,
+      "text": "picture the layer's own temperature as a kind of magnet,"
+    },
+    {
+      "t": 2971.97,
+      "text": "sitting at two hundred sixty Kelvin in our example,"
+    },
+    {
+      "t": 2974.78,
+      "text": "and picture the outgoing brightness temperature as a value being pulled toward that magnet,"
+    },
+    {
+      "t": 2979.17,
+      "text": "away from whatever the background value happens to be,"
+    },
+    {
+      "t": 2981.98,
+      "text": "by an amount controlled by how opaque the layer is."
+    },
+    {
+      "t": 2985.11,
+      "text": "A more opaque layer, meaning a smaller t, is a stronger magnet — it pulls harder,"
+    },
+    {
+      "t": 2990.12,
+      "text": "moving the outgoing value further from the background and closer to the layer's own two hundred sixty."
+    },
+    {
+      "t": 2995.44,
+      "text": "A more transparent layer, a bigger t,"
+    },
+    {
+      "t": 2997.87,
+      "text": "is a weaker magnet — the outgoing value stays closer to wherever the background started."
+    },
+    {
+      "t": 3003.09,
+      "text": "The magnet itself never moves; only how hard it pulls changes,"
+    },
+    {
+      "t": 3006.92,
+      "text": "and which direction \"toward the magnet\" happens to point depends entirely on whether the background started out above or below it."
+    },
+    {
+      "t": 3014.23,
+      "text": "That completes Exercise three, and it's a great place to pause for session two."
+    },
+    {
+      "t": 3019.1,
+      "text": "We've now built Schwarzschild's equation from first principles,"
+    },
+    {
+      "t": 3021.89,
+      "text": "solved it explicitly for a single isothermal layer in two different physical contexts — once in infrared radiance units,"
+    },
+    {
+      "t": 3028.5,
+      "text": "once in microwave brightness temperature units — and in both cases, we've seen the same underlying behavior:"
+    },
+    {
+      "t": 3034.41,
+      "text": "radiance, or brightness temperature, always moves from whatever's behind the layer, toward the layer's own temperature,"
+    },
+    {
+      "t": 3039.98,
+      "text": "and the degree of that pull depends on how transparent or opaque the layer is."
+    },
+    {
+      "t": 3045.2,
+      "text": "In the next session, we're going to zoom out from a single layer to the whole atmospheric column,"
+    },
+    {
+      "t": 3051.47,
+      "text": "and ask:"
+    },
+    {
+      "t": 3052.16,
+      "text": "given that every layer in the column is simultaneously absorbing and emitting,"
+    },
+    {
+      "t": 3056.5,
+      "text": "which altitudes actually dominate what the satellite sees?"
+    },
+    {
+      "t": 3059.39,
+      "text": "That question is answered by something called the weighting function,"
+    },
+    {
+      "t": 3063.0,
+      "text": "and it's the key to understanding how a satellite can see vertical structure at all."
+    },
+    {
+      "t": 3068.42,
+      "text": "SESSION 3 — Where radiation comes from, the weighting function, AMSU channels,"
+    },
+    {
+      "t": 3072.75,
+      "text": "and the microwave absorption spectrum (slides 13 through 16) Quick recap before we push further,"
+    },
+    {
+      "t": 3078.17,
+      "text": "because it's worth having the last two sessions fresh in your mind."
+    },
+    {
+      "t": 3082.51,
+      "text": "Session one gave us three tools:"
+    },
+    {
+      "t": 3084.67,
+      "text": "Planck's law and brightness temperature, connecting a measured radiance to an equivalent blackbody temperature; the Beer-Bouguer-Lambert law,"
+    },
+    {
+      "t": 3091.16,
+      "text": "describing how a beam weakens as it crosses absorbing or scattering material; and optical depth and transmittance,"
+    },
+    {
+      "t": 3097.64,
+      "text": "the exponential bookkeeping for exactly how much weaker, which we tested directly in Exercise one's aerosol layer,"
+    },
+    {
+      "t": 3104.12,
+      "text": "ending with the result that a sixty-degree slant path attenuates more than a straight vertical path through the same layer."
+    },
+    {
+      "t": 3111.75,
+      "text": "Session two added emission into that picture,"
+    },
+    {
+      "t": 3114.24,
+      "text": "giving us Schwarzschild's equation — radiance always moving from whatever's behind a layer,"
+    },
+    {
+      "t": 3118.87,
+      "text": "toward that layer's own temperature — and we solved it twice, once for infrared radiance in Exercise two,"
+    },
+    {
+      "t": 3125.29,
+      "text": "where a two hundred sixty-five Kelvin-equivalent layer actually reduced the radiance reaching the satellite below a three-hundred Kelvin surface's ten point zero,"
+    },
+    {
+      "t": 3133.13,
+      "text": "down to seven point nine eight six, and once for microwave brightness temperature in Exercise three,"
+    },
+    {
+      "t": 3138.83,
+      "text": "where the exact same layer either cooled or warmed the apparent brightness temperature depending on whether the background behind it was warmer or colder than the layer itself."
+    },
+    {
+      "t": 3148.81,
+      "text": "We've spent the last two sessions working out, very precisely,"
+    },
+    {
+      "t": 3152.37,
+      "text": "what happens when a beam of radiation crosses one single layer of atmosphere."
+    },
+    {
+      "t": 3157.0,
+      "text": "But a real atmospheric column isn't one layer — it's an enormous stack of layers,"
+    },
+    {
+      "t": 3162.08,
+      "text": "from the surface all the way up through the stratosphere,"
+    },
+    {
+      "t": 3165.47,
+      "text": "each one simultaneously absorbing some of the radiation passing through it, and emitting its own radiation outward,"
+    },
+    {
+      "t": 3171.22,
+      "text": "at its own local temperature."
+    },
+    {
+      "t": 3172.92,
+      "text": "So the natural next question, and it's exactly the question slide thirteen poses, is:"
+    },
+    {
+      "t": 3177.66,
+      "text": "out of that whole towering stack of layers,"
+    },
+    {
+      "t": 3180.37,
+      "text": "where does most of the radiation that the satellite actually sees come from?"
+    },
+    {
+      "t": 3184.77,
+      "text": "Slide thirteen has a real reference diagram — three overlapping curves, from a well-known figure by J."
+    },
+    {
+      "t": 3190.52,
+      "text": "R."
+    },
+    {
+      "t": 3190.86,
+      "text": "Eyre at the European Centre for Medium-Range Weather Forecasts,"
+    },
+    {
+      "t": 3193.91,
+      "text": "originally published in a paper on inversion methods for satellite sounding data."
+    },
+    {
+      "t": 3197.97,
+      "text": "The diagram plots height on one axis against the contribution to emission reaching space on the other."
+    },
+    {
+      "t": 3203.73,
+      "text": "And the shape tells a very specific physical story, with a kind of tension built into it."
+    },
+    {
+      "t": 3209.49,
+      "text": "Down low, near the surface, the air is dense,"
+    },
+    {
+      "t": 3212.45,
+      "text": "so there's plenty of absorbing and emitting material — that air emits strongly."
+    },
+    {
+      "t": 3216.72,
+      "text": "But here's the catch:"
+    },
+    {
+      "t": 3218.04,
+      "text": "all the air sitting above it also absorbs strongly,"
+    },
+    {
+      "t": 3221.0,
+      "text": "because it too is dense and full of the same gas,"
+    },
+    {
+      "t": 3224.62,
+      "text": "so a lot of that strong low-level emission simply gets reabsorbed by the overlying atmosphere before it ever has a chance to escape to space."
+    },
+    {
+      "t": 3232.84,
+      "text": "Meanwhile, way up at the top of the atmosphere,"
+    },
+    {
+      "t": 3235.8,
+      "text": "there's almost no air left — the gas has thinned out to practically nothing — so even though radiation from up there has a totally clear,"
+    },
+    {
+      "t": 3244.35,
+      "text": "unobstructed path to space, there's hardly any gas mass left to emit anything in the first place."
+    },
+    {
+      "t": 3249.95,
+      "text": "So the lecturer's open question is:"
+    },
+    {
+      "t": 3251.92,
+      "text": "which layer actually combines enough emission with enough transmission to space?"
+    },
+    {
+      "t": 3255.54,
+      "text": "And the answer, which the diagram itself shows as a bell-shaped curve, is:"
+    },
+    {
+      "t": 3259.82,
+      "text": "neither extreme."
+    },
+    {
+      "t": 3260.47,
+      "text": "It's not the surface, and it's not the top of the atmosphere — it's some layer in between,"
+    },
+    {
+      "t": 3266.59,
+      "text": "at an intermediate altitude, where there's still enough gas mass to emit a meaningful amount of radiation,"
+    },
+    {
+      "t": 3272.36,
+      "text": "but also not so much overlying atmosphere left above it that all of that emission gets reabsorbed before escaping."
+    },
+    {
+      "t": 3278.82,
+      "text": "That intermediate sweet spot is exactly the peak of the bell-shaped curve on slide thirteen's diagram,"
+    },
+    {
+      "t": 3284.26,
+      "text": "and it's about to get a precise mathematical description on the very next slide."
+    },
+    {
+      "t": 3289.01,
+      "text": "It's worth noting, too,"
+    },
+    {
+      "t": 3290.37,
+      "text": "why microwave instruments like the AMSU sounder we're about to meet on slide fifteen are particularly valuable for exactly this kind of vertical sounding,"
+    },
+    {
+      "t": 3298.53,
+      "text": "compared to infrared instruments."
+    },
+    {
+      "t": 3299.89,
+      "text": "Clouds are essentially opaque to infrared radiation — a thick cloud deck sitting partway up the atmospheric column will block an infrared sounder from seeing anything at all below it,"
+    },
+    {
+      "t": 3310.6,
+      "text": "which is a serious practical limitation,"
+    },
+    {
+      "t": 3312.74,
+      "text": "since a large fraction of the globe is cloudy at any given moment."
+    },
+    {
+      "t": 3317.38,
+      "text": "Microwave radiation, at the frequencies used for sounding, passes through most non-precipitating clouds largely unimpeded,"
+    },
+    {
+      "t": 3322.74,
+      "text": "which is precisely why operational temperature and humidity soundings lean so heavily on microwave instruments:"
+    },
+    {
+      "t": 3328.1,
+      "text": "they can see down through cloud cover that would completely blind an infrared channel."
+    },
+    {
+      "t": 3333.1,
+      "text": "Slide fourteen turns that bell-shaped intuition into an actual formula:"
+    },
+    {
+      "t": 3336.67,
+      "text": "the weighting function."
+    },
+    {
+      "t": 3337.74,
+      "text": "Again, this slide uses a real reference figure from the same Eyre paper — in that original figure,"
+    },
+    {
+      "t": 3344.16,
+      "text": "the quantity is labeled K of z, but on this slide's formula, it's written as W,"
+    },
+    {
+      "t": 3349.88,
+      "text": "with subscript nu, as a function of altitude z."
+    },
+    {
+      "t": 3353.09,
+      "text": "The figure shows transmission-to-space, written tau of z, right alongside the weighting function, as three overlapping curves each,"
+    },
+    {
+      "t": 3359.56,
+      "text": "plotted against pressure or scale height."
+    },
+    {
+      "t": 3361.71,
+      "text": "Here's the definition:"
+    },
+    {
+      "t": 3362.79,
+      "text": "the weighting function, W sub nu of z, equals d t sub nu,"
+    },
+    {
+      "t": 3367.46,
+      "text": "over d z — in other words, it's the rate of change, with altitude,"
+    },
+    {
+      "t": 3372.49,
+      "text": "of the transmission-to-space from that altitude."
+    },
+    {
+      "t": 3374.65,
+      "text": "And there's an equivalent way to write it:"
+    },
+    {
+      "t": 3377.52,
+      "text": "W sub nu of z equals alpha sub nu, times t sub nu,"
+    },
+    {
+      "t": 3382.19,
+      "text": "where alpha is the local absorption coefficient at that altitude and t sub nu is the transmission from that altitude up to space."
+    },
+    {
+      "t": 3390.45,
+      "text": "What this definition is capturing, mathematically,"
+    },
+    {
+      "t": 3392.61,
+      "text": "is precisely the bell-shaped tension we just described in words on slide thirteen:"
+    },
+    {
+      "t": 3397.28,
+      "text": "the weighting function is large wherever transmission-to-space is changing rapidly with height — meaning,"
+    },
+    {
+      "t": 3402.31,
+      "text": "wherever a small increase in altitude produces a big jump in how much radiation manages to escape to space."
+    },
+    {
+      "t": 3409.13,
+      "text": "That's exactly the altitude band where \"enough emission\" and \"enough transmission\" are both present at once; below that band,"
+    },
+    {
+      "t": 3415.52,
+      "text": "transmission is low and barely changing because everything gets reabsorbed anyway; above that band,"
+    },
+    {
+      "t": 3420.22,
+      "text": "transmission is already close to one and barely changing because there's nothing left to absorb it in the first place."
+    },
+    {
+      "t": 3426.94,
+      "text": "The weighting function peaks precisely in between."
+    },
+    {
+      "t": 3429.29,
+      "text": "But the weighting function on its own only tells you about transmission — it doesn't yet know anything about temperature."
+    },
+    {
+      "t": 3436.01,
+      "text": "To get the actual contribution to the measured radiance,"
+    },
+    {
+      "t": 3439.03,
+      "text": "you need to fold in how brightly each altitude is actually glowing, via Planck's law,"
+    },
+    {
+      "t": 3444.07,
+      "text": "at its own local temperature."
+    },
+    {
+      "t": 3445.75,
+      "text": "That gives us the contribution-to-radiance curve:"
+    },
+    {
+      "t": 3447.76,
+      "text": "C sub nu of z,"
+    },
+    {
+      "t": 3449.44,
+      "text": "equals B sub nu of the quantity T of z — the Planck radiance at that altitude's temperature — multiplied by W sub nu of z,"
+    },
+    {
+      "t": 3458.18,
+      "text": "the weighting function at that same altitude."
+    },
+    {
+      "t": 3460.53,
+      "text": "This is the precise, formal version of slide thirteen's \"which layer dominates\" question,"
+    },
+    {
+      "t": 3464.97,
+      "text": "and it's also the key quantity that finally lets us answer slide five's open question,"
+    },
+    {
+      "t": 3470.1,
+      "text": "way back at the start of this lecture,"
+    },
+    {
+      "t": 3472.83,
+      "text": "about which layer's temperature gets credit for the measured brightness temperature:"
+    },
+    {
+      "t": 3476.59,
+      "text": "the honest answer is that every altitude contributes according to its own value of C sub nu of z,"
+    },
+    {
+      "t": 3483.08,
+      "text": "and the measured radiance is the integral of all those contributions stacked together — but when one channel's weighting function is sharply peaked at one particular altitude,"
+    },
+    {
+      "t": 3492.31,
+      "text": "that peak altitude's temperature dominates the integral, and the brightness temperature becomes a good,"
+    },
+    {
+      "t": 3497.09,
+      "text": "usable proxy for the temperature at that one altitude."
+    },
+    {
+      "t": 3500.17,
+      "text": "Which brings us naturally to slide fifteen:"
+    },
+    {
+      "t": 3502.56,
+      "text": "if every channel has its own weighting function with its own peak altitude,"
+    },
+    {
+      "t": 3507.0,
+      "text": "how much real vertical detail can a satellite actually resolve?"
+    },
+    {
+      "t": 3510.42,
+      "text": "This slide shows another real reference figure from the same Eyre paper — figure four,"
+    },
+    {
+      "t": 3515.61,
+      "text": "titled Normalised AMSU weighting functions — showing fourteen separate, labeled curves,"
+    },
+    {
+      "t": 3519.42,
+      "text": "one for each channel of the AMSU instrument, a microwave temperature sounder."
+    },
+    {
+      "t": 3523.57,
+      "text": "Each curve peaks at a different pressure level, ranging from roughly zero point one millibars,"
+    },
+    {
+      "t": 3528.77,
+      "text": "way up near the top of the atmosphere, all the way down to roughly one thousand millibars,"
+    },
+    {
+      "t": 3534.65,
+      "text": "right at the surface."
+    },
+    {
+      "t": 3536.04,
+      "text": "But here's the catch the figure is designed to show you:"
+    },
+    {
+      "t": 3539.84,
+      "text": "most of these fourteen curves heavily overlap their neighbors."
+    },
+    {
+      "t": 3542.96,
+      "text": "They're not fourteen perfectly separated, independent slices of the atmosphere — they're fourteen overlapping bell curves,"
+    },
+    {
+      "t": 3548.5,
+      "text": "many of which look at nearly the same range of altitudes as the channel right next to them."
+    },
+    {
+      "t": 3554.73,
+      "text": "A practical consequence of that overlap:"
+    },
+    {
+      "t": 3556.81,
+      "text": "a thin,"
+    },
+    {
+      "t": 3557.5,
+      "text": "warm anomaly at one particular altitude doesn't just show up in the one channel whose peak happens to sit exactly there — it can nudge several neighboring channels simultaneously,"
+    },
+    {
+      "t": 3567.57,
+      "text": "since their sensitivity ranges overlap."
+    },
+    {
+      "t": 3569.3,
+      "text": "The open question here is:"
+    },
+    {
+      "t": 3571.04,
+      "text": "choose two of these fourteen curves that would actually help you distinguish between warming higher up in the atmosphere and warming lower down."
+    },
+    {
+      "t": 3579.02,
+      "text": "Given the overlap problem we just described, the answer is:"
+    },
+    {
+      "t": 3582.49,
+      "text": "don't pick two neighboring channels,"
+    },
+    {
+      "t": 3584.23,
+      "text": "because their heavily overlapping sensitivities would respond to the same altitude band in nearly the same way,"
+    },
+    {
+      "t": 3590.13,
+      "text": "and you'd learn almost nothing extra from the second one."
+    },
+    {
+      "t": 3593.6,
+      "text": "Instead, pick two channels whose weighting-function peaks are clearly separated — for example,"
+    },
+    {
+      "t": 3598.09,
+      "text": "one AMSU channel that peaks near the surface or the lower troposphere,"
+    },
+    {
+      "t": 3602.23,
+      "text": "which on this chart means high pressure,"
+    },
+    {
+      "t": 3604.65,
+      "text": "down near the bottom; and a second channel that peaks in the upper troposphere or lower stratosphere,"
+    },
+    {
+      "t": 3610.52,
+      "text": "which means low pressure, up near the top of the chart."
+    },
+    {
+      "t": 3614.32,
+      "text": "Because those two channels' sensitivities barely overlap at all,"
+    },
+    {
+      "t": 3617.43,
+      "text": "a temperature anomaly confined to just one of those two altitude ranges will show up clearly in one channel's measured radiance,"
+    },
+    {
+      "t": 3624.68,
+      "text": "while barely nudging the other one — and that contrast is exactly what lets the pair discriminate upper-level warming from lower-level warming."
+    },
+    {
+      "t": 3632.28,
+      "text": "This is, by the way, the exact same channel-combination logic we already used back on slide eleven,"
+    },
+    {
+      "t": 3638.42,
+      "text": "when we picked a temperature-sensitive channel and a moisture-sensitive channel that were each mostly blind to the other's target quantity — here,"
+    },
+    {
+      "t": 3646.38,
+      "text": "we're applying the identical principle, but within temperature sounding alone,"
+    },
+    {
+      "t": 3649.99,
+      "text": "picking pairs of channels that are each mostly blind to altitudes the other one is sensitive to."
+    },
+    {
+      "t": 3656.14,
+      "text": "Slide sixteen rounds out this session by zooming into the actual microwave absorption spectrum itself — the real physical reason why specific frequencies like sixty gigahertz and one hundred eighty-three gigahertz get chosen as sounding channels in the first place."
+    },
+    {
+      "t": 3670.6,
+      "text": "This is a real chart,"
+    },
+    {
+      "t": 3672.41,
+      "text": "from a 1998 paper by Solheim and colleagues in Radio Science — the very same paper credited back in slide eleven's table — plotting the logarithm of absorption,"
+    },
+    {
+      "t": 3682.53,
+      "text": "in decibels per kilometer, against frequency, across a range from ten to eighty gigahertz."
+    },
+    {
+      "t": 3687.59,
+      "text": "The chart shows this at two different pressure levels, five hundred millibars and one thousand thirteen millibars,"
+    },
+    {
+      "t": 3693.48,
+      "text": "which is roughly sea level pressure, with separate curves for water vapor, for oxygen, for cloud liquid water,"
+    },
+    {
+      "t": 3699.71,
+      "text": "and for the combined total absorption,"
+    },
+    {
+      "t": 3701.79,
+      "text": "plus an overlay marking the frequency ranges that radiometers are actually tuned to use."
+    },
+    {
+      "t": 3706.64,
+      "text": "The lecturer's instruction here is simply:"
+    },
+    {
+      "t": 3708.72,
+      "text": "find the water vapor line near twenty-two gigahertz, and the oxygen band near sixty gigahertz."
+    },
+    {
+      "t": 3713.92,
+      "text": "Reading the chart directly:"
+    },
+    {
+      "t": 3715.3,
+      "text": "the water vapor line shows up as a sharp,"
+    },
+    {
+      "t": 3718.42,
+      "text": "localized absorption peak right around twenty-two gigahertz — you can see it as a distinct bump on the water-vapor curve and on the total curve at one thousand thirteen millibars,"
+    },
+    {
+      "t": 3728.82,
+      "text": "and it's noticeably smaller than another, much larger feature further to the right on the same chart."
+    },
+    {
+      "t": 3734.7,
+      "text": "That larger feature is the oxygen band:"
+    },
+    {
+      "t": 3737.13,
+      "text": "a broad, much taller absorption peak centered near sixty gigahertz,"
+    },
+    {
+      "t": 3740.59,
+      "text": "visible as a large hump on the oxygen curve and on the total curves,"
+    },
+    {
+      "t": 3745.44,
+      "text": "and it overlaps directly with the marked radiometer tuning ranges on the chart."
+    },
+    {
+      "t": 3749.94,
+      "text": "These are, of course,"
+    },
+    {
+      "t": 3751.33,
+      "text": "the exact same two gas features already introduced in slide eleven's channel table — oxygen near sixty gigahertz for temperature sounding,"
+    },
+    {
+      "t": 3758.6,
+      "text": "water vapor for humidity sounding — except here we're looking directly at the raw absorption spectrum itself,"
+    },
+    {
+      "t": 3764.49,
+      "text": "rather than at a summary table, and we can see exactly why these particular frequencies were chosen:"
+    },
+    {
+      "t": 3770.37,
+      "text": "they sit right on top of real,"
+    },
+    {
+      "t": 3772.8,
+      "text": "physically strong absorption features of the gas each channel is meant to sense."
+    },
+    {
+      "t": 3777.3,
+      "text": "The twenty-two gigahertz line, by the way, is a second water-vapor feature,"
+    },
+    {
+      "t": 3781.6,
+      "text": "at a lower frequency than the one hundred eighty-three gigahertz line mentioned back on slide eleven — satellite instruments sometimes use both,"
+    },
+    {
+      "t": 3789.48,
+      "text": "since the lower-frequency line and the higher-frequency line respond somewhat differently to different conditions."
+    },
+    {
+      "t": 3794.49,
+      "text": "One more detail worth noticing on this chart, if you look closely at the two pressure curves:"
+    },
+    {
+      "t": 3800.59,
+      "text": "the absorption features at five hundred millibars are narrower and sharper than the corresponding features at one thousand thirteen millibars,"
+    },
+    {
+      "t": 3807.75,
+      "text": "the near-surface pressure."
+    },
+    {
+      "t": 3808.83,
+      "text": "This broadening at higher pressure is a real physical effect, called pressure broadening — down near the surface,"
+    },
+    {
+      "t": 3815.28,
+      "text": "where molecules are packed more densely and collide with each other far more frequently,"
+    },
+    {
+      "t": 3820.29,
+      "text": "each collision very slightly perturbs the exact frequency at which a molecule can absorb,"
+    },
+    {
+      "t": 3825.31,
+      "text": "which smears what would otherwise be an infinitely sharp absorption line out into a broader hump."
+    },
+    {
+      "t": 3831.04,
+      "text": "Higher up, at five hundred millibars, the air is thinner, collisions are rarer,"
+    },
+    {
+      "t": 3835.93,
+      "text": "and the same absorption feature stays narrower and closer to its natural, undisturbed frequency."
+    },
+    {
+      "t": 3841.2,
+      "text": "This is actually a second,"
+    },
+    {
+      "t": 3843.08,
+      "text": "independent reason — beyond the weighting-function argument from slides thirteen and fourteen — why satellite sounding can extract altitude information at all:"
+    },
+    {
+      "t": 3851.36,
+      "text": "the shape of an absorption line itself subtly encodes which pressure level, and therefore which altitude,"
+    },
+    {
+      "t": 3857.37,
+      "text": "it's really probing."
+    },
+    {
+      "t": 3858.5,
+      "text": "So that's session three."
+    },
+    {
+      "t": 3860.01,
+      "text": "We've gone from an intuitive bell-shaped diagram, to a precise weighting-function formula,"
+    },
+    {
+      "t": 3864.52,
+      "text": "to a real instrument's fourteen overlapping channel curves,"
+    },
+    {
+      "t": 3867.53,
+      "text": "and finally down to the raw molecular absorption spectrum that explains why those specific frequencies were chosen in the first place."
+    },
+    {
+      "t": 3875.43,
+      "text": "In our final session, we're going to step back one more level,"
+    },
+    {
+      "t": 3879.95,
+      "text": "and ask the most practical question of all:"
+    },
+    {
+      "t": 3882.96,
+      "text": "given all of this — given noisy measurements, overlapping weighting functions,"
+    },
+    {
+      "t": 3887.1,
+      "text": "and incomplete information — how does anyone actually compute a usable temperature and humidity profile out of satellite data?"
+    },
+    {
+      "t": 3894.27,
+      "text": "That's the forward and inverse problem, and the optimal-estimation method that solves it."
+    },
+    {
+      "t": 3899.17,
+      "text": "SESSION 4 — The forward and inverse problem,"
+    },
+    {
+      "t": 3902.19,
+      "text": "and optimal estimation (slides 17 and 18) One more quick recap before this final stretch."
+    },
+    {
+      "t": 3907.85,
+      "text": "Session three took us from a one-layer picture to the whole atmospheric column:"
+    },
+    {
+      "t": 3912.75,
+      "text": "the competing demands of enough emission versus enough transmission-to-space produced a bell-shaped weighting function,"
+    },
+    {
+      "t": 3918.01,
+      "text": "peaking at some intermediate altitude rather than at the surface or the top of the atmosphere; we met a real instrument,"
+    },
+    {
+      "t": 3925.9,
+      "text": "AMSU, with fourteen channels whose weighting functions peak at different, sometimes overlapping, altitudes,"
+    },
+    {
+      "t": 3930.78,
+      "text": "and learned that picking well-separated pairs of channels is how you actually resolve upper-level warming from lower-level warming; and we looked at the raw microwave absorption spectrum itself,"
+    },
+    {
+      "t": 3941.3,
+      "text": "finding the water-vapor line near twenty-two gigahertz and the oxygen band near sixty gigahertz,"
+    },
+    {
+      "t": 3946.56,
+      "text": "with pressure broadening explaining why those features look different at five hundred millibars than at the surface."
+    },
+    {
+      "t": 3952.94,
+      "text": "Now we're going to take all of that — weighting functions, overlapping channels,"
+    },
+    {
+      "t": 3957.83,
+      "text": "noisy measurements — and ask the genuinely practical question:"
+    },
+    {
+      "t": 3961.21,
+      "text": "given all of it, how does anyone compute an actual usable profile?"
+    },
+    {
+      "t": 3965.72,
+      "text": "We've spent this whole lecture building up physics:"
+    },
+    {
+      "t": 3968.56,
+      "text": "Planck's law, the Beer-Bouguer-Lambert law, Schwarzschild's equation, weighting functions."
+    },
+    {
+      "t": 3971.75,
+      "text": "Slide seventeen is where all of that physics gets reorganized into a clean,"
+    },
+    {
+      "t": 3976.37,
+      "text": "general mathematical frame — one that applies not just to atmospheric soundings,"
+    },
+    {
+      "t": 3980.63,
+      "text": "but to basically any remote-sensing retrieval problem you'll ever encounter."
+    },
+    {
+      "t": 3984.19,
+      "text": "The slide gives us one boxed equation:"
+    },
+    {
+      "t": 3986.67,
+      "text": "y equals F of x, plus epsilon."
+    },
+    {
+      "t": 3989.16,
+      "text": "Let's unpack every symbol."
+    },
+    {
+      "t": 3990.58,
+      "text": "x is called the state — it's the thing we actually want to know, and in our context,"
+    },
+    {
+      "t": 3996.97,
+      "text": "it's a vector containing the temperatures and the moisture values at a whole set of selected pressure levels,"
+    },
+    {
+      "t": 4003.37,
+      "text": "stacked up as one long list of numbers; it might also include surface properties,"
+    },
+    {
+      "t": 4008.34,
+      "text": "like surface temperature or surface emissivity, if those matter for the particular retrieval."
+    },
+    {
+      "t": 4012.96,
+      "text": "F is the forward model — this is the physics,"
+    },
+    {
+      "t": 4016.51,
+      "text": "literally everything we've built in this lecture so far:"
+    },
+    {
+      "t": 4019.7,
+      "text": "Planck's law, the Beer-Lambert extinction law, Schwarzschild's equation, the weighting functions — all of that machinery,"
+    },
+    {
+      "t": 4025.54,
+      "text": "bundled together into one function that takes a hypothetical atmospheric state x and predicts exactly what radiance each of the satellite's channels would measure if that state were the true state of the atmosphere."
+    },
+    {
+      "t": 4037.94,
+      "text": "y is the vector of actual channel observations — what the instrument really measured."
+    },
+    {
+      "t": 4043.05,
+      "text": "And epsilon is the error term,"
+    },
+    {
+      "t": 4045.24,
+      "text": "capturing everything that isn't perfectly accounted for by F — instrument noise in the measurements,"
+    },
+    {
+      "t": 4050.71,
+      "text": "and also any limitations or approximations baked into the forward model itself, since F is never a perfect,"
+    },
+    {
+      "t": 4057.27,
+      "text": "flawless representation of the real atmosphere's physics."
+    },
+    {
+      "t": 4059.83,
+      "text": "With that one equation in hand, we can define our two problems precisely,"
+    },
+    {
+      "t": 4064.32,
+      "text": "and both definitions are printed directly on this slide — they're not open questions for you to puzzle out,"
+    },
+    {
+      "t": 4070.88,
+      "text": "they're the formal setup the rest of the lecture, and really the rest of this entire sub-field,"
+    },
+    {
+      "t": 4076.75,
+      "text": "is built on."
+    },
+    {
+      "t": 4077.79,
+      "text": "The forward problem is:"
+    },
+    {
+      "t": 4079.17,
+      "text": "given a profile x, what would the instrument measure?"
+    },
+    {
+      "t": 4082.28,
+      "text": "That's the easy direction — you plug a hypothetical atmospheric state into F,"
+    },
+    {
+      "t": 4086.77,
+      "text": "and F spits out a predicted set of channel radiances."
+    },
+    {
+      "t": 4090.23,
+      "text": "We've effectively been doing forward-problem calculations all through sessions one, two, and three,"
+    },
+    {
+      "t": 4094.72,
+      "text": "every time we computed what radiance or brightness temperature a given layer, at a given temperature, would produce."
+    },
+    {
+      "t": 4100.94,
+      "text": "The inverse problem is the hard direction, and it's the one that actually matters for real satellite retrievals:"
+    },
+    {
+      "t": 4107.15,
+      "text": "given the measurements y, which profiles x are plausible?"
+    },
+    {
+      "t": 4110.26,
+      "text": "Notice I said \"which profiles are plausible,\" not \"what is the one true profile\" — and that phrasing is deliberate,"
+    },
+    {
+      "t": 4117.74,
+      "text": "because, as we discussed all the way back on slide five,"
+    },
+    {
+      "t": 4121.85,
+      "text": "a given set of channel measurements doesn't uniquely pin down one single atmospheric state."
+    },
+    {
+      "t": 4127.08,
+      "text": "Different profiles can, in principle, produce very similar — or even identical — sets of channel radiances,"
+    },
+    {
+      "t": 4133.43,
+      "text": "especially given realistic measurement noise and overlapping weighting functions like the ones we saw in slide fifteen's AMSU example."
+    },
+    {
+      "t": 4140.53,
+      "text": "This formal y-equals-F-of-x-plus-epsilon frame is exactly the structure that sits underneath slide three and four's real retrieval example,"
+    },
+    {
+      "t": 4147.26,
+      "text": "and underneath slide eleven's channel-combination reasoning — all of that intuitive,"
+    },
+    {
+      "t": 4151.37,
+      "text": "physical reasoning we built up earlier in this lecture is really the inverse problem, described informally,"
+    },
+    {
+      "t": 4157.35,
+      "text": "and now we finally have the precise mathematical language for it."
+    },
+    {
+      "t": 4161.46,
+      "text": "And it sets up directly for the actual solution method, on the final slide."
+    },
+    {
+      "t": 4166.69,
+      "text": "Slide eighteen answers the inverse problem with a method called optimal estimation,"
+    },
+    {
+      "t": 4170.92,
+      "text": "and it gives us three boxed quantities."
+    },
+    {
+      "t": 4173.38,
+      "text": "First, the residual:"
+    },
+    {
+      "t": 4174.43,
+      "text": "r equals y minus F of x — literally, the difference between what the instrument actually measured, y,"
+    },
+    {
+      "t": 4180.77,
+      "text": "and what the forward model predicts it would measure, F of x,"
+    },
+    {
+      "t": 4184.99,
+      "text": "for some candidate state x you're currently considering."
+    },
+    {
+      "t": 4187.81,
+      "text": "If your candidate state x is a perfect match for reality, and the forward model is flawless,"
+    },
+    {
+      "t": 4193.79,
+      "text": "this residual would be zero; in practice it never is exactly zero, because of noise and modeling imperfections,"
+    },
+    {
+      "t": 4200.13,
+      "text": "but you want it to be small."
+    },
+    {
+      "t": 4202.59,
+      "text": "Second, delta:"
+    },
+    {
+      "t": 4203.29,
+      "text": "delta equals x minus x sub a — the difference between your candidate state x and a background,"
+    },
+    {
+      "t": 4209.63,
+      "text": "or prior, state, written x sub a,"
+    },
+    {
+      "t": 4212.09,
+      "text": "which represents your best guess of the atmospheric profile before you even look at the satellite's measurements — typically coming from a short-range weather forecast."
+    },
+    {
+      "t": 4220.89,
+      "text": "This is exactly the \"background\" mentioned back on slide four,"
+    },
+    {
+      "t": 4224.28,
+      "text": "when we first described Level 2 retrievals as combining radiances with a forecast."
+    },
+    {
+      "t": 4228.69,
+      "text": "Third, and this is the key result that ties the whole lecture together, the cost function:"
+    },
+    {
+      "t": 4234.11,
+      "text": "J of x, equals r transpose, times S sub e inverse, times r, plus delta transpose,"
+    },
+    {
+      "t": 4239.53,
+      "text": "times S sub a inverse, times delta."
+    },
+    {
+      "t": 4241.9,
+      "text": "Before we take it apart, a quick word on the notation,"
+    },
+    {
+      "t": 4245.63,
+      "text": "since seeing a transpose symbol and a matrix inverse in the same formula can look intimidating if you haven't worked with vectors and matrices in a while."
+    },
+    {
+      "t": 4254.78,
+      "text": "Remember that r and delta are vectors — ordered lists of numbers, one entry per channel for r,"
+    },
+    {
+      "t": 4260.88,
+      "text": "one entry per atmospheric level for delta — not single numbers."
+    },
+    {
+      "t": 4264.61,
+      "text": "The transpose, marked with that superscript T, just flips a column of numbers into a row of numbers,"
+    },
+    {
+      "t": 4270.22,
+      "text": "which is the standard trick for turning a vector into something you can multiply against a matrix to produce a single number out the other end,"
+    },
+    {
+      "t": 4278.33,
+      "text": "rather than another vector or a whole matrix."
+    },
+    {
+      "t": 4280.83,
+      "text": "And S sub e inverse and S sub a inverse are matrices, not single numbers either — specifically,"
+    },
+    {
+      "t": 4286.44,
+      "text": "they're the mathematical inverses of the covariance matrices S sub e and S sub a,"
+    },
+    {
+      "t": 4291.12,
+      "text": "which is the matrix version of \"dividing by\" a covariance,"
+    },
+    {
+      "t": 4294.24,
+      "text": "exactly the same role that dividing by a variance plays in the single-number version of a weighted average you may have seen in basic statistics."
+    },
+    {
+      "t": 4302.03,
+      "text": "So the whole expression r transpose S sub e inverse r is really just a generalized,"
+    },
+    {
+      "t": 4307.32,
+      "text": "multi-channel version of \"take each channel's residual, divide by how uncertain that channel's measurement is, square it,"
+    },
+    {
+      "t": 4312.94,
+      "text": "and add all the channels up\" — and delta transpose S sub a inverse delta is the same idea,"
+    },
+    {
+      "t": 4319.23,
+      "text": "applied to the prior instead of the observations."
+    },
+    {
+      "t": 4321.87,
+      "text": "Once you see it that way, the structure stops looking exotic:"
+    },
+    {
+      "t": 4325.51,
+      "text": "it's a weighted sum of squared errors,"
+    },
+    {
+      "t": 4327.83,
+      "text": "just written in matrix notation so it handles many channels and many levels at once,"
+    },
+    {
+      "t": 4332.79,
+      "text": "including any correlations between them that the off-diagonal entries of S sub e and S sub a might encode."
+    },
+    {
+      "t": 4339.07,
+      "text": "Let's take this apart slowly, because it looks intimidating but the idea behind it is actually very intuitive."
+    },
+    {
+      "t": 4345.03,
+      "text": "The first term, r transpose S sub e inverse r,"
+    },
+    {
+      "t": 4348.12,
+      "text": "is a penalty for how badly your candidate state x fails to match the actual satellite measurements — it's built from the residual r we just defined,"
+    },
+    {
+      "t": 4356.47,
+      "text": "and it's weighted by S sub e inverse,"
+    },
+    {
+      "t": 4358.94,
+      "text": "where S sub e is something called the observation error covariance,"
+    },
+    {
+      "t": 4362.34,
+      "text": "essentially a matrix encoding how much you trust each channel's measurement,"
+    },
+    {
+      "t": 4365.74,
+      "text": "and how those channels' errors relate to each other."
+    },
+    {
+      "t": 4368.52,
+      "text": "The second term, delta transpose S sub a inverse delta,"
+    },
+    {
+      "t": 4371.62,
+      "text": "is a penalty for how far your candidate state x has wandered away from the background guess x sub a,"
+    },
+    {
+      "t": 4377.8,
+      "text": "and it's weighted by S sub a inverse, where S sub a is the prior covariance,"
+    },
+    {
+      "t": 4382.75,
+      "text": "a matrix encoding how much you trust the background guess itself,"
+    },
+    {
+      "t": 4386.15,
+      "text": "and how uncertain each piece of it is."
+    },
+    {
+      "t": 4388.62,
+      "text": "Optimal estimation, in a nutshell,"
+    },
+    {
+      "t": 4390.43,
+      "text": "is the process of searching over possible states x to find the one that makes this total cost J of x as small as possible — in other words,"
+    },
+    {
+      "t": 4400.95,
+      "text": "finding the atmospheric profile that best balances two competing demands:"
+    },
+    {
+      "t": 4404.58,
+      "text": "matching the satellite's actual measurements as closely as possible, while not straying too far from a sensible,"
+    },
+    {
+      "t": 4410.74,
+      "text": "physically reasonable background guess."
+    },
+    {
+      "t": 4412.19,
+      "text": "That balance is exactly how the ambiguity we kept running into throughout this lecture — several layers contributing to the same radiance,"
+    },
+    {
+      "t": 4420.17,
+      "text": "back on slide five; overlapping AMSU weighting functions,"
+    },
+    {
+      "t": 4423.07,
+      "text": "back on slide fifteen; the forward problem's note that measurements alone don't pin down a unique state,"
+    },
+    {
+      "t": 4429.24,
+      "text": "just now on slide seventeen — actually gets resolved in practice."
+    },
+    {
+      "t": 4433.23,
+      "text": "You don't solve the inverse problem by algebra alone; you solve it by minimizing this cost function,"
+    },
+    {
+      "t": 4439.39,
+      "text": "letting the background guess fill in exactly the information the measurements themselves can't fully determine."
+    },
+    {
+      "t": 4444.83,
+      "text": "And the lecturer leaves us with one final open question, right here on the very last slide,"
+    },
+    {
+      "t": 4450.06,
+      "text": "and it's a lovely one to close the lecture with,"
+    },
+    {
+      "t": 4453.13,
+      "text": "because the answer falls straight out of the structure of the cost function we just built,"
+    },
+    {
+      "t": 4458.05,
+      "text": "if you look at it the right way:"
+    },
+    {
+      "t": 4460.5,
+      "text": "if an observation becomes noisier, should its residual count for more, or for less,"
+    },
+    {
+      "t": 4464.81,
+      "text": "in that total cost J of x?"
+    },
+    {
+      "t": 4466.96,
+      "text": "Think about what \"noisier\" means mathematically:"
+    },
+    {
+      "t": 4468.8,
+      "text": "it means a bigger observation-error variance for that channel,"
+    },
+    {
+      "t": 4471.57,
+      "text": "which means a bigger entry in the matrix S sub e."
+    },
+    {
+      "t": 4474.95,
+      "text": "Now look back at the cost function — that channel's contribution to J of x is weighted by S sub e inverse,"
+    },
+    {
+      "t": 4481.71,
+      "text": "the inverse of that covariance matrix."
+    },
+    {
+      "t": 4483.55,
+      "text": "A bigger S sub e gives you a smaller S sub e inverse — inverting a matrix flips big numbers into small ones,"
+    },
+    {
+      "t": 4490.62,
+      "text": "roughly speaking — so for a noisier channel,"
+    },
+    {
+      "t": 4493.08,
+      "text": "the exact same-sized residual r ends up contributing less to the total cost."
+    },
+    {
+      "t": 4497.07,
+      "text": "The answer is:"
+    },
+    {
+      "t": 4498.0,
+      "text": "less."
+    },
+    {
+      "t": 4498.3,
+      "text": "A noisier observation should count for less, and the cost function automatically does exactly that,"
+    },
+    {
+      "t": 4503.4,
+      "text": "with no extra engineering required — it falls straight out of the weighting by S sub e inverse."
+    },
+    {
+      "t": 4509.52,
+      "text": "And there's a lovely symmetry to this, worth noticing on your way out:"
+    },
+    {
+      "t": 4513.94,
+      "text": "the optimal estimate automatically down-weights noisy channels relative to more precise ones,"
+    },
+    {
+      "t": 4518.02,
+      "text": "and by exactly the same mathematical logic, it automatically leans more heavily on the background guess,"
+    },
+    {
+      "t": 4523.46,
+      "text": "x sub a, in precisely those directions where the real measurements happen to be least reliable."
+    },
+    {
+      "t": 4528.9,
+      "text": "The method doesn't need to be told, by hand,"
+    },
+    {
+      "t": 4531.96,
+      "text": "which channels to trust more — trust is built directly into the shape of the cost function itself,"
+    },
+    {
+      "t": 4538.08,
+      "text": "through the covariance matrices S sub e and S sub a."
+    },
+    {
+      "t": 4541.82,
+      "text": "It's worth knowing that this exact mathematical structure — a cost function balancing an observation term against a background term,"
+    },
+    {
+      "t": 4548.62,
+      "text": "each weighted by its own error covariance — isn't unique to satellite soundings."
+    },
+    {
+      "t": 4553.04,
+      "text": "It's the same core idea behind data assimilation in numerical weather prediction,"
+    },
+    {
+      "t": 4557.38,
+      "text": "the process by which weather centers blend satellite data, weather balloon data, surface observations,"
+    },
+    {
+      "t": 4562.44,
+      "text": "and aircraft reports together with a short-range forecast to produce the best possible estimate of the current state of the atmosphere,"
+    },
+    {
+      "t": 4570.04,
+      "text": "before running the next forecast forward in time."
+    },
+    {
+      "t": 4572.93,
+      "text": "Techniques with names like four-dimensional variational assimilation, or the Kalman filter, are, at their mathematical core,"
+    },
+    {
+      "t": 4578.72,
+      "text": "solving a cost function with exactly this same two-term shape — match the observations,"
+    },
+    {
+      "t": 4583.78,
+      "text": "weighted by how much you trust them, while not straying too far from a background guess,"
+    },
+    {
+      "t": 4589.56,
+      "text": "weighted by how much you trust that."
+    },
+    {
+      "t": 4592.1,
+      "text": "So everything we just derived for retrieving one atmospheric profile from one set of satellite channels is, structurally,"
+    },
+    {
+      "t": 4598.6,
+      "text": "a small-scale version of the same machinery that produces the weather forecast you check on your phone every morning."
+    },
+    {
+      "t": 4605.47,
+      "text": "And that brings us to the end of Lecture six."
+    },
+    {
+      "t": 4609.09,
+      "text": "Let's quickly recap the whole arc we just walked through, because it's a satisfying one."
+    },
+    {
+      "t": 4614.7,
+      "text": "We started with Planck's law and the idea of brightness temperature — the inverse mapping from measured radiance back to an equivalent blackbody temperature."
+    },
+    {
+      "t": 4623.67,
+      "text": "We built the Beer-Bouguer-Lambert law, to describe how radiation weakens as it crosses absorbing or scattering material,"
+    },
+    {
+      "t": 4630.02,
+      "text": "worked that into optical depth and transmittance, and tested it directly in Exercise one's aerosol layer."
+    },
+    {
+      "t": 4636.0,
+      "text": "We added emission to extinction, and derived Schwarzschild's equation,"
+    },
+    {
+      "t": 4639.37,
+      "text": "the single equation that governs radiative transfer through any absorbing-and-emitting layer, then solved it explicitly,"
+    },
+    {
+      "t": 4644.98,
+      "text": "twice — once for infrared radiance in Exercise two,"
+    },
+    {
+      "t": 4648.34,
+      "text": "once for microwave brightness temperature in Exercise three — and in both cases watched the outgoing signal get pulled from whatever's behind a layer,"
+    },
+    {
+      "t": 4657.31,
+      "text": "toward that layer's own temperature."
+    },
+    {
+      "t": 4659.18,
+      "text": "We zoomed out to the whole atmospheric column,"
+    },
+    {
+      "t": 4661.82,
+      "text": "and found that the competing demands of \"enough emission\" and \"enough transmission to space\" produce a bell-shaped weighting function that peaks at some intermediate altitude,"
+    },
+    {
+      "t": 4670.08,
+      "text": "and we saw a real instrument, AMSU, with fourteen overlapping channels,"
+    },
+    {
+      "t": 4673.72,
+      "text": "each one tuned to probe a different slice of that column."
+    },
+    {
+      "t": 4677.35,
+      "text": "And finally, we wrapped all of that physics into the clean,"
+    },
+    {
+      "t": 4680.99,
+      "text": "formal language of the forward and inverse problem,"
+    },
+    {
+      "t": 4683.63,
+      "text": "and watched optimal estimation resolve the fundamental ambiguity that had been lurking in this lecture since slide five — several layers contributing to one measurement — by balancing the actual satellite data against a sensible background guess,"
+    },
+    {
+      "t": 4695.85,
+      "text": "with each piece weighted by exactly how much you trust it."
+    },
+    {
+      "t": 4699.49,
+      "text": "In the next part of this series,"
+    },
+    {
+      "t": 4701.8,
+      "text": "we'll move on from this radiative-transfer foundation to see how these retrieval ideas connect to the rest of the course."
+    },
+    {
+      "t": 4708.41,
+      "text": "For now,"
+    },
+    {
+      "t": 4708.96,
+      "text": "make sure you work through the checkpoint questions coming up — they pull directly from this lecture's own quiz bank,"
+    },
+    {
+      "t": 4714.42,
+      "text": "and they'll test you on every one of the ideas we just covered,"
+    },
+    {
+      "t": 4717.98,
+      "text": "from Planck's law all the way through to the cost function on the very last slide."
+    }
+  ]
+}

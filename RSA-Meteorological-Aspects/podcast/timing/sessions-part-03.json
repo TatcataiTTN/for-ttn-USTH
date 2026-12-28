@@ -1,0 +1,25 @@
+{
+  "part": "03",
+  "sessions": [
+    {
+      "t": 248.57,
+      "title": "Session 1 — Digital images & radiometric resolution (slides 1-10) (~17 min)"
+    },
+    {
+      "t": 1252.76,
+      "title": "Session 2 — Point operations: stretch, gamma, histogram equalization (slides 11-17) (~19 min)"
+    },
+    {
+      "t": 2416.38,
+      "title": "Session 3 — User-defined curves: ZA, BD/Dvorak, and MB (slides 18-26) (~14 min)"
+    },
+    {
+      "t": 3228.87,
+      "title": "Session 4 — Color composites & band-math RGB products (slides 27-36) (~13 min)"
+    },
+    {
+      "t": 4030.07,
+      "title": "Session 5 — Spatial filters & Python practice (slides 37-44) (~27 min)"
+    }
+  ]
+}

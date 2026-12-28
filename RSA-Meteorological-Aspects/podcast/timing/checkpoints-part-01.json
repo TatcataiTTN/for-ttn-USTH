@@ -1,0 +1,763 @@
+{
+  "part": "01",
+  "checkpoints": [
+    {
+      "t": 1414.11,
+      "label": "Quiz check — 4 question(s) from Session 2",
+      "url": "../lectures/L1.html",
+      "questions": [
+        {
+          "source": "L1",
+          "id": "h01",
+          "q": "What was the first satellite to return weather-related information (1959)?",
+          "opts": [
+            "Vanguard 2",
+            "Sputnik 1",
+            "Explorer VII",
+            "TIROS-1"
+          ],
+          "correct": 0,
+          "explain": "Vanguard 2 (USA, 1959) returned cloud-cover distribution and information on the density of the upper atmosphere."
+        },
+        {
+          "source": "L1",
+          "id": "h02",
+          "q": "Explorer VII (13 Oct 1959) is remembered for being the first satellite to make what kind of measurement?",
+          "opts": [
+            "Atmospheric water-vapor sounding",
+            "Earth radiation budget measurements from space",
+            "Sea-surface wind speed by microwave scatterometer",
+            "Cloud-top temperature by infrared radiometer"
+          ],
+          "correct": 1,
+          "explain": "Explorer VII made the first Earth radiation budget measurements from space, initiating global climate studies."
+        },
+        {
+          "source": "L1",
+          "id": "h03",
+          "q": "TIROS-1 (1960) is historically important as:",
+          "opts": [
+            "the first geostationary weather satellite (a common misreading of this section of the lecture)",
+            "the first satellite to profile temperature (a common misreading of this section of the lecture)",
+            "the first successful low-Earth-orbit weather satellite",
+            "the first satellite with a microwave sounder (a common misreading of this section of the lecture)"
+          ],
+          "correct": 2,
+          "explain": "TIROS-1 (NASA) operated 78 days and returned 22,952 images; it was the first successful LEO weather satellite, inclination 48.38 deg, period 98.76 min, altitude 631-665 km."
+        },
+        {
+          "source": "L1",
+          "id": "h04",
+          "q": "ATS-1 (1966), the first geostationary meteorological satellite, mainly demonstrated the ability to see:",
+          "opts": [
+            "lightning flash rate over the tropics (a common misreading of this section of the lecture)",
+            "sea-ice extent at the poles (a common misreading of this section of the lecture)",
+            "cloud motions, continuously from one fixed viewpoint",
+            "ocean colour for chlorophyll mapping (a common misreading of this section of the lecture)"
+          ],
+          "correct": 2,
+          "explain": "Verner Suomi summarised the LEO/GEO contrast from ATS-1: \"the weather moves - not the satellite\"; LEO shows where the clouds ARE, GEO shows where the clouds are GOING."
+        }
+      ]
+    },
+    {
+      "t": 2295.15,
+      "label": "Quiz check — 4 question(s) from Session 2",
+      "url": "../lectures/L1.html",
+      "questions": [
+        {
+          "source": "L1",
+          "id": "h05",
+          "q": "Nimbus 1 (1964) achieved the first day-and-night global feature mapping by combining radiometers in which two bands?",
+          "opts": [
+            "Visible (VIS) and infrared (IR)",
+            "Microwave and visible (a common misreading of this section of the lecture)",
+            "Water-vapor channel and radar (a common misreading of this section of the lecture)",
+            "Ultraviolet and near-infrared (a common misreading of this section of the lecture)"
+          ],
+          "correct": 0,
+          "explain": "The slide states Nimbus 1 carried VIS and IR radiometers; IR does not need daylight, so combining the two gave the first day-and-night mapping (achieved Aug 1964)."
+        },
+        {
+          "source": "L1",
+          "id": "h06",
+          "q": "Nimbus-5 (1972) was the first satellite to carry what kind of instrument, valued because its signal passes through most clouds?",
+          "opts": [
+            "A visible-light camera",
+            "An infrared window radiometer",
+            "A microwave sounding device",
+            "A lidar altimeter"
+          ],
+          "correct": 2,
+          "explain": "Nimbus-5 (1972) carried the first microwave sounding device; unlike VIS/IR, microwave radiation is largely unaffected by non-precipitating clouds, so it can sound temperature/humidity even under cloud cover."
+        },
+        {
+          "source": "L1",
+          "id": "h07",
+          "q": "The first satellite temperature-profile retrievals (1969) used the Satellite Infrared Spectrometer (SIRS) aboard:",
+          "opts": [
+            "TIROS-1",
+            "Nimbus-5",
+            "Meteosat-1",
+            "Nimbus-3"
+          ],
+          "correct": 3,
+          "explain": "Smith et al. (Monthly Weather Review, 1970) reported the first temperature-profile retrievals from SIRS aboard Nimbus-3."
+        },
+        {
+          "source": "L1",
+          "id": "h08",
+          "q": "Meteosat-1 (1977) was the first geostationary satellite to add which new imaging capability?",
+          "opts": [
+            "Microwave sounding (a common misreading of this section of the lecture)",
+            "Water-vapor imaging",
+            "Lightning imaging (a common misreading of this section of the lecture)",
+            "Visible imaging (a common misreading of this section of the lecture)"
+          ],
+          "correct": 1,
+          "explain": "The slide dates Meteosat-1's water-vapor imaging to Nov 1977 -- the first GEO satellite with this capability (VIS/IR imaging for GEO satellites existed earlier, e.g. ATS-1 in 1966)."
+        }
+      ]
+    },
+    {
+      "t": 3735.6,
+      "label": "Quiz check — 3 question(s) from Session 3",
+      "url": "../lectures/L1.html",
+      "questions": [
+        {
+          "source": "L1",
+          "id": "o01",
+          "q": "Using Kepler's third law with TIROS-1's mean altitude (648 km), the computed orbital period is about:",
+          "opts": [
+            "190 minutes (a common misreading of this section of the lecture)",
+            "97.5 minutes",
+            "24 hours (a common misreading of this section of the lecture)",
+            "12 hours (a common misreading of this section of the lecture)"
+          ],
+          "correct": 1,
+          "explain": "Two independent methods (Kepler's third law with GM_earth, and scaling from the Moon's own orbit) both give ~97-98 min, close to the slide's stated 98.76 min -- see verify_lecture1.py section 1."
+        },
+        {
+          "source": "L1",
+          "id": "o02",
+          "q": "On a highly eccentric orbit (HEO), where is the satellite's speed slowest?",
+          "opts": [
+            "At apogee (farthest point)",
+            "Exactly halfway between perigee and apogee",
+            "Speed is constant all along a HEO",
+            "At perigee (closest point)"
+          ],
+          "correct": 0,
+          "explain": "By Kepler's second law (equal areas in equal times) and the vis-viva equation, a worked example (perigee 600 km / apogee 39,900 km) gives v_perigee = 9.97 km/s vs v_apogee = 1.50 km/s: slowest at apogee, fastest at perigee."
+        },
+        {
+          "source": "L1",
+          "id": "o03",
+          "q": "A polar-orbiting weather satellite, as shown in the composite-image slide, completes one 360-degree orbit in about:",
+          "opts": [
+            "24 hours (a common misreading of this section of the lecture)",
+            "6 hours (a common misreading of this section of the lecture)",
+            "100 minutes",
+            "12 hours (a common misreading of this section of the lecture)"
+          ],
+          "correct": 2,
+          "explain": "The slide states this directly: \"Satellite makes one orbit (360 deg) in about 100 min\", consistent with a low-Earth polar orbit around 700-800 km altitude."
+        }
+      ]
+    },
+    {
+      "t": 4295.02,
+      "label": "Quiz check — 3 question(s) from Session 3",
+      "url": "../lectures/L1.html",
+      "questions": [
+        {
+          "source": "L1",
+          "id": "o04",
+          "q": "Why does a geostationary (GEO) satellite need to orbit near 35,786 km altitude rather than TIROS-1's few hundred km?",
+          "opts": [
+            "It is the altitude at which solar panels receive the most sunlight year-round (a common misreading of this section of the lecture)",
+            "Higher altitude gives a wider field of view, which is simply more useful for forecasting (a common misreading of this section of the lecture)",
+            "Atmospheric drag below that altitude would destroy the satellite within days (a common misreading of this section of the lecture)",
+            "Its orbital period must match Earth's 23h56m sidereal rotation, and Kepler's third law fixes that period to this altitude"
+          ],
+          "correct": 3,
+          "explain": "Solving Kepler's third law for a period equal to one sidereal day (86164.09 s) gives a ~42,164 km orbit radius, i.e. ~35,786 km above the surface -- verified by two independent methods in verify_lecture1.py section 1."
+        },
+        {
+          "source": "L1",
+          "id": "o05",
+          "q": "Which orbit type is used by GOES, Meteosat and Himawari to give continuous coverage of one fixed region?",
+          "opts": [
+            "Highly elliptical orbit (HEO), altitude 500-39,000 km",
+            "Sun-synchronous LEO, altitude 600-800 km",
+            "Geostationary (GEO), altitude about 35,786 km",
+            "Non-polar LEO, altitude 500-1,500 km"
+          ],
+          "correct": 2,
+          "explain": "The slide's orbit-type table lists GOES (USA), Meteosat (Europe) and Himawari (Japan) under Geostationary (GEO), ~35,786 km, with continuous view of a fixed region -- used for real-time weather monitoring and storm tracking."
+        },
+        {
+          "source": "L1",
+          "id": "o06",
+          "q": "TRMM and GPM, used for tropical rainfall monitoring, fly on which orbit type in the slide's table?",
+          "opts": [
+            "Geostationary (GEO, ~35,786 km) (a common misreading of this section of the lecture)",
+            "Polar-orbiting LEO (NOAA POES, MetOp, Suomi NPP) (a common misreading of this section of the lecture)",
+            "Non-polar LEO (500-1,500 km, regional/tropical coverage)",
+            "Highly elliptical orbit (HEO), polar-focused (a common misreading of this section of the lecture)"
+          ],
+          "correct": 2,
+          "explain": "The slide's table places TRMM and GPM under Non-Polar LEO (500-1,500 km): regional or tropical coverage, for tropical rainfall monitoring, regional weather systems and storms -- distinct from the Polar Orbit row (NOAA POES/MetOp/Suomi NPP, global coverage)."
+        }
+      ]
+    },
+    {
+      "t": 4854.43,
+      "label": "Quiz check — 3 question(s) from Session 3",
+      "url": "../lectures/L1.html",
+      "questions": [
+        {
+          "source": "L1",
+          "id": "o07",
+          "q": "Molniya-type satellites, used to monitor polar regions and auroras, use which orbit type?",
+          "opts": [
+            "Highly elliptical orbit (HEO)",
+            "Sun-synchronous LEO (a common misreading of this section of the lecture)",
+            "Polar-orbiting LEO (a common misreading of this section of the lecture)",
+            "Geostationary (GEO) (a common misreading of this section of the lecture)"
+          ],
+          "correct": 0,
+          "explain": "The slide's table lists Molniya (Russia) under Highly Elliptical (HEO), altitude band 500-39,000 km (perigee to apogee), for high-latitude coverage (polar focus): monitoring polar regions, auroras and seasonal weather patterns."
+        },
+        {
+          "source": "L1",
+          "id": "b01",
+          "q": "In the NCEP operational data-assimilation list on the slide, which instrument type supplies precipitation estimates specifically because it senses in the microwave band?",
+          "opts": [
+            "SSM/I and TRMM TMI (microwave)",
+            "GOES cloud-drift visible winds (a common misreading of this section of the lecture)",
+            "MODIS IR and water-vapor winds (a common misreading of this section of the lecture)",
+            "NOAA-16/17 SBUV ozone profiles (a common misreading of this section of the lecture)"
+          ],
+          "correct": 0,
+          "explain": "The slide's NCEP list assigns \"SSM/I precipitation estimates\" and \"TRMM TMI precipitation estimates\" explicitly; both SSM/I and TMI are microwave imagers -- consistent with microwave being the band that best senses precipitation-sized droplets and passes through non-precipitating cloud (cf. Nimbus-5, slide 11)."
+        },
+        {
+          "source": "L1",
+          "id": "b02",
+          "q": "Cloud-drift wind vectors (tracking cloud motion between images to infer wind) are derived from which bands in the NCEP list?",
+          "opts": [
+            "Visible and infrared (GMS, Meteosat, GOES cloud-drift IR and visible winds)",
+            "Ozone-sensitive ultraviolet (SBUV) (a common misreading of this section of the lecture)",
+            "GPS radio-occultation signals (a common misreading of this section of the lecture)",
+            "Microwave only (SSM/I) (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide"
+          ],
+          "correct": 0,
+          "explain": "The slide lists \"GMS, Meteosat, and GOES cloud drift IR and visible winds\" and \"MODIS IR and water vapor winds\" -- you need an imaged, trackable cloud or moisture feature, which VIS and IR (not microwave sounders) provide at high enough spatial detail."
+        }
+      ]
+    },
+    {
+      "t": 6201.16,
+      "label": "Quiz check — 4 question(s) from Session 4",
+      "url": "../lectures/L1.html",
+      "questions": [
+        {
+          "source": "L1",
+          "id": "m01",
+          "q": "At the same temperature and pressure, which is less dense?",
+          "opts": [
+            "Humid air",
+            "It depends only on pressure, not on humidity",
+            "Dry air",
+            "They have exactly equal density"
+          ],
+          "correct": 0,
+          "explain": "Water vapor's molar mass is only about 0.622 times that of dry air (the slide's own hint: \"water vapour = 0.62 air\"); replacing some dry-air molecules with lighter water-vapor molecules lowers the mixture's density, as confirmed by two independent formulas in verify_lecture1.py section 3."
+        },
+        {
+          "source": "L1",
+          "id": "m02",
+          "q": "Absolute humidity is defined as:",
+          "opts": [
+            "mass of water vapor in a fixed mass of dry air",
+            "ratio of actual to saturation vapor pressure",
+            "mass of water vapor in a fixed total mass of air",
+            "mass of water vapor in a fixed volume of air"
+          ],
+          "correct": 3,
+          "explain": "This is the slide's own definition of absolute humidity; the other three options define specific humidity, mixing ratio and relative humidity respectively."
+        },
+        {
+          "source": "L1",
+          "id": "m03",
+          "q": "For a 2 m^3 air parcel of total mass 2 kg containing 10 g of water vapor, the absolute humidity is:",
+          "opts": [
+            "0.5 g/m^3",
+            "10 g/m^3",
+            "2 g/m^3",
+            "5 g/m^3"
+          ],
+          "correct": 3,
+          "explain": "Absolute humidity = mass of water vapor / volume = 10 g / 2 m^3 = 5 g/m^3 -- verified with exact (sympy) arithmetic in verify_lecture1.py section 4."
+        },
+        {
+          "source": "L1",
+          "id": "m04",
+          "q": "For the same 2 m^3 / 2 kg / 10 g-water-vapor parcel, the specific humidity is:",
+          "opts": [
+            "50 g/kg (5%) (a common misreading of this section of the lecture)",
+            "5 g/kg (0.5%)",
+            "5.03 g/kg (a common misreading of this section of the lecture)",
+            "5 g/m^3 (a common misreading of this section of the lecture)"
+          ],
+          "correct": 1,
+          "explain": "Specific humidity = mass of water vapor / total air mass = 10 g / 2000 g = 0.005 = 5 g/kg. Note the last option (5.03 g/kg) is the MIXING RATIO instead (divided by dry-air mass, 1990 g, not total mass) -- a common mix-up."
+        }
+      ]
+    },
+    {
+      "t": 6988.47,
+      "label": "Quiz check — 3 question(s) from Session 4",
+      "url": "../lectures/L1.html",
+      "questions": [
+        {
+          "source": "L1",
+          "id": "m05",
+          "q": "Relative humidity above 100% means the air is:",
+          "opts": [
+            "simply very humid but still normal",
+            "at its dew point exactly",
+            "supersaturated",
+            "impossible -- RH cannot exceed 100% in nature"
+          ],
+          "correct": 2,
+          "explain": "The slide gives the example of supersaturation in condensation trails (contrails): RH > 100% is supersaturated air, which does occur in nature under the right conditions."
+        },
+        {
+          "source": "L1",
+          "id": "m06",
+          "q": "High-latitude regions often show relative humidity near 100% even though their specific humidity is low. The main reason is:",
+          "opts": [
+            "high-latitude air always contains more total water vapor than tropical air (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "the measuring instruments read incorrectly at low temperature (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "relative humidity is actually independent of temperature by definition (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "cold air holds very little water vapor at saturation, so even a small actual vapor amount is close to that small saturation value"
+          ],
+          "correct": 3,
+          "explain": "Saturation vapor pressure drops steeply with temperature (Clausius-Clapeyron); cold polar air's saturation value is tiny, so even a small absolute amount of vapor pushes RH = e/e_s close to 100%, while the actual (specific) humidity stays low."
+        },
+        {
+          "source": "L1",
+          "id": "m07",
+          "q": "The mixing ratio is defined as the mass of water vapor divided by:",
+          "opts": [
+            "the saturation vapor pressure",
+            "the volume of air",
+            "the total mass of (moist) air in the same volume",
+            "the mass of dry air in the same volume"
+          ],
+          "correct": 3,
+          "explain": "Mixing ratio r = m_v / m_a, where m_a is dry-air mass -- distinct from specific humidity, which divides by TOTAL (moist) mass instead."
+        }
+      ]
+    },
+    {
+      "t": 7775.79,
+      "label": "Quiz check — 3 question(s) from Session 4",
+      "url": "../lectures/L1.html",
+      "questions": [
+        {
+          "source": "L1",
+          "id": "m08",
+          "q": "The dew point is the temperature to which air must be cooled, at constant pressure and moisture, for:",
+          "opts": [
+            "saturation to occur",
+            "the air to reach its wet-bulb temperature",
+            "the relative humidity to reach 50%",
+            "condensation to stop"
+          ],
+          "correct": 0,
+          "explain": "This is the slide's own definition; and while cooling toward the dew point, the actual vapor pressure stays fixed until saturation (the mixing ratio does not change as long as nothing condenses)."
+        },
+        {
+          "source": "L1",
+          "id": "m09",
+          "q": "A high dew point indicates:",
+          "opts": [
+            "high relative humidity regardless of actual moisture",
+            "high water-vapor content",
+            "low water-vapor content",
+            "low air temperature"
+          ],
+          "correct": 1,
+          "explain": "Dew point tracks the actual vapor pressure directly: the more water vapor present, the higher the temperature needed to reach saturation, so dew point rises with moisture content, almost independently of the actual air temperature."
+        },
+        {
+          "source": "L1",
+          "id": "m10",
+          "q": "Air has a fixed dew point of 15 degC (actual vapor pressure e ~ 17 hPa). As it cools from 28 degC to 20 degC at constant pressure, its relative humidity goes approximately from:",
+          "opts": [
+            "100% to 100% (no change)",
+            "73% to 45%",
+            "45% to 73%",
+            "15% to 20%"
+          ],
+          "correct": 2,
+          "explain": "With e fixed at es(15 degC) ~ 17.0 hPa (two independent methods agree), RH = e/es(T) rises as T falls because es(T) itself falls: RH(28degC)=45.1-45.2%, RH(20degC)=72.9-73.0% -- see verify_lecture1.py section 7."
+        }
+      ]
+    },
+    {
+      "t": 9214.16,
+      "label": "Quiz check — 4 question(s) from Session 5",
+      "url": "../lectures/L1.html",
+      "questions": [
+        {
+          "source": "L1",
+          "id": "s01",
+          "q": "In Hanoi, radiosonde balloons are launched from the Lang station, roughly at which local times?",
+          "opts": [
+            "Before 7pm and 7am",
+            "Noon and midnight",
+            "Every 3 hours around the clock",
+            "Only at sunrise"
+          ],
+          "correct": 0,
+          "explain": "The slide names the Hanoi Lang station (62 Nguyen Chi Thanh) with launches before 7pm and 7am, and notes the balloons can rise ~20-30 km before bursting."
+        },
+        {
+          "source": "L1",
+          "id": "s02",
+          "q": "The diagram traditionally used to plot a sounding's temperature, dew point and wind was devised in 1927 by Georg Stuve, and is called the:",
+          "opts": [
+            "Skew-T diagram",
+            "Stuve diagram",
+            "Hodograph",
+            "Tephigram"
+          ],
+          "correct": 1,
+          "explain": "The slide names it directly: \"Usually plotted on a Stuve Diagram (1927 by Georg Stuve)\"; the Skew-T log-p chart (introduced a few slides later, in use since 1947) is a different, later diagram plotting the same three variables with skewed isotherms for easier reading."
+        },
+        {
+          "source": "L1",
+          "id": "s03",
+          "q": "On a Skew-T chart, the isotherms (lines of constant temperature) are drawn skewed at 45 degrees mainly to:",
+          "opts": [
+            "match the direction of the prevailing wind (a common misreading of this section of the lecture)",
+            "represent the Coriolis effect graphically (a common misreading of this section of the lecture)",
+            "make the chart easier to read, since temperature decreases quickly with height",
+            "allow the chart to be printed on smaller paper (a common misreading of this section of the lecture)"
+          ],
+          "correct": 2,
+          "explain": "The slide explains: because temperature decreases quickly with height, skewing the isotherms 45 deg. (spacing 10 deg.) makes the chart easily readable -- hence the name \"skew-T\", in use since 1947."
+        },
+        {
+          "source": "L1",
+          "id": "s04",
+          "q": "Which five families of lines appear on a Skew-T log-p chart?",
+          "opts": [
+            "dry adiabats, moist adiabats, dew-point depression contours, cloud-base height, tropopause height",
+            "isobars, isotherms, relative-humidity contours, geopotential height, wind barbs",
+            "isobars, isotherms, saturation mixing ratio, dry adiabats, moist adiabats",
+            "latitude, longitude, isobars, wind barbs, isotherms"
+          ],
+          "correct": 2,
+          "explain": "The slide lists exactly these five: (1) isobars, (2) isotherms, (3) saturation mixing ratio lines, (4) dry adiabats, (5) moist adiabats."
+        }
+      ]
+    },
+    {
+      "t": 9865.22,
+      "label": "Quiz check — 4 question(s) from Session 5",
+      "url": "../lectures/L1.html",
+      "questions": [
+        {
+          "source": "L1",
+          "id": "s05",
+          "q": "On a Skew-T sounding, a small gap between the temperature curve and the dew-point curve at some level indicates:",
+          "opts": [
+            "the air at that level is extremely dry",
+            "there is a temperature inversion at that level",
+            "the air at that level is near saturation",
+            "the wind is calm at that level"
+          ],
+          "correct": 2,
+          "explain": "The slide states: following one isobar to compare temperature and dew point, a small gap indicates air near saturation."
+        },
+        {
+          "source": "L1",
+          "id": "s06",
+          "q": "On the Skew-T diagram, CAPE stands for:",
+          "opts": [
+            "Clear-Air Pressure Envelope",
+            "Cloud Area Precipitation Estimate",
+            "Convective Adiabatic Pressure Equation",
+            "Convective Available Potential Energy"
+          ],
+          "correct": 3,
+          "explain": "The slide defines CAPE as Convective Available Potential Energy, the opposite of CIN; larger CAPE areas indicate greater potential for strong storms."
+        },
+        {
+          "source": "L1",
+          "id": "s07",
+          "q": "CIN (Convective Inhibition) measures:",
+          "opts": [
+            "a layer where the environment is warmer than the rising parcel, so the parcel cannot rise on its own",
+            "the total rainfall produced by a convective storm (a common misreading of this section of the lecture)",
+            "the height of the tropopause above a convective cell (a common misreading of this section of the lecture)",
+            "the horizontal area covered by convective clouds (a common misreading of this section of the lecture)"
+          ],
+          "correct": 0,
+          "explain": "The slide: CIN measures a level where the air cannot rise because the environment temperature is warmer than the rising air; larger CIN means the air is more inhibited from rising."
+        },
+        {
+          "source": "L1",
+          "id": "s15",
+          "q": "Reading the chart's saturation-mixing-ratio lines (labelled 0.4, 1, 2, 4, 7, 10, 16, 24, 32 g/kg), the saturation mixing ratio at 500 hPa, -30 degC falls:",
+          "opts": [
+            "exactly on the 4 g/kg line (a common misreading of this section of the lecture)",
+            "between the 0.4 and 1 g/kg lines (about 0.6 g/kg)",
+            "between the 10 and 16 g/kg lines (a common misreading of this section of the lecture)",
+            "above the 32 g/kg line (off the chart) (a common misreading of this section of the lecture)"
+          ],
+          "correct": 1,
+          "explain": "Two independent calculations (a hand-rolled Bolton-1980 formula and the MetPy library) both give ws(500 hPa, -30 degC) = 0.635-0.636 g/kg -- see verify_lecture1.py section 5."
+        }
+      ]
+    },
+    {
+      "t": 10516.28,
+      "label": "Quiz check — 4 question(s) from Session 5",
+      "url": "../lectures/L1.html",
+      "questions": [
+        {
+          "source": "L1",
+          "id": "s16",
+          "q": "For air at 1000 hPa, 28 degC, with mixing ratio 16 g/kg, the relative humidity is closest to:",
+          "opts": [
+            "66%",
+            "42%",
+            "100%",
+            "16%"
+          ],
+          "correct": 0,
+          "explain": "Converting the mixing ratio to vapor pressure and dividing by the saturation vapor pressure at 28 degC gives RH = 66.3-66.5% by two independent methods (hand-rolled Bolton formula and MetPy) -- verify_lecture1.py section 5."
+        },
+        {
+          "source": "L1",
+          "id": "s17",
+          "q": "For that same air (1000 hPa, 28 degC, mixing ratio 16 g/kg), the dew point is closest to:",
+          "opts": [
+            "10 degC (a common misreading of this section of the lecture)",
+            "21 degC",
+            "28 degC (a common misreading of this section of the lecture)",
+            "0 degC (a common misreading of this section of the lecture)"
+          ],
+          "correct": 1,
+          "explain": "Inverting the saturation-vapor-pressure formula for the actual vapor pressure gives Td = 21.1 degC by two independent methods (hand-rolled and MetPy) -- verify_lecture1.py section 5."
+        },
+        {
+          "source": "L1",
+          "id": "s08",
+          "q": "On the example sounding, which pressure band below 500 hPa is identified as absolutely stable?",
+          "opts": [
+            "The entire column from the surface to 500 hPa",
+            "Between 650-600 hPa, and between 800-750 hPa",
+            "Between 500-450 hPa only",
+            "Between 1000-950 hPa"
+          ],
+          "correct": 1,
+          "explain": "The slide's own answer: a layer is absolutely stable when the slope of the T curve is less than the slope of the saturation adiabat; it identifies 650-600 mb and 800-750 mb as absolutely stable."
+        },
+        {
+          "source": "L1",
+          "id": "s09",
+          "q": "On the same example, which pressure band below 400 hPa is identified as absolutely unstable?",
+          "opts": [
+            "Between 800-750 hPa (a common misreading of this section of the lecture)",
+            "Between 400-350 hPa (a common misreading of this section of the lecture)",
+            "Between 650-600 hPa (a common misreading of this section of the lecture)",
+            "Between 1000-950 hPa"
+          ],
+          "correct": 3,
+          "explain": "A layer is absolutely unstable when the slope of the T curve is greater than the slope of the dry adiabat; the slide identifies 1000-950 mb as absolutely unstable."
+        }
+      ]
+    },
+    {
+      "t": 11167.34,
+      "label": "Quiz check — 3 question(s) from Session 5",
+      "url": "../lectures/L1.html",
+      "questions": [
+        {
+          "source": "L1",
+          "id": "s10",
+          "q": "The dry adiabatic lapse rate (Gamma_d) used on the slide is approximately:",
+          "opts": [
+            "0 degC/km (isothermal)",
+            "4 to 7 degC/km, strongly variable",
+            "6.5 degC/km, constant",
+            "9.8 degC/km, constant"
+          ],
+          "correct": 3,
+          "explain": "The slide states the dry adiabatic lapse rate Gamma_d is constant at 9.8 degC/km, while the saturated (moist) adiabatic lapse rate Gamma_s VARIES, from ~4 degC/km near the ground in warm humid air to 6-7 degC/km in the mid-troposphere."
+        },
+        {
+          "source": "L1",
+          "id": "s11",
+          "q": "The Lifting Condensation Level (LCL) is the level at which a rising, unsaturated air parcel:",
+          "opts": [
+            "first becomes warmer than its environment",
+            "first becomes saturated with water vapor",
+            "reaches the tropopause",
+            "loses all of its condensed liquid water"
+          ],
+          "correct": 1,
+          "explain": "Below the LCL the parcel cools at the dry adiabatic lapse rate; once it becomes saturated (LCL), further lifting condenses water and releases latent heat, so cooling continues at the slower moist adiabatic lapse rate."
+        },
+        {
+          "source": "L1",
+          "id": "s12",
+          "q": "The Level of Free Convection (LFC) is where:",
+          "opts": [
+            "the storm cloud top stops rising (equilibrium level) (a common misreading of this section of the lecture)",
+            "the rising parcel first becomes saturated (a common misreading of this section of the lecture)",
+            "CAPE becomes exactly zero (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "the rising parcel first becomes warmer than its environment, so it keeps rising on its own"
+          ],
+          "correct": 3,
+          "explain": "The slide: LFC is the level at which the rising air is warmer than the environment around it, so the air continues to rise -- the last option describes the Equilibrium Level (EL) instead."
+        }
+      ]
+    },
+    {
+      "t": 12487.7,
+      "label": "Quiz check — 3 question(s) from Session 6",
+      "url": "../lectures/L1.html",
+      "questions": [
+        {
+          "source": "L1",
+          "id": "s13",
+          "q": "A sounding where temperature is close to the dew point through a deep layer most directly suggests:",
+          "opts": [
+            "strong winds aloft but no precipitation (a common misreading of this section of the lecture)",
+            "a temperature inversion is capping the boundary layer (a common misreading of this section of the lecture)",
+            "the air is extremely dry and clear skies are likely (a common misreading of this section of the lecture)",
+            "rain is likely (air is close to saturation throughout)"
+          ],
+          "correct": 3,
+          "explain": "The slide's own diagnosis for this case: \"Temperature is near dewpoint in all layers -> rain\"."
+        },
+        {
+          "source": "L1",
+          "id": "s14",
+          "q": "A sounding with a large dewpoint depression (big gap between T and Td) through the lower and middle troposphere most directly suggests:",
+          "opts": [
+            "there is no useful information in a dewpoint depression (a common misreading of this section of the lecture)",
+            "the air is already saturated and fog is forming (a common misreading of this section of the lecture)",
+            "precipitation is not likely, since uplift will struggle to saturate the air",
+            "heavy rain is guaranteed within the hour (a common misreading of this section of the lecture)"
+          ],
+          "correct": 2,
+          "explain": "The slide: \"Large dewpoint depression throughout lower and middle troposphere. Precipitation not likely since uplift will have difficulty saturating the air\"; it also notes this favours a large diurnal temperature range (strong night radiative cooling, strong daytime solar heating)."
+        },
+        {
+          "source": "L1",
+          "id": "s18",
+          "q": "A parcel at 1000 hPa with T=15degC, Td=2degC, lifted dry-adiabatically, reaches its LCL at about:",
+          "opts": [
+            "820 hPa, about -0.7 degC",
+            "1000 hPa, 15 degC (no lift needed)",
+            "500 hPa, -20 degC",
+            "950 hPa, 10 degC"
+          ],
+          "correct": 0,
+          "explain": "Two independent methods -- Bolton's (1980) closed-form LCL formula, and a numerical root-find of where the dry adiabat meets the parcel's own saturation-mixing-ratio line -- agree to within 0.15 hPa and 0.02 K: P_LCL = 821 hPa, T_LCL = -0.7 degC (verify_lecture1.py section 6)."
+        }
+      ]
+    },
+    {
+      "t": 13157.0,
+      "label": "Quiz check — 2 question(s) from Session 6",
+      "url": "../lectures/L1.html",
+      "questions": [
+        {
+          "source": "L1",
+          "id": "s19",
+          "q": "Continuing moist-adiabatically from the LCL up to 620 hPa, the parcel's final temperature is about:",
+          "opts": [
+            "2 degC (a common misreading of this section of the lecture)",
+            "-15.7 degC",
+            "-30 degC (a common misreading of this section of the lecture)",
+            "0 degC (a common misreading of this section of the lecture)"
+          ],
+          "correct": 1,
+          "explain": "Integrating the pseudo-adiabatic ODE (hand-rolled, scipy RK45) and MetPy's independent moist_lapse implementation agree to 0.000 degC: T(620 hPa) = -15.67 degC (verify_lecture1.py section 6)."
+        },
+        {
+          "source": "L1",
+          "id": "s20",
+          "q": "During that same rise from the LCL to 620 hPa, approximately how much liquid water condenses per kilogram of dry air?",
+          "opts": [
+            "10 g",
+            "2.6 g",
+            "0.1 g",
+            "0 g (no condensation occurs above the LCL)"
+          ],
+          "correct": 1,
+          "explain": "Condensed water = (saturation mixing ratio at the LCL) - (saturation mixing ratio at 620 hPa, final T) = 4.42 - 1.82 = 2.60 g/kg (verify_lecture1.py section 6)."
+        }
+      ]
+    },
+    {
+      "t": 13821.3,
+      "label": "Further practice — 7 essay question(s)",
+      "url": "../lectures/L1.html",
+      "essay_questions": [
+        {
+          "source": "L1",
+          "id": "e01",
+          "q": "List, in chronological order, the first six satellite-meteorology milestones given in the lecture (satellite, year, and what was new about it).",
+          "answer_outline": "<ul><li><b>1959, Vanguard 2</b>: first satellite returning cloud-cover and upper-atmosphere density information.</li><li><b>13 Oct 1959, Explorer VII</b>: first Earth radiation-budget measurements from space.</li><li><b>1960, TIROS-1</b>: first successful LEO weather satellite (78 days, 22,952 images).</li><li><b>1964, Nimbus 1</b>: VIS + IR radiometers, first day-and-night feature mapping (Aug 1964).</li><li><b>6 Dec 1966, ATS-1</b>: first GEO meteorological satellite, showed continuous cloud motion.</li><li><b>1969, Nimbus-3 (SIRS)</b>: first satellite temperature-profile retrievals.</li></ul>"
+        },
+        {
+          "source": "L1",
+          "id": "e02",
+          "q": "Explain, using Kepler's second law, why a satellite on a highly eccentric orbit (HEO) moves fastest near perigee and slowest near apogee, and why this matters for choosing LEO vs. GEO vs. HEO for weather observation.",
+          "answer_outline": "<p>Kepler's second law says the line joining the satellite to Earth's centre sweeps out equal areas in equal times. Near perigee the satellite is close to Earth, so to sweep the same area in the same time it must move FAST; near apogee it is far away, so the same swept area corresponds to a SLOW speed. A worked example (perigee 600 km, apogee 39,900 km) gives v_perigee=9.97 km/s vs v_apogee=1.50 km/s, confirmed independently by angular-momentum conservation (r·v=const).</p><p>Consequence for mission design: LEO satellites (TIROS-1, Nimbus) orbit fast and close, giving high-resolution local passes but only brief, repeated glimpses of any one place (\"where are the clouds\"). GEO satellites (ATS-1, Meteosat-1) sit at the one altitude where the orbital period matches Earth's rotation, so they stay fixed over one region and watch it continuously (\"where the clouds are GOING\" -- Suomi). HEO satellites exploit the SLOW apogee dwell to stay visible from one region of the sky for a long fraction of the orbit (useful at high latitudes GEO cannot cover well), at the cost of needing several satellites to hand off continuous coverage.</p>"
+        },
+        {
+          "source": "L1",
+          "id": "e03",
+          "q": "Define absolute humidity, specific humidity, mixing ratio, relative humidity and dew point, and explain in one sentence each how two of them (your choice) can diverge for the same air (e.g. one stays low while another is near its maximum).",
+          "answer_outline": "<ul><li><b>Absolute humidity</b>: mass of water vapor per unit VOLUME of air.</li><li><b>Specific humidity</b>: mass of water vapor per unit TOTAL mass of (moist) air.</li><li><b>Mixing ratio</b>: mass of water vapor per unit mass of DRY air.</li><li><b>Relative humidity</b>: ratio of actual vapor pressure to the saturation vapor pressure at that T and p.</li><li><b>Dew point</b>: the temperature to which air must be cooled, at constant pressure and moisture, to reach saturation.</li></ul><p>Example of divergence: relative humidity and specific humidity diverge strongly at high latitudes -- specific humidity stays LOW (little water vapor in absolute terms) while relative humidity sits near 100%, because cold air's saturation vapor pressure is itself tiny, so even a small amount of vapor is close to saturating it.</p>"
+        },
+        {
+          "source": "L1",
+          "id": "e04",
+          "q": "A parcel at 1000 hPa has T=15degC and Td=2degC. Describe step by step what happens to it as it is lifted adiabatically to 620 hPa: what changes at the LCL, which lapse rate applies before and after, and what are the final temperature and the amount of liquid water condensed? Use the verified numbers.",
+          "answer_outline": "<ol><li>From 1000 hPa upward, the parcel is unsaturated and cools at the DRY adiabatic lapse rate (9.8 degC/km, or along the dry adiabat on a Skew-T) while its dew point also falls (following the saturation-mixing-ratio line through its initial Td), because its mixing ratio stays fixed.</li><li>The two curves (parcel temperature and parcel dew point) meet at the LCL: P_LCL=821 hPa, T_LCL=-0.7degC (verified two independent ways, agreeing to 0.15 hPa / 0.02 K).</li><li>Above the LCL the parcel is saturated: further lifting condenses liquid water, releasing latent heat, so cooling now follows the slower MOIST (pseudo-)adiabatic lapse rate instead of the dry one.</li><li>Integrating the moist adiabat from the LCL to 620 hPa gives a final temperature of -15.67degC (hand-rolled ODE and MetPy's moist_lapse agree to 0.000degC).</li><li>The mixing ratio drops from 4.42 g/kg (at the LCL, saturated) to 1.82 g/kg (saturated at 620 hPa, -15.67degC); the difference, 2.60 g per kg of dry air, has condensed out as liquid water during the ascent.</li></ol>"
+        },
+        {
+          "source": "L1",
+          "id": "e05",
+          "q": "For each of the three sensing tasks below, name the wavelength band (visible, infrared window, water-vapor infrared, or microwave) best suited to it, and justify your choice using what the lecture's own satellite history shows about that band: (a) imaging clouds at night, (b) sounding temperature/humidity underneath cloud cover, (c) tracking upper-tropospheric moisture.",
+          "answer_outline": "<ul><li><b>(a) Night imaging of clouds: infrared (IR).</b> The lecture notes Nimbus 1 (1964) paired VIS with IR radiometers specifically to get the first DAY-AND-NIGHT feature mapping -- VIS needs sunlight, IR (thermal emission) does not.</li><li><b>(b) Sounding under cloud cover: microwave.</b> The lecture presents Nimbus-5 (1972) as the first microwave SOUNDING device; microwave radiation passes through most non-precipitating cloud, unlike VIS/IR, which only see the cloud top.</li><li><b>(c) Upper-tropospheric moisture: the water-vapor infrared channel.</b> The lecture credits Meteosat-1 (1977) as the first GEO satellite with water-vapor IMAGING capability, used precisely to track the moisture field at upper levels that VIS/IR window channels do not show.</li></ul>"
+        },
+        {
+          "source": "L1",
+          "id": "e06",
+          "q": "Why are both the dry adiabat and the saturation-mixing-ratio line needed to find the LCL on a Skew-T chart, rather than just one of them?",
+          "answer_outline": "<p>The dry adiabat traces how the parcel's actual TEMPERATURE falls as it rises (it alone does not know when the parcel saturates). The saturation-mixing-ratio line through the parcel's initial dew point traces what temperature WOULD be needed, at each pressure, for the parcel's own (conserved) mixing ratio to be exactly at saturation. The LCL is where these two independently-traced curves cross: the pressure level at which the parcel's falling actual temperature equals the saturation temperature for its own moisture content.</p>"
+        },
+        {
+          "source": "L1",
+          "id": "e07",
+          "q": "The slide's Foehn-effect (rain-shadow) diagram gives, on the windward slope: base T=20degC, Td=12degC, rising to T=Td=10degC near 1000 m; on the leeward slope: base T=28degC, Td=4degC. Explain why the leeward base is warmer AND drier than the windward base, using the dry vs. moist adiabatic lapse rates.",
+          "answer_outline": "<p>On the windward slope the rising parcel is unsaturated at first, so it cools at the fast DRY adiabatic rate (~9.8 degC/km); the slide's own numbers show this directly: from 20degC at the base to 10degC at ~1000 m is a cooling of ~10 degC/km, matching Gamma_d almost exactly. By ~1000 m the parcel has cooled enough that T = Td (saturation, the LCL) -- consistent with the dew point also having fallen from 12 to 10degC over that same rise.</p><p>Above the LCL, condensation releases latent heat, so the parcel cools more SLOWLY at the moist adiabatic rate (~4-7 degC/km) the rest of the way to the summit, and it RAINS OUT much of its water vapor on the windward side.</p><p>Descending the leeward slope, the air is no longer saturated (it lost its liquid water as precipitation on the windward side), so it warms back up at the FAST dry adiabatic rate all the way down -- recovering more of the temperature it lost on the slow moist-adiabatic ascent than it lost on the fast dry-adiabatic one, hence warmer at the leeward base (28degC) than at the windward base (20degC). Its dew point, however, reflects the much smaller amount of moisture left after the windward rainfall, so it stays low (4degC): warmer AND drier -- the classic Foehn / rain-shadow effect.</p>"
+        }
+      ]
+    }
+  ]
+}

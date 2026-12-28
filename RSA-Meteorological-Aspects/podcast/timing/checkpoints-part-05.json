@@ -1,0 +1,496 @@
+{
+  "part": "05",
+  "checkpoints": [
+    {
+      "t": 144.51,
+      "label": "Quiz check — 4 question(s) on Tropical Cyclones (Session 1)",
+      "url": "../lectures/L5.html",
+      "questions": [
+        {
+          "source": "L5",
+          "id": "g01",
+          "q": "Per the slide, a tropical cyclone with near-surface sustained wind speeds >= 33 m/s over the Western North Pacific is called a:",
+          "opts": [
+            "Typhoon",
+            "Tropical depression",
+            "Hurricane",
+            "Extratropical cyclone"
+          ],
+          "correct": 0,
+          "explain": "The slide: 'Severe TC: near surface sustained wind speeds >= 33 ms-1 ... Called typhoons over the Western North Pacific Ocean. Called hurricanes ... over the Atlantic Ocean, the East Pacific Ocean, and the Caribbean Sea.'"
+        },
+        {
+          "source": "L5",
+          "id": "g02",
+          "q": "Per the slide, the word 'hurricane' derives from the Mayan word 'Huracan', meaning:",
+          "opts": [
+            "A gentle sea breeze",
+            "A type of ocean current",
+            "A terrible God of Evil",
+            "The eye of the storm"
+          ],
+          "correct": 2,
+          "explain": "The slide: 'hurricanes derived from the Mayan word: \"Huracan\" - A terrible God of Evil'."
+        },
+        {
+          "source": "L5",
+          "id": "g03",
+          "q": "Per the slide's list of TC formation factors, the minimum sea-surface temperature (SST) threshold given is approximately:",
+          "opts": [
+            "35.0 degC, no thermocline requirement",
+            "15.0 degC, any thermocline depth",
+            "20.0 degC, with a thermocline at least 200 m deep",
+            "26.5 degC, with a thermocline at least 50 m deep"
+          ],
+          "correct": 3,
+          "explain": "The slide: 'warm SST (>=26.5 deg.C), & deep thermocline (at least 50 m)' -- the first of six environmental factors listed, grouped (with high humidity and atmospheric instability) as thermodynamic factors."
+        },
+        {
+          "source": "L5",
+          "id": "g04",
+          "q": "Per the slide, which of these is listed as one of the LAST 3 ('horizontal dynamics') TC formation factors, rather than a thermodynamic one?",
+          "opts": [
+            "High humidity in the lower and mid-troposphere",
+            "Warm SST (>=26.5 degC)",
+            "Weak vertical shear of horizontal wind",
+            "Atmospheric instability"
+          ],
+          "correct": 2,
+          "explain": "The slide explicitly groups the 6 factors: 'The first 3 factors: functions of thermodynamic parameters' (SST/thermocline, humidity, instability) and 'The last 3 factors: horizontal dynamics' (weak vertical shear, Coriolis force, pre-existing disturbance/trigger)."
+        }
+      ]
+    },
+    {
+      "t": 1451.19,
+      "label": "Quiz check — 4 question(s) on Tropical Cyclones (Session 1)",
+      "url": "../lectures/L5.html",
+      "questions": [
+        {
+          "source": "L5",
+          "id": "g05",
+          "q": "Per the slide's explanation, WITHOUT the Coriolis force, what would happen to a developing low-pressure system?",
+          "opts": [
+            "Nothing would change at all compared to a real TC (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "The eye would grow indefinitely large with no limit (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "Boundary-layer air flows directly into the eye, air accumulates there, pressure rises, winds weaken, and the system dissipates within ~1 day",
+            "The system would intensify even faster than normal (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide"
+          ],
+          "correct": 2,
+          "explain": "The slide: 'Without Coriolis force: Boundary-layer air flows directly into the low-pressure eye. Air accumulates in the eye -> pressure rises -> winds weaken. Tropical cyclone dissipates within ~1 day.' This directly answers the earlier slide's question of why almost no TCs form at the equator (where the Coriolis parameter is near zero)."
+        },
+        {
+          "source": "L5",
+          "id": "g06",
+          "q": "Per the slide, the TC eye (at sea level) typically has a diameter of approximately:",
+          "opts": [
+            "200-500 km (a common misreading of this section of the lecture)",
+            "20-50 km (larger at the TC top)",
+            "1-5 km (a common misreading of this section of the lecture)",
+            "Exactly 100 km, always (a common misreading of this section of the lecture)"
+          ],
+          "correct": 1,
+          "explain": "The slide: 'Core, eye ... diameter ~20-50 km at sea level; larger at the TC top' -- the eye widens with height, consistent with its warm-core, subsiding-air structure."
+        },
+        {
+          "source": "L5",
+          "id": "g07",
+          "q": "Per the slide, the TC's cloud-shield anvils (from the eyewall) typically spread outward to a distance of about:",
+          "opts": [
+            "75 to 150 km away from the eyewall",
+            "1000 to 2000 km away",
+            "Exactly at the eyewall, never spreading further",
+            "Less than 1 km away"
+          ],
+          "correct": 0,
+          "explain": "The slide: 'cloud shield -- these anvils spread outward 75 to 150 km away from the eye wall', beyond which spiral bands (spiraling out from the eye) and wall bands (bands of thunderstorms) extend further still."
+        },
+        {
+          "source": "L5",
+          "id": "g08",
+          "q": "Per the slide, how does the TC's warm core actually form?",
+          "opts": [
+            "The warm core is unrelated to any vertical air motion (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide -- plausible-sounding, but not what the figure/definition shows",
+            "Air rises moist-adiabatically in the eyewall (releasing latent heat), then after losing water to precipitation, some air warms further as it descends dry-adiabatically in the eye",
+            "The warm core is entirely due to direct solar heating of the sea surface (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "The warm core forms only because of friction at the sea surface (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide"
+          ],
+          "correct": 1,
+          "explain": "The slide: 'Air rises moist adiabatically in the eyewall thunderstorms, releasing latent heat. After losing water due to precip from the eyewall, some of the air warms as it descends dry adiabatically in the eye -- the core has much warmer temperature than the ambient air.'"
+        }
+      ]
+    },
+    {
+      "t": 2335.65,
+      "label": "Quiz check — 4 question(s) on Tropical Cyclones (Session 2)",
+      "url": "../lectures/L5.html",
+      "questions": [
+        {
+          "source": "L5",
+          "id": "g09",
+          "q": "Per the slide, why is the surface inflow (drag-related spiraling of winds into the eyewall) essential to a TC's survival?",
+          "opts": [
+            "Without it, eyewall thunderstorms would not get sufficient warm, humid air, causing the TC to die",
+            "It only matters at the very top of the storm, not near the surface (a common misreading of this section of the lecture)",
+            "Surface inflow has no real effect on the TC at all (a common misreading of this section of the lecture)",
+            "It causes the TC to weaken immediately (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide"
+          ],
+          "correct": 0,
+          "explain": "The slide: 'Without this drag-related inflow, the eyewall thunderstorms would not get sufficient warm humid air, causing the TC to die' -- the surface inflow supplies the fuel (warm, moist air) that sustains the eyewall convection."
+        },
+        {
+          "source": "L5",
+          "id": "g10",
+          "q": "Using M = r*v + 0.5*f*r^2 (conserved for frictionless flow), air at 21N latitude starts at rest 500 km from a low and is drawn to 200 km. The verified tangential velocity it reaches is approximately:",
+          "opts": [
+            "0 m/s (unchanged)",
+            "27.4 m/s",
+            "52.3 m/s",
+            "5.2 m/s"
+          ],
+          "correct": 1,
+          "explain": "With f(21N) = 2*Omega*sin(21deg) = 5.226521e-05 /s, conservation of M gives v = 0.5*f*(r_i^2-r_f^2)/r_f ~= 27.44 m/s -- verified 2 independent ways (closed-form algebra and numeric root-finding) in verify_lecture5.py section 1. This is why air drawn inward toward a low spins up even though it started with no rotation."
+        },
+        {
+          "source": "L5",
+          "id": "g11",
+          "q": "Per the conserved quantity M = r*v + 0.5*f*r^2, as r decreases (air moves inward toward the eye), the tangential speed v must:",
+          "opts": [
+            "Decrease (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "Become exactly zero (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "Stay exactly the same (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "Increase, since r*v must grow to compensate for the shrinking 0.5*f*r^2 term while M stays constant"
+          ],
+          "correct": 3,
+          "explain": "Since M=r*v+0.5*f*r^2 is conserved and the 0.5*f*r^2 term shrinks quadratically as r decreases, r*v (and hence v, since r is also shrinking) must grow to keep M constant -- this is the physical reason inward motion increases spin, confirmed numerically in the slide's own worked example (v=27.44 m/s from an initial v=0)."
+        },
+        {
+          "source": "L5",
+          "id": "g12",
+          "q": "In the gradient-wind balance (1/rho)*dp/dr = v^2/r + f*v, at r=30km, v=50 m/s, f=5e-5/s, the verified dominant term is:",
+          "opts": [
+            "Neither term matters; pressure gradient is zero (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "The centrifugal term v^2/r (0.0833 m/s^2), about 33x larger than the Coriolis term f*v (0.0025 m/s^2)",
+            "The Coriolis term f*v, about 33x larger than the centrifugal term (a common misreading of this section of the lecture)",
+            "Both terms are exactly equal (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide"
+          ],
+          "correct": 1,
+          "explain": "centrifugal = v^2/r = 50^2/30000 = 0.08333 m/s^2; Coriolis = f*v = 5e-5*50 = 0.00250 m/s^2 -- the centrifugal term dominates by a factor of 33.3, verified in verify_lecture5.py section 2, reflecting the high local Rossby number near a hurricane's intense core (small r, large v)."
+        }
+      ]
+    },
+    {
+      "t": 3802.97,
+      "label": "Quiz check — 3 question(s) on Tropical Cyclones (Session 2)",
+      "url": "../lectures/L5.html",
+      "questions": [
+        {
+          "source": "L5",
+          "id": "g13",
+          "q": "Per the same gradient-wind example (r=30km, v=50 m/s, f=5e-5/s, rho=1.1 kg/m^3), the verified local pressure rise over 10 km is approximately:",
+          "opts": [
+            "0 Pa (no pressure change)",
+            "94.4 Pa (0.944 hPa)",
+            "944 Pa (9.44 hPa)",
+            "9440 Pa (94.4 hPa)"
+          ],
+          "correct": 2,
+          "explain": "dp = rho*(v^2/r + f*v)*10km = 1.1*(0.08333+0.00250)*10000 ~= 944.2 Pa = 9.44 hPa, verified 2 independent ways (combined formula and summing each term's pressure contribution separately) in verify_lecture5.py section 2 -- also matches the slide's own printed answer exactly, a useful cross-check."
+        },
+        {
+          "source": "L5",
+          "id": "g14",
+          "q": "Using the hypsometric equation with the core's mean virtual temperature 5 K higher over the 850-300 hPa layer (Rd=287 J/(kg K), g=9.81 m/s^2), the verified thickness anomaly is:",
+          "opts": [
+            "There is no thickness difference at all, regardless of temperature (a common misreading of this section of the lecture)",
+            "The layer is about 152 m thinner in the warm core (a common misreading of this section of the lecture)",
+            "The layer is about 1520 m thicker in the warm core (a common misreading of this section of the lecture)",
+            "The 850-300 hPa layer is about 152 m thicker in the warm core than outside it"
+          ],
+          "correct": 3,
+          "explain": "dz = (Rd/g)*ln(p1/p2)*dTv = (287/9.81)*ln(850/300)*5 ~= 152.3 m, verified 2 independent ways (ln(p1/p2) directly vs. ln(p1)-ln(p2) split) in verify_lecture5.py section 3 -- a thicker warm column below a shared upper-level pressure surface hydrostatically implies lower surface pressure at its base, which is exactly why TCs have low central pressure."
+        },
+        {
+          "source": "L5",
+          "id": "g15",
+          "q": "The real dropsonde sounding shown (Hurricane Hugo's eye, Willoughby 1995) asks why the plot ends at a sea-level pressure of ~950 mb rather than the global average of 1013 mb. The physically correct reason is:",
+          "opts": [
+            "The dropsonde fell inside the hurricane's eye, where the central surface pressure is genuinely far below the global average -- not a measurement error",
+            "The instrument was broken and stopped recording early (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "1013 mb is only valid at the North Pole, never elsewhere (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "The sounding was taken at a very high mountain altitude (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide"
+          ],
+          "correct": 0,
+          "explain": "This directly follows from the lecture's own TC-structure content: a TC's center is, by definition, 'the TC region with the lowest air pressure' and the warm core produces a real, large negative surface-pressure anomaly -- a dropsonde released into the eye of an intense hurricane would reasonably bottom out well below the 1013 mb global mean, reflecting the storm's genuinely low central pressure rather than any instrument fault."
+        }
+      ]
+    },
+    {
+      "t": 4794.52,
+      "label": "Quiz check — 4 question(s) on Tropical Cyclones (Session 3)",
+      "url": "../lectures/L5.html",
+      "questions": [
+        {
+          "source": "L5",
+          "id": "g16",
+          "q": "Per the slide, 'best track' data is used to describe a TC's:",
+          "opts": [
+            "Only its name and country of origin",
+            "Only the date it dissipated",
+            "Position and intensity over time",
+            "Only its eventual landfall location"
+          ],
+          "correct": 2,
+          "explain": "The slide: 'Best track data: to describe position and intensity of TC'."
+        },
+        {
+          "source": "L5",
+          "id": "g17",
+          "q": "Per the slide, which variable is specifically identified as usable to identify TC intensity?",
+          "opts": [
+            "Longitude only (a common misreading of this section of the lecture)",
+            "Wind speed vs. pressure",
+            "Cloud color only (a common misreading of this section of the lecture)",
+            "Day of the year only (a common misreading of this section of the lecture)"
+          ],
+          "correct": 1,
+          "explain": "The slide answers its own question ('Q. Which variable can be used to identify TC intensity?') directly beneath it: 'Wind speed vs. pressure' -- the same wind-speed/pressure relationship tabulated for Dvorak T-numbers later in the lecture."
+        },
+        {
+          "source": "L5",
+          "id": "g18",
+          "q": "Per the slide's real history of TC track-forecasting lead times, which progression is correct?",
+          "opts": [
+            "1954: 5 days; present: 1 day (forecasting has gotten worse)",
+            "It has always been 5 days, with no historical improvement",
+            "1954: 1 day; 1961: 2 days; 1964: 3 days; present: 5 days",
+            "Lead time has never exceeded 1 day, even today"
+          ],
+          "correct": 2,
+          "explain": "The slide: '1954: 1 day lead-time; 1961: 2 days; 1964: 3 days; Present: 5 days' -- steady historical improvement in track-forecast lead time."
+        },
+        {
+          "source": "L5",
+          "id": "g19",
+          "q": "Per the slide, how has TC INTENSITY forecasting (as opposed to track forecasting) progressed since the 1990s?",
+          "opts": [
+            "Intensity forecasting did not exist before the 1990s",
+            "It became perfectly accurate in the 1990s and has stayed that way",
+            "No significant improvement since the 1990s",
+            "It has improved just as steadily as track forecasting (now 5 days ahead)"
+          ],
+          "correct": 2,
+          "explain": "The slide, in contrast to the track-forecasting slide's steady historical gains, states plainly for intensity forecasting: 'no significant improvement since the 1990s' -- the lecture explicitly draws this track-vs-intensity contrast."
+        }
+      ]
+    },
+    {
+      "t": 6156.73,
+      "label": "Quiz check — 1 question(s) on Tropical Cyclones (Session 3)",
+      "url": "../lectures/L5.html",
+      "questions": [
+        {
+          "source": "L5",
+          "id": "g20",
+          "q": "Per the slide, TC intensity forecasting is more complicated than track forecasting because intensity change is sensitive to a wide range of physical processes. Which of these is listed?",
+          "opts": [
+            "Only the color of the satellite image (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "Only the TC's name and the year it formed (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "Nothing; intensity is purely random and has no physical cause (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "Eyewall and other convection, boundary-layer/air-sea interaction, microphysical processes, synoptic-scale interaction, ocean interaction"
+          ],
+          "correct": 3,
+          "explain": "The slide lists exactly these 5 processes, and notes numerical forecasts are 'often inaccurate', leading to 'greater reliance on extrapolation, empirical and statistical forecast methods' for intensity."
+        }
+      ]
+    },
+    {
+      "t": 7078.21,
+      "label": "Quiz check — 4 question(s) on Tropical Cyclones (Session 4)",
+      "url": "../lectures/L5.html",
+      "questions": [
+        {
+          "source": "L5",
+          "id": "g21",
+          "q": "Per the slide, the Dvorak Technique's 'T number' runs from 0 to 8 in increments of:",
+          "opts": [
+            "0.1 (a common misreading of this section of the lecture)",
+            "2.0 (a common misreading of this section of the lecture)",
+            "1.0 (a common misreading of this section of the lecture)",
+            "0.5"
+          ],
+          "correct": 3,
+          "explain": "The slide: 'T number runs from 0 to 8 in increments of 0.5' -- developed by Vernon Dvorak, based on VIS & IR imagery patterns and measurements."
+        },
+        {
+          "source": "L5",
+          "id": "g22",
+          "q": "Per the real, standard Dvorak T-number table on the slide, T=5.5 corresponds to a maximum wind of:",
+          "opts": [
+            "102 kt (MSLP ~960 mb Atlantic / ~941 mb Pacific)",
+            "140 kt (a common misreading of this section of the lecture)",
+            "25 kt (a common misreading of this section of the lecture)",
+            "65 kt (a common misreading of this section of the lecture)"
+          ],
+          "correct": 0,
+          "explain": "The slide's table row for T=5.5: Maximum Wind 102 kt, MSLP(Atlantic) 960 mb, MSLP(Pacific) 941 mb -- transcribed verbatim in verify_lecture5.py section 4."
+        },
+        {
+          "source": "L5",
+          "id": "g23",
+          "q": "Per the same table, T=7.0 corresponds to a maximum wind of:",
+          "opts": [
+            "45 kt (a common misreading of this section of the lecture)",
+            "140 kt (MSLP ~921 mb Atlantic / ~898 mb Pacific)",
+            "90 kt (a common misreading of this section of the lecture)",
+            "170 kt (a common misreading of this section of the lecture)"
+          ],
+          "correct": 1,
+          "explain": "The slide's table row for T=7.0: Maximum Wind 140 kt, MSLP(Atlantic) 921 mb, MSLP(Pacific) 898 mb (verify_lecture5.py section 4)."
+        },
+        {
+          "source": "L5",
+          "id": "g24",
+          "q": "The lecture's own Dvorak pattern-recognition practice slides classify one example pattern as T4. Per the real T-number table, this corresponds to a maximum wind of:",
+          "opts": [
+            "65 kt (MSLP ~987 mb Atlantic / ~976 mb Pacific)",
+            "30 kt (a common misreading of this section of the lecture)",
+            "170 kt (a common misreading of this section of the lecture)",
+            "115 kt (a common misreading of this section of the lecture)"
+          ],
+          "correct": 0,
+          "explain": "Slide 40 ('Q: T?') gives the answer 'T4' directly beneath the pattern image; per the T-number table, T=4.0 corresponds to 65 kt max wind, MSLP 987 mb (Atlantic) / 976 mb (Pacific)."
+        }
+      ]
+    },
+    {
+      "t": 8415.26,
+      "label": "Quiz check — 4 question(s) on Tropical Cyclones (Session 4)",
+      "url": "../lectures/L5.html",
+      "questions": [
+        {
+          "source": "L5",
+          "id": "g25",
+          "q": "Another of the lecture's own Dvorak practice slides classifies its pattern as T8, the maximum T-number on the scale. Per the table, this corresponds to:",
+          "opts": [
+            "There is no T=8.0 row in the table (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "90 kt max wind (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "170 kt max wind, the most intense category on the table (MSLP ~890 mb Atlantic / ~858 mb Pacific)",
+            "25 kt max wind, the weakest category (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide"
+          ],
+          "correct": 2,
+          "explain": "Slide 45 ('Q: T?') gives 'T8' beneath its pattern image; the table's T=8.0 row (the highest tabulated) gives 170 kt, MSLP 890 mb (Atlantic) / 858 mb (Pacific) -- verbatim in verify_lecture5.py section 4."
+        },
+        {
+          "source": "L5",
+          "id": "g26",
+          "q": "Per the slide, the 'BD Enhanced' / 'NHC Enhanced' IR imagery is mainly utilized by whom?",
+          "opts": [
+            "Only commercial airlines for flight routing (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "The National Hurricane Center / Tropical Prediction Center in Miami, Florida, for television/newspaper/internet displays",
+            "Only amateur radio operators (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "It has no real operational use (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide"
+          ],
+          "correct": 1,
+          "explain": "The slide: 'This enhancement is mainly utilized by the National Hurricane Center/Tropical Prediction Center in Miami, Florida for enhancement of infrared (11um) imagery for television, newspaper, and internet displays.' This is the same BD (Dvorak) curve already implemented for real on real Himawari data in this project's practice/ folder for Lecture 3."
+        },
+        {
+          "source": "L5",
+          "id": "g27",
+          "q": "Per the slide, the real BD breakpoint TXT file format gives brightness/brightness-temperature breakpoints in which format, for which channel?",
+          "opts": [
+            "\"Brightness-Blue-Green-Red\" format, IR4 only (10.2-11.2 um)",
+            "Plain binary with no documented format at all (a common misreading of this section of the lecture)",
+            "JSON format, for all channels simultaneously (a common misreading of this section of the lecture)",
+            "\"Red-Green-Blue-Alpha\" format, VIS only (a common misreading of this section of the lecture)"
+          ],
+          "correct": 0,
+          "explain": "The slide: 'TXT File: This file contains the brightness or brightness temperature breakpoints in \"Brightness-Blue-Green-Red\" format (IR4 only, 10.2-11.2 um)' -- this is exactly the real NOAA OSPO BD.txt format already read and applied for real to Himawari data in this project's practice/L2-03-image-enhancement/ (built for Lecture 3's ZA/BD curves)."
+        },
+        {
+          "source": "L5",
+          "id": "g28",
+          "q": "Per the slide, the 'Funktop' enhancement was developed by whom, and for what purpose?",
+          "opts": [
+            "Vernon Dvorak, to classify TC intensity (same as the T-number technique)",
+            "NASA, exclusively for VIS-channel daytime imagery",
+            "Ted Funk, to highlight intense areas of precipitation",
+            "Jim Lynch, to bring out low- and high-level clouds"
+          ],
+          "correct": 2,
+          "explain": "The slide: 'Funktop enhancement - developed by Ted Funk to highlight intense areas of precipitation' -- distinct from the Dvorak/BD curve (TC intensity classification) and the JSL2 curve (developed by Jim Lynch, next slide, for low/high cloud contrast)."
+        }
+      ]
+    },
+    {
+      "t": 9199.87,
+      "label": "Quiz check — 3 question(s) on Tropical Cyclones (Session 4)",
+      "url": "../lectures/L5.html",
+      "questions": [
+        {
+          "source": "L5",
+          "id": "g29",
+          "q": "Per the slide, the 'JSL2' enhancement was developed by Jim Lynch to:",
+          "opts": [
+            "Highlight only intense precipitation, identical to Funktop (a common misreading of this section of the lecture)",
+            "Measure sea-surface temperature directly (a common misreading of this section of the lecture)",
+            "Classify TC intensity on the 0-8 T-number scale (a common misreading of this section of the lecture)",
+            "Bring out low-level and high-level clouds in tropical cyclones"
+          ],
+          "correct": 3,
+          "explain": "The slide: 'JSL2 enhancement - developed by Jim Lynch to bring out low level and high level clouds in tropical cyclones' -- Practice #5 (slide 51) asks students to apply this, alongside MB, BD and Funktop, to real Haiyan imagery."
+        },
+        {
+          "source": "L5",
+          "id": "g30",
+          "q": "Practice #5 (slide 51) names which real typhoon case, over which real date range, as its suggested example?",
+          "opts": [
+            "Hurricane Hugo, from September 1989 (a common misreading of this section of the lecture)",
+            "A purely hypothetical, unnamed storm (a common misreading of this section of the lecture)",
+            "Hurricane Katrina, from 2005 (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "Haiyan, from Nov 3, 2013 to Nov 11, 2013 (or any typhoon of the student's choosing)"
+          ],
+          "correct": 3,
+          "explain": "Slide 51, verbatim: 'Download GRIDSAT B1 data for a typhoon case, e.g. Haiyan, starting from Nov 3, 2013, up until Nov 11, 2013 (or any typhoon you want)'. This confirms Typhoon Haiyan (Nov 2013) as the course's own suggested case study, matching the real GridSat-B1 file (2013-11-07 12 UTC) used elsewhere in this project's hands-on Practical work."
+        },
+        {
+          "source": "L5",
+          "id": "g31",
+          "q": "Per Practice #5's task 4 (marked with '**'), what additional, more advanced task is asked beyond plotting and enhancement curves?",
+          "opts": [
+            "Download rain-gauge data only, no satellite data",
+            "Compute the storm's exact central pressure to 0.01 mb precision",
+            "Implement an algorithm for cloud classification",
+            "Nothing further; task 3 is the final task"
+          ],
+          "correct": 2,
+          "explain": "Slide 51, task 4: '** Implement algorithm for cloud classification' -- marked with asterisks as a more advanced/optional extension beyond reading, color-compositing, enhancing, and animating the VIS/WV/IR channels (tasks 1-3)."
+        }
+      ]
+    },
+    {
+      "t": 9371.96,
+      "label": "Further practice — 3 essay question(s)",
+      "url": "../lectures/L5.html",
+      "essay_questions": [
+        {
+          "source": "L5",
+          "id": "gg01",
+          "q": "Using M = r*v + 0.5*f*r^2 (conserved for frictionless flow), explain why inward-moving air spins up, then compute the tangential velocity reached when air at 21N latitude, initially at rest 500 km from a low, is drawn to 200 km. Separately, at r=30 km with v=50 m/s, f=5e-5 /s and rho=1.1 kg/m^3, which term in the gradient-wind balance dominates, and by what factor?",
+          "answer_outline": ""
+        },
+        {
+          "source": "L5",
+          "id": "gg02",
+          "q": "Explain the thermodynamic process that creates a TC's warm core, then use the hypsometric equation to show why a 5 K warmer core (850-300 hPa layer, Rd=287 J/(kg K), g=9.81 m/s^2) corresponds to a real pressure effect, and connect this to the dropsonde eye sounding's own surface-pressure puzzle.",
+          "answer_outline": ""
+        },
+        {
+          "source": "L5",
+          "id": "gg03",
+          "q": "Describe the Dvorak Technique (what it is, who developed it, what a T-number represents) and name the other three enhancement curves mentioned in this lecture for TC imagery (BD, Funktop, JSL2), stating who developed each and what each is specifically used for.",
+          "answer_outline": ""
+        }
+      ]
+    }
+  ]
+}

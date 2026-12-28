@@ -1,0 +1,5326 @@
+{
+  "part": "04",
+  "total_sec": 6095.18,
+  "lines": [
+    {
+      "t": 0.0,
+      "text": "Part 04 — RSA Lecture 4:"
+    },
+    {
+      "t": 2.47,
+      "text": "Precipitation Estimation Gauges, radar, VIS/IR, passive and active microwave, GridSat-B1 Welcome back."
+    },
+    {
+      "t": 7.41,
+      "text": "This is Part 4 of our Remote Sensing of the Atmosphere self-study series,"
+    },
+    {
+      "t": 12.76,
+      "text": "and today we're tackling Lecture 4 from the course:"
+    },
+    {
+      "t": 16.47,
+      "text": "precipitation."
+    },
+    {
+      "t": 16.88,
+      "text": "The lecture's own title calls this \"precipitation and tropical cyclones,\" but I want to be upfront with you about something before we even start:"
+    },
+    {
+      "t": 26.76,
+      "text": "almost the entire deck is actually about precipitation measurement and estimation techniques."
+    },
+    {
+      "t": 31.7,
+      "text": "Rain gauges, weather radar, visible and infrared satellite methods, passive and active microwave methods,"
+    },
+    {
+      "t": 37.47,
+      "text": "and a real satellite dataset called GridSat-B1."
+    },
+    {
+      "t": 40.35,
+      "text": "Tropical cyclones only show up indirectly, through the same rainfall-estimation techniques used to monitor them,"
+    },
+    {
+      "t": 46.53,
+      "text": "and through a real case study of Typhoon Haiyan in 2013."
+    },
+    {
+      "t": 51.06,
+      "text": "There's no separate section on the structure of a tropical cyclone in this particular lecture."
+    },
+    {
+      "t": 57.23,
+      "text": "So keep that in mind:"
+    },
+    {
+      "t": 59.29,
+      "text": "what you're about to learn is fundamentally a toolkit for answering one deceptively simple question — how much did it rain,"
+    },
+    {
+      "t": 67.68,
+      "text": "where, and how do we know?"
+    },
+    {
+      "t": 70.08,
+      "text": "SESSION 1:"
+    },
+    {
+      "t": 70.87,
+      "text": "The measurement problem,"
+    },
+    {
+      "t": 72.07,
+      "text": "and radar fundamentals (slides 1 through 14) Let's open with the framing story the lecturer uses,"
+    },
+    {
+      "t": 78.46,
+      "text": "because it sets up everything that follows."
+    },
+    {
+      "t": 81.26,
+      "text": "Picture Hanoi, late October 2008."
+    },
+    {
+      "t": 83.26,
+      "text": "There's a catastrophic flood event unfolding — this is the historic Hanoi flood of early November 2008,"
+    },
+    {
+      "t": 90.05,
+      "text": "one of the worst in the city's modern history."
+    },
+    {
+      "t": 93.64,
+      "text": "The lecture shows you real 24-hour rainfall totals, in millimeters,"
+    },
+    {
+      "t": 97.63,
+      "text": "ending at 7 PM local time on the 31st of October,"
+    },
+    {
+      "t": 102.03,
+      "text": "from six different stations scattered around the Hanoi area."
+    },
+    {
+      "t": 105.62,
+      "text": "Let me read you the numbers, because they matter:"
+    },
+    {
+      "t": 109.22,
+      "text": "Ha Dong reports approximately 510 millimeters."
+    },
+    {
+      "t": 111.61,
+      "text": "Dong Anh reports approximately 380 millimeters."
+    },
+    {
+      "t": 114.01,
+      "text": "Lang reports about 345."
+    },
+    {
+      "t": 115.61,
+      "text": "Thuong Cat about 325."
+    },
+    {
+      "t": 117.2,
+      "text": "Soc Son about 240."
+    },
+    {
+      "t": 118.8,
+      "text": "And Kim Anh, the lowest of the six, about 205 millimeters."
+    },
+    {
+      "t": 123.2,
+      "text": "Now stop and think about that spread for a second."
+    },
+    {
+      "t": 126.53,
+      "text": "These are six stations, all broadly in the same metropolitan area, during the same 24-hour window,"
+    },
+    {
+      "t": 131.85,
+      "text": "and the readings range from 205 millimeters all the way up to 510 millimeters — more than double."
+    },
+    {
+      "t": 137.85,
+      "text": "That's not measurement error."
+    },
+    {
+      "t": 139.18,
+      "text": "That's the real, physical patchiness of heavy convective rainfall:"
+    },
+    {
+      "t": 142.18,
+      "text": "it can dump enormously different totals over distances of just a few tens of kilometers."
+    },
+    {
+      "t": 147.17,
+      "text": "So here's the question the lecturer poses, and it's left deliberately open at this point,"
+    },
+    {
+      "t": 152.17,
+      "text": "just a framing question to get you thinking:"
+    },
+    {
+      "t": 154.83,
+      "text": "a satellite gives you one value for a whole region."
+    },
+    {
+      "t": 158.16,
+      "text": "Given that gauges disagree with each other this much,"
+    },
+    {
+      "t": 161.16,
+      "text": "which station should you even use to check the satellite against?"
+    },
+    {
+      "t": 164.82,
+      "text": "There's no clean answer yet — we're just supposed to sit with the discomfort of that question."
+    },
+    {
+      "t": 170.48,
+      "text": "The next slide brings in the satellite side of the story."
+    },
+    {
+      "t": 174.15,
+      "text": "It shows a real TRMM satellite rainfall estimate map — TRMM,"
+    },
+    {
+      "t": 177.87,
+      "text": "we'll get to what that stands for later in this lecture — covering the period from the 25th of October to the 2nd of November 2008,"
+    },
+    {
+      "t": 186.67,
+      "text": "over Southeast Asia."
+    },
+    {
+      "t": 187.68,
+      "text": "And sure enough, there's a dark blue streak of heavy rain sitting right over northern Vietnam,"
+    },
+    {
+      "t": 193.1,
+      "text": "right over Hanoi, which is at least broadly consistent with those gauge totals we just read."
+    },
+    {
+      "t": 198.51,
+      "text": "But again, the lecturer asks an open question, and this one is important,"
+    },
+    {
+      "t": 202.91,
+      "text": "because it's really the central tension of the whole lecture:"
+    },
+    {
+      "t": 206.29,
+      "text": "can that dark blue area on the map actually confirm the daily total recorded at, say, Ha Dong?"
+    },
+    {
+      "t": 212.39,
+      "text": "And the honest answer — not printed on the slide,"
+    },
+    {
+      "t": 215.77,
+      "text": "but the only answer that makes physical sense — is no, not directly."
+    },
+    {
+      "t": 220.17,
+      "text": "That satellite map is a multi-day accumulation, several days folded together, at a coarse resolution."
+    },
+    {
+      "t": 225.24,
+      "text": "It smooths out exactly the kind of point-scale variability that a gauge captures precisely because a gauge sits at one point and nowhere else."
+    },
+    {
+      "t": 233.37,
+      "text": "This is the scale-mismatch problem."
+    },
+    {
+      "t": 235.2,
+      "text": "A gauge measures a point."
+    },
+    {
+      "t": 237.04,
+      "text": "A satellite measures an area, averaged over time."
+    },
+    {
+      "t": 239.98,
+      "text": "They are not measuring the same thing, even when they're looking at the same storm."
+    },
+    {
+      "t": 245.5,
+      "text": "Hold onto that idea — scale mismatch — because it recurs throughout this entire lecture,"
+    },
+    {
+      "t": 251.02,
+      "text": "and it's really the reason so many different estimation techniques exist:"
+    },
+    {
+      "t": 255.06,
+      "text": "each one is a different compromise between spatial coverage, temporal frequency, and physical accuracy."
+    },
+    {
+      "t": 260.21,
+      "text": "Before we get into the engineering of measuring rain,"
+    },
+    {
+      "t": 263.52,
+      "text": "let's spend a moment on the physics of how rain actually forms,"
+    },
+    {
+      "t": 267.93,
+      "text": "because the later satellite algorithms lean heavily on cloud microphysics."
+    },
+    {
+      "t": 271.61,
+      "text": "It starts absurdly small."
+    },
+    {
+      "t": 273.08,
+      "text": "A condensation nucleus — a tiny particle of dust, salt,"
+    },
+    {
+      "t": 276.75,
+      "text": "or pollution floating in the air — is about 0.2 micrometers across."
+    },
+    {
+      "t": 281.17,
+      "text": "Water vapor condenses onto it, and it grows into what we'd call a typical cloud droplet,"
+    },
+    {
+      "t": 287.05,
+      "text": "around 20 micrometers across."
+    },
+    {
+      "t": 288.52,
+      "text": "But a cloud droplet is not a raindrop."
+    },
+    {
+      "t": 291.46,
+      "text": "For rain to actually reach the ground,"
+    },
+    {
+      "t": 293.93,
+      "text": "that droplet has to grow roughly a hundred times larger in diameter,"
+    },
+    {
+      "t": 298.17,
+      "text": "up to a typical raindrop size of about 2000 micrometers — in other words, 2 millimeters."
+    },
+    {
+      "t": 303.82,
+      "text": "A hundredfold increase in diameter."
+    },
+    {
+      "t": 305.59,
+      "text": "That's an enormous amount of growth,"
+    },
+    {
+      "t": 307.71,
+      "text": "and condensation alone — just vapor sticking onto a particle — is far too slow a process to get you there on its own."
+    },
+    {
+      "t": 316.19,
+      "text": "So how does a droplet actually get from 20 micrometers to 2000 micrometers?"
+    },
+    {
+      "t": 320.78,
+      "text": "The dominant mechanism is called collision and coalescence."
+    },
+    {
+      "t": 323.6,
+      "text": "Here's the physical intuition:"
+    },
+    {
+      "t": 325.02,
+      "text": "droplets of different sizes fall through the air at different speeds — bigger droplets fall faster."
+    },
+    {
+      "t": 330.67,
+      "text": "So as a larger droplet plummets downward, it's moving faster than the smaller droplets around it,"
+    },
+    {
+      "t": 336.32,
+      "text": "and it literally catches up to them and swallows them, merging into something even bigger."
+    },
+    {
+      "t": 341.62,
+      "text": "This only works well, though, under certain conditions,"
+    },
+    {
+      "t": 344.44,
+      "text": "and that leads into an exercise question the lecturer poses directly:"
+    },
+    {
+      "t": 348.33,
+      "text": "what conditions are needed for warm rain — meaning rain that forms through this droplet-growth process,"
+    },
+    {
+      "t": 353.61,
+      "text": "without ice being involved — to form efficiently?"
+    },
+    {
+      "t": 356.25,
+      "text": "Three things."
+    },
+    {
+      "t": 356.91,
+      "text": "First, you want particle size to already be somewhat large,"
+    },
+    {
+      "t": 360.22,
+      "text": "because bigger droplets are more effective at capturing the small ones — there's something called collision efficiency,"
+    },
+    {
+      "t": 365.83,
+      "text": "and it's small for small droplets,"
+    },
+    {
+      "t": 367.81,
+      "text": "because a tiny droplet gets swept around the airflow of a falling large drop rather than actually being captured by it,"
+    },
+    {
+      "t": 374.75,
+      "text": "a bit like how a small leaf can get blown around a car's slipstream instead of hitting the windshield."
+    },
+    {
+      "t": 381.02,
+      "text": "Second, you want the cloud to have a large vertical extent — a tall,"
+    },
+    {
+      "t": 385.65,
+      "text": "deep cloud — because that gives droplets more distance to fall through the cloud,"
+    },
+    {
+      "t": 390.27,
+      "text": "more time to encounter and collide with other droplets, and therefore more opportunity to grow."
+    },
+    {
+      "t": 395.22,
+      "text": "And third, you want fast vertical air motions inside the cloud, strong updrafts and turbulence,"
+    },
+    {
+      "t": 400.83,
+      "text": "because that increases how often droplets of different sizes cross paths and collide."
+    },
+    {
+      "t": 405.69,
+      "text": "Large particle size, large vertical extent,"
+    },
+    {
+      "t": 407.93,
+      "text": "fast vertical motion — those are the three ingredients for efficient warm-rain formation."
+    },
+    {
+      "t": 412.79,
+      "text": "The lecture illustrates this with a simple picture:"
+    },
+    {
+      "t": 415.78,
+      "text": "in a warm cloud, the larger drops are falling faster than the smaller ones,"
+    },
+    {
+      "t": 421.01,
+      "text": "and that differential fall speed is exactly the mechanism driving collision-coalescence growth."
+    },
+    {
+      "t": 425.49,
+      "text": "Okay — so why do we even care about measuring precipitation this carefully?"
+    },
+    {
+      "t": 430.35,
+      "text": "The lecture lists off a whole set of real-world applications,"
+    },
+    {
+      "t": 434.09,
+      "text": "and it's worth going through them because they explain why this entire field of remote sensing exists."
+    },
+    {
+      "t": 440.44,
+      "text": "Flood and drought forecasting and mitigation — obviously critical, as the Hanoi story just demonstrated."
+    },
+    {
+      "t": 446.05,
+      "text": "Water resource management — agriculture and food security depend on knowing how much water is available,"
+    },
+    {
+      "t": 453.11,
+      "text": "and so does domestic, industrial, and municipal water supply."
+    },
+    {
+      "t": 457.09,
+      "text": "Urban planning — drainage systems, transportation networks,"
+    },
+    {
+      "t": 460.18,
+      "text": "and general infrastructure all have to be designed around expected rainfall intensities."
+    },
+    {
+      "t": 465.47,
+      "text": "The energy sector — hydropower depends directly on precipitation and runoff."
+    },
+    {
+      "t": 470.33,
+      "text": "And research — climate and meteorological studies obviously, but also hydrology:"
+    },
+    {
+      "t": 475.19,
+      "text": "understanding runoff, managing watersheds, designing dams, bridges, and drainage systems to withstand extreme events, and even public health,"
+    },
+    {
+      "t": 483.13,
+      "text": "since water-borne diseases are tied to flooding and water availability."
+    },
+    {
+      "t": 487.55,
+      "text": "So precipitation isn't just an academic curiosity — it's load-bearing infrastructure-planning data."
+    },
+    {
+      "t": 492.85,
+      "text": "Given how much we depend on this data, how do we actually get it?"
+    },
+    {
+      "t": 499.03,
+      "text": "The lecture gives five families of data sources,"
+    },
+    {
+      "t": 502.35,
+      "text": "and I want you to really absorb this list because the rest of the lecture is essentially a deep dive into the middle three of these five."
+    },
+    {
+      "t": 513.55,
+      "text": "First:"
+    },
+    {
+      "t": 513.97,
+      "text": "rain-gauge observations — direct point measurements on the ground, like the APHRODITE gauge network example given."
+    },
+    {
+      "t": 520.61,
+      "text": "Second:"
+    },
+    {
+      "t": 521.02,
+      "text": "radar estimations — ground-based weather radar, like the products from Vietnam's own amo.gov.vn radar network."
+    },
+    {
+      "t": 527.25,
+      "text": "Third:"
+    },
+    {
+      "t": 527.66,
+      "text": "satellite-derived products — remote sensing from space, with GSMaP as a real example."
+    },
+    {
+      "t": 533.06,
+      "text": "Fourth:"
+    },
+    {
+      "t": 533.47,
+      "text": "model outputs — numerical weather prediction models that produce a precipitation forecast or analysis,"
+    },
+    {
+      "t": 539.29,
+      "text": "with ECMWF's precipitation output as the example."
+    },
+    {
+      "t": 542.19,
+      "text": "And fifth:"
+    },
+    {
+      "t": 543.02,
+      "text": "combined or merged products,"
+    },
+    {
+      "t": 544.68,
+      "text": "which blend multiple sources together to get the best of each — GPCP is the real-world example given."
+    },
+    {
+      "t": 552.15,
+      "text": "Five families:"
+    },
+    {
+      "t": 552.98,
+      "text": "gauge, radar, satellite, model, merged."
+    },
+    {
+      "t": 555.06,
+      "text": "Keep this list in your head; we're about to spend the rest of this lecture on gauges briefly,"
+    },
+    {
+      "t": 560.83,
+      "text": "radar in depth, and then satellite methods in very great depth."
+    },
+    {
+      "t": 564.36,
+      "text": "Let's talk radar first, since it's the most physically direct of these methods after the gauge itself."
+    },
+    {
+      "t": 569.82,
+      "text": "A weather radar works on a beautifully simple principle:"
+    },
+    {
+      "t": 572.7,
+      "text": "it sends out a pulse of electromagnetic energy, that pulse travels outward,"
+    },
+    {
+      "t": 576.55,
+      "text": "hits a target — in this case, raindrops — bounces back,"
+    },
+    {
+      "t": 580.08,
+      "text": "and the radar measures how long the round trip took."
+    },
+    {
+      "t": 583.29,
+      "text": "Since we know the speed of light, c, and we measure the round-trip time, delta-t,"
+    },
+    {
+      "t": 588.1,
+      "text": "we can solve directly for the distance, r, to the target."
+    },
+    {
+      "t": 591.63,
+      "text": "The formula is:"
+    },
+    {
+      "t": 592.6,
+      "text": "r equals c times delta-t, divided by 2."
+    },
+    {
+      "t": 595.16,
+      "text": "We divide by 2 because delta-t is the time for the full round trip — there and back — so we have to cut that in half to get the one-way distance."
+    },
+    {
+      "t": 605.43,
+      "text": "Beyond just distance,"
+    },
+    {
+      "t": 606.51,
+      "text": "the strength of the returned echo tells you something about the reflectivity of whatever it hit — more reflective,"
+    },
+    {
+      "t": 613.32,
+      "text": "more scattering material, means a stronger echo."
+    },
+    {
+      "t": 615.84,
+      "text": "And if the target is moving, there's a Doppler shift in the frequency of the returned signal,"
+    },
+    {
+      "t": 621.94,
+      "text": "which tells you the component of that motion along the direction of the radar beam."
+    },
+    {
+      "t": 627.32,
+      "text": "So in one instrument, you get three pieces of information:"
+    },
+    {
+      "t": 630.91,
+      "text": "distance, reflectivity, and motion."
+    },
+    {
+      "t": 632.34,
+      "text": "Let's work through the lecturer's own exercise on this,"
+    },
+    {
+      "t": 635.57,
+      "text": "because doing the arithmetic out loud really cements the formula."
+    },
+    {
+      "t": 639.16,
+      "text": "The question is:"
+    },
+    {
+      "t": 640.24,
+      "text": "an echo returns after 200 microseconds."
+    },
+    {
+      "t": 642.39,
+      "text": "How far away is the target?"
+    },
+    {
+      "t": 644.54,
+      "text": "Let's set it up."
+    },
+    {
+      "t": 645.98,
+      "text": "Delta-t is 200 microseconds, which is 200 times ten to the minus 6 seconds."
+    },
+    {
+      "t": 651.0,
+      "text": "The speed of light, c,"
+    },
+    {
+      "t": 652.79,
+      "text": "is 299,792,458 meters per second — let's just round that to about 3 times ten to the 8 in our heads for a sanity check,"
+    },
+    {
+      "t": 661.76,
+      "text": "then do the precise number for the real answer."
+    },
+    {
+      "t": 664.99,
+      "text": "c times delta-t equals 299,792,458 meters per second, times 200 times ten to the minus 6 seconds."
+    },
+    {
+      "t": 671.92,
+      "text": "That multiplication gives us roughly 59,958,491.6 meters — call it about 60 kilometers — and that's the total round-trip distance the pulse traveled."
+    },
+    {
+      "t": 681.29,
+      "text": "But remember, we want the one-way distance to the target, so we divide by 2."
+    },
+    {
+      "t": 687.4,
+      "text": "60 kilometers divided by 2 is 30 kilometers."
+    },
+    {
+      "t": 690.66,
+      "text": "The precise answer, carried through properly, is approximately 30.0 kilometers."
+    },
+    {
+      "t": 694.74,
+      "text": "This was checked two independent ways in the original source material — once with the direct formula in SI units,"
+    },
+    {
+      "t": 702.88,
+      "text": "and once by redoing the whole calculation in kilometers and milliseconds before converting back — and both methods agree:"
+    },
+    {
+      "t": 710.62,
+      "text": "about 30 kilometers."
+    },
+    {
+      "t": 711.85,
+      "text": "Now,"
+    },
+    {
+      "t": 712.25,
+      "text": "radar doesn't just tell you where the rain is — it also helps you estimate how intense that rain is,"
+    },
+    {
+      "t": 720.4,
+      "text": "through a relationship called the Z-R power law,"
+    },
+    {
+      "t": 723.66,
+      "text": "and this is one of the most important formulas in the entire lecture,"
+    },
+    {
+      "t": 728.96,
+      "text": "so let's be careful with it."
+    },
+    {
+      "t": 731.4,
+      "text": "First, some definitions."
+    },
+    {
+      "t": 732.62,
+      "text": "Let N of D, d D,"
+    },
+    {
+      "t": 734.67,
+      "text": "be the number of raindrops per cubic meter of air that fall within a small diameter interval,"
+    },
+    {
+      "t": 740.46,
+      "text": "d D,"
+    },
+    {
+      "t": 741.14,
+      "text": "where D is measured in millimeters — this is essentially describing the distribution of drop sizes within a cloud."
+    },
+    {
+      "t": 747.61,
+      "text": "Z is called the reflectivity factor — specifically,"
+    },
+    {
+      "t": 750.33,
+      "text": "the Rayleigh reflectivity factor for liquid water drops — and its units are millimeters to the sixth power per cubic meter."
+    },
+    {
+      "t": 757.48,
+      "text": "Z can vary over an enormous range, many orders of magnitude,"
+    },
+    {
+      "t": 761.23,
+      "text": "so in practice it's almost always expressed logarithmically, in units called dBZ — decibels of Z."
+    },
+    {
+      "t": 766.68,
+      "text": "Now, the key move the lecture makes:"
+    },
+    {
+      "t": 769.06,
+      "text": "converting a measured dBZ value into an actual rain rate requires an empirical power-law relationship,"
+    },
+    {
+      "t": 774.5,
+      "text": "written as Z equals a times R to the power b, where R is the rain rate,"
+    },
+    {
+      "t": 780.67,
+      "text": "typically in millimeters per hour,"
+    },
+    {
+      "t": 782.49,
+      "text": "and a and b are empirically fitted coefficients — meaning they were determined by comparing radar reflectivity against real rain-gauge measurements,"
+    },
+    {
+      "t": 790.11,
+      "text": "not derived from first-principles physics alone."
+    },
+    {
+      "t": 792.29,
+      "text": "The lecture gives you two real example relations,"
+    },
+    {
+      "t": 795.19,
+      "text": "and I want you to memorize both sets of numbers because they come back in the exercise."
+    },
+    {
+      "t": 801.36,
+      "text": "The first is the famous Marshall-Palmer relation, with a equals 200 and b equals 1.6."
+    },
+    {
+      "t": 806.8,
+      "text": "The second is an example relation associated with the WSR-88D radar system,"
+    },
+    {
+      "t": 811.16,
+      "text": "with a equals 300 and b equals 1.4."
+    },
+    {
+      "t": 814.06,
+      "text": "Two different pairs of coefficients,"
+    },
+    {
+      "t": 815.88,
+      "text": "both claiming to describe the same physical relationship between reflectivity and rain rate — and that mismatch is itself the point of the next exercise."
+    },
+    {
+      "t": 824.95,
+      "text": "Here's the lecturer's question:"
+    },
+    {
+      "t": 826.4,
+      "text": "at 40 dBZ, calculate R using both relations."
+    },
+    {
+      "t": 829.16,
+      "text": "Let's work through it step by step, the way you'd want to see it done on a whiteboard."
+    },
+    {
+      "t": 835.36,
+      "text": "First, we need to convert 40 dBZ back into actual Z, in its linear units."
+    },
+    {
+      "t": 840.52,
+      "text": "Since dBZ is defined as 10 times the base-10 logarithm of Z,"
+    },
+    {
+      "t": 844.66,
+      "text": "going backward means Z equals 10 to the power of dBZ divided by 10."
+    },
+    {
+      "t": 849.48,
+      "text": "So Z equals 10 to the power of 40 divided by 10,"
+    },
+    {
+      "t": 853.61,
+      "text": "which is 10 to the power of 4,"
+    },
+    {
+      "t": 856.37,
+      "text": "which is 10,000 — in units of millimeters to the sixth power per cubic meter."
+    },
+    {
+      "t": 861.53,
+      "text": "Now we rearrange the power law Z equals a R to the b to solve for R:"
+    },
+    {
+      "t": 867.39,
+      "text": "R equals Z over a, all raised to the power 1 over b."
+    },
+    {
+      "t": 871.86,
+      "text": "Let's plug in Marshall-Palmer first:"
+    },
+    {
+      "t": 873.59,
+      "text": "a is 200, b is 1.6."
+    },
+    {
+      "t": 875.65,
+      "text": "R equals 10,000 divided by 200, raised to the power 1 over 1.6."
+    },
+    {
+      "t": 880.13,
+      "text": "10,000 divided by 200 is 50."
+    },
+    {
+      "t": 882.2,
+      "text": "So we need 50 raised to the power of 1 divided by 1.6,"
+    },
+    {
+      "t": 886.67,
+      "text": "which is the same as 50 to the power of 0.625."
+    },
+    {
+      "t": 890.46,
+      "text": "Working that out numerically gives you approximately 11.53 millimeters per hour."
+    },
+    {
+      "t": 894.25,
+      "text": "Now let's do the WSR-88D example relation:"
+    },
+    {
+      "t": 896.66,
+      "text": "a is 300, b is 1.4."
+    },
+    {
+      "t": 899.09,
+      "text": "R equals 10,000 divided by 300, raised to the power 1 over 1.4."
+    },
+    {
+      "t": 904.34,
+      "text": "10,000 divided by 300 is approximately 33.33."
+    },
+    {
+      "t": 907.17,
+      "text": "Raise that to the power of 1 divided by 1.4, which is about 0.714."
+    },
+    {
+      "t": 912.83,
+      "text": "Working that out gives you approximately 12.24 millimeters per hour."
+    },
+    {
+      "t": 916.87,
+      "text": "So:"
+    },
+    {
+      "t": 917.27,
+      "text": "Marshall-Palmer gives about 11.53 millimeters per hour, and the WSR-88D example gives about 12.24 millimeters per hour,"
+    },
+    {
+      "t": 924.14,
+      "text": "both for the exact same measured reflectivity of 40 dBZ."
+    },
+    {
+      "t": 928.18,
+      "text": "Those two numbers are reasonably close to each other — differing by less than a millimeter per hour — which might make you think the choice of relation doesn't matter much."
+    },
+    {
+      "t": 940.71,
+      "text": "That brings us straight to the next slide,"
+    },
+    {
+      "t": 943.94,
+      "text": "which shows a real chart plotting estimated rain rate against reflectivity for both relations,"
+    },
+    {
+      "t": 949.6,
+      "text": "at five different reflectivity values:"
+    },
+    {
+      "t": 951.62,
+      "text": "30, 35, 40, 45, and 50 dBZ."
+    },
+    {
+      "t": 954.45,
+      "text": "And here's the crucial insight:"
+    },
+    {
+      "t": 956.47,
+      "text": "at low reflectivity, say 30 dBZ,"
+    },
+    {
+      "t": 958.89,
+      "text": "the two curves are close together — both give you something like 2 to 3 millimeters per hour."
+    },
+    {
+      "t": 966.17,
+      "text": "But as reflectivity increases, the curves diverge sharply."
+    },
+    {
+      "t": 969.37,
+      "text": "By 50 dBZ, Marshall-Palmer gives you about 49 millimeters per hour,"
+    },
+    {
+      "t": 973.77,
+      "text": "while the WSR-88D example gives you about 64 millimeters per hour."
+    },
+    {
+      "t": 978.17,
+      "text": "That's a huge difference — 15 millimeters per hour apart, for what is, physically, very intense rainfall."
+    },
+    {
+      "t": 984.97,
+      "text": "The slide's own caption makes the point explicitly:"
+    },
+    {
+      "t": 988.17,
+      "text": "without independent reference measurements, like actual gauges on the ground,"
+    },
+    {
+      "t": 992.16,
+      "text": "you genuinely cannot tell which curve is more accurate."
+    },
+    {
+      "t": 995.76,
+      "text": "The choice of coefficients a and b matters enormously for the most intense,"
+    },
+    {
+      "t": 1000.96,
+      "text": "most dangerous rainfall — exactly the regime where getting the number right matters most for flood warnings."
+    },
+    {
+      "t": 1007.76,
+      "text": "To ground all this in something real,"
+    },
+    {
+      "t": 1010.56,
+      "text": "the lecture then shows an actual radar mosaic and derived rainfall product from Vietnam's own weather radar network,"
+    },
+    {
+      "t": 1017.76,
+      "text": "accessible through hymetnet.gov.vn slash radar."
+    },
+    {
+      "t": 1019.76,
+      "text": "This is a concrete,"
+    },
+    {
+      "t": 1021.22,
+      "text": "real-world example of exactly the radar-based rainfall product family we introduced earlier in our list of five data-source types."
+    },
+    {
+      "t": 1028.14,
+      "text": "That wraps up the main content of Session 1."
+    },
+    {
+      "t": 1031.42,
+      "text": "Before we move on, let's do a quick mental recap:"
+    },
+    {
+      "t": 1035.06,
+      "text": "we've established the scale-mismatch problem using the Hanoi flood story, walked through how raindrops physically form via collision-coalescence,"
+    },
+    {
+      "t": 1041.62,
+      "text": "reviewed why precipitation data matters, listed the five families of data sources,"
+    },
+    {
+      "t": 1045.99,
+      "text": "and gone deep on radar — the range equation for distance, and the Z-R power law for intensity,"
+    },
+    {
+      "t": 1052.55,
+      "text": "including working two full numerical exercises by hand."
+    },
+    {
+      "t": 1055.47,
+      "text": "Let's turn that recap into a quick self-test, out loud,"
+    },
+    {
+      "t": 1059.11,
+      "text": "before we move on — try to answer each one yourself before I give the answer."
+    },
+    {
+      "t": 1064.94,
+      "text": "Question:"
+    },
+    {
+      "t": 1065.3,
+      "text": "what made the six Hanoi gauge readings so hard to reconcile with a single satellite value?"
+    },
+    {
+      "t": 1071.13,
+      "text": "Answer:"
+    },
+    {
+      "t": 1071.49,
+      "text": "scale mismatch — the gauges are point measurements that can differ by a factor of more than two over just a few tens of kilometers,"
+    },
+    {
+      "t": 1081.42,
+      "text": "while the satellite gives one smoothed, multi-day areal average,"
+    },
+    {
+      "t": 1084.99,
+      "text": "so neither one can simply confirm or replace the other."
+    },
+    {
+      "t": 1088.96,
+      "text": "Question:"
+    },
+    {
+      "t": 1089.35,
+      "text": "name all five families of precipitation data, in order."
+    },
+    {
+      "t": 1092.92,
+      "text": "Answer:"
+    },
+    {
+      "t": 1093.32,
+      "text": "rain-gauge observations, radar estimations, satellite-derived products, model outputs, and combined or merged products."
+    },
+    {
+      "t": 1098.48,
+      "text": "Question:"
+    },
+    {
+      "t": 1098.88,
+      "text": "what three conditions make warm-rain collision-coalescence efficient?"
+    },
+    {
+      "t": 1101.65,
+      "text": "Answer:"
+    },
+    {
+      "t": 1102.05,
+      "text": "large particle size, large cloud vertical extent, and fast vertical atmospheric motion."
+    },
+    {
+      "t": 1106.81,
+      "text": "Question:"
+    },
+    {
+      "t": 1107.21,
+      "text": "in the radar range equation, why do we divide by 2?"
+    },
+    {
+      "t": 1111.57,
+      "text": "Answer:"
+    },
+    {
+      "t": 1111.97,
+      "text": "because the measured time delay, delta-t, is for the full round trip to the target and back,"
+    },
+    {
+      "t": 1118.72,
+      "text": "so dividing by 2 gives the one-way distance."
+    },
+    {
+      "t": 1121.89,
+      "text": "Question:"
+    },
+    {
+      "t": 1122.29,
+      "text": "what are the two real Z-R coefficient pairs given in this lecture,"
+    },
+    {
+      "t": 1127.05,
+      "text": "and which gives the larger rain-rate estimate at high reflectivity?"
+    },
+    {
+      "t": 1131.02,
+      "text": "Answer:"
+    },
+    {
+      "t": 1131.42,
+      "text": "Marshall-Palmer, with a=200 and b=1.6, and the WSR-88D example, with a=300 and b=1.4; at 50 dBZ,"
+    },
+    {
+      "t": 1137.98,
+      "text": "the WSR-88D example gives the larger estimate,"
+    },
+    {
+      "t": 1140.86,
+      "text": "about 64 millimeters per hour versus Marshall-Palmer's about 49 millimeters per hour,"
+    },
+    {
+      "t": 1145.78,
+      "text": "which is exactly why the slide warns that without reference measurements,"
+    },
+    {
+      "t": 1150.3,
+      "text": "you can't tell which curve is actually more accurate at high rain rates."
+    },
+    {
+      "t": 1155.63,
+      "text": "Hold onto that last point — the idea that two defensible formulas can diverge sharply at the extremes is a theme that comes back again and again in this lecture,"
+    },
+    {
+      "t": 1167.94,
+      "text": "every time we meet a new rainfall-estimation algorithm."
+    },
+    {
+      "t": 1171.23,
+      "text": "Coming up, we're going to look at how you actually choose between these different data sources in practice,"
+    },
+    {
+      "t": 1178.61,
+      "text": "and then dive into satellite visible and infrared methods."
+    },
+    {
+      "t": 1182.31,
+      "text": "SESSION 2:"
+    },
+    {
+      "t": 1183.13,
+      "text": "Choosing a data source, and satellite VIS/IR basics (slides 15 through 28) Let's start with a grounding,"
+    },
+    {
+      "t": 1190.11,
+      "text": "physical fact:"
+    },
+    {
+      "t": 1190.93,
+      "text": "Vietnam operates a network of more than 1,000 rain-gauge stations."
+    },
+    {
+      "t": 1195.03,
+      "text": "The lecture shows two real field photographs to make this tangible — one gauge installed at Kham Duc,"
+    },
+    {
+      "t": 1201.22,
+      "text": "in Quang Nam province, photographed in October 2010, and another sitting right on top of Bach Ma Mountain,"
+    },
+    {
+      "t": 1207.41,
+      "text": "in Hue, also October 2010."
+    },
+    {
+      "t": 1209.12,
+      "text": "Why show photographs of gauges on mountaintops?"
+    },
+    {
+      "t": 1211.53,
+      "text": "Because it's a reminder that gauges are point measurements,"
+    },
+    {
+      "t": 1214.62,
+      "text": "and setting up and maintaining a dense network of them is a genuine physical,"
+    },
+    {
+      "t": 1219.44,
+      "text": "logistical undertaking — someone has to climb that mountain to install and service that instrument, in difficult terrain."
+    },
+    {
+      "t": 1225.62,
+      "text": "It's easy to think of \"the gauge network\" as an abstraction; these photos remind you it's thousands of individual physical devices that someone had to carry up there."
+    },
+    {
+      "t": 1235.25,
+      "text": "Now we get to the heart of this session's first big idea:"
+    },
+    {
+      "t": 1239.37,
+      "text": "a comparison table that the lecture builds up in two steps,"
+    },
+    {
+      "t": 1243.16,
+      "text": "laying out what each of our five data-source families actually measures or predicts,"
+    },
+    {
+      "t": 1247.62,
+      "text": "and — critically — what its main sampling weakness is."
+    },
+    {
+      "t": 1251.06,
+      "text": "Let's go through the completed version of this table, source by source."
+    },
+    {
+      "t": 1255.19,
+      "text": "Gauge:"
+    },
+    {
+      "t": 1255.53,
+      "text": "it measures water physically collected at one site."
+    },
+    {
+      "t": 1258.29,
+      "text": "Its main issue:"
+    },
+    {
+      "t": 1259.32,
+      "text": "a storm can simply miss the gauge's location entirely — remember the Hanoi example,"
+    },
+    {
+      "t": 1264.13,
+      "text": "where totals varied by a factor of more than two across stations just a few tens of kilometers apart."
+    },
+    {
+      "t": 1270.67,
+      "text": "Ground radar:"
+    },
+    {
+      "t": 1271.36,
+      "text": "it measures backscatter — the strength of a reflected radar signal — within a volume of air."
+    },
+    {
+      "t": 1277.21,
+      "text": "Its main issue:"
+    },
+    {
+      "t": 1278.24,
+      "text": "the radar beam can overshoot shallow rain,"
+    },
+    {
+      "t": 1280.65,
+      "text": "especially at longer ranges where the beam has risen above low-level clouds due to the curvature of the Earth and the beam's upward tilt."
+    },
+    {
+      "t": 1288.91,
+      "text": "Satellite:"
+    },
+    {
+      "t": 1289.25,
+      "text": "it measures either radiance — essentially, brightness or temperature as seen from space — or, for some satellites,"
+    },
+    {
+      "t": 1295.44,
+      "text": "a radar echo similar to ground radar."
+    },
+    {
+      "t": 1297.85,
+      "text": "Its main sampling issue, filled in on the second version of this table, is:"
+    },
+    {
+      "t": 1302.67,
+      "text": "clouds, footprint, and revisit time all matter."
+    },
+    {
+      "t": 1305.08,
+      "text": "That's a dense phrase, so let's unpack it:"
+    },
+    {
+      "t": 1307.83,
+      "text": "\"clouds\" because satellites often see only cloud tops,"
+    },
+    {
+      "t": 1310.76,
+      "text": "not what's happening underneath; \"footprint\" because each satellite pixel covers a wide area,"
+    },
+    {
+      "t": 1315.53,
+      "text": "blending fine-scale variability together; and \"revisit\" because a satellite doesn't watch continuously — it passes over or images a given spot only at certain intervals,"
+    },
+    {
+      "t": 1324.7,
+      "text": "and anything that happens between those looks can be missed or poorly sampled."
+    },
+    {
+      "t": 1329.47,
+      "text": "Weather model:"
+    },
+    {
+      "t": 1330.2,
+      "text": "it produces a forecast on a grid."
+    },
+    {
+      "t": 1332.77,
+      "text": "Its main issue:"
+    },
+    {
+      "t": 1333.87,
+      "text": "the storm's actual location and timing can shift relative to what the model predicted,"
+    },
+    {
+      "t": 1339.01,
+      "text": "so even a physically reasonable model can be wrong about exactly where and when rain falls."
+    },
+    {
+      "t": 1344.88,
+      "text": "And finally, merged product:"
+    },
+    {
+      "t": 1346.34,
+      "text": "an estimate built by combining several inputs together."
+    },
+    {
+      "t": 1349.28,
+      "text": "Its main issue:"
+    },
+    {
+      "t": 1350.38,
+      "text": "if those inputs share common error sources — say,"
+    },
+    {
+      "t": 1353.68,
+      "text": "they're all ultimately derived from similar satellite instruments — then merging them doesn't necessarily cancel out those shared errors; it can actually reinforce them."
+    },
+    {
+      "t": 1362.49,
+      "text": "Now here's the lecturer's own exercise built directly on top of this table:"
+    },
+    {
+      "t": 1366.63,
+      "text": "choose one data source for getting a single station's rainfall total,"
+    },
+    {
+      "t": 1370.15,
+      "text": "and a different source for tracking a moving rainband out over the open sea."
+    },
+    {
+      "t": 1374.61,
+      "text": "Let's reason through this together, the way the lecture intends."
+    },
+    {
+      "t": 1377.81,
+      "text": "For a single station's total — think of it as:"
+    },
+    {
+      "t": 1381.0,
+      "text": "I need to know exactly how much rain fell at this one specific point on land — a rain gauge is the natural,"
+    },
+    {
+      "t": 1388.34,
+      "text": "almost obvious choice."
+    },
+    {
+      "t": 1389.29,
+      "text": "It directly measures the water collected at that exact point."
+    },
+    {
+      "t": 1392.49,
+      "text": "There's no footprint ambiguity, no revisit-interval gap — it's just continuously collecting water right there."
+    },
+    {
+      "t": 1397.27,
+      "text": "But for a moving rainband out over open ocean — where there is no gauge,"
+    },
+    {
+      "t": 1402.06,
+      "text": "and typically no ground radar either,"
+    },
+    {
+      "t": 1403.98,
+      "text": "because you can't exactly build a radar tower in the middle of the sea — a satellite is really the only realistic option."
+    },
+    {
+      "t": 1411.32,
+      "text": "And within satellites, you have a choice:"
+    },
+    {
+      "t": 1413.55,
+      "text": "a geostationary satellite using visible and infrared imaging gives you frequent revisit,"
+    },
+    {
+      "t": 1417.9,
+      "text": "so you can actually track the rainband's motion over time,"
+    },
+    {
+      "t": 1421.52,
+      "text": "while a passive-microwave or radar satellite gives you a more physically grounded look at the rain itself,"
+    },
+    {
+      "t": 1427.69,
+      "text": "but at a much lower revisit frequency since those instruments typically fly on polar-orbiting satellites that only pass over a given spot occasionally."
+    },
+    {
+      "t": 1436.02,
+      "text": "Either choice is defensible, but the core insight is:"
+    },
+    {
+      "t": 1439.29,
+      "text": "satellite is the only option at all for the open ocean,"
+    },
+    {
+      "t": 1443.27,
+      "text": "because it's the only source in our whole table that actually observes that environment."
+    },
+    {
+      "t": 1448.35,
+      "text": "That naturally leads into the big question the lecture poses next:"
+    },
+    {
+      "t": 1452.33,
+      "text": "can we measure precipitation from space at all, and why would we want to?"
+    },
+    {
+      "t": 1457.41,
+      "text": "The slide shows a framing image from space4water.org, and asks directly:"
+    },
+    {
+      "t": 1461.4,
+      "text": "what are the advantages of satellite precipitation measurement compared to other sources?"
+    },
+    {
+      "t": 1465.75,
+      "text": "The answer, which gets spelled out in detail over the next several slides, boils down to this:"
+    },
+    {
+      "t": 1472.33,
+      "text": "satellites give you near-global coverage, including oceans and remote regions that have no gauge or radar network whatsoever,"
+    },
+    {
+      "t": 1479.31,
+      "text": "and they do it with a regular, physically consistent revisit pattern."
+    },
+    {
+      "t": 1483.57,
+      "text": "That's the core promise of satellite rainfall estimation — coverage where nothing else can reach."
+    },
+    {
+      "t": 1489.38,
+      "text": "There are two broad families of traditional satellite precipitation methods:"
+    },
+    {
+      "t": 1493.26,
+      "text": "VIS and IR techniques — visible and infrared imaging — and passive microwave."
+    },
+    {
+      "t": 1498.29,
+      "text": "And there are newer and future methods:"
+    },
+    {
+      "t": 1501.01,
+      "text": "active microwave, meaning radar, sometimes combined with passive microwave on the same satellite, and merged or blended techniques,"
+    },
+    {
+      "t": 1507.98,
+      "text": "like combining a geostationary satellite's frequent revisit with a microwave satellite's more physically grounded rain estimate."
+    },
+    {
+      "t": 1514.18,
+      "text": "The lecture asks directly:"
+    },
+    {
+      "t": 1515.73,
+      "text": "what's the advantage of that merged approach?"
+    },
+    {
+      "t": 1518.44,
+      "text": "And the answer is exactly what you'd expect from combining two complementary strengths:"
+    },
+    {
+      "t": 1523.39,
+      "text": "you get both good temporal sampling, from the geostationary instrument's frequent looks, and better physical accuracy,"
+    },
+    {
+      "t": 1529.49,
+      "text": "from the microwave instrument — the best of both worlds rather than a single compromise."
+    },
+    {
+      "t": 1535.2,
+      "text": "Looking toward the future, the lecture points to constellations of multiple passive-microwave satellites flying together,"
+    },
+    {
+      "t": 1540.92,
+      "text": "which we'll see in concrete detail a bit later in this lecture, in Session 4."
+    },
+    {
+      "t": 1546.63,
+      "text": "Let's now go deep on the first of these traditional methods:"
+    },
+    {
+      "t": 1550.82,
+      "text": "visible and infrared imaging from geostationary satellites."
+    },
+    {
+      "t": 1553.49,
+      "text": "The advantages are clear:"
+    },
+    {
+      "t": 1555.01,
+      "text": "good spatial and temporal resolution, near-real-time availability,"
+    },
+    {
+      "t": 1557.68,
+      "text": "and — crucially — the ability to observe oceans and remote regions that have no ground-based instrumentation at all."
+    },
+    {
+      "t": 1564.92,
+      "text": "But there are real disadvantages too, and they all trace back to one fundamental limitation:"
+    },
+    {
+      "t": 1570.63,
+      "text": "VIS and IR instruments measure the cloud top."
+    },
+    {
+      "t": 1573.68,
+      "text": "They do not measure rain directly."
+    },
+    {
+      "t": 1575.97,
+      "text": "This creates two specific, named failure modes."
+    },
+    {
+      "t": 1578.42,
+      "text": "First, you could mistake cirrus clouds — thin, high, icy clouds — for genuine rain-producing clouds,"
+    },
+    {
+      "t": 1584.04,
+      "text": "because cirrus can also appear cold and bright, the same signature you'd expect from a tall raining cumulonimbus."
+    },
+    {
+      "t": 1590.36,
+      "text": "Second,"
+    },
+    {
+      "t": 1590.71,
+      "text": "you could completely fail to capture rain that's coming from warm clouds — clouds that are not particularly cold or tall,"
+    },
+    {
+      "t": 1598.09,
+      "text": "like some coastal or low-level rain systems, but which are still producing real rainfall at the surface."
+    },
+    {
+      "t": 1604.05,
+      "text": "The lecturer's exercise on this slide is a great conceptual test:"
+    },
+    {
+      "t": 1607.92,
+      "text": "can two equally bright clouds, as seen from a VIS or IR satellite,"
+    },
+    {
+      "t": 1612.48,
+      "text": "produce different amounts of rainfall at the ground?"
+    },
+    {
+      "t": 1615.29,
+      "text": "And the answer is an emphatic yes."
+    },
+    {
+      "t": 1617.75,
+      "text": "Here's why:"
+    },
+    {
+      "t": 1618.45,
+      "text": "VIS and IR brightness is telling you about the cloud's top — its reflectance in visible light,"
+    },
+    {
+      "t": 1624.42,
+      "text": "or its temperature in infrared."
+    },
+    {
+      "t": 1626.17,
+      "text": "It tells you essentially nothing about what's happening below the cloud base,"
+    },
+    {
+      "t": 1630.39,
+      "text": "down where the actual rain is falling or not falling."
+    },
+    {
+      "t": 1633.9,
+      "text": "Two clouds could have the exact same bright, cold top, and yet differ enormously in their liquid-water content,"
+    },
+    {
+      "t": 1640.35,
+      "text": "their internal vertical structure,"
+    },
+    {
+      "t": 1641.79,
+      "text": "or — this is the critical case — one of them might be a non-raining cirrus anvil,"
+    },
+    {
+      "t": 1647.88,
+      "text": "spread out from a thunderstorm but itself producing no rain, while the other is an actively raining cumulonimbus."
+    },
+    {
+      "t": 1654.33,
+      "text": "Same top-down appearance, completely different rain outcome underneath."
+    },
+    {
+      "t": 1657.2,
+      "text": "This is precisely the \"cirrus mistaken for rain\" and \"warm rain missed\" failure modes stated directly on this slide."
+    },
+    {
+      "t": 1664.01,
+      "text": "And — worth flagging now because we'll meet it again later — this exact same \"cold,"
+    },
+    {
+      "t": 1669.75,
+      "text": "non-raining anvil\" problem comes back explicitly as a documented weakness of a specific rainfall formula called the Autoestimator,"
+    },
+    {
+      "t": 1676.2,
+      "text": "which we'll cover in Session 3."
+    },
+    {
+      "t": 1678.36,
+      "text": "Let's put some real numbers on the resolution of these geostationary instruments."
+    },
+    {
+      "t": 1682.66,
+      "text": "Example figures given for older GOES satellites:"
+    },
+    {
+      "t": 1685.17,
+      "text": "imaging every 1 quarter to 1 half hour,"
+    },
+    {
+      "t": 1688.6,
+      "text": "at 2 to 4 kilometer pixel resolution — the lecture specifically shows GOES-10, positioned at 135 degrees west,"
+    },
+    {
+      "t": 1696.33,
+      "text": "and GOES-12, at 75 degrees west."
+    },
+    {
+      "t": 1698.9,
+      "text": "Compare that against Himawari-8 and Himawari-9, Japan's current-generation geostationary satellites, which dramatically improve on this:"
+    },
+    {
+      "t": 1705.34,
+      "text": "a full-disk image every 10 minutes, and over Japan specifically, every 2.5 minutes,"
+    },
+    {
+      "t": 1710.92,
+      "text": "at resolution down to 500 meters."
+    },
+    {
+      "t": 1713.49,
+      "text": "That's a genuinely enormous leap in both temporal and spatial resolution compared to the older generation,"
+    },
+    {
+      "t": 1720.36,
+      "text": "and — importantly for us as students — this data is easily accessible."
+    },
+    {
+      "t": 1725.94,
+      "text": "Since Himawari comes up so much in this lecture, let's trace its lineage properly."
+    },
+    {
+      "t": 1731.95,
+      "text": "\"Himawari\" — written in Japanese as ひまわり — means \"sunflower.\" It was originally named GMS,"
+    },
+    {
+      "t": 1738.38,
+      "text": "for Geostationary Meteorological Satellite."
+    },
+    {
+      "t": 1740.1,
+      "text": "There have been three generations of these Japanese geostationary weather satellites:"
+    },
+    {
+      "t": 1744.82,
+      "text": "the original GMS series, then MTSAT, and now Himawari-8 and Himawari-9."
+    },
+    {
+      "t": 1749.54,
+      "text": "The real launch-and-retirement history spans from GMS-1,"
+    },
+    {
+      "t": 1752.77,
+      "text": "which operated from the 14th of July 1977 to the 30th of June 1989,"
+    },
+    {
+      "t": 1759.21,
+      "text": "all the way through to Himawari-9, launched on the 2nd of November 2016 and still operational today,"
+    },
+    {
+      "t": 1767.04,
+      "text": "with a planned Himawari-10 expected to operate from roughly 2028 to 2045."
+    },
+    {
+      "t": 1772.57,
+      "text": "Think about that span:"
+    },
+    {
+      "t": 1774.41,
+      "text": "nearly 50 years of continuous Japanese geostationary meteorological observation, satellite after satellite handing off to the next."
+    },
+    {
+      "t": 1782.24,
+      "text": "Let's look at the specifications of the two current satellites specifically,"
+    },
+    {
+      "t": 1787.31,
+      "text": "because the exact numbers matter for understanding their capability."
+    },
+    {
+      "t": 1791.45,
+      "text": "Himawari-8:"
+    },
+    {
+      "t": 1791.91,
+      "text": "launched on the 7th of October 2014, entered service on the 7th of July 2015,"
+    },
+    {
+      "t": 1798.82,
+      "text": "designed for an 8-year mission,"
+    },
+    {
+      "t": 1801.12,
+      "text": "with a launch mass of 3,500 kilograms and a dry mass — meaning the satellite's mass without fuel — of 1,300 kilograms,"
+    },
+    {
+      "t": 1811.25,
+      "text": "stationed at 140.7 degrees east longitude."
+    },
+    {
+      "t": 1814.02,
+      "text": "Himawari-9:"
+    },
+    {
+      "t": 1814.48,
+      "text": "launched on the 2nd of November 2016,"
+    },
+    {
+      "t": 1817.3,
+      "text": "entered service on the 13th of December 2022 — notice the long gap between launch and entering service; that's because it served as a backup for Himawari-8 for several years before taking over as the primary — designed for an 8-year mission with a 15-year design life,"
+    },
+    {
+      "t": 1836.24,
+      "text": "same launch mass of 3,500 kilograms, same dry mass of 1,300 kilograms, same longitude, 140.7 degrees east."
+    },
+    {
+      "t": 1843.09,
+      "text": "The lecture also shows the first true-color image captured by Himawari-9."
+    },
+    {
+      "t": 1847.53,
+      "text": "Now, how often does Himawari actually look at any given spot, like Vietnam?"
+    },
+    {
+      "t": 1852.77,
+      "text": "There's a real scan-schedule diagram in the lecture showing the imaging cadence:"
+    },
+    {
+      "t": 1857.61,
+      "text": "the full disk — essentially the entire visible hemisphere — is scanned every 10 minutes."
+    },
+    {
+      "t": 1863.65,
+      "text": "But certain priority regions are scanned far more frequently."
+    },
+    {
+      "t": 1867.28,
+      "text": "Regions 1 and 2, covering areas near Japan, are scanned every 2.5 minutes."
+    },
+    {
+      "t": 1872.52,
+      "text": "Region 3, a flexible \"target area\" — which could be pointed at any tracked storm,"
+    },
+    {
+      "t": 1878.4,
+      "text": "anywhere in the satellite's field of view — is also scanned every 2.5 minutes."
+    },
+    {
+      "t": 1883.89,
+      "text": "And Regions 4 and 5, smaller landmark areas, are scanned every 0.5 minutes — that's every 30 seconds."
+    },
+    {
+      "t": 1890.95,
+      "text": "This leads into a really instructive exercise:"
+    },
+    {
+      "t": 1893.69,
+      "text": "how far can a fast-moving storm, traveling at 15 meters per second, travel between two consecutive images?"
+    },
+    {
+      "t": 1900.36,
+      "text": "Let's do this calculation using the full-disk 10-minute cadence, since that's the baseline case."
+    },
+    {
+      "t": 1905.85,
+      "text": "Distance equals speed times time."
+    },
+    {
+      "t": 1907.81,
+      "text": "Speed is 15 meters per second."
+    },
+    {
+      "t": 1910.16,
+      "text": "The interval is 10 minutes, which we need to convert to seconds:"
+    },
+    {
+      "t": 1914.86,
+      "text": "10 minutes times 60 seconds per minute equals 600 seconds."
+    },
+    {
+      "t": 1918.79,
+      "text": "So distance equals 15 meters per second times 600 seconds, which equals 9,000 meters — or 9.0 kilometers."
+    },
+    {
+      "t": 1925.84,
+      "text": "In just 10 minutes, at that speed,"
+    },
+    {
+      "t": 1928.59,
+      "text": "a storm can shift by 9 kilometers between two consecutive full-disk images."
+    },
+    {
+      "t": 1933.29,
+      "text": "This was checked two independent ways — once directly in meters per second times seconds,"
+    },
+    {
+      "t": 1938.89,
+      "text": "and once by redoing the whole thing in kilometers per hour times hours — and both give the same 9.0 kilometer answer."
+    },
+    {
+      "t": 1947.1,
+      "text": "Think about what this means practically:"
+    },
+    {
+      "t": 1949.34,
+      "text": "if you're trying to track a fast-moving, potentially severe storm using only full-disk images,"
+    },
+    {
+      "t": 1954.57,
+      "text": "it could have moved most of the width of a small city between looks."
+    },
+    {
+      "t": 1959.79,
+      "text": "That's exactly why those faster-cadence target regions exist — scanning every 2.5 minutes,"
+    },
+    {
+      "t": 1964.64,
+      "text": "or even every 30 seconds for landmark regions — because for genuinely time-critical tracking,"
+    },
+    {
+      "t": 1969.87,
+      "text": "a 10-minute gap is simply too coarse."
+    },
+    {
+      "t": 1972.48,
+      "text": "Next, let's talk about the actual sensor doing all this imaging:"
+    },
+    {
+      "t": 1976.59,
+      "text": "the Advanced Himawari Imager, or AHI, flown on both Himawari-8 and Himawari-9."
+    },
+    {
+      "t": 1981.07,
+      "text": "It has 16 separate spectral bands — the lecture shows a real 16-band montage,"
+    },
+    {
+      "t": 1986.29,
+      "text": "with data sourced via the Australian Bureau of Meteorology."
+    },
+    {
+      "t": 1989.65,
+      "text": "The exercise here asks:"
+    },
+    {
+      "t": 1991.14,
+      "text": "out of these 16 bands, pick one suited for measuring cloud-top temperature,"
+    },
+    {
+      "t": 1995.64,
+      "text": "and one suited for measuring moisture higher up in the atmosphere."
+    },
+    {
+      "t": 1999.75,
+      "text": "For cloud-top temperature, the answer is an infrared window band — specifically Band 13, centered around 10.4 micrometers."
+    },
+    {
+      "t": 2006.49,
+      "text": "This exact band has already been used throughout the earlier lectures in this course as the standard IR channel,"
+    },
+    {
+      "t": 2013.6,
+      "text": "and it was used in an earlier hands-on practice exercise too."
+    },
+    {
+      "t": 2017.72,
+      "text": "For moisture aloft, the answer is the water-vapor band, Band 8,"
+    },
+    {
+      "t": 2021.84,
+      "text": "centered around 6.2 micrometers — this band is special because it senses humidity in the mid-to-upper troposphere,"
+    },
+    {
+      "t": 2028.2,
+      "text": "rather than responding to the surface or cloud-top the way a window channel does."
+    },
+    {
+      "t": 2033.44,
+      "text": "This same water-vapor channel reappears later,"
+    },
+    {
+      "t": 2035.69,
+      "text": "as the \"irwvp\" field inside the real GridSat-B1 satellite file we'll examine in Session 5."
+    },
+    {
+      "t": 2041.3,
+      "text": "We close this session with the foundational rules that connect VIS and IR brightness directly to rainfall — and this is really the conceptual bridge into the algorithms we'll cover next in Session 3,"
+    },
+    {
+      "t": 2054.14,
+      "text": "so pay close attention."
+    },
+    {
+      "t": 2055.65,
+      "text": "For visible light:"
+    },
+    {
+      "t": 2056.79,
+      "text": "brighter generally means thicker clouds, which generally means heavier rainfall; dark, meaning no visible cloud, means no rain."
+    },
+    {
+      "t": 2063.58,
+      "text": "For infrared:"
+    },
+    {
+      "t": 2064.34,
+      "text": "colder generally means a deeper, taller cloud,"
+    },
+    {
+      "t": 2066.98,
+      "text": "which generally means heavier rainfall — this is often written as rain rate being some function of cloud-top temperature."
+    },
+    {
+      "t": 2074.15,
+      "text": "But warm, meaning no cloud present,"
+    },
+    {
+      "t": 2076.42,
+      "text": "means no rain — except this simple rule fails to capture certain warm-cloud rain processes,"
+    },
+    {
+      "t": 2082.08,
+      "text": "specifically coastal rainfall and orographic rainfall, meaning rain enhanced by terrain like mountains forcing air upward."
+    },
+    {
+      "t": 2088.12,
+      "text": "And for near-infrared,"
+    },
+    {
+      "t": 2089.26,
+      "text": "there's a more subtle rule involving the difference between the near-infrared brightness temperature and the regular infrared brightness temperature:"
+    },
+    {
+      "t": 2096.43,
+      "text": "when that difference is close to zero, it suggests large droplets or ice are present,"
+    },
+    {
+      "t": 2102.26,
+      "text": "and rain is more likely; when that difference is clearly greater than zero, it suggests small water droplets,"
+    },
+    {
+      "t": 2109.26,
+      "text": "and rain is less likely."
+    },
+    {
+      "t": 2111.21,
+      "text": "These three rules — visible brightness, infrared coldness,"
+    },
+    {
+      "t": 2114.32,
+      "text": "and the near-infrared minus infrared difference — are exactly the physical foundations underlying the family of rainfall algorithms we're about to study in the next session:"
+    },
+    {
+      "t": 2124.43,
+      "text": "GPI, NAW, and the Autoestimator."
+    },
+    {
+      "t": 2126.37,
+      "text": "Everything in Session 3 is really just a more formalized, quantitative version of these basic brightness-to-rainfall rules."
+    },
+    {
+      "t": 2132.98,
+      "text": "Let's pause for a quick recap and self-test before moving into those algorithms."
+    },
+    {
+      "t": 2138.04,
+      "text": "Question:"
+    },
+    {
+      "t": 2138.42,
+      "text": "in the gauge/radar/satellite/model/merged comparison table, what's the main sampling weakness listed for ground radar?"
+    },
+    {
+      "t": 2143.87,
+      "text": "Answer:"
+    },
+    {
+      "t": 2144.26,
+      "text": "the beam can overshoot shallow rain."
+    },
+    {
+      "t": 2146.59,
+      "text": "Question:"
+    },
+    {
+      "t": 2146.98,
+      "text": "what's the main sampling weakness listed for satellite, in that same table?"
+    },
+    {
+      "t": 2151.64,
+      "text": "Answer:"
+    },
+    {
+      "t": 2152.03,
+      "text": "clouds, footprint, and revisit all matter."
+    },
+    {
+      "t": 2154.31,
+      "text": "Question:"
+    },
+    {
+      "t": 2154.69,
+      "text": "for a station total on land versus a moving rainband over open ocean,"
+    },
+    {
+      "t": 2159.64,
+      "text": "which source did we choose for each, and why?"
+    },
+    {
+      "t": 2163.06,
+      "text": "Answer:"
+    },
+    {
+      "t": 2163.44,
+      "text": "a rain gauge for the station total,"
+    },
+    {
+      "t": 2166.1,
+      "text": "because it directly measures water at that exact point with no footprint or revisit issue; and a satellite for the open-ocean rainband,"
+    },
+    {
+      "t": 2174.46,
+      "text": "because it's the only source in the whole table that actually observes the open ocean at all."
+    },
+    {
+      "t": 2180.92,
+      "text": "Question:"
+    },
+    {
+      "t": 2181.3,
+      "text": "what two specific failure modes does plain VIS/IR rainfall detection suffer from?"
+    },
+    {
+      "t": 2185.86,
+      "text": "Answer:"
+    },
+    {
+      "t": 2186.24,
+      "text": "mistaking cirrus cloud for genuine rain cloud, and missing rain that comes from warm, non-towering clouds."
+    },
+    {
+      "t": 2192.33,
+      "text": "Question:"
+    },
+    {
+      "t": 2192.71,
+      "text": "what's Himawari's full-disk imaging cadence, and its fastest regional cadence?"
+    },
+    {
+      "t": 2196.51,
+      "text": "Answer:"
+    },
+    {
+      "t": 2196.89,
+      "text": "every 10 minutes for the full disk,"
+    },
+    {
+      "t": 2199.55,
+      "text": "and every 0.5 minutes — 30 seconds — for the fastest landmark regions, Regions 4 and 5."
+    },
+    {
+      "t": 2206.01,
+      "text": "Question:"
+    },
+    {
+      "t": 2206.39,
+      "text": "which AHI band did we pick for cloud-top temperature, and which for moisture aloft?"
+    },
+    {
+      "t": 2211.71,
+      "text": "Answer:"
+    },
+    {
+      "t": 2212.09,
+      "text": "Band 13, the infrared window band near 10.4 micrometers, for cloud-top temperature; and Band 8,"
+    },
+    {
+      "t": 2218.59,
+      "text": "the water-vapor band near 6.2 micrometers, for moisture aloft."
+    },
+    {
+      "t": 2222.49,
+      "text": "SESSION 3:"
+    },
+    {
+      "t": 2223.35,
+      "text": "Rainfall-estimation algorithms — GPI, Cloud Indexing, NAW, Autoestimator,"
+    },
+    {
+      "t": 2226.82,
+      "text": "GMSRA (slides 29 through 34) Now we get to formalize those basic VIS/IR rules into actual,"
+    },
+    {
+      "t": 2233.75,
+      "text": "usable algorithms — formulas you could code up and run on real satellite data,"
+    },
+    {
+      "t": 2239.81,
+      "text": "which is exactly what was done later in this lecture's associated hands-on practice exercise,"
+    },
+    {
+      "t": 2245.87,
+      "text": "using a real file from Typhoon Haiyan."
+    },
+    {
+      "t": 2248.9,
+      "text": "Let's start with the oldest and simplest of these:"
+    },
+    {
+      "t": 2252.8,
+      "text": "the GOES Precipitation Index, commonly abbreviated GPI, also known as the Arkin method, after its creator."
+    },
+    {
+      "t": 2259.73,
+      "text": "The underlying principle is specific to the tropics:"
+    },
+    {
+      "t": 2263.19,
+      "text": "in tropical regions, the presence of high-level, cold cloud correlates quite well with the occurrence of precipitation."
+    },
+    {
+      "t": 2270.55,
+      "text": "So instead of trying to directly measure rain,"
+    },
+    {
+      "t": 2273.46,
+      "text": "GPI uses infrared cloud-top temperature as a proxy — a stand-in — for rainfall."
+    },
+    {
+      "t": 2278.54,
+      "text": "Here's the formula, and I want you to really internalize this one because we'll compute with it directly:"
+    },
+    {
+      "t": 2285.08,
+      "text": "Precipitation, in millimeters, equals FRAC times RATE times TIME."
+    },
+    {
+      "t": 2288.34,
+      "text": "Let's define each term carefully."
+    },
+    {
+      "t": 2290.16,
+      "text": "FRAC is the fractional coverage — a number between 0 and 1 — of infrared pixels within some spatial domain that have a brightness temperature colder than 235 Kelvin."
+    },
+    {
+      "t": 2300.69,
+      "text": "That domain needs to be at least 50 kilometers by 50 kilometers,"
+    },
+    {
+      "t": 2305.04,
+      "text": "or larger — GPI isn't meant for single-pixel analysis, it's meant for area averages."
+    },
+    {
+      "t": 2310.13,
+      "text": "RATE is a fixed constant:"
+    },
+    {
+      "t": 2311.94,
+      "text": "3 millimeters per hour."
+    },
+    {
+      "t": 2313.39,
+      "text": "Notice that — it's not measured, it's not derived from the data at all, it's simply assumed,"
+    },
+    {
+      "t": 2319.57,
+      "text": "a single universal number applied everywhere."
+    },
+    {
+      "t": 2321.74,
+      "text": "And TIME is the number of hours over which that FRAC value was compiled."
+    },
+    {
+      "t": 2326.83,
+      "text": "So GPI is really saying:"
+    },
+    {
+      "t": 2328.64,
+      "text": "take the fraction of time and space that was covered by sufficiently cold, presumably high, convective cloud,"
+    },
+    {
+      "t": 2335.01,
+      "text": "multiply by an assumed fixed rain rate of 3 millimeters per hour,"
+    },
+    {
+      "t": 2339.51,
+      "text": "multiply by how many hours you're integrating over, and that's your precipitation estimate."
+    },
+    {
+      "t": 2344.38,
+      "text": "It's elegantly simple, and that simplicity is both its strength and its weakness."
+    },
+    {
+      "t": 2349.25,
+      "text": "Let's run the lecturer's own exercise:"
+    },
+    {
+      "t": 2351.5,
+      "text": "if a pixel is colder than 235 Kelvin for an entire one-hour period,"
+    },
+    {
+      "t": 2356.37,
+      "text": "meaning FRAC equals 1 — fully covered the whole time — what rainfall total does GPI assign?"
+    },
+    {
+      "t": 2362.74,
+      "text": "Plugging straight into the formula:"
+    },
+    {
+      "t": 2364.61,
+      "text": "Precipitation equals 1.0 times 3 millimeters per hour times 1 hour, which equals 3 millimeters."
+    },
+    {
+      "t": 2370.24,
+      "text": "Simple multiplication, but notice what it reveals about the method:"
+    },
+    {
+      "t": 2373.98,
+      "text": "a pixel that's cold for the entire hour gets exactly 3 millimeters, no more, no less,"
+    },
+    {
+      "t": 2379.98,
+      "text": "regardless of how extremely cold it got,"
+    },
+    {
+      "t": 2382.6,
+      "text": "or what the actual physical rain process underneath might have been doing."
+    },
+    {
+      "t": 2387.1,
+      "text": "GPI doesn't care about intensity variation at all — only about the fraction of time spent below that single temperature threshold."
+    },
+    {
+      "t": 2395.23,
+      "text": "This real GPI formula is actually used to produce real global annual rainfall maps — the lecture points you to a real source for this,"
+    },
+    {
+      "t": 2404.91,
+      "text": "research.jisao.washington.edu/data/gpi — and importantly,"
+    },
+    {
+      "t": 2406.46,
+      "text": "GPI is one of the three precipitation algorithms that was actually implemented and run on real 2013 Typhoon Haiyan GridSat-B1 satellite data as part of this course's hands-on Practice number 3,"
+    },
+    {
+      "t": 2418.46,
+      "text": "which we'll discuss properly in Session 5."
+    },
+    {
+      "t": 2421.17,
+      "text": "Let's cover GPI's known characteristics a bit more, because the lecture spends a whole additional slide on this,"
+    },
+    {
+      "t": 2428.14,
+      "text": "and it's genuinely useful for understanding when to trust this method and when not to."
+    },
+    {
+      "t": 2433.95,
+      "text": "The longer a cloud stays below that 235 Kelvin threshold,"
+    },
+    {
+      "t": 2437.82,
+      "text": "the greater the rainfall assigned by the formula — that follows directly from the TIME term."
+    },
+    {
+      "t": 2444.02,
+      "text": "GPI tends to work better over large areas and over long time periods, like monthly accumulations,"
+    },
+    {
+      "t": 2450.44,
+      "text": "rather than for a single instantaneous snapshot — remember, it's fundamentally a statistical, proxy-based relationship,"
+    },
+    {
+      "t": 2456.45,
+      "text": "not a direct physical measurement, so it benefits from averaging out its noise over space and time."
+    },
+    {
+      "t": 2463.28,
+      "text": "It works best in the tropics, and in warm-season regions just outside the tropics,"
+    },
+    {
+      "t": 2468.89,
+      "text": "where convection — meaning towering, vigorous thunderstorm-type clouds — dominates the rainfall."
+    },
+    {
+      "t": 2473.71,
+      "text": "And here's the critical limitation, stated directly and emphatically on the slide:"
+    },
+    {
+      "t": 2478.52,
+      "text": "GPI is poor at mid and higher latitudes."
+    },
+    {
+      "t": 2481.73,
+      "text": "Why?"
+    },
+    {
+      "t": 2482.13,
+      "text": "Because at those latitudes, a different kind of rain dominates — stratiform rain, meaning widespread, layered,"
+    },
+    {
+      "t": 2488.56,
+      "text": "generally less violent rain, as opposed to convective rain from towering storm clouds."
+    },
+    {
+      "t": 2493.77,
+      "text": "And stratiform rain doesn't necessarily produce the same kind of very cold,"
+    },
+    {
+      "t": 2498.59,
+      "text": "towering cloud top that the IR proxy relies on."
+    },
+    {
+      "t": 2502.2,
+      "text": "So the whole premise the formula depends on — cold cloud-top correlating with heavy rain — simply breaks down outside the tropical and convective-dominated regimes where it was designed to work."
+    },
+    {
+      "t": 2513.69,
+      "text": "Next algorithm:"
+    },
+    {
+      "t": 2514.43,
+      "text": "Cloud Indexing Methods."
+    },
+    {
+      "t": 2515.54,
+      "text": "This approach takes a different strategy from GPI — instead of using a continuous temperature threshold,"
+    },
+    {
+      "t": 2521.47,
+      "text": "it classifies cloud into discrete types, and assigns each type its own relative rainfall rate,"
+    },
+    {
+      "t": 2527.03,
+      "text": "weighted by how much time a given point spends under each cloud type."
+    },
+    {
+      "t": 2531.85,
+      "text": "Let's go through the actual table of relative values given in the lecture — and remember,"
+    },
+    {
+      "t": 2537.78,
+      "text": "these are relative, meaning they're on some internal comparative scale, not absolute millimeters per hour."
+    },
+    {
+      "t": 2543.34,
+      "text": "Cumulonimbus — the big, towering thunderstorm cloud — gets a probability of rainfall of 0.9,"
+    },
+    {
+      "t": 2548.9,
+      "text": "and an intensity of rainfall of 0.8."
+    },
+    {
+      "t": 2551.5,
+      "text": "Both numbers are high, which makes complete physical sense:"
+    },
+    {
+      "t": 2554.83,
+      "text": "cumulonimbus clouds are both very likely to produce rain, and when they do,"
+    },
+    {
+      "t": 2559.65,
+      "text": "that rain tends to be intense."
+    },
+    {
+      "t": 2561.88,
+      "text": "Stratiform cloud gets 0.5 for probability and 0.5 for intensity — moderate on both counts,"
+    },
+    {
+      "t": 2568.13,
+      "text": "consistent with what we just said about stratiform rain being generally milder and more diffuse."
+    },
+    {
+      "t": 2574.38,
+      "text": "Cumuliform — smaller, puffier cumulus-type clouds — gets 0.1 for probability and 0.2 for intensity:"
+    },
+    {
+      "t": 2580.63,
+      "text": "unlikely to rain, and when it does, fairly light."
+    },
+    {
+      "t": 2584.38,
+      "text": "Stratocumuliform gets 0.1 for probability and a tiny 0.01 for intensity."
+    },
+    {
+      "t": 2588.97,
+      "text": "And cirriform — thin, high,"
+    },
+    {
+      "t": 2591.05,
+      "text": "icy cirrus clouds — also gets 0.1 for probability and just 0.01 for intensity."
+    },
+    {
+      "t": 2596.88,
+      "text": "So the overall pattern the table encodes is exactly what physical intuition would predict:"
+    },
+    {
+      "t": 2602.72,
+      "text": "cumulonimbus is both the most likely cloud type to produce rain,"
+    },
+    {
+      "t": 2607.3,
+      "text": "and the most intense when it does rain."
+    },
+    {
+      "t": 2610.64,
+      "text": "Cirriform, at the other extreme, is unlikely to rain at all, and if it somehow does,"
+    },
+    {
+      "t": 2617.3,
+      "text": "it's extremely light."
+    },
+    {
+      "t": 2618.55,
+      "text": "This cloud-indexing approach is essentially a lookup table — classify the cloud,"
+    },
+    {
+      "t": 2623.56,
+      "text": "then apply the appropriate weight — as opposed to GPI's single continuous temperature threshold."
+    },
+    {
+      "t": 2629.39,
+      "text": "Now let's go to a more sophisticated method:"
+    },
+    {
+      "t": 2632.32,
+      "text": "NAW, which stands for Negri-Adler-Wesley, named after its three creators."
+    },
+    {
+      "t": 2635.98,
+      "text": "NAW is meaningfully more complex than the basic Arkin/GPI method, and it works like this:"
+    },
+    {
+      "t": 2641.46,
+      "text": "first,"
+    },
+    {
+      "t": 2641.83,
+      "text": "you identify \"clouds\" the same way GPI does — all adjacent pixels colder than that same 235 Kelvin threshold get grouped together as forming one contiguous \"cloud\" object."
+    },
+    {
+      "t": 2652.08,
+      "text": "But then, instead of applying one flat rain rate to the whole cloud like GPI does,"
+    },
+    {
+      "t": 2657.93,
+      "text": "NAW subdivides that cloud into three tiers, based on relative coldness within the cloud itself."
+    },
+    {
+      "t": 2663.42,
+      "text": "Let's go through the three tiers carefully, because the exact percentages and rates matter."
+    },
+    {
+      "t": 2668.54,
+      "text": "The coldest 10 percent of pixels within that cloud — meaning the very coldest,"
+    },
+    {
+      "t": 2673.66,
+      "text": "presumably the most vigorously towering,"
+    },
+    {
+      "t": 2675.49,
+      "text": "most intensely convective part — get assigned a rain rate of 8 millimeters per hour."
+    },
+    {
+      "t": 2680.98,
+      "text": "The next coldest 40 percent of pixels get a lower rate, 2 millimeters per hour."
+    },
+    {
+      "t": 2686.47,
+      "text": "And the remaining 50 percent of pixels — the warmer half of the cloud,"
+    },
+    {
+      "t": 2691.44,
+      "text": "by this internal ranking — get assigned no rain at all, zero."
+    },
+    {
+      "t": 2695.71,
+      "text": "So NAW is smarter than GPI in one specific way:"
+    },
+    {
+      "t": 2699.26,
+      "text": "it recognizes that not every pixel inside a cold-cloud region is raining equally hard,"
+    },
+    {
+      "t": 2704.23,
+      "text": "or even raining at all — it builds in an internal gradient,"
+    },
+    {
+      "t": 2708.5,
+      "text": "from very intense in the coldest core, down to moderate, down to nothing,"
+    },
+    {
+      "t": 2713.12,
+      "text": "all based purely on relative temperature ranking within that one cloud."
+    },
+    {
+      "t": 2717.03,
+      "text": "And just like GPI,"
+    },
+    {
+      "t": 2718.45,
+      "text": "NAW is one of the three real methods implemented on the actual 2013 Typhoon Haiyan GridSat-B1 data in our hands-on Practice number 3 — and notably,"
+    },
+    {
+      "t": 2727.68,
+      "text": "those percentile thresholds — the 10 percent,"
+    },
+    {
+      "t": 2730.17,
+      "text": "the 40 percent — were computed from the actual real population of cold-cloud pixels found in that real satellite scene,"
+    },
+    {
+      "t": 2737.28,
+      "text": "not just invented numbers, which is an important methodological point:"
+    },
+    {
+      "t": 2740.83,
+      "text": "percentile-based thresholds like these only make sense when you compute them against real data."
+    },
+    {
+      "t": 2745.8,
+      "text": "Now for the fourth algorithm,"
+    },
+    {
+      "t": 2747.61,
+      "text": "and this is the one with the most elaborate formula in the whole lecture:"
+    },
+    {
+      "t": 2752.68,
+      "text": "the Autoestimator, sometimes called the \"Power Law\" technique — and that second name matters,"
+    },
+    {
+      "t": 2757.74,
+      "text": "because it's explicitly referenced later in the Practice number 3 exercise by that exact name."
+    },
+    {
+      "t": 2763.17,
+      "text": "The formula is:"
+    },
+    {
+      "t": 2764.25,
+      "text": "R equals A times the exponential of negative b times T sub c raised to the power c."
+    },
+    {
+      "t": 2770.76,
+      "text": "Let's be very precise about what each symbol means."
+    },
+    {
+      "t": 2774.02,
+      "text": "R is the rainfall rate, in millimeters per hour."
+    },
+    {
+      "t": 2777.27,
+      "text": "T sub c is the cloud-top temperature, in Kelvin."
+    },
+    {
+      "t": 2780.53,
+      "text": "And A, b, and c are three empirically fitted constants,"
+    },
+    {
+      "t": 2784.14,
+      "text": "originally determined by Vicente and colleagues in a 1998 paper published in the Bulletin of the American Meteorological Society."
+    },
+    {
+      "t": 2791.02,
+      "text": "The original constant values are:"
+    },
+    {
+      "t": 2792.82,
+      "text": "A equals 1.1183 times ten to the eleventh power,"
+    },
+    {
+      "t": 2796.08,
+      "text": "in units of millimeters per hour; b equals 3.6382 times ten to the minus second power; and c equals 1.2."
+    },
+    {
+      "t": 2803.31,
+      "text": "Let's work through the lecturer's exercise:"
+    },
+    {
+      "t": 2805.48,
+      "text": "compute R for a cloud-top temperature of 220 Kelvin."
+    },
+    {
+      "t": 2809.32,
+      "text": "Step by step."
+    },
+    {
+      "t": 2810.6,
+      "text": "First, compute T sub c raised to the power c:"
+    },
+    {
+      "t": 2814.85,
+      "text": "that's 220 raised to the power 1.2."
+    },
+    {
+      "t": 2817.84,
+      "text": "Working that out numerically gives approximately 593.6."
+    },
+    {
+      "t": 2820.82,
+      "text": "Next, multiply by b:"
+    },
+    {
+      "t": 2822.52,
+      "text": "b is 3.6382 times ten to the minus 2, so 3.6382 times ten to the minus 2,"
+    },
+    {
+      "t": 2829.76,
+      "text": "times 593.6, gives approximately 21.6."
+    },
+    {
+      "t": 2831.89,
+      "text": "Now we need the negative of that, since the formula has a minus sign in the exponent:"
+    },
+    {
+      "t": 2839.14,
+      "text": "negative 21.6."
+    },
+    {
+      "t": 2839.99,
+      "text": "Take the exponential of that:"
+    },
+    {
+      "t": 2842.12,
+      "text": "e raised to the power negative 21.6 is an extremely small number — roughly 3.8 times ten to the minus 10."
+    },
+    {
+      "t": 2851.06,
+      "text": "Finally, multiply by A, which is 1.1183 times ten to the eleventh:"
+    },
+    {
+      "t": 2856.17,
+      "text": "1.1183 times ten to the eleventh, times 3.8 times ten to the minus 10, gives approximately 6.69."
+    },
+    {
+      "t": 2863.42,
+      "text": "So R is approximately 6.69 millimeters per hour."
+    },
+    {
+      "t": 2866.82,
+      "text": "This was checked two independent ways — once by directly calling the formula as a function,"
+    },
+    {
+      "t": 2873.64,
+      "text": "and once by manually expanding every step of the arithmetic — and both agree on that 6.69 millimeters per hour answer."
+    },
+    {
+      "t": 2882.58,
+      "text": "Now here's something genuinely worth sitting with:"
+    },
+    {
+      "t": 2885.65,
+      "text": "notice how explosively sensitive this formula is to temperature."
+    },
+    {
+      "t": 2889.6,
+      "text": "At 220 Kelvin, we just calculated about 6.69 millimeters per hour."
+    },
+    {
+      "t": 2894.42,
+      "text": "But at 200 Kelvin — just 20 degrees colder — the formula already gives you approximately 85 millimeters per hour."
+    },
+    {
+      "t": 2903.19,
+      "text": "And at 180 Kelvin — another 20 degrees colder still — it explodes to approximately 1031 millimeters per hour."
+    },
+    {
+      "t": 2911.52,
+      "text": "Think about that progression:"
+    },
+    {
+      "t": 2913.27,
+      "text": "6.69, then 85, then 1031."
+    },
+    {
+      "t": 2915.46,
+      "text": "That's not a linear relationship, not even close — it's a rapidly accelerating exponential blowup as temperature drops."
+    },
+    {
+      "t": 2923.35,
+      "text": "And this extreme sensitivity is exactly the mechanism behind a documented, explicitly stated weakness of this formula:"
+    },
+    {
+      "t": 2930.81,
+      "text": "a cold, non-raining cloud anvil — remember, an anvil is the flat, spread-out top of a mature thunderstorm,"
+    },
+    {
+      "t": 2937.74,
+      "text": "made of ice crystals,"
+    },
+    {
+      "t": 2939.28,
+      "text": "that can be extremely cold and yet produce no rain directly beneath it at all — can receive an unrealistically,"
+    },
+    {
+      "t": 2946.99,
+      "text": "physically implausible high rainfall value from this formula, purely because it's cold,"
+    },
+    {
+      "t": 2951.61,
+      "text": "even though nothing is actually falling from it."
+    },
+    {
+      "t": 2954.69,
+      "text": "This is precisely the same \"cold cloud mistaken for rain\" problem we flagged back in Session 2,"
+    },
+    {
+      "t": 2961.24,
+      "text": "when discussing basic IR methods on slide 21 and slide 28 — the Autoestimator doesn't escape that problem,"
+    },
+    {
+      "t": 2968.18,
+      "text": "it actually amplifies it, because of how aggressively the exponential formula responds to very cold temperatures."
+    },
+    {
+      "t": 2974.34,
+      "text": "This exact failure mode was also demonstrated concretely, on real pixels, in the hands-on Practice number 3 exercise."
+    },
+    {
+      "t": 2981.28,
+      "text": "Last algorithm in this family:"
+    },
+    {
+      "t": 2983.2,
+      "text": "GMSRA, which stands for GOES Multi-Spectral Rainfall Algorithm."
+    },
+    {
+      "t": 2986.29,
+      "text": "Where GPI, Cloud Indexing, and NAW all rely purely on a single infrared channel,"
+    },
+    {
+      "t": 2992.01,
+      "text": "GMSRA takes a fundamentally different approach:"
+    },
+    {
+      "t": 2994.46,
+      "text": "it combines five separate spectral channels together, trying to get a more complete physical picture."
+    },
+    {
+      "t": 3000.59,
+      "text": "Let's go through all five."
+    },
+    {
+      "t": 3002.63,
+      "text": "Visible, at 0.69 micrometers, helps discriminate between thin, non-raining clouds and thicker,"
+    },
+    {
+      "t": 3007.54,
+      "text": "raining clouds — essentially encoding that basic VIS brightness rule from Session 2 directly."
+    },
+    {
+      "t": 3013.26,
+      "text": "Near-infrared, at 3.9 micrometers,"
+    },
+    {
+      "t": 3014.89,
+      "text": "is specifically there to identify warm clouds that are producing rain — and this directly addresses the \"warm rain missed\" weakness of plain infrared methods that we discussed back on slides 21 and 28; it's a deliberate patch for that exact known gap."
+    },
+    {
+      "t": 3032.47,
+      "text": "Water vapor, at 6.7 micrometers,"
+    },
+    {
+      "t": 3034.51,
+      "text": "senses atmospheric moisture — giving context about how much moisture is available in the broader atmospheric column."
+    },
+    {
+      "t": 3041.46,
+      "text": "And then two separate infrared channels, at 11 and 12 micrometers,"
+    },
+    {
+      "t": 3045.83,
+      "text": "which together are used for texture screening — helping distinguish genuine deep convective cloud from thin cirrus based on subtle spatial texture differences between the two wavelengths — and for the actual rain-rate calculation itself."
+    },
+    {
+      "t": 3059.75,
+      "text": "So GMSRA represents the natural evolution of this whole family of methods:"
+    },
+    {
+      "t": 3064.53,
+      "text": "start with a single IR threshold in GPI, add internal gradation with NAW,"
+    },
+    {
+      "t": 3069.7,
+      "text": "formalize the temperature-to-rain-rate curve with the Autoestimator, and finally, with GMSRA,"
+    },
+    {
+      "t": 3074.07,
+      "text": "bring in multiple spectral channels together specifically to patch the known weaknesses — like the warm-rain-missed problem and the cirrus-versus-convection ambiguity — that plague the single-channel methods."
+    },
+    {
+      "t": 3084.81,
+      "text": "Let's pause and recap this whole session, because we covered five related but distinct algorithms,"
+    },
+    {
+      "t": 3090.78,
+      "text": "and it's worth being able to tell them apart cleanly."
+    },
+    {
+      "t": 3094.75,
+      "text": "GPI:"
+    },
+    {
+      "t": 3095.15,
+      "text": "one IR threshold, 235 Kelvin, times a fixed 3 millimeter-per-hour rate, times time — simple, area-and-time-averaged,"
+    },
+    {
+      "t": 3102.33,
+      "text": "good for the tropics, poor at higher latitudes."
+    },
+    {
+      "t": 3105.92,
+      "text": "Cloud Indexing:"
+    },
+    {
+      "t": 3106.82,
+      "text": "classify cloud type, apply a relative probability and intensity lookup table."
+    },
+    {
+      "t": 3111.76,
+      "text": "NAW:"
+    },
+    {
+      "t": 3112.21,
+      "text": "same 235 Kelvin cloud definition as GPI, but with three internal tiers — 8, 2,"
+    },
+    {
+      "t": 3118.94,
+      "text": "and 0 millimeters per hour for the coldest 10 percent, next 40 percent,"
+    },
+    {
+      "t": 3124.77,
+      "text": "and remaining 50 percent of pixels."
+    },
+    {
+      "t": 3127.47,
+      "text": "Autoestimator, the Power Law:"
+    },
+    {
+      "t": 3129.26,
+      "text": "a continuous exponential formula, R equals A times exponential of negative b times Tc to the c,"
+    },
+    {
+      "t": 3136.89,
+      "text": "extremely sensitive to temperature, and prone to wildly overestimating rain under cold non-raining anvils."
+    },
+    {
+      "t": 3143.18,
+      "text": "And GMSRA:"
+    },
+    {
+      "t": 3144.07,
+      "text": "combines five channels — visible, near-infrared, water vapor,"
+    },
+    {
+      "t": 3147.67,
+      "text": "and two infrared channels — to directly patch the known weaknesses of the single-channel approaches."
+    },
+    {
+      "t": 3154.4,
+      "text": "All five of these exist because none of them is individually sufficient — each one trades off simplicity against physical realism in a slightly different way."
+    },
+    {
+      "t": 3163.97,
+      "text": "One more self-test before we move to microwave methods."
+    },
+    {
+      "t": 3167.28,
+      "text": "Question:"
+    },
+    {
+      "t": 3167.65,
+      "text": "in the GPI formula, what are the three terms being multiplied together,"
+    },
+    {
+      "t": 3172.07,
+      "text": "and which one is a fixed constant rather than something measured from the data?"
+    },
+    {
+      "t": 3177.22,
+      "text": "Answer:"
+    },
+    {
+      "t": 3177.59,
+      "text": "FRAC, RATE, and TIME; RATE is the fixed constant, always 3 millimeters per hour,"
+    },
+    {
+      "t": 3182.74,
+      "text": "regardless of location or storm type."
+    },
+    {
+      "t": 3184.95,
+      "text": "Question:"
+    },
+    {
+      "t": 3185.32,
+      "text": "in NAW, what three rain rates get assigned to the coldest 10 percent, the next 40 percent,"
+    },
+    {
+      "t": 3191.57,
+      "text": "and the remaining 50 percent of pixels within a cold cloud?"
+    },
+    {
+      "t": 3195.62,
+      "text": "Answer:"
+    },
+    {
+      "t": 3195.99,
+      "text": "8 millimeters per hour, 2 millimeters per hour, and zero, respectively."
+    },
+    {
+      "t": 3200.04,
+      "text": "Question:"
+    },
+    {
+      "t": 3200.41,
+      "text": "in the Autoestimator formula, what happens to the computed rain rate as cloud-top temperature keeps dropping,"
+    },
+    {
+      "t": 3206.29,
+      "text": "and why is that dangerous?"
+    },
+    {
+      "t": 3208.14,
+      "text": "Answer:"
+    },
+    {
+      "t": 3208.5,
+      "text": "it grows explosively — from about 6.69 millimeters per hour at 220 Kelvin,"
+    },
+    {
+      "t": 3213.46,
+      "text": "to about 85 at 200 Kelvin,"
+    },
+    {
+      "t": 3215.75,
+      "text": "to over 1000 at 180 Kelvin — and it's dangerous because a very cold cloud top doesn't necessarily mean it's raining at all; a cold,"
+    },
+    {
+      "t": 3225.28,
+      "text": "non-raining cirrus anvil can be assigned a wildly unrealistic rain value purely because of how cold its top is."
+    },
+    {
+      "t": 3232.52,
+      "text": "Question:"
+    },
+    {
+      "t": 3232.9,
+      "text": "which single weakness, named explicitly back in Session 2 for plain VIS/IR methods,"
+    },
+    {
+      "t": 3237.86,
+      "text": "does GMSRA's near-infrared channel specifically exist to patch?"
+    },
+    {
+      "t": 3240.91,
+      "text": "Answer:"
+    },
+    {
+      "t": 3241.29,
+      "text": "the \"warm rain missed\" problem — rain from warm clouds that plain infrared methods fail to detect because those clouds never get cold enough to trigger an IR-based threshold."
+    },
+    {
+      "t": 3252.35,
+      "text": "SESSION 4:"
+    },
+    {
+      "t": 3253.11,
+      "text": "Microwave remote sensing — passive and active,"
+    },
+    {
+      "t": 3255.78,
+      "text": "TRMM and GPM (slides 35 through 52) We now shift to an entirely different physical approach to measuring rain from space."
+    },
+    {
+      "t": 3263.78,
+      "text": "Everything in Sessions 2 and 3 relied on visible and infrared radiation,"
+    },
+    {
+      "t": 3268.36,
+      "text": "which fundamentally only tells you about the top of a cloud."
+    },
+    {
+      "t": 3272.55,
+      "text": "Microwave remote sensing is different:"
+    },
+    {
+      "t": 3274.44,
+      "text": "microwave radiation can actually penetrate into and interact with the rain volume itself — the actual falling raindrops and ice particles — rather than being blocked at the cloud top."
+    },
+    {
+      "t": 3285.76,
+      "text": "That's the whole motivation for this session:"
+    },
+    {
+      "t": 3288.4,
+      "text": "we're moving from \"looking at the roof of the building\" to \"looking inside the building.\" There are two broad families of microwave technique:"
+    },
+    {
+      "t": 3297.08,
+      "text": "passive microwave, which simply measures naturally emitted and scattered microwave radiation without the satellite transmitting anything itself,"
+    },
+    {
+      "t": 3303.5,
+      "text": "and active microwave, meaning radar — where, just like the ground-based weather radar back in Session 1,"
+    },
+    {
+      "t": 3309.92,
+      "text": "the satellite transmits its own pulse and listens for the echo."
+    },
+    {
+      "t": 3314.07,
+      "text": "Let's start with passive microwave, and specifically, two channel families defined by frequency:"
+    },
+    {
+      "t": 3318.97,
+      "text": "low-frequency channels, often called the \"emissions channel,\" and high-frequency channels,"
+    },
+    {
+      "t": 3322.85,
+      "text": "called the \"scattering channel.\" The physics here is genuinely elegant, so let's be precise."
+    },
+    {
+      "t": 3328.27,
+      "text": "Liquid water drops — actual raindrops — emit microwave radiation on their own,"
+    },
+    {
+      "t": 3333.3,
+      "text": "as a simple consequence of their temperature and physical properties."
+    },
+    {
+      "t": 3337.18,
+      "text": "This emission raises the brightness temperature, Tb,"
+    },
+    {
+      "t": 3339.89,
+      "text": "that the satellite measures — so liquid rain looks \"warm\" in these low-frequency channels."
+    },
+    {
+      "t": 3345.31,
+      "text": "Large ice particles,"
+    },
+    {
+      "t": 3346.47,
+      "text": "on the other hand — think graupel or hail inside a vigorous storm's convective core — behave completely differently:"
+    },
+    {
+      "t": 3353.83,
+      "text": "they scatter microwave radiation out of the upward path toward the satellite, rather than emitting it."
+    },
+    {
+      "t": 3360.03,
+      "text": "This scattering lowers the measured brightness temperature — so ice looks \"cold\" in the high-frequency channels."
+    },
+    {
+      "t": 3366.23,
+      "text": "Here's the lecturer's exercise, and it's a genuinely elegant piece of reasoning:"
+    },
+    {
+      "t": 3370.87,
+      "text": "how can one single storm appear warm in one channel, and cold in another channel,"
+    },
+    {
+      "t": 3376.29,
+      "text": "at the same time?"
+    },
+    {
+      "t": 3377.74,
+      "text": "The answer is that these are two physically different mechanisms,"
+    },
+    {
+      "t": 3381.35,
+      "text": "operating at two different vertical levels within the very same storm, sensed by two different frequency bands."
+    },
+    {
+      "t": 3387.49,
+      "text": "Down at low levels, the storm's liquid raindrops are emitting microwave radiation,"
+    },
+    {
+      "t": 3391.83,
+      "text": "which raises the brightness temperature as seen in the low-frequency channel — so that channel reads \"warm\" for this storm."
+    },
+    {
+      "t": 3399.05,
+      "text": "But up at the top of that same storm, in the vigorous convective core,"
+    },
+    {
+      "t": 3404.11,
+      "text": "there are large ice particles — graupel, hail — and those particles scatter radiation away,"
+    },
+    {
+      "t": 3409.52,
+      "text": "which lowers the brightness temperature as seen in the high-frequency channel — so that channel reads \"cold,\" for the exact same storm,"
+    },
+    {
+      "t": 3417.47,
+      "text": "at the exact same moment."
+    },
+    {
+      "t": 3419.28,
+      "text": "One storm, two frequency bands, two completely different physical mechanisms dominating, two opposite-looking signals."
+    },
+    {
+      "t": 3424.33,
+      "text": "That's not a contradiction — it's actually a feature,"
+    },
+    {
+      "t": 3428.0,
+      "text": "because it tells you something about the storm's vertical structure:"
+    },
+    {
+      "t": 3432.07,
+      "text": "is it mostly liquid rain, or does it have a serious ice-bearing convective core?"
+    },
+    {
+      "t": 3437.76,
+      "text": "Let's now get specific about how to actually read these two channel types in practice."
+    },
+    {
+      "t": 3443.87,
+      "text": "For low-frequency, emission-based channels:"
+    },
+    {
+      "t": 3445.5,
+      "text": "this rule only applies over the ocean."
+    },
+    {
+      "t": 3448.34,
+      "text": "Warm brightness temperature over ocean means many raindrops, heavy rain; cool means no rain."
+    },
+    {
+      "t": 3454.04,
+      "text": "For high-frequency, scattering-based channels:"
+    },
+    {
+      "t": 3455.67,
+      "text": "cold brightness temperature means scattering from large ice particles, meaning heavy rain; warm means no rain."
+    },
+    {
+      "t": 3462.18,
+      "text": "As a concrete real instrument example, the lecture points to the TRMM Microwave Imager, abbreviated TMI,"
+    },
+    {
+      "t": 3468.69,
+      "text": "which has channels at 10.7, 19.4, 21.3, 37,"
+    },
+    {
+      "t": 3471.95,
+      "text": "and 85.5 gigahertz — we'll come back to this exact instrument shortly when we cover the TRMM mission as a whole."
+    },
+    {
+      "t": 3480.49,
+      "text": "There's a diagram in the lecture, set specifically over the ocean, that visually contrasts these two regimes."
+    },
+    {
+      "t": 3487.41,
+      "text": "In the emission regime, you see higher brightness temperature directly above a raining cloud,"
+    },
+    {
+      "t": 3492.58,
+      "text": "and lower brightness temperature above clear air — because rain raises the Tb against a naturally cold ocean background."
+    },
+    {
+      "t": 3499.61,
+      "text": "In the scattering regime, it's the opposite:"
+    },
+    {
+      "t": 3502.19,
+      "text": "lower brightness temperature above the cloud,"
+    },
+    {
+      "t": 3504.41,
+      "text": "and higher brightness temperature above clear air — because ice scattering lowers the Tb against a warmer clear-sky background."
+    },
+    {
+      "t": 3511.43,
+      "text": "This is really just the same physical mechanisms from the previous slide, now drawn out spatially,"
+    },
+    {
+      "t": 3517.34,
+      "text": "as a map, rather than described in words."
+    },
+    {
+      "t": 3520.3,
+      "text": "Now the lecture gives us two explicit exercise questions, each with its own printed answer,"
+    },
+    {
+      "t": 3525.84,
+      "text": "covering the strengths and weaknesses of each channel type individually — this is worth internalizing carefully,"
+    },
+    {
+      "t": 3531.76,
+      "text": "because it tells you exactly when to trust each kind of measurement."
+    },
+    {
+      "t": 3536.19,
+      "text": "First, the low-frequency, emission channel."
+    },
+    {
+      "t": 3538.04,
+      "text": "Strength:"
+    },
+    {
+      "t": 3538.41,
+      "text": "it's sensitive to clouds with little or no ice — meaning warm, liquid-dominated rain,"
+    },
+    {
+      "t": 3543.8,
+      "text": "which is exactly the kind of rain that infrared methods,"
+    },
+    {
+      "t": 3547.65,
+      "text": "as we discussed back in Session 2 and Session 3, tend to miss."
+    },
+    {
+      "t": 3552.66,
+      "text": "Weakness:"
+    },
+    {
+      "t": 3553.04,
+      "text": "you need to know the terrestrial radiance — the background brightness — without any cloud present, beforehand,"
+    },
+    {
+      "t": 3559.59,
+      "text": "in order to interpret the signal correctly."
+    },
+    {
+      "t": 3562.28,
+      "text": "And more fundamentally:"
+    },
+    {
+      "t": 3563.44,
+      "text": "this method is generally only applicable over oceans, not land."
+    },
+    {
+      "t": 3567.29,
+      "text": "Why?"
+    },
+    {
+      "t": 3567.67,
+      "text": "Because land naturally has a high, and highly variable,"
+    },
+    {
+      "t": 3571.14,
+      "text": "emissivity — its own background brightness-temperature signal is strong and inconsistent — and that swamps the relatively small emission signal coming from rain."
+    },
+    {
+      "t": 3580.0,
+      "text": "Over the ocean, by contrast, the background is cold and uniform,"
+    },
+    {
+      "t": 3584.23,
+      "text": "so even a modest emission signal from rain stands out clearly."
+    },
+    {
+      "t": 3588.47,
+      "text": "Second, the high-frequency, scattering channel."
+    },
+    {
+      "t": 3590.39,
+      "text": "Strength:"
+    },
+    {
+      "t": 3590.78,
+      "text": "it works over both land and ocean,"
+    },
+    {
+      "t": 3593.33,
+      "text": "because the ice-scattering signal doesn't depend on what kind of surface is underneath — unlike the emission-based low-frequency approach."
+    },
+    {
+      "t": 3600.27,
+      "text": "Weakness:"
+    },
+    {
+      "t": 3600.63,
+      "text": "it's poor at detecting precipitating clouds that have little or no ice — for example,"
+    },
+    {
+      "t": 3606.1,
+      "text": "warm orographic clouds in the tropics, meaning rain enhanced by mountainous terrain,"
+    },
+    {
+      "t": 3610.48,
+      "text": "that never develops the ice aloft that the scattering channel is looking for."
+    },
+    {
+      "t": 3615.22,
+      "text": "So notice the complementary structure here:"
+    },
+    {
+      "t": 3617.41,
+      "text": "the low-frequency channel is good over ocean but needs ice-free assumption and fails on land; the high-frequency channel works everywhere but misses warm,"
+    },
+    {
+      "t": 3625.81,
+      "text": "ice-free rain."
+    },
+    {
+      "t": 3626.54,
+      "text": "Each one is weak exactly where the other one is strong — which is precisely why real instruments and algorithms typically use both channel families together."
+    },
+    {
+      "t": 3636.02,
+      "text": "Let's now quantify why this ocean-versus-land difference for the emission channel is so dramatic,"
+    },
+    {
+      "t": 3641.13,
+      "text": "using a simplified physical model the lecture walks through."
+    },
+    {
+      "t": 3644.41,
+      "text": "This is called a single-absorbing-layer model,"
+    },
+    {
+      "t": 3646.78,
+      "text": "and it deliberately ignores scattering to keep the math tractable — we're isolating just the emission effect."
+    },
+    {
+      "t": 3653.49,
+      "text": "Picture a cloud layer at a temperature of 275 Kelvin, with a transmission coefficient, t,"
+    },
+    {
+      "t": 3659.42,
+      "text": "of 0.6 — meaning 60 percent of the radiation from below passes straight through the cloud layer,"
+    },
+    {
+      "t": 3666.13,
+      "text": "and the remaining 40 percent is absorbed and re-emitted by the cloud layer itself at its own temperature."
+    },
+    {
+      "t": 3673.23,
+      "text": "This cloud sits above two different background surfaces:"
+    },
+    {
+      "t": 3676.39,
+      "text": "a clear-sky brightness temperature of 150 Kelvin over ocean, versus 285 Kelvin over land."
+    },
+    {
+      "t": 3681.92,
+      "text": "The exercise asks:"
+    },
+    {
+      "t": 3683.1,
+      "text": "calculate the cloudy brightness temperature, and how much it changes relative to the clear-sky value, over each surface."
+    },
+    {
+      "t": 3690.21,
+      "text": "The formula is:"
+    },
+    {
+      "t": 3691.4,
+      "text": "brightness temperature when cloudy equals t times the clear-sky brightness temperature, plus, 1 minus t,"
+    },
+    {
+      "t": 3697.32,
+      "text": "times the cloud layer's own temperature."
+    },
+    {
+      "t": 3699.69,
+      "text": "Let's compute this for the ocean case first."
+    },
+    {
+      "t": 3702.84,
+      "text": "t is 0.6, clear-sky Tb is 150 Kelvin, so the first term is 0.6 times 150,"
+    },
+    {
+      "t": 3711.18,
+      "text": "which is 90."
+    },
+    {
+      "t": 3712.75,
+      "text": "The second term is 1 minus 0.6, which is 0.4, times the cloud layer temperature of 275,"
+    },
+    {
+      "t": 3721.61,
+      "text": "which gives 110."
+    },
+    {
+      "t": 3723.17,
+      "text": "Adding those together:"
+    },
+    {
+      "t": 3724.73,
+      "text": "90 plus 110 equals 200.0 Kelvin."
+    },
+    {
+      "t": 3727.86,
+      "text": "That's the cloudy brightness temperature over ocean."
+    },
+    {
+      "t": 3731.51,
+      "text": "Compare that to the clear-sky value of 150 Kelvin:"
+    },
+    {
+      "t": 3736.2,
+      "text": "the change is 200 minus 150, which is plus 50.0 Kelvin — a big jump upward, easily detectable."
+    },
+    {
+      "t": 3745.58,
+      "text": "Now the land case."
+    },
+    {
+      "t": 3747.66,
+      "text": "Same t, 0.6, same cloud temperature, 275, but now the clear-sky background is 285 Kelvin instead of 150."
+    },
+    {
+      "t": 3757.04,
+      "text": "First term:"
+    },
+    {
+      "t": 3758.08,
+      "text": "0.6 times 285, which is 171."
+    },
+    {
+      "t": 3761.21,
+      "text": "Second term:"
+    },
+    {
+      "t": 3762.25,
+      "text": "0.4 times 275, same as before, which is 110."
+    },
+    {
+      "t": 3766.94,
+      "text": "Adding:"
+    },
+    {
+      "t": 3767.46,
+      "text": "171 plus 110 equals 281.0 Kelvin."
+    },
+    {
+      "t": 3770.59,
+      "text": "Compare that to the clear-sky land value of 285 Kelvin:"
+    },
+    {
+      "t": 3775.8,
+      "text": "the change is 281 minus 285, which is negative 4.0 Kelvin — a tiny decrease,"
+    },
+    {
+      "t": 3781.87,
+      "text": "and notice it's actually a decrease, not an increase, over land in this particular example,"
+    },
+    {
+      "t": 3787.93,
+      "text": "because the land background was already warmer than the cloud layer itself."
+    },
+    {
+      "t": 3792.79,
+      "text": "Both of these calculations were checked two independent ways in the source material — once using the combined formula directly,"
+    },
+    {
+      "t": 3800.88,
+      "text": "and once by separately computing and summing the emitted and transmitted terms — and both methods agree on the 200.0 Kelvin and 281.0 Kelvin results."
+    },
+    {
+      "t": 3810.99,
+      "text": "Now think about the practical consequence of this plus-50-Kelvin versus minus-4-Kelvin contrast:"
+    },
+    {
+      "t": 3815.84,
+      "text": "over the cold ocean background, a rain-bearing cloud produces a massive,"
+    },
+    {
+      "t": 3820.29,
+      "text": "unmistakable 50 Kelvin jump in brightness temperature — trivially easy to detect against natural noise and variability."
+    },
+    {
+      "t": 3827.16,
+      "text": "Over the already-warm land background,"
+    },
+    {
+      "t": 3829.02,
+      "text": "the same cloud produces only a tiny 4 Kelvin change — one that's nearly invisible against the natural variability of land-surface emissivity,"
+    },
+    {
+      "t": 3837.17,
+      "text": "which as we just discussed can swing wildly from place to place."
+    },
+    {
+      "t": 3841.62,
+      "text": "This single calculation quantitatively explains both the slide's own framing question — why warm rain is so much easier to see over ocean than over land — and the ocean-only limitation of the low-frequency emission channel that we covered just a moment ago."
+    },
+    {
+      "t": 3857.57,
+      "text": "Let's close out the passive-microwave section with an overall summary,"
+    },
+    {
+      "t": 3861.27,
+      "text": "again structured as two of the lecturer's own questions, each with a printed answer."
+    },
+    {
+      "t": 3866.46,
+      "text": "First:"
+    },
+    {
+      "t": 3866.83,
+      "text": "what are the negative aspects of passive microwave?"
+    },
+    {
+      "t": 3869.8,
+      "text": "Coarse spatial and temporal resolution — these instruments typically fly on polar-orbiting satellites,"
+    },
+    {
+      "t": 3874.62,
+      "text": "so they don't have anywhere near the revisit frequency of a geostationary VIS/IR satellite."
+    },
+    {
+      "t": 3879.81,
+      "text": "The satellite's ground track, while technically predictable in advance,"
+    },
+    {
+      "t": 3883.29,
+      "text": "is not consistent from one orbit to the next in terms of exactly what gets covered at what time."
+    },
+    {
+      "t": 3890.63,
+      "text": "And passive microwave cannot capture rain from warm clouds over land — essentially the same limitation we just worked through numerically."
+    },
+    {
+      "t": 3898.75,
+      "text": "Second:"
+    },
+    {
+      "t": 3899.13,
+      "text": "what are the positive aspects?"
+    },
+    {
+      "t": 3901.06,
+      "text": "It samples remote regions that nothing else reaches."
+    },
+    {
+      "t": 3904.16,
+      "text": "It's a consistent measurement system, meaning the same physical principle applies everywhere it's valid."
+    },
+    {
+      "t": 3909.57,
+      "text": "And most importantly, it's more physically based, and generally more accurate, than VIS/IR estimates — because, unlike VIS/IR,"
+    },
+    {
+      "t": 3916.52,
+      "text": "it's actually sensing something inside or near the rain volume itself, rather than just the cloud top."
+    },
+    {
+      "t": 3923.09,
+      "text": "Now let's look at one specific, real operational algorithm built on these passive-microwave principles:"
+    },
+    {
+      "t": 3928.5,
+      "text": "the NOAA scattering-index algorithm,"
+    },
+    {
+      "t": 3930.13,
+      "text": "designed for use with an instrument called SSM/I — the Special Sensor Microwave Imager — which flew aboard a whole series of DMSP satellites:"
+    },
+    {
+      "t": 3939.86,
+      "text": "F8, F10, F11, F12, F13, and F15."
+    },
+    {
+      "t": 3942.7,
+      "text": "The algorithm defines a quantity called the scattering index, SI, with the formula:"
+    },
+    {
+      "t": 3947.97,
+      "text": "SI equals a-zero, plus a-one times T at 19V, plus a-two times T at 22V,"
+    },
+    {
+      "t": 3954.06,
+      "text": "plus a-three times T at 22V squared, minus T at 85V."
+    },
+    {
+      "t": 3958.52,
+      "text": "Here, the subscripts refer to specific microwave frequencies in gigahertz with vertical polarization — 19, 22,"
+    },
+    {
+      "t": 3965.01,
+      "text": "and 85 gigahertz."
+    },
+    {
+      "t": 3966.23,
+      "text": "Once you have SI,"
+    },
+    {
+      "t": 3967.85,
+      "text": "you convert it to an actual rain rate using R equals a times SI to the power b — and notice,"
+    },
+    {
+      "t": 3976.37,
+      "text": "this is exactly the same mathematical structure as the Z-R relation we introduced back in Session 1 for ground radar,"
+    },
+    {
+      "t": 3984.48,
+      "text": "a power law, just now relating a microwave-derived scattering index to rain rate,"
+    },
+    {
+      "t": 3989.76,
+      "text": "instead of relating radar reflectivity to rain rate."
+    },
+    {
+      "t": 3993.0,
+      "text": "Here's the lecturer's exercise on this formula:"
+    },
+    {
+      "t": 3995.84,
+      "text": "explain the sign of the coefficient on T at 85V — notice it's subtracted, with a minus sign,"
+    },
+    {
+      "t": 4002.28,
+      "text": "while all the other terms are added."
+    },
+    {
+      "t": 4004.78,
+      "text": "Let's reason through why."
+    },
+    {
+      "t": 4006.21,
+      "text": "T at 85V is a high-frequency,"
+    },
+    {
+      "t": 4008.36,
+      "text": "scattering channel — and we established earlier that high-frequency brightness temperature drops when large ice scatterers are present."
+    },
+    {
+      "t": 4014.8,
+      "text": "Now, SI is deliberately constructed so that it increases when there's more rain."
+    },
+    {
+      "t": 4019.45,
+      "text": "So if T at 85V drops whenever there's more ice, more scattering,"
+    },
+    {
+      "t": 4023.74,
+      "text": "more rain — and we want SI to rise under those same conditions — then subtracting T at 85V,"
+    },
+    {
+      "t": 4030.54,
+      "text": "rather than adding it, is exactly the right move:"
+    },
+    {
+      "t": 4033.76,
+      "text": "when T at 85V falls, subtracting a smaller number means SI effectively increases."
+    },
+    {
+      "t": 4038.41,
+      "text": "In other words,"
+    },
+    {
+      "t": 4039.48,
+      "text": "that minus sign is precisely what converts a \"colder means more rain\" physical signal into an index that correctly increases with rainfall,"
+    },
+    {
+      "t": 4047.35,
+      "text": "rather than decreasing."
+    },
+    {
+      "t": 4048.42,
+      "text": "It's a small piece of algebra,"
+    },
+    {
+      "t": 4050.57,
+      "text": "but it encodes real physical reasoning about which direction each channel's signal moves."
+    },
+    {
+      "t": 4055.22,
+      "text": "Let's now turn to active microwave — radar from space — and the mission that really defined this field:"
+    },
+    {
+      "t": 4062.84,
+      "text": "TRMM, the Tropical Rainfall Measuring Mission."
+    },
+    {
+      "t": 4065.24,
+      "text": "TRMM was a joint mission between NASA and JAXA, Japan's space agency, launched in 1997."
+    },
+    {
+      "t": 4071.25,
+      "text": "Some real specifications:"
+    },
+    {
+      "t": 4072.45,
+      "text": "launch mass of 3,524 kilograms,"
+    },
+    {
+      "t": 4074.46,
+      "text": "an orbital inclination of approximately 35 degrees — meaning it only covered latitudes up to about 35 degrees north and south,"
+    },
+    {
+      "t": 4082.87,
+      "text": "consistent with its focus on tropical rainfall — an orbital period of 92.5 minutes,"
+    },
+    {
+      "t": 4088.49,
+      "text": "meaning it completed an orbit of the Earth roughly every hour and a half,"
+    },
+    {
+      "t": 4094.1,
+      "text": "and it managed 16 orbits per day."
+    },
+    {
+      "t": 4096.9,
+      "text": "Two different instrument swath widths are given:"
+    },
+    {
+      "t": 4099.71,
+      "text": "the TRMM Microwave Imager, TMI,"
+    },
+    {
+      "t": 4101.71,
+      "text": "had a swath — the width of ground it could see in a single pass — of 750 kilometers,"
+    },
+    {
+      "t": 4109.33,
+      "text": "while the Precipitation Radar, PR, had a narrower swath of 220 kilometers."
+    },
+    {
+      "t": 4114.14,
+      "text": "TRMM was deactivated on the 9th of April 2015,"
+    },
+    {
+      "t": 4117.74,
+      "text": "after a long and productive operational life well beyond its original design."
+    },
+    {
+      "t": 4122.55,
+      "text": "TRMM carried four instruments, and it's worth naming all of them,"
+    },
+    {
+      "t": 4127.37,
+      "text": "because this was genuinely the first mission to combine a space-borne precipitation radar together with a passive-microwave imager on the same satellite — that combination was a major innovation."
+    },
+    {
+      "t": 4140.06,
+      "text": "First, the Precipitation Radar, PR, with 4.3 kilometer resolution."
+    },
+    {
+      "t": 4144.0,
+      "text": "Second, the TRMM Microwave Imager, TMI, which we already met in the passive-microwave discussion."
+    },
+    {
+      "t": 4150.12,
+      "text": "Third, the Visible and Infrared Scanner, VIRS, with 2.1-plus kilometer resolution."
+    },
+    {
+      "t": 4154.94,
+      "text": "Fourth, CERES,"
+    },
+    {
+      "t": 4155.81,
+      "text": "which measures the Earth's radiant energy — more of a climate instrument than a rain instrument specifically."
+    },
+    {
+      "t": 4163.25,
+      "text": "And fifth, the Lightning Imaging Sensor, LIS."
+    },
+    {
+      "t": 4166.31,
+      "text": "Let's look more closely at the TMI band table and the Precipitation Radar's own specifications,"
+    },
+    {
+      "t": 4172.88,
+      "text": "because there's a clean pattern worth noticing."
+    },
+    {
+      "t": 4175.94,
+      "text": "TMI, with its 780 kilometer swath, has five channels:"
+    },
+    {
+      "t": 4179.88,
+      "text": "10.7 gigahertz, with 38.3 kilometer resolution; 19.4 gigahertz, with 18.4 kilometer resolution; 21.3 gigahertz — notably,"
+    },
+    {
+      "t": 4188.01,
+      "text": "horizontal polarization only — with 16.5 kilometer resolution; 37.0 gigahertz, with 9.7 kilometer resolution; and 85.5 gigahertz,"
+    },
+    {
+      "t": 4196.66,
+      "text": "with 4.4 kilometer resolution."
+    },
+    {
+      "t": 4198.69,
+      "text": "Notice the pattern:"
+    },
+    {
+      "t": 4200.21,
+      "text": "as frequency increases, the spatial resolution gets finer — 38.3 kilometers at the lowest frequency,"
+    },
+    {
+      "t": 4207.84,
+      "text": "down to just 4.4 kilometers at the highest."
+    },
+    {
+      "t": 4211.9,
+      "text": "This is exactly the same high-frequency-versus-low-frequency trade-off we discussed back when covering LF and HF channels — here you can see it directly reflected in the actual instrument design numbers."
+    },
+    {
+      "t": 4227.15,
+      "text": "Meanwhile, the Precipitation Radar operates at 13.6 gigahertz, with a 220 kilometer swath and 4 kilometer horizontal resolution,"
+    },
+    {
+      "t": 4236.3,
+      "text": "and it can profile rain and snow vertically, from the surface up to about 20 kilometers altitude."
+    },
+    {
+      "t": 4244.94,
+      "text": "Critically,"
+    },
+    {
+      "t": 4245.38,
+      "text": "this radar is also used to tune and calibrate the passive-microwave rain estimates coming from TMI — giving the passive instrument a physically grounded reference to check itself against."
+    },
+    {
+      "t": 4258.02,
+      "text": "The result of combining radar and passive microwave on one satellite is that TRMM can produce genuinely instantaneous rain-rate imagery — a snapshot of rain intensity for a single overpass,"
+    },
+    {
+      "t": 4271.09,
+      "text": "rather than only a long-period average the way GPI effectively provides."
+    },
+    {
+      "t": 4275.88,
+      "text": "There's a real-time data product you can actually look at, hosted at trmm.gsfc.nasa.gov/trmmreal,"
+    },
+    {
+      "t": 4281.54,
+      "text": "and the broader TRMM data archive is accessible through disc.gsfc.nasa.gov, searchable by the keyword TRMM."
+    },
+    {
+      "t": 4288.08,
+      "text": "TRMM's successor is GPM, the Global Precipitation Measurement mission,"
+    },
+    {
+      "t": 4292.0,
+      "text": "and its core satellite inherits quite a lot from TRMM's design while making several key upgrades."
+    },
+    {
+      "t": 4298.97,
+      "text": "It carries a dual-frequency radar, instead of TRMM's single-frequency radar, and a multi-frequency radiometer."
+    },
+    {
+      "t": 4305.07,
+      "text": "It was launched on an H2-A rocket."
+    },
+    {
+      "t": 4308.12,
+      "text": "The spacecraft itself is broadly TRMM-like in design, but with one crucial orbital difference:"
+    },
+    {
+      "t": 4313.86,
+      "text": "GPM flies in a non-sun-synchronous orbit, at an inclination of approximately 65 degrees,"
+    },
+    {
+      "t": 4319.19,
+      "text": "compared to TRMM's approximately 35 degrees."
+    },
+    {
+      "t": 4321.65,
+      "text": "That higher inclination is a deliberate design choice — it lets GPM cover much higher latitudes than TRMM ever could,"
+    },
+    {
+      "t": 4329.86,
+      "text": "extending its reach well beyond the tropics."
+    },
+    {
+      "t": 4332.73,
+      "text": "GPM flies at an altitude of roughly 400 to 500 kilometers,"
+    },
+    {
+      "t": 4337.24,
+      "text": "with a horizontal resolution of about 4 kilometers and a vertical resolution of 250 meters."
+    },
+    {
+      "t": 4343.39,
+      "text": "Its two main sensors are GMI, the GPM Microwave Imager, and DPR, the Dual-frequency Precipitation Radar."
+    },
+    {
+      "t": 4349.95,
+      "text": "Before we get into the specs of those two instruments individually,"
+    },
+    {
+      "t": 4354.46,
+      "text": "let's look at why constellations of satellites matter so much for this kind of rain monitoring."
+    },
+    {
+      "t": 4361.02,
+      "text": "There's a real diagram in the lecture, from a researcher named Tomomi Nio at NASDA slash EORC,"
+    },
+    {
+      "t": 4367.58,
+      "text": "showing how the observable area within any given 3-hour window grows as you add more satellites to a constellation — the diagram shows this progression with 1 satellite,"
+    },
+    {
+      "t": 4378.39,
+      "text": "then 2, then 4, then 8 satellites."
+    },
+    {
+      "t": 4381.09,
+      "text": "With just one or two satellites,"
+    },
+    {
+      "t": 4383.41,
+      "text": "there are huge gaps in coverage — most of the globe simply isn't observed within that 3-hour window."
+    },
+    {
+      "t": 4390.36,
+      "text": "But as you add more satellites, those coverage gaps close rapidly."
+    },
+    {
+      "t": 4394.6,
+      "text": "The same diagram also shows the coverage achieved by TRMM's Precipitation Radar and GPM's DPR over a full day,"
+    },
+    {
+      "t": 4401.94,
+      "text": "for comparison."
+    },
+    {
+      "t": 4402.71,
+      "text": "This constellation approach — combining the core GPM satellite with a whole fleet of smaller microwave-radiometer satellites,"
+    },
+    {
+      "t": 4409.27,
+      "text": "flying sun-synchronous polar orbits at around 600 kilometers altitude — is explicitly the \"future\" direction we flagged earlier back in Session 2,"
+    },
+    {
+      "t": 4417.77,
+      "text": "when discussing new and future satellite precipitation methods."
+    },
+    {
+      "t": 4420.86,
+      "text": "The goal for these constellation satellites is a 3-hour revisit time, globally."
+    },
+    {
+      "t": 4426.58,
+      "text": "Let's now get the specifications for GPM's two core instruments."
+    },
+    {
+      "t": 4431.36,
+      "text": "First, the GPM Microwave Imager, GMI:"
+    },
+    {
+      "t": 4434.22,
+      "text": "it covers latitudes from 65 degrees south to 65 degrees north, with an 885 kilometer swath,"
+    },
+    {
+      "t": 4441.86,
+      "text": "and spatial resolution ranging from 4.4 to 32 kilometers depending on the channel."
+    },
+    {
+      "t": 4448.07,
+      "text": "Its vertical resolution actually varies with altitude — 0.5 kilometers from the surface up to 4 kilometers altitude,"
+    },
+    {
+      "t": 4456.66,
+      "text": "1.0 kilometer from 4 to 6 kilometers, 2.0 kilometers from 6 to 10 kilometers,"
+    },
+    {
+      "t": 4463.34,
+      "text": "and 4.0 kilometers from 10 to 18 kilometers — generally getting coarser as you go higher."
+    },
+    {
+      "t": 4470.98,
+      "text": "Its channel frequencies are 10.6, 18.7, 23.8, 36.5, 89, 166, and 183 gigahertz."
+    },
+    {
+      "t": 4477.19,
+      "text": "Compare that against TMI's five channels that we listed earlier for TRMM — GMI adds several higher-frequency channels,"
+    },
+    {
+      "t": 4485.78,
+      "text": "specifically to improve sensitivity to ice and snow, which TMI's lower-frequency-focused design was less well suited for."
+    },
+    {
+      "t": 4493.9,
+      "text": "Second, the Dual-frequency Precipitation Radar, DPR:"
+    },
+    {
+      "t": 4496.56,
+      "text": "it operates at two frequencies, Ku-band at 13.6 gigahertz, and Ka-band at 35.5 gigahertz."
+    },
+    {
+      "t": 4502.77,
+      "text": "The swath widths differ between the two frequencies:"
+    },
+    {
+      "t": 4506.32,
+      "text": "120 kilometers for Ka-band, and 245 kilometers for Ku-band."
+    },
+    {
+      "t": 4510.31,
+      "text": "Spatial resolution is 5.2 kilometers, and vertical resolution is 250 meters, covering 0 to 20 kilometers altitude."
+    },
+    {
+      "t": 4517.85,
+      "text": "The whole point of having two frequencies, rather than TRMM's single Ku-band radar,"
+    },
+    {
+      "t": 4523.62,
+      "text": "is that it lets DPR distinguish much more effectively between light rain and snow on one hand,"
+    },
+    {
+      "t": 4531.16,
+      "text": "and heavy rain on the other — the two frequencies respond differently to different particle sizes,"
+    },
+    {
+      "t": 4538.26,
+      "text": "giving more diagnostic power than either frequency alone."
+    },
+    {
+      "t": 4541.8,
+      "text": "Let's recap this long session before moving on."
+    },
+    {
+      "t": 4545.35,
+      "text": "We covered passive microwave first:"
+    },
+    {
+      "t": 4547.57,
+      "text": "the emission-versus-scattering distinction between low-frequency and high-frequency channels,"
+    },
+    {
+      "t": 4550.89,
+      "text": "the ocean-only limitation of emission channels quantified through that single-absorbing-layer calculation — plus 50 Kelvin over ocean,"
+    },
+    {
+      "t": 4557.93,
+      "text": "minus 4 Kelvin over land — and the real NOAA scattering-index algorithm with its deliberately negative coefficient on the high-frequency channel."
+    },
+    {
+      "t": 4566.63,
+      "text": "Then we covered active microwave through the TRMM mission — its combination of radar and passive microwave being a genuine first in this field — and its successor,"
+    },
+    {
+      "t": 4578.23,
+      "text": "GPM, with its higher-inclination orbit for broader latitude coverage, and its two core instruments, GMI and DPR."
+    },
+    {
+      "t": 4585.27,
+      "text": "One more quick self-test before we close out this session."
+    },
+    {
+      "t": 4589.42,
+      "text": "Question:"
+    },
+    {
+      "t": 4589.83,
+      "text": "physically, why does a storm's low-frequency brightness temperature go up while its high-frequency brightness temperature goes down,"
+    },
+    {
+      "t": 4596.87,
+      "text": "at the same time?"
+    },
+    {
+      "t": 4598.53,
+      "text": "Answer:"
+    },
+    {
+      "t": 4598.94,
+      "text": "because liquid raindrops at low levels emit microwave radiation, raising Tb in the low-frequency, emission-sensitive channel,"
+    },
+    {
+      "t": 4606.46,
+      "text": "while large ice particles higher up in the same storm's convective core scatter radiation away,"
+    },
+    {
+      "t": 4613.51,
+      "text": "lowering Tb in the high-frequency, scattering-sensitive channel — two different mechanisms, two different vertical levels,"
+    },
+    {
+      "t": 4620.56,
+      "text": "two different frequency bands."
+    },
+    {
+      "t": 4622.44,
+      "text": "Question:"
+    },
+    {
+      "t": 4622.91,
+      "text": "why does the low-frequency emission channel only work reliably over ocean, not land?"
+    },
+    {
+      "t": 4629.02,
+      "text": "Answer:"
+    },
+    {
+      "t": 4629.49,
+      "text": "because land's naturally high and highly variable emissivity swamps the comparatively small emission signal added by rain,"
+    },
+    {
+      "t": 4637.48,
+      "text": "whereas the ocean's cold,"
+    },
+    {
+      "t": 4639.36,
+      "text": "uniform background lets that same signal stand out clearly — exactly what our plus-50-Kelvin-over-ocean versus minus-4-Kelvin-over-land calculation demonstrated numerically."
+    },
+    {
+      "t": 4648.29,
+      "text": "Question:"
+    },
+    {
+      "t": 4648.76,
+      "text": "in the NOAA scattering-index formula, why is the T-at-85V term subtracted rather than added?"
+    },
+    {
+      "t": 4655.34,
+      "text": "Answer:"
+    },
+    {
+      "t": 4655.81,
+      "text": "because T at 85V drops when ice scattering increases, and SI is built to rise with more rain,"
+    },
+    {
+      "t": 4662.9,
+      "text": "so subtracting a falling quantity makes SI correctly increase as rain and ice increase."
+    },
+    {
+      "t": 4668.41,
+      "text": "Question:"
+    },
+    {
+      "t": 4668.8,
+      "text": "what's the single biggest orbital difference between TRMM and GPM, and what does it buy you?"
+    },
+    {
+      "t": 4675.09,
+      "text": "Answer:"
+    },
+    {
+      "t": 4675.49,
+      "text": "GPM flies at roughly 65 degrees inclination versus TRMM's roughly 35 degrees,"
+    },
+    {
+      "t": 4680.21,
+      "text": "which extends GPM's coverage to much higher latitudes than TRMM could ever reach."
+    },
+    {
+      "t": 4685.32,
+      "text": "Question:"
+    },
+    {
+      "t": 4685.72,
+      "text": "why does DPR use two radar frequencies instead of just one, the way TRMM's PR did?"
+    },
+    {
+      "t": 4692.01,
+      "text": "Answer:"
+    },
+    {
+      "t": 4692.41,
+      "text": "because the two frequencies, Ku-band and Ka-band, respond differently to different particle sizes,"
+    },
+    {
+      "t": 4697.52,
+      "text": "which lets DPR distinguish light rain and snow from heavy rain far better than a single frequency could."
+    },
+    {
+      "t": 4704.6,
+      "text": "Coming up next, in our final session, we're going to look at a real satellite dataset called GridSat-B1,"
+    },
+    {
+      "t": 4711.17,
+      "text": "and then walk through actual, real,"
+    },
+    {
+      "t": 4713.36,
+      "text": "runnable Python code that reads and plots that data — the same real code used to produce output shown directly on the lecture slides."
+    },
+    {
+      "t": 4722.11,
+      "text": "SESSION 5:"
+    },
+    {
+      "t": 4722.84,
+      "text": "GridSat-B1, the real Python code example,"
+    },
+    {
+      "t": 4725.03,
+      "text": "and Practice #3 (slides 53 through 59) We're now going to get concrete about one specific, real,"
+    },
+    {
+      "t": 4731.23,
+      "text": "long-running satellite dataset,"
+    },
+    {
+      "t": 4732.32,
+      "text": "and then — in the final part of this session — we're going to walk through actual Python code that reads and visualizes it."
+    },
+    {
+      "t": 4741.08,
+      "text": "This is real content straight from the lecturer's own slides, not something invented for this podcast,"
+    },
+    {
+      "t": 4746.91,
+      "text": "so let's take it carefully."
+    },
+    {
+      "t": 4748.74,
+      "text": "Let's start with some background on satellite data archiving."
+    },
+    {
+      "t": 4752.02,
+      "text": "The International Satellite Cloud Climatology Project, abbreviated ISCCP,"
+    },
+    {
+      "t": 4755.92,
+      "text": "has been archiving something called the \"B1\" subset of full-resolution geostationary satellite data, at approximately 10 kilometer resolution,"
+    },
+    {
+      "t": 4764.71,
+      "text": "every 3 hours, going all the way back to 1983."
+    },
+    {
+      "t": 4769.58,
+      "text": "That's already a remarkably long and consistent record."
+    },
+    {
+      "t": 4773.49,
+      "text": "GridSat-B1 is a further step beyond that:"
+    },
+    {
+      "t": 4776.9,
+      "text": "it's a superset of ISCCP B1,"
+    },
+    {
+      "t": 4779.83,
+      "text": "meaning it pulls together all available geostationary satellites — not just one — across infrared, visible,"
+    },
+    {
+      "t": 4787.64,
+      "text": "and water-vapor channels, and regrids everything onto a common,"
+    },
+    {
+      "t": 4792.03,
+      "text": "consistent grid of 0.07 degrees by 0.07 degrees in latitude and longitude — which works out to roughly 10 kilometers — covering the band from 70 degrees north to 70 degrees south,"
+    },
+    {
+      "t": 4807.64,
+      "text": "every 3 hours, since 1983, stored in NetCDF format."
+    },
+    {
+      "t": 4812.03,
+      "text": "The formal citation for this dataset is Knapp and colleagues, 2011,"
+    },
+    {
+      "t": 4817.4,
+      "text": "published in the Bulletin of the American Meteorological Society, volume 92, pages 893 to 907,"
+    },
+    {
+      "t": 4824.72,
+      "text": "with the DOI 10.1175/2011BAMS3039.1."
+    },
+    {
+      "t": 4826.67,
+      "text": "And this is not a hypothetical or illustrative dataset for this lecture — GridSat-B1 is the exact real dataset format used in this course's hands-on Practice number 3,"
+    },
+    {
+      "t": 4837.69,
+      "text": "which we're about to discuss in detail."
+    },
+    {
+      "t": 4840.45,
+      "text": "There's a really instructive figure showing how GridSat-B1's actual observational coverage at the Equator has changed over time — five panels,"
+    },
+    {
+      "t": 4848.71,
+      "text": "labeled A through E."
+    },
+    {
+      "t": 4850.29,
+      "text": "Panel A shows the full coverage history across the entire record."
+    },
+    {
+      "t": 4854.62,
+      "text": "Panel B shows typical coverage from just two satellites — GOES-East and GOES-West only — which was the situation back in 1980."
+    },
+    {
+      "t": 4863.28,
+      "text": "Panel C shows typical four-satellite coverage,"
+    },
+    {
+      "t": 4865.64,
+      "text": "which was the case for most of the period from 1982 to 1998."
+    },
+    {
+      "t": 4870.75,
+      "text": "Panel D shows typical three-satellite coverage,"
+    },
+    {
+      "t": 4873.12,
+      "text": "during periods when the United States was operating only a single GOES satellite — for example,"
+    },
+    {
+      "t": 4879.41,
+      "text": "1985 to 1987, or 1989 to 1992."
+    },
+    {
+      "t": 4882.17,
+      "text": "And Panel E shows typical five-satellite coverage, which is characteristic of the current era, from 1998 onward."
+    },
+    {
+      "t": 4888.86,
+      "text": "The overall message of this figure is simple but important:"
+    },
+    {
+      "t": 4892.56,
+      "text": "the underlying data foundation for GridSat-B1 has substantially improved over time,"
+    },
+    {
+      "t": 4896.62,
+      "text": "simply because more geostationary satellites have become available to contribute to the merged product — so later years in the record have denser,"
+    },
+    {
+      "t": 4905.12,
+      "text": "more complete coverage than earlier years."
+    },
+    {
+      "t": 4907.34,
+      "text": "The next slide shows a real example of what the merged product actually looks like:"
+    },
+    {
+      "t": 4912.89,
+      "text": "a GridSat infrared image from the 1st of January 2008, shown alongside a satellite-identification map that tells you,"
+    },
+    {
+      "t": 4919.54,
+      "text": "pixel by pixel, which real satellite's observation was actually used."
+    },
+    {
+      "t": 4923.23,
+      "text": "The top row of that identification map shows the observations closest to nadir — meaning closest to looking straight down,"
+    },
+    {
+      "t": 4930.63,
+      "text": "which generally gives the best-quality view — and the second and third rows show the second-most and third-most nadir observations,"
+    },
+    {
+      "t": 4938.02,
+      "text": "used to fill in areas where the best-positioned satellite's view was unavailable or less ideal."
+    },
+    {
+      "t": 4943.56,
+      "text": "The contributing satellites are color-coded:"
+    },
+    {
+      "t": 4945.69,
+      "text": "FY-2C in red, GOES-11 in orange, GOES-12 in yellow, Meteosat-7 in green, Meteosat-9 in blue,"
+    },
+    {
+      "t": 4952.07,
+      "text": "and MTSAT-1R in violet."
+    },
+    {
+      "t": 4953.77,
+      "text": "Black regions on the map denote missing data."
+    },
+    {
+      "t": 4957.17,
+      "text": "This is exactly the kind of multi-satellite merging whose metadata — meaning which satellite contributed which pixel,"
+    },
+    {
+      "t": 4964.4,
+      "text": "and from what sub-satellite position — is actually stored inside the real GridSat-B1 file we're going to open with code in just a moment."
+    },
+    {
+      "t": 4974.61,
+      "text": "There's also a simpler example slide showing the infrared window channel on its own,"
+    },
+    {
+      "t": 4980.56,
+      "text": "from the 13th of November 1999, at 18:00 UTC."
+    },
+    {
+      "t": 4984.39,
+      "text": "Now let's get to Practice number 3 itself — the actual hands-on assignment tied to this lecture."
+    },
+    {
+      "t": 4991.62,
+      "text": "The assignment, as written on the slide, has two parts."
+    },
+    {
+      "t": 4995.88,
+      "text": "First:"
+    },
+    {
+      "t": 4996.3,
+      "text": "download GridSat-B1 data for a heavy rainfall case — the slide specifically suggests the Hanoi,"
+    },
+    {
+      "t": 5002.68,
+      "text": "November 2008 flood event we opened this whole lecture with — from the real NOAA archive at ncei.noaa.gov/thredds/catalog/cdr/gridsat/catalog.html."
+    },
+    {
+      "t": 5010.34,
+      "text": "Then, read and plot the datasets across three channels:"
+    },
+    {
+      "t": 5014.46,
+      "text": "visible, water vapor, and infrared."
+    },
+    {
+      "t": 5016.75,
+      "text": "Second:"
+    },
+    {
+      "t": 5017.2,
+      "text": "estimate rainfall from the infrared data,"
+    },
+    {
+      "t": 5019.95,
+      "text": "over a specific region — say Vietnam or Southeast Asia — using the Power Law, meaning the Autoestimator,"
+    },
+    {
+      "t": 5028.19,
+      "text": "the GPI algorithm, or another suitable method of your choosing."
+    },
+    {
+      "t": 5032.77,
+      "text": "Here's what actually happened when this exercise was carried out for real,"
+    },
+    {
+      "t": 5038.26,
+      "text": "as documented directly in the source material for this course."
+    },
+    {
+      "t": 5042.84,
+      "text": "The specific Hanoi, November 2008 file suggested by the slide wasn't actually available for this project."
+    },
+    {
+      "t": 5050.17,
+      "text": "So instead, a different, equally real event was used:"
+    },
+    {
+      "t": 5054.29,
+      "text": "the file GRIDSAT-B1.2013.11.07.12.v02r01.nc, covering the 7th of November 2013, at 12:00 UTC."
+    },
+    {
+      "t": 5059.78,
+      "text": "That timestamp is significant — it's just a few hours before Typhoon Haiyan,"
+    },
+    {
+      "t": 5065.74,
+      "text": "one of the most intense tropical cyclones ever recorded, made landfall in the Philippines."
+    },
+    {
+      "t": 5072.15,
+      "text": "Visible, water-vapor, and infrared data were all read and plotted over a Southeast Asia bounding box,"
+    },
+    {
+      "t": 5078.38,
+      "text": "spanning longitude 95 to 140 degrees east,"
+    },
+    {
+      "t": 5081.1,
+      "text": "and latitude 0 to 25 degrees north — a region covering both Vietnam and the Philippines."
+    },
+    {
+      "t": 5087.33,
+      "text": "There's a genuinely important technical pitfall worth flagging here,"
+    },
+    {
+      "t": 5090.83,
+      "text": "because it's the kind of thing that can silently corrupt your results if you don't catch it:"
+    },
+    {
+      "t": 5097.45,
+      "text": "the data had to be decoded two independent ways — once manually,"
+    },
+    {
+      "t": 5102.13,
+      "text": "applying the scale factor and add-offset values from the file's metadata by hand,"
+    },
+    {
+      "t": 5107.19,
+      "text": "and once using xarray's own built-in CF-convention decoding — because it was discovered that netCDF4-python's automatic decoding incorrectly masked approximately 99.97 percent of the array as missing data,"
+    },
+    {
+      "t": 5118.09,
+      "text": "for this particular file."
+    },
+    {
+      "t": 5119.65,
+      "text": "That's an enormous, almost total loss of data, caused purely by a software decoding quirk,"
+    },
+    {
+      "t": 5125.49,
+      "text": "not any actual problem with the underlying measurements."
+    },
+    {
+      "t": 5128.6,
+      "text": "This is a real, documented pitfall, and it's a good general lesson:"
+    },
+    {
+      "t": 5133.28,
+      "text": "when you're working with satellite NetCDF files and a huge fraction of your array suddenly shows up as missing or masked,"
+    },
+    {
+      "t": 5140.69,
+      "text": "don't assume the data itself is bad — check whether your decoding library is handling the scale-and-offset metadata correctly,"
+    },
+    {
+      "t": 5147.39,
+      "text": "and cross-check against a second, independent decoding method before trusting the result."
+    },
+    {
+      "t": 5151.63,
+      "text": "Once the data was correctly decoded,"
+    },
+    {
+      "t": 5153.75,
+      "text": "rainfall was estimated using all three of the algorithms we covered back in Session 3:"
+    },
+    {
+      "t": 5159.04,
+      "text": "GPI, the Autoestimator, called the Power Law here, and NAW."
+    },
+    {
+      "t": 5162.57,
+      "text": "Each one was implemented two independent ways and cross-compared against each other, as a real,"
+    },
+    {
+      "t": 5167.87,
+      "text": "working Jupyter notebook — not yet mirrored onto the course's public website at the time of this recording,"
+    },
+    {
+      "t": 5174.22,
+      "text": "but it genuinely exists and genuinely ran on this real data."
+    },
+    {
+      "t": 5178.1,
+      "text": "Now let's get to the real Python code itself — and I want to flag something important about how this content exists in the source material,"
+    },
+    {
+      "t": 5187.18,
+      "text": "because it's a nice example of why you should always look at the actual slide images,"
+    },
+    {
+      "t": 5192.77,
+      "text": "not just extract text automatically."
+    },
+    {
+      "t": 5194.52,
+      "text": "These two slides, 58 and 59,"
+    },
+    {
+      "t": 5196.61,
+      "text": "initially looked blank — their text layer contains literally nothing but the bare page number,"
+    },
+    {
+      "t": 5201.85,
+      "text": "\"58\" or \"59.\" But they are absolutely not blank."
+    },
+    {
+      "t": 5205.0,
+      "text": "The real content is a screenshot of working Python code, embedded as an image,"
+    },
+    {
+      "t": 5209.89,
+      "text": "which only becomes visible if you actually look at the slide image directly rather than relying on automatically extracted text."
+    },
+    {
+      "t": 5216.87,
+      "text": "This is exactly the same situation that came up with certain slides back in an earlier lecture in this course."
+    },
+    {
+      "t": 5223.86,
+      "text": "The lesson generalizes:"
+    },
+    {
+      "t": 5224.9,
+      "text": "when you're reviewing slide decks, especially technical ones with embedded code screenshots, always spot-check the actual rendered images,"
+    },
+    {
+      "t": 5231.19,
+      "text": "don't trust text extraction alone to tell you a slide is empty."
+    },
+    {
+      "t": 5235.38,
+      "text": "So, let's walk through this real code, piece by piece,"
+    },
+    {
+      "t": 5239.93,
+      "text": "the way you'd read it off the screen with someone narrating."
+    },
+    {
+      "t": 5244.94,
+      "text": "It starts with imports:"
+    },
+    {
+      "t": 5246.76,
+      "text": "netCDF4, and specifically the Dataset class from netCDF4; numpy, imported as np, for numerical array operations; matplotlib.pyplot,"
+    },
+    {
+      "t": 5254.49,
+      "text": "imported as plt, for plotting; Basemap, from the mpltoolkits.basemap module, for drawing geographic map projections; and xarray,"
+    },
+    {
+      "t": 5262.23,
+      "text": "imported as xr — which, as we just discussed,"
+    },
+    {
+      "t": 5266.33,
+      "text": "is the library actually used here for its more reliable CF-convention decoding."
+    },
+    {
+      "t": 5271.79,
+      "text": "Then there's a comment explaining variable selection:"
+    },
+    {
+      "t": 5274.97,
+      "text": "the variable 'wp' stands for water vapor, 'ir' stands for infrared, and 'vis' stands for visible."
+    },
+    {
+      "t": 5282.25,
+      "text": "In this particular run,"
+    },
+    {
+      "t": 5284.07,
+      "text": "the code sets var equal to the string 'ir' — so we're about to process the infrared channel specifically."
+    },
+    {
+      "t": 5292.72,
+      "text": "Next, the code defines the input file and the output file."
+    },
+    {
+      "t": 5297.73,
+      "text": "The base filename is 'GRIDSAT-B1.2013.11.07.12.v02r01' — exactly the real file we just discussed, for Typhoon Haiyan."
+    },
+    {
+      "t": 5305.01,
+      "text": "The input file name, ifile, is built by appending '.nc' to that base name, giving the NetCDF file."
+    },
+    {
+      "t": 5312.58,
+      "text": "The output file name, ofile, is built by combining the variable name with the base filename plus '.jpg',"
+    },
+    {
+      "t": 5320.15,
+      "text": "so for the infrared run, the output would be named something like 'irGRIDSAT-B1.2013.11.07.12.v02r01.jpg'."
+    },
+    {
+      "t": 5325.62,
+      "text": "The dataset itself is then opened with xarray's opendataset function,"
+    },
+    {
+      "t": 5329.82,
+      "text": "reading from a 'data' subfolder plus the input filename."
+    },
+    {
+      "t": 5333.61,
+      "text": "Then the code defines the region of interest."
+    },
+    {
+      "t": 5336.97,
+      "text": "It sets latbounds to the list 0,"
+    },
+    {
+      "t": 5339.92,
+      "text": "30 — meaning 0 to 30 degrees latitude — and lonbounds to the list 100,"
+    },
+    {
+      "t": 5346.22,
+      "text": "140 — meaning 100 to 140 degrees longitude."
+    },
+    {
+      "t": 5349.59,
+      "text": "It then explicitly computes latmin, latmax, lonmin,"
+    },
+    {
+      "t": 5352.53,
+      "text": "and lonmax using Python's min and max functions applied to those two lists,"
+    },
+    {
+      "t": 5358.0,
+      "text": "which is a small defensive-coding habit:"
+    },
+    {
+      "t": 5360.52,
+      "text": "even if you'd accidentally written the bounds in the wrong order,"
+    },
+    {
+      "t": 5365.15,
+      "text": "taking min and max guarantees you still get a correctly ordered box."
+    },
+    {
+      "t": 5370.2,
+      "text": "This is genuinely worth pointing out as a practical habit when you write region-selection code of your own."
+    },
+    {
+      "t": 5377.65,
+      "text": "Then it selects the actual longitude and latitude coordinate values from the dataset, within those bounds,"
+    },
+    {
+      "t": 5384.27,
+      "text": "using xarray's dot-sel method with a slice — lons equals ds.lon.sel of lon equals slice of lonmin to lonmax,"
+    },
+    {
+      "t": 5392.13,
+      "text": "dot values; and the equivalent for lats."
+    },
+    {
+      "t": 5395.03,
+      "text": "Now here's something worth sitting with for a moment,"
+    },
+    {
+      "t": 5398.76,
+      "text": "because the lecture's own slide notes it explicitly as a point of confirmation:"
+    },
+    {
+      "t": 5404.14,
+      "text": "this exact same real file, GRIDSAT-B1.2013.11.07.12.v02r01.nc,"
+    },
+    {
+      "t": 5406.62,
+      "text": "is the exact same file supplied separately for this course's own Practice number 3 notebook — the same Typhoon Haiyan event,"
+    },
+    {
+      "t": 5415.31,
+      "text": "the same 7th of November 2013, 12 UTC timestamp."
+    },
+    {
+      "t": 5419.04,
+      "text": "That's not a coincidence the lecturer was trying to hide — it confirms that this is genuinely the lecturer's own intended example for Practice 3,"
+    },
+    {
+      "t": 5429.38,
+      "text": "not some arbitrary substitute chosen independently."
+    },
+    {
+      "t": 5431.87,
+      "text": "And look at the region boxes:"
+    },
+    {
+      "t": 5434.35,
+      "text": "the lecturer's own code here uses longitude 100 to 140 east,"
+    },
+    {
+      "t": 5438.4,
+      "text": "latitude 0 to 30 north; the Practice 3 notebook, built independently, used longitude 95 to 140 east,"
+    },
+    {
+      "t": 5444.67,
+      "text": "latitude 0 to 25 north."
+    },
+    {
+      "t": 5446.51,
+      "text": "Those two boxes are remarkably close to each other — not identical,"
+    },
+    {
+      "t": 5450.93,
+      "text": "but clearly converging on the same real-world region, the Philippines and the South China Sea area,"
+    },
+    {
+      "t": 5456.83,
+      "text": "around the same real storm."
+    },
+    {
+      "t": 5458.67,
+      "text": "Two independent efforts landing on nearly the same spatial window is itself a small piece of evidence that both were reasoning correctly about where the interesting signal actually was."
+    },
+    {
+      "t": 5469.36,
+      "text": "Let's continue to the second half of this code,"
+    },
+    {
+      "t": 5472.67,
+      "text": "on slide 59 — same \"bare page number\" situation as slide 58, by the way, so again,"
+    },
+    {
+      "t": 5478.94,
+      "text": "this only becomes visible if you look directly at the slide image."
+    },
+    {
+      "t": 5483.36,
+      "text": "The code continues with a conditional block selecting the actual data variable based on which channel we chose earlier."
+    },
+    {
+      "t": 5490.36,
+      "text": "If var equals 'vis',"
+    },
+    {
+      "t": 5491.83,
+      "text": "it selects ds.vschn — the visible-channel variable — selected at the chosen lats and lons."
+    },
+    {
+      "t": 5497.36,
+      "text": "Else if var equals 'ir', it selects ds.irwincdr — notice that specific variable name, irwincdr, meaning \"infrared window,"
+    },
+    {
+      "t": 5503.88,
+      "text": "climate data record\" — again at the chosen lats and lons."
+    },
+    {
+      "t": 5507.87,
+      "text": "Otherwise — meaning for the water-vapor case — it selects ds.irwvp,"
+    },
+    {
+      "t": 5511.85,
+      "text": "which is exactly that water-vapor field name we flagged earlier back in Session 2,"
+    },
+    {
+      "t": 5516.92,
+      "text": "when discussing the AHI water-vapor band."
+    },
+    {
+      "t": 5519.1,
+      "text": "Since our variable is set to 'ir' in this run, we end up selecting ds.irwincdr."
+    },
+    {
+      "t": 5524.53,
+      "text": "Then the plotting begins."
+    },
+    {
+      "t": 5525.98,
+      "text": "It creates a new matplotlib figure, sized 10 by 8 inches."
+    },
+    {
+      "t": 5529.97,
+      "text": "It builds a 2D coordinate mesh from the 1D longitude and latitude arrays using numpy's meshgrid function,"
+    },
+    {
+      "t": 5536.12,
+      "text": "giving lonsmesh and latsmesh — this converts your simple lists of longitude and latitude values into full 2D grids matching the shape of your data array,"
+    },
+    {
+      "t": 5545.54,
+      "text": "which is what the plotting functions need."
+    },
+    {
+      "t": 5548.08,
+      "text": "Then it creates a Basemap object, m,"
+    },
+    {
+      "t": 5551.18,
+      "text": "using the Mercator projection — projection equals 'merc' — with its corner coordinates set from latmin, latmax, lonmin,"
+    },
+    {
+      "t": 5559.16,
+      "text": "and lonmax; a reference latitude, latts,"
+    },
+    {
+      "t": 5561.82,
+      "text": "set to the middle of the latitude range; and resolution set to 'i', meaning intermediate detail for coastlines."
+    },
+    {
+      "t": 5569.8,
+      "text": "Then come several map-decoration calls:"
+    },
+    {
+      "t": 5572.02,
+      "text": "m.drawparallels, drawing horizontal latitude grid lines at 5-degree intervals across the latitude range,"
+    },
+    {
+      "t": 5577.78,
+      "text": "with labels only on the left side — that's what the labels equals 1,0,0,0 argument means,"
+    },
+    {
+      "t": 5584.87,
+      "text": "in the order left, right, top, bottom — at font size 14."
+    },
+    {
+      "t": 5590.19,
+      "text": "m.drawmeridians does the equivalent for longitude lines, at 5-degree intervals,"
+    },
+    {
+      "t": 5594.62,
+      "text": "with labels only on the bottom — labels equals 0,0,0,1 — again font size 14."
+    },
+    {
+      "t": 5601.27,
+      "text": "Then m.drawcoastlines, drawing actual real coastlines with line width 1, and m.drawcountries, drawing country borders,"
+    },
+    {
+      "t": 5607.92,
+      "text": "also line width 1."
+    },
+    {
+      "t": 5609.69,
+      "text": "Next, the code converts the longitude-latitude mesh into the map's own projected x, y coordinates, using x,"
+    },
+    {
+      "t": 5616.62,
+      "text": "y equals m applied to lonsmesh, latsmesh — Basemap objects are callable,"
+    },
+    {
+      "t": 5621.51,
+      "text": "and calling them like a function performs exactly this coordinate transformation from geographic degrees into the map's projected space."
+    },
+    {
+      "t": 5629.25,
+      "text": "Then it actually draws the data:"
+    },
+    {
+      "t": 5631.7,
+      "text": "m.pcolormesh, plotting x, y,"
+    },
+    {
+      "t": 5633.33,
+      "text": "against np.squeeze of dat — that squeeze call removes any extra length-1 dimensions from the data array,"
+    },
+    {
+      "t": 5640.25,
+      "text": "which NetCDF variables often carry around,"
+    },
+    {
+      "t": 5642.7,
+      "text": "like a leftover time dimension of length 1 — using the colormap 'rainbow'."
+    },
+    {
+      "t": 5648.0,
+      "text": "Then m.colorbar adds the color scale legend."
+    },
+    {
+      "t": 5650.85,
+      "text": "Finally, plt.title sets the plot's title to the base filename itself,"
+    },
+    {
+      "t": 5655.33,
+      "text": "and plt.savefig saves the resulting figure into an 'outpic' subfolder,"
+    },
+    {
+      "t": 5659.4,
+      "text": "named using the output filename we constructed way back near the start of the script."
+    },
+    {
+      "t": 5665.52,
+      "text": "So, stepping back:"
+    },
+    {
+      "t": 5666.74,
+      "text": "that's the complete, real pipeline — open a GridSat-B1 NetCDF file with xarray, select a geographic bounding box,"
+    },
+    {
+      "t": 5674.71,
+      "text": "pull out whichever channel you want, build a Mercator-projection map with coastlines and gridlines,"
+    },
+    {
+      "t": 5680.91,
+      "text": "and pcolor-mesh the data onto it with a rainbow colormap, then save the figure."
+    },
+    {
+      "t": 5687.11,
+      "text": "It's a genuinely compact,"
+    },
+    {
+      "t": 5688.88,
+      "text": "reusable pattern for visualizing any gridded satellite variable over any region — worth keeping in your own toolkit if you ever work with NetCDF climate or satellite data yourself."
+    },
+    {
+      "t": 5701.72,
+      "text": "And finally,"
+    },
+    {
+      "t": 5702.61,
+      "text": "let's look at what this code actually produced — the lecture slide shows the real output figure directly,"
+    },
+    {
+      "t": 5710.58,
+      "text": "not just the code that generated it."
+    },
+    {
+      "t": 5713.68,
+      "text": "It's a rainbow-colormap infrared map, over that same longitude 100 to 140 east,"
+    },
+    {
+      "t": 5719.44,
+      "text": "latitude 0 to 30 north box, titled exactly \"GRIDSAT-B1.2013.11.07.12.v02r01\" — matching the plt.title call we just walked through."
+    },
+    {
+      "t": 5727.41,
+      "text": "And right there in the image, clearly visible, is a cold,"
+    },
+    {
+      "t": 5732.09,
+      "text": "spiral cloud structure — deep blue and purple on the rainbow colorbar,"
+    },
+    {
+      "t": 5737.2,
+      "text": "with brightness temperatures as low as approximately 195 to 200 Kelvin — sitting right over the central Philippines,"
+    },
+    {
+      "t": 5744.87,
+      "text": "around 10 degrees north, 128 degrees east."
+    },
+    {
+      "t": 5747.85,
+      "text": "That cold spiral signature is Typhoon Haiyan, directly visible in this real satellite data,"
+    },
+    {
+      "t": 5753.81,
+      "text": "just hours before it made its catastrophic landfall."
+    },
+    {
+      "t": 5757.22,
+      "text": "And here's a genuinely satisfying piece of cross-validation:"
+    },
+    {
+      "t": 5760.62,
+      "text": "this is a direct,"
+    },
+    {
+      "t": 5762.33,
+      "text": "independent confirmation of the exact same storm signature that was separately found in the course's own Practice number 3 exercise — which,"
+    },
+    {
+      "t": 5771.69,
+      "text": "working independently on its own separately downloaded Southeast Asia box, found a coldest pixel value of 180.7 Kelvin,"
+    },
+    {
+      "t": 5779.36,
+      "text": "located at 12.25 degrees north, 126.67 degrees east."
+    },
+    {
+      "t": 5782.77,
+      "text": "Compare those two locations:"
+    },
+    {
+      "t": 5784.47,
+      "text": "the lecture slide's own output shows the cold core around 10 degrees north,"
+    },
+    {
+      "t": 5789.42,
+      "text": "128 degrees east; Practice 3 independently found its coldest pixel at 12.25 north, 126.67 east."
+    },
+    {
+      "t": 5795.13,
+      "text": "Those are close — not pixel-identical,"
+    },
+    {
+      "t": 5797.41,
+      "text": "since they're not necessarily looking at exactly the same instant or exactly the same channel processing,"
+    },
+    {
+      "t": 5803.5,
+      "text": "but clearly the same storm, the same region, the same real event."
+    },
+    {
+      "t": 5808.07,
+      "text": "Two independent readings of the same real data, from the same real underlying file,"
+    },
+    {
+      "t": 5813.4,
+      "text": "agreeing closely on both where the storm's core was, and roughly how cold it got."
+    },
+    {
+      "t": 5819.11,
+      "text": "That's exactly the kind of cross-checking discipline this whole course has emphasized throughout — verify important numbers two independent ways whenever you can,"
+    },
+    {
+      "t": 5827.86,
+      "text": "and treat close agreement between independent methods as real evidence that you've got something right, not just luck."
+    },
+    {
+      "t": 5834.71,
+      "text": "Let's do one last self-test for this session, before we wrap up the whole part."
+    },
+    {
+      "t": 5840.42,
+      "text": "Question:"
+    },
+    {
+      "t": 5840.8,
+      "text": "what's GridSat-B1's spatial resolution, temporal frequency, and how far back does its record go?"
+    },
+    {
+      "t": 5846.9,
+      "text": "Answer:"
+    },
+    {
+      "t": 5847.33,
+      "text": "0.07 degrees by 0.07 degrees — roughly 10 kilometers — every 3 hours, since 1983."
+    },
+    {
+      "t": 5853.86,
+      "text": "Question:"
+    },
+    {
+      "t": 5854.3,
+      "text": "what real software pitfall was discovered while decoding the Typhoon Haiyan GridSat-B1 file, and how was it caught?"
+    },
+    {
+      "t": 5862.14,
+      "text": "Answer:"
+    },
+    {
+      "t": 5862.57,
+      "text": "netCDF4-python's automatic decoding incorrectly masked about 99.97 percent of the array as missing data for that file; it was caught by decoding the data two independent ways — manually applying scale factor and add offset,"
+    },
+    {
+      "t": 5877.81,
+      "text": "and separately using xarray's own CF-convention decoding — and comparing the two."
+    },
+    {
+      "t": 5883.04,
+      "text": "Question:"
+    },
+    {
+      "t": 5883.47,
+      "text": "in the real code on slides 58 and 59, which xarray variable name holds the infrared window channel,"
+    },
+    {
+      "t": 5891.31,
+      "text": "and which holds the water-vapor channel?"
+    },
+    {
+      "t": 5893.92,
+      "text": "Answer:"
+    },
+    {
+      "t": 5894.36,
+      "text": "ds.irwincdr for infrared, and ds.irwvp for water vapor."
+    },
+    {
+      "t": 5897.84,
+      "text": "Question:"
+    },
+    {
+      "t": 5898.28,
+      "text": "how closely did the lecture slide's own output and the independently-run Practice 3 notebook agree on where Typhoon Haiyan's cold core was?"
+    },
+    {
+      "t": 5907.86,
+      "text": "Answer:"
+    },
+    {
+      "t": 5908.29,
+      "text": "very closely — the slide's output showed it around 10 degrees north, 128 degrees east,"
+    },
+    {
+      "t": 5914.26,
+      "text": "while Practice 3 independently found its coldest pixel, 180.7 Kelvin, at 12.25 degrees north,"
+    },
+    {
+      "t": 5919.83,
+      "text": "126.67 degrees east — two independent analyses of the same real file converging on the same real storm."
+    },
+    {
+      "t": 5926.98,
+      "text": "Wrapping up Part 4 Let's take stock of everything we've covered in this lecture."
+    },
+    {
+      "t": 5932.55,
+      "text": "We started with a real flood disaster in Hanoi to establish the core problem:"
+    },
+    {
+      "t": 5938.12,
+      "text": "different measurement methods, at different scales, don't always agree, and reconciling them is genuinely hard."
+    },
+    {
+      "t": 5944.09,
+      "text": "We covered the five families of precipitation data:"
+    },
+    {
+      "t": 5947.27,
+      "text": "gauge, radar, satellite, model, and merged."
+    },
+    {
+      "t": 5949.65,
+      "text": "We went deep on ground-based radar, with the range equation and the Z-R power law,"
+    },
+    {
+      "t": 5955.62,
+      "text": "computing real numbers by hand for both."
+    },
+    {
+      "t": 5958.4,
+      "text": "We covered how to choose between data sources depending on the situation — a single station versus an open-ocean rainband."
+    },
+    {
+      "t": 5966.36,
+      "text": "We went through the fundamentals of visible and infrared satellite methods, their cloud-top-only limitation,"
+    },
+    {
+      "t": 5971.94,
+      "text": "and the real specifications of the Himawari satellite series."
+    },
+    {
+      "t": 5975.53,
+      "text": "We covered an entire family of rainfall-estimation algorithms built on that IR cloud-top signal — GPI, Cloud Indexing,"
+    },
+    {
+      "t": 5982.71,
+      "text": "NAW, the Autoestimator,"
+    },
+    {
+      "t": 5983.9,
+      "text": "and GMSRA — each one a different attempt to patch the weaknesses of the one before it."
+    },
+    {
+      "t": 5990.68,
+      "text": "We moved into passive and active microwave remote sensing,"
+    },
+    {
+      "t": 5994.27,
+      "text": "which actually senses the rain volume itself rather than just the cloud top, covering the emission-versus-scattering physics,"
+    },
+    {
+      "t": 6001.05,
+      "text": "the NOAA scattering-index algorithm, and the TRMM and GPM missions in real instrumental detail."
+    },
+    {
+      "t": 6006.64,
+      "text": "And we finished with a real, concrete satellite dataset, GridSat-B1, and walked through real,"
+    },
+    {
+      "t": 6012.22,
+      "text": "working Python code that opens, processes,"
+    },
+    {
+      "t": 6014.61,
+      "text": "and maps that data — code that was actually used to visualize Typhoon Haiyan just hours before its landfall in 2013."
+    },
+    {
+      "t": 6022.99,
+      "text": "Along the way, you should now be able to answer:"
+    },
+    {
+      "t": 6026.98,
+      "text": "why does a single satellite value and a single gauge reading not necessarily agree?"
+    },
+    {
+      "t": 6032.25,
+      "text": "What's the difference between the radar range equation and the Z-R relation,"
+    },
+    {
+      "t": 6036.76,
+      "text": "and what does each one actually tell you?"
+    },
+    {
+      "t": 6039.77,
+      "text": "Why does GPI work well in the tropics but poorly at higher latitudes?"
+    },
+    {
+      "t": 6044.67,
+      "text": "Why does the Autoestimator formula break down for cold, non-raining cloud anvils?"
+    },
+    {
+      "t": 6049.19,
+      "text": "Why is passive-microwave rain detection so much easier over ocean than over land?"
+    },
+    {
+      "t": 6054.08,
+      "text": "And how do you actually open, subset, and plot a real satellite NetCDF file in Python?"
+    },
+    {
+      "t": 6060.1,
+      "text": "Before we move to the quiz checkpoints woven through this episode,"
+    },
+    {
+      "t": 6064.24,
+      "text": "remember the big-picture lesson underneath all these specific formulas and instruments:"
+    },
+    {
+      "t": 6068.38,
+      "text": "there is no single perfect way to measure rain from a distance."
+    },
+    {
+      "t": 6072.9,
+      "text": "Every method we covered today — gauge, radar, visible, infrared, passive microwave,"
+    },
+    {
+      "t": 6077.42,
+      "text": "active microwave — is a deliberate trade-off between spatial coverage, temporal frequency, and physical directness."
+    },
+    {
+      "t": 6083.07,
+      "text": "Knowing which trade-off you're making, and why,"
+    },
+    {
+      "t": 6085.04,
+      "text": "is really the whole skill this lecture is trying to teach you."
+    },
+    {
+      "t": 6088.42,
+      "text": "That's it for Part 4 — go ahead and work through the quiz checkpoints for this episode,"
+    },
+    {
+      "t": 6093.21,
+      "text": "and we'll see you in Part 5."
+    }
+  ]
+}

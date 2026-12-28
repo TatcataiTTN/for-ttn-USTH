@@ -1,0 +1,291 @@
+{
+  "part": "01",
+  "audio_duration_sec": 13826.3,
+  "cues": [
+    {
+      "t": 0.0,
+      "slide": "L1/001.webp",
+      "label": "Slide 001 — Orientation — Course Overview"
+    },
+    {
+      "t": 181.017,
+      "slide": "L1/002.webp",
+      "label": "Slide 002 — Orientation — Course Overview"
+    },
+    {
+      "t": 297.242,
+      "slide": "L1/003.webp",
+      "label": "Slide 003 — Orientation — Course Overview"
+    },
+    {
+      "t": 533.077,
+      "slide": "L1/004.webp",
+      "label": "Slide 004 — History of Satellite Meteorology, 1959-1977"
+    },
+    {
+      "t": 783.76,
+      "slide": "L1/005.webp",
+      "label": "Slide 005 — History of Satellite Meteorology, 1959-1977"
+    },
+    {
+      "t": 1032.465,
+      "slide": "L1/006.webp",
+      "label": "Slide 006 — History of Satellite Meteorology, 1959-1977"
+    },
+    {
+      "t": 1425.082,
+      "slide": "L1/007.webp",
+      "label": "Slide 007 — History of Satellite Meteorology, 1959-1977"
+    },
+    {
+      "t": 1623.272,
+      "slide": "L1/008.webp",
+      "label": "Slide 008 — History of Satellite Meteorology, 1959-1977"
+    },
+    {
+      "t": 1819.873,
+      "slide": "L1/009.webp",
+      "label": "Slide 009 — History of Satellite Meteorology, 1959-1977"
+    },
+    {
+      "t": 2003.788,
+      "slide": "L1/010.webp",
+      "label": "Slide 010 — History of Satellite Meteorology, 1959-1977"
+    },
+    {
+      "t": 2244.436,
+      "slide": "L1/011.webp",
+      "label": "Slide 011 — History of Satellite Meteorology, 1959-1977"
+    },
+    {
+      "t": 2670.005,
+      "slide": "L1/012.webp",
+      "label": "Slide 012 — History of Satellite Meteorology, 1959-1977"
+    },
+    {
+      "t": 3176.191,
+      "slide": "L1/013.webp",
+      "label": "Slide 013 — Orbit Types and the Growing Role of Satellite Data"
+    },
+    {
+      "t": 3813.128,
+      "slide": "L1/014.webp",
+      "label": "Slide 014 — Orbit Types and the Growing Role of Satellite Data"
+    },
+    {
+      "t": 4414.201,
+      "slide": "L1/015.webp",
+      "label": "Slide 015 — Orbit Types and the Growing Role of Satellite Data"
+    },
+    {
+      "t": 4530.977,
+      "slide": "L1/016.webp",
+      "label": "Slide 016 — Orbit Types and the Growing Role of Satellite Data"
+    },
+    {
+      "t": 4673.952,
+      "slide": "L1/017.webp",
+      "label": "Slide 017 — Orbit Types and the Growing Role of Satellite Data"
+    },
+    {
+      "t": 4811.65,
+      "slide": "L1/018.webp",
+      "label": "Slide 018 — Orbit Types and the Growing Role of Satellite Data"
+    },
+    {
+      "t": 5172.058,
+      "slide": "L1/019.webp",
+      "label": "Slide 019 — Orbit Types and the Growing Role of Satellite Data"
+    },
+    {
+      "t": 5413.844,
+      "slide": "L1/020.webp",
+      "label": "Slide 020 — Atmospheric Humidity"
+    },
+    {
+      "t": 5609.454,
+      "slide": "L1/021.webp",
+      "label": "Slide 021 — Atmospheric Humidity"
+    },
+    {
+      "t": 5886.298,
+      "slide": "L1/022.webp",
+      "label": "Slide 022 — Atmospheric Humidity"
+    },
+    {
+      "t": 6342.701,
+      "slide": "L1/023.webp",
+      "label": "Slide 023 — Atmospheric Humidity"
+    },
+    {
+      "t": 6472.898,
+      "slide": "L1/024.webp",
+      "label": "Slide 024 — Atmospheric Humidity"
+    },
+    {
+      "t": 6634.389,
+      "slide": "L1/025.webp",
+      "label": "Slide 025 — Atmospheric Humidity"
+    },
+    {
+      "t": 7014.783,
+      "slide": "L1/026.webp",
+      "label": "Slide 026 — Atmospheric Humidity"
+    },
+    {
+      "t": 7146.878,
+      "slide": "L1/027.webp",
+      "label": "Slide 027 — Atmospheric Humidity"
+    },
+    {
+      "t": 7439.68,
+      "slide": "L1/028.webp",
+      "label": "Slide 028 — Atmospheric Humidity"
+    },
+    {
+      "t": 7579.991,
+      "slide": "L1/029.webp",
+      "label": "Slide 029 — Atmospheric Humidity"
+    },
+    {
+      "t": 7747.778,
+      "slide": "L1/030.webp",
+      "label": "Slide 030 — Atmospheric Humidity"
+    },
+    {
+      "t": 8563.1,
+      "slide": "L1/031.webp",
+      "label": "Slide 031 — Reading the Skew-T: Soundings, Stability, and CAPE/CIN"
+    },
+    {
+      "t": 8704.057,
+      "slide": "L1/032.webp",
+      "label": "Slide 032 — Reading the Skew-T: Soundings, Stability, and CAPE/CIN"
+    },
+    {
+      "t": 8797.307,
+      "slide": "L1/033.webp",
+      "label": "Slide 033 — Reading the Skew-T: Soundings, Stability, and CAPE/CIN"
+    },
+    {
+      "t": 8925.446,
+      "slide": "L1/034.webp",
+      "label": "Slide 034 — Reading the Skew-T: Soundings, Stability, and CAPE/CIN"
+    },
+    {
+      "t": 9262.608,
+      "slide": "L1/035.webp",
+      "label": "Slide 035 — Reading the Skew-T: Soundings, Stability, and CAPE/CIN"
+    },
+    {
+      "t": 9369.469,
+      "slide": "L1/036.webp",
+      "label": "Slide 036 — Reading the Skew-T: Soundings, Stability, and CAPE/CIN"
+    },
+    {
+      "t": 9458.368,
+      "slide": "L1/037.webp",
+      "label": "Slide 037 — Reading the Skew-T: Soundings, Stability, and CAPE/CIN"
+    },
+    {
+      "t": 9736.922,
+      "slide": "L1/038.webp",
+      "label": "Slide 038 — Reading the Skew-T: Soundings, Stability, and CAPE/CIN"
+    },
+    {
+      "t": 9830.465,
+      "slide": "L1/039.webp",
+      "label": "Slide 039 — Reading the Skew-T: Soundings, Stability, and CAPE/CIN"
+    },
+    {
+      "t": 10147.58,
+      "slide": "L1/040.webp",
+      "label": "Slide 040 — Reading the Skew-T: Soundings, Stability, and CAPE/CIN"
+    },
+    {
+      "t": 10306.375,
+      "slide": "L1/041.webp",
+      "label": "Slide 041 — Reading the Skew-T: Soundings, Stability, and CAPE/CIN"
+    },
+    {
+      "t": 10475.267,
+      "slide": "L1/042.webp",
+      "label": "Slide 042 — Reading the Skew-T: Soundings, Stability, and CAPE/CIN"
+    },
+    {
+      "t": 10604.405,
+      "slide": "L1/043.webp",
+      "label": "Slide 043 — Reading the Skew-T: Soundings, Stability, and CAPE/CIN"
+    },
+    {
+      "t": 10679.716,
+      "slide": "L1/044.webp",
+      "label": "Slide 044 — Reading the Skew-T: Soundings, Stability, and CAPE/CIN"
+    },
+    {
+      "t": 10774.435,
+      "slide": "L1/045.webp",
+      "label": "Slide 045 — Reading the Skew-T: Soundings, Stability, and CAPE/CIN"
+    },
+    {
+      "t": 11083.106,
+      "slide": "L1/046.webp",
+      "label": "Slide 046 — Reading the Skew-T: Soundings, Stability, and CAPE/CIN"
+    },
+    {
+      "t": 11158.205,
+      "slide": "L1/047.webp",
+      "label": "Slide 047 — Reading the Skew-T: Soundings, Stability, and CAPE/CIN"
+    },
+    {
+      "t": 11247.305,
+      "slide": "L1/048.webp",
+      "label": "Slide 048 — Reading the Skew-T: Soundings, Stability, and CAPE/CIN"
+    },
+    {
+      "t": 11430.156,
+      "slide": "L1/049.webp",
+      "label": "Slide 049 — Reading the Skew-T: Soundings, Stability, and CAPE/CIN"
+    },
+    {
+      "t": 11525.147,
+      "slide": "L1/050.webp",
+      "label": "Slide 050 — Reading the Skew-T: Soundings, Stability, and CAPE/CIN"
+    },
+    {
+      "t": 11818.406,
+      "slide": "L1/051.webp",
+      "label": "Slide 051 — Real Soundings in Practice: Case Studies and Hands-On Python"
+    },
+    {
+      "t": 11936.021,
+      "slide": "L1/052.webp",
+      "label": "Slide 052 — Real Soundings in Practice: Case Studies and Hands-On Python"
+    },
+    {
+      "t": 12365.905,
+      "slide": "L1/053.webp",
+      "label": "Slide 053 — Real Soundings in Practice: Case Studies and Hands-On Python"
+    },
+    {
+      "t": 12490.838,
+      "slide": "L1/054.webp",
+      "label": "Slide 054 — Real Soundings in Practice: Case Studies and Hands-On Python"
+    },
+    {
+      "t": 12707.313,
+      "slide": "L1/055.webp",
+      "label": "Slide 055 — Real Soundings in Practice: Case Studies and Hands-On Python"
+    },
+    {
+      "t": 12963.369,
+      "slide": "L1/056.webp",
+      "label": "Slide 056 — Real Soundings in Practice: Case Studies and Hands-On Python"
+    },
+    {
+      "t": 13492.206,
+      "slide": "L1/057.webp",
+      "label": "Slide 057 — Real Soundings in Practice: Case Studies and Hands-On Python"
+    }
+  ]
+}

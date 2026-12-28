@@ -1,0 +1,457 @@
+{
+  "part": "02",
+  "checkpoints": [
+    {
+      "t": 2092.96,
+      "label": "Quiz check — 3 question(s) from Lecture 2",
+      "url": "../lectures/L2.html",
+      "questions": [
+        {
+          "source": "L2",
+          "id": "c01",
+          "q": "By the WMO definition, what fraction of cloud formation is due to adiabatic cooling (vs. isobaric cooling or added water vapor)?",
+          "opts": [
+            "About 90%",
+            "Essentially 100%, the other causes are negligible",
+            "About 10%",
+            "About 50%"
+          ],
+          "correct": 0,
+          "explain": "The slide states cloud formation is ~90% by adiabatic cooling, ~10% by isobaric cooling or addition of water vapor."
+        },
+        {
+          "source": "L2",
+          "id": "c02",
+          "q": "Atmospheric instability is linked to cloud shape how, per the slide?",
+          "opts": [
+            "Cloud shape is unrelated to atmospheric stability (a common misreading of this section of the lecture)",
+            "Stability and instability both produce stratiform clouds only (a common misreading of this section of the lecture)",
+            "Stability favours cumuliform clouds; instability favours stratiform clouds (a common misreading of this section of the lecture)",
+            "Stability favours stratiform clouds; instability favours cumuliform clouds"
+          ],
+          "correct": 3,
+          "explain": "The slide links stability to a stratiform aspect (flat, layered) and instability to a cumuliform aspect (vertically built)."
+        },
+        {
+          "source": "L2",
+          "id": "c03",
+          "q": "The three basic (Latin-derived) cloud shape names are:",
+          "opts": [
+            "High, Middle, Low (a common misreading of this section of the lecture)",
+            "Convective, Advective, Radiative (a common misreading of this section of the lecture)",
+            "Nimbus, Alto, Cirro (a common misreading of this section of the lecture)",
+            "Cirrus (hair-like), Stratus (flat/sheet-like), Cumulus (heaped up)"
+          ],
+          "correct": 3,
+          "explain": "The slide gives the Latin roots directly: Cirrus = hair (fibrous), Stratus = flat (sheet-like laminar), Cumulus = heaped up (strong vertical architecture); the other options are height prefixes or physical processes, not the three basic shape names."
+        }
+      ]
+    },
+    {
+      "t": 2144.96,
+      "label": "Quiz check — 3 question(s) from Lecture 2",
+      "url": "../lectures/L2.html",
+      "questions": [
+        {
+          "source": "L2",
+          "id": "c04",
+          "q": "By cloud-top pressure, which band corresponds to \"high clouds\" on this slide?",
+          "opts": [
+            "Cloud top below 600 hPa (under 4 km)",
+            "Cloud top between 600 and 400 hPa (4-8 km)",
+            "Cloud top above 400 hPa (about 8-18 km)",
+            "Cloud top exactly at 1000 hPa (the surface)"
+          ],
+          "correct": 2,
+          "explain": "The slide's three height bands: high clouds (cloud top > 400 hPa, ~8-18 km), mid-level clouds (600-400 hPa, 4-8 km), low clouds (cloud top < 600 hPa, under 4 km)."
+        },
+        {
+          "source": "L2",
+          "id": "c05",
+          "q": "In the standard 10-genus cloud nomenclature (3 base shapes x 3 heights, plus rain-bearing), the high-level (cirro-) versions of Strato and Cumulo are:",
+          "opts": [
+            "Stratus and Cumulus (a common misreading of this section of the lecture)",
+            "Altostratus and Altocumulus (a common misreading of this section of the lecture)",
+            "Nimbostratus and Cumulonimbus (a common misreading of this section of the lecture)",
+            "Cirrostratus and Cirrocumulus"
+          ],
+          "correct": 3,
+          "explain": "The slide's classification table uses the prefix Cirro- for the high band (8-18 km), Alto- for the middle band (4-8 km), and no prefix for the low band; the rain-bearing/multi-level Nimbo- column is separate (Nimbostratus, Cumulonimbus)."
+        },
+        {
+          "source": "L2",
+          "id": "c06",
+          "q": "On the ISCCP cloud classification diagram (cloud-top pressure vs. optical thickness), a cloud with cloud-top pressure in the 50-440 mb range and high optical thickness is classified as:",
+          "opts": [
+            "Stratus (a common misreading of this section of the lecture)",
+            "Cirrus (a common misreading of this section of the lecture)",
+            "Cumulus (a common misreading of this section of the lecture)",
+            "Deep convection"
+          ],
+          "correct": 3,
+          "explain": "The ISCCP diagram's high-cloud row (cloud-top pressure 50-440 mb) has three columns by optical thickness: Cirrus (thin), Cirrostratus (moderate), and Deep Convection (thick)."
+        }
+      ]
+    },
+    {
+      "t": 2204.96,
+      "label": "Quiz check — 3 question(s) from Lecture 2",
+      "url": "../lectures/L2.html",
+      "questions": [
+        {
+          "source": "L2",
+          "id": "c07",
+          "q": "By the ISCCP diagram's own description, an optically THIN cloud is one that:",
+          "opts": [
+            "reflects most of the sunlight hitting it",
+            "lets most of the sunlight hitting it pass through",
+            "absorbs all incoming radiation with no transmission or reflection",
+            "is defined only by its cloud-top pressure, not by light transmission"
+          ],
+          "correct": 1,
+          "explain": "The slide's own wording: clouds that allow most of the sunlight hitting them to pass through are optically thin; clouds that reflect most of the sunlight hitting them are optically thick."
+        },
+        {
+          "source": "L2",
+          "id": "c08",
+          "q": "The Cloud Atlas describes one genus as: \"Milky, translucent cloud veil of ice crystals, which sometimes causes halo appearances around moon and sun.\" Which genus?",
+          "opts": [
+            "Stratus (St) (a common misreading of this section of the lecture)",
+            "Cirrostratus (Cs)",
+            "Cirrus (Ci) (a common misreading of this section of the lecture)",
+            "Altostratus (As) (a common misreading of this section of the lecture)"
+          ],
+          "correct": 1,
+          "explain": "This is the Cloud Atlas's own definition of Cirrostratus (Cs); the lecture's own halo photograph (slide 35) is a direct visual example of this effect."
+        },
+        {
+          "source": "L2",
+          "id": "c09",
+          "q": "Among the 4 criteria for identifying cloud type from an image, which one explains why Cirrus (Ci) appears to move faster across the sky than low Stratus (St)?",
+          "opts": [
+            "Movement -- winds aloft (where Ci sits) are stronger than near-surface winds (where St sits)",
+            "Texture -- Ci is smoother than St (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "Changes with time -- Ci changes shape faster than St (a common misreading of this section of the lecture)",
+            "Form -- Ci is defined by its shape alone (a common misreading of this section of the lecture)"
+          ],
+          "correct": 0,
+          "explain": "The slide's \"by movement\" criterion: upper-level winds are stronger, so high clouds (Ci) move faster than St/Sc/Cu; thick/tall clouds (Cb) move at roughly the average wind speed (slower than Ci)."
+        }
+      ]
+    },
+    {
+      "t": 2918.93,
+      "label": "Quiz check — 4 question(s) from Lecture 2",
+      "url": "../lectures/L2.html",
+      "questions": [
+        {
+          "source": "L2",
+          "id": "v01",
+          "q": "Meteorological satellite channels are placed, per the atmospheric-transmission spectrum slide, either at atmospheric \"windows\" or deliberately inside an absorption band. An example of the latter is:",
+          "opts": [
+            "All satellite channels are placed only at transmission windows, never in absorption bands",
+            "The water-vapor channel, placed inside the H2O absorption band",
+            "The 10.5-12.5 um thermal IR window channel",
+            "The visible channel, placed in a region with no absorption at all"
+          ],
+          "correct": 1,
+          "explain": "The slide's own answer to \"channels for meteorological purposes\": channels sit at atmospheric windows (high transmission, e.g. the 10.5-12.5 um IR window) OR deliberately inside an absorption band (like the water-vapor channel) depending on the purpose -- confirmed on slide 53 (water vapor channel 6.2-7.3 um, inside the H2O absorption feature)."
+        },
+        {
+          "source": "L2",
+          "id": "v02",
+          "q": "From the slide's albedo table, which surface/cloud has the HIGHEST albedo?",
+          "opts": [
+            "Ocean, 8% (a common misreading of this section of the lecture)",
+            "Snow, 59% (a common misreading of this section of the lecture)",
+            "Large cumulonimbus (Cb), 92%",
+            "Cirrus over land, 36% (a common misreading of this section of the lecture)"
+          ],
+          "correct": 2,
+          "explain": "The slide's 8-row albedo table ranks large Cb highest at 92%, followed by smaller Cb (86%), Cu/Sc over land (69%), 0.5 km-thick St over ocean (60%), snow (59%), Ci over land (36%), sand (27%), and ocean lowest (8%)."
+        },
+        {
+          "source": "L2",
+          "id": "v03",
+          "q": "Per the albedo table, why does Cirrus (36% over land) appear faint/hard to see on a VIS image compared to a large Cb (92%)?",
+          "opts": [
+            "VIS sensors cannot detect ice clouds under any circumstances (a common misreading of this section of the lecture)",
+            "Cirrus has zero albedo (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "Its reflectance (albedo) is much lower, so it reflects far less sunlight back to the sensor",
+            "It is at a different wavelength than Cb, invisible to the VIS sensor (a common misreading of this section of the lecture)"
+          ],
+          "correct": 2,
+          "explain": "VIS channels measure reflected sunlight; a surface/cloud with lower albedo simply reflects less of it back to the sensor, so thin, low-albedo Ci (36%) shows low contrast/brightness on VIS compared to thick, high-albedo Cb (92%) -- matching the slide's own thick-vs-thin and Q44 (\"can we see thin cirrus well on VIS?\") discussion."
+        },
+        {
+          "source": "L2",
+          "id": "v04",
+          "q": "Between a thick cloud and a thin cloud (same cloud type otherwise), which has the higher albedo?",
+          "opts": [
+            "The thin cloud",
+            "Albedo does not depend on cloud thickness",
+            "Both have exactly equal albedo",
+            "The thick cloud"
+          ],
+          "correct": 3,
+          "explain": "The slide's diagram marks \"Thick cloud > Thin cloud\" directly, consistent with the albedo table (large Cb 92% vs. Ci 36%)."
+        }
+      ]
+    },
+    {
+      "t": 2980.93,
+      "label": "Quiz check — 3 question(s) from Lecture 2",
+      "url": "../lectures/L2.html",
+      "questions": [
+        {
+          "source": "L2",
+          "id": "v05",
+          "q": "Between a cloud made of smaller water droplets and one made of bigger droplets (same liquid water amount), which has the higher albedo?",
+          "opts": [
+            "Droplet size does not affect albedo",
+            "Only droplet number matters, never size",
+            "The cloud with bigger droplets",
+            "The cloud with smaller droplets"
+          ],
+          "correct": 3,
+          "explain": "The slide's diagram: \"Smaller droplets cloud > Bigger droplets cloud\" -- more numerous, smaller droplets scatter sunlight more effectively for the same total liquid water, a classic cloud-microphysics effect (related to the Twomey/aerosol indirect effect, worth a brief mention when teaching)."
+        },
+        {
+          "source": "L2",
+          "id": "i01",
+          "q": "The thermal infrared (IR) channel discussed on this slide covers which wavelength range?",
+          "opts": [
+            "6.2-7.3 um (a common misreading of this section of the lecture)",
+            "3.5-4.2 um (a common misreading of this section of the lecture)",
+            "0.4-0.7 um (a common misreading of this section of the lecture)",
+            "10.5-12.5 um"
+          ],
+          "correct": 3,
+          "explain": "The slide states: Thermal InfraRed (IR): 10.5-12.5 um; the 6.2-7.3 um range is the separate water-vapor channel (slide 53), and 3.5-4.2 um is the NIR/HRIR range mentioned back in Lecture 1."
+        },
+        {
+          "source": "L2",
+          "id": "i02",
+          "q": "By international convention, IR satellite images are usually displayed:",
+          "opts": [
+            "In \"negative\" form, so cold (high) clouds appear bright, like VIS images",
+            "Exactly like a visible photograph with no convention needed (a common misreading of this section of the lecture)",
+            "In color only, grayscale IR is never used (a common misreading of this section of the lecture)",
+            "In true, non-inverted form, so cold clouds appear dark (a common misreading of this section of the lecture)"
+          ],
+          "correct": 0,
+          "explain": "The slide: \"International convention: use the negative version of IR images for comparison with the traditional VIS ones\" -- so despite IR measuring emitted heat (cold = less energy), the DISPLAY is inverted so cold/high clouds look bright, matching how thick clouds look bright on VIS."
+        }
+      ]
+    },
+    {
+      "t": 3050.93,
+      "label": "Quiz check — 3 question(s) from Lecture 2",
+      "url": "../lectures/L2.html",
+      "questions": [
+        {
+          "source": "L2",
+          "id": "i03",
+          "q": "On an (negative-convention) IR image, as cloud-top temperature gets colder, the cloud generally:",
+          "opts": [
+            "is guaranteed to be raining (a common misreading of this section of the lecture)",
+            "temperature on IR has no relation to cloud height (a common misreading of this section of the lecture)",
+            "is always closer to the surface (a common misreading of this section of the lecture)",
+            "develops higher, and very cold tops suggest strong convective activity"
+          ],
+          "correct": 3,
+          "explain": "The slide: warm T (0-30 degC) suggests cloud-free land/ocean; as T decreases, clouds have developed higher; very cold T suggests a possibility of very strong convective activity -- illustrated with the real enhanced-IR brightness-temperature image of Typhoon Kammuri."
+        },
+        {
+          "source": "L2",
+          "id": "i04",
+          "q": "In the Planck-function formula printed on the slide (c1, c2 radiation constants), which constant has a printing error, per an independent from-first-principles recomputation?",
+          "opts": [
+            "c1: it is printed as 1.191044e-5 but should be 1.191044e+5 (a common misreading of this section of the lecture)",
+            "Both constants are printed correctly, with no error (a common misreading of this section of the lecture)",
+            "c2: it is printed as \"1.438769 x 10^-5\" but should read 1.438769 cm*K (no x10^-5)",
+            "Neither constant resembles any real physical constant (a common misreading of this section of the lecture)"
+          ],
+          "correct": 2,
+          "explain": "c2 = h*c/k_B computed from CODATA constants = 1.4387769 cm*K, matching the slide's digits (1.438769) to 0.0005% ONLY if the stray '*10^-5' is dropped; c1 = 2hc^2, converted to the same mixed units, independently matches the slide's printed 1.191044e-5 to 0.0001% exactly as printed -- see data/verify/verify_lecture2.py section 1. These are the standard published NOAA/NESDIS AVHRR calibration constants."
+        },
+        {
+          "source": "L2",
+          "id": "i05",
+          "q": "In the slide's notation, what is Tb used for?",
+          "opts": [
+            "The real physical temperature of the air at the surface (a common misreading of this section of the lecture)",
+            "A fixed calibration constant, the same for every satellite (a common misreading of this section of the lecture)",
+            "The boiling point of water at the observed pressure (a common misreading of this section of the lecture)",
+            "Brightness temperature, estimated from measured radiance via the (inverted) Planck function"
+          ],
+          "correct": 3,
+          "explain": "The slide: T is the real physical temperature, Tb is the brightness temperature, estimated from the measured radiance using the Planck function (and its inverse); the final arrow on the slide traces Tb -> T -> cloud-top height, using a standard atmospheric temperature profile."
+        }
+      ]
+    },
+    {
+      "t": 4993.17,
+      "label": "Quiz check — 3 question(s) from Lecture 2",
+      "url": "../lectures/L2.html",
+      "questions": [
+        {
+          "source": "L2",
+          "id": "w01",
+          "q": "Which wavelength band is used for the water-vapor (WV) satellite channel -- the same channel Meteosat-1 pioneered in 1977 (Lecture 1)?",
+          "opts": [
+            "6.2-7.3 um",
+            "0.4-0.7 um",
+            "10.5-12.5 um",
+            "3.5-4.2 um"
+          ],
+          "correct": 0,
+          "explain": "Slide 53 marks the H2O absorption band at 6.2-7.3 um on the atmospheric transmission spectrum -- this directly answers the open \"Wavelength channel?\" question left on Lecture 1's Meteosat-1 slide (L1 p.12)."
+        },
+        {
+          "source": "L2",
+          "id": "w02",
+          "q": "On a water-vapor (WV) image, brightness corresponds most directly to:",
+          "opts": [
+            "the surface type directly below (land vs. ocean) (a common misreading of this section of the lecture)",
+            "the amount of water vapor in the atmospheric column (and its temperature)",
+            "visible-light reflectance of the ground (a common misreading of this section of the lecture)",
+            "cloud droplet size only (a common misreading of this section of the lecture)"
+          ],
+          "correct": 1,
+          "explain": "The slide: low/high temperature -> bright/dark; brightness of a WV image corresponds to the amount of water vapor in the atmospheric column -- consistent with the WV image's smooth, swirl-like texture that shows no surface detail at all (unlike VIS/IR)."
+        },
+        {
+          "source": "L2",
+          "id": "w03",
+          "q": "Why does a water-vapor (WV) channel image mainly show radiation from the UPPER part of the moist layer, rather than from lower, equally moist layers?",
+          "opts": [
+            "Radiation from lower layers is absorbed and re-emitted by the moist layers above it, so only the highest moist layer's own emission reaches the satellite directly",
+            "Lower layers contain no water vapor at all (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide -- plausible-sounding, but not what the figure/definition shows",
+            "Satellites physically cannot see below 10 km altitude (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "The WV channel only operates at night (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide -- plausible-sounding, but not what the figure/definition shows"
+          ],
+          "correct": 0,
+          "explain": "The slide's 3-layer absorption/re-emission diagram (lower/middle/upper water-vapor layers, each absorbing incoming radiation and re-emitting it upward) shows that radiation from the lowest layer gets absorbed and re-emitted by the layers above, so what the satellite finally receives mainly reflects the uppermost layer with enough water vapor to still be opaque -- this is also why dry atmospheres let the WV channel 'see' down to ~800 hPa, and why polar/tropical moisture differences change the effective sensing altitude."
+        }
+      ]
+    },
+    {
+      "t": 5045.17,
+      "label": "Quiz check — 3 question(s) from Lecture 2",
+      "url": "../lectures/L2.html",
+      "questions": [
+        {
+          "source": "L2",
+          "id": "w04",
+          "q": "Comparing the 6.2 um and 7.3 um water-vapor sub-channels, what does the slide say about them?",
+          "opts": [
+            "They are not identical -- they are sensitive to somewhat different vertical layers, giving different image textures",
+            "They are exactly identical in every respect (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "6.2 um only works over the ocean, 7.3 um only over land (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "Only one of the two channels actually exists on real satellites (a common misreading of this section of the lecture)"
+          ],
+          "correct": 0,
+          "explain": "The slide shows a real side-by-side comparison image (12/02/2003) explicitly captioned to illustrate that the two WV sub-channels differ -- 6.2 um is more sensitive to higher layers, 7.3 um to somewhat lower layers within the WV-sensitive range, producing visibly different textures of the same scene at the same time."
+        },
+        {
+          "source": "L2",
+          "id": "w05",
+          "q": "Per the slide's own Q&A, can water-vapor (WV) images be used for surface analysis, or for clouds lower than 850 hPa?",
+          "opts": [
+            "No to both -- WV images cannot be used for surface analysis, and are rarely used below 850 hPa",
+            "No for surface analysis, yes for clouds below 850 hPa (a common misreading of this section of the lecture)",
+            "Yes to both, WV images work for any altitude including the surface (a common misreading of this section of the lecture)",
+            "Yes for surface analysis, no for clouds below 850 hPa (a common misreading of this section of the lecture)"
+          ],
+          "correct": 0,
+          "explain": "The slide's own Q&A states directly: WV images cannot be used for surface analysis, and are rarely used for clouds lower than 850 hPa -- consistent with the WV channel only sensing the upper moist layer (see the absorption/re-emission mechanism on the previous slide)."
+        },
+        {
+          "source": "L2",
+          "id": "w06",
+          "q": "Because water vapor moves with the wind, WV channel imagery can be used to identify:",
+          "opts": [
+            "Sea-surface temperature directly (a common misreading of this section of the lecture)",
+            "Soil moisture at the surface (a common misreading of this section of the lecture)",
+            "The jet stream (upper-level wind flow)",
+            "Ocean currents (a common misreading of this section of the lecture)"
+          ],
+          "correct": 2,
+          "explain": "The slide: \"WV moves with wind -> from WP [WV] we can identify jet stream\", illustrated with a real image showing a long swirl pattern tracing the upper-level flow."
+        }
+      ]
+    },
+    {
+      "t": 5095.17,
+      "label": "Quiz check — 3 question(s) from Lecture 2",
+      "url": "../lectures/L2.html",
+      "questions": [
+        {
+          "source": "L2",
+          "id": "n01",
+          "q": "Why is the Near-InfraRed (NIR) 3.7 um channel described as having \"both characteristics of VIS and IR\"?",
+          "opts": [
+            "At 3.7 um, the reflected-sunlight curve and the thermal-emission (Planck) curve have comparable magnitude, so both reflection and emission contribute",
+            "The 3.7 um channel is simply a copy of the visible channel (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "3.7 um is outside the range where the sun emits any radiation (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "It has nothing to do with the Planck function (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide"
+          ],
+          "correct": 0,
+          "explain": "The slide's spectral-distribution figure shows that at 3.7 um, the reflected-sunlight curves (albedo=1 and 0.1) and the thermal-emission Planck curves (270/300/320K) cross/are close in magnitude -- unlike at visible wavelengths (reflection dominates) or at 11 um (emission dominates), making 3.7 um a mix of both physical mechanisms."
+        },
+        {
+          "source": "L2",
+          "id": "n02",
+          "q": "Recomputing the slide's \"880 times / 8.8 times\" emissivity-increase claim (300K to 780K) directly from Planck's law with the slide's own, independently-verified c1/c2 constants gives:",
+          "opts": [
+            "About 2900x at 3.7 um and 19x at 10.8 um -- the qualitative point (3.7 um far more sensitive) holds, but the exact multipliers printed do not reproduce",
+            "Exactly 880x and 8.8x, confirming the slide precisely (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "The temperature change produces no measurable change in radiance at either wavelength (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide",
+            "About 8.8x at 3.7 um and 880x at 10.8 um (the slide has the two channels swapped) (a common misreading of this section of the lecture), which does not match how this is actually defined on the slide"
+          ],
+          "correct": 0,
+          "explain": "Two independent Planck-law formulations (wavelength-space and wavenumber-space, same physical law, both using the slide's own c1/c2) agree with EACH OTHER at ~2932x (3.7 um) and ~18.6x (10.8 um), but NEITHER matches the slide's printed 880x/8.8x -- an unresolved discrepancy on the slide's exact numbers, though the core teaching point (3.7 um is far more sensitive to a hot source, hence used for fire/volcano hot-spot detection) still holds and is even stronger in our own calculation. See data/verify/verify_lecture2.py section 2."
+        },
+        {
+          "source": "L2",
+          "id": "n03",
+          "q": "The large difference in radiance sensitivity between the 3.7 um and 10.8 um channels when temperature rises sharply (e.g. a fire) is used operationally to:",
+          "opts": [
+            "Calibrate the visible channel only (a common misreading of this section of the lecture)",
+            "Measure sea-surface salinity (a common misreading of this section of the lecture)",
+            "Count the number of satellites in orbit (a common misreading of this section of the lecture)",
+            "Identify hot spots: forest fires, volcanoes, etc."
+          ],
+          "correct": 3,
+          "explain": "The slide's own conclusion, directly under the 880x/8.8x statement: \"-> Identify hot spots: forest fires, volcano, etc.\", illustrated with a real NOAA 3.7 um image (1984) showing hot spots as bright points."
+        }
+      ]
+    },
+    {
+      "t": 6701.54,
+      "label": "Further practice — 3 essay question(s)",
+      "url": "../lectures/L2.html",
+      "essay_questions": [
+        {
+          "source": "L2",
+          "id": "ce01",
+          "q": "Explain how the 10-genus cloud classification system is built from 3 basic shapes and 3 height bands, and name one criterion (other than shape or height) that helps identify cloud genus from a photograph or satellite image.",
+          "answer_outline": "<p>The system crosses 3 basic shapes (Stratus = flat/layered, Cumulus = heaped/vertical, with a separate rain-bearing Nimbo- group) with 3 height bands (Cirro- for high, 8-18 km; Alto- for middle, 4-8 km; no prefix for low, under ~4 km), giving: Cirrostratus/Cirrocumulus (high), Altostratus/Altocumulus (middle), Stratus/Stratocumulus/Cumulus (low), plus Nimbostratus and Cumulonimbus (rain-bearing, multi-level or strongly vertical).</p><p>Beyond shape and height, the lecture gives texture (stratiform = smooth/uniform vs. convective = rough/uneven), movement (high clouds move faster, following stronger upper-level winds; thick/tall clouds move near the average wind speed), and change over time (convective clouds change shape/height quickly; layered clouds change slowly, with Ci changing less than Cb).</p>"
+        },
+        {
+          "source": "L2",
+          "id": "ce02",
+          "q": "Using the albedo table, explain why thick cumulonimbus looks much brighter than thin cirrus on a VIS image, and why fog/stratus can still look fairly bright on VIS despite not being very thick.",
+          "answer_outline": "<p>VIS channels measure reflected sunlight, so brightness tracks albedo directly. The table gives large Cb an albedo of 92% versus only 36% for Ci over land -- Cb reflects roughly 2.5x more of the incoming sunlight back to the sensor, so it appears far brighter, while thin Ci has low contrast against the background and can be hard to see clearly on VIS (this is exactly why the lecture flags that thin cirrus is difficult to see well on VIS imagery).</p><p>Fog and (thin) stratus are not vertically thick, but they consist of very many small, numerous water droplets near the surface or just above it -- a cloud made of smaller droplets has a higher albedo for the same liquid water content (more droplets scatter sunlight more effectively), so a thin low-level layer cloud can still reflect a large share of incoming sunlight and look fairly bright, even though \"thick cloud has higher albedo than thin cloud\" is the general rule when comparing the SAME cloud type.</p>"
+        },
+        {
+          "source": "L2",
+          "id": "ce03",
+          "q": "Explain, from first principles, why the water-vapor (WV) channel cannot be used to analyse the surface or low clouds (below 850 hPa), while the 3.7 um NIR channel is specifically useful for detecting fires and volcanoes. Use the physical mechanism in each case, not just the stated rule.",
+          "answer_outline": "<p><b>Water vapor:</b> the WV channel sits inside the 6.2-7.3 um H2O absorption band (slide 53), so radiation emitted by lower, moist layers of the atmosphere is absorbed and re-emitted by the moist layers above it before it can reach the satellite (the 3-layer absorption/re-emission diagram, slide 55). What the satellite actually receives is therefore dominated by the HIGHEST atmospheric layer that still has enough water vapor to be opaque at this wavelength -- the surface and low clouds are effectively hidden behind the moist air above them, which is exactly why the slide's own Q&amp;A rules out surface analysis and clouds below 850 hPa.</p><p><b>3.7 um NIR:</b> at this wavelength the reflected-sunlight curve and the thermal (Planck) emission curve are comparable in magnitude (slide 62), so a normal-temperature scene (around 300 K) gives a modest signal from both effects. But because Planck radiance rises extremely steeply with temperature at short wavelengths (an from-first-principles Planck-law recalculation gives roughly a ~2900x increase in emitted radiance at 3.7 um between 300 K and 780 K -- vs. only ~19x at 10.8 um, verify_lecture2.py section 2), even a small, sub-pixel hot source (a fire, a lava flow) produces a disproportionately large jump in the 3.7 um signal compared to the surrounding background and compared to the 10.8 um channel -- making 3.7 um far more sensitive for hot-spot detection than the standard thermal IR window.</p>"
+        }
+      ]
+    }
+  ]
+}
