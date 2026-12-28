@@ -48,3 +48,11 @@
 .quiz-foot{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--border);padding:10px 16px;display:flex;gap:10px;justify-content:space-between;align-items:center;border-radius:0 0 12px 12px}
 .quiz-foot .btn{background:#ED1C24;color:#fff;border:0;border-radius:999px;padding:8px 22px;font-weight:700;cursor:pointer}
 .tagkey{display:inline-block;background:#ED1C24;color:#fff;border-radius:999px;padding:0 9px;font-size:.72rem;font-weight:800;margin-right:6px}
+.stamp{display:inline-block;border:2px solid #ED1C24;color:#ED1C24;background:rgba(237,28,36,.07);font-weight:900;letter-spacing:.06em;font-size:.78rem;padding:1px 9px;border-radius:5px;transform:rotate(-2deg);text-transform:uppercase;margin:2px 6px 2px 0}
+.stamp.mini{font-size:.62rem;padding:0 5px;margin-left:6px;transform:none;vertical-align:middle}
+.o-ses.exam{background:rgba(237,28,36,.07)}.o-ses.exam.on{background:rgba(237,28,36,.16)}
+.lyr-head.examhead{color:#fff;background:#ED1C24;border-radius:6px;padding:6px 10px;border-top:0}
+.exam-q{border:2px solid #ED1C24;border-radius:10px;padding:10px 12px;background:rgba(237,28,36,.05)}
+#exam8{margin:22px 0}.ex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ex-card{border:2px solid #ED1C24;border-radius:10px;padding:10px 12px;background:var(--card);display:flex;flex-direction:column;gap:6px}
+.ex-card p{margin:0;font-size:.88rem;line-height:1.45}.ex-card button{align-self:flex-start;background:#ED1C24;color:#fff;border:0;border-radius:999px;padding:5px 14px;font-weight:700;cursor:pointer;font-size:.82rem;margin-top:auto}

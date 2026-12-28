@@ -23,11 +23,13 @@
     var box = $("outline-list"); box.innerHTML = "";
     PARTS.forEach(function (p, i) {
       var d = el("details", "o-part" + (p.built ? "" : " soon")); if (i === pi) d.open = true;
-      d.appendChild(el("summary", "", "Part " + p.n + " · " + p.title + (p.built ? "" : " (script in preparation)")));
+      var sm = el("summary", "", "Part " + p.n + " · " + p.title + (p.built ? "" : " (script in preparation)"));
+      if (p.exam && p.exam.length) sm.appendChild(el("span", "stamp mini", "★ REAL EXAM " + p.exam.map(function (x) { return "Q" + x; }).join(" ")));
+      d.appendChild(sm);
       if (p.built && cache[p.n]) {
         cache[p.n].sessions.forEach(function (s, k) {
           var b = el("button", "o-ses" + (i === pi && k === curSession() ? " on" : "")); b.type = "button";
-          b.appendChild(el("span", "", s.id + "  " + s.title));
+          b.appendChild(el("span", "", (s.exam ? "★ " : "") + s.id + "  " + s.title)); if (s.exam) { b.classList.add("exam"); b.appendChild(el("span", "stamp mini", s.exam === 99 ? "REAL EXAM · ALL 8" : "REAL EXAM Q" + s.exam)); }
           var sc = score(p.n + ":" + s.id), c = el("span", "sc" + (sc && sc.n >= s.quiz.length && s.quiz.length ? " done" : ""), s.quiz.length ? (sc ? sc.ok + "/" + s.quiz.length : "quiz " + s.quiz.length) : ""); b.appendChild(c);
           b.onclick = function () { goTo(i, s.t, true); };
           d.appendChild(b);
@@ -68,7 +70,7 @@
     var curS = -1;
     part.lyrics.forEach(function (l) {
       if (l.s !== curS) {
-        curS = l.s; var h = el("div", "lyr-head", "Session " + sess[l.s].id + " · " + sess[l.s].title); box.appendChild(h);
+        curS = l.s; var h = el("div", "lyr-head" + (sess[l.s].exam ? " examhead" : ""), (sess[l.s].exam ? "★ REAL EXAM · LAST YEAR · " + (sess[l.s].exam === 99 ? "ALL EIGHT QUESTIONS" : "QUESTION " + sess[l.s].exam) + " — " : "") + "Session " + sess[l.s].id + " · " + sess[l.s].title); box.appendChild(h);
       }
       var d = el("div", "lyr-line", l.text); d.onclick = function () { audio.currentTime = l.t; }; box.appendChild(d); lines.push({ t: l.t, el: d });
     });
@@ -118,6 +120,14 @@
     var s = sess[k], key = part.n + ":" + s.id; prog[key] = prog[key] || { a: {} };
     function upd() { var sc = score(key); $("quiz-info").textContent = "Score: " + (sc ? sc.ok : 0) + " / " + s.quiz.length + " answered " + (sc ? sc.n : 0); }
     overlay("Session " + s.id + " quiz — " + s.title, function (body) {
+      if (s.exam) {
+        (s.exam === 99 ? [1, 2, 3, 4, 5, 6, 7, 8] : [s.exam]).forEach(function (n) {
+          var ex = BANK.essays["EX" + n], eb = el("div", "quiz-q exam-q"), ep = el("p", "quiz-qtext"); ep.appendChild(el("span", "stamp", "REAL EXAM · LAST YEAR · QUESTION " + n)); ep.appendChild(document.createElement("br")); ep.appendChild(document.createTextNode(ex.q)); eb.appendChild(ep);
+          var rb = el("button", "quiz-reveal", "Show the model answer"); rb.type = "button"; var rs = el("div", "quiz-sol", ex.sol);
+          rb.onclick = function () { var v = rs.style.display === "block"; rs.style.display = v ? "none" : "block"; rb.textContent = v ? "Show the model answer" : "Hide the model answer"; };
+          eb.appendChild(rb); eb.appendChild(rs); body.appendChild(eb);
+        });
+      }
       s.quiz.forEach(function (id, qi) {
         var q = BANK.mcq[id], qd = el("div", "quiz-q"); qd.appendChild(el("p", "quiz-qtext", "Q" + (qi + 1) + ". " + q.q));
         var od = el("div", "quiz-opts"), fb = el("div", "quiz-feedback"); fb.style.display = "none";
@@ -140,7 +150,7 @@
   function openEssays(d, resume) {
     overlay("Part " + d.n + " — essay questions with model answers", function (body) {
       d.practice.forEach(function (id) {
-        var e = BANK.essays[id], qd = el("div", "quiz-q"), p = el("p", "quiz-qtext"); if (e.key) { p.appendChild(el("span", "tagkey", "KEY QUESTION " + e.key)); } p.appendChild(document.createTextNode(e.q)); qd.appendChild(p);
+        var e = BANK.essays[id], qd = el("div", "quiz-q"), p = el("p", "quiz-qtext"); if (e.exam) { p.appendChild(el("span", "stamp", "REAL EXAM · LAST YEAR · QUESTION " + e.exam)); p.appendChild(document.createElement("br")); } p.appendChild(document.createTextNode(e.q)); qd.appendChild(p);
         var b = el("button", "quiz-reveal", "Show model answer"); b.type = "button"; var sol = el("div", "quiz-sol", e.sol); b.onclick = function () { var v = sol.style.display === "block"; sol.style.display = v ? "none" : "block"; b.textContent = v ? "Show model answer" : "Hide model answer"; };
         qd.appendChild(b); qd.appendChild(sol); body.appendChild(qd);
       });
@@ -179,5 +189,12 @@
     var first = PARTS.findIndex(function (p) { return p.built; });
     return loadPart(first < 0 ? 0 : first, false);
   }).catch(function (e) { $("part-title").textContent = "Could not load the podcast data: " + e.message; });
+  [].forEach.call(document.querySelectorAll(".jump-exam"), function (b) {
+    b.onclick = function () {
+      var n = Number(b.dataset.q), pidx = PARTS.findIndex(function (p) { return p.n === b.dataset.part; });
+      if (pidx < 0 || !PARTS[pidx].built) { b.textContent = "Part " + b.dataset.part + " is in preparation"; return; }
+      loadPartData(PARTS[pidx].n).then(function (d) { var s = d.sessions.filter(function (x) { return x.exam === n; })[0]; $("overlay-start").style.display = "none"; window.scrollTo({ top: 0, behavior: "smooth" }); goTo(pidx, s ? s.t : 0, true); });
+    };
+  });
   window.__pod = { audio: audio, state: function () { return { pi: pi, sess: curSession(), cue: ci, line: li }; }, openQuiz: openQuiz };
 })();

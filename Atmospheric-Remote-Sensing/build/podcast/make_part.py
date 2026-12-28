@@ -4,7 +4,7 @@ Usage:  python3 build/podcast/make_part.py 01            (parse + check only, no
         python3 build/podcast/make_part.py 01 --tts      (render missing chunks with edge-tts, assemble the mp3, write site/podcast/data/part-01.json)
 Script format (see podcast/scripts/part-01.md):
   # Part 01 | Title | Subtitle
-  ## 1.1 | Session title | modules: p0,pa | topics: Beer–Lambert; Optical depth     (modules and topics decide the quiz of the session)
+  ## 1.1 | Session title | modules: p0,pa | topics: Beer–Lambert; Optical depth | exam: 1  (exam: n = the session is the clinic of real exam question n)     (modules and topics decide the quiz of the session)
   @62            <- from here on the slide shown is lecture page 62 (until the next @)
   Paragraph text ...
 Everything spoken is plain English words: numbers and symbols are written as they are said."""
@@ -26,7 +26,7 @@ GLOSSARY = [  # written form -> spoken form (TTS only; the transcript keeps the 
     (r"\bTROPOMI\b", "Tropomee"), (r"\bCALIOP\b", "Cal ee op"), (r"\bCALIPSO\b", "Ca lip so"), (r"\bDOAS\b", "doe as"), (r"\bDOFS\b", "dofs"),
     (r"\bAERONET\b", "Aero net"), (r"\bMODIS\b", "Mo diss"), (r"\bPOLDER\b", "Polder"), (r"\bMetOp\b", "Met Op"), (r"\bAAI\b", "A A I"),
     (r"\bAOD\b", "A O D"), (r"\bSSA\b", "S S A"), (r"\bAMF\b", "A M F"), (r"\bSCD\b", "S C D"), (r"\bVCD\b", "V C D"), (r"\bDIAL\b", "dial"),
-    (r"\bLIDAR\b", "lie dar"), (r"\bUPEC\b", "U P E C"), (r"\bCHIMERE\b", "Shee mare"), (r"\bLISA\b", "Lisa"), (r"\bNO2\b", "N O two"), (r"\bNOx\b", "N O x"),
+    (r"\bLIDAR\b", "lie dar"), (r"\bUPEC\b", "U P E C"), (r"\bCHIMERE\b", "Shee mare"), (r"\bLISA\b", "Lisa"), (r"\bKOPRA\b", "Ko pra"), (r"\bVLIDORT\b", "V lie dort"), (r"\bAERIS\b", "Aer iss"), (r"\bEUMETSAT\b", "You met sat"), (r"\bADEOS\b", "A de os"), (r"\bMOPITT\b", "Mo pit"), (r"\bOMI\b", "O M I"), (r"\bOMPS\b", "O M P S"), (r"\bTOMS\b", "Toms"), (r"\bGNSS\b", "G N S S"), (r"\bMAIAC\b", "My ack"), (r"\bNO2\b", "N O two"), (r"\bNOx\b", "N O x"),
     (r"\bO3\b", "O three"), (r"\bCO2\b", "C O two"), (r"\bSO2\b", "S O two"), (r"\bCH4\b", "methane"), (r"\bH2O\b", "H two O"), (r"\bO2\b", "O two"),
     (r"\bUV\b", "U V"), (r"\bIR\b", "I R"), (r"\bTIR\b", "T I R"), (r"\bNIR\b", "N I R"), (r"\bPM\b", "P M"), (r"\bCNRS\b", "C N R S"),
     (r"\bkm\b", "kilometres"), (r"\bµm\b", "micrometres"), (r"\bnm\b", "nanometres"), (r"\bnW\b", "nanowatts"), (r"\bppb\b", "parts per billion"),
@@ -58,11 +58,13 @@ def parse(n):
             part["sub"] = bits[2] if len(bits) > 2 else ""
         elif line.startswith("## "):
             bits = [b.strip() for b in line[3:].split("|")]
-            cur = dict(id=bits[0], title=bits[1], modules=[], topics=[], paras=[])
+            cur = dict(id=bits[0], title=bits[1], modules=[], topics=[], paras=[], exam=0)
             for b in bits[2:]:
                 k, _, v = b.partition(":")
                 if k.strip() == "modules":
                     cur["modules"] = [x.strip() for x in v.split(",") if x.strip()]
+                elif k.strip() == "exam":
+                    cur["exam"] = int(v)
                 elif k.strip() == "topics":
                     cur["topics"] = [x.strip() for x in v.split(";") if x.strip()]
             part["sessions"].append(cur)
@@ -200,7 +202,7 @@ def main():
     asyncio.run(render(n, chs))
     out, real, cues, lyrics = assemble(part, chs)
     data = dict(n=n, title=part["title"], sub=part["sub"], audio=f"audio/part-{n}.mp3", duration=round(real, 2), cues=cues, lyrics=lyrics,
-                sessions=[dict(id=s["id"], title=s["title"], t=s["t"], end=s["end"], modules=s["modules"], topics=s["topics"],
+                sessions=[dict(id=s["id"], title=s["title"], t=s["t"], end=s["end"], modules=s["modules"], topics=s["topics"], exam=s["exam"],
                                slides=sorted(set(p["slide"] for p in s["paras"]))) for s in part["sessions"]])
     (SITE / "data").mkdir(parents=True, exist_ok=True)
     (SITE / "data" / f"part-{n}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

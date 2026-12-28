@@ -162,13 +162,32 @@ for mobile in (False, True):
         ok(d.execute_script("return document.querySelector('#quiz-box .quiz-sol').style.display==='block' && document.querySelector('#quiz-box .quiz-sol').textContent.length>40"), "%s: model answer not shown" % tag)
         if SHOTS: d.save_screenshot(str(OUT / ("essays-%s.png" % tag)))
         d.execute_script("document.querySelector('#quiz-box .quiz-close').click()")
+        # closing the essays of a part moves on to the next part, so reload to be back in Part 1 for the transport buttons
+        d.get(BASE + "podcast/index.html")
+        ok(wait(d, "return document.getElementById('part-title').textContent.indexOf('Part 01')===0 && window.__pod.audio.readyState>=1"), "%s: reload did not return to Part 1" % tag)
         # transport buttons
         d.execute_script("window.__pod.audio.currentTime=100;window.__pod.audio.pause()")
         d.execute_script("document.getElementById('btn-fwd10').click()"); ok(abs(d.execute_script("return window.__pod.audio.currentTime") - 110) < 1.5, "%s: +10 s button" % tag)
         d.execute_script("document.getElementById('btn-back5').click()"); ok(abs(d.execute_script("return window.__pod.audio.currentTime") - 105) < 1.5, "%s: -5 s button" % tag)
         d.execute_script("document.getElementById('btn-next-session').click()"); ok(abs(d.execute_script("return window.__pod.audio.currentTime") - p1["sessions"][1]["t"]) < 1.5, "%s: next session button" % tag)
         d.execute_script("var s=document.getElementById('speed');s.value=1.5;s.dispatchEvent(new Event('input'))"); ok(d.execute_script("return window.__pod.audio.playbackRate") == 1.5, "%s: speed" % tag)
-        errs = [m for m in d.get_log("browser") if m["level"] == "SEVERE" and "favicon" not in m["message"]]
+        # last year's real exam: the eight questions are stamped on the page, in the outline, in the clinic quiz and in the essay block
+        ok(d.execute_script("return document.querySelectorAll('#exam8 .ex-card .stamp').length") == 8, "%s: the page should show the 8 real exam questions with a stamp" % tag)
+        ok(d.execute_script("return document.querySelectorAll('.o-part summary .stamp').length") >= 1, "%s: outline has no REAL EXAM stamp on parts" % tag)
+        for n_, dd in data.items():
+            for ses in dd["sessions"]:
+                if not ses["exam"] or ses["exam"] == 99:
+                    continue
+                pidx = [p["n"] for p in parts].index(n_)
+                d.execute_script("window.__pod.audio.pause();document.querySelector('.jump-exam[data-q=\"%d\"]').click()" % ses["exam"]); time.sleep(2.5)
+                ok(d.execute_script("return document.getElementById('part-title').textContent.indexOf('Part %s')===0" % n_) and abs(d.execute_script("return window.__pod.audio.currentTime") - ses["t"]) < 3, "%s: jump button of exam question %d did not go to its clinic" % (tag, ses["exam"]))
+                ok(d.execute_script("return document.querySelector('.lyr-head.examhead')!==null && document.querySelector('.lyr-head.examhead').textContent.indexOf('REAL EXAM')>=0"), "%s: clinic transcript heading has no stamp" % tag)
+                d.execute_script("window.__pod.audio.pause();window.__pod.openQuiz(%d,false)" % dd["sessions"].index(ses)); time.sleep(0.5)
+                ok(d.execute_script("return document.querySelector('#quiz-box .exam-q .stamp')!==null && document.querySelector('#quiz-box .exam-q').textContent.indexOf('REAL EXAM')>=0"), "%s: clinic quiz has no stamped question" % tag)
+                d.execute_script("document.querySelector('#quiz-box .exam-q .quiz-reveal').click()"); time.sleep(0.2)
+                ok(d.execute_script("return document.querySelector('#quiz-box .exam-q .quiz-sol').textContent.length>300"), "%s: model answer of exam question %d missing" % (tag, ses["exam"]))
+                d.execute_script("document.querySelector('#quiz-box .quiz-close').click()")
+                errs = [m for m in d.get_log("browser") if m["level"] == "SEVERE" and "favicon" not in m["message"]]
         ok(not errs, "%s: console errors %s" % (tag, [m["message"][:140] for m in errs[:2]]))
         if SHOTS:
             d.execute_script("window.__pod.audio.currentTime=500;window.scrollTo(0,0)"); time.sleep(1); d.save_screenshot(str(OUT / ("player-%s.png" % tag)))
