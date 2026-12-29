@@ -1,124 +1,38 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Podcast &middot; RSA: Meteorological Aspects &middot; USTH</title><meta name="description" content="English self-study podcast with slideshow and checkpoint quizzes, covering all 6 RSA lectures"><meta name="robots" content="noindex">
+<title>Podcast · RSA: Meteorological Aspects</title>
+<meta name="description" content="Slideshow podcast with quizzes for RSA: Meteorological Aspects (USTH)">
 <link rel="icon" href="../assets/images/usth_logo.png">
 <script>(function(){try{var t=localStorage.getItem('site-theme');if(t&&t!=='light')document.documentElement.setAttribute('data-theme',t);var f=localStorage.getItem('site-font');if(f)document.documentElement.style.fontSize=f}catch(e){}})();</script>
 <link rel="stylesheet" href="../_shared/common.css"><link rel="stylesheet" href="../_shared/usth_theme.css"><link rel="stylesheet" href="../_shared/rsa.css">
-<style>
-  #pod-player{margin-top:18px}
-  #pod-stage{position:relative;background:#000;border-radius:10px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:16/9;min-height:280px}
-  #pod-slide-img{display:block;width:100%;height:100%;object-fit:contain;background:#111}
-  #pod-overlay-start{position:absolute;inset:0;background:rgba(10,20,40,.88);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:20px}
-  #pod-overlay-start h2{margin:0;font-size:1.3rem}
-  #pod-overlay-start p{margin:0;max-width:520px;font-size:.9rem;opacity:.85;line-height:1.5}
-  #pod-btn-start{background:var(--usth-red,#ED1C24);color:#fff;border:none;border-radius:999px;padding:14px 36px;font-size:1.05rem;font-weight:700;cursor:pointer}
-  #pod-btn-start:hover{filter:brightness(1.08)}
-  #pod-caption{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent);color:#fff;padding:30px 18px 12px;font-size:.92rem;pointer-events:none}
-  #pod-controls{margin-top:14px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 18px;box-shadow:var(--shadow)}
-  .pod-ctrl-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
-  .pod-ctrl-row:first-of-type{margin-top:10px}
-  .pod-ctrl-row button{background:var(--usth-navy,#273896);color:#fff;border:none;border-radius:999px;min-width:40px;height:40px;font-size:.95rem;cursor:pointer;flex:none;padding:0 14px}
-  .pod-ctrl-row button:hover{filter:brightness(1.15)}
-  #pod-btn-playpause{min-width:52px;height:52px;font-size:1.3rem;border-radius:50%!important;padding:0}
-  .pod-skip-btn{font-size:.82rem!important;font-weight:700}
-  #pod-seek-row{width:100%}
-  #pod-seek{width:100%;accent-color:var(--usth-red,#ED1C24)}
-  #pod-time{font-size:.8rem;color:var(--muted);white-space:nowrap;margin-left:6px}
-  #pod-speed-row{font-size:.82rem;color:var(--muted);gap:8px}
-  #pod-speed-row input[type=range]{accent-color:var(--usth-red,#ED1C24);width:160px}
-  #pod-speed-val{font-weight:700;color:var(--usth-navy,#273896);min-width:38px;display:inline-block}
-  #pod-part-title{font-weight:700;color:var(--usth-navy,#273896);margin:10px 0 2px}
-  #pod-part-sub{font-size:.85rem;color:var(--muted)}
-  #pod-lyrics{margin-top:14px;background:var(--usth-navy,#273896);border-radius:10px;padding:10px 0;height:220px;overflow-y:auto;scroll-behavior:smooth}
-  #pod-lyrics-inner{padding:90px 22px}
-  .pod-lyr-line{color:#c4cbea;font-size:.95rem;line-height:1.6;padding:6px 0;transition:color .15s,font-size .15s}
-  .pod-lyr-line.active{color:#fff;font-weight:700;font-size:1.12rem}
-  .pod-lyr-line.checkpoint-marker{color:#ffd9c4;background:rgba(237,28,36,.2);border-left:3px solid var(--usth-red,#ED1C24);padding:8px 10px;margin:6px 0;border-radius:6px;font-size:.85rem;cursor:pointer}
-  .pod-lyr-line.checkpoint-marker:hover{background:rgba(237,28,36,.32)}
-  #pod-parts-nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-  .pod-part-chip{border:1px solid var(--border);background:var(--card);border-radius:999px;padding:4px 12px;font-size:.78rem;cursor:pointer;color:var(--text)}
-  .pod-part-chip.active{background:var(--usth-navy,#273896);color:#fff;border-color:var(--usth-navy,#273896)}
-
-  .part-card{cursor:pointer}
-  .part-card .stat{display:flex;gap:10px;flex-wrap:wrap;font-size:.78rem;color:var(--muted);margin-top:4px}
-  .part-card.active{border-color:var(--usth-red,#ED1C24);box-shadow:0 0 0 2px var(--usth-red,#ED1C24) inset}
-
-  #pod-quiz-overlay{position:fixed;inset:0;background:rgba(5,10,25,.72);z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px}
-  #pod-quiz-box{background:var(--card);color:var(--text);border-radius:12px;max-width:680px;width:100%;max-height:85vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.45)}
-  .pod-quiz-header{position:sticky;top:0;background:var(--usth-navy,#273896);color:#fff;padding:14px 18px;border-radius:12px 12px 0 0;display:flex;justify-content:space-between;align-items:center;font-weight:700;z-index:1}
-  .pod-quiz-close{background:rgba(255,255,255,.15);border:none;color:#fff;border-radius:50%;width:28px;height:28px;cursor:pointer}
-  .pod-quiz-body{padding:18px 20px}
-  .pod-quiz-q{margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--border)}
-  .pod-quiz-q:last-child{border-bottom:none}
-  .pod-quiz-qtext{margin:0 0 10px;line-height:1.5}
-  .pod-quiz-opts{display:flex;flex-direction:column;gap:6px}
-  .pod-quiz-opt{display:flex;gap:8px;align-items:flex-start;font-size:.92rem;cursor:pointer;padding:4px 0}
-  .pod-quiz-feedback{margin-top:10px;padding:8px 12px;border-radius:6px;font-size:.88rem;line-height:1.5}
-  .pod-quiz-feedback.ok{background:var(--goodbg);color:var(--good)}
-  .pod-quiz-feedback.no{background:var(--badbg);color:var(--bad)}
-  .pod-quiz-reveal{background:var(--usth-navy,#273896);color:#fff;border:none;border-radius:6px;padding:6px 14px;font-size:.84rem;cursor:pointer}
-  .pod-quiz-studylink{display:inline-block;margin-top:4px;font-size:.82rem}
-</style>
-</head><body>
+<link rel="stylesheet" href="podcast.css"></head><body>
 <header class="top"><div class="wrap"><a class="brand" href="../index.html"><img src="../assets/images/usth_logo.png" alt="USTH"> RSA: Meteorological Aspects</a><nav><a href="../index.html">Home</a><a href="../lectures/index.html">Lectures</a><a href="../quiz.html">Quiz</a><a href="../written.html">Written</a><a href="index.html">Podcast</a><a href="../sources.html">Sources</a>
 <details class="menu"><summary>Appearance</summary><div class="pop"><button data-set-theme="light">Light</button><button data-set-theme="dark">Dark</button><button data-set-theme="sepia">Sepia</button><hr><button data-set-font="14px">Small text</button><button data-set-font="16px">Medium text</button><button data-set-font="19px">Large text</button></div></details></nav></div></header>
-<main class="wrap">
-<p class="crumbs"><a href="../index.html">Home</a> &rsaquo; Podcast</p>
-<h1>Self-study podcast</h1>
-<div class="callout hero"><b class="t">What this is</b><p>An English-language audio walkthrough of all 6 RSA: Meteorological Aspects lectures, narrated and auto-synced to the lecturer's original slides &mdash; press play and the slideshow advances itself. 6 parts, about 13.1 hours total. Every part ends its sessions with checkpoint quizzes pulled from the real question bank (194 multiple-choice + 22 written questions across all 6 lectures) so finishing the podcast means finishing the question bank too.</p></div>
-<div class="kpis"><div class="kpi"><b>6</b>parts</div><div class="kpi"><b>~13.1h</b>total audio</div><div class="kpi"><b>194</b>MCQ checkpoints</div><div class="kpi"><b>22</b>written checkpoints</div></div>
-
-<div class="cards" id="pod-part-cards">
-<a class="mod-card part-card" href="#pod-player" data-part="0"><b>Part 01 &middot; L1 &middot; Satellite meteorology; Conventional Atmospheric soundings</b><span>Satellite history, orbit types, humidity, Skew-T, CAPE/CIN &middot; slides 1-57</span><span class="stat"><span>&#9201; 3h 50m</span><span>&#128221; 47 MCQ / 7 written</span></span></a>
-<a class="mod-card part-card" href="#pod-player" data-part="1"><b>Part 02 &middot; L2 &middot; Cloud classification; Basic interpretation of satellite images</b><span>Cloud genera, ISCCP diagram, VIS/IR/WV/NIR channels, Planck function &middot; slides 1-66</span><span class="stat"><span>&#9201; 1h 53m</span><span>&#128221; 28 MCQ / 3 written</span></span></a>
-<a class="mod-card part-card" href="#pod-player" data-part="2"><b>Part 03 &middot; L3 &middot; Image Enhancement</b><span>Radiometric resolution, linear stretch, gamma correction, histogram equalization, color composites &middot; slides 1-44</span><span class="stat"><span>&#9201; 1h 35m</span><span>&#128221; 25 MCQ / 3 written</span></span></a>
-<a class="mod-card part-card" href="#pod-player" data-part="3"><b>Part 04 &middot; L4 &middot; Precipitation &amp; Tropical Cyclones</b><span>Rain formation, radar Z-R, VIS/IR &amp; microwave rainfall algorithms, TRMM/GPM &middot; slides 1-59</span><span class="stat"><span>&#9201; 1h 42m</span><span>&#128221; 30 MCQ / 3 written</span></span></a>
-<a class="mod-card part-card" href="#pod-player" data-part="4"><b>Part 05 &middot; L5 &middot; Tropical Cyclones</b><span>TC structure &amp; dynamics, the Dvorak technique, real Typhoon Haiyan data &middot; slides 1-51</span><span class="stat"><span>&#9201; 2h 46m</span><span>&#128221; 31 MCQ / 3 written</span></span></a>
-<a class="mod-card part-card" href="#pod-player" data-part="5"><b>Part 06 &middot; L6 &middot; Satellite Soundings (Atmospheric Profile Retrievals)</b><span>Planck function, Beer-Bouguer-Lambert law, optical depth, weighting functions, optimal estimation &middot; slides 1-18</span><span class="stat"><span>&#9201; 1h 19m</span><span>&#128221; 33 MCQ / 3 written</span></span></a>
+<main class="wrap"><p class="crumbs"><a href="../index.html">Home</a> &rsaquo; Podcast</p>
+<div id="pod" data-built="01,02,03,04,05,06">
+ <section id="pod-left">
+  <div id="stage"><img id="slide-img" alt="Lecture slide" src=""><div id="caption"></div>
+   <div id="overlay-start"><h2>Press play to start</h2><p>The slides change by themselves as the voice goes on. <b style="color:#FFC107">Yellow marks</b> on the progress bar are quiz points: the podcast pauses there and asks. Nothing to scroll: the script follows the voice on the right.</p><button id="btn-start" class="btn">▶ Start the podcast</button></div></div>
+  <div id="controls">
+   <div id="titlebar"><div><b id="part-title">Loading…</b> <span id="part-sub"></span></div><button type="button" id="btn-focus" title="Hide the site header">⛶ Focus</button></div>
+   <div class="ctrl-row" id="row-transport">
+    <button id="btn-prev-part" title="Previous part">⏮ Part</button><button id="btn-prev-session" title="Restart this session / previous session">⏮ Session</button>
+    <button id="btn-back10" class="skip-btn">⟲ 10s</button><button id="btn-back5" class="skip-btn">⟲ 5s</button>
+    <button id="btn-playpause" title="Play / pause">▶</button>
+    <button id="btn-fwd5" class="skip-btn">5s ⟳</button><button id="btn-fwd10" class="skip-btn">10s ⟳</button>
+    <button id="btn-next-session" title="Next session">Session ⏭</button><button id="btn-next-part" title="Next part">Part ⏭</button></div>
+   <div class="ctrl-row" id="seek-row"><div id="seekwrap"><div id="marks"></div><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position"></div><span id="time">0:00 / 0:00</span></div>
+   <div class="ctrl-row" id="speed-row"><label for="speed">Speed</label><input id="speed" type="range" min="0.5" max="3" step="0.05" value="1"><span id="speed-val">1.00×</span>
+    <label class="auto"><input type="checkbox" id="autoquiz" checked> Quiz at the yellow marks</label></div>
+  </div>
+ </section>
+ <aside id="pod-right">
+  <div class="tabs"><button type="button" data-tab="lyrics" class="on">Script</button><button type="button" data-tab="outline">Parts &amp; sessions</button><span class="grow"></span><button type="button" id="fs-minus" title="Smaller script">A−</button><button type="button" id="fs-plus" title="Larger script">A+</button></div>
+  <div id="lyrics" class="panel on" aria-live="off"><div id="lyrics-inner"></div></div>
+  <div id="outline" class="panel"><div id="outline-list"></div></div>
+ </aside>
 </div>
-
-<div id="pod-player">
-  <div id="pod-stage">
-    <img id="pod-slide-img" src="" alt="slide">
-    <div id="pod-caption"></div>
-    <div id="pod-overlay-start">
-      <h2>Press play to start</h2>
-      <p>Audio plays continuously and the slide auto-advances to match what is being said. Pick a part above, or just press start for Part 01.</p>
-      <button id="pod-btn-start">&#9654; Start the podcast</button>
-    </div>
-  </div>
-  <div id="pod-controls">
-    <div id="pod-part-title">Loading&hellip;</div>
-    <div id="pod-part-sub"></div>
-    <div class="pod-ctrl-row">
-      <button id="pod-btn-prev-part" title="Previous part">&#9198; Part</button>
-      <button id="pod-btn-prev-session" title="Restart section / previous section">&#9198; Section</button>
-      <button id="pod-btn-back10" class="pod-skip-btn" title="Back 10s">&#8634; 10s</button>
-      <button id="pod-btn-back5" class="pod-skip-btn" title="Back 5s">&#8634; 5s</button>
-      <button id="pod-btn-playpause" title="Play/Pause">&#9654;</button>
-      <button id="pod-btn-fwd5" class="pod-skip-btn" title="Forward 5s">&#8635; 5s</button>
-      <button id="pod-btn-fwd10" class="pod-skip-btn" title="Forward 10s">&#8635; 10s</button>
-      <button id="pod-btn-next-session" title="Next section">Section &#9197;</button>
-      <button id="pod-btn-next-part" title="Next part">Part &#9197;</button>
-    </div>
-    <div class="pod-ctrl-row" id="pod-seek-row">
-      <input id="pod-seek" type="range" min="0" max="1000" value="0">
-      <span id="pod-time">0:00 / 0:00</span>
-    </div>
-    <div class="pod-ctrl-row" id="pod-speed-row">
-      <label for="pod-speed">Speed</label>
-      <input id="pod-speed" type="range" min="0.5" max="3" step="0.05" value="1">
-      <span id="pod-speed-val">1.00&times;</span>
-    </div>
-    <div id="pod-parts-nav"></div>
-  </div>
-  <div id="pod-lyrics">
-    <div id="pod-lyrics-inner">
-      <div class="pod-lyr-line active">Transcript will appear here once playing &mdash; it auto-scrolls as the audio plays, no need to scroll manually.</div>
-    </div>
-  </div>
-</div>
-</main>
-<footer class="foot"><div class="wrap">Self-study podcast for RSA: Meteorological Aspects (Remote Sensing of the Atmosphere), Thanh Ngo-Duc, USTH, Department of Space and Earth Sciences. English narration auto-synced to the lecturer's original slides; checkpoint questions come from the same question bank as the Quiz and Written pages. Slides belong to the lecturer and are shown here for study. Progress is stored only in this browser.</div></footer>
-<script src="../_shared/theme.js"></script>
-<script src="player.js"></script>
-</body></html>
+<details class="about"><summary>About this podcast</summary>
+<p>English narration synchronised with the lecturer's original slides, in six parts (one per lecture) and short sessions. <b>Built: 6 of 6 parts, 10.5 hours.</b> The progress bar carries <b style="color:#b8860b">yellow marks</b>: when the playback reaches one, the podcast pauses and asks the questions of that point (from the site's own 194-question MCQ bank, with instant explanations, plus short <i>technology checks</i> on the instruments and missions); at the end of each part the written practice questions with model answers appear (the same self-authored, exam-style questions as <a href="../written.html">written.html</a> -- not an archived real past exam paper). Voice: synthetic neural voice (Microsoft Edge TTS, en-US Andrew). Slides: the lecturer's own original slides (Thanh Ngo-Duc, USTH), shown for private study; the script is the student's/AI's own writing. Seeking in the audio needs a server with HTTP range support (GitHub Pages has it).</p></details>
+<link rel="stylesheet" href="../_shared/vendor/katex/katex.min.css"></main>
+<footer class="foot"><div class="wrap">Self-study site for "RSA: Meteorological Aspects" (Remote Sensing of the Atmosphere), taught by Thanh Ngo-Duc, Department of Space and Earth Sciences, USTH. Slides belong to the lecturer and are shown here for study. Progress is stored only in this browser.</div></footer>
+<script src="../_shared/theme.js"></script><script src="podcast.js"></script></body></html>

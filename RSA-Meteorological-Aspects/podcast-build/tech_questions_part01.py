@@ -1,0 +1,45 @@
+# -*- coding: utf-8 -*-
+"""Technology check: questions on instruments, missions, archives and real soundings from
+RSA Lecture 1 (sources: build/lec1_data.py slide narration and podcast-build/part-01/script.md,
+both cross-checked against data/verify/verify_lecture1.py).
+Each item: (session id the question follows, question, correct option, [three wrong options], explanation).
+podcast-build/build_site.py shuffles the position of the correct option with a fixed seed and audits
+the length bias."""
+TECH_01 = [
+    ("1.1", "Over how many days of operation, and how many images, did TIROS-1 return in 1960 before its mission ended?",
+     "78 days of operation, 22,952 images in total",
+     ["365 days of operation, about 10,000 images in total", "30 days of operation, over 100,000 images in total", "78 days of operation, about 2,300 images in total"],
+     "Lecture slide 6: TIROS-1 returned 22,952 images in 78 days of operation, using 1960-era, pre-integrated-circuit electronics."),
+    ("1.1", "Nimbus-3's Satellite Infrared Spectrometer (SIRS), the first satellite temperature-profile retrieval in 1969, was validated against which independent measurement?",
+     "A Berlin radiosonde balloon launch on 4 June 1969, shown in a 1970 Monthly Weather Review paper by Smith and colleagues",
+     ["A ground-based lidar profile over Boulder, Colorado, shown in a 1971 Journal of Applied Meteorology paper", "A second, independent infrared satellite flying nearby in the same orbital plane as Nimbus-3", "A pre-launch wind-tunnel calibration run, with no comparison made after Nimbus-3 reached orbit"],
+     "Lecture slide 10: the SIRS-derived profile was compared directly against a Berlin radiosonde on the same day, and the two curves tracked closely."),
+    ("1.2", "In the ECMWF chart of observations assimilated per day (1996 to 2010), roughly how did satellite observations and conventional observations (radiosondes, surface stations, ships, aircraft) each change?",
+     "Satellite observations rose from about 1 million to about 28 million per day, while conventional observations stayed roughly flat near 1 to 1.5 million per day",
+     ["Both satellite and conventional observations rose together, from about 1 million up to about 20 million per day each", "Satellite observations stayed flat near 5 million per day while conventional observations climbed up to 28 million", "Satellite observations fell from about 10 million down to 2 million per day as the conventional network expanded"],
+     "Lecture slide 17: a roughly 28-fold increase in satellite data in 14 years, while the conventional network barely grew, yet it remains a crucial independent check."),
+    ("1.2", "In the NCEP companion chart ranking each instrument's contribution to reducing ECMWF forecast error, which instrument comes out on top, and at roughly what share?",
+     "AMSU-A, at roughly 17 percent, ahead of IASI, then AIRS, then aircraft reports (AIREP), then GPS radio occultation",
+     ["IASI, at roughly 40 percent, placed far ahead of every microwave sounder listed on that same chart", "A visible-light imager flown on GOES, at roughly 25 percent, placed ahead of all the sounding instruments", "GPS radio occultation, at roughly 30 percent, placed ahead of both AMSU-A and AIRS on that chart"],
+     "Lecture slide 18: a single microwave temperature-sounding instrument, AMSU-A, tops the ranking, ahead of AIREP (direct aircraft reports)."),
+    ("1.4", "The chart used to plot a radiosonde's temperature, dew point and wind against height was devised in 1927 by which meteorologist, under what name, before the Skew-T variant existed?",
+     "Georg Stuve, who gave his name to the Stuve diagram",
+     ["William Napier Shaw, who gave his name to the tephigram chart", "Carl-Gustaf Rossby, who gave his name to the Rossby diagram chart", "Vilhelm Bjerknes, who gave his name to the Bjerknes station chart"],
+     "Lecture slide 32: the Stuve diagram, 1927, plots temperature, dew point and wind versus height or pressure; it predates the Skew-T, hodograph and tephigram, which are related but distinct charts."),
+    ("1.4", "Why are the isotherms on a Skew-T chart drawn at a 45-degree skew instead of as plain vertical lines, and since when has this convention been in use?",
+     "Because temperature falls quickly with height, so vertical isotherms would run nearly parallel to the sounding curve and hide real differences; used since 1947",
+     ["Because it lets the same chart display wind barbs without needing a separate axis for them; this convention has been used since 1990", "Because it compresses the pressure axis so the whole stratosphere fits onto one printed page; used since about 1960", "Because it was required to match the geostationary satellite image grid used by early forecasters; in use since 1966"],
+     "Lecture slide 34: skewing the temperature axis by 45 degrees is a purely geometric readability fix, in continuous use since 1947; it changes nothing about the underlying data (slide 35's side-by-side comparison makes this explicit)."),
+    ("1.4", "Hanoi's radiosonde balloons are launched from which station, at roughly what times, and this is the same station number used throughout the lecture's real Hanoi soundings. What is the station number and launch schedule?",
+     "Station 48820, at the Lang station on Nguyen Chi Thanh street, launched before 7pm and before 7am",
+     ["Station 48900, at Noi Bai international airport, launched once at noon and once at midnight", "Station 48698, also at the Lang station, launched only once a day, at around 6am", "Station 48855, at the Gia Lam site, launched on a tighter schedule, every 3 hours"],
+     "Lecture slide 31: Hanoi station 48820 launches on the standard twice-daily, roughly 12-hours-apart schedule used at radiosonde stations worldwide; this same station number recurs in every later Hanoi case study in the lecture."),
+    ("1.5", "The Fort Worth, Texas (FWD) sounding from 0 Zulu on 4 May 1999, tied to a severe tornado-outbreak period, reported which real index values?",
+     "CAPE 4385 J/kg, CINH only 17, LCL 918 hPa, LFC 883 hPa, and an EL way up at 175 hPa",
+     ["CAPE only 150 J/kg, CINH 2000, LCL 950 hPa, LFC 900 hPa, and an EL around 500 hPa", "CAPE 4385 J/kg, CINH 4000, LCL 700 hPa, LFC 650 hPa, and an EL around 300 hPa", "CAPE zero, CINH 5101, LCL 980 hPa, with no LFC or EL reached at all that day"],
+     "Lecture slide 52: extremely large CAPE with negligible CIN and a very high EL, the index table the lecture calls a 'severe weather sounding, large CAPE, strong low-level jet.'"),
+    ("1.5", "The Tucson, Arizona (TUS) sounding from 12 Zulu on 7 March 1999, the lecture's dry-desert contrast case, reported which real index values?",
+     "CAPE zero, CINH a huge 5101, and a bone-dry relative humidity of only 10.1 percent",
+     ["CAPE 4385, CINH only 17, and a very moist relative humidity near 95 percent that day", "CAPE around 500, CINH around 200, and a middling relative humidity near 40 percent", "CAPE zero, CINH a modest 50, and a fairly moist relative humidity near 60 percent"],
+     "Lecture slide 54: zero CAPE and an enormous CIN value alongside bone-dry 10.1 percent relative humidity, the opposite extreme from the Fort Worth case two months earlier."),
+]
