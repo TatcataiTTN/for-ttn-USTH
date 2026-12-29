@@ -185,6 +185,11 @@ for mobile in (False, True):
         d.execute_script("document.getElementById('btn-back5').click()"); ok(abs(d.execute_script("return window.__pod.audio.currentTime") - 105) < 1.5, "%s: -5 s button" % tag)
         d.execute_script("document.getElementById('btn-next-session').click()"); ok(abs(d.execute_script("return window.__pod.audio.currentTime") - p1["sessions"][1]["t"]) < 1.5, "%s: next session button" % tag)
         d.execute_script("var s=document.getElementById('speed');s.value=1.5;s.dispatchEvent(new Event('input'))"); ok(d.execute_script("return window.__pod.audio.playbackRate") == 1.5, "%s: speed" % tag)
+        if not mobile:   # the script scrolls inside its own box: the page itself must stay where it is (no re-centring of the whole frame)
+            d.execute_script("window.scrollTo(0,0);window.__pod.audio.currentTime=arguments[0]", p1["lyrics"][40]["t"] + 0.2); time.sleep(0.8)
+            d.execute_script("window.__pod.audio.currentTime=arguments[0]", p1["lyrics"][90]["t"] + 0.2); time.sleep(1.6)
+            ok(d.execute_script("return window.scrollY") == 0, "%s: the page moved while the script scrolled (scrollY %s)" % (tag, d.execute_script("return window.scrollY")))
+            ok(d.execute_script("var r=document.getElementById('stage').getBoundingClientRect();return r.top>=0"), "%s: the top of the slide is no longer visible" % tag)
         # last year's real exam: the eight questions are stamped on the page, in the outline, in the clinic quiz and in the essay block
         ok(d.execute_script("return document.querySelectorAll('#exam8 .ex-card .stamp').length") == 8, "%s: the page should show the 8 real exam questions with a stamp" % tag)
         ok(d.execute_script("return document.querySelectorAll('.o-part summary .stamp').length") >= 1, "%s: outline has no REAL EXAM stamp on parts" % tag)

@@ -28,10 +28,16 @@
   window.addEventListener("resize", fit);
   function focusMode(on) { document.body.classList.toggle("pod-focus", on); pref("focus", on ? "1" : "0"); $("btn-focus").textContent = on ? "⛶ Show site header" : "⛶ Focus"; setTimeout(fit, 30); }
   $("btn-focus").onclick = function () { focusMode(!document.body.classList.contains("pod-focus")); };
+  // centre a line inside the script box without moving the page: the browser method that scrolls into view also scrolls every ancestor, the window included
+  function centreLine(elm, smooth) {
+    var box = $("lyrics"); if (!elm || !box || box.clientHeight === 0) return;
+    var d = elm.getBoundingClientRect().top - box.getBoundingClientRect().top - box.clientHeight / 2 + elm.offsetHeight / 2;
+    box.scrollBy({ top: d, behavior: smooth ? "smooth" : "auto" });
+  }
   function tab(name) {
     [].forEach.call(document.querySelectorAll(".tabs [data-tab]"), function (x) { x.classList.toggle("on", x.dataset.tab === name); });
     [].forEach.call(document.querySelectorAll("#pod-right .panel"), function (p) { p.classList.toggle("on", p.id === name); });
-    if (name === "lyrics" && lines[li]) lines[li].el.scrollIntoView({ block: "center" });
+    if (name === "lyrics" && lines[li]) centreLine(lines[li].el, false);
   }
   [].forEach.call(document.querySelectorAll(".tabs [data-tab]"), function (b) { b.onclick = function () { tab(b.dataset.tab); }; });
   var fs = parseFloat(pref("fs") || "1.05");
@@ -121,7 +127,7 @@
   function applyLine(i) {
     if (i === li || !lines[i]) return;
     if (lines[li]) lines[li].el.classList.remove("active");
-    li = i; lines[i].el.classList.add("active"); lines[i].el.scrollIntoView({ block: "center", behavior: "smooth" });
+    li = i; lines[i].el.classList.add("active"); centreLine(lines[i].el, true);
   }
   function idx(arr, t) { var lo = 0, hi = arr.length - 1, r = 0; while (lo <= hi) { var m = (lo + hi) >> 1; if (arr[m].t <= t) { r = m; lo = m + 1; } else hi = m - 1; } return r; }
 
