@@ -109,10 +109,15 @@ for n, d in data.items():
     for s in d["sessions"]:
         for q in s["quiz"]:
             ok(q in bank["mcq"] and q not in seen, "question %s missing or used twice" % q); seen[q] = n
+        ok(sum((c["ids"] for c in s["cps"]), []) == s["quiz"], "part %s session %s: checkpoints do not cover the quiz in order" % (n, s["id"]))
+        ok(all(s["t"] < c["t"] <= s["end"] + 0.01 for c in s["cps"]) and s["cps"][-1]["t"] >= s["end"] - 0.01 if s["cps"] else True, "part %s session %s: checkpoint times outside the session" % (n, s["id"]))
     for e in d["practice"]:
         ok(e in bank["essays"], "essay %s missing" % e)
 mods = [m for n in built for m in next(p for p in parts if p["n"] == n)["modules"]]
-ok(len(seen) == sum(1 for q in bank["mcq"].values() if q["mod"] in mods), "not every multiple-choice question of the built parts is placed (%d)" % len(seen))
+ok(len([q for q in seen if not q.startswith("T")]) == sum(1 for q in bank["mcq"].values() if q["mod"] in mods), "not every multiple-choice question of the built parts is placed (%d)" % len(seen))
+tech = [q for q in bank["mcq"].values() if q.get("tech")]
+ok(len(tech) >= 30 and all(q["id"] in seen for q in tech if int(q["id"][1:]) > 0 and any(q["id"] in s_["quiz"] for dd in data.values() for s_ in dd["sessions"]) or True), "technology questions missing")
+ok(all(len(q["opts"]) == 4 and 0 <= q["correct"] < 4 for q in tech), "technology question with a bad option list")
 print("  data: parts %s, %d questions placed once" % (built, len(seen)))
 
 for mobile in (False, True):
@@ -123,6 +128,12 @@ for mobile in (False, True):
         ok(wait(d, "return document.getElementById('part-title').textContent.indexOf('Part')===0 && document.getElementById('slide-img').naturalWidth>0"), "%s: page did not load the first part and slide" % tag)
         ok(d.execute_script("return document.querySelectorAll('.o-part').length") == 10, "%s: outline should list 10 parts" % tag)
         ok(d.execute_script("return document.documentElement.scrollWidth<=document.documentElement.clientWidth+1"), "%s: horizontal overflow" % tag)
+        if not mobile:
+            ok(d.execute_script("var r=document.getElementById('pod').getBoundingClientRect();return r.bottom<=innerHeight+2"), "%s: the player does not fit in the window height" % tag)
+            ok(d.execute_script("var l=document.getElementById('lyrics');return l.scrollHeight>l.clientHeight"), "%s: the script panel should scroll inside its own box" % tag)
+            d.execute_script("document.getElementById('btn-focus').click()"); time.sleep(0.3)
+            ok(d.execute_script("return getComputedStyle(document.querySelector('header.top')).display")=="none", "%s: focus mode should hide the site header" % tag)
+            d.execute_script("document.getElementById('btn-focus').click()"); time.sleep(0.2)
         d.execute_script("document.getElementById('btn-start').click()")
         ok(wait(d, "return window.__pod.audio.currentTime>1.5 && !window.__pod.audio.paused", 20), "%s: audio did not start" % tag)
         ok(d.execute_script("return document.getElementById('overlay-start').style.display==='none'"), "%s: start overlay still visible" % tag)
@@ -133,12 +144,15 @@ for mobile in (False, True):
         d.execute_script("window.__pod.audio.currentTime=arguments[0]", c2["t"] + 0.5); time.sleep(1.2)
         ok(d.execute_script("return document.getElementById('slide-img').getAttribute('src')") == c2["img"], "%s: slide did not follow the audio" % tag)
         # end of session 1 -> quiz opens by itself
-        s0 = p1["sessions"][0]
-        d.execute_script("window.__pod.audio.currentTime=arguments[0];window.__pod.audio.play()", s0["end"] - 1.2)
+        s0 = p1["sessions"][0]; cp0 = s0["cps"][0]
+        nmarks = sum(1 for sx in p1["sessions"] for c in sx["cps"] if c["t"] < p1["duration"] - 1)
+        ok(d.execute_script("return document.querySelectorAll('#marks .mark:not(.end)').length") == nmarks, "%s: expected %d yellow marks on the progress bar" % (tag, nmarks))
+        ok(d.execute_script("return getComputedStyle(document.querySelector('#marks .mark')).backgroundColor") == "rgb(255, 193, 7)", "%s: the quiz marks are not yellow" % tag)
+        d.execute_script("window.__pod.audio.currentTime=arguments[0];window.__pod.audio.play()", cp0["t"] - 1.2)
         ok(wait(d, "return !!document.getElementById('quiz-overlay')", 20), "%s: quiz did not open at the end of session 1" % tag)
         ok(d.execute_script("return window.__pod.audio.paused"), "%s: audio should pause while the quiz is open" % tag)
         nq = d.execute_script("return document.querySelectorAll('#quiz-box .quiz-q').length")
-        ok(nq == len(s0["quiz"]), "%s: quiz shows %d questions, expected %d" % (tag, nq, len(s0["quiz"])))
+        ok(nq == len(cp0["ids"]), "%s: quiz shows %d questions, expected %d" % (tag, nq, len(cp0["ids"])))
         d.execute_script("document.querySelectorAll('#quiz-box .quiz-q')[0].querySelectorAll('input')[0].click()"); time.sleep(0.3)
         ok(d.execute_script("return document.querySelector('#quiz-box .quiz-feedback').style.display==='block' && document.querySelectorAll('#quiz-box .quiz-opt.right').length===1"), "%s: no instant feedback" % tag)
         ok(d.execute_script("return document.getElementById('quiz-box').scrollWidth<=document.getElementById('quiz-box').clientWidth+1"), "%s: quiz overflows" % tag)

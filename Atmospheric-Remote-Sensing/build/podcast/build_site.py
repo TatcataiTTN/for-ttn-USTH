@@ -5,7 +5,7 @@
 - the essays of a part's modules form the practice block at the end of the part; the eight key exam questions are tagged KEY
 - writes site/podcast/index.html (+ podcast.css / podcast.js are static files in site/podcast/)
 - checks: no question twice; for every built part all multiple-choice questions of its modules are used."""
-import json, pathlib, re, sys, collections
+import json, pathlib, random, re, sys, collections
 
 HERE = pathlib.Path(__file__).resolve().parent
 ARS = HERE.parents[1]
@@ -52,8 +52,28 @@ def load_bank():
     return mcq, ess
 
 
+def load_tech(mcq):
+    """Technology-check questions (podcast/tech_questions.py): the correct option is shuffled with a fixed seed; returns {session id: [question ids]} and fills mcq."""
+    sys.path.insert(0, str(ARS / "podcast"))
+    import tech_questions as TQ
+    at = collections.defaultdict(list)
+    longest = 0
+    for k, (ses, q, good, bad, expl) in enumerate(TQ.TECH, 1):
+        opts = [good] + list(bad)
+        rng = random.Random(1000 + k)
+        order = list(range(4)); rng.shuffle(order)
+        o2 = [opts[i] for i in order]
+        longest += max(o2, key=len) == good
+        qid = "T%02d" % k
+        mcq[qid] = dict(id=qid, mod="tech", q=q, opts=o2, correct=order.index(0), explain=expl, topic="Technology", tech=True)
+        at[ses].append(qid)
+    print("technology checks: %d questions, the correct option is the longest in %d%%" % (len(TQ.TECH), round(100 * longest / len(TQ.TECH))))
+    return at
+
+
 def main():
     mcq, ess = load_bank()
+    tech_at = load_tech(mcq)
     used = {}
     built = []
     for n, title, sub, mods in PARTS:
@@ -73,6 +93,24 @@ def main():
         for i in rest:  # leftovers: the session of the same module with the shortest quiz
             cands = [s for s in sess if pool[i]["mod"] in s["modules"]] or sess
             s = min(cands, key=lambda s: len(s["quiz"])); s["quiz"].append(i); used[i] = n
+        for s_ in sess:   # technology checks follow the session they are attached to
+            s_["quiz"] += tech_at.get(s_["id"], [])
+            used.update({q: n for q in tech_at.get(s_["id"], [])})
+        placed_tech = {q for s_ in sess for q in s_["quiz"] if q.startswith("T")}
+        assert all(q in placed_tech for sid, qs in tech_at.items() if sid.split(".")[0].zfill(2) == n for q in qs), "a technology question has no session in part " + n
+        # checkpoints (Coursera style): a session with four or more questions asks the first half in the middle of the session and the rest at its end
+        for s_ in sess:
+            ids = s_["quiz"]
+            if not ids:
+                s_["cps"] = []; continue
+            lines_ = [l_["t"] for l_ in d["lyrics"] if l_["s"] == sess.index(s_)]
+            mid_target = s_["t"] + 0.5 * (s_["end"] - s_["t"])
+            mid = next((t_ for t_ in lines_ if t_ >= mid_target), None)
+            if len(ids) >= 4 and mid is not None and mid < s_["end"] - 20:
+                h = (len(ids) + 1) // 2
+                s_["cps"] = [dict(t=round(mid, 2), ids=ids[:h]), dict(t=s_["end"], ids=ids[h:])]
+            else:
+                s_["cps"] = [dict(t=s_["end"], ids=ids)]
         mine = [x for x in EXAM if x[1] == int(n)]
         merged = {e for x in EXAM for e in x[3]}
         d["practice"] = ["EX%d" % x[0] for x in (EXAM if n == "10" else mine)] + sorted(e for e, v in ess.items() if v["mod"] in mods and e not in merged)
@@ -80,8 +118,8 @@ def main():
         d["modules"] = mods
         pf.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         built.append(n)
-        print(f"part {n}: {sum(len(s['quiz']) for s in sess)} multiple-choice in {len(sess)} sessions {[len(s['quiz']) for s in sess]}, {len(d['practice'])} essays")
-        assert sum(len(s["quiz"]) for s in sess) == len(pool), "some multiple-choice question was lost"
+        print(f"part {n}: {sum(len(s['quiz']) for s in sess)} questions (incl. technology) in {len(sess)} sessions {[len(s['quiz']) for s in sess]}, {len(d['practice'])} essays")
+        assert sum(1 for s in sess for q in s["quiz"] if not q.startswith("T")) == len(pool), "some multiple-choice question was lost"
     cnt = collections.Counter()
     for n in built:
         d = json.loads((PDIR / "data" / f"part-{n}.json").read_text(encoding="utf-8"))
@@ -105,36 +143,36 @@ def write_page(meta, built):
     hours = 0.0
     for n in built:
         hours += json.loads((PDIR / "data" / f"part-{n}.json").read_text(encoding="utf-8"))["duration"] / 3600
-    body = f'''<p class="crumbs"><a href="../index.html">Home</a> › Podcast</p>
-<h1>Atmospheric Remote Sensing — slideshow podcast</h1>
-<p class="lead">English narration synchronised with the lecturer’s original slides, in ten parts and short sessions. At the end of every session the player stops and asks a few questions from the question bank (instant explanations); at the end of each part you get the essay questions with model answers, including the eight key exam questions. <b>Built so far: {len(built)} of 10 parts, {hours:.1f} hours.</b></p>
-<div id="pod" data-built="{','.join(built)}">
- <div class="pod-main">
+    cards = "".join('<div class="ex-card"><span class="stamp">REAL EXAM · Q%d</span><p>%s</p><button type="button" class="jump-exam" data-q="%d" data-part="%02d">Part %02d · exam clinic ▶</button></div>' % (n_, q.replace("<", "&lt;"), n_, pn, pn) for n_, pn, q, _ in EXAM)
+    body = f'''<div id="pod" data-built="{','.join(built)}">
+ <section id="pod-left">
   <div id="stage"><img id="slide-img" alt="Lecture slide" src=""><div id="caption"></div>
-   <div id="overlay-start"><h2>Press play to start</h2><p>The slides change by themselves as the voice goes on. At the end of each session the player pauses and shows a short quiz.</p><button id="btn-start" class="btn">▶ Start the podcast</button></div></div>
+   <div id="overlay-start"><h2>Press play to start</h2><p>The slides change by themselves as the voice goes on. <b style="color:#FFC107">Yellow marks</b> on the progress bar are quiz points: the podcast pauses there and asks. Nothing to scroll: the script follows the voice on the right.</p><button id="btn-start" class="btn">▶ Start the podcast</button></div></div>
   <div id="controls">
-   <div id="part-title">Loading…</div><div id="part-sub"></div>
+   <div id="titlebar"><div><b id="part-title">Loading…</b> <span id="part-sub"></span></div><button type="button" id="btn-focus" title="Hide the site header">⛶ Focus</button></div>
    <div class="ctrl-row" id="row-transport">
     <button id="btn-prev-part" title="Previous part">⏮ Part</button><button id="btn-prev-session" title="Restart this session / previous session">⏮ Session</button>
     <button id="btn-back10" class="skip-btn">⟲ 10s</button><button id="btn-back5" class="skip-btn">⟲ 5s</button>
     <button id="btn-playpause" title="Play / pause">▶</button>
     <button id="btn-fwd5" class="skip-btn">5s ⟳</button><button id="btn-fwd10" class="skip-btn">10s ⟳</button>
     <button id="btn-next-session" title="Next session">Session ⏭</button><button id="btn-next-part" title="Next part">Part ⏭</button></div>
-   <div class="ctrl-row" id="seek-row"><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position"><span id="time">0:00 / 0:00</span></div>
+   <div class="ctrl-row" id="seek-row"><div id="seekwrap"><div id="marks"></div><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position"></div><span id="time">0:00 / 0:00</span></div>
    <div class="ctrl-row" id="speed-row"><label for="speed">Speed</label><input id="speed" type="range" min="0.5" max="3" step="0.05" value="1"><span id="speed-val">1.00×</span>
-    <label class="auto"><input type="checkbox" id="autoquiz" checked> Quiz at the end of each session</label></div>
+    <label class="auto"><input type="checkbox" id="autoquiz" checked> Quiz at the yellow marks</label></div>
   </div>
-  <div id="lyrics" aria-live="off"><div id="lyrics-inner"></div></div>
- </div>
- <aside id="outline"><h2>Parts and sessions</h2><div id="outline-list"></div></aside>
+ </section>
+ <aside id="pod-right">
+  <div class="tabs"><button type="button" data-tab="lyrics" class="on">Script</button><button type="button" data-tab="outline">Parts &amp; sessions</button><span class="grow"></span><button type="button" id="fs-minus" title="Smaller script">A−</button><button type="button" id="fs-plus" title="Larger script">A+</button></div>
+  <div id="lyrics" class="panel on" aria-live="off"><div id="lyrics-inner"></div></div>
+  <div id="outline" class="panel"><div id="outline-list"></div></div>
+ </aside>
 </div>
 <section id="exam8"><h2><span class="stamp">REAL EXAM · LAST YEAR</span> The eight questions of last year’s exam</h2>
-<p>These are the real questions, word for word. Each one has its own “exam clinic” session at the end of the part that teaches it: the model answer is read aloud in the order of the skeleton, then you can reveal the written answer. Press a button to jump to the clinic.</p>
-<div class="ex-grid">{{EXCARDS}}</div></section>
-<link rel="stylesheet" href="podcast.css"><script src="podcast.js"></script>
-<p style="font-size:.85rem;color:var(--muted)">Voice: synthetic neural voice (Microsoft Edge TTS, en-US Andrew). Slides: the lecture master of J. Cuesta (UPEC), shown for private study with credit; the script is the student’s own writing. Seeking in the audio needs a server with HTTP range support (GitHub Pages has it).</p>'''
-    cards = "".join('<div class="ex-card"><span class="stamp">REAL EXAM · Q%d</span><p>%s</p><button type="button" class="jump-exam" data-q="%d" data-part="%02d">Part %02d · exam clinic ▶</button></div>' % (n_, q.replace("<", "&lt;"), n_, pn, pn) for n_, pn, q, _ in EXAM)
-    body = body.replace("{EXCARDS}", cards)
+<p>The real questions, word for word. Each has its own “exam clinic” session at the end of the part that teaches it: the model answer is read aloud in the order of the skeleton, then you can reveal the written answer. Press a button to jump to the clinic.</p>
+<div class="ex-grid">{cards}</div></section>
+<details class="about"><summary>About this podcast</summary>
+<p>English narration synchronised with the lecturer’s original slides, in ten parts and short sessions. <b>Built: {len(built)} of 10 parts, {hours:.1f} hours.</b> The progress bar carries <b style="color:#b8860b">yellow marks</b>: when the playback reaches one, the podcast pauses and asks the questions of that point (from the question bank, with instant explanations, plus short <i>technology checks</i> on the instruments); at the end of each part the essay questions with model answers appear, including the eight key exam questions. Voice: synthetic neural voice (Microsoft Edge TTS, en-US Andrew). Slides: the lecture master of J. Cuesta (UPEC), shown for private study with credit; the script is the student’s own writing. Seeking in the audio needs a server with HTTP range support (GitHub Pages has it).</p></details>
+<link rel="stylesheet" href="podcast.css"><script src="podcast.js"></script>'''
     lib.write("podcast/index.html", lib.page("Podcast", body, 1, desc="Slideshow podcast with quizzes for Atmospheric Remote Sensing", scripts=["theme.js"]))
 
 
