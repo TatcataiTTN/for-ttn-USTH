@@ -4,18 +4,33 @@
 'use strict';
 var root = document.documentElement;
 
-function curLang(){ var l = root.getAttribute('data-lec'); return (l === 'both' || l === 'vi') ? l : 'en'; }
+function curLang(){ var l = root.getAttribute('data-lec'); return (l === 'both' || l === 'vi' || l === 'side') ? l : 'en'; }
 function mark(lang){
   [].forEach.call(document.querySelectorAll('[data-lang-set]'), function(b){ b.classList.toggle('on', b.getAttribute('data-lang-set') === lang); });
 }
 function math(){ if(window.renderMathInElement){ try{ renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code']}); }catch(e){} } }
 function setLang(lang){
   if(lang === 'en') root.removeAttribute('data-lec'); else root.setAttribute('data-lec', lang);
-  try{ if(lang === 'en') localStorage.removeItem('gis:lec'); else localStorage.setItem('gis:lec', JSON.stringify(lang)); }catch(e){}
+  /* fixed a pre-existing mismatch here: this used to write 'gis:lec' while the inline
+     restore-on-load script in <head> reads 'rsa:lec' -- so EN+VI/VI/side never actually
+     persisted across a reload. Both sides now agree on 'rsa:lec'. */
+  try{ if(lang === 'en') localStorage.removeItem('rsa:lec'); else localStorage.setItem('rsa:lec', JSON.stringify(lang)); }catch(e){}
   mark(lang);
 }
 function sols(){ return [].slice.call(document.querySelectorAll('details.sol')); }
 function openAll(open){ sols().forEach(function(d){ if(open) d.setAttribute('open', ''); else d.removeAttribute('open'); }); }
+
+/* ---- EN || VI side by side: wrap every adjacent .sc.en + .sc.vi pair in one .scp so CSS can
+   lay them out as two columns in data-lec="side" mode. Runs once at load; harmless if a page
+   has no such pairs (e.g. this script also runs on non-lecture pages that load lectures.js). */
+function wrapScpPairs(){
+  [].slice.call(document.querySelectorAll('.sc.en')).forEach(function(en){
+    var vi = en.nextElementSibling;
+    if(!vi || !vi.classList.contains('sc') || !vi.classList.contains('vi')) return;
+    var wrap = document.createElement('div'); wrap.className = 'scp';
+    en.parentNode.insertBefore(wrap, en); wrap.appendChild(en); wrap.appendChild(vi);
+  });
+}
 
 
 /* ---- slide viewer ---- */
@@ -87,6 +102,7 @@ function initViewer(){
 }
 
 document.addEventListener('DOMContentLoaded', function(){
+  wrapScpPairs();
   math();
   initViewer();
   mark(curLang());

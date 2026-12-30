@@ -1,8 +1,22 @@
 /* Lecture walkthrough pages (ARS site): original slide + bilingual script cards. Language: <html data-lec="en|both|vi"> (English when absent). */
 :root{--navy:var(--usth-navy,#273896);--red:var(--usth-red,#ED1C24);--fg:var(--text);--bg2:var(--code)}
 :root[data-theme=dark]{--navy:#7f93e8;--red:#ff5a60}
-html:not([data-lec=both]):not([data-lec=vi]) .l-vi,html:not([data-lec=both]):not([data-lec=vi]) .l-sep,html:not([data-lec=both]):not([data-lec=vi]) .sc.vi{display:none}
+html:not([data-lec=both]):not([data-lec=vi]):not([data-lec=side]) .l-vi,html:not([data-lec=both]):not([data-lec=vi]):not([data-lec=side]) .l-sep,html:not([data-lec=both]):not([data-lec=vi]):not([data-lec=side]) .sc.vi{display:none}
 html[data-lec=vi] .l-en,html[data-lec=vi] .l-sep,html[data-lec=vi] .sc.en{display:none}
+
+/* ===== EN || VI side by side ("side" mode): each .sc.en + .sc.vi pair was wrapped in one
+   .scp by wrapScpPairs() in lectures.js -- lay the pair out as two columns instead of
+   stacking them. Adapted from templates/ultimate-deck/ultimate.css (24.5 EN||VI) in the
+   build-complete-self-study-system skill, trimmed of its toolbar/#stage/ult-slide rules
+   since this site has no ultimate-deck toolbar. */
+html[data-lec=side] .scp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px}
+html[data-lec=side] .scp .sc.en,html[data-lec=side] .scp .sc.vi{display:block}
+html[data-lec=side] main.wrap{max-width:min(1400px,98vw)}
+html[data-lec=side] .lgrid{grid-template-columns:minmax(0,4fr) minmax(0,9fr)}
+@media (max-width:860px){
+  html[data-lec=side] .scp{grid-template-columns:minmax(0,1fr)}
+  html[data-lec=side] .lgrid{grid-template-columns:minmax(0,1fr)}
+}
 .callout{margin:10px 0}.callout a{margin-right:4px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 70px}.row a.btn{text-decoration:none}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.cards a.mod-card,.cards .mod-card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
