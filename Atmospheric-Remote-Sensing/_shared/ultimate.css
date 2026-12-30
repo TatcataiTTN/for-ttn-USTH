@@ -206,7 +206,13 @@ body.on-route #stage > .item.routelast{order:2}
 .utb .tbtoggle{border-color:var(--muted)}
 .utb .tbtoggle .tbs{display:none}
 .utb.min .tbtoggle .tbh{display:none}.utb.min .tbtoggle .tbs{display:inline}
-.utb.min .grp:not(.g0):not(.g5){display:none}
-.utb.min{padding:3px 10px}
+.utb.min .grp:not(.g0):not(.g1):not(.g2):not(.g5){display:none}
+.utb.min .g1 .gl,.utb.min .g2 .gl,.utb.min .dbtn b,.utb.min .dbtn small{display:none}
+.utb.min .dbtn{padding:1px 8px}
+.utb.tall{position:sticky;max-height:75vh;overflow-y:auto}
+.utb.min{padding:3px 10px;position:sticky}
 html[data-lec=both] .utb .l-vi,html[data-lec=both] .utb .l-sep,html[data-lec=side] .utb .l-vi,html[data-lec=side] .utb .l-sep{display:none}
 @media print{.utb .tbtoggle{display:none}}
+/* the overview text on the navy section head must be readable (the script colours are meant for a light card) */
+.sechead .sc,.sechead .sc p,.sechead .sc li,.sechead .sc b,.sechead .sc i,.sechead .sc .katex{color:#fff!important}
+.sechead .sc.en{font-style:normal}

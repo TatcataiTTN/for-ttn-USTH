@@ -20,6 +20,10 @@ if(view !== 'slide') view = 'scroll';
 function offsets(){
   var h = $('header.top'), hh = 0;
   if(h && getComputedStyle(h).position === 'sticky') hh = h.offsetHeight;
+  if(tb){                                  /* a full toolbar taller than 120 px (or 20% of a short window) would cover the slide: it starts as a one-line strip and, when opened, scrolls inside its own box (max 75% of the window) */
+    tb.classList.remove('tall');
+    if(!tb.classList.contains('min') && tb.offsetHeight > Math.min(120, window.innerHeight * 0.2)) tb.classList.add('tall');
+  }
   var sticky = tb && getComputedStyle(tb).position === 'sticky';
   root.style.setProperty('--hh', hh + 'px');
   root.style.setProperty('--stk', (hh + (sticky ? tb.offsetHeight : 0) + 8) + 'px');
@@ -207,7 +211,11 @@ if($('#tbtoggle')) $('#tbtoggle').addEventListener('click', function(){ setMin(!
 window.addEventListener('resize', offsets);
 
 if(get('tbmin', false)) tb.classList.add('min'); if($('#tbtoggle')) $('#tbtoggle').setAttribute('aria-expanded', tb.classList.contains('min') ? 'false' : 'true');
-offsets(); setLang(curLang()); restore(); $$('#stage .item').forEach(score);
+offsets();
+if(get('tbmin', null) === null && tb.classList.contains('tall')){      /* first visit on a small or zoomed window: start with the one-line strip */
+  tb.classList.add('min'); if($('#tbtoggle')) $('#tbtoggle').setAttribute('aria-expanded', 'false'); offsets();
+}
+setLang(curLang()); restore(); $$('#stage .item').forEach(score);
 applyLevel(); setView(view);
 if(window.ResizeObserver && tb) new ResizeObserver(offsets).observe(tb);
 if(location.hash.length > 1){ setTimeout(function(){ jump(decodeURIComponent(location.hash.slice(1))); }, 60); }

@@ -398,6 +398,7 @@ try:
         click(d, "button.rq[data-route='3']"); js(d, "document.getElementById('s55').scrollIntoView({behavior:'instant'})"); time.sleep(0.6); d.save_screenshot(str(OUT / "route-q3.png"))
         js(d, "document.getElementById('exam3').scrollIntoView({behavior:'instant'})"); time.sleep(0.6); d.save_screenshot(str(OUT / "route-q3-exam.png"))
         click(d, "button.rq[data-route='0']")
+    ok(js(d, "return getComputedStyle(document.querySelector('#W3 .secintro .sc.en p')).color") == "rgb(255, 255, 255)", "the overview text on the navy section head is white (readable)")
     # ---- the sticky controls can be hidden so that they do not cover the slide
     js(d, "window.scrollTo({top:0,behavior:'instant'})")
     click(d, "[data-lang-set='both']")
@@ -408,18 +409,42 @@ try:
     h_min = js(d, "return document.getElementById('tb').getBoundingClientRect().height")
     ok(h_min < 60 and h_min < h_open, "the hide button shrinks the toolbar (%d -> %d px)" % (h_open, h_min))
     ok(js(d, "return document.getElementById('tbtoggle').getAttribute('aria-expanded')") == "false", "the hide button reports its state")
-    ok(js(d, "return getComputedStyle(document.querySelector('#tb .g1')).display") == "none" and js(d, "return getComputedStyle(document.querySelector('#tb .mapbtn')).display") != "none", "hidden toolbar keeps only the exam map button and the toggle")
+    ok(js(d, "return getComputedStyle(document.querySelector('#tb .g3')).display") == "none" and js(d, "return getComputedStyle(document.querySelector('#tb .mapbtn')).display") != "none" and js(d, "return getComputedStyle(document.querySelector('#tb .g1')).display") != "none", "hidden toolbar keeps the exam map button, the toggle, the depth buttons and the view buttons, and hides the rest")
     ok(js(d, "return getComputedStyle(document.getElementById('tbtoggle')).display") != "none", "the show button stays visible")
     d.get(URL); time.sleep(1.2)
     ok(js(d, "return document.getElementById('tb').classList.contains('min')"), "the hidden state is remembered after a reload")
     click(d, "#tbtoggle")
-    ok(js(d, "return getComputedStyle(document.querySelector('#tb .g1')).display") != "none", "the show button brings the controls back")
+    ok(js(d, "return getComputedStyle(document.querySelector('#tb .g3')).display") != "none", "the show button brings the controls back")
     click(d, "[data-lang-set='en']")
     # console
     errs = [l for l in d.get_log("browser") if l["level"] == "SEVERE" and "favicon" not in l["message"]]
     ok(not errs, "console errors: %s" % [e["message"][:140] for e in errs][:3])
 finally:
     d.quit()
+
+# ---- a small or zoomed window: the full toolbar would cover the slide, so it starts as one line and the full one does not stick
+z = driver(760, 800)
+try:
+    z.get(URL); time.sleep(1.0)
+    js(z, "localStorage.clear()"); z.get(URL); time.sleep(1.5)
+    ok(js(z, "return document.getElementById('tb').classList.contains('min')"), "on a small window the toolbar starts as one line")
+    hz = js(z, "return document.getElementById('tb').getBoundingClientRect().height")
+    ok(hz < 95, "the one-line strip is small (%d px)" % hz)
+    ok(js(z, "return getComputedStyle(document.getElementById('tb')).position") == "sticky", "the strip sticks while you read")
+    ok(js(z, "return document.querySelectorAll('#tb .dbtn:not([style*=none])').length") == 3 and js(z, "return getComputedStyle(document.querySelector('#tb .dbtn.v3')).display") != "none", "the strip keeps the three depth buttons")
+    js(z, "document.querySelector('#tb .dbtn.v3').click()"); time.sleep(0.3)
+    ok(count(z, "#stage .lslide:not(.lvlhide)") == 106, "the depth buttons work from the strip")
+    click(z, "#tbtoggle")
+    ok(js(z, "return document.getElementById('tb').classList.contains('tall')") and js(z, "return getComputedStyle(document.getElementById('tb')).position") == "sticky",
+       "a full toolbar taller than 120 px stays on screen (sticky) so that the hide button is always at hand")
+    ok(js(z, "return document.getElementById('tb').getBoundingClientRect().height <= window.innerHeight * 0.76"), "the opened toolbar never takes more than 75% of the window")
+    js(z, "window.scrollTo({top:3000,behavior:'instant'})"); time.sleep(0.3)
+    ok(js(z, "var r=document.getElementById('tb').getBoundingClientRect(); return r.top>=-1 && r.bottom>0"), "after scrolling far down the opened toolbar (and its hide button) is still on screen")
+    ok(js(z, "var r=document.getElementById('tbtoggle').getBoundingClientRect(); return r.top>=0 && r.bottom<=window.innerHeight"), "the hide button is visible after scrolling")
+    click(z, "#tbtoggle")
+    ok(js(z, "return getComputedStyle(document.getElementById('tb')).position") == "sticky", "collapsing it again makes the strip stick")
+finally:
+    z.quit()
 
 # ---- phone
 m = driver(390, 800, mobile=True)
