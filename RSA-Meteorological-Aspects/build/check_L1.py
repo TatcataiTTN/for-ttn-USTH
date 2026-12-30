@@ -35,7 +35,8 @@ try:
         print("  broken:", bad[:5])
 
     n_ex = len(driver.find_elements(By.CSS_SELECTOR, "div.ex"))
-    print(f".ex blocks found: {n_ex} (expected 16)")
+    print(f".ex blocks found: {n_ex} (expected 19 -- 16 original + 3 added on slides 53/54/55 "
+          f"when the real-case claims were cross-checked against news/NOAA data)")
 
     # switch to EN+VI and check slide 6's exercise appears exactly once, with both EN and VI text
     btn = driver.find_element(By.CSS_SELECTOR, "button[data-lang-set='both']")

@@ -1,0 +1,10 @@
+CAPE cross-check for the 3 new real Hanoi (48820) soundings -- 2 independent methods.
+Method A: hand-rolled parcel ascent (Bolton 1980 e_s + LCL root-find + moist-adiabat
+  ODE via scipy solve_ivp) -- the SAME functions already cross-checked against MetPy
+  in data/verify/verify_lecture1.py section 6 -- integrated for buoyancy over the
+  sounding's own real geopotential heights (direct CSV column, not computed).
+Method B: MetPy library metpy.calc.surface_based_cape_cin on the same CSV.
+
+yagi_flood_2024-09-11: LCL~988hPa/23.8C | CAPE Method A (hand-rolled)=207 J/kg | CAPE Method B (MetPy)=179 J/kg, CIN(MetPy)=0 J/kg
+heatwave_2023-05-17: LCL~807hPa/17.9C | CAPE Method A (hand-rolled)=1148 J/kg | CAPE Method B (MetPy)=1080 J/kg, CIN(MetPy)=-133 J/kg
+pleasant_2023-11-01: LCL~890hPa/16.5C | CAPE Method A (hand-rolled)=22 J/kg | CAPE Method B (MetPy)=18 J/kg, CIN(MetPy)=-44 J/kg

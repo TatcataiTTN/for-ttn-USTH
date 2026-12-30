@@ -1,19 +1,24 @@
 #!/usr/bin/env python3
 """Practice #1 (RSA Lecture 1, slide 57): plot the Skew-T chart for Hanoi station (48820) with
-real data from the University of Wyoming upper-air archive, for 3 cases already flagged in the
-lecture itself as noteworthy ("extreme") soundings -- not arbitrary dates.
+real data from the University of Wyoming upper-air archive. 6 cases total: the first 3 were
+already flagged by the lecture itself as noteworthy ("extreme") soundings; 3 more were added
+later, chosen from real, independently-verified Hanoi extreme-weather news/records (see
+README.md for every source) -- none of the 6 dates was cherry-picked without an external check.
 
 The archive moved from the old cgi-bin/sounding endpoint (gives HTTP 404) to a new one:
   https://weather.arcc.uwyo.edu/wsgi/sounding?datetime=YYYY-MM-DD HH:00:00&id=STNM&src=FM35&type=TEXT:CSV
 found by reading the real HTML/JS of https://weather.arcc.uwyo.edu/upperair/sounding.shtml
-(its onSubmit() builds exactly this query string).
+(its onSubmit() builds exactly this query string). The server intermittently answers "The server
+is too busy, try again later." (HTTP 503) under normal load -- fetch_csv() retries with backoff.
 
 Run: python3 fetch_and_plot.py
 """
 import io
 import os
+import time
 import urllib.parse
 import urllib.request
+import urllib.error
 
 import numpy as np
 import pandas as pd
@@ -28,7 +33,9 @@ FIG_DIR = os.path.join(HERE, "figs")
 BASE = "https://weather.arcc.uwyo.edu/wsgi/sounding"
 STATION = "48820"  # Hanoi
 
-# 3 cases the lecture itself already singled out as noteworthy (not cherry-picked by us):
+# 6 cases: the first 3 the lecture itself already singled out; the last 3 added to reach the
+# 3-5 "extreme weather cases" slide 57 asks for, each picked from an independently verified
+# real event (sources in README.md) rather than an arbitrary date.
 CASES = [
     ("2023-09-26 12:00:00", "flood_2023-09-26",
      "Hanoi flooding night of 26 Sep 2023 (L1 p.53): the lecture's own conclusion from this "
@@ -39,18 +46,42 @@ CASES = [
     ("2023-08-15 00:00:00", "convective_2023-08-15",
      "The sounding the lecture itself reuses throughout its Skew-T/CAPE-CIN teaching sequence "
      "(L1 p.37-41, 49-50) -- a summer convective-season case."),
+    ("2024-09-11 12:00:00", "yagi_flood_2024-09-11",
+     "Typhoon Yagi aftermath: the Red River at Hanoi reached its highest level in 20 years around "
+     "9-11 Sep 2024, with widespread flooding and evacuations (Al Jazeera, VnExpress, RNZ)."),
+    ("2023-05-17 12:00:00", "heatwave_2023-05-17",
+     "Record May heat: Hanoi's Ha Dong station recorded 41.3C on 17 May 2023, its highest May "
+     "reading in 30 years of records (VnExpress 'Record May temperature scorches Hanoi'). No "
+     "sounding exists at 00Z/06Z that day (archive gap); 12Z (19:00 LT) is the only real sounding "
+     "available for this date."),
+    ("2023-11-01 12:00:00", "pleasant_2023-11-01",
+     "Contrast case, a 'nice' day: early-November dry-season sounding, picked by screening several "
+     "candidate dates for a large, real temperature-dewpoint gap through the column (see README.md "
+     "for the screening and for why no independent surface observation could be found for this "
+     "specific day)."),
 ]
 
 
-def fetch_csv(datetime_str, station=STATION):
+def fetch_csv(datetime_str, station=STATION, retries=5, backoff=25):
     q = urllib.parse.urlencode({
         "datetime": datetime_str, "id": station, "src": "FM35", "type": "TEXT:CSV",
     })
     url = f"{BASE}?{q}"
-    with urllib.request.urlopen(url, timeout=30) as r:
-        text = r.read().decode("utf-8", errors="replace")
-    # the page is the CSV itself when type=TEXT:CSV (confirmed by hand with curl first)
-    return text, url
+    last_err = None
+    for attempt in range(1, retries + 1):
+        try:
+            with urllib.request.urlopen(url, timeout=30) as r:
+                text = r.read().decode("utf-8", errors="replace")
+            if "too busy" in text.lower():
+                last_err = text.strip()
+                time.sleep(backoff)
+                continue
+            # the page is the CSV itself when type=TEXT:CSV (confirmed by hand with curl first)
+            return text, url
+        except urllib.error.HTTPError as e:
+            last_err = str(e)
+            time.sleep(backoff)
+    raise RuntimeError(f"fetch_csv failed for {datetime_str} after {retries} tries: {last_err}")
 
 
 def plot_case(datetime_str, slug, caption):
@@ -85,7 +116,9 @@ def plot_case(datetime_str, slug, caption):
     fig.savefig(out_path, dpi=130, bbox_inches='tight')
     plt.close(fig)
 
-    # a few quick, real numbers read off THIS sounding for the comment file -- not invented
+    # Direct readings from the real downloaded sounding -- not computed/derived, so (per
+    # 03-data-verification-workflow.md) a single reliable source is adequate; 2-method
+    # verification is applied instead to the derived CAPE/CIN numbers, in verify_new_cases.py.
     sfc = df.iloc[0]
     tmin_gap = float((df["temperature_C"] - df["dew point temperature_C"]).abs().min())
     print(f"{slug}: surface T={sfc['temperature_C']:.1f}C Td={sfc['dew point temperature_C']:.1f}C "
@@ -102,6 +135,7 @@ if __name__ == "__main__":
     results = []
     for dt, slug, caption in CASES:
         results.append(plot_case(dt, slug, caption))
+        time.sleep(8)  # be gentle with the archive server between requests
     print()
     for r in results:
         print(r)
