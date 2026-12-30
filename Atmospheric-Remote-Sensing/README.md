@@ -48,3 +48,9 @@ node ../tests/test_calc.js
 Python sources are in `build/`; module content is in `build/p0.py` (Big 12), `pa.py`, `pb.py`, `m1.py` … `m8.py`, `pc.py`, `pl.py`; `core_map.py` holds the Big 12 and the coverage levels, `papers.py` the new written papers, `lecture_pages.py` the lecture-page index, `figs3.py` the new figures.
 
 The lecture pages are © their author and shown for private study with credit; the full lecture PDF is not republished. Coverage levels (A/B/C) are my own assessment, not a prediction of the real exam.
+
+## Ultimate deck (`ultimate/index.html`)
+One page with all 233 slides of the lecture master and their walkthrough, joined in lecture order (no module split), plus each section's tests. Built by `build/ultimate.py` (run by `build_all.py`); data for the exam map in `build/exam_map.py`.
+- The first item is the **exam map**: the outline of slide 4 split into 42 nodes with coloured Q1-Q8 chips (click = the slide of that node that answers the question, ↪ = the real question), and a table question × required parts × slides. Every slide essential for a question is rated three stars (8 slides were raised from two or one star; the list with reasons is `UPGRADES` in `exam_map.py`).
+- Toolbar: depth filter (★★★ / ★★ and up / all), exam route (only the ★★★ slides of one question), scroll or one-at-a-time view, language EN / EN + VI / EN ‖ VI side by side / VI, solutions, reset answers; a floating "★ Exam map" button is always on screen.
+- Test: `python3 tests/ultimate_test.py [--shots]`.
