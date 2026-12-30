@@ -399,7 +399,8 @@ def build():
                 f'<small>{scum[v]} {bi("slides", "slide")}</small></button>').replace('<button ', f'<button title="{scum[v]} slides · {qcum[v]} questions (multiple choice and essays)" ', 1)
     depth = btn(3, "Core only", "Chỉ cốt lõi") + btn(2, "Important and up", "Quan trọng trở lên") + btn(1, "Everything", "Tất cả")
     routebtns = "".join(f'<button type="button" class="rq q{q}" data-route="{q}" title="Study only the ★★★ slides of exam question {q}: {E(X.QUESTIONS[q][0][0])}">Q{q}</button>' for q in sorted(X.QUESTIONS))
-    toolbar = (f'<div id="tb" class="utb"><div class="grp g0"><a class="mapbtn" href="#exammap" title="Jump to the exam map, the first item of the deck">★ {bi("Exam map", "Bản đồ đề thi")}</a></div>'
+    toolbar = (f'<div id="tb" class="utb"><div class="grp g0"><a class="mapbtn" href="#exammap" title="Jump to the exam map, the first item of the deck">★ {bi("Exam map", "Bản đồ đề thi")}</a>'
+               f'<button type="button" id="tbtoggle" class="tbtoggle" aria-expanded="true" aria-controls="tb" title="Hide or show the controls so that they do not cover the slide"><span class="tbh">▲ {bi("Hide controls", "Ẩn thanh điều khiển")}</span><span class="tbs">▼ {bi("Show controls", "Hiện thanh điều khiển")}</span></button></div>'
                f'<div class="grp g1"><span class="gl">① {bi("DEPTH", "ĐỘ SÂU")}</span>{depth}</div>'
                f'<div class="grp g6"><span class="gl">② {bi("EXAM ROUTE", "LỘ TRÌNH THI")}</span><button type="button" class="rq all" data-route="0">{bi("All", "Tất cả")}</button>{routebtns}'
                f'<label class="rsup"><input type="checkbox" id="routesup"> {bi("+ supporting", "+ hỗ trợ")}</label></div>'

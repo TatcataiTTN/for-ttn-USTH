@@ -198,8 +198,15 @@ document.addEventListener('keydown', function(e){
   else if(e.key === 'Home'){ go(0); e.preventDefault(); }
   else if(e.key === 'End'){ go(vis.length - 1); e.preventDefault(); }
 });
+/* hide / show the controls (they are sticky and can cover the slide) */
+function setMin(m){
+  tb.classList.toggle('min', m); var b = $('#tbtoggle'); if(b) b.setAttribute('aria-expanded', m ? 'false' : 'true');
+  set('tbmin', m); offsets();
+}
+if($('#tbtoggle')) $('#tbtoggle').addEventListener('click', function(){ setMin(!tb.classList.contains('min')); });
 window.addEventListener('resize', offsets);
 
+if(get('tbmin', false)) tb.classList.add('min'); if($('#tbtoggle')) $('#tbtoggle').setAttribute('aria-expanded', tb.classList.contains('min') ? 'false' : 'true');
 offsets(); setLang(curLang()); restore(); $$('#stage .item').forEach(score);
 applyLevel(); setView(view);
 if(window.ResizeObserver && tb) new ResizeObserver(offsets).observe(tb);

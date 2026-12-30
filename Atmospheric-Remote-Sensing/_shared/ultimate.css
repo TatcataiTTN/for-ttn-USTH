@@ -201,3 +201,12 @@ body.on-route #stage > .item.routelast{order:2}
 
 .mapfab{padding:5px 12px;font-size:.82rem;opacity:.93}
 @media (max-width:860px){.mapfab{padding:6px 11px}}
+
+/* the controls can be hidden; in the two-language modes the toolbar keeps English labels only so that it stays small */
+.utb .tbtoggle{border-color:var(--muted)}
+.utb .tbtoggle .tbs{display:none}
+.utb.min .tbtoggle .tbh{display:none}.utb.min .tbtoggle .tbs{display:inline}
+.utb.min .grp:not(.g0):not(.g5){display:none}
+.utb.min{padding:3px 10px}
+html[data-lec=both] .utb .l-vi,html[data-lec=both] .utb .l-sep,html[data-lec=side] .utb .l-vi,html[data-lec=side] .utb .l-sep{display:none}
+@media print{.utb .tbtoggle{display:none}}

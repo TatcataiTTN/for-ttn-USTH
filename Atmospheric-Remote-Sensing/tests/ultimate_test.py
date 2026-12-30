@@ -398,6 +398,23 @@ try:
         click(d, "button.rq[data-route='3']"); js(d, "document.getElementById('s55').scrollIntoView({behavior:'instant'})"); time.sleep(0.6); d.save_screenshot(str(OUT / "route-q3.png"))
         js(d, "document.getElementById('exam3').scrollIntoView({behavior:'instant'})"); time.sleep(0.6); d.save_screenshot(str(OUT / "route-q3-exam.png"))
         click(d, "button.rq[data-route='0']")
+    # ---- the sticky controls can be hidden so that they do not cover the slide
+    js(d, "window.scrollTo({top:0,behavior:'instant'})")
+    click(d, "[data-lang-set='both']")
+    h_open = js(d, "return document.getElementById('tb').getBoundingClientRect().height")
+    ok(h_open < 180, "in EN + VI mode the toolbar keeps English labels only and stays compact (%d px)" % h_open)
+    ok(js(d, "return getComputedStyle(document.querySelector('#tb .g1 .l-vi')).display") == "none", "the toolbar hides the Vietnamese labels in EN + VI mode")
+    click(d, "#tbtoggle")
+    h_min = js(d, "return document.getElementById('tb').getBoundingClientRect().height")
+    ok(h_min < 60 and h_min < h_open, "the hide button shrinks the toolbar (%d -> %d px)" % (h_open, h_min))
+    ok(js(d, "return document.getElementById('tbtoggle').getAttribute('aria-expanded')") == "false", "the hide button reports its state")
+    ok(js(d, "return getComputedStyle(document.querySelector('#tb .g1')).display") == "none" and js(d, "return getComputedStyle(document.querySelector('#tb .mapbtn')).display") != "none", "hidden toolbar keeps only the exam map button and the toggle")
+    ok(js(d, "return getComputedStyle(document.getElementById('tbtoggle')).display") != "none", "the show button stays visible")
+    d.get(URL); time.sleep(1.2)
+    ok(js(d, "return document.getElementById('tb').classList.contains('min')"), "the hidden state is remembered after a reload")
+    click(d, "#tbtoggle")
+    ok(js(d, "return getComputedStyle(document.querySelector('#tb .g1')).display") != "none", "the show button brings the controls back")
+    click(d, "[data-lang-set='en']")
     # console
     errs = [l for l in d.get_log("browser") if l["level"] == "SEVERE" and "favicon" not in l["message"]]
     ok(not errs, "console errors: %s" % [e["message"][:140] for e in errs][:3])
