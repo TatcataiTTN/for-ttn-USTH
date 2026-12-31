@@ -1,0 +1,2853 @@
+{
+ "topics": {
+  "basics": [
+   "TB basics",
+   "Kiến thức cơ bản về lao"
+  ],
+  "transmission": [
+   "Transmission",
+   "Lây truyền"
+  ],
+  "immunity": [
+   "Immune response",
+   "Đáp ứng miễn dịch"
+  ],
+  "infection-disease": [
+   "Infection and disease",
+   "Nhiễm lao và bệnh lao"
+  ],
+  "drug-resistance": [
+   "Drug-resistant TB and regimens",
+   "Lao kháng thuốc và phác đồ"
+  ],
+  "epidemiology": [
+   "Global statistics",
+   "Số liệu toàn cầu"
+  ],
+  "diagnostics": [
+   "TB diagnostics",
+   "Chẩn đoán lao"
+  ],
+  "genotyping": [
+   "Molecular genotyping",
+   "Định típ phân tử"
+  ],
+  "lineages": [
+   "Lineages and investigation",
+   "Dòng vi khuẩn và điều tra dịch tễ"
+  ],
+  "dst": [
+   "Drug susceptibility testing",
+   "Xét nghiệm tính nhạy cảm thuốc"
+  ],
+  "evolution": [
+   "Evolution of drug resistance",
+   "Tiến hóa kháng thuốc"
+  ]
+ },
+ "mcq": [
+  {
+   "id": "L2-m001",
+   "lec": "L2",
+   "topic": "basics",
+   "src": "L2 p.4",
+   "q": [
+    "Which organ does tuberculosis most commonly affect, and what causes it?",
+    "Lao thường gây tổn thương cơ quan nào nhất và do tác nhân gì?"
+   ],
+   "o": [
+    [
+     "The liver; the bacterium Mycobacterium leprae",
+     "Gan; do vi khuẩn Mycobacterium leprae"
+    ],
+    [
+     "The lungs; a respiratory virus carried in droplets",
+     "Phổi; do một virus đường hô hấp trong giọt bắn"
+    ],
+    [
+     "The lungs; the bacterium Mycobacterium tuberculosis",
+     "Phổi; do vi khuẩn Mycobacterium tuberculosis"
+    ],
+    [
+     "The intestine; the bacterium Mycobacterium bovis",
+     "Ruột; do vi khuẩn Mycobacterium bovis"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "TB is a bacterial disease caused by M. tuberculosis. It usually affects the lungs but can involve other organs.",
+    "Lao là bệnh do vi khuẩn M. tuberculosis, thường ở phổi nhưng có thể gặp ở cơ quan khác."
+   ]
+  },
+  {
+   "id": "L2-m002",
+   "lec": "L2",
+   "topic": "basics",
+   "src": "L2 p.5",
+   "q": [
+    "Which feature of M. tuberculosis does the lecture link to airborne spread and survival outside the body?",
+    "Đặc điểm nào của M. tuberculosis được bài giảng gắn với khả năng lan qua không khí và tồn tại ngoài cơ thể?"
+   ],
+   "o": [
+    [
+     "A lipid envelope from the host",
+     "Lớp vỏ lipid lấy từ vật chủ"
+    ],
+    [
+     "A thick, waxy cell wall",
+     "Thành tế bào dày, giàu sáp"
+    ],
+    [
+     "A long whip-like flagellum",
+     "Một roi dài giúp di động"
+    ],
+    [
+     "A heat-resistant endospore",
+     "Nội bào tử chịu được nhiệt"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "The slide attributes airborne spread and survival to the thick waxy cell wall. M. tuberculosis forms no true endospore in this context and has no flagellum.",
+    "Slide quy khả năng này cho thành tế bào dày giàu sáp. Vi khuẩn lao không có roi và không dựa vào nội bào tử."
+   ]
+  },
+  {
+   "id": "L2-m003",
+   "lec": "L2",
+   "topic": "basics",
+   "src": "L2 p.4-5",
+   "q": [
+    "How does M. tuberculosis typically look under the microscope?",
+    "Dưới kính hiển vi, M. tuberculosis thường có hình dạng nào?"
+   ],
+   "o": [
+    [
+     "Curved comma-shaped cells",
+     "Tế bào cong hình dấu phẩy"
+    ],
+    [
+     "Round cocci in clusters",
+     "Cầu khuẩn tròn xếp thành chùm"
+    ],
+    [
+     "Tightly coiled spirochetes",
+     "Xoắn khuẩn cuộn chặt"
+    ],
+    [
+     "Long rod-shaped bacilli",
+     "Trực khuẩn hình que dài"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "The bacterium is a long, rod-like cell with a waxy appearance, hence the name TB bacilli.",
+    "Vi khuẩn là trực khuẩn dài, có vẻ ngoài như sáp, nên được gọi là trực khuẩn lao."
+   ]
+  },
+  {
+   "id": "L2-m004",
+   "lec": "L2",
+   "topic": "transmission",
+   "src": "L2 p.6",
+   "q": [
+    "Which route transmits tuberculosis from person to person?",
+    "Con đường nào làm lao lây từ người sang người?"
+   ],
+   "o": [
+    [
+     "Receiving blood splashes on the skin from a TB patient",
+     "Bị máu của người bệnh lao bắn lên da"
+    ],
+    [
+     "Touching surfaces handled by a person who has active TB",
+     "Chạm vào đồ vật mà người mắc lao hoạt động đã cầm"
+    ],
+    [
+     "Inhaling droplets released by a person with active TB",
+     "Hít phải giọt bắn từ người mắc lao hoạt động"
+    ],
+    [
+     "Sharing eating utensils with a person who has active TB",
+     "Dùng chung bát đũa với người mắc lao hoạt động"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "TB is airborne: coughing, sneezing, shouting or singing releases infectious particles. Utensils, touch and blood are not routes.",
+    "Lao lây qua không khí khi người bệnh ho, hắt hơi, hét hoặc hát. Dùng chung đồ ăn, tiếp xúc da hay máu không phải đường lây."
+   ]
+  },
+  {
+   "id": "L2-m005",
+   "lec": "L2",
+   "topic": "transmission",
+   "src": "L2 p.6",
+   "q": [
+    "Where do inhaled infectious droplets settle to start infection?",
+    "Các hạt chứa vi khuẩn sau khi hít vào sẽ lắng ở đâu để khởi đầu nhiễm trùng?"
+   ],
+   "o": [
+    [
+     "On the mucosa of the stomach",
+     "Trên niêm mạc dạ dày"
+    ],
+    [
+     "In the lining of the nose only",
+     "Chỉ ở niêm mạc mũi"
+    ],
+    [
+     "In the alveoli of the lungs",
+     "Trong các phế nang của phổi"
+    ],
+    [
+     "In the bile ducts of the liver",
+     "Trong đường mật của gan"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "The droplets travel deep into the lungs and settle in the tiny air sacs.",
+    "Các hạt đi sâu vào phổi và lắng ở các túi khí nhỏ."
+   ]
+  },
+  {
+   "id": "L2-m006",
+   "lec": "L2",
+   "topic": "transmission",
+   "src": "L2 p.7",
+   "q": [
+    "Which index-case factor lowers infectiousness most directly?",
+    "Yếu tố nào ở ca bệnh nguồn làm giảm khả năng lây trực tiếp nhất?"
+   ],
+   "o": [
+    [
+     "Having a high bacillary load in the sputum",
+     "Có tải lượng vi khuẩn cao trong đờm"
+    ],
+    [
+     "Being on an effective TB treatment regimen",
+     "Đang được điều trị lao bằng phác đồ hiệu quả"
+    ],
+    [
+     "Having pulmonary TB with a frequent cough",
+     "Mắc lao phổi và ho nhiều"
+    ],
+    [
+     "Spending long hours in a small closed room",
+     "Ở lâu trong phòng kín, chật hẹp"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "Effective treatment quickly reduces infectiousness, often within a few weeks, but drug-resistant cases can remain infectious much longer.",
+    "Điều trị hiệu quả làm giảm lây nhanh, thường sau vài tuần, nhưng ca kháng thuốc có thể còn lây lâu hơn nhiều."
+   ]
+  },
+  {
+   "id": "L2-m007",
+   "lec": "L2",
+   "topic": "transmission",
+   "src": "L2 p.7",
+   "q": [
+    "A patient feels better after three weeks of effective therapy. What does the lecture say should happen next?",
+    "Sau ba tuần điều trị hiệu quả, bệnh nhân thấy đỡ. Theo bài giảng, bước tiếp theo nên là gì?"
+   ],
+   "o": [
+    [
+     "Stop treatment, since the infection can no longer spread",
+     "Ngừng thuốc vì bệnh không còn khả năng lây sang người khác"
+    ],
+    [
+     "Keep one drug only and drop the rest to limit side effects",
+     "Chỉ giữ một thuốc, bỏ các thuốc còn lại để giảm tác dụng phụ"
+    ],
+    [
+     "Pause therapy and restart it only when the cough comes back",
+     "Tạm dừng thuốc và chỉ uống lại khi triệu chứng ho quay lại"
+    ],
+    [
+     "Continue treatment until cure, even if no longer infectious",
+     "Tiếp tục điều trị đến khi khỏi, dù thường không còn lây"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "Loss of infectiousness is not cure. Incomplete or single-drug therapy favours resistance.",
+    "Hết lây không có nghĩa là khỏi. Điều trị dở dang hoặc đơn trị tạo điều kiện cho kháng thuốc."
+   ]
+  },
+  {
+   "id": "L2-m008",
+   "lec": "L2",
+   "topic": "transmission",
+   "src": "L2 p.7",
+   "q": [
+    "Which environmental change would reduce TB transmission in a room?",
+    "Thay đổi môi trường nào sẽ làm giảm lây truyền lao trong phòng?"
+   ],
+   "o": [
+    [
+     "Closed windows and recirculated warm air",
+     "Đóng cửa sổ và tuần hoàn lại khí ấm"
+    ],
+    [
+     "A smaller room shared for longer periods",
+     "Phòng nhỏ hơn và ở chung lâu hơn"
+    ],
+    [
+     "Dim lighting and higher indoor crowding",
+     "Ánh sáng yếu và đông người hơn"
+    ],
+    [
+     "Better ventilation and exposure to UV light",
+     "Tăng thông khí và chiếu tia cực tím"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "Ventilation dilutes infectious particles and ultraviolet light can kill the bacteria.",
+    "Thông khí pha loãng hạt lây nhiễm, tia cực tím có thể diệt vi khuẩn."
+   ]
+  },
+  {
+   "id": "L2-m009",
+   "lec": "L2",
+   "topic": "immunity",
+   "src": "L2 p.8",
+   "q": [
+    "Which cells carry TB bacilli to the lymph nodes and present their antigens?",
+    "Tế bào nào đưa trực khuẩn lao đến hạch bạch huyết và trình diện kháng nguyên?"
+   ],
+   "o": [
+    [
+     "Neutrophils and red blood cells",
+     "Bạch cầu trung tính và hồng cầu"
+    ],
+    [
+     "Dendritic cells and macrophages",
+     "Tế bào tua và đại thực bào"
+    ],
+    [
+     "Plasma cells and blood platelets",
+     "Tương bào và tiểu cầu"
+    ],
+    [
+     "Cytotoxic T cells and mast cells",
+     "Tế bào T gây độc và dưỡng bào"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "Antigen-presenting cells (dendritic cells and macrophages) bridge the lung and the lymph node.",
+    "Các tế bào trình diện kháng nguyên (tế bào tua, đại thực bào) nối giữa phổi và hạch."
+   ]
+  },
+  {
+   "id": "L2-m010",
+   "lec": "L2",
+   "topic": "immunity",
+   "src": "L2 p.8",
+   "q": [
+    "In the lymph node, to which lymphocyte are the processed TB antigens first presented in the lecture scheme?",
+    "Trong hạch bạch huyết, theo sơ đồ bài giảng, kháng nguyên lao đã xử lý được trình diện cho lymphô bào nào trước?"
+   ],
+   "o": [
+    [
+     "The antibody-secreting plasma cell",
+     "Tương bào tiết kháng thể"
+    ],
+    [
+     "The natural killer cell",
+     "Tế bào giết tự nhiên (NK)"
+    ],
+    [
+     "The activated cytotoxic T cell",
+     "Tế bào T gây độc đã hoạt hóa"
+    ],
+    [
+     "The CD4 helper T cell",
+     "Tế bào T hỗ trợ CD4"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "CD4 helper T cells receive the antigen and then drive the other arms through cytokines. CD4 T cells are critical for control of TB.",
+    "Tế bào CD4 nhận kháng nguyên rồi điều phối các nhánh khác bằng cytokine. CD4 có vai trò then chốt trong kiểm soát lao."
+   ]
+  },
+  {
+   "id": "L2-m011",
+   "lec": "L2",
+   "topic": "immunity",
+   "src": "L2 p.8",
+   "q": [
+    "Why are people with advanced HIV infection especially vulnerable to TB disease?",
+    "Vì sao người nhiễm HIV giai đoạn tiến triển đặc biệt dễ mắc bệnh lao?"
+   ],
+   "o": [
+    [
+     "HIV stops macrophages from ever taking up the inhaled bacilli",
+     "HIV ngăn hoàn toàn đại thực bào bắt giữ trực khuẩn hít vào"
+    ],
+    [
+     "HIV transfers rifampicin resistance genes into the tubercle bacilli",
+     "HIV chuyển gen kháng rifampicin sang trực khuẩn lao"
+    ],
+    [
+     "HIV depletes the CD4 T cells that help contain M. tuberculosis",
+     "HIV làm cạn tế bào CD4 vốn giúp khống chế M. tuberculosis"
+    ],
+    [
+     "HIV makes the bacterial cell wall thicker and harder to destroy",
+     "HIV làm thành tế bào vi khuẩn dày hơn và khó bị phá hủy"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "CD4 helper cells sit at the centre of the response shown on the slide, so their loss removes a key control.",
+    "Tế bào CD4 nằm ở trung tâm đáp ứng trên slide, mất chúng là mất một khâu kiểm soát chủ chốt."
+   ]
+  },
+  {
+   "id": "L2-m012",
+   "lec": "L2",
+   "topic": "infection-disease",
+   "src": "L2 p.9",
+   "q": [
+    "Which statement describes latent TB infection?",
+    "Phát biểu nào mô tả đúng nhiễm lao tiềm ẩn?"
+   ],
+   "o": [
+    [
+     "Cough and fever, transmissible, and confined to the lymph nodes",
+     "Có ho và sốt, lây được và chỉ khu trú ở hạch"
+    ],
+    [
+     "No symptoms, readily transmissible, and never becomes disease",
+     "Không triệu chứng, lây dễ dàng và không bao giờ thành bệnh"
+    ],
+    [
+     "Cough and fever, not transmissible, and always self-resolving",
+     "Có ho và sốt, không lây và luôn tự khỏi"
+    ],
+    [
+     "No symptoms, not transmissible, but may progress to disease",
+     "Không triệu chứng, không lây, nhưng có thể tiến triển thành bệnh"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "Latent infection is silent and non-contagious, with a lifetime progression risk of about 5 to 10 percent according to WHO.",
+    "Nhiễm tiềm ẩn không triệu chứng, không lây; theo WHO nguy cơ tiến triển trong đời khoảng 5 đến 10 phần trăm."
+   ]
+  },
+  {
+   "id": "L2-m013",
+   "lec": "L2",
+   "topic": "infection-disease",
+   "src": "L2 p.9",
+   "q": [
+    "A person carries M. tuberculosis but feels well and has no signs of disease. How should this be classified?",
+    "Một người mang M. tuberculosis, khỏe mạnh và không có dấu hiệu bệnh. Nên xếp vào loại nào?"
+   ],
+   "o": [
+    [
+     "Extrapulmonary TB disease",
+     "Bệnh lao ngoài phổi"
+    ],
+    [
+     "Latent TB infection",
+     "Nhiễm lao tiềm ẩn"
+    ],
+    [
+     "Multidrug-resistant TB disease",
+     "Bệnh lao đa kháng thuốc"
+    ],
+    [
+     "Active pulmonary TB",
+     "Lao phổi hoạt động"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "Disease requires active bacterial growth with clinical effects. Carriage without disease is latent infection.",
+    "Bệnh lao đòi hỏi vi khuẩn hoạt động gây biểu hiện. Mang khuẩn mà không bệnh là nhiễm tiềm ẩn."
+   ]
+  },
+  {
+   "id": "L2-m014",
+   "lec": "L2",
+   "topic": "infection-disease",
+   "src": "L2 p.10",
+   "q": [
+    "What is extrapulmonary TB?",
+    "Lao ngoài phổi là gì?"
+   ],
+   "o": [
+    [
+     "Active TB disease in sites other than the lungs",
+     "Bệnh lao hoạt động ở vị trí ngoài phổi"
+    ],
+    [
+     "Latent infection that has never reached the lungs",
+     "Nhiễm tiềm ẩn chưa bao giờ tới phổi"
+    ],
+    [
+     "Lung TB caught outside a hospital or a clinic",
+     "Lao phổi mắc phải ngoài bệnh viện"
+    ],
+    [
+     "TB caused by a species that is not mycobacterial",
+     "Lao do một loài không thuộc Mycobacterium"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "Extrapulmonary TB involves organs such as lymph nodes, kidneys, brain or spine. It can coexist with pulmonary TB.",
+    "Lao ngoài phổi gặp ở hạch, thận, não, cột sống và có thể đi kèm lao phổi."
+   ]
+  },
+  {
+   "id": "L2-m015",
+   "lec": "L2",
+   "topic": "infection-disease",
+   "src": "L2 p.10",
+   "q": [
+    "In which groups is extrapulmonary TB described as most common?",
+    "Lao ngoài phổi được mô tả là hay gặp nhất ở nhóm nào?"
+   ],
+   "o": [
+    [
+     "Healthy young adults and trained athletes",
+     "Người trẻ khỏe mạnh và vận động viên"
+    ],
+    [
+     "Vaccinated adults with no other illness",
+     "Người lớn đã tiêm vắc-xin, không bệnh kèm"
+    ],
+    [
+     "Young children and people living with HIV",
+     "Trẻ nhỏ và người sống với HIV"
+    ],
+    [
+     "Contacts wearing respirators at work",
+     "Người tiếp xúc có đeo khẩu trang lọc"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "Weaker immune containment in young children and in people with HIV favours spread beyond the lungs.",
+    "Miễn dịch khống chế yếu ở trẻ nhỏ và người nhiễm HIV làm vi khuẩn dễ lan ra ngoài phổi."
+   ]
+  },
+  {
+   "id": "L2-m016",
+   "lec": "L2",
+   "topic": "drug-resistance",
+   "src": "L2 p.11",
+   "q": [
+    "What is the minimum resistance that defines multidrug-resistant TB (MDR-TB)?",
+    "Mức kháng tối thiểu nào định nghĩa lao đa kháng thuốc (MDR-TB)?"
+   ],
+   "o": [
+    [
+     "Resistance to rifampicin and amikacin",
+     "Kháng rifampicin và amikacin"
+    ],
+    [
+     "Resistance to isoniazid and ethambutol",
+     "Kháng isoniazid và ethambutol"
+    ],
+    [
+     "Resistance to any one fluoroquinolone",
+     "Kháng một fluoroquinolone bất kỳ"
+    ],
+    [
+     "Resistance to both isoniazid and rifampicin",
+     "Kháng đồng thời isoniazid và rifampicin"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "WHO defines MDR-TB as resistance to at least isoniazid and rifampicin.",
+    "WHO định nghĩa MDR-TB là kháng ít nhất isoniazid và rifampicin."
+   ]
+  },
+  {
+   "id": "L2-m017",
+   "lec": "L2",
+   "topic": "drug-resistance",
+   "src": "L2 p.11",
+   "q": [
+    "Under the 2021 WHO definition, pre-XDR-TB is MDR or rifampicin-resistant TB with which additional resistance?",
+    "Theo định nghĩa WHO 2021, tiền siêu kháng (pre-XDR) là lao MDR hoặc kháng rifampicin kèm thêm kháng gì?"
+   ],
+   "o": [
+    [
+     "Any injectable aminoglycoside",
+     "Bất kỳ aminoglycoside dạng tiêm nào"
+    ],
+    [
+     "Pyrazinamide and ethambutol",
+     "Pyrazinamide và ethambutol"
+    ],
+    [
+     "Any fluoroquinolone",
+     "Bất kỳ fluoroquinolone nào"
+    ],
+    [
+     "Both bedaquiline and linezolid",
+     "Cả bedaquiline và linezolid"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "Since January 2021, pre-XDR means MDR/RR-TB that is also fluoroquinolone resistant.",
+    "Từ tháng 1/2021, pre-XDR là MDR/RR-TB đồng thời kháng fluoroquinolone."
+   ]
+  },
+  {
+   "id": "L2-m018",
+   "lec": "L2",
+   "topic": "drug-resistance",
+   "src": "L2 p.11",
+   "q": [
+    "What changed in the 2021 definition of XDR-TB compared with 2020?",
+    "Định nghĩa XDR-TB năm 2021 thay đổi gì so với năm 2020?"
+   ],
+   "o": [
+    [
+     "Rifampicin resistance was removed and replaced by pyrazinamide resistance",
+     "Bỏ tiêu chí kháng rifampicin và thay bằng tiêu chí kháng pyrazinamide"
+    ],
+    [
+     "Isoniazid monoresistance became sufficient when treatment had failed before",
+     "Chỉ kháng isoniazid đã đủ nếu người bệnh từng thất bại điều trị trước đó"
+    ],
+    [
+     "Injectables were replaced by another Group A drug (bedaquiline or linezolid)",
+     "Thuốc tiêm được thay bằng một thuốc nhóm A khác (bedaquiline hoặc linezolid)"
+    ],
+    [
+     "Fluoroquinolone resistance was dropped in favour of injectable resistance",
+     "Bỏ tiêu chí kháng fluoroquinolone, giữ lại tiêu chí kháng thuốc tiêm"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "The 2021 XDR definition is MDR/RR plus fluoroquinolone resistance plus at least one other Group A drug.",
+    "XDR 2021 là MDR/RR cộng kháng fluoroquinolone và ít nhất một thuốc nhóm A khác."
+   ]
+  },
+  {
+   "id": "L2-m019",
+   "lec": "L2",
+   "topic": "drug-resistance",
+   "src": "L2 p.12",
+   "q": [
+    "How do regimens for drug-resistant TB generally compare with those for drug-sensitive TB on the slide?",
+    "Trên slide, phác đồ lao kháng thuốc so với lao nhạy thuốc nhìn chung thế nào?"
+   ],
+   "o": [
+    [
+     "Longer, relying on rifampicin given alone in high doses",
+     "Dài hơn, dựa vào rifampicin đơn độc liều cao"
+    ],
+    [
+     "Shorter, using higher doses of the same four medicines",
+     "Ngắn hơn, dùng liều cao hơn của đúng bốn thuốc đó"
+    ],
+    [
+     "Equal in length, adding one injectable to first-line medicines",
+     "Dài bằng nhau, thêm một thuốc tiêm vào thuốc hàng một"
+    ],
+    [
+     "Longer, using second-line, new or repurposed medicines",
+     "Dài hơn, dùng thuốc hàng hai, thuốc mới hoặc tái định vị"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "The slide lists 4 to 6 months for DS-TB and 6 to 20 months for DR-TB. WHO guidance from 2022 also offers 6-month all-oral regimens for many DR-TB patients.",
+    "Slide ghi 4 đến 6 tháng cho lao nhạy và 6 đến 20 tháng cho lao kháng. Hướng dẫn WHO từ 2022 còn có phác đồ uống 6 tháng cho nhiều ca kháng."
+   ]
+  },
+  {
+   "id": "L2-m020",
+   "lec": "L2",
+   "topic": "drug-resistance",
+   "src": "L2 p.12",
+   "q": [
+    "Which set is the standard first-line combination for drug-sensitive TB?",
+    "Bộ thuốc nào là phối hợp hàng một chuẩn cho lao nhạy thuốc?"
+   ],
+   "o": [
+    [
+     "Isoniazid, rifampicin, pyrazinamide, ethambutol",
+     "Isoniazid, rifampicin, pyrazinamide, ethambutol"
+    ],
+    [
+     "Bedaquiline, linezolid, delamanid, cycloserine",
+     "Bedaquiline, linezolid, delamanid, cycloserine"
+    ],
+    [
+     "Isoniazid, amikacin, pretomanid, prothionamide",
+     "Isoniazid, amikacin, pretomanid, prothionamide"
+    ],
+    [
+     "Amikacin, ethionamide, levofloxacin, linezolid",
+     "Amikacin, ethionamide, levofloxacin, linezolid"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "HRZE is the classic four-drug first-line combination. The others are mainly second-line or newer drugs.",
+    "HRZE là phối hợp bốn thuốc hàng một kinh điển. Các bộ còn lại chủ yếu là thuốc hàng hai hoặc thuốc mới."
+   ]
+  },
+  {
+   "id": "L2-m021",
+   "lec": "L2",
+   "topic": "epidemiology",
+   "src": "L2 p.13",
+   "q": [
+    "According to the WHO 2020 report cited in the lecture, about how many people fell ill with TB in 2019?",
+    "Theo báo cáo WHO 2020 được bài giảng dùng, khoảng bao nhiêu người mắc bệnh lao năm 2019?"
+   ],
+   "o": [
+    [
+     "2 billion",
+     "2 tỷ"
+    ],
+    [
+     "10 million",
+     "10 triệu"
+    ],
+    [
+     "1.2 million",
+     "1,2 triệu"
+    ],
+    [
+     "50 million",
+     "50 triệu"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "The estimate was 10.0 million (range 8.9 to 11.0 million). The figure of about a quarter of humanity refers to infection, not disease.",
+    "Ước tính là 10,0 triệu (khoảng 8,9 đến 11,0 triệu). Con số một phần tư nhân loại là số nhiễm, không phải số bệnh."
+   ]
+  },
+  {
+   "id": "L2-m022",
+   "lec": "L2",
+   "topic": "epidemiology",
+   "src": "L2 p.13",
+   "q": [
+    "Which WHO region held the largest share of people who developed TB in 2019?",
+    "Khu vực WHO nào chiếm tỷ lệ người mắc lao lớn nhất năm 2019?"
+   ],
+   "o": [
+    [
+     "South-East Asia (44%)",
+     "Đông Nam Á (44%)"
+    ],
+    [
+     "Africa (25%)",
+     "Châu Phi (25%)"
+    ],
+    [
+     "Europe (under 5%)",
+     "Châu Âu (dưới 5%)"
+    ],
+    [
+     "Western Pacific (18%)",
+     "Tây Thái Bình Dương (18%)"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "South-East Asia led with 44%, followed by Africa and the Western Pacific.",
+    "Đông Nam Á đứng đầu với 44%, sau đó là châu Phi và Tây Thái Bình Dương."
+   ]
+  },
+  {
+   "id": "L2-m023",
+   "lec": "L2",
+   "topic": "epidemiology",
+   "src": "L2 p.14",
+   "q": [
+    "Which country had the most incident TB cases in 2019 among the eight high-count countries?",
+    "Trong tám nước có nhiều ca mắc nhất năm 2019, nước nào đứng đầu?"
+   ],
+   "o": [
+    [
+     "India",
+     "Ấn Độ"
+    ],
+    [
+     "Nigeria",
+     "Nigeria"
+    ],
+    [
+     "Indonesia",
+     "Indonesia"
+    ],
+    [
+     "China",
+     "Trung Quốc"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "India accounted for about 26% of global cases, well ahead of Indonesia and China.",
+    "Ấn Độ chiếm khoảng 26% số ca toàn cầu, vượt xa Indonesia và Trung Quốc."
+   ]
+  },
+  {
+   "id": "L2-m024",
+   "lec": "L2",
+   "topic": "epidemiology",
+   "src": "L2 p.15",
+   "q": [
+    "What does a large gap between TB notifications and estimated incidence indicate?",
+    "Khoảng cách lớn giữa số ca được báo cáo và số ca mắc ước tính cho thấy điều gì?"
+   ],
+   "o": [
+    [
+     "Many reported cases were cured without any drugs",
+     "Nhiều ca đã báo cáo tự khỏi mà không dùng thuốc"
+    ],
+    [
+     "Incidence has fallen faster than notifications",
+     "Số mắc giảm nhanh hơn số báo cáo"
+    ],
+    [
+     "Many cases are undiagnosed or are not reported",
+     "Nhiều ca chưa được chẩn đoán hoặc không được báo cáo"
+    ],
+    [
+     "Most notified patients carry resistant strains",
+     "Phần lớn người bệnh đã báo cáo mang chủng kháng thuốc"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "WHO attributes the gap to underdiagnosis and underreporting. Viet Nam appears among the ten countries with the largest gaps in the 2019 figure.",
+    "WHO giải thích khoảng cách này là do thiếu chẩn đoán và thiếu báo cáo. Việt Nam nằm trong mười nước có khoảng cách lớn nhất trên hình năm 2019."
+   ]
+  },
+  {
+   "id": "L2-m025",
+   "lec": "L2",
+   "topic": "epidemiology",
+   "src": "L2 p.16",
+   "q": [
+    "In the WHO 2016-2020 high-burden lists shown in the lecture, where is Viet Nam?",
+    "Trong các danh sách gánh nặng cao 2016-2020 của WHO trên slide, Việt Nam nằm ở đâu?"
+   ],
+   "o": [
+    [
+     "In the TB and MDR-TB lists, but not the TB/HIV list",
+     "Trong danh sách lao và MDR-TB, không có trong TB/HIV"
+    ],
+    [
+     "In the MDR-TB list only, outside the TB circle",
+     "Chỉ trong danh sách MDR-TB, nằm ngoài vòng lao"
+    ],
+    [
+     "In all three lists, at the overlap of the three circles",
+     "Trong cả ba danh sách, ở phần giao của ba vòng"
+    ],
+    [
+     "In the TB and TB/HIV lists, but not the MDR-TB list",
+     "Trong danh sách lao và TB/HIV, không có trong MDR-TB"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "The Venn diagram places Viet Nam in the overlap of the TB and MDR-TB circles only.",
+    "Sơ đồ Venn đặt Việt Nam ở phần giao giữa vòng lao và vòng MDR-TB."
+   ]
+  },
+  {
+   "id": "L2-m026",
+   "lec": "L2",
+   "topic": "diagnostics",
+   "src": "L2 p.17",
+   "q": [
+    "What is the main drawback of mycobacterial culture, the gold standard for active TB?",
+    "Nhược điểm chính của nuôi cấy mycobacteria, chuẩn vàng cho lao hoạt động, là gì?"
+   ],
+   "o": [
+    [
+     "It cannot show whether bacilli are alive",
+     "Không cho biết vi khuẩn còn sống hay không"
+    ],
+    [
+     "It works only on blood specimens",
+     "Chỉ thực hiện được trên mẫu máu"
+    ],
+    [
+     "It takes weeks to give a result",
+     "Phải mất nhiều tuần mới có kết quả"
+    ],
+    [
+     "It cannot be followed by drug testing",
+     "Không thể làm tiếp xét nghiệm kháng thuốc"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "M. tuberculosis grows slowly, so culture is accurate but delayed.",
+    "Vi khuẩn lao mọc chậm nên nuôi cấy chính xác nhưng cho kết quả muộn."
+   ]
+  },
+  {
+   "id": "L2-m027",
+   "lec": "L2",
+   "topic": "diagnostics",
+   "src": "L2 p.17",
+   "q": [
+    "What limits sputum AFB smear microscopy as a diagnostic test?",
+    "Điều gì hạn chế soi đờm tìm AFB trong chẩn đoán?"
+   ],
+   "o": [
+    [
+     "Need for DNA amplification equipment in every laboratory",
+     "Mọi phòng xét nghiệm đều cần thiết bị khuếch đại DNA"
+    ],
+    [
+     "Low sensitivity, so a negative smear does not exclude TB",
+     "Độ nhạy thấp nên soi âm tính không loại trừ được lao"
+    ],
+    [
+     "Inability to stain acid-fast cells with any dye",
+     "Không nhuộm được tế bào kháng cồn-axit bằng thuốc nhuộm nào"
+    ],
+    [
+     "Very slow readout, as slides need weeks of incubation",
+     "Đọc rất chậm vì tiêu bản phải ủ nhiều tuần"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "Smear is fast and cheap but misses many culture-positive cases, especially in people with HIV.",
+    "Soi đờm nhanh, rẻ nhưng bỏ sót nhiều ca cấy dương tính, nhất là ở người nhiễm HIV."
+   ]
+  },
+  {
+   "id": "L2-m028",
+   "lec": "L2",
+   "topic": "diagnostics",
+   "src": "L2 p.18",
+   "q": [
+    "Which problem motivates new TB diagnostics in the lecture?",
+    "Vấn đề nào khiến bài giảng nhấn mạnh cần phương pháp chẩn đoán lao mới?"
+   ],
+   "o": [
+    [
+     "Culture now gives results within a few minutes",
+     "Nuôi cấy hiện cho kết quả chỉ trong vài phút"
+    ],
+    [
+     "Every patient already receives drug testing",
+     "Mọi người bệnh đều đã được làm kháng sinh đồ"
+    ],
+    [
+     "Chest X-ray identifies each resistance mutation",
+     "X-quang phổi xác định được từng đột biến kháng"
+    ],
+    [
+     "Many TB and drug-resistant cases go undetected",
+     "Nhiều ca lao và lao kháng thuốc bị bỏ sót"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "Many TB cases are never notified and only a minority of MDR-TB cases is diagnosed. The slide's 25% for MDR-TB is an older estimate; WHO reported higher detection for 2019.",
+    "Tỷ lệ phát hiện còn thấp và chỉ một phần nhỏ lao đa kháng được chẩn đoán. Con số 25% trên slide là ước tính cũ; WHO báo cáo tỷ lệ cao hơn cho năm 2019."
+   ]
+  },
+  {
+   "id": "L2-m029",
+   "lec": "L2",
+   "topic": "genotyping",
+   "src": "L2 p.19",
+   "q": [
+    "Which typing methods are PCR-based?",
+    "Phương pháp định típ nào dựa trên PCR?"
+   ],
+   "o": [
+    [
+     "Spoligotyping and MIRU-VNTR",
+     "Spoligotyping và MIRU-VNTR"
+    ],
+    [
+     "Chest X-ray and IS6110 RFLP",
+     "X-quang phổi và IS6110 RFLP"
+    ],
+    [
+     "Culture DST and AFB smear",
+     "Kháng sinh đồ nuôi cấy và soi AFB"
+    ],
+    [
+     "IS6110 RFLP and Southern blotting",
+     "IS6110 RFLP và lai Southern"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "The slide groups methods into RFLP-based (IS6110), PCR-based (spoligotyping, MIRU-VNTR) and whole genome sequencing.",
+    "Slide chia thành nhóm RFLP (IS6110), nhóm PCR (spoligotyping, MIRU-VNTR) và giải trình tự toàn bộ hệ gen."
+   ]
+  },
+  {
+   "id": "L2-m030",
+   "lec": "L2",
+   "topic": "genotyping",
+   "src": "L2 p.20",
+   "q": [
+    "What is the correct order of steps in IS6110 RFLP typing?",
+    "Thứ tự đúng của các bước định típ IS6110 RFLP là gì?"
+   ],
+   "o": [
+    [
+     "Probing with IS6110, blotting, PvuII digestion, electrophoresis",
+     "Lai mẫu dò IS6110, chuyển màng, cắt PvuII, điện di"
+    ],
+    [
+     "Electrophoresis, PvuII digestion, PCR of IS6110, blotting",
+     "Điện di, cắt PvuII, PCR đoạn IS6110, chuyển màng"
+    ],
+    [
+     "PCR of spacers, electrophoresis, PvuII digestion, sequencing",
+     "PCR vùng đệm, điện di, cắt PvuII, giải trình tự"
+    ],
+    [
+     "PvuII digestion, electrophoresis, blotting, probing with IS6110",
+     "Cắt PvuII, điện di, chuyển màng, lai mẫu dò IS6110"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "Genomic DNA is cut, fragments are separated, transferred to a membrane and detected with a labelled IS6110 probe.",
+    "DNA bộ gen được cắt, tách theo kích thước, chuyển lên màng rồi phát hiện bằng mẫu dò IS6110 đánh dấu."
+   ]
+  },
+  {
+   "id": "L2-m031",
+   "lec": "L2",
+   "topic": "genotyping",
+   "src": "L2 p.20",
+   "q": [
+    "What makes IS6110 RFLP patterns differ between strains?",
+    "Điều gì làm mẫu băng IS6110 RFLP khác nhau giữa các chủng?"
+   ],
+   "o": [
+    [
+     "The thickness of the waxy wall in each culture",
+     "Độ dày lớp sáp của thành tế bào khi nuôi cấy"
+    ],
+    [
+     "The amino acid sequence of one surface protein",
+     "Trình tự axit amin của một protein bề mặt"
+    ],
+    [
+     "The number and genomic positions of IS6110 copies",
+     "Số lượng và vị trí bản sao IS6110 trên hệ gen"
+    ],
+    [
+     "The number of plasmids carrying rifampicin genes",
+     "Số plasmid mang gen kháng rifampicin"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "IS6110 is a mobile insertion sequence. Its copy number and locations create strain-specific band patterns.",
+    "IS6110 là trình tự chèn di động; số bản sao và vị trí tạo nên mẫu băng đặc trưng cho chủng."
+   ]
+  },
+  {
+   "id": "L2-m032",
+   "lec": "L2",
+   "topic": "genotyping",
+   "src": "L2 p.21",
+   "q": [
+    "Two isolates show identical IS6110 band patterns. What is the most reasonable interpretation?",
+    "Hai phân lập có mẫu băng IS6110 giống hệt nhau. Diễn giải hợp lý nhất là gì?"
+   ],
+   "o": [
+    [
+     "They must share the same drug susceptibility profile for every drug",
+     "Chắc chắn có cùng kiểu nhạy cảm với tất cả các thuốc"
+    ],
+    [
+     "They are proven to come from two unrelated reactivations years apart",
+     "Chắc chắn là hai lần tái hoạt không liên quan, cách nhau nhiều năm"
+    ],
+    [
+     "Their whole genomes are certainly identical at every base position",
+     "Toàn bộ hệ gen chắc chắn giống nhau ở mọi vị trí nucleotide"
+    ],
+    [
+     "They may belong to one transmission chain, to be checked epidemiologically",
+     "Có thể cùng một chuỗi lây, cần kiểm tra thêm bằng dịch tễ học"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "Matching fingerprints suggest relatedness. They do not prove direct transmission, identical genomes or identical resistance.",
+    "Trùng mẫu gợi ý quan hệ gần, nhưng không chứng minh lây trực tiếp, hệ gen giống hệt hay kháng thuốc giống nhau."
+   ]
+  },
+  {
+   "id": "L2-m033",
+   "lec": "L2",
+   "topic": "genotyping",
+   "src": "L2 p.22-23",
+   "q": [
+    "Which genomic locus does spoligotyping examine?",
+    "Spoligotyping khảo sát locus nào trên hệ gen?"
+   ],
+   "o": [
+    [
+     "The 16S ribosomal RNA gene",
+     "Gen RNA ribosome 16S"
+    ],
+    [
+     "The direct repeat (DR) locus",
+     "Locus lặp trực tiếp (DR)"
+    ],
+    [
+     "The rpoB resistance region",
+     "Vùng kháng thuốc của gen rpoB"
+    ],
+    [
+     "The IS1081 insertion element",
+     "Yếu tố chèn IS1081"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "Spoligotyping detects which spacers between the direct repeats are present.",
+    "Spoligotyping phát hiện các đoạn đệm nào giữa các lặp trực tiếp còn hiện diện."
+   ]
+  },
+  {
+   "id": "L2-m034",
+   "lec": "L2",
+   "topic": "genotyping",
+   "src": "L2 p.23",
+   "q": [
+    "In spoligotyping, what does a code such as 110001 record?",
+    "Trong spoligotyping, mã như 110001 ghi lại điều gì?"
+   ],
+   "o": [
+    [
+     "Length of each PvuII restriction fragment",
+     "Chiều dài mỗi đoạn cắt bởi PvuII"
+    ],
+    [
+     "Presence or absence of each spacer",
+     "Sự có mặt hay vắng mặt của từng đoạn đệm"
+    ],
+    [
+     "Resistance or susceptibility to each drug",
+     "Kháng hay nhạy với từng thuốc"
+    ],
+    [
+     "Number of repeat copies at each locus",
+     "Số bản lặp tại mỗi locus"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "Spacers are scored present or absent, giving a binary profile. Repeat counts are the output of MIRU-VNTR.",
+    "Đoạn đệm được chấm có hoặc không, tạo hồ sơ nhị phân. Đếm số lặp là kết quả của MIRU-VNTR."
+   ]
+  },
+  {
+   "id": "L2-m035",
+   "lec": "L2",
+   "topic": "genotyping",
+   "src": "L2 p.23",
+   "q": [
+    "Why can spoligotyping amplify many different spacers in one PCR?",
+    "Vì sao spoligotyping khuếch đại được nhiều đoạn đệm khác nhau trong một phản ứng PCR?"
+   ],
+   "o": [
+    [
+     "Restriction enzymes copy the spacers before PCR",
+     "Enzym cắt giới hạn sao chép đoạn đệm trước PCR"
+    ],
+    [
+     "Primers bind the conserved direct repeats flanking them",
+     "Mồi bám vào các lặp trực tiếp bảo tồn nằm hai bên"
+    ],
+    [
+     "A separate primer pair is designed for each patient",
+     "Mỗi người bệnh được thiết kế một cặp mồi riêng"
+    ],
+    [
+     "The spacers all share one identical DNA sequence",
+     "Mọi đoạn đệm có cùng một trình tự DNA"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "Conserved repeat primers amplify across the variable spacers, which are then hybridised to spacer probes on a membrane.",
+    "Mồi ở vùng lặp bảo tồn khuếch đại qua các đoạn đệm, sau đó lai với mẫu dò trên màng."
+   ]
+  },
+  {
+   "id": "L2-m036",
+   "lec": "L2",
+   "topic": "genotyping",
+   "src": "L2 p.24",
+   "q": [
+    "What does MIRU-VNTR typing measure at each locus?",
+    "Định típ MIRU-VNTR đo gì tại mỗi locus?"
+   ],
+   "o": [
+    [
+     "The presence of an IS6110 copy",
+     "Sự có mặt của một bản sao IS6110"
+    ],
+    [
+     "The fluorescence melting temperature",
+     "Nhiệt độ nóng chảy huỳnh quang"
+    ],
+    [
+     "The number of tandem repeat copies",
+     "Số bản lặp nối tiếp"
+    ],
+    [
+     "The minimum inhibitory drug level",
+     "Nồng độ thuốc ức chế tối thiểu"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "PCR product length reflects repeat number, giving a digit code across 12, 15 or 24 loci.",
+    "Chiều dài sản phẩm PCR phản ánh số lần lặp, tạo mã số qua 12, 15 hoặc 24 locus."
+   ]
+  },
+  {
+   "id": "L2-m037",
+   "lec": "L2",
+   "topic": "genotyping",
+   "src": "L2 p.24",
+   "q": [
+    "How does moving from 12 to 24 MIRU-VNTR loci affect typing?",
+    "Tăng từ 12 lên 24 locus MIRU-VNTR ảnh hưởng thế nào đến định típ?"
+   ],
+   "o": [
+    [
+     "Lower discrimination and larger clusters",
+     "Phân biệt kém hơn và cụm lớn hơn"
+    ],
+    [
+     "Same discrimination but no need for PCR",
+     "Phân biệt như cũ nhưng không cần PCR"
+    ],
+    [
+     "Higher discrimination and fewer false clusters",
+     "Phân biệt tốt hơn và ít cụm giả hơn"
+    ],
+    [
+     "Direct reading of all resistance mutations",
+     "Đọc trực tiếp mọi đột biến kháng thuốc"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "Supply and colleagues found that the optimised 24-locus set increased resolution and lowered apparent clustering compared with 12 loci.",
+    "Supply và cộng sự thấy bộ 24 locus tối ưu tăng độ phân giải và giảm tỷ lệ gom cụm so với 12 locus."
+   ]
+  },
+  {
+   "id": "L2-m038",
+   "lec": "L2",
+   "topic": "genotyping",
+   "src": "L2 p.24",
+   "q": [
+    "In a MIRU-VNTR table, isolates sharing an identical digit code are grouped as what?",
+    "Trong bảng MIRU-VNTR, các phân lập có mã số giống hệt nhau được gộp thành gì?"
+   ],
+   "o": [
+    [
+     "A drug-resistance class",
+     "Một nhóm kháng thuốc"
+    ],
+    [
+     "A unique-isolate group",
+     "Một nhóm phân lập đơn lẻ"
+    ],
+    [
+     "A new bacterial species",
+     "Một loài vi khuẩn mới"
+    ],
+    [
+     "A genotype cluster",
+     "Một cụm kiểu gen"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "Identical profiles form a cluster, which raises the question of an epidemiological link.",
+    "Hồ sơ giống nhau tạo thành cụm, gợi ý cần tìm liên hệ dịch tễ."
+   ]
+  },
+  {
+   "id": "L2-m039",
+   "lec": "L2",
+   "topic": "genotyping",
+   "src": "L2 p.25",
+   "q": [
+    "What is the approximate size of the M. tuberculosis genome?",
+    "Hệ gen M. tuberculosis có kích thước khoảng bao nhiêu?"
+   ],
+   "o": [
+    [
+     "4.4 million base pairs",
+     "4,4 triệu cặp bazơ"
+    ],
+    [
+     "44 thousand base pairs",
+     "44 nghìn cặp bazơ"
+    ],
+    [
+     "3.2 billion base pairs",
+     "3,2 tỷ cặp bazơ"
+    ],
+    [
+     "440 million base pairs",
+     "440 triệu cặp bazơ"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "The H37Rv reference genome is 4,411,529 bp.",
+    "Hệ gen tham chiếu H37Rv dài 4.411.529 bp."
+   ]
+  },
+  {
+   "id": "L2-m040",
+   "lec": "L2",
+   "topic": "genotyping",
+   "src": "L2 p.25",
+   "q": [
+    "Why can whole genome sequencing separate strains that other methods group together?",
+    "Vì sao giải trình tự toàn bộ hệ gen tách được các chủng mà phương pháp khác gộp chung?"
+   ],
+   "o": [
+    [
+     "It examines the spacers within one direct repeat locus",
+     "Chỉ xét đoạn đệm trong một locus lặp trực tiếp"
+    ],
+    [
+     "It surveys variation across the genome, not selected loci",
+     "Khảo sát biến thể trên toàn hệ gen thay vì vài locus"
+    ],
+    [
+     "It counts only the repeats at twenty-four fixed loci",
+     "Chỉ đếm số lặp tại hai mươi bốn locus cố định"
+    ],
+    [
+     "It relies on the band sizes of one insertion element",
+     "Dựa vào kích thước băng của một yếu tố chèn"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "Variation can arise anywhere, so reading the whole genome gives the highest resolution.",
+    "Biến thể có thể ở bất kỳ đâu nên đọc toàn bộ hệ gen cho độ phân giải cao nhất."
+   ]
+  },
+  {
+   "id": "L2-m041",
+   "lec": "L2",
+   "topic": "genotyping",
+   "src": "L2 p.26",
+   "q": [
+    "In the SNP table, what does a non-synonymous SNP do?",
+    "Trong bảng SNP, SNP không đồng nghĩa (non-synonymous) gây ra điều gì?"
+   ],
+   "o": [
+    [
+     "Changes the encoded amino acid",
+     "Làm thay đổi axit amin được mã hóa"
+    ],
+    [
+     "Always lies between two genes",
+     "Luôn nằm giữa hai gen"
+    ],
+    [
+     "Keeps the same encoded amino acid",
+     "Giữ nguyên axit amin được mã hóa"
+    ],
+    [
+     "Removes an entire gene from the genome",
+     "Làm mất cả một gen khỏi hệ gen"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "Non-synonymous substitutions alter the protein. Synonymous ones do not, and intergenic SNPs fall outside coding genes.",
+    "Thay thế không đồng nghĩa đổi protein; đồng nghĩa thì không; SNP liên gen nằm ngoài vùng mã hóa."
+   ]
+  },
+  {
+   "id": "L2-m042",
+   "lec": "L2",
+   "topic": "lineages",
+   "src": "L2 p.27",
+   "q": [
+    "In molecular epidemiology, what do clustered isolates usually suggest?",
+    "Trong dịch tễ học phân tử, các phân lập tạo cụm thường gợi ý điều gì?"
+   ],
+   "o": [
+    [
+     "A laboratory error that must always be discarded",
+     "Sai sót phòng xét nghiệm và luôn phải loại bỏ"
+    ],
+    [
+     "Certain direct infection from one named person to another",
+     "Chắc chắn một người cụ thể lây trực tiếp cho người khác"
+    ],
+    [
+     "Proof that no transmission occurred in the community",
+     "Bằng chứng không có lây truyền trong cộng đồng"
+    ],
+    [
+     "Possible recent transmission that needs field confirmation",
+     "Khả năng lây truyền gần đây, cần xác nhận bằng điều tra"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "Clustering is an indicator of recent transmission, but common endemic strains can also cluster.",
+    "Gom cụm là chỉ dấu lây gần đây, nhưng chủng lưu hành phổ biến cũng có thể gom cụm."
+   ]
+  },
+  {
+   "id": "L2-m043",
+   "lec": "L2",
+   "topic": "lineages",
+   "src": "L2 p.27",
+   "q": [
+    "A patient's isolate has a genotype unlike any other in the area. Which explanation is most often considered?",
+    "Phân lập của một người bệnh có kiểu gen không giống ai trong vùng. Giải thích thường được nghĩ tới nhất là gì?"
+   ],
+   "o": [
+    [
+     "Reactivation of an older infection or infection acquired elsewhere",
+     "Tái hoạt nhiễm cũ hoặc nhiễm từ nơi khác"
+    ],
+    [
+     "Recent spread within the household from several matched cases",
+     "Lây gần đây trong hộ từ nhiều ca có kiểu gen trùng"
+    ],
+    [
+     "Hospital outbreak involving the other patients on the ward",
+     "Vụ dịch bệnh viện liên quan các bệnh nhân cùng khoa"
+    ],
+    [
+     "Cross-contamination from a sample with an identical profile",
+     "Nhiễm chéo từ một mẫu có hồ sơ giống hệt"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "Unique genotypes are usually read as reactivation or importation, though incomplete sampling can also explain them.",
+    "Kiểu gen đơn lẻ thường được hiểu là tái hoạt hoặc du nhập, dù lấy mẫu thiếu cũng có thể gây ra."
+   ]
+  },
+  {
+   "id": "L2-m044",
+   "lec": "L2",
+   "topic": "lineages",
+   "src": "L2 p.28",
+   "q": [
+    "Which lineage includes the Beijing family?",
+    "Dòng nào bao gồm họ Beijing?"
+   ],
+   "o": [
+    [
+     "Lineage 2 (East Asian)",
+     "Dòng 2 (Đông Á)"
+    ],
+    [
+     "Lineage 4 (Euro-American)",
+     "Dòng 4 (Âu - Mỹ)"
+    ],
+    [
+     "Lineage 3 (East African-Indian)",
+     "Dòng 3 (Đông Phi - Ấn Độ)"
+    ],
+    [
+     "Lineage 1 (Indo-Oceanic)",
+     "Dòng 1 (Ấn Độ Dương)"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "Lineage 2 includes Beijing. EAI is lineage 1, CAS lineage 3, and LAM, T and H belong to lineage 4.",
+    "Dòng 2 gồm Beijing; EAI là dòng 1; CAS là dòng 3; LAM, T, H thuộc dòng 4."
+   ]
+  },
+  {
+   "id": "L2-m045",
+   "lec": "L2",
+   "topic": "lineages",
+   "src": "L2 p.28",
+   "q": [
+    "The LAM, T and H families belong to which lineage?",
+    "Các họ LAM, T và H thuộc dòng nào?"
+   ],
+   "o": [
+    [
+     "Lineage 2",
+     "Dòng 2"
+    ],
+    [
+     "Lineage 4",
+     "Dòng 4"
+    ],
+    [
+     "Lineage 1",
+     "Dòng 1"
+    ],
+    [
+     "Lineage 5",
+     "Dòng 5"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "These are Euro-American (lineage 4) families.",
+    "Đây là các họ thuộc dòng Âu - Mỹ (dòng 4)."
+   ]
+  },
+  {
+   "id": "L2-m046",
+   "lec": "L2",
+   "topic": "lineages",
+   "src": "L2 p.29",
+   "q": [
+    "In the 2012 study of 221 isolates from northern Vietnam, which two lineages predominated?",
+    "Trong nghiên cứu năm 2012 trên 221 phân lập ở miền Bắc Việt Nam, hai dòng nào chiếm ưu thế?"
+   ],
+   "o": [
+    [
+     "MANU and T",
+     "MANU và T"
+    ],
+    [
+     "CAS and X",
+     "CAS và X"
+    ],
+    [
+     "Beijing and EAI",
+     "Beijing và EAI"
+    ],
+    [
+     "LAM and Haarlem",
+     "LAM và Haarlem"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "Beijing and EAI each made up 38.5% of isolates (Nguyen et al., PLoS One 2012).",
+    "Beijing và EAI mỗi dòng chiếm 38,5% phân lập (Nguyen và cs., PLoS One 2012)."
+   ]
+  },
+  {
+   "id": "L2-m047",
+   "lec": "L2",
+   "topic": "lineages",
+   "src": "L2 p.29",
+   "q": [
+    "What does a spoligotype label such as nvn1 mean on the slide?",
+    "Nhãn spoligotype như nvn1 trên slide có nghĩa gì?"
+   ],
+   "o": [
+    [
+     "A pattern absent from SITVITWEB, found in northern Vietnam",
+     "Mẫu không có trong SITVITWEB, gặp ở miền Bắc Việt Nam"
+    ],
+    [
+     "A strain with proven resistance to every first-line drug",
+     "Chủng đã chứng minh kháng mọi thuốc hàng một"
+    ],
+    [
+     "A new lineage formally defined from whole genome data",
+     "Một dòng mới được định nghĩa chính thức từ dữ liệu toàn hệ gen"
+    ],
+    [
+     "A laboratory control strain used to calibrate membranes",
+     "Chủng chứng phòng xét nghiệm dùng để hiệu chuẩn màng lai"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "The authors assigned nvn (northern Vietnam) names to spoligotypes not found in the database.",
+    "Tác giả đặt tên nvn (northern Vietnam) cho các spoligotype không có trong cơ sở dữ liệu."
+   ]
+  },
+  {
+   "id": "L2-m048",
+   "lec": "L2",
+   "topic": "evolution",
+   "src": "L2 p.31",
+   "q": [
+    "What followed streptomycin monotherapy in the first randomised TB trial of the 1940s?",
+    "Đơn trị streptomycin trong thử nghiệm ngẫu nhiên đầu tiên thập niên 1940 dẫn đến điều gì?"
+   ],
+   "o": [
+    [
+     "Treatment time fell to six months",
+     "Thời gian điều trị giảm còn sáu tháng"
+    ],
+    [
+     "Streptomycin resistance emerged",
+     "Xuất hiện kháng streptomycin"
+    ],
+    [
+     "TB was cured permanently in all cases",
+     "Mọi ca đều khỏi vĩnh viễn"
+    ],
+    [
+     "Rifampicin resistance appeared first",
+     "Kháng rifampicin xuất hiện trước"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "Single-drug therapy selected resistant mutants, which led to combination therapy.",
+    "Dùng đơn thuốc chọn lọc đột biến kháng, từ đó ra đời điều trị phối hợp."
+   ]
+  },
+  {
+   "id": "L2-m049",
+   "lec": "L2",
+   "topic": "evolution",
+   "src": "L2 p.31",
+   "q": [
+    "Which drug's addition in the 1970s helped shorten regimens to about 9-12 months?",
+    "Bổ sung thuốc nào trong thập niên 1970 giúp rút phác đồ còn khoảng 9-12 tháng?"
+   ],
+   "o": [
+    [
+     "Rifampicin",
+     "Rifampicin"
+    ],
+    [
+     "Capreomycin",
+     "Capreomycin"
+    ],
+    [
+     "Thiacetazone",
+     "Thiacetazone"
+    ],
+    [
+     "Delamanid",
+     "Delamanid"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "Rifampicin enabled short-course therapy. Pyrazinamide later shortened it to about 6 to 8 months.",
+    "Rifampicin mở ra điều trị ngắn ngày; sau đó pyrazinamide rút còn khoảng 6 đến 8 tháng."
+   ]
+  },
+  {
+   "id": "L2-m050",
+   "lec": "L2",
+   "topic": "evolution",
+   "src": "L2 p.31",
+   "q": [
+    "Why was combination therapy adopted for TB?",
+    "Vì sao điều trị lao chuyển sang phối hợp thuốc?"
+   ],
+   "o": [
+    [
+     "One mutation rarely protects a cell against several drugs at once",
+     "Một đột biến hiếm khi giúp vi khuẩn kháng nhiều thuốc cùng lúc"
+    ],
+    [
+     "Each extra drug removes the need to complete the full course",
+     "Thêm mỗi thuốc thì không cần dùng đủ liệu trình nữa"
+    ],
+    [
+     "Several drugs force the bacteria to stop mutating altogether",
+     "Nhiều thuốc buộc vi khuẩn ngừng hẳn việc đột biến"
+    ],
+    [
+     "Combined drugs turn latent bacilli into harmless saprophytes",
+     "Phối hợp thuốc biến vi khuẩn tiềm ẩn thành vi khuẩn hoại sinh vô hại"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "Resistance to each drug arises mostly by independent chromosomal mutations, so multiple active drugs suppress single mutants.",
+    "Kháng mỗi thuốc chủ yếu do các đột biến nhiễm sắc thể độc lập, nên nhiều thuốc hiệu lực sẽ diệt các đột biến đơn."
+   ]
+  },
+  {
+   "id": "L2-m051",
+   "lec": "L2",
+   "topic": "dst",
+   "src": "L2 p.32",
+   "q": [
+    "In phenotypic drug susceptibility testing, how is resistance read?",
+    "Trong kháng sinh đồ kiểu hình, kháng thuốc được đọc thế nào?"
+   ],
+   "o": [
+    [
+     "A probe band is absent from a nylon membrane",
+     "Một băng mẫu dò vắng mặt trên màng nylon"
+    ],
+    [
+     "No growth occurs on medium without any drug",
+     "Không mọc trên môi trường không có thuốc"
+    ],
+    [
+     "Growth continues on medium containing the drug",
+     "Vi khuẩn vẫn mọc trên môi trường có thuốc"
+    ],
+    [
+     "Growth is inhibited on medium containing the drug",
+     "Vi khuẩn bị ức chế trên môi trường có thuốc"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "Drug-containing medium is compared with a drug-free control; growth means resistance.",
+    "So sánh môi trường có thuốc với chứng không thuốc; mọc nghĩa là kháng."
+   ]
+  },
+  {
+   "id": "L2-m052",
+   "lec": "L2",
+   "topic": "dst",
+   "src": "L2 p.32",
+   "q": [
+    "Why is phenotypic testing slow for M. tuberculosis?",
+    "Vì sao xét nghiệm kiểu hình với M. tuberculosis chậm?"
+   ],
+   "o": [
+    [
+     "It waits for the patient's antibody response",
+     "Phải chờ người bệnh tạo kháng thể"
+    ],
+    [
+     "It requires months of DNA hybridisation",
+     "Cần lai DNA trong nhiều tháng"
+    ],
+    [
+     "It needs sequencing of each entire genome",
+     "Phải giải trình tự toàn bộ từng hệ gen"
+    ],
+    [
+     "It needs growth of a slow-growing organism",
+     "Phải chờ một vi khuẩn mọc chậm phát triển"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "Culture, then drug culture, both depend on bacterial growth.",
+    "Cả nuôi cấy ban đầu lẫn nuôi cấy có thuốc đều phụ thuộc vi khuẩn mọc."
+   ]
+  },
+  {
+   "id": "L2-m053",
+   "lec": "L2",
+   "topic": "dst",
+   "src": "L2 p.33",
+   "q": [
+    "Which group lists molecular approaches for detecting resistance mutations?",
+    "Nhóm nào liệt kê các cách phân tử để phát hiện đột biến kháng?"
+   ],
+   "o": [
+    [
+     "AFB smear, chest X-ray, tuberculin skin test",
+     "Soi AFB, X-quang phổi, thử tuberculin"
+    ],
+    [
+     "Antibody titres, sputum volume, body weight",
+     "Hiệu giá kháng thể, lượng đờm, cân nặng"
+    ],
+    [
+     "Culture colour, colony shape, symptom scoring",
+     "Màu nuôi cấy, hình khuẩn lạc, chấm điểm triệu chứng"
+    ],
+    [
+     "Molecular beacons, line probe assays, sequencing",
+     "Molecular beacon, line probe assay, giải trình tự"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "Resistance in MTB is mediated by mutations that these DNA-based methods detect.",
+    "Kháng thuốc ở MTB do đột biến, được các phương pháp dựa trên DNA phát hiện."
+   ]
+  },
+  {
+   "id": "L2-m054",
+   "lec": "L2",
+   "topic": "dst",
+   "src": "L2 p.34",
+   "q": [
+    "What does the GeneXpert MTB/RIF cartridge report?",
+    "Hộp xét nghiệm GeneXpert MTB/RIF cho biết điều gì?"
+   ],
+   "o": [
+    [
+     "Isoniazid resistance and the lineage name",
+     "Tình trạng kháng isoniazid và tên dòng vi khuẩn"
+    ],
+    [
+     "Presence of MTB and rifampicin resistance",
+     "Có MTB hay không và tình trạng kháng rifampicin"
+    ],
+    [
+     "Fluoroquinolone resistance and IS6110 pattern",
+     "Kháng fluoroquinolone và mẫu băng IS6110"
+    ],
+    [
+     "Presence of MTB and the complete genome",
+     "Có MTB hay không và toàn bộ hệ gen"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "It is an automated molecular beacon PCR targeting rpoB, usable in peripheral laboratories.",
+    "Đây là PCR molecular beacon tự động nhắm gen rpoB, dùng được ở phòng xét nghiệm tuyến dưới."
+   ]
+  },
+  {
+   "id": "L2-m055",
+   "lec": "L2",
+   "topic": "dst",
+   "src": "L2 p.34",
+   "q": [
+    "In which specimens is Xpert MTB/RIF sensitivity clearly lower?",
+    "Độ nhạy của Xpert MTB/RIF thấp rõ hơn ở loại mẫu nào?"
+   ],
+   "o": [
+    [
+     "Smear-positive, culture-positive sputum",
+     "Đờm soi dương tính và cấy dương tính"
+    ],
+    [
+     "Smear-negative, culture-positive sputum",
+     "Đờm soi âm tính nhưng cấy dương tính"
+    ],
+    [
+     "Samples with very high bacillary load",
+     "Mẫu có tải lượng vi khuẩn rất cao"
+    ],
+    [
+     "Pure cultures of the reference strain",
+     "Canh cấy thuần chủng tham chiếu"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "Boehme et al. found about 98% sensitivity in smear-positive but about 73% in smear-negative culture-positive TB with a single test.",
+    "Boehme và cs. thấy độ nhạy khoảng 98% ở ca soi dương nhưng khoảng 73% ở ca soi âm, cấy dương với một lần xét nghiệm."
+   ]
+  },
+  {
+   "id": "L2-m056",
+   "lec": "L2",
+   "topic": "dst",
+   "src": "L2 p.35",
+   "q": [
+    "Why does Xpert Ultra have a lower limit of detection than Xpert?",
+    "Vì sao Xpert Ultra có giới hạn phát hiện thấp hơn Xpert?"
+   ],
+   "o": [
+    [
+     "It replaces DNA amplification with staining",
+     "Thay khuếch đại DNA bằng nhuộm soi"
+    ],
+    [
+     "It targets one single-copy gene instead of rpoB",
+     "Nhắm một gen một bản sao thay cho rpoB"
+    ],
+    [
+     "It waits for bacterial growth before testing",
+     "Chờ vi khuẩn mọc rồi mới xét nghiệm"
+    ],
+    [
+     "It adds multi-copy IS6110 and IS1081 targets",
+     "Bổ sung đích nhiều bản sao IS6110 và IS1081"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "Extra multi-copy targets and a larger reaction volume raise sensitivity (about 16 versus over 100 CFU/ml).",
+    "Đích nhiều bản sao và thể tích phản ứng lớn hơn làm tăng độ nhạy (khoảng 16 so với hơn 100 CFU/ml)."
+   ]
+  },
+  {
+   "id": "L2-m057",
+   "lec": "L2",
+   "topic": "dst",
+   "src": "L2 p.36",
+   "q": [
+    "In the Dorman et al. multicentre study, what was the trade-off of Xpert Ultra?",
+    "Trong nghiên cứu đa trung tâm của Dorman và cs., Xpert Ultra đánh đổi điều gì?"
+   ],
+   "o": [
+    [
+     "Higher specificity but lower sensitivity",
+     "Độ đặc hiệu cao hơn nhưng độ nhạy thấp hơn"
+    ],
+    [
+     "Lower sensitivity in people living with HIV",
+     "Độ nhạy thấp hơn ở người sống với HIV"
+    ],
+    [
+     "Higher sensitivity but lower specificity",
+     "Độ nhạy cao hơn nhưng độ đặc hiệu thấp hơn"
+    ],
+    [
+     "Faster results but no resistance readout",
+     "Nhanh hơn nhưng không báo được kháng thuốc"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "Sensitivity rose from 83% to 88% while specificity fell from 98% to 96%.",
+    "Độ nhạy tăng từ 83% lên 88%, độ đặc hiệu giảm từ 98% xuống 96%."
+   ]
+  },
+  {
+   "id": "L2-m058",
+   "lec": "L2",
+   "topic": "dst",
+   "src": "L2 p.36",
+   "q": [
+    "Why might Ultra give more false positives in people with a history of TB?",
+    "Vì sao Ultra có thể dương tính giả nhiều hơn ở người có tiền sử lao?"
+   ],
+   "o": [
+    [
+     "Its sensitive targets can detect DNA from non-viable bacilli",
+     "Đích rất nhạy có thể bắt DNA của vi khuẩn không còn sống"
+    ],
+    [
+     "Its melt curve converts every silent mutation into infection",
+     "Đường cong nóng chảy biến mọi đột biến câm thành nhiễm trùng"
+    ],
+    [
+     "Its culture step favours the growth of older dormant cells",
+     "Bước nuôi cấy ưu tiên tế bào ngủ cũ phát triển"
+    ],
+    [
+     "Its cartridge measures antibodies left from the earlier illness",
+     "Hộp xét nghiệm đo kháng thể còn lại từ đợt bệnh cũ"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "Specificity was 93% with a TB history versus 98% for Xpert, and residual DNA from past disease is the usual explanation. PCR cannot tell live from dead cells.",
+    "Ở người có tiền sử lao, độ đặc hiệu là 93% so với 98% của Xpert; DNA tồn dư từ đợt cũ là lời giải thích thường dùng vì PCR không phân biệt sống chết."
+   ]
+  },
+  {
+   "id": "L2-m059",
+   "lec": "L2",
+   "topic": "dst",
+   "src": "L2 p.37",
+   "q": [
+    "What does a line probe assay such as GenoType MTBDRplus mainly detect?",
+    "Line probe assay như GenoType MTBDRplus chủ yếu phát hiện gì?"
+   ],
+   "o": [
+    [
+     "Host antibodies against mycobacterial antigens",
+     "Kháng thể vật chủ chống kháng nguyên mycobacteria"
+    ],
+    [
+     "Bedaquiline and linezolid resistance levels",
+     "Mức kháng bedaquiline và linezolid"
+    ],
+    [
+     "Rifampicin and isoniazid resistance mutations",
+     "Đột biến kháng rifampicin và isoniazid"
+    ],
+    [
+     "Spacer patterns used to name each lineage",
+     "Mẫu đoạn đệm để đặt tên dòng vi khuẩn"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "Amplified DNA hybridises to strip probes for rpoB, katG and inhA. WHO endorsed it in 2008.",
+    "DNA khuếch đại lai với mẫu dò trên dải cho rpoB, katG và inhA. WHO khuyến cáo năm 2008."
+   ]
+  },
+  {
+   "id": "L2-m060",
+   "lec": "L2",
+   "topic": "dst",
+   "src": "L2 p.37",
+   "q": [
+    "On a line probe strip, which result indicates a resistance mutation?",
+    "Trên dải line probe, kết quả nào chỉ ra đột biến kháng?"
+   ],
+   "o": [
+    [
+     "Only the conjugate and amplification controls missing",
+     "Chỉ thiếu băng chứng liên hợp và chứng khuếch đại"
+    ],
+    [
+     "A positive M. tuberculosis complex band by itself",
+     "Chỉ riêng băng phức hợp M. tuberculosis dương tính"
+    ],
+    [
+     "All wild-type bands present and no mutant band",
+     "Đủ mọi băng kiểu dại và không có băng đột biến"
+    ],
+    [
+     "A missing wild-type band or a present mutant band",
+     "Mất băng kiểu dại hoặc xuất hiện băng đột biến"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "Loss of wild-type hybridisation or gain of a mutation probe signal indicates a variant. Failed controls invalidate the strip.",
+    "Mất tín hiệu kiểu dại hoặc có tín hiệu mẫu dò đột biến cho biết có biến thể. Hỏng băng chứng thì kết quả không hợp lệ."
+   ]
+  },
+  {
+   "id": "L2-m061",
+   "lec": "L2",
+   "topic": "dst",
+   "src": "L2 p.38",
+   "q": [
+    "GenoType MTBDRsl was designed to detect resistance to which drugs?",
+    "GenoType MTBDRsl được thiết kế để phát hiện kháng nhóm thuốc nào?"
+   ],
+   "o": [
+    [
+     "Isoniazid and rifampicin only",
+     "Chỉ isoniazid và rifampicin"
+    ],
+    [
+     "Fluoroquinolones and second-line injectables",
+     "Fluoroquinolone và thuốc tiêm hàng hai"
+    ],
+    [
+     "Pyrazinamide and para-aminosalicylic acid",
+     "Pyrazinamide và para-aminosalicylic acid"
+    ],
+    [
+     "Bedaquiline and delamanid",
+     "Bedaquiline và delamanid"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "It is the second-line line probe assay covering FQs and injectable drugs.",
+    "Đây là line probe hàng hai cho FQ và thuốc tiêm."
+   ]
+  },
+  {
+   "id": "L2-m062",
+   "lec": "L2",
+   "topic": "dst",
+   "src": "L2 p.38",
+   "q": [
+    "Cochrane pooled specificity for MTBDRsl is high but sensitivity is moderate. What follows for practice?",
+    "Gộp Cochrane cho thấy MTBDRsl đặc hiệu cao nhưng độ nhạy vừa phải. Hệ quả thực hành là gì?"
+   ],
+   "o": [
+    [
+     "The assay cannot be used on any positive culture",
+     "Không thể dùng xét nghiệm trên canh cấy dương"
+    ],
+    [
+     "A positive result is wrong in most patients tested",
+     "Kết quả dương tính sai ở đa số người được thử"
+    ],
+    [
+     "Culture testing is never needed after a negative strip",
+     "Không bao giờ cần cấy kiểm tra sau dải âm tính"
+    ],
+    [
+     "A negative result does not fully exclude resistance",
+     "Kết quả âm tính không loại trừ hoàn toàn kháng thuốc"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "With pooled sensitivity about 83% for FQ and 77% for injectables, some resistant strains are missed.",
+    "Độ nhạy gộp khoảng 83% với FQ và 77% với thuốc tiêm, nên vẫn bỏ sót một số chủng kháng."
+   ]
+  },
+  {
+   "id": "L2-m063",
+   "lec": "L2",
+   "topic": "evolution",
+   "src": "L2 p.39",
+   "q": [
+    "In the KwaZulu-Natal XDR clone, which resistance mutations arose earliest?",
+    "Ở dòng XDR KwaZulu-Natal, đột biến kháng nào xuất hiện sớm nhất?"
+   ],
+   "o": [
+    [
+     "Isoniazid (katG S315T) and streptomycin (gidB)",
+     "Isoniazid (katG S315T) và streptomycin (gidB)"
+    ],
+    [
+     "Kanamycin (rrs 1400) and ofloxacin (gyrA)",
+     "Kanamycin (rrs 1400) và ofloxacin (gyrA)"
+    ],
+    [
+     "Rifampicin (rpoB D435G) and ofloxacin (gyrA)",
+     "Rifampicin (rpoB D435G) và ofloxacin (gyrA)"
+    ],
+    [
+     "Rifampicin (rpoB L452P) and pyrazinamide (pncA)",
+     "Rifampicin (rpoB L452P) và pyrazinamide (pncA)"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "Cohen et al. dated katG S315T and a gidB deletion to about 1957, before MDR (about 1984) and XDR (about 1995).",
+    "Cohen và cs. định niên đại katG S315T và mất đoạn gidB khoảng 1957, trước MDR (khoảng 1984) và XDR (khoảng 1995)."
+   ]
+  },
+  {
+   "id": "L2-m064",
+   "lec": "L2",
+   "topic": "evolution",
+   "src": "L2 p.39-41",
+   "q": [
+    "What does the dated tree of the Tugela Ferry XDR clone show about how XDR arose?",
+    "Cây định niên đại của dòng XDR Tugela Ferry cho thấy XDR hình thành thế nào?"
+   ],
+   "o": [
+    [
+     "One mutation that conferred all resistance at once",
+     "Một đột biến duy nhất gây kháng mọi thuốc cùng lúc"
+    ],
+    [
+     "Transfer of a resistance plasmid between species",
+     "Chuyển plasmid kháng thuốc giữa các loài"
+    ],
+    [
+     "Stepwise accumulation of mutations over decades",
+     "Tích lũy đột biến từng bước qua nhiều thập kỷ"
+    ],
+    [
+     "Sudden resistance that appeared only during the outbreak",
+     "Kháng đột ngột chỉ xuất hiện trong vụ dịch"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "Resistance was added in successive steps, mostly long before the outbreak was recognised.",
+    "Kháng thuốc được cộng dồn theo bước, phần lớn từ lâu trước khi vụ dịch được phát hiện."
+   ]
+  },
+  {
+   "id": "L2-m065",
+   "lec": "L2",
+   "topic": "evolution",
+   "src": "L2 p.40",
+   "q": [
+    "In the Central Asian Beijing outbreak (CAO) study, what was associated with transmission success?",
+    "Trong nghiên cứu vụ dịch Beijing Trung Á (CAO), yếu tố nào liên quan đến khả năng lây thành công?"
+   ],
+   "o": [
+    [
+     "Compensatory mutations alongside drug resistance",
+     "Đột biến bù trừ đi kèm kháng thuốc"
+    ],
+    [
+     "Absence of any change in RNA polymerase genes",
+     "Không có thay đổi nào ở gen RNA polymerase"
+    ],
+    [
+     "Full susceptibility to all first-line medicines",
+     "Nhạy hoàn toàn với mọi thuốc hàng một"
+    ],
+    [
+     "Loss of every resistance mutation over time",
+     "Mất dần mọi đột biến kháng thuốc"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "Merker et al. linked putative compensatory mutations to transmission success and higher resistance rates.",
+    "Merker và cs. liên hệ đột biến bù trừ với lây truyền thành công và tỷ lệ kháng cao hơn."
+   ]
+  },
+  {
+   "id": "L2-m066",
+   "lec": "L2",
+   "topic": "evolution",
+   "src": "L2 p.42",
+   "q": [
+    "What did genome dating of the long-running MDR outbreak strain in Argentina reveal?",
+    "Định niên đại hệ gen của chủng gây dịch MDR kéo dài ở Argentina cho thấy gì?"
+   ],
+   "o": [
+    [
+     "The strain remained susceptible until the year 2010",
+     "Chủng vẫn nhạy thuốc cho đến năm 2010"
+    ],
+    [
+     "MDR first appeared after bedaquiline was introduced",
+     "MDR chỉ xuất hiện sau khi dùng bedaquiline"
+    ],
+    [
+     "MDR was present by about 1973, long before detection",
+     "MDR đã có khoảng năm 1973, lâu trước khi phát hiện"
+    ],
+    [
+     "Resistance came from a single hospital in the 2000s",
+     "Kháng thuốc bắt nguồn từ một bệnh viện thập niên 2000"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "Eldholm et al. estimated isoniazid, streptomycin and rifampicin resistance by around 1973, with more by 1979. Note: the slide labels the strains LAM, while published work places the outbreak M strain in the Haarlem family.",
+    "Eldholm và cs. ước tính kháng isoniazid, streptomycin, rifampicin từ khoảng 1973, thêm nữa vào 1979. Lưu ý: slide ghi LAM, còn công bố xếp chủng M gây dịch vào họ Haarlem."
+   ]
+  },
+  {
+   "id": "L2-m067",
+   "lec": "L2",
+   "topic": "evolution",
+   "src": "L2 p.43",
+   "q": [
+    "In a whole-genome study of 1,000 Russian isolates, what characterised the two major Beijing clades?",
+    "Trong nghiên cứu hệ gen 1.000 phân lập ở Nga, hai nhánh Beijing lớn có đặc điểm gì?"
+   ],
+   "o": [
+    [
+     "No mutations in any RNA polymerase gene",
+     "Không có đột biến nào ở gen RNA polymerase"
+    ],
+    [
+     "Frequent MDR genotypes with compensatory mutations",
+     "Kiểu gen MDR thường gặp kèm đột biến bù trừ"
+    ],
+    [
+     "Identical resistance patterns to lineage 4",
+     "Kiểu kháng giống hệt dòng 4"
+    ],
+    [
+     "Uniform susceptibility to all first-line drugs",
+     "Đồng loạt nhạy với mọi thuốc hàng một"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "Casali et al. found MDR in 87% of the major clades, with rpoA or rpoC compensatory changes associated with the common rpoB mutation.",
+    "Casali và cs. thấy MDR ở 87% các nhánh lớn, đột biến bù trừ rpoA hoặc rpoC đi kèm đột biến rpoB phổ biến."
+   ]
+  },
+  {
+   "id": "L2-m068",
+   "lec": "L2",
+   "topic": "evolution",
+   "src": "L2 p.44",
+   "q": [
+    "What is a compensatory mutation in drug-resistant M. tuberculosis?",
+    "Đột biến bù trừ ở M. tuberculosis kháng thuốc là gì?"
+   ],
+   "o": [
+    [
+     "A secondary change that restores fitness lost to resistance",
+     "Thay đổi thứ cấp phục hồi độ thích nghi mất do kháng thuốc"
+    ],
+    [
+     "A laboratory artefact produced during culture testing",
+     "Sai lệch nhân tạo sinh ra khi nuôi cấy xét nghiệm"
+    ],
+    [
+     "A second change that always reverses the drug resistance",
+     "Thay đổi thứ hai luôn đảo ngược tình trạng kháng thuốc"
+    ],
+    [
+     "A host mutation that improves the immune response to TB",
+     "Đột biến ở vật chủ giúp tăng đáp ứng miễn dịch với lao"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "Resistance mutations can carry a growth cost that later mutations offset while resistance is kept.",
+    "Đột biến kháng có thể làm giảm khả năng sinh trưởng; đột biến sau bù lại mà vẫn giữ tính kháng."
+   ]
+  },
+  {
+   "id": "L2-m069",
+   "lec": "L2",
+   "topic": "evolution",
+   "src": "L2 p.44",
+   "q": [
+    "Compensatory mutations for rifampicin resistance are typically found in which other genes?",
+    "Đột biến bù trừ cho kháng rifampicin thường nằm ở những gen khác nào?"
+   ],
+   "o": [
+    [
+     "embB and pncA",
+     "embB và pncA"
+    ],
+    [
+     "rpoA and rpoC",
+     "rpoA và rpoC"
+    ],
+    [
+     "katG and inhA",
+     "katG và inhA"
+    ],
+    [
+     "gyrA and gyrB",
+     "gyrA và gyrB"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "rpoA, rpoB and rpoC encode RNA polymerase subunits; Comas et al. described compensatory changes in them.",
+    "rpoA, rpoB, rpoC mã hóa các tiểu đơn vị RNA polymerase; Comas và cs. mô tả đột biến bù trừ ở đây."
+   ]
+  },
+  {
+   "id": "L2-m070",
+   "lec": "L2",
+   "topic": "evolution",
+   "src": "L2 p.44",
+   "q": [
+    "Which statement about rifampicin and isoniazid hotspot mutations is correct?",
+    "Phát biểu nào đúng về các đột biến điểm nóng kháng rifampicin và isoniazid?"
+   ],
+   "o": [
+    [
+     "Both codon 531 and codon 315 belong to the DNA gyrase gene gyrA",
+     "Cả codon 531 và codon 315 đều thuộc gen DNA gyrase gyrA"
+    ],
+    [
+     "rpoB codon 531 relates to rifampicin, katG codon 315 to isoniazid",
+     "Codon 531 của rpoB gắn với rifampicin, codon 315 của katG với isoniazid"
+    ],
+    [
+     "Codon 315 of rpoB is the main cause of rifampicin resistance",
+     "Codon 315 của rpoB là nguyên nhân chính gây kháng rifampicin"
+    ],
+    [
+     "rpoB codon 531 relates to isoniazid, katG codon 315 to rifampicin",
+     "Codon 531 của rpoB gắn với isoniazid, codon 315 của katG với rifampicin"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "The slide lists Ser315Leu among rpoB mutations; the well documented hotspots are rpoB Ser531Leu (S450L in MTB numbering) and katG Ser315Thr.",
+    "Slide ghi Ser315Leu trong nhóm rpoB; điểm nóng được ghi nhận rõ là rpoB Ser531Leu (S450L theo số MTB) và katG Ser315Thr."
+   ]
+  },
+  {
+   "id": "L2-m071",
+   "lec": "L2",
+   "topic": "evolution",
+   "src": "L2 p.45",
+   "q": [
+    "What does epistasis mean in the context of TB drug resistance?",
+    "Epistasis nghĩa là gì trong bối cảnh kháng thuốc lao?"
+   ],
+   "o": [
+    [
+     "The effect of one mutation depends on other mutations or background",
+     "Tác động của một đột biến phụ thuộc đột biến khác hoặc nền di truyền"
+    ],
+    [
+     "A drug directly creates the exact mutation the bacterium needs",
+     "Thuốc trực tiếp tạo ra đúng đột biến mà vi khuẩn cần"
+    ],
+    [
+     "Each mutation acts independently and effects simply add together",
+     "Mỗi đột biến tác động độc lập và hiệu ứng chỉ cộng đơn thuần"
+    ],
+    [
+     "Resistance genes move between strains on mobile plasmids",
+     "Gen kháng chuyển giữa các chủng qua plasmid di động"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "Interactions can affect fitness and resistance level, and genetic background such as lineage matters.",
+    "Tương tác có thể ảnh hưởng độ thích nghi và mức kháng, nền di truyền như dòng vi khuẩn cũng quan trọng."
+   ]
+  },
+  {
+   "id": "L2-m072",
+   "lec": "L2",
+   "topic": "evolution",
+   "src": "L2 p.45",
+   "q": [
+    "Which three elements form the epistasis triangle on the slide?",
+    "Ba thành phần nào tạo thành tam giác epistasis trên slide?"
+   ],
+   "o": [
+    [
+     "Genetic background, resistance mutations, compensatory mutations",
+     "Nền di truyền, đột biến kháng, đột biến bù trừ"
+    ],
+    [
+     "Smear result, culture result, chest X-ray finding",
+     "Kết quả soi, kết quả cấy, hình ảnh X-quang"
+    ],
+    [
+     "Plasmid transfer, phage infection, natural transformation",
+     "Chuyển plasmid, nhiễm phage, biến nạp tự nhiên"
+    ],
+    [
+     "Patient age, treatment duration, ventilation of the room",
+     "Tuổi người bệnh, thời gian điều trị, độ thông khí"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "The three interact to determine the resistance phenotype and its cost.",
+    "Ba yếu tố tương tác quyết định kiểu hình kháng và cái giá phải trả."
+   ]
+  },
+  {
+   "id": "L2-m073",
+   "lec": "L2",
+   "topic": "drug-resistance",
+   "src": "L2 p.47",
+   "q": [
+    "According to the key takeaways, what drives the rise of drug resistance in TB?",
+    "Theo phần tổng kết, điều gì thúc đẩy kháng thuốc lao gia tăng?"
+   ],
+   "o": [
+    [
+     "Complete adherence to a suitable drug regimen",
+     "Tuân thủ đầy đủ một phác đồ phù hợp"
+    ],
+    [
+     "Wider use of rapid molecular susceptibility tests",
+     "Dùng rộng rãi xét nghiệm kháng thuốc nhanh"
+    ],
+    [
+     "Better ventilation of homes and hospital wards",
+     "Cải thiện thông khí nhà ở và buồng bệnh"
+    ],
+    [
+     "Inadequate or irregular exposure to TB drugs",
+     "Tiếp xúc thuốc lao không đủ hoặc không đều"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "Poor regimens and interrupted therapy select resistant mutants; transmission then spreads them.",
+    "Phác đồ kém và điều trị ngắt quãng chọn lọc đột biến kháng, sau đó lây truyền làm chúng lan rộng."
+   ]
+  }
+ ],
+ "essay": [
+  {
+   "id": "L2-e001",
+   "lec": "L2",
+   "topic": "transmission",
+   "src": "L2 p.6-7",
+   "q": [
+    "Explain how TB is transmitted and analyse the index-case, contact and environmental factors that change the risk. Propose two practical controls for a crowded ward.",
+    "Giải thích cách lao lây truyền và phân tích các yếu tố thuộc ca nguồn, người tiếp xúc và môi trường làm thay đổi nguy cơ. Đề xuất hai biện pháp thực tế cho một buồng bệnh đông."
+   ],
+   "model": [
+    "TB spreads when a person with active pulmonary or laryngeal disease releases airborne particles by coughing, sneezing, speaking or singing, and another person inhales them into the alveoli. It does not spread through touch, utensils or blood. On the source side, a high bacillary load and cough raise risk, while effective treatment and a mask lower it. For the contact, close and frequent exposure increases the chance of infection, young children and older people are more likely to develop disease, and an N95 respirator offers protection. Poor ventilation, small rooms and long exposure raise risk; ultraviolet light kills bacilli. In a crowded ward, staff can identify and treat infectious patients early and separate them, and improve ventilation, possibly with germicidal UV and respirators for staff.",
+    "Lao lây khi người mắc lao phổi hoặc thanh quản hoạt động phát tán hạt trong không khí qua ho, hắt hơi, nói hoặc hát, và người khác hít vào tới phế nang. Lao không lây qua chạm, bát đũa hay máu. Về ca nguồn, tải lượng vi khuẩn cao và ho làm tăng nguy cơ, điều trị hiệu quả và đeo khẩu trang làm giảm. Về người tiếp xúc, tiếp xúc gần và thường xuyên làm tăng khả năng nhiễm, trẻ nhỏ và người già dễ phát bệnh hơn, khẩu trang N95 giúp bảo vệ. Thông khí kém, phòng nhỏ và phơi nhiễm lâu làm tăng nguy cơ; tia cực tím diệt trực khuẩn. Ở buồng đông, cần phát hiện, điều trị sớm và cách ly người có khả năng lây, đồng thời tăng thông khí, có thể thêm đèn UV diệt khuẩn và khẩu trang lọc cho nhân viên."
+   ],
+   "rubric": [
+    [
+     "Describes airborne inhalation and excludes false routes",
+     "Mô tả đúng đường hít qua không khí và loại các đường sai"
+    ],
+    [
+     "Covers source, contact and environment factors",
+     "Bao quát yếu tố ca nguồn, người tiếp xúc và môi trường"
+    ],
+    [
+     "Proposes two justified controls",
+     "Đề xuất hai biện pháp có lý giải"
+    ]
+   ]
+  },
+  {
+   "id": "L2-e002",
+   "lec": "L2",
+   "topic": "immunity",
+   "src": "L2 p.8-9",
+   "q": [
+    "Trace the immune response after inhalation of M. tuberculosis and relate it to latent infection versus active disease.",
+    "Trình bày đáp ứng miễn dịch sau khi hít M. tuberculosis và liên hệ với nhiễm tiềm ẩn so với bệnh hoạt động."
+   ],
+   "model": [
+    "Alveolar macrophages and dendritic cells take up the bacilli and carry them to lymph nodes. There they process antigens and present them to CD4 helper T cells, which release cytokines that strengthen macrophage killing and help activate cytotoxic T cells and B cells. Cell-mediated immunity is the main defence because the bacterium lives inside cells; antibodies play a smaller role than the slide diagram may suggest. When the response contains the bacteria, the person has latent infection: no symptoms and no transmission, but a lifetime risk of progression of about 5 to 10 percent. When containment fails, for example with HIV-related CD4 loss, the bacteria multiply and cause active disease that may spread to others.",
+    "Đại thực bào phế nang và tế bào tua bắt giữ trực khuẩn rồi đưa về hạch. Tại đó chúng xử lý và trình diện kháng nguyên cho tế bào CD4, CD4 tiết cytokine tăng khả năng diệt khuẩn của đại thực bào và giúp hoạt hóa T gây độc và tế bào B. Miễn dịch qua trung gian tế bào là hàng phòng thủ chính vì vi khuẩn sống trong tế bào; kháng thể đóng vai trò nhỏ hơn so với cảm giác từ sơ đồ. Khi đáp ứng khống chế được, người đó nhiễm tiềm ẩn: không triệu chứng, không lây, nguy cơ tiến triển trong đời khoảng 5 đến 10 phần trăm. Khi khống chế thất bại, ví dụ do mất CD4 ở người HIV, vi khuẩn nhân lên gây bệnh hoạt động và có thể lây."
+   ],
+   "rubric": [
+    [
+     "Orders uptake, transport, presentation and activation",
+     "Nêu đúng trình tự bắt giữ, vận chuyển, trình diện, hoạt hóa"
+    ],
+    [
+     "Explains the central role of CD4 cells and cell-mediated immunity",
+     "Giải thích vai trò trung tâm của CD4 và miễn dịch tế bào"
+    ],
+    [
+     "Contrasts latent infection with active disease",
+     "Phân biệt nhiễm tiềm ẩn và bệnh hoạt động"
+    ]
+   ]
+  },
+  {
+   "id": "L2-e003",
+   "lec": "L2",
+   "topic": "drug-resistance",
+   "src": "L2 p.11-12",
+   "q": [
+    "Compare the definitions of DS-TB, MDR-TB, pre-XDR-TB and XDR-TB before and after 2021, and discuss why the definitions changed.",
+    "So sánh định nghĩa DS-TB, MDR-TB, pre-XDR-TB và XDR-TB trước và sau năm 2021, và bàn lý do thay đổi."
+   ],
+   "model": [
+    "DS-TB remains susceptible to the key drugs and is treated with first-line medicines for 4 to 6 months. MDR-TB resists at least isoniazid and rifampicin. In the earlier scheme on the slide, XDR-TB meant MDR-TB also resistant to a fluoroquinolone and a second-line injectable. Since 2021, pre-XDR-TB is MDR or rifampicin-resistant TB with fluoroquinolone resistance, and XDR-TB adds resistance to at least one other Group A drug, bedaquiline or linezolid. The change reflects current treatment: injectables are less used, while fluoroquinolones, bedaquiline and linezolid are the most important drugs, so losing them defines the hardest cases. Laboratories must therefore be able to test these drugs.",
+    "DS-TB còn nhạy với các thuốc chính và điều trị bằng thuốc hàng một 4 đến 6 tháng. MDR-TB kháng ít nhất isoniazid và rifampicin. Theo cách phân loại cũ trên slide, XDR-TB là MDR kèm kháng một fluoroquinolone và một thuốc tiêm hàng hai. Từ 2021, pre-XDR là MDR hoặc kháng rifampicin kèm kháng fluoroquinolone, còn XDR thêm kháng ít nhất một thuốc nhóm A khác là bedaquiline hoặc linezolid. Sự thay đổi phản ánh điều trị hiện nay: thuốc tiêm ít dùng hơn, còn fluoroquinolone, bedaquiline và linezolid là quan trọng nhất, nên mất chúng xác định những ca khó nhất. Vì vậy phòng xét nghiệm phải thử được các thuốc này."
+   ],
+   "rubric": [
+    [
+     "Gives all four definitions correctly",
+     "Nêu đúng cả bốn định nghĩa"
+    ],
+    [
+     "States the specific 2021 change",
+     "Chỉ rõ thay đổi năm 2021"
+    ],
+    [
+     "Links the change to drug importance and testing needs",
+     "Liên hệ thay đổi với vai trò thuốc và nhu cầu xét nghiệm"
+    ]
+   ]
+  },
+  {
+   "id": "L2-e004",
+   "lec": "L2",
+   "topic": "epidemiology",
+   "src": "L2 p.13-18",
+   "q": [
+    "Using the 2019 data in the lecture, discuss the global distribution of TB and why the gap between incidence and notification matters for Viet Nam.",
+    "Dựa trên số liệu 2019 trong bài, bàn về phân bố lao toàn cầu và vì sao khoảng cách giữa số mắc và số báo cáo quan trọng với Việt Nam."
+   ],
+   "model": [
+    "In 2019 about 10 million people fell ill, and about 1.2 million HIV-negative people plus 208,000 people with HIV died. South-East Asia held 44 percent of cases, Africa 25 percent and the Western Pacific 18 percent; eight countries accounted for two thirds, led by India. Viet Nam was on the TB and MDR-TB high-burden lists and among the ten countries with the largest notification gaps in the slide's figure. A gap means people are undiagnosed or unreported. Untreated people continue to transmit, and resistant strains may go unrecognised, so case finding, rapid molecular testing and reporting from all providers are needed. These figures describe 2019 and should be updated from the latest WHO report before use.",
+    "Năm 2019 khoảng 10 triệu người mắc lao, khoảng 1,2 triệu người HIV âm tính và 208.000 người nhiễm HIV tử vong. Đông Nam Á chiếm 44 phần trăm số ca, châu Phi 25 phần trăm, Tây Thái Bình Dương 18 phần trăm; tám nước chiếm hai phần ba, đứng đầu là Ấn Độ. Việt Nam nằm trong danh sách gánh nặng cao về lao và MDR-TB, và trong mười nước có khoảng cách báo cáo lớn nhất trên hình của slide. Khoảng cách nghĩa là người bệnh chưa được chẩn đoán hoặc báo cáo. Người không được điều trị tiếp tục lây, chủng kháng có thể không được nhận ra, nên cần phát hiện ca bệnh, xét nghiệm phân tử nhanh và báo cáo từ mọi cơ sở. Đây là số liệu năm 2019, cần cập nhật từ báo cáo WHO mới nhất khi sử dụng."
+   ],
+   "rubric": [
+    [
+     "Reports key 2019 figures with their year",
+     "Nêu các số liệu chính kèm năm"
+    ],
+    [
+     "Explains causes and consequences of the gap",
+     "Giải thích nguyên nhân và hệ quả của khoảng cách"
+    ],
+    [
+     "Proposes relevant actions for Viet Nam",
+     "Đề xuất hành động phù hợp cho Việt Nam"
+    ]
+   ]
+  },
+  {
+   "id": "L2-e005",
+   "lec": "L2",
+   "topic": "diagnostics",
+   "src": "L2 p.17-18",
+   "q": [
+    "Compare culture, AFB smear, chest radiography and molecular testing for diagnosing active TB.",
+    "So sánh nuôi cấy, soi AFB, X-quang phổi và xét nghiệm phân tử trong chẩn đoán lao hoạt động."
+   ],
+   "model": [
+    "Culture is the reference standard and supports drug testing, but it takes weeks and needs biosafety facilities. Smear microscopy is cheap and fast, yet it has low sensitivity, especially in people with HIV, and cannot separate drug-resistant from susceptible TB. Chest X-ray shows changes compatible with TB and helps screening, but it is not specific to the organism. Molecular tests such as Xpert detect M. tuberculosis and rifampicin resistance within hours; their sensitivity is lower in smear-negative disease and they cannot show whether the DNA comes from live cells. A sensible pathway starts with symptoms and imaging, uses a rapid molecular test on sputum, and keeps culture for confirmation and full susceptibility testing.",
+    "Nuôi cấy là chuẩn tham chiếu và cho phép làm kháng sinh đồ nhưng mất nhiều tuần và cần cơ sở an toàn sinh học. Soi đờm rẻ, nhanh nhưng độ nhạy thấp, nhất là ở người HIV, và không phân biệt được lao kháng hay nhạy. X-quang phổi cho tổn thương phù hợp lao, hữu ích để sàng lọc nhưng không đặc hiệu cho tác nhân. Xét nghiệm phân tử như Xpert phát hiện M. tuberculosis và kháng rifampicin trong vài giờ; độ nhạy thấp hơn ở lao soi âm và không cho biết DNA đến từ tế bào sống hay không. Lộ trình hợp lý: bắt đầu từ triệu chứng và hình ảnh, xét nghiệm phân tử nhanh trên đờm, giữ nuôi cấy để khẳng định và làm kháng sinh đồ đầy đủ."
+   ],
+   "rubric": [
+    [
+     "Gives a strength and a limit for each method",
+     "Nêu một điểm mạnh và một hạn chế của mỗi phương pháp"
+    ],
+    [
+     "Addresses resistance detection",
+     "Đề cập phát hiện kháng thuốc"
+    ],
+    [
+     "Proposes a logical diagnostic pathway",
+     "Đề xuất lộ trình chẩn đoán hợp lý"
+    ]
+   ]
+  },
+  {
+   "id": "L2-e006",
+   "lec": "L2",
+   "topic": "genotyping",
+   "src": "L2 p.19-24",
+   "q": [
+    "Compare IS6110 RFLP, spoligotyping and MIRU-VNTR: principle, output, speed and discrimination.",
+    "So sánh IS6110 RFLP, spoligotyping và MIRU-VNTR về nguyên lý, kết quả đầu ra, tốc độ và khả năng phân biệt."
+   ],
+   "model": [
+    "IS6110 RFLP cuts genomic DNA with PvuII, separates fragments, blots them and probes IS6110; the output is a band pattern reflecting copy number and position. It discriminates well but needs much DNA from culture, is slow and is hard to compare between laboratories, and it resolves poorly strains with few copies. Spoligotyping amplifies the spacers of the direct repeat locus with primers in the repeats and hybridises them to a membrane; the output is a binary presence or absence code. It is fast, works on small DNA amounts and suits lineage assignment, but discrimination is limited. MIRU-VNTR amplifies several tandem repeat loci and records copy numbers as a digit code; it is digital and portable, and the 15 or 24 locus sets give discrimination comparable to IS6110 RFLP, especially when combined with spoligotyping.",
+    "IS6110 RFLP cắt DNA bộ gen bằng PvuII, tách đoạn, chuyển màng và lai mẫu dò IS6110; kết quả là mẫu băng phản ánh số bản sao và vị trí. Phương pháp phân biệt tốt nhưng cần nhiều DNA từ canh cấy, chậm, khó so sánh giữa phòng xét nghiệm và kém với chủng ít bản sao. Spoligotyping khuếch đại các đoạn đệm của locus lặp trực tiếp bằng mồi nằm trong vùng lặp rồi lai lên màng; kết quả là mã nhị phân có hoặc không. Phương pháp nhanh, cần ít DNA, hợp để xếp dòng nhưng phân biệt hạn chế. MIRU-VNTR khuếch đại nhiều locus lặp nối tiếp và ghi số bản lặp thành mã số; dữ liệu số, dễ trao đổi, bộ 15 hoặc 24 locus phân biệt tương đương IS6110 RFLP, nhất là khi kết hợp spoligotyping."
+   ],
+   "rubric": [
+    [
+     "Explains the principle of each method",
+     "Giải thích nguyên lý từng phương pháp"
+    ],
+    [
+     "Contrasts band, binary and numeric outputs",
+     "Đối chiếu kết quả dạng băng, nhị phân, số"
+    ],
+    [
+     "Ranks speed and discrimination with reasons",
+     "So sánh tốc độ và độ phân biệt có lý do"
+    ]
+   ]
+  },
+  {
+   "id": "L2-e007",
+   "lec": "L2",
+   "topic": "genotyping",
+   "src": "L2 p.25-26",
+   "q": [
+    "Explain what whole genome sequencing adds to TB typing and what care is needed when interpreting SNP differences.",
+    "Giải thích giải trình tự toàn bộ hệ gen bổ sung gì cho định típ lao và cần lưu ý gì khi diễn giải khác biệt SNP."
+   ],
+   "model": [
+    "The M. tuberculosis genome is about 4.4 million base pairs, and variation can occur anywhere. Earlier methods read only selected regions, so WGS finds more differences and separates strains that share an IS6110, spoligotype or MIRU pattern. It also reports lineage and many known resistance mutations from the same data. SNPs may be synonymous, non-synonymous or intergenic. Interpretation needs care: a small SNP distance supports recent linkage but does not prove direction of transmission; thresholds depend on the pipeline and setting; mixed infections, incomplete sampling and low coverage can mislead. Genomic results should therefore be combined with contact and exposure data.",
+    "Hệ gen M. tuberculosis khoảng 4,4 triệu cặp bazơ và biến thể có thể ở bất kỳ đâu. Phương pháp cũ chỉ đọc vài vùng, nên WGS tìm được nhiều khác biệt hơn và tách được các chủng trùng mẫu IS6110, spoligotype hay MIRU. Cùng dữ liệu đó còn cho biết dòng vi khuẩn và nhiều đột biến kháng đã biết. SNP có thể đồng nghĩa, không đồng nghĩa hoặc liên gen. Cần thận trọng khi diễn giải: khoảng cách SNP nhỏ ủng hộ liên hệ gần nhưng không chứng minh chiều lây; ngưỡng phụ thuộc quy trình phân tích và bối cảnh; nhiễm hỗn hợp, lấy mẫu thiếu và độ phủ thấp có thể gây sai. Vì vậy cần kết hợp dữ liệu hệ gen với thông tin tiếp xúc."
+   ],
+   "rubric": [
+    [
+     "States the resolution advantage",
+     "Nêu ưu thế độ phân giải"
+    ],
+    [
+     "Mentions resistance and lineage information",
+     "Đề cập thông tin kháng thuốc và dòng"
+    ],
+    [
+     "Discusses at least two interpretive limits",
+     "Bàn ít nhất hai giới hạn diễn giải"
+    ]
+   ]
+  },
+  {
+   "id": "L2-e008",
+   "lec": "L2",
+   "topic": "lineages",
+   "src": "L2 p.27-29",
+   "q": [
+    "Describe how strain typing supports an epidemiological investigation and interpret the pattern of Beijing and EAI strains in northern Vietnam.",
+    "Mô tả cách định típ chủng hỗ trợ điều tra dịch tễ và diễn giải phân bố chủng Beijing, EAI ở miền Bắc Việt Nam."
+   ],
+   "model": [
+    "Isolates are typed and divided into clustered and unique genotypes. Clusters suggest recent transmission, which investigators then test by looking for household, hospital, community or international links; unique genotypes more often reflect reactivation or importation. Sampling gaps and common endemic strains can distort both readings. In the 2012 study of 221 isolates, Beijing and EAI each accounted for 38.5 percent. EAI4-VNM was associated with older patients, while Beijing was associated with younger urban patients and high clustering. The authors inferred that Beijing strains are replacing local ones. This is a cross-sectional observation, so it suggests expansion but does not prove it.",
+    "Các phân lập được định típ và chia thành nhóm gom cụm và đơn lẻ. Cụm gợi ý lây gần đây, sau đó điều tra viên kiểm tra liên hệ hộ gia đình, bệnh viện, cộng đồng hoặc quốc tế; kiểu gen đơn lẻ thường phản ánh tái hoạt hoặc du nhập. Lấy mẫu thiếu và chủng lưu hành phổ biến có thể làm sai cả hai cách đọc. Trong nghiên cứu năm 2012 trên 221 phân lập, Beijing và EAI mỗi dòng chiếm 38,5 phần trăm. EAI4-VNM gắn với người lớn tuổi, còn Beijing gắn với người trẻ ở đô thị và tỷ lệ gom cụm cao. Tác giả suy ra Beijing đang thay thế chủng bản địa. Đây là quan sát cắt ngang nên gợi ý sự lan rộng chứ chưa chứng minh."
+   ],
+   "rubric": [
+    [
+     "Explains clustered versus unique interpretation",
+     "Giải thích ý nghĩa gom cụm và đơn lẻ"
+    ],
+    [
+     "Summarises the Vietnam findings",
+     "Tóm tắt đúng kết quả ở Việt Nam"
+    ],
+    [
+     "States the limits of the inference",
+     "Nêu giới hạn của suy luận"
+    ]
+   ]
+  },
+  {
+   "id": "L2-e009",
+   "lec": "L2",
+   "topic": "evolution",
+   "src": "L2 p.31",
+   "q": [
+    "Explain how the history of anti-TB regimens illustrates the emergence of resistance and the logic of combination therapy.",
+    "Giải thích lịch sử phác đồ chống lao minh họa sự xuất hiện kháng thuốc và logic điều trị phối hợp như thế nào."
+   ],
+   "model": [
+    "Streptomycin given alone in the 1940s quickly selected resistant bacilli. Adding para-aminosalicylic acid and then isoniazid produced effective combinations, but treatment lasted up to 24 months. Ethambutol replaced PAS, rifampicin in the 1970s cut duration to about 9 to 12 months, and pyrazinamide replaced streptomycin for 6 to 8 month oral regimens. Resistance arises mainly by chromosomal mutations, and it is very unlikely that one bacterium carries independent mutations against several active drugs, so combinations protect each component. Inadequate or irregular exposure breaks this protection and allows stepwise accumulation toward MDR and XDR, which then spread by transmission.",
+    "Streptomycin dùng đơn độc trong thập niên 1940 nhanh chóng chọn lọc trực khuẩn kháng. Thêm para-aminosalicylic acid rồi isoniazid tạo phối hợp hiệu quả nhưng điều trị kéo dài tới 24 tháng. Ethambutol thay PAS, rifampicin trong thập niên 1970 rút còn khoảng 9 đến 12 tháng, pyrazinamide thay streptomycin tạo phác đồ uống 6 đến 8 tháng. Kháng thuốc chủ yếu do đột biến nhiễm sắc thể, và rất khó để một vi khuẩn mang sẵn các đột biến độc lập chống nhiều thuốc hiệu lực, nên phối hợp bảo vệ lẫn nhau. Tiếp xúc thuốc không đủ hoặc không đều phá lớp bảo vệ này, cho phép tích lũy từng bước tới MDR và XDR rồi lây lan."
+   ],
+   "rubric": [
+    [
+     "Outlines the sequence of regimens",
+     "Nêu trình tự các phác đồ"
+    ],
+    [
+     "Explains selection and combination logic",
+     "Giải thích chọn lọc và logic phối hợp"
+    ],
+    [
+     "Links poor exposure to stepwise resistance",
+     "Liên hệ tiếp xúc thuốc kém với kháng từng bước"
+    ]
+   ]
+  },
+  {
+   "id": "L2-e010",
+   "lec": "L2",
+   "topic": "dst",
+   "src": "L2 p.32-38",
+   "q": [
+    "Compare phenotypic and genotypic drug susceptibility testing, including line probe assays.",
+    "So sánh kháng sinh đồ kiểu hình và kiểu gen, bao gồm line probe assay."
+   ],
+   "model": [
+    "Phenotypic testing grows the organism with and without drug and calls resistance when growth persists. It measures the actual effect whatever the mechanism, but takes weeks and is less reproducible for some drugs. Genotypic methods detect mutations by molecular beacons, line probes or sequencing and give results in hours or days. Line probe assays show loss of wild-type bands or gain of mutant bands for targets such as rpoB, katG, inhA, gyrA and rrs. Their specificity is high, but sensitivity is incomplete because not all resistance mechanisms are probed, and some detected variants have uncertain effects. The two approaches therefore complement each other: rapid molecular results guide early treatment, and phenotypic or sequencing data complete the profile.",
+    "Kiểu hình nuôi vi khuẩn khi có và không có thuốc, kết luận kháng khi vẫn mọc. Cách này đo tác dụng thực bất kể cơ chế nhưng mất nhiều tuần và kém lặp lại với một số thuốc. Kiểu gen phát hiện đột biến bằng molecular beacon, line probe hoặc giải trình tự, cho kết quả trong vài giờ đến vài ngày. Line probe cho thấy mất băng kiểu dại hoặc có băng đột biến ở các đích như rpoB, katG, inhA, gyrA và rrs. Độ đặc hiệu cao nhưng độ nhạy chưa đầy đủ vì không phải mọi cơ chế đều được dò, và một số biến thể có ý nghĩa chưa rõ. Do đó hai cách bổ sung nhau: kết quả phân tử nhanh định hướng điều trị sớm, kiểu hình hoặc giải trình tự hoàn thiện hồ sơ."
+   ],
+   "rubric": [
+    [
+     "Explains both principles",
+     "Giải thích cả hai nguyên lý"
+    ],
+    [
+     "Weighs speed, accuracy and coverage",
+     "Cân nhắc tốc độ, độ chính xác và phạm vi"
+    ],
+    [
+     "Describes reading a line probe and combining methods",
+     "Mô tả cách đọc line probe và phối hợp phương pháp"
+    ]
+   ]
+  },
+  {
+   "id": "L2-e011",
+   "lec": "L2",
+   "topic": "dst",
+   "src": "L2 p.34-36",
+   "q": [
+    "A clinic considers replacing Xpert with Xpert Ultra. Evaluate the evidence and advise how to handle weakly positive results in people previously treated for TB.",
+    "Một phòng khám định thay Xpert bằng Xpert Ultra. Đánh giá bằng chứng và tư vấn cách xử lý kết quả dương yếu ở người từng điều trị lao."
+   ],
+   "model": [
+    "Ultra adds the multi-copy IS6110 and IS1081 targets, uses a larger reaction and melt-curve analysis, and lowers the detection limit. In the Dorman study, sensitivity rose from 83 to 88 percent overall, from 46 to 63 percent in smear-negative disease and from 77 to 90 percent in people with HIV, while specificity fell from 98 to 96 percent, and to 93 percent with a TB history. Adoption is attractive where paucibacillary disease and HIV are common. For a weak positive in a previously treated person, clinicians should review symptoms, imaging and time since treatment, repeat testing on a fresh specimen and send culture, because DNA from dead bacilli may persist. Rifampicin results at very low bacterial load also need confirmation.",
+    "Ultra thêm đích nhiều bản sao IS6110 và IS1081, dùng thể tích phản ứng lớn hơn và phân tích đường cong nóng chảy, hạ giới hạn phát hiện. Trong nghiên cứu Dorman, độ nhạy chung tăng từ 83 lên 88 phần trăm, ở ca soi âm từ 46 lên 63 và ở người HIV từ 77 lên 90, còn độ đặc hiệu giảm từ 98 xuống 96, và còn 93 ở người có tiền sử lao. Nên áp dụng nơi lao ít vi khuẩn và HIV phổ biến. Với kết quả dương yếu ở người từng điều trị, cần xem lại triệu chứng, hình ảnh và thời gian từ khi điều trị, làm lại trên mẫu mới và gửi cấy vì DNA của vi khuẩn chết có thể còn tồn tại. Kết quả kháng rifampicin ở tải lượng rất thấp cũng cần xác nhận."
+   ],
+   "rubric": [
+    [
+     "Uses the sensitivity and specificity evidence",
+     "Dùng đúng bằng chứng độ nhạy và đặc hiệu"
+    ],
+    [
+     "Explains the biological reason for false positives",
+     "Giải thích lý do sinh học của dương tính giả"
+    ],
+    [
+     "Gives a concrete confirmation plan",
+     "Đưa ra kế hoạch xác nhận cụ thể"
+    ]
+   ]
+  },
+  {
+   "id": "L2-e012",
+   "lec": "L2",
+   "topic": "evolution",
+   "src": "L2 p.39-43",
+   "q": [
+    "Using the KwaZulu-Natal, Argentina and Eurasian Beijing examples, explain what dated genome phylogenies reveal about the evolution and spread of resistant TB.",
+    "Dựa trên ví dụ KwaZulu-Natal, Argentina và Beijing Á-Âu, giải thích cây phát sinh chủng loại định niên đại cho biết gì về tiến hóa và lan truyền lao kháng thuốc."
+   ],
+   "model": [
+    "A dated phylogeny places mutations on branches and estimates when they arose. In KwaZulu-Natal, isoniazid and streptomycin resistance appeared around 1957, MDR around 1984 and XDR around 1995, about a decade before the 2005 Tugela Ferry outbreak. In Argentina, the outbreak strain was multidrug resistant by about 1973 and gained further resistance by 1979, long before detection. In Central Asia and Russia, Beijing clades combined resistance with compensatory mutations and spread widely. Together they show stepwise acquisition, often starting with isoniazid, and transmission of already resistant strains. Dates are model estimates with uncertainty intervals and depend on sampling, so they should not be treated as exact.",
+    "Cây định niên đại đặt đột biến lên các nhánh và ước tính thời điểm xuất hiện. Ở KwaZulu-Natal, kháng isoniazid và streptomycin xuất hiện khoảng 1957, MDR khoảng 1984, XDR khoảng 1995, chừng một thập kỷ trước vụ dịch Tugela Ferry 2005. Ở Argentina, chủng gây dịch đã đa kháng khoảng 1973 và kháng thêm vào khoảng 1979, lâu trước khi được phát hiện. Ở Trung Á và Nga, các nhánh Beijing kết hợp kháng thuốc với đột biến bù trừ và lan rộng. Chúng cho thấy sự tích lũy từng bước, thường bắt đầu từ isoniazid, và sự lây truyền của chủng đã kháng sẵn. Niên đại là ước tính mô hình có khoảng bất định và phụ thuộc lấy mẫu, không nên coi là chính xác tuyệt đối."
+   ],
+   "rubric": [
+    [
+     "Explains what dating a phylogeny does",
+     "Giải thích ý nghĩa định niên đại cây"
+    ],
+    [
+     "Uses at least two examples accurately",
+     "Dùng đúng ít nhất hai ví dụ"
+    ],
+    [
+     "Draws conclusions with their uncertainty",
+     "Rút kết luận kèm độ bất định"
+    ]
+   ]
+  },
+  {
+   "id": "L2-e013",
+   "lec": "L2",
+   "topic": "evolution",
+   "src": "L2 p.44-45",
+   "q": [
+    "Explain how fitness cost, compensatory mutations, epistasis and genetic background shape the spread of drug-resistant M. tuberculosis.",
+    "Giải thích chi phí thích nghi, đột biến bù trừ, epistasis và nền di truyền định hình sự lan truyền của M. tuberculosis kháng thuốc thế nào."
+   ],
+   "model": [
+    "A resistance mutation changes a drug target or activator and may reduce growth in the absence of drug. Under treatment the resistant cell is selected; outside treatment, a costly variant tends to lose ground. Secondary mutations in the same gene or in related genes, such as rpoA and rpoC for rifampicin resistance, can restore fitness while keeping resistance. Epistasis means that the effect of a mutation depends on other mutations and on the strain background, so the same change may behave differently in different lineages. Low-cost mutations such as rpoB S450L (S531L in E. coli numbering) are very common. Strains that combine high resistance with little cost can transmit efficiently, which explains why surveillance should follow combinations of mutations, not single ones.",
+    "Đột biến kháng làm thay đổi đích hoặc enzym hoạt hóa thuốc và có thể giảm sinh trưởng khi không có thuốc. Khi điều trị, tế bào kháng được chọn lọc; khi không có thuốc, biến thể tốn chi phí dễ bị lấn át. Đột biến thứ cấp trong cùng gen hoặc gen liên quan, như rpoA và rpoC đối với kháng rifampicin, có thể phục hồi độ thích nghi mà vẫn giữ tính kháng. Epistasis nghĩa là tác động của một đột biến phụ thuộc đột biến khác và nền chủng, nên cùng một thay đổi có thể khác nhau giữa các dòng. Đột biến ít chi phí như rpoB S450L (S531L theo số E. coli) rất phổ biến. Chủng vừa kháng cao vừa ít tốn kém lây hiệu quả, vì vậy giám sát cần theo dõi tổ hợp đột biến chứ không chỉ từng đột biến."
+   ],
+   "rubric": [
+    [
+     "Defines fitness cost and compensation with an example",
+     "Định nghĩa chi phí thích nghi và bù trừ kèm ví dụ"
+    ],
+    [
+     "Explains epistasis and background",
+     "Giải thích epistasis và nền di truyền"
+    ],
+    [
+     "Connects to transmission and surveillance",
+     "Liên hệ với lây truyền và giám sát"
+    ]
+   ]
+  },
+  {
+   "id": "L2-e014",
+   "lec": "L2",
+   "topic": "infection-disease",
+   "src": "L2 p.9-10",
+   "q": [
+    "A contact of a TB patient has a positive immunological test but no symptoms; another person with HIV has fever, weight loss and enlarged neck nodes. Distinguish the two situations and outline the next steps.",
+    "Một người tiếp xúc với bệnh nhân lao có xét nghiệm miễn dịch dương tính nhưng không triệu chứng; một người nhiễm HIV khác bị sốt, sụt cân và hạch cổ to. Phân biệt hai tình huống và nêu các bước tiếp theo."
+   ],
+   "model": [
+    "The first person probably has latent infection: bacilli are contained, there is no illness and no transmission, although disease can develop later. Active disease should be excluded with symptom review and chest imaging, after which preventive treatment can be considered according to national guidance. The second person may have extrapulmonary TB of the lymph nodes, which is more common in people with HIV and can coexist with lung disease. Next steps are sputum testing and chest imaging to look for pulmonary TB, sampling of the node for molecular testing, culture and histology, and drug susceptibility testing, while coordinating HIV care. An immunological test alone cannot separate latent infection from disease.",
+    "Người thứ nhất nhiều khả năng nhiễm tiềm ẩn: vi khuẩn bị khống chế, không bệnh và không lây, dù sau này có thể phát bệnh. Cần loại trừ bệnh hoạt động bằng hỏi triệu chứng và chụp phổi, sau đó cân nhắc điều trị dự phòng theo hướng dẫn quốc gia. Người thứ hai có thể mắc lao hạch, một dạng lao ngoài phổi hay gặp hơn ở người HIV và có thể kèm lao phổi. Cần xét nghiệm đờm và chụp phổi tìm lao phổi, lấy mẫu hạch làm xét nghiệm phân tử, nuôi cấy, mô bệnh học và kháng sinh đồ, đồng thời phối hợp chăm sóc HIV. Riêng xét nghiệm miễn dịch không phân biệt được nhiễm tiềm ẩn với bệnh."
+   ],
+   "rubric": [
+    [
+     "Distinguishes latent infection from active disease",
+     "Phân biệt nhiễm tiềm ẩn và bệnh hoạt động"
+    ],
+    [
+     "Recognises extrapulmonary TB and possible lung involvement",
+     "Nhận ra lao ngoài phổi và khả năng kèm lao phổi"
+    ],
+    [
+     "Proposes appropriate tests and follow-up",
+     "Đề xuất xét nghiệm và theo dõi phù hợp"
+    ]
+   ]
+  }
+ ]
+}
