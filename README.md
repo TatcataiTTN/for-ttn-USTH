@@ -26,6 +26,12 @@ Every quantitative claim is recomputed independently in Python — see
 `Methods-for-Astrophysics/data/verify/*.py` (`python3 -I`, except the Part 4 exercise-bank script
 which needs plain `python3` due to an unrelated scipy/numpy version pin on the build machine).
 
+## BP311 — molecular epidemiology self-study system (USTH)
+
+Live: **https://tatcataittn.github.io/for-ttn-USTH/BP311/**
+
+This is a bilingual (English and Vietnamese) self-study site for BP311 at USTH, Department of Life Sciences (lecturer: Nguyen Quang Huy, PhD). It covers two lectures: bacterial virulence and antibiotic resistance (87 slides) and *Mycobacterium tuberculosis* (47 slides). The site offers a slide-by-slide lecture walkthrough, 208 multiple-choice and 39 written questions, an Ultimate deck with a question map, and a podcast. The verification notes in `BP311/data/verify/` record the sources used and the claims that are still unverified.
+
 ## RSA-Meteorological-Aspects — lecture walkthrough and exam-prep system (USTH)
 
 Live: **https://tatcataittn.github.io/for-ttn-USTH/RSA-Meteorological-Aspects/**
