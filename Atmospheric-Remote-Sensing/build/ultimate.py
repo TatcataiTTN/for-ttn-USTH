@@ -20,6 +20,7 @@ sys.path.insert(0, str(HERE / "podcast"))
 import lecture_walkthrough as LW  # noqa: E402
 import exam_map as X  # noqa: E402
 import lecture_pages as LP  # noqa: E402
+import tex_lines as TX  # noqa: E402
 from lec_lib import LEVELS, fmt  # noqa: E402
 
 E, bi, inline = LW.E, LW.bi, LW.inline
@@ -91,12 +92,18 @@ def lvl_chip(v, names=LEVELS):
     return f'<span class="lvl v{v}" title="{E(names[v][0])}">{stars(v)}</span>'
 
 
+def subs(t):
+    """k_a -> k<sub>a</sub> in running text (already HTML-escaped)."""
+    return re.sub(r"(?<![\w])([A-Za-zα-ωΑ-Ω])_([A-Za-z0-9]{1,5})\b", r"\1<sub>\2</sub>", t)
+
+
 def rich(text):
-    t = html.escape(text.strip(), quote=False).replace("\n", "<br>")
+    t = subs(html.escape(text.strip(), quote=False)).replace("\n", "<br>")
     return re.sub(r"(^|<br>)(\([a-z]\))", r"\1<b>\2</b>", t)
 
 
 
+TEXQ = []
 SUP = str.maketrans("0123456789+-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻")
 ABBR = ("e.g", "i.e", "vs", "Fig", "approx")
 
@@ -193,10 +200,26 @@ def li(text, extra=""):
     lab, rest = head_split(t)
     pre = f'<b class="ah">{html.escape(lab)}</b> ' if lab else ""
     t2 = rest if lab else t
+    body = subs(html.escape(t2, quote=False))
     if is_formula(t2):
         cls.append("fx")
         t2 = t2.rstrip(".")
-    return f'<li class="{" ".join(cls + ([extra] if extra else []))}">{pre}{html.escape(t2, quote=False)}</li>'.replace(' class=""', "")
+        TEXQ.append(TX.to_tex(t2))
+        body = f'<span class="tx" data-t="{len(TEXQ) - 1}">{html.escape(t2, quote=False)}</span>'
+    return f'<li class="{" ".join(cls + ([extra] if extra else []))}">{pre}{body}</li>'.replace(' class=""', "")
+
+
+def tex_finalize(page):
+    """Replace the plain formula of every .tx span by its KaTeX rendering (build time, node); keep plain text if KaTeX refuses."""
+    done = TX.render_all(TEXQ)
+    ok = sum(1 for d in done if d)
+
+    def put(m):
+        h = done[int(m.group(1))]
+        return f'<span class="tx">{h}</span>' if h else m.group(0)
+    out = re.sub(r'<span class="tx" data-t="(\d+)">(.*?)</span>', put, page)
+    print("FORMULAS: %d of %d answer formulas typeset with KaTeX" % (ok, len(TEXQ)))
+    return out
 
 
 def block_html(text):
@@ -231,7 +254,11 @@ def block_html(text):
         if lab:
             nodes.append(("ul", li(sent)))
             continue
-        for x in steps:
+        flat = []
+        for x in steps:                                  # a derivation 'a ⇒ b ⇒ c' is one line per step
+            parts = x.split(" ⇒ ")
+            flat += [parts[0]] + ["⇒ " + q for q in parts[1:]] if len(parts) >= 3 else [x]
+        for x in flat:
             f, ex = formula_split(x)
             if ex:
                 nodes.append(("ul", li(f)))
@@ -490,6 +517,7 @@ def map_item(exams):
 
 # ------------------------------------------------------------------ the page
 def build():
+    TEXQ.clear()
     import lib
     mcq, ess = load_banks()
     exams, _ = load_exam()
@@ -613,6 +641,7 @@ def build():
             f'<h1>{bi("Ultimate deck: the whole course in one slide show", "Bộ ultimate: cả khóa học trong một bộ slide")}</h1>'
             f'<p class="lead">{bi(f"All {nslides} slides of the lecture master of J. Cuesta (UPEC) with their walkthrough, joined in lecture order with no module split, plus {exn_all} exercises, {len(mcq)} multiple-choice questions, {len(ess)} essays and the eight real exam questions, each in the section where it is taught.", f"Cả {nslides} slide của bài giảng master của J. Cuesta (UPEC) kèm lời giảng, nối theo thứ tự bài giảng, không chia theo module, cùng {exn_all} bài tập, {len(mcq)} câu trắc nghiệm, {len(ess)} bài tự luận và tám câu hỏi thi thật, mỗi câu nằm ở phần dạy nó.")}</p>'
             f'{howto}{toolbar}{minimap}{sect}<div id="stage">{"".join(items)}</div>{nav}')
+    body = tex_finalize(body)
     qcss = "".join(f"--q{q}:{c};" for q, c in QCOL.items())
     head = (f'<link rel="stylesheet" href="../_shared/vendor/katex/katex.min.css"><link rel="stylesheet" href="../_shared/lectures.css"><link rel="stylesheet" href="../_shared/ultimate.css"><style>:root{{{qcss}}}header.top{{position:static!important}}</style>'
             "<script>(function(){try{var l=JSON.parse(localStorage.getItem('ars:lec')||'null');if(l==='both'||l==='vi'||l==='side')document.documentElement.setAttribute('data-lec',l)}catch(e){}})();</script>")
