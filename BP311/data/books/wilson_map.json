@@ -1,0 +1,470 @@
+{
+ "L1-m050": {
+  "ch": 16,
+  "page": "438",
+  "status": "supports",
+  "note": [
+   "The chapter says that the chemical options for modifying known antibiotics became limited at about the time when the discovery of new classes nearly ceased.",
+   "Chương nêu rằng các lựa chọn hóa học để sửa đổi kháng sinh đã biết trở nên hạn chế vào khoảng thời gian việc khám phá nhóm mới gần như dừng lại."
+  ]
+ },
+ "L1-m051": {
+  "ch": 16,
+  "page": "438",
+  "status": "supports",
+  "note": [
+   "Table 16-1 lists sulfonamides as deployed in the 1930s and penicillin in 1943.",
+   "Bảng 16-1 ghi sulfonamide được đưa vào dùng vào thập niên 1930 và penicillin năm 1943."
+  ]
+ },
+ "L1-m056": {
+  "ch": 15,
+  "page": "417",
+  "status": "supports",
+  "note": [
+   "The beta-lactams are named for the four-membered beta-lactam ring that they all share, and the group has four main types: penicillins, cephalosporins, carbapenems and monobactams.",
+   "Các β-lactam được đặt tên theo vòng β-lactam bốn cạnh mà tất cả chúng đều có, và nhóm này có bốn loại chính: penicillin, cephalosporin, carbapenem và monobactam."
+  ]
+ },
+ "L1-m057": {
+  "ch": 15,
+  "page": "427",
+  "status": "supports",
+  "note": [
+   "Fluoroquinolones inhibit DNA gyrase after it has nicked the DNA, which creates double-strand breaks, and the book adds that newer ones are more selective for topoisomerase IV. The statement about stabilizing enzyme-DNA complexes is a fair summary.",
+   "Fluoroquinolone ức chế DNA gyrase sau khi enzyme đã cắt mạch DNA, tạo đứt gãy mạch đôi, và sách nói thêm rằng các thuốc mới hơn chọn lọc hơn với topoisomerase IV. Câu nói về việc ổn định phức hợp enzyme-DNA là một tóm tắt hợp lý."
+  ]
+ },
+ "L1-m058": {
+  "ch": 15,
+  "page": "423",
+  "status": "supports",
+  "note": [
+   "Aminoglycosides and tetracyclines both bind 16S rRNA in the 30S subunit.",
+   "Aminoglycoside và tetracycline đều gắn vào rRNA 16S ở tiểu đơn vị 30S."
+  ]
+ },
+ "L1-m059": {
+  "ch": 15,
+  "page": "429",
+  "status": "supports",
+  "note": [
+   "Sulfonamides inhibit dihydropteroate synthase and trimethoprim inhibits dihydrofolate reductase, two enzymes of the tetrahydrofolate pathway. This gives the item a second source and it can lose its unverified flag if the other source also agrees.",
+   "Sulfonamide ức chế dihydropteroate synthase và trimethoprim ức chế dihydrofolate reductase, hai enzyme của con đường tạo tetrahydrofolate. Điều này cho mục này một nguồn thứ hai và có thể bỏ dấu chưa xác minh nếu nguồn kia cũng khớp."
+  ]
+ },
+ "L1-m060": {
+  "ch": 16,
+  "page": "451",
+  "status": "supports",
+  "note": [
+   "TetM, TetO and TetQ are ribosome-protection proteins: tetracycline no longer binds the ribosome, and the ribosome is not covalently modified.",
+   "TetM, TetO và TetQ là các protein bảo vệ ribosome: tetracycline không còn gắn vào ribosome mà ribosome không bị biến đổi cộng hóa trị."
+  ]
+ },
+ "L1-m061": {
+  "ch": 16,
+  "page": "446",
+  "status": "supports",
+  "note": [
+   "Efflux pumps keep the antibiotic from reaching an inhibitory concentration in the cytoplasm. The pump name AcrAB-TolC in the explanation is not named in the pages that I read; the chapter names the RND family in general.",
+   "Bơm đẩy giữ cho kháng sinh không đạt nồng độ ức chế trong tế bào chất. Tên bơm AcrAB-TolC trong phần giải thích không được nêu ở các trang tôi đọc; chương chỉ nêu họ RND nói chung."
+  ]
+ },
+ "L1-m062": {
+  "ch": 16,
+  "page": "445",
+  "status": "supports",
+  "note": [
+   "The chapter states that vancomycin is too bulky to diffuse through the porins of Gram-negative bacteria, so they are naturally resistant.",
+   "Chương nêu rằng vancomycin quá cồng kềnh để khuếch tán qua porin của vi khuẩn Gram âm nên chúng đề kháng tự nhiên."
+  ]
+ },
+ "L1-m063": {
+  "ch": 16,
+  "page": "447",
+  "status": "supports",
+  "note": [
+   "Beta-lactamases cleave the beta-lactam ring by hydrolysis, whereas aminoglycoside-modifying enzymes add phosphoryl, adenyl or acetyl groups (p.448).",
+   "β-lactamase cắt vòng β-lactam bằng thủy phân, còn enzyme biến đổi aminoglycoside gắn nhóm phosphoryl, adenyl hoặc acetyl (tr.448)."
+  ]
+ },
+ "L1-m064": {
+  "ch": 16,
+  "page": "461",
+  "status": "supports",
+  "note": [
+   "Resistance arises by mutation of existing genes or by acquiring genes through horizontal gene transfer, the latter being easier and quicker.",
+   "Sự kháng phát sinh bằng đột biến gen sẵn có hoặc bằng thu nhận gen qua chuyển gen ngang, trong đó cách sau dễ và nhanh hơn."
+  ]
+ },
+ "L1-m065": {
+  "ch": 7,
+  "page": "158",
+  "status": "supports",
+  "note": [
+   "The chapter gives 10^-7 to 10^-10 per nucleotide per generation for single-nucleotide changes, which is consistent with 10^-10 per base and a multiplication by genome size.",
+   "Chương nêu 10^-7 đến 10^-10 trên mỗi nucleotide mỗi thế hệ cho đột biến điểm, phù hợp với 10^-10 trên mỗi base nhân với kích thước bộ gen."
+  ]
+ },
+ "L1-m066": {
+  "ch": 16,
+  "page": "463",
+  "status": "supports",
+  "note": [
+   "The chapter describes antibiotic use as the selective pressure that favours resistant bacteria, and notes that resistance genes do not simply vanish when the pressure is removed.",
+   "Chương mô tả việc dùng kháng sinh là áp lực chọn lọc ưu ái vi khuẩn kháng, và lưu ý rằng gen kháng không đơn giản biến mất khi bỏ áp lực."
+  ]
+ },
+ "L1-m067": {
+  "ch": 16,
+  "page": "445",
+  "status": "supports",
+  "note": [
+   "Mutations in porin genes can restrict the entry of antibiotics in Gram-negative bacteria, but they usually raise the MIC only five- to tenfold.",
+   "Đột biến ở gen porin có thể hạn chế sự xâm nhập của kháng sinh ở vi khuẩn Gram âm, nhưng thường chỉ làm MIC tăng năm đến mười lần."
+  ]
+ },
+ "L1-m068": {
+  "ch": 16,
+  "page": "452",
+  "status": "partly",
+  "note": [
+   "The chapter confirms that amino acid changes in DNA gyrase subunits A or B give quinolone resistance by target modification. It does not name parC or the quinolone resistance-determining region in the pages that I read.",
+   "Chương xác nhận các thay đổi amino acid ở tiểu đơn vị A hoặc B của DNA gyrase gây kháng quinolone qua biến đổi đích. Chương không nêu parC hay vùng quyết định kháng quinolone ở các trang tôi đọc."
+  ]
+ },
+ "L1-m069": {
+  "ch": 7,
+  "page": "162",
+  "status": "supports",
+  "note": [
+   "The chapter states that bacteria can exchange DNA in three ways: transformation, conjugation and transduction. This is the second source needed for the unverified flag.",
+   "Chương nêu rằng vi khuẩn trao đổi DNA bằng ba cách: biến nạp, tiếp hợp và tải nạp. Đây là nguồn thứ hai cần cho dấu chưa xác minh."
+  ]
+ },
+ "L1-m070": {
+  "ch": 16,
+  "page": "461",
+  "status": "supports",
+  "note": [
+   "Resistance genes move onto plasmids through transposons and integrons, which is consistent with the item.",
+   "Gen kháng chuyển lên plasmid qua transposon và integron, phù hợp với mục này."
+  ]
+ },
+ "L1-m071": {
+  "ch": 7,
+  "page": "169",
+  "status": "supports",
+  "note": [
+   "Transposons can move from one place in DNA to another and can insert into conjugative plasmids that carry them between cells.",
+   "Transposon có thể chuyển từ vị trí này sang vị trí khác của DNA và có thể chèn vào plasmid tiếp hợp mang chúng giữa các tế bào."
+  ]
+ },
+ "L1-m072": {
+  "ch": 7,
+  "page": "174",
+  "status": "supports",
+  "note": [
+   "The chapter describes pathogenicity islands as genomic islands that were acquired by horizontal gene transfer and carry virulence genes.",
+   "Chương mô tả đảo gây bệnh là đảo bộ gen thu nhận qua chuyển gen ngang và mang gen độc lực."
+  ]
+ },
+ "L1-m073": {
+  "ch": 16,
+  "page": "461",
+  "status": "supports",
+  "note": [
+   "Conjugative plasmids carry tra genes and can pick up several resistance genes through transposons and integrons.",
+   "Plasmid tiếp hợp mang gen tra và có thể thu nhận nhiều gen kháng qua transposon và integron."
+  ]
+ },
+ "L1-m075": {
+  "ch": 7,
+  "page": "171",
+  "status": "supports",
+  "note": [
+   "Prophages are integrated temperate phages, and some carry genes that confer new virulence properties on the host.",
+   "Tiền phage là phage ôn hòa đã gắn vào bộ gen, và một số mang gen cho vật chủ đặc tính độc lực mới."
+  ]
+ },
+ "L1-m076": {
+  "ch": 16,
+  "page": "462",
+  "status": "partly",
+  "note": [
+   "The chapter says that some transposons transfer by duplication and others excise precisely, and it says that insertion sequences are cut and pasted by transposase. It does not use the terms copy-and-paste and cut-and-paste, so the lecture's wording is consistent but not directly confirmed.",
+   "Chương nói rằng một số transposon chuyển bằng cách nhân đôi và số khác cắt ra chính xác, và nêu rằng trình tự chèn được transposase cắt rồi dán. Chương không dùng các thuật ngữ copy-and-paste và cut-and-paste, nên cách diễn đạt của bài giảng nhất quán nhưng không được xác nhận trực tiếp."
+  ]
+ },
+ "L1-m077": {
+  "ch": 16,
+  "page": "462",
+  "status": "supports",
+  "note": [
+   "An integron has an integrase gene and an att site into which circular gene cassettes are inserted. The names attI and attC are not used in the pages that I read.",
+   "Integron có gen integrase và vị trí att để chèn các băng gen vòng. Tên attI và attC không được dùng ở các trang tôi đọc."
+  ]
+ },
+ "L1-m078": {
+  "ch": 16,
+  "page": "462",
+  "status": "partly",
+  "note": [
+   "The chapter says that integrons are usually transposons with an integrase and an att site. It does not state that they are not self-mobile, so the item is consistent with the book, but only partly confirmed.",
+   "Chương nói rằng integron thường là transposon có integrase và vị trí att. Chương không nêu rằng chúng không tự di động, nên mục này phù hợp với sách nhưng chỉ được xác nhận một phần."
+  ]
+ },
+ "L1-m079": {
+  "ch": 7,
+  "page": "162",
+  "status": "supports",
+  "note": [
+   "Natural transformation is the uptake of DNA released into the environment by a donor cell.",
+   "Biến nạp tự nhiên là sự hấp thu DNA do tế bào cho giải phóng vào môi trường."
+  ]
+ },
+ "L1-m080": {
+  "ch": 7,
+  "page": "171",
+  "status": "supports",
+  "note": [
+   "Transduction is the transfer of DNA by bacteriophages, either by generalized or by specialized transduction.",
+   "Tải nạp là sự chuyển DNA nhờ bacteriophage, bằng tải nạp tổng quát hoặc chuyên biệt."
+  ]
+ },
+ "L1-m083": {
+  "ch": 16,
+  "page": "441",
+  "status": "supports",
+  "note": [
+   "The chapter states that metagenomic sequencing, unlike culture-based methods, gives quantitative information on the resistome of the whole community.",
+   "Chương nêu rằng giải trình tự metagenome, khác với phương pháp nuôi cấy, cho thông tin định lượng về resistome của toàn quần xã."
+  ]
+ },
+ "L1-m087": {
+  "ch": 16,
+  "page": "441",
+  "status": "partly",
+  "note": [
+   "CARD is listed with ARDB, ResFinder and Resfams as a public resource for resistance genes and annotation tools. The Antibiotic Resistance Ontology and the Resistance Gene Identifier are not mentioned in the pages that I read.",
+   "CARD được liệt kê cùng ARDB, ResFinder và Resfams là nguồn công khai về gen kháng và công cụ chú giải. Ontology kháng kháng sinh và công cụ Resistance Gene Identifier không được nhắc ở các trang tôi đọc."
+  ]
+ },
+ "L1-m088": {
+  "ch": 16,
+  "page": "441",
+  "status": "partly",
+  "note": [
+   "The book lists ARDB next to CARD without saying that it is no longer maintained. The statement that CARD has superseded ARDB is not in the book and should be checked against the ARDB and CARD publications.",
+   "Sách liệt kê ARDB cạnh CARD mà không nói rằng nó không còn được duy trì. Nhận định rằng CARD đã thay thế ARDB không có trong sách và nên kiểm tra với các công bố về ARDB và CARD."
+  ]
+ },
+ "L1-m089": {
+  "ch": 16,
+  "page": "441",
+  "status": "partly",
+  "note": [
+   "ResFinder is listed as a compilation of known resistance genes with annotation tools. The distinction between acquired genes and chromosomal mutations (PointFinder) is not made in the book.",
+   "ResFinder được liệt kê là bộ sưu tập các gen kháng đã biết kèm công cụ chú giải. Sự phân biệt giữa gen thu nhận và đột biến nhiễm sắc thể (PointFinder) không có trong sách."
+  ]
+ },
+ "L1-m094": {
+  "ch": 16,
+  "page": "448",
+  "status": "supports",
+  "note": [
+   "The chapter states that each new beta-lactam has been followed not long after by the first report of a beta-lactamase that inactivates it.",
+   "Chương nêu rằng mỗi β-lactam mới đều được theo sau không lâu bởi báo cáo đầu tiên về một β-lactamase bất hoạt nó."
+  ]
+ },
+ "L1-m096": {
+  "ch": 16,
+  "page": "448",
+  "status": "contradicts",
+  "note": [
+   "The book says that ESBLs are resistant to the beta-lactamase inhibitors clavulanic acid and sulbactam, whereas the bank says that classical ESBLs are inhibited by clavulanate. Proposed handling: keep the bank wording, because inhibition by clavulanate is the standard working definition of an ESBL, and record that the book's sentence disagrees. ⚠️ CHƯA XÁC MINH: confirm with a primary source such as Paterson and Bonomo 2005 or CLSI.",
+   "Sách nói rằng ESBL kháng các chất ức chế β-lactamase là acid clavulanic và sulbactam, trong khi ngân hàng câu hỏi nói rằng ESBL kinh điển bị clavulanate ức chế. Đề xuất xử lý: giữ nguyên cách diễn đạt của ngân hàng, vì bị clavulanate ức chế là định nghĩa làm việc chuẩn của ESBL, và ghi chú rằng câu của sách không khớp. ⚠️ CHƯA XÁC MINH: cần đối chiếu nguồn gốc như Paterson và Bonomo 2005 hoặc CLSI."
+  ]
+ },
+ "L1-m098": {
+  "ch": 16,
+  "page": "448",
+  "status": "supports",
+  "note": [
+   "The book describes zinc beta-lactamases, which do not use an active-site serine, as the problem for carbapenems, and says that serine-enzyme inhibitors do not work on them. The Ambler class B label is not used.",
+   "Sách mô tả β-lactamase kẽm, không dùng serine ở vị trí hoạt động, là vấn đề với carbapenem và nói rằng các chất ức chế enzyme serine không tác dụng với chúng. Nhãn Ambler nhóm B không được dùng."
+  ]
+ },
+ "L1-m108": {
+  "ch": 16,
+  "page": "448",
+  "status": "partly",
+  "note": [
+   "The book describes tetX as an NADPH-dependent oxidoreductase that inactivates tetracycline in aerobic cells. It does not mention tigecycline or the flavin-dependent monooxygenase description, so the specific claim in the item is not confirmed by this source.",
+   "Sách mô tả tetX là một oxidoreductase phụ thuộc NADPH bất hoạt tetracycline ở tế bào hiếu khí. Sách không nhắc tigecycline hay mô tả monooxygenase phụ thuộc flavin, nên nhận định cụ thể trong mục này không được nguồn này xác nhận."
+  ]
+ },
+ "L1-m116": {
+  "ch": 16,
+  "page": "438",
+  "status": "supports",
+  "note": [
+   "Table 16-1 gives 1960 for the deployment of methicillin and 1961 for the first observed resistance.",
+   "Bảng 16-1 ghi 1960 là năm dùng methicillin và 1961 là năm quan sát được sự kháng đầu tiên."
+  ]
+ },
+ "L1-m119": {
+  "ch": 16,
+  "page": "451",
+  "status": "supports",
+  "note": [
+   "mecA encodes the alternative penicillin-binding protein PBP2a, which is not inhibited as readily by methicillin and replaces the normal transpeptidase.",
+   "mecA mã hóa protein gắn penicillin thay thế PBP2a, không bị methicillin ức chế dễ dàng và thay thế transpeptidase bình thường."
+  ]
+ },
+ "L1-m120": {
+  "ch": 16,
+  "page": "452",
+  "status": "supports",
+  "note": [
+   "Vancomycin-resistant enterococci replace D-Ala-D-Ala by D-Ala-D-lactate through VanH, VanA or VanB and VanX.",
+   "Enterococci kháng vancomycin thay D-Ala-D-Ala bằng D-Ala-D-lactate nhờ VanH, VanA hoặc VanB và VanX."
+  ]
+ },
+ "L1-m121": {
+  "ch": 16,
+  "page": "452",
+  "status": "supports",
+  "note": [
+   "Erm RNA methylases add methyl groups to A2058 of the 23S rRNA, which gives resistance to macrolides, streptogramins and lincosamides. The book names ErmG, and ermA specifically is not named in the pages that I read. This is the second source needed for the unverified flag.",
+   "Methylase RNA Erm gắn nhóm methyl vào A2058 của rRNA 23S, tạo kháng macrolide, streptogramin và lincosamide. Sách nêu ErmG, còn ermA cụ thể không được nêu ở các trang tôi đọc. Đây là nguồn thứ hai cần cho dấu chưa xác minh."
+  ]
+ },
+ "L1-m131": {
+  "ch": 16,
+  "page": "464",
+  "status": "supports",
+  "note": [
+   "The chapter urges conservation of existing antibiotics by curbing overuse in medicine and agriculture. The term stewardship itself is not used.",
+   "Chương kêu gọi bảo tồn các kháng sinh hiện có bằng cách hạn chế lạm dụng trong y học và nông nghiệp. Thuật ngữ stewardship không được dùng."
+  ]
+ },
+ "L1-m133": {
+  "ch": 16,
+  "page": "466",
+  "status": "supports",
+  "note": [
+   "The chapter describes lytic bacteriophage therapy and phage lysins as an alternative, and says that most of these approaches are still in their infancy.",
+   "Chương mô tả liệu pháp bacteriophage tan và lysin của phage như một lựa chọn thay thế, và nói rằng phần lớn các hướng này còn ở giai đoạn đầu."
+  ]
+ },
+ "L1-m134": {
+  "ch": 7,
+  "page": "173",
+  "status": "partly",
+  "note": [
+   "The book describes the natural CRISPR-Cas systems that cut foreign DNA with Cas nucleases. A programmable CRISPR-Cas9 antimicrobial is not discussed in chapters 7, 15 or 16, so the item's claim is consistent with the mechanism but not confirmed by this source. This is a second source only for the nuclease mechanism.",
+   "Sách mô tả các hệ CRISPR-Cas tự nhiên cắt DNA lạ bằng nuclease Cas. Chất kháng khuẩn CRISPR-Cas9 lập trình được không được bàn trong các chương 7, 15 hay 16, nên nhận định của mục này phù hợp với cơ chế nhưng không được nguồn này xác nhận. Đây chỉ là nguồn thứ hai cho cơ chế nuclease."
+  ]
+ },
+ "L2-m016": {
+  "ch": 16,
+  "page": "442",
+  "status": "supports",
+  "note": [
+   "The book defines MDR tuberculosis as resistance to isoniazid and rifampin, the two most powerful first-line drugs.",
+   "Sách định nghĩa lao MDR là kháng isoniazid và rifampin, hai thuốc hàng một mạnh nhất."
+  ]
+ },
+ "L2-m017": {
+  "ch": 16,
+  "page": "444",
+  "status": "partly",
+  "note": [
+   "The book defines XDR-Mtb as MDR plus a fluoroquinolone plus at least one other second-line drug. The term pre-XDR and the 2021 WHO change are not covered, because the book was published in 2019.",
+   "Sách định nghĩa XDR-Mtb là MDR cộng fluoroquinolone cộng ít nhất một thuốc hàng hai khác. Thuật ngữ pre-XDR và thay đổi năm 2021 của WHO không được đề cập vì sách xuất bản năm 2019."
+  ]
+ },
+ "L2-m018": {
+  "ch": 16,
+  "page": "444",
+  "status": "partly",
+  "note": [
+   "The book's XDR definition (MDR plus fluoroquinolone plus another second-line drug) predates the 2021 WHO revision that the item cites. The book therefore neither confirms nor contradicts the 2021 wording.",
+   "Định nghĩa XDR của sách (MDR cộng fluoroquinolone cộng một thuốc hàng hai khác) có trước bản sửa đổi năm 2021 của WHO mà mục này trích dẫn. Do đó sách không xác nhận cũng không mâu thuẫn với cách diễn đạt năm 2021."
+  ]
+ },
+ "L2-m019": {
+  "ch": 16,
+  "page": "442",
+  "status": "supports",
+  "note": [
+   "The book states that treatment of MDR-Mtb takes a minimum of six months, typically nine, and sometimes up to two years, with second-line drugs that are less effective, more toxic and more expensive.",
+   "Sách nêu rằng điều trị MDR-Mtb mất tối thiểu sáu tháng, thường chín tháng và đôi khi tới hai năm, với các thuốc hàng hai kém hiệu quả hơn, độc hơn và đắt hơn."
+  ]
+ },
+ "L2-m020": {
+  "ch": 16,
+  "page": "459",
+  "status": "supports",
+  "note": [
+   "The book names isoniazid, rifampin, ethambutol and pyrazinamide as four frontline drugs on p.459. On p.442 it lists pyrazinamide and ethambutol among second-line drugs for MDR, so the book is internally inconsistent, and the item agrees with the standard classification.",
+   "Sách nêu isoniazid, rifampin, ethambutol và pyrazinamide là bốn thuốc hàng đầu ở trang 459. Ở trang 442 sách lại xếp pyrazinamide và ethambutol vào thuốc hàng hai cho MDR, nên sách tự mâu thuẫn, còn mục này khớp với cách phân loại chuẩn."
+  ]
+ },
+ "L2-m048": {
+  "ch": 16,
+  "page": "438",
+  "status": "partly",
+  "note": [
+   "Table 16-1 gives 1943 for the deployment of streptomycin and 1959 for observed resistance, which differs from the early emergence of resistance during the 1940s trial in the item. The table is a general one and is not about tuberculosis trials, so I cannot tell whether the book is imprecise or is counting a different event. ⚠️ CHƯA XÁC MINH: check the Medical Research Council trial report.",
+   "Bảng 16-1 ghi 1943 là năm dùng streptomycin và 1959 là năm quan sát được sự kháng, khác với việc kháng thuốc xuất hiện sớm trong thử nghiệm thập niên 1940 ở mục này. Bảng này là bảng chung chứ không riêng về thử nghiệm lao, nên tôi không rõ sách thiếu chính xác hay đang đếm một sự kiện khác. ⚠️ CHƯA XÁC MINH: cần kiểm tra báo cáo thử nghiệm của Hội đồng Nghiên cứu Y khoa."
+  ]
+ },
+ "L2-m050": {
+  "ch": 16,
+  "page": "444",
+  "status": "supports",
+  "note": [
+   "The book explains that mutations to resistance occur independently at about 10^-8 for isoniazid and 10^-9 for rifampin, so resistance to both in one bacterium is about 10^-17, which is why drugs are combined.",
+   "Sách giải thích rằng đột biến kháng xảy ra độc lập với tần số khoảng 10^-8 đối với isoniazid và 10^-9 đối với rifampin, nên kháng cả hai ở một vi khuẩn khoảng 10^-17, đó là lý do phải phối hợp thuốc."
+  ]
+ },
+ "L2-m068": {
+  "ch": 16,
+  "page": "464",
+  "status": "supports",
+  "note": [
+   "Resistance mutations in rRNA, ribosomal proteins, gyrase or RNA polymerase often reduce fitness, and compensatory mutations restore growth without losing resistance.",
+   "Các đột biến kháng ở rRNA, protein ribosome, gyrase hoặc RNA polymerase thường làm giảm độ thích nghi, và các đột biến bù trừ phục hồi tăng trưởng mà không mất tính kháng."
+  ]
+ },
+ "L2-m069": {
+  "ch": 16,
+  "page": "464",
+  "status": "partly",
+  "note": [
+   "The book states that compensatory mutations occur in the same gene or in other genes, and lists RNA polymerase among the targets, but it does not name rpoA or rpoC.",
+   "Sách nêu rằng đột biến bù trừ xảy ra ở cùng gen hoặc ở gen khác và liệt kê RNA polymerase trong các đích, nhưng không nêu tên rpoA hay rpoC."
+  ]
+ },
+ "L2-m070": {
+  "ch": 16,
+  "page": "452",
+  "status": "partly",
+  "note": [
+   "The book says that rifampin resistance arises from amino acid changes in the beta subunit of RNA polymerase and that isoniazid resistance arises from mutations that inactivate KatG. Specific codons (rpoB 531, katG 315) are not given.",
+   "Sách nói rằng sự kháng rifampin do các thay đổi amino acid ở tiểu đơn vị beta của RNA polymerase và sự kháng isoniazid do đột biến bất hoạt KatG. Các codon cụ thể (rpoB 531, katG 315) không được nêu."
+  ]
+ },
+ "L2-m073": {
+  "ch": 16,
+  "page": "444",
+  "status": "supports",
+  "note": [
+   "The book lists patient noncompliance, inappropriate regimens or dosages, poor-quality drugs and primary infection with MDR strains as the main causes of treatment failure.",
+   "Sách liệt kê việc bệnh nhân không tuân thủ, phác đồ hoặc liều không phù hợp, thuốc kém chất lượng và nhiễm nguyên phát chủng MDR là các nguyên nhân chính của thất bại điều trị."
+  ]
+ }
+}
