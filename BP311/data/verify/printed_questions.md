@@ -151,64 +151,38 @@ The Ultimate deck therefore uses the light variant (skill reference 24.8): the q
 
 ## Star-raise log
 
-Rule: a slide that is the single cited page of at least one multiple-choice question is essential and is shown with three stars in the Ultimate deck, unless reviewed and kept (table `REVIEW` in `build/question_map.py`). Pages cited only inside a range are supporting. Raises apply to the deck; the lecture data files are not edited by this build.
+The rule is described below. The tables `RAISE` and `KEEP` in `build/question_map.py` hold every reviewed decision with its reason. The raises apply to the Ultimate deck only, because this build does not edit the lecture data files.
 
 <!-- star-raise-log:begin (written by build/ultimate.py) -->
 Bank: 208 MCQ, 39 written. Lecture data missing: none.
 
-### Raised to three stars (48)
+A slide is a candidate when at least two multiple-choice questions, or one written question, cite it alone. The builder read each candidate and raised it only when its content is core knowledge.
 
-- L1 slide 3 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m001).
-- L1 slide 5 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m004).
-- L1 slide 7 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m007).
-- L1 slide 13 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m017).
-- L1 slide 15 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m020).
-- L1 slide 17 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m023).
-- L1 slide 18 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m024).
-- L1 slide 19 (1 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m025).
-- L1 slide 22 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m030).
-- L1 slide 23 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m031).
-- L1 slide 24 (1 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m032).
-- L1 slide 31 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m042).
-- L1 slide 36 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m049).
-- L1 slide 38 (2 -> 3 stars): Only cited source of 2 multiple-choice questions (L1-m050, L1-m051).
-- L1 slide 39 (2 -> 3 stars): Only cited source of 2 multiple-choice questions (L1-m052, L1-m053).
-- L1 slide 49 (2 -> 3 stars): Only cited source of 2 multiple-choice questions (L1-m071, L1-m072).
-- L1 slide 50 (2 -> 3 stars): Only cited source of 2 multiple-choice questions (L1-m073, L1-m074).
-- L1 slide 51 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m075).
-- L1 slide 52 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m076).
-- L1 slide 57 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m083).
-- L1 slide 59 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m086).
-- L1 slide 60 (2 -> 3 stars): Only cited source of 2 multiple-choice questions (L1-m087, L1-m088).
-- L1 slide 61 (2 -> 3 stars): Only cited source of 2 multiple-choice questions (L1-m089, L1-m090).
-- L1 slide 62 (1 -> 3 stars): Only cited source of 2 multiple-choice questions (L1-m091, L1-m092).
-- L1 slide 67 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m097).
-- L1 slide 69 (2 -> 3 stars): Only cited source of 2 multiple-choice questions (L1-m101, L1-m102).
-- L1 slide 70 (2 -> 3 stars): Only cited source of 2 multiple-choice questions (L1-m103, L1-m104).
-- L1 slide 71 (2 -> 3 stars): Only cited source of 2 multiple-choice questions (L1-m105, L1-m106).
-- L1 slide 72 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m107).
-- L1 slide 73 (2 -> 3 stars): Only cited source of 2 multiple-choice questions (L1-m108, L1-m109).
-- L1 slide 75 (2 -> 3 stars): Only cited source of 2 multiple-choice questions (L1-m110, L1-m111).
-- L1 slide 76 (2 -> 3 stars): Only cited source of 2 multiple-choice questions (L1-m112, L1-m113).
-- L1 slide 79 (1 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m118).
-- L1 slide 82 (2 -> 3 stars): Only cited source of 2 multiple-choice questions (L1-m125, L1-m126).
-- L1 slide 86 (2 -> 3 stars): Only cited source of 3 multiple-choice questions (L1-m133, L1-m134, L1-m135).
-- L2 slide 4 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L2-m001).
-- L2 slide 5 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L2-m002).
-- L2 slide 8 (2 -> 3 stars): Only cited source of 3 multiple-choice questions (L2-m009, L2-m010, L2-m011).
-- L2 slide 10 (2 -> 3 stars): Only cited source of 2 multiple-choice questions (L2-m014, L2-m015).
-- L2 slide 12 (2 -> 3 stars): Only cited source of 2 multiple-choice questions (L2-m019, L2-m020).
-- L2 slide 14 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L2-m023).
-- L2 slide 15 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L2-m024).
-- L2 slide 16 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L2-m025).
-- L2 slide 18 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L2-m028).
-- L2 slide 21 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L2-m032).
-- L2 slide 29 (2 -> 3 stars): Only cited source of 2 multiple-choice questions (L2-m046, L2-m047).
-- L2 slide 31 (2 -> 3 stars): Only cited source of 3 multiple-choice questions (L2-m048, L2-m049, L2-m050).
-- L2 slide 47 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L2-m073).
+### Raised to three stars (5)
 
-### Reviewed, not raised (0)
+- L1 slide 49 was raised from 2 to 3 stars. The slide defines the mobile genetic elements on which all horizontal spread of resistance depends. / Slide này định nghĩa các yếu tố di truyền di động, là nền tảng của mọi sự lan truyền ngang của tính kháng thuốc.
+- L1 slide 50 was raised from 2 to 3 stars. The slide explains how plasmids carry and spread resistance genes, which is a central mechanism of the course. / Slide này giải thích cách plasmid mang và phát tán gen kháng thuốc, một cơ chế trọng tâm của môn học.
+- L1 slide 75 was raised from 2 to 3 stars. The slide is the main overview of virulence determinants, and virulence is one of the two themes of the lecture. / Slide này là phần tổng quan chính về các yếu tố độc lực, mà độc lực là một trong hai chủ đề của bài giảng.
+- L2 slide 12 was raised from 2 to 3 stars. The slide sets out the first-line and second-line drugs that every discussion of resistant tuberculosis relies on. / Slide này trình bày thuốc hàng một và hàng hai, là cơ sở cho mọi nội dung về lao kháng thuốc.
+- L2 slide 31 was raised from 2 to 3 stars. The drug history shows why resistance emerges and why combination therapy is used, and a written question rests on it alone. / Lịch sử thuốc chống lao cho thấy vì sao kháng thuốc xuất hiện và vì sao phải phối hợp thuốc, và một câu tự luận chỉ dựa vào slide này.
 
+### Reviewed, not raised (15)
+
+- L1 slide 38 stays at 2 stars. The slide gives historical, statistical or clinical background and not a method or mechanism of the course. / Slide này cung cấp bối cảnh lịch sử, số liệu hoặc lâm sàng, không phải phương pháp hay cơ chế của môn học.
+- L1 slide 39 stays at 2 stars. The slide gives historical, statistical or clinical background and not a method or mechanism of the course. / Slide này cung cấp bối cảnh lịch sử, số liệu hoặc lâm sàng, không phải phương pháp hay cơ chế của môn học.
+- L1 slide 60 stays at 2 stars. The slide is a reference list of tools or databases, which students consult and do not need to memorise. / Slide này là danh sách tra cứu công cụ hoặc cơ sở dữ liệu, người học tra khi cần và không phải học thuộc.
+- L1 slide 61 stays at 2 stars. The slide is a reference list of tools or databases, which students consult and do not need to memorise. / Slide này là danh sách tra cứu công cụ hoặc cơ sở dữ liệu, người học tra khi cần và không phải học thuộc.
+- L1 slide 62 stays at 1 stars. The slide is a reference list of tools or databases, which students consult and do not need to memorise. / Slide này là danh sách tra cứu công cụ hoặc cơ sở dữ liệu, người học tra khi cần và không phải học thuộc.
+- L1 slide 69 stays at 2 stars. The slide is one worked example or study result, and the principle behind it is taught on other slides. / Slide này là một ví dụ hoặc kết quả nghiên cứu cụ thể, còn nguyên lý của nó được dạy ở các slide khác.
+- L1 slide 70 stays at 2 stars. The slide is one worked example or study result, and the principle behind it is taught on other slides. / Slide này là một ví dụ hoặc kết quả nghiên cứu cụ thể, còn nguyên lý của nó được dạy ở các slide khác.
+- L1 slide 71 stays at 2 stars. The slide is one worked example or study result, and the principle behind it is taught on other slides. / Slide này là một ví dụ hoặc kết quả nghiên cứu cụ thể, còn nguyên lý của nó được dạy ở các slide khác.
+- L1 slide 73 stays at 2 stars. The slide is one worked example or study result, and the principle behind it is taught on other slides. / Slide này là một ví dụ hoặc kết quả nghiên cứu cụ thể, còn nguyên lý của nó được dạy ở các slide khác.
+- L1 slide 76 stays at 2 stars. The slide applies the general mobile genetic elements of slides 48 and 49 to one species. / Slide này áp dụng các yếu tố di truyền di động chung ở slide 48 và 49 cho một loài cụ thể.
+- L1 slide 82 stays at 2 stars. The slide is one worked example or study result, and the principle behind it is taught on other slides. / Slide này là một ví dụ hoặc kết quả nghiên cứu cụ thể, còn nguyên lý của nó được dạy ở các slide khác.
+- L1 slide 86 stays at 2 stars. The slide is an outlook on future therapies and is outside the core of molecular epidemiology. / Slide này là phần triển vọng về các liệu pháp tương lai, nằm ngoài trọng tâm dịch tễ học phân tử.
+- L2 slide 8 stays at 2 stars. The slide gives historical, statistical or clinical background and not a method or mechanism of the course. / Slide này cung cấp bối cảnh lịch sử, số liệu hoặc lâm sàng, không phải phương pháp hay cơ chế của môn học.
+- L2 slide 10 stays at 2 stars. The slide gives historical, statistical or clinical background and not a method or mechanism of the course. / Slide này cung cấp bối cảnh lịch sử, số liệu hoặc lâm sàng, không phải phương pháp hay cơ chế của môn học.
+- L2 slide 29 stays at 2 stars. The slide is one worked example or study result, and the principle behind it is taught on other slides. / Slide này là một ví dụ hoặc kết quả nghiên cứu cụ thể, còn nguyên lý của nó được dạy ở các slide khác.
 
 ### Bank items with an unusable src (0)
 

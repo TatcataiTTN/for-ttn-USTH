@@ -32,7 +32,7 @@ ARGS = ap.parse_args()
 ROOT = os.path.abspath(ARGS.root)
 
 data = U.load(ROOT)
-up, kept = QM.raises(data['levels'], data['sole'])
+up, kept, todo = QM.raises(data['levels'], data['bank'], data['sole'])
 levels = dict(data['levels'])
 for lec, n, *_ in up:
     levels[(lec, n)] = 3
@@ -143,7 +143,9 @@ try:
     # star raises
     ok(all(count('#%s-s%d[data-v="3"]' % (l, n)) == 1 and count('#%s-s%d .tag.raised' % (l, n)) == 1 for l, n, *_ in up), 'every raised slide is three stars and marked')
     ok(count('.uplog tr') == (len(up) + 1 if up else 0), 'one log row per raised slide (%d)' % len(up))
-    ok(all(levels[k] == 3 for k in data['sole'] if k not in QM.REVIEW), 'every essential slide is three stars unless reviewed')
+    ok(not todo, 'every candidate slide was reviewed (%s)' % todo)
+    ok(count('.keptlog tr') == (len(kept) + 1 if kept else 0), 'one log row per candidate kept (%d)' % len(kept))
+    ok(all(levels[(l, n)] < 3 for l, n, *_ in kept), 'kept candidates keep their level')
 
     # depth filter
     for v in (3, 2, 1):
@@ -269,6 +271,22 @@ try:
     time.sleep(0.3)
     shot('map-question')
     click('#usolall')
+
+    # every colour theme: text on the deck's own surfaces stays readable
+    css = open(os.path.join(ROOT, '_shared', 'usth_theme.css'), encoding='utf-8').read()
+    themes = [''] + sorted(set(re.findall(r'\[data-theme=([a-z]+)\]', css)))
+    contrast = '''function lum(c){var m=c.match(/[\\d.]+/g).slice(0,3).map(function(v){v=v/255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)});return 0.2126*m[0]+0.7152*m[1]+0.0722*m[2]}
+    function bg(e){for(;e;e=e.parentElement){var c=getComputedStyle(e).backgroundColor;if(c!=='rgba(0, 0, 0, 0)')return c}return 'rgb(255,255,255)'}
+    return ['.sechead h2','.sechead .secstat','.sechead .secjump a','.utb button.on','.utb button:not(.on)','.mapbtn','.unav button','.howto summary'].map(function(s){var e=document.querySelector(s);var a=lum(getComputedStyle(e).color),b=lum(bg(e));return [s,(Math.max(a,b)+0.05)/(Math.min(a,b)+0.05)]})'''
+    for t in themes:
+        js("if(arguments[0])document.documentElement.setAttribute('data-theme',arguments[0]);else document.documentElement.removeAttribute('data-theme')", t)
+        low = [(s, round(r, 2)) for s, r in js(contrast) if r < 4.5]
+        ok(not low, 'theme %s: low contrast %s' % (t or 'default', low))
+        if t in ('dark', 'sepia'):
+            js("window.__ult.jump('L2')")
+            time.sleep(0.3)
+            shot('theme-' + t)
+    js("document.documentElement.removeAttribute('data-theme')")
 
     size(1440, 900)
     load('#L2-s20')

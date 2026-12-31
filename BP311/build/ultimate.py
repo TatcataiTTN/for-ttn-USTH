@@ -114,7 +114,7 @@ def map_item(d, lv, up, kept):
             qs = ''.join(mcq_html(q) for q in g['mcq']) + ''.join(essay_html(q) for q in g['essay'])
             blocks.append(
                 '<div class="qtopic" id="%s"><h4>%s</h4>'
-                '<p class="chips"><b>Essential slides</b> %s</p><p class="chips"><b>Supporting</b> %s</p>'
+                '<p class="chips"><b>Cited alone</b> %s</p><p class="chips"><b>Cited in a range</b> %s</p>'
                 '<details class="qlist"><summary>Questions: %d multiple choice, %d written</summary>%s</details></div>'
                 % (anchor(lec, g['slug']), bi(*QM.topic_name(d['bank'], g['slug'])),
                    ''.join(chip(lec, n, lv) for n in g['essential']) or '&ndash;',
@@ -134,18 +134,22 @@ def map_item(d, lv, up, kept):
 
     nm, ne = len(d['bank']['mcq']), len(d['bank']['essay'])
     intro = pair(
-        '<p>No slide of either lecture prints a question or an exercise, so this map is <b>not an exam map</b>: it groups '
-        'the %d multiple-choice and %d written questions made for this site by lecture and topic, and links each topic to '
-        'the slides it comes from. An <b>essential</b> slide is the only cited source of at least one multiple-choice '
-        'question. The mapping was made by the page builder and has not been approved by the lecturer.</p>' % (nm, ne),
-        '<p>Kh\u00f4ng slide n\u00e0o c\u1ee7a hai b\u00e0i in s\u1eb5n c\u00e2u h\u1ecfi hay b\u00e0i t\u1eadp, n\u00ean \u0111\u00e2y <b>kh\u00f4ng ph\u1ea3i b\u1ea3n \u0111\u1ed3 \u0111\u1ec1 thi</b>: '
-        'trang n\u00e0y nh\u00f3m %d c\u00e2u tr\u1eafc nghi\u1ec7m v\u00e0 %d c\u00e2u t\u1ef1 lu\u1eadn do trang web so\u1ea1n theo b\u00e0i v\u00e0 ch\u1ee7 \u0111\u1ec1, k\u00e8m li\u00ean k\u1ebft '
-        't\u1edbi slide ngu\u1ed3n. Slide <b>thi\u1ebft y\u1ebfu</b> l\u00e0 ngu\u1ed3n tr\u00edch d\u1eabn duy nh\u1ea5t c\u1ee7a \u00edt nh\u1ea5t m\u1ed9t c\u00e2u tr\u1eafc nghi\u1ec7m. '
-        'B\u1ea3n \u00e1nh x\u1ea1 do ng\u01b0\u1eddi d\u1ef1ng trang th\u1ef1c hi\u1ec7n, ch\u01b0a \u0111\u01b0\u1ee3c gi\u1ea3ng vi\u00ean duy\u1ec7t.</p>' % (nm, ne))
+        '<p>Neither lecture prints a question or an exercise on its slides, so this map is <b>not an exam map</b>. It groups '
+        'the %d multiple-choice and %d written questions made for this site by lecture and topic, and it links each topic to '
+        'the slides that the questions cite.</p>'
+        '<p>A slide is raised to three stars only when at least two multiple-choice questions, or one written question, cite '
+        'it alone and the page builder judged its content to be core knowledge. The tables at the end of this map give the '
+        'reason for each decision. The lecturer has not approved this mapping.</p>' % (nm, ne),
+        '<p>Cả hai bài giảng đều không in câu hỏi hay bài tập trên slide, nên đây <b>không phải bản đồ đề thi</b>. Bản đồ này '
+        'nhóm %d câu trắc nghiệm và %d câu tự luận do trang web soạn theo bài giảng và chủ đề, đồng thời liên kết mỗi chủ đề '
+        'đến các slide mà câu hỏi trích dẫn.</p>'
+        '<p>Một slide chỉ được nâng lên ba sao khi có ít nhất hai câu trắc nghiệm hoặc một câu tự luận trích dẫn riêng slide đó '
+        'và người dựng trang đánh giá nội dung của nó là kiến thức cốt lõi. Các bảng ở cuối bản đồ nêu lý do cho từng quyết định. '
+        'Giảng viên chưa duyệt bản ánh xạ này.</p>' % (nm, ne))
     return ('<section class="item exmap" id="qmap" data-kind="map" data-v="3" data-sec="Question map">'
             '<div class="secnum">START HERE</div><h2>Question map</h2>%s<div class="mapgrid">%s%s%s</div></section>'
             % (intro, ''.join(secs), table('uplog', 'Slides raised to three stars by this map', up),
-               table('keptlog', 'Essential candidates reviewed and not raised', kept)))
+               table('keptlog', 'Candidate slides reviewed and not raised', kept)))
 
 
 # ------------------------------------------------------------------------------------ cards
@@ -196,7 +200,7 @@ def head_item(lec, slides, lv):
 
 
 def page(root, d):
-    up, kept = QM.raises(d['levels'], d['sole'])
+    up, kept, todo = QM.raises(d['levels'], d['bank'], d['sole'])
     lv = dict(d['levels'])
     for lec, n, *_ in up:
         lv[(lec, n)] = 3
@@ -229,24 +233,24 @@ def page(root, d):
                '<div class="grp g5"><span id="shown" aria-live="polite"></span></div></div>' % depth)
     n_ex = sum(len(exercises(s)) for ss in d['slides'].values() for _, s in ss)
     howto = ('<details class="howto"><summary>How to use this page</summary><ul>'
-             '<li><b>Depth</b>: \u2605\u2605\u2605 Core keeps %d slides, \u2605\u2605 Important keeps %d, \u2605 Everything shows all %d.</li>'
-             '<li><b>View</b>: scroll the whole deck, or one slide at a time with the \u2190 \u2192 keys.</li>'
-             '<li><b>Language</b>: EN, EN + VI, EN \u2016 VI side by side, or VI. The choice is shared with the lecture pages.</li>'
-             '<li><b>Hide / More</b>: fold the toolbar to one line.</li>'
-             '<li>The coloured strip is the whole deck: click a square to jump.</li></ul></details>' % (cum[3], cum[2], total))
+             '<li>The <b>Depth</b> buttons filter the slides: \u2605\u2605\u2605 Core keeps %d slides, \u2605\u2605 Important keeps %d, and \u2605 Everything shows all %d.</li>'
+             '<li>The <b>View</b> buttons let you scroll through the whole deck or read one slide at a time and move with the \u2190 and \u2192 keys.</li>'
+             '<li>The <b>Language</b> buttons show English, both languages, both side by side or Vietnamese, and the lecture pages use the same choice.</li>'
+             '<li>The <b>Hide</b> button folds the toolbar into one line, and the <b>More</b> button opens it again.</li>'
+             '<li>The coloured strip represents the whole deck, and clicking a square takes you to that slide.</li></ul></details>' % (cum[3], cum[2], total))
     minimap = ('<div id="map" class="umap" aria-label="Deck map"><div class="maplegend"><span class="lvl v3">\u2605\u2605\u2605</span> '
                '<span class="lvl v2">\u2605\u2605</span> <span class="lvl v1">\u2605</span></div>%s</div>' % ''.join(cells))
     nav = ('<div id="unav" class="unav"><button type="button" id="uprev">\u25c0 Previous</button><span id="upos"></span>'
            '<input id="useek" type="range" min="0" max="0" value="0" aria-label="Position in the deck">'
            '<button type="button" id="unext">Next \u25b6</button></div>')
     body = ('<p class="crumbs"><a href="../index.html">Home</a> \u203a Ultimate deck</p><h1>Ultimate deck</h1>'
-            '<p class="lead">Both BP311 lectures in one deck: %d slides, %d slide exercises and a question map.</p>'
+            '<p class="lead">This deck joins both BP311 lectures: it holds %d slides, %d slide exercises and a question map.</p>'
             '%s%s%s<div id="stage">%s</div>%s' % (total, n_ex, howto, toolbar, minimap, ''.join(items), nav))
     out = SITE.page('ultimate/index.html', 'Ultimate deck', 'Both BP311 lectures in one deck with a depth filter and a question map',
                     body, katex=True, lecture=True, scripts=('_shared/ultimate.js',))
     out = out.replace('<html lang="en">', '<html lang="en" class="ult">', 1)
     out = out.replace('</head>', '<link rel="stylesheet" href="../_shared/ultimate.css"></head>', 1)
-    return out, up, kept, tot, n_ex
+    return out, up, kept, todo, tot, n_ex
 
 
 def write_log(root, d, up, kept):
@@ -258,10 +262,12 @@ def write_log(root, d, up, kept):
         return
     lines = ['', 'Bank: %d MCQ, %d written. Lecture data missing: %s.'
              % (len(d['bank']['mcq']), len(d['bank']['essay']), '; '.join(d['missing']) or 'none'), '']
+    lines += ['A slide is a candidate when at least two multiple-choice questions, or one written question, cite it alone. '
+              'The builder read each candidate and raised it only when its content is core knowledge.', '']
     lines += ['### Raised to three stars (%d)' % len(up), '']
-    lines += ['- %s slide %d (%d -> 3 stars): %s' % (lec, n, old, en) for lec, n, old, en, _ in up]
+    lines += ['- %s slide %d was raised from %d to 3 stars. %s / %s' % (lec, n, old, en, vi) for lec, n, old, en, vi in up]
     lines += ['', '### Reviewed, not raised (%d)' % len(kept), '']
-    lines += ['- %s slide %d (stays at %d): %s' % (lec, n, old, en) for lec, n, old, en, _ in kept]
+    lines += ['- %s slide %d stays at %d stars. %s / %s' % (lec, n, old, en, vi) for lec, n, old, en, vi in kept]
     lines += ['', '### Bank items with an unusable src (%d)' % len(d['problems']), ''] + ['- ' + p for p in d['problems']] + ['']
     a, rest = text.split(LOG_A, 1)
     path.write_text(a + LOG_A + '\n'.join(lines) + '\n' + LOG_B + rest.split(LOG_B, 1)[1], encoding='utf-8')
@@ -278,7 +284,12 @@ def main():
     gaps = d['missing'] + ['bank of ' + lec for lec in PAGES if lec not in bank_lecs]
     if a.strict and (gaps or d['problems']):
         sys.exit('ULTIMATE: not built. Missing: %s. Bad src: %s' % (gaps, d['problems'][:10]))
-    out, up, kept, tot, n_ex = page(root, d)
+    out, up, kept, todo, tot, n_ex = page(root, d)
+    if todo:
+        msg = 'candidate slides not reviewed in question_map.py: %s' % ', '.join('%s s%d' % k for k in todo)
+        if a.strict:
+            sys.exit('ULTIMATE: not built, ' + msg)
+        print('WARNING:', msg)
     (root / 'ultimate').mkdir(parents=True, exist_ok=True)
     (root / 'ultimate' / 'index.html').write_text(out, encoding='utf-8')
     write_log(root, d, up, kept)

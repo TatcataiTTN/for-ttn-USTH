@@ -17,11 +17,11 @@ html.ult .vi{opacity:1}
 .utb button,.utb .mapbtn{font:inherit;font-size:.84rem;line-height:1.3;border-radius:8px;padding:3px 9px;white-space:nowrap}
 .utb button{border:1px solid var(--border);background:transparent;color:var(--text);cursor:pointer}
 .utb button:hover{background:var(--code)}
-.utb button.on{background:var(--usth-navy);border-color:var(--usth-navy);color:#fff}
+.utb button.on{background:var(--usth-navy);border-color:var(--usth-navy);color:var(--on-fill)}
 .utb .dbtn.v3{border-color:var(--usth-red)}.utb .dbtn.v2{border-color:var(--usth-navy)}
 .utb .dbtn.v3.on{background:var(--usth-red);border-color:var(--usth-red)}
 .utb .dn{font-weight:800}
-.mapbtn{display:inline-block;background:var(--usth-red);color:#fff!important;font-weight:800;text-decoration:none}
+.mapbtn{display:inline-block;background:var(--usth-red);color:var(--on-fill)!important;font-weight:800;text-decoration:none}
 .utb #usolall.on{background:var(--good);border-color:var(--good)}
 .utb .g5{margin-left:auto;font-size:.82rem;color:var(--muted)}
 .utb .tbs{display:none}
@@ -37,17 +37,15 @@ html.ult .vi{opacity:1}
 .mapsec{display:flex;flex-wrap:wrap;gap:2px;align-items:center}
 .mapname{font-size:.75rem;font-weight:800;text-decoration:none;margin-right:4px}
 .cell{display:inline-block;width:8px;height:15px;border-radius:2px}
-.cell.v3{background:var(--usth-red)}.cell.v2{background:var(--usth-navy)}.cell.v1{background:#9aa3b5}
+.cell.v3{background:var(--usth-red)}.cell.v2{background:var(--usth-navy)}.cell.v1{background:var(--muted)}
 .cell:hover{outline:2px solid var(--dses-cyan);outline-offset:1px}
 .cell.off{opacity:.18}
 
-/* lecture heads */
-.sechead{background:#1f2d75;color:#fff;border-radius:14px;border-left:10px solid var(--usth-red);padding:14px 18px;margin:28px 0 12px}
-.sechead h2{margin:4px 0 8px;color:#fff;font-size:1.25rem;border:0;padding:0}
-.sechead a{color:#fff}
+/* lecture heads follow the theme; usth_theme.css pins them to navy, hence the higher specificity */
+:root:root:root .sechead{--text:inherit;--muted:inherit;background:var(--infobg);color:var(--text);border:1px solid var(--border);border-left:10px solid var(--usth-red);border-radius:14px;padding:14px 18px;margin:28px 0 12px}
+.sechead h2{margin:4px 0 8px;color:var(--text);font-size:1.25rem;border:0;padding:0}
+.sechead a{color:var(--accent2)}
 .sechead .secnum{font-size:.8rem;font-weight:800;letter-spacing:.06em}
-.sechead .lvl.v1{background:rgba(255,255,255,.2);color:#fff}
-.sechead .lvl.v2{background:#4a5cc4;border-color:#4a5cc4}
 
 /* slide cards */
 .perma,.mapback,.wt{font-size:.74rem;font-weight:700;text-decoration:none;white-space:nowrap}
@@ -67,14 +65,14 @@ html.ult .vi{opacity:1}
 .qtopic h4{margin:2px 0 4px}
 .chips{margin:4px 0;font-size:.88rem}
 .chips b{margin-right:6px}
-.modchip.v3{border-left:4px solid var(--usth-red)}.modchip.v2{border-left:4px solid var(--usth-navy)}.modchip.v1{border-left:4px solid #9aa3b5}
+.modchip.v3{border-left:4px solid var(--usth-red)}.modchip.v2{border-left:4px solid var(--usth-navy)}.modchip.v1{border-left:4px solid var(--muted)}
 .modchip .st{font-size:.62rem}
 .qitem ol{margin:.3em 0 .3em 1.4em;padding:0}
 
 /* one slide at a time */
 .unav{display:none}
 body.ult-slide .unav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:25;gap:10px;align-items:center;background:var(--card);border-top:2px solid var(--usth-navy);padding:6px 12px}
-.unav button{font:inherit;font-size:.9rem;border:1px solid var(--usth-navy);background:var(--usth-navy);color:#fff;border-radius:8px;padding:5px 12px;cursor:pointer;white-space:nowrap}
+.unav button{font:inherit;font-size:.9rem;border:1px solid var(--usth-navy);background:var(--usth-navy);color:var(--on-fill);border-radius:8px;padding:5px 12px;cursor:pointer;white-space:nowrap}
 .unav button:disabled{opacity:.35;cursor:default}
 .unav #upos{white-space:nowrap;font-size:.85rem}
 .unav input{flex:1;min-width:40px}
@@ -102,5 +100,5 @@ body.ult-slide #stage{padding-bottom:60px}
 @media print{
   .utb,.umap,.unav,.howto{display:none!important}
   #stage>.item,.lvlhide{display:block!important}
-  .sechead{background:#fff;color:#000;border:2px solid #003}.sechead h2,.sechead a{color:#000}
+  :root:root:root .sechead{background:none;border:2px solid var(--text)}
 }

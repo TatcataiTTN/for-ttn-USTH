@@ -6,10 +6,12 @@ No slide of L1 (87) or L2 (47) prints a question or an exercise by the lecturer 
 record: data/verify/printed_questions.md), so the map groups the site's own question bank by the
 slide each item cites ("src": "L1 p.N" or "L1 p.N-M") and by topic.
 
-Essential slide (24.8): the single cited page of at least one multiple-choice question. Ranges
-(two or more pages) do not name one slide, so their pages are only "supporting". An essential
-slide is raised to 3 stars unless REVIEW below records why it is not; every raise is logged.
-The mapping was made by the page builder, not approved by the lecturer.
+Star raises (rule tightened after the first real build put 119 of 134 slides at three stars):
+a slide below three stars is a CANDIDATE only if it is the single cited page of at least two
+multiple-choice questions or of one written question. A candidate is raised only when it was read
+and judged to be core knowledge of the course (RAISE); otherwise it is recorded in KEEP. Both tables
+carry an EN and VI reason. A candidate found in neither table is reported and stops --strict.
+The mapping and the judgements were made by the page builder, not approved by the lecturer.
 
     python3 build/question_map.py            print candidates and raises (nothing is written)
 """
@@ -21,11 +23,38 @@ sys.dont_write_bytecode = True
 
 SRC_RE = re.compile(r'^\s*(L\d+)\s*pp?\.\s*(\d+)(?:\s*[-\u2013\u2014]\s*(\d+))?\s*$')
 
-# Candidates read again and deliberately NOT raised: {(lec, slide): (reason EN, reason VI)}.
-REVIEW = {}
+# Reviewed candidates that are core knowledge and are raised to three stars.
+RAISE = {
+    ('L1', 49): ('The slide defines the mobile genetic elements on which all horizontal spread of resistance depends.',
+                 'Slide này định nghĩa các yếu tố di truyền di động, là nền tảng của mọi sự lan truyền ngang của tính kháng thuốc.'),
+    ('L1', 50): ('The slide explains how plasmids carry and spread resistance genes, which is a central mechanism of the course.',
+                 'Slide này giải thích cách plasmid mang và phát tán gen kháng thuốc, một cơ chế trọng tâm của môn học.'),
+    ('L1', 75): ('The slide is the main overview of virulence determinants, and virulence is one of the two themes of the lecture.',
+                 'Slide này là phần tổng quan chính về các yếu tố độc lực, mà độc lực là một trong hai chủ đề của bài giảng.'),
+    ('L2', 12): ('The slide sets out the first-line and second-line drugs that every discussion of resistant tuberculosis relies on.',
+                 'Slide này trình bày thuốc hàng một và hàng hai, là cơ sở cho mọi nội dung về lao kháng thuốc.'),
+    ('L2', 31): ('The drug history shows why resistance emerges and why combination therapy is used, and a written question rests on it alone.',
+                 'Lịch sử thuốc chống lao cho thấy vì sao kháng thuốc xuất hiện và vì sao phải phối hợp thuốc, và một câu tự luận chỉ dựa vào slide này.'),
+}
 
-# Optional hand-written reason for a raise; otherwise the reason names the questions.
-REASONS = {}
+# Reviewed candidates that keep their original level.
+_CASE = ('The slide is one worked example or study result, and the principle behind it is taught on other slides.',
+         'Slide này là một ví dụ hoặc kết quả nghiên cứu cụ thể, còn nguyên lý của nó được dạy ở các slide khác.')
+_LIST = ('The slide is a reference list of tools or databases, which students consult and do not need to memorise.',
+         'Slide này là danh sách tra cứu công cụ hoặc cơ sở dữ liệu, người học tra khi cần và không phải học thuộc.')
+_BACK = ('The slide gives historical, statistical or clinical background and not a method or mechanism of the course.',
+         'Slide này cung cấp bối cảnh lịch sử, số liệu hoặc lâm sàng, không phải phương pháp hay cơ chế của môn học.')
+KEEP = {
+    ('L1', 38): _BACK, ('L1', 39): _BACK,
+    ('L1', 60): _LIST, ('L1', 61): _LIST, ('L1', 62): _LIST,
+    ('L1', 69): _CASE, ('L1', 70): _CASE, ('L1', 71): _CASE, ('L1', 73): _CASE, ('L1', 82): _CASE,
+    ('L1', 76): ('The slide applies the general mobile genetic elements of slides 48 and 49 to one species.',
+                 'Slide này áp dụng các yếu tố di truyền di động chung ở slide 48 và 49 cho một loài cụ thể.'),
+    ('L1', 86): ('The slide is an outlook on future therapies and is outside the core of molecular epidemiology.',
+                 'Slide này là phần triển vọng về các liệu pháp tương lai, nằm ngoài trọng tâm dịch tễ học phân tử.'),
+    ('L2', 8): _BACK, ('L2', 10): _BACK,
+    ('L2', 29): _CASE,
+}
 
 
 def parse_src(src):
@@ -82,36 +111,39 @@ def build_map(bank, pages):
     return topics, roles, dict(sole), problems
 
 
-def reason_for(key, ids):
-    if key in REASONS:
-        return REASONS[key]
-    shown = ', '.join(ids[:4]) + (' +%d' % (len(ids) - 4) if len(ids) > 4 else '')
-    one = len(ids) == 1
-    return ('Only cited source of %d multiple-choice question%s (%s).' % (len(ids), '' if one else 's', shown),
-            'L\u00e0 ngu\u1ed3n tr\u00edch d\u1eabn duy nh\u1ea5t c\u1ee7a %d c\u00e2u tr\u1eafc nghi\u1ec7m (%s).' % (len(ids), shown))
+def candidates(levels, bank, sole):
+    """Slides below three stars that are alone cited by >= 2 multiple-choice or >= 1 written question."""
+    essay = set()
+    for q in bank['essay']:
+        p = parse_src(q.get('src'))
+        if p and len(p[1]) == 1:
+            essay.add((p[0], p[1][0]))
+    keys = {k for k, ids in sole.items() if len(ids) >= 2} | essay
+    return sorted(k for k in keys if k in levels and levels[k] < 3)
 
 
-def raises(levels, sole):
-    """levels = {(lec, n): 1|2|3} from the lecture data. Returns (upgrades, considered) as lists
-    of (lec, n, old_level, reason_en, reason_vi)."""
-    up, kept = [], []
-    for key in sorted(sole):
-        old = levels[key]
-        if old == 3:
-            continue
-        if key in REVIEW:
-            kept.append(key + (old,) + tuple(REVIEW[key]))
+def raises(levels, bank, sole):
+    """levels = {(lec, n): 1|2|3} from the lecture data. Returns (upgrades, considered, unreviewed);
+    the first two are lists of (lec, n, old_level, reason_en, reason_vi), the last a list of keys."""
+    up, kept, todo = [], [], []
+    for key in candidates(levels, bank, sole):
+        if key in RAISE:
+            up.append(key + (levels[key],) + RAISE[key])
+        elif key in KEEP:
+            kept.append(key + (levels[key],) + KEEP[key])
         else:
-            up.append(key + (old,) + tuple(reason_for(key, sole[key])))
-    return up, kept
+            todo.append(key)
+    return up, kept, todo
 
 
 if __name__ == '__main__':
     import ultimate
     d = ultimate.load(ultimate.ROOT)
-    up, kept = raises(d['levels'], d['sole'])
-    print('%d single-page sources; %d raises, %d kept' % (len(d['sole']), len(up), len(kept)))
+    up, kept, todo = raises(d['levels'], d['bank'], d['sole'])
+    print('%d candidates: %d raised, %d kept, %d not reviewed' % (len(up) + len(kept) + len(todo), len(up), len(kept), len(todo)))
     for lec, n, old, en, _ in up:
         print('  raise %s s%d (%d -> 3) %s | %s' % (lec, n, old, d['titles'][(lec, n)], en))
+    for lec, n in todo:
+        print('  NOT REVIEWED %s s%d %s' % (lec, n, d['titles'][(lec, n)]))
     for p in d['problems']:
         print('  PROBLEM', p)
