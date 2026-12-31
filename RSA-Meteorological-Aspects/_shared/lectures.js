@@ -27,6 +27,10 @@ function wrapScpPairs(){
   [].slice.call(document.querySelectorAll('.sc.en')).forEach(function(en){
     var vi = en.nextElementSibling;
     if(!vi || !vi.classList.contains('sc') || !vi.classList.contains('vi')) return;
+    if(en.parentNode.classList.contains('scp')) return;      /* already wrapped (e.g. ultimate/index.html
+                                                                  builds its .scp pairs at build time, in
+                                                                  Python, not at load time -- skip so this
+                                                                  pass does not nest a second .scp inside it */
     var wrap = document.createElement('div'); wrap.className = 'scp';
     en.parentNode.insertBefore(wrap, en); wrap.appendChild(en); wrap.appendChild(vi);
   });
