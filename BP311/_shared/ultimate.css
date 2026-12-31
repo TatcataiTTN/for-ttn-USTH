@@ -1,0 +1,106 @@
+/* BP311 Ultimate deck. Loaded after common.css, usth_theme.css, site.css and lectures.css. */
+:root{--stk:52px}
+html.ult{scroll-behavior:auto}
+html.ult header.top{position:static}
+html.ult .vi{opacity:1}
+.lvlhide{display:none!important}
+#stage .item,#stage .qtopic,#stage .qitem,#stage .qlecsec{scroll-margin-top:var(--stk)}
+#stage .lpic{top:var(--stk)}
+
+.howto{background:var(--infobg);border:1px solid var(--border);border-left:6px solid var(--usth-red);border-radius:10px;padding:6px 14px;margin:10px 0}
+.howto summary{cursor:pointer;font-weight:700}
+
+/* toolbar: sticky while it is small; a tall one stays in the page flow so it never covers a slide */
+.utb{position:sticky;top:0;z-index:15;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:6px 10px;margin:10px 0;box-shadow:var(--shadow)}
+.utb .grp{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.utb .gl{font-size:.68rem;font-weight:800;letter-spacing:.06em;color:var(--muted)}
+.utb button,.utb .mapbtn{font:inherit;font-size:.84rem;line-height:1.3;border-radius:8px;padding:3px 9px;white-space:nowrap}
+.utb button{border:1px solid var(--border);background:transparent;color:var(--text);cursor:pointer}
+.utb button:hover{background:var(--code)}
+.utb button.on{background:var(--usth-navy);border-color:var(--usth-navy);color:#fff}
+.utb .dbtn.v3{border-color:var(--usth-red)}.utb .dbtn.v2{border-color:var(--usth-navy)}
+.utb .dbtn.v3.on{background:var(--usth-red);border-color:var(--usth-red)}
+.utb .dn{font-weight:800}
+.mapbtn{display:inline-block;background:var(--usth-red);color:#fff!important;font-weight:800;text-decoration:none}
+.utb #usolall.on{background:var(--good);border-color:var(--good)}
+.utb .g5{margin-left:auto;font-size:.82rem;color:var(--muted)}
+.utb .tbs{display:none}
+.utb.min{flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:3px 8px;scrollbar-width:thin}
+.utb.min .grp{flex-wrap:nowrap;flex:0 0 auto}
+.utb.min .tbh{display:none}.utb.min .tbs{display:inline}
+.utb.min .g3,.utb.min .g4,.utb.min .gl,.utb.min .dname{display:none}
+.utb.tall{position:static}
+
+/* deck map */
+.umap{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;border:1px solid var(--border);border-radius:10px;background:var(--card);padding:6px 10px;margin:8px 0}
+.umap .maplegend{flex-basis:100%;font-size:.8rem}
+.mapsec{display:flex;flex-wrap:wrap;gap:2px;align-items:center}
+.mapname{font-size:.75rem;font-weight:800;text-decoration:none;margin-right:4px}
+.cell{display:inline-block;width:8px;height:15px;border-radius:2px}
+.cell.v3{background:var(--usth-red)}.cell.v2{background:var(--usth-navy)}.cell.v1{background:#9aa3b5}
+.cell:hover{outline:2px solid var(--dses-cyan);outline-offset:1px}
+.cell.off{opacity:.18}
+
+/* lecture heads */
+.sechead{background:#1f2d75;color:#fff;border-radius:14px;border-left:10px solid var(--usth-red);padding:14px 18px;margin:28px 0 12px}
+.sechead h2{margin:4px 0 8px;color:#fff;font-size:1.25rem;border:0;padding:0}
+.sechead a{color:#fff}
+.sechead .secnum{font-size:.8rem;font-weight:800;letter-spacing:.06em}
+.sechead .lvl.v1{background:rgba(255,255,255,.2);color:#fff}
+.sechead .lvl.v2{background:#4a5cc4;border-color:#4a5cc4}
+
+/* slide cards */
+.perma,.mapback,.wt{font-size:.74rem;font-weight:700;text-decoration:none;white-space:nowrap}
+.mapback,.wt{border:1px solid var(--border);border-radius:99px;padding:0 8px}
+.tag.raised{background:var(--badbg);color:var(--bad)}
+.qlink,.refs{font-size:.85rem;margin:6px 0}
+.qlink .modchip{white-space:normal}
+.lslide .why>b{font-size:.8rem}
+
+/* question map */
+.exmap{background:var(--card);border:1px solid var(--border);border-top:8px solid var(--usth-red);border-radius:14px;padding:10px 16px 14px;margin:14px 0}
+.exmap h2{margin:2px 0 6px}
+.exmap .secnum{font-size:.8rem;font-weight:800;color:var(--usth-red);letter-spacing:.08em}
+.qlecsec{border:1px solid var(--border);border-radius:10px;padding:4px 12px;margin:6px 0;background:var(--bg)}
+.qlecsec>summary,.qlist>summary{cursor:pointer;font-weight:700;padding:4px 0}
+.qtopic{border-top:1px dashed var(--border);padding:8px 0}
+.qtopic h4{margin:2px 0 4px}
+.chips{margin:4px 0;font-size:.88rem}
+.chips b{margin-right:6px}
+.modchip.v3{border-left:4px solid var(--usth-red)}.modchip.v2{border-left:4px solid var(--usth-navy)}.modchip.v1{border-left:4px solid #9aa3b5}
+.modchip .st{font-size:.62rem}
+.qitem ol{margin:.3em 0 .3em 1.4em;padding:0}
+
+/* one slide at a time */
+.unav{display:none}
+body.ult-slide .unav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:25;gap:10px;align-items:center;background:var(--card);border-top:2px solid var(--usth-navy);padding:6px 12px}
+.unav button{font:inherit;font-size:.9rem;border:1px solid var(--usth-navy);background:var(--usth-navy);color:#fff;border-radius:8px;padding:5px 12px;cursor:pointer;white-space:nowrap}
+.unav button:disabled{opacity:.35;cursor:default}
+.unav #upos{white-space:nowrap;font-size:.85rem}
+.unav input{flex:1;min-width:40px}
+body.ult-slide #stage>.item{display:none}
+body.ult-slide #stage>.item.cur{display:block;margin-top:6px}
+body.ult-slide #stage{padding-bottom:60px}
+/* the whole picture stays between the toolbar and the bottom bar */
+@media (min-width:861px){
+  body.ult-slide .lslide.cur .lpic img{width:auto;max-width:100%;max-height:calc(100vh - var(--stk) - 70px);margin:0 auto}
+}
+@media (min-width:1101px){
+  html[data-lec=side] body.ult-slide .lslide.cur .lgrid{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+}
+@media (max-width:860px){
+  .utb .g5{margin-left:0}
+  .utb.min .wl,.utb.min .g5{display:none}
+  .unav #upos{display:none}
+}
+@media (max-width:520px){
+  .utb.min{gap:4px;padding:3px 4px}
+  .utb.min .grp{gap:3px}
+  .utb.min button,.utb.min .mapbtn{font-size:.74rem;padding:3px 5px}
+  .utb.min .wm{display:none}
+}
+@media print{
+  .utb,.umap,.unav,.howto{display:none!important}
+  #stage>.item,.lvlhide{display:block!important}
+  .sechead{background:#fff;color:#000;border:2px solid #003}.sechead h2,.sechead a{color:#000}
+}
