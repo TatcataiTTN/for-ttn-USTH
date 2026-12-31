@@ -1,0 +1,83 @@
+{
+ "L1-m002": {
+  "ch": 1,
+  "page": "10-11",
+  "status": "supports",
+  "note": [
+   "The chapter supports the general idea with a viral example: genome sequences related the New York West Nile virus to an isolate from Israel. It is one additional independent textbook source and not a bacterial one.",
+   "Chương ủng hộ ý chung bằng một ví dụ virus: trình tự hệ gen cho thấy virus West Nile ở New York có quan hệ với một chủng phân lập ở Israel. Đây là thêm một nguồn giáo trình độc lập nhưng không phải về vi khuẩn."
+  ]
+ },
+ "L1-m047": {
+  "ch": 1,
+  "page": "17",
+  "status": "supports",
+  "note": [
+   "The chapter states that sequencing clinical specimens helps to define how genetic variants have spread in a population. It does not discuss phylogenetic clustering of bacteria in detail.",
+   "Chương nêu rằng giải trình tự bệnh phẩm lâm sàng giúp xác định các biến thể di truyền đã lan trong quần thể như thế nào. Chương không bàn chi tiết về phân cụm phát sinh loài ở vi khuẩn."
+  ]
+ },
+ "L1-m066": {
+  "ch": 8,
+  "page": "271-272",
+  "status": "supports",
+  "note": [
+   "The chapter shows for antivirals that incomplete inhibition lets resistant mutants accumulate. This is an analogy for antibiotic selection.",
+   "Chương cho thấy với thuốc kháng virus rằng ức chế không hoàn toàn khiến các đột biến kháng tích lũy. Đây là phép tương đồng với chọn lọc do kháng sinh."
+  ]
+ },
+ "L1-m080": {
+  "ch": 10,
+  "page": "341",
+  "status": "supports",
+  "note": [
+   "Box 10.3 describes horizontal gene transfer among bacteria by bacteriophages.",
+   "Hộp 10.3 mô tả sự chuyển gen ngang giữa các vi khuẩn nhờ phage."
+  ]
+ },
+ "L2-m007": {
+  "ch": 8,
+  "page": "288",
+  "status": "supports",
+  "note": [
+   "The chapter warns, for HIV-1, that stopping drugs when the patient feels better lets replication and mutation resume. It does not discuss tuberculosis.",
+   "Với HIV-1, chương cảnh báo rằng ngừng thuốc khi người bệnh thấy khỏe hơn làm sao chép và đột biến tái diễn. Chương không bàn về bệnh lao."
+  ]
+ },
+ "L2-m048": {
+  "ch": 8,
+  "page": "278",
+  "status": "supports",
+  "note": [
+   "The chapter reports that resistant mutants arose quickly when antivirals such as AZT were given as monotherapy. It supports the principle and not the streptomycin trial itself.",
+   "Chương cho biết các đột biến kháng xuất hiện nhanh khi thuốc kháng virus như AZT được dùng đơn trị. Chương ủng hộ nguyên lý chứ không xác nhận chính thử nghiệm streptomycin."
+  ]
+ },
+ "L2-m050": {
+  "ch": 8,
+  "page": "288",
+  "status": "supports",
+  "note": [
+   "The chapter explains the same probability argument for combining drugs with distinct targets, using HIV-1 as the example.",
+   "Chương giải thích cùng lập luận xác suất cho việc phối hợp các thuốc khác đích, lấy HIV-1 làm ví dụ."
+  ]
+ },
+ "L2-m071": {
+  "ch": 8,
+  "page": "288",
+  "status": "supports",
+  "note": [
+   "The chapter notes that a mutation conferring resistance to one inhibitor can suppress resistance to another. This is an interaction between mutations, although the chapter does not use the word epistasis.",
+   "Chương ghi nhận một đột biến kháng chất ức chế này có thể triệt tiêu tính kháng chất ức chế khác. Đó là tương tác giữa các đột biến, dù chương không dùng từ epistasis."
+  ]
+ },
+ "L2-m073": {
+  "ch": 8,
+  "page": "272",
+  "status": "supports",
+  "note": [
+   "The chapter supports the principle that insufficient drug exposure selects resistant mutants. It concerns antivirals and not TB drugs.",
+   "Chương ủng hộ nguyên lý rằng phơi nhiễm thuốc không đủ sẽ chọn lọc đột biến kháng. Chương nói về thuốc kháng virus chứ không phải thuốc lao."
+  ]
+ }
+}

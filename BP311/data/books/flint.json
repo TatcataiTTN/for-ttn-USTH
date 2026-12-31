@@ -1,0 +1,1888 @@
+{
+ "book": {
+  "key": "flint",
+  "title": "Principles of Virology, Volume II: Pathogenesis and Control",
+  "authors": "Jane Flint, Vincent R. Racaniello, Glenn F. Rall, Theodora Hatziioannou, Anna Marie Skalka",
+  "edition": "5th",
+  "publisher": "ASM Press (co-published with John Wiley & Sons)",
+  "year": 2020
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "title": [
+    "Infections of Populations: History and Epidemiology",
+    "Nhiễm trùng ở quần thể: lịch sử và dịch tễ học"
+   ],
+   "pages": "2-28",
+   "lectures": [
+    "L1",
+    "L2"
+   ],
+   "slides": [
+    "L1 p.3-7",
+    "L1 p.30-36",
+    "L2 p.6-7",
+    "L2 p.13-16",
+    "L2 p.27-29"
+   ],
+   "why": [
+    "This chapter is about viruses, not bacteria. It is useful because the epidemiological concepts, such as incidence, prevalence, study design, surveillance, contact networks and genome-based outbreak tracing, also apply to the bacterial epidemiology taught in the lectures.",
+    "Chương này nói về virus chứ không nói về vi khuẩn. Chương vẫn hữu ích vì các khái niệm dịch tễ học như tỷ lệ mới mắc, tỷ lệ hiện mắc, thiết kế nghiên cứu, giám sát, mạng lưới tiếp xúc và truy vết ổ dịch bằng hệ gen cũng áp dụng cho dịch tễ học vi khuẩn trong bài giảng."
+   ]
+  },
+  {
+   "n": 8,
+   "title": [
+    "Antiviral Drugs",
+    "Thuốc kháng virus"
+   ],
+   "pages": "260-295",
+   "lectures": [
+    "L1",
+    "L2"
+   ],
+   "slides": [
+    "L1 p.43-47",
+    "L1 p.85-86",
+    "L2 p.31",
+    "L2 p.44-45"
+   ],
+   "why": [
+    "The drugs and targets in this chapter are antiviral and do not correspond to antibiotics. The principles of resistance selection, drug concentration, mutational target size, fitness and combination therapy are parallel to those in the lectures, especially for tuberculosis treatment.",
+    "Các thuốc và đích tác động trong chương này là của thuốc kháng virus, nên chúng không tương ứng với kháng sinh. Các nguyên lý về chọn lọc kháng thuốc, nồng độ thuốc, kích thước đích đột biến, độ thích nghi và liệu pháp phối hợp thì song song với bài giảng, nhất là với điều trị lao."
+   ]
+  },
+  {
+   "n": 10,
+   "title": [
+    "Virus Evolution",
+    "Tiến hóa của virus"
+   ],
+   "pages": "332-360",
+   "lectures": [
+    "L1",
+    "L2"
+   ],
+   "slides": [
+    "L1 p.46-54",
+    "L2 p.39-45"
+   ],
+   "why": [
+    "This chapter describes virus evolution, so quasispecies, segment reassortment and the RNA error threshold have no direct counterpart in bacteria. Mutation, selection, bottlenecks, recombination and dating from genome sequences help the reader to follow the slides on resistance evolution.",
+    "Chương này mô tả tiến hóa của virus, vì vậy quasispecies, tái tổ hợp các phân đoạn gen và ngưỡng sai sót của RNA không có khái niệm tương ứng trực tiếp ở vi khuẩn. Đột biến, chọn lọc, thắt cổ chai, tái tổ hợp và định niên đại bằng trình tự hệ gen giúp người học theo dõi các slide về tiến hóa kháng thuốc."
+   ]
+  }
+ ],
+ "mcq": [
+  {
+   "id": "fli-m001",
+   "ch": 1,
+   "page": "14",
+   "kind": "supplementary",
+   "q": [
+    "How does incidence differ from prevalence?",
+    "Tỷ lệ mới mắc khác tỷ lệ hiện mắc ở điểm nào?"
+   ],
+   "o": [
+    [
+     "Incidence counts new cases in a period, prevalence infected people at one moment",
+     "Tỷ lệ mới mắc đếm ca mới trong một giai đoạn, hiện mắc đếm người nhiễm tại một thời điểm"
+    ],
+    [
+     "Incidence counts infected people at one moment, prevalence new cases in a period",
+     "Tỷ lệ mới mắc đếm người nhiễm tại một thời điểm, hiện mắc đếm ca mới trong một giai đoạn"
+    ],
+    [
+     "Incidence counts deaths among patients, prevalence deaths in the whole population",
+     "Tỷ lệ mới mắc đếm tử vong trong người bệnh, hiện mắc đếm tử vong trong toàn quần thể"
+    ],
+    [
+     "Incidence counts symptomatic cases only, prevalence asymptomatic carriers only",
+     "Tỷ lệ mới mắc chỉ đếm ca có triệu chứng, hiện mắc chỉ đếm người mang không triệu chứng"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "Incidence refers to new cases over a period, whereas prevalence describes the infected fraction at one moment.",
+    "Tỷ lệ mới mắc nói về ca mới trong một giai đoạn, còn tỷ lệ hiện mắc mô tả phần người đang nhiễm tại một thời điểm."
+   ]
+  },
+  {
+   "id": "fli-m002",
+   "ch": 1,
+   "page": "14-15",
+   "kind": "supplementary",
+   "q": [
+    "A virus persists in its host for decades. Which measure is expected to be high and most informative?",
+    "Một virus tồn tại trong vật chủ hàng chục năm. Chỉ số nào được dự đoán là cao và giàu thông tin nhất?"
+   ],
+   "o": [
+    [
+     "Incidence, because each persistent infection is counted again as new every year",
+     "Tỷ lệ mới mắc, vì mỗi nhiễm trùng dai dẳng lại được đếm là ca mới vào mỗi năm"
+    ],
+    [
+     "Case fatality ratio, because long persistence always ends in death",
+     "Tỷ số tử vong trên ca bệnh, vì tồn tại lâu luôn kết thúc bằng tử vong"
+    ],
+    [
+     "Prevalence, because infected people accumulate in the population over time",
+     "Tỷ lệ hiện mắc, vì người nhiễm tích lũy dần trong quần thể theo thời gian"
+    ],
+    [
+     "Attack rate, because persistent viruses cause only sudden local outbreaks",
+     "Tỷ suất tấn công, vì virus dai dẳng chỉ gây ổ dịch cục bộ đột ngột"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "Persistent infections such as hepatitis B typically show high prevalence.",
+    "Các nhiễm trùng dai dẳng như viêm gan B thường có tỷ lệ hiện mắc cao."
+   ]
+  },
+  {
+   "id": "fli-m003",
+   "ch": 1,
+   "page": "15-16",
+   "kind": "supplementary",
+   "q": [
+    "Which description fits a retrospective (case-control) study?",
+    "Mô tả nào đúng với nghiên cứu hồi cứu (bệnh chứng)?"
+   ],
+   "o": [
+    [
+     "People are randomised to a treatment or placebo and then followed",
+     "Người tham gia được phân ngẫu nhiên vào nhóm điều trị hoặc giả dược rồi theo dõi"
+    ],
+    [
+     "People with and without the outcome are compared for earlier exposure",
+     "Người có và không có kết cục được so sánh về phơi nhiễm trước đó"
+    ],
+    [
+     "People are infected on purpose and sampled daily under isolation",
+     "Người tham gia bị gây nhiễm có chủ đích và lấy mẫu hằng ngày trong cách ly"
+    ],
+    [
+     "People are all vaccinated and then compared with historical myths",
+     "Mọi người đều được tiêm vắc xin rồi so với các lời đồn trong lịch sử"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "A retrospective study starts from people with and without the outcome and looks back at the variable of interest. It needs fewer subjects and less time than a prospective study.",
+    "Nghiên cứu hồi cứu bắt đầu từ người có và không có kết cục rồi xem lại biến số quan tâm. Loại này cần ít đối tượng và thời gian hơn nghiên cứu tiến cứu."
+   ]
+  },
+  {
+   "id": "fli-m004",
+   "ch": 1,
+   "page": "16",
+   "kind": "supplementary",
+   "q": [
+    "In a city of 200,000 people, 50,000 are infected, 20,000 become ill and 10,000 of the ill die. What is the case fatality ratio?",
+    "Một thành phố có 200.000 dân, 50.000 người nhiễm, 20.000 người phát bệnh và 10.000 người bệnh tử vong. Tỷ số tử vong trên ca bệnh là bao nhiêu?"
+   ],
+   "o": [
+    [
+     "20%, deaths divided by people with infection",
+     "20%, lấy số tử vong chia cho số người nhiễm"
+    ],
+    [
+     "10%, ill people divided by the whole population",
+     "10%, lấy số người bệnh chia cho toàn bộ dân số"
+    ],
+    [
+     "5%, deaths divided by the whole population",
+     "5%, lấy số tử vong chia cho toàn bộ dân số"
+    ],
+    [
+     "50%, deaths divided by people with illness",
+     "50%, lấy số tử vong chia cho số người bệnh"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "The case fatality ratio uses clinical cases as the denominator: 10,000/20,000 = 50%.",
+    "Tỷ số tử vong trên ca bệnh dùng số ca lâm sàng làm mẫu số: 10.000/20.000 = 50%."
+   ]
+  },
+  {
+   "id": "fli-m005",
+   "ch": 1,
+   "page": "17",
+   "kind": "supplementary",
+   "q": [
+    "What does a value of R0 below 1 imply?",
+    "Giá trị R0 nhỏ hơn 1 có ý nghĩa gì?"
+   ],
+   "o": [
+    [
+     "An epidemic is certain because each case always causes more than one new case",
+     "Dịch chắc chắn xảy ra vì mỗi ca luôn gây ra hơn một ca mới"
+    ],
+    [
+     "The disease is mild because fewer than one percent of patients die",
+     "Bệnh nhẹ vì tử vong ở dưới một phần trăm người bệnh"
+    ],
+    [
+     "An epidemic cannot be sustained because each case causes under one new case",
+     "Dịch không thể duy trì vì mỗi ca gây ra chưa đến một ca mới"
+    ],
+    [
+     "The pathogen is already endemic because transmission is exactly constant",
+     "Mầm bệnh đã lưu hành địa phương vì sự lây truyền không đổi"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "R0 is the number of secondary infections from one case in a susceptible population; below 1 the chain dies out.",
+    "R0 là số ca nhiễm thứ cấp do một ca gây ra trong quần thể cảm nhiễm; khi nhỏ hơn 1, chuỗi lây sẽ tắt."
+   ]
+  },
+  {
+   "id": "fli-m006",
+   "ch": 1,
+   "page": "17",
+   "kind": "supplementary",
+   "q": [
+    "In the simple model, which fraction of susceptible people must be vaccinated to stop spread when R0 = 5?",
+    "Theo mô hình đơn giản, cần tiêm vắc xin cho bao nhiêu phần người cảm nhiễm để chặn lây lan khi R0 = 5?"
+   ],
+   "o": [
+    [
+     "80%, obtained from 1 − 1/R0",
+     "80%, tính theo công thức 1 − 1/R0"
+    ],
+    [
+     "20%, obtained from 1/R0",
+     "20%, tính theo công thức 1/R0"
+    ],
+    [
+     "50%, obtained from half the population",
+     "50%, tính bằng một nửa quần thể"
+    ],
+    [
+     "95%, the same value for every virus",
+     "95%, cùng một giá trị cho mọi virus"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "The chapter gives 1 − 1/R0, which equals 0.8 for R0 = 5.",
+    "Chương đưa công thức 1 − 1/R0, bằng 0,8 khi R0 = 5."
+   ]
+  },
+  {
+   "id": "fli-m007",
+   "ch": 1,
+   "page": "19-20",
+   "kind": "supplementary",
+   "q": [
+    "What is the main strength of contact tracing?",
+    "Điểm mạnh chính của truy vết tiếp xúc là gì?"
+   ],
+   "o": [
+    [
+     "It can identify the pathogen genome without any clinical specimens",
+     "Nó xác định được hệ gen mầm bệnh mà không cần bệnh phẩm"
+    ],
+    [
+     "It works better for airborne viruses than for sexually transmitted ones",
+     "Nó hiệu quả với virus lây qua không khí hơn là lây qua đường tình dục"
+    ],
+    [
+     "It replaces surveillance because every infected person is found",
+     "Nó thay thế được giám sát vì mọi người nhiễm đều được tìm ra"
+    ],
+    [
+     "It can target control along transmission links without knowing the cause",
+     "Nó tập trung kiểm soát theo chuỗi lây mà không cần biết căn nguyên"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "Contact tracing uses transmission dynamics and does not require detailed knowledge of the etiology.",
+    "Truy vết tiếp xúc dựa vào động học lây truyền và không đòi hỏi hiểu chi tiết căn nguyên."
+   ]
+  },
+  {
+   "id": "fli-m008",
+   "ch": 1,
+   "page": "10-11",
+   "kind": "supplementary",
+   "q": [
+    "What did genome sequencing contribute to the study of West Nile virus in New York in 1999?",
+    "Giải trình tự hệ gen đã đóng góp gì cho việc nghiên cứu virus West Nile tại New York năm 1999?"
+   ],
+   "o": [
+    [
+     "It proved which particular flight and which mosquito carried the virus to America",
+     "Nó chứng minh được chính xác chuyến bay nào và con muỗi nào đã mang virus đến Mỹ"
+    ],
+    [
+     "It linked the New York virus closely to an isolate from a goose in Israel",
+     "Nó cho thấy virus ở New York rất gần với chủng phân lập từ một con ngỗng ở Israel"
+    ],
+    [
+     "It showed that the virus had circulated in New York for a century",
+     "Nó cho thấy virus đã lưu hành ở New York suốt một thế kỷ"
+    ],
+    [
+     "It showed that bird deaths and human illness had unrelated causes",
+     "Nó cho thấy chim chết và người bệnh có nguyên nhân không liên quan"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "High genome identity suggested a Middle Eastern origin. The route of arrival is still not known conclusively.",
+    "Sự tương đồng hệ gen cao gợi ý nguồn gốc Trung Đông. Con đường virus đến Mỹ vẫn chưa được biết chắc."
+   ]
+  },
+  {
+   "id": "fli-m009",
+   "ch": 1,
+   "page": "21",
+   "kind": "supplementary",
+   "q": [
+    "Why can measles virus persist only in large human populations?",
+    "Vì sao virus sởi chỉ tồn tại được trong các quần thể người lớn?"
+   ],
+   "o": [
+    [
+     "It needs a special mosquito vector that lives only in very large cities",
+     "Nó cần một loài muỗi truyền bệnh đặc biệt vốn chỉ sống được ở các thành phố rất lớn"
+    ],
+    [
+     "It has no animal reservoir and leaves survivors with lasting immunity",
+     "Nó không có ổ chứa động vật và để lại miễn dịch bền ở người khỏi bệnh"
+    ],
+    [
+     "It mutates so slowly that crowding is needed to activate it",
+     "Nó đột biến quá chậm nên cần đông đúc để được hoạt hóa"
+    ],
+    [
+     "It spreads only through contaminated municipal water systems",
+     "Nó chỉ lây qua hệ thống cấp nước đô thị bị nhiễm bẩn"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "A large population is needed to keep supplying susceptible hosts; the chapter gives a threshold of about 200,000.",
+    "Cần quần thể lớn để liên tục có người cảm nhiễm mới; chương nêu ngưỡng khoảng 200.000 người."
+   ]
+  },
+  {
+   "id": "fli-m010",
+   "ch": 1,
+   "page": "23",
+   "kind": "supplementary",
+   "q": [
+    "What did guinea pig experiments show about influenza transmission?",
+    "Thí nghiệm trên chuột lang cho thấy điều gì về sự lây truyền cúm?"
+   ],
+   "o": [
+    [
+     "Aerosol spread was favoured by high temperature and high relative humidity",
+     "Lây qua khí dung thuận lợi khi nhiệt độ cao và độ ẩm tương đối cao"
+    ],
+    [
+     "Aerosol spread did not depend on temperature or on relative humidity",
+     "Lây qua khí dung không phụ thuộc nhiệt độ hay độ ẩm tương đối"
+    ],
+    [
+     "Aerosol spread occurred only when the animals were fed contaminated food",
+     "Lây qua khí dung chỉ xảy ra khi động vật ăn thức ăn nhiễm bẩn"
+    ],
+    [
+     "Aerosol spread was favoured by low temperature and low relative humidity",
+     "Lây qua khí dung thuận lợi khi nhiệt độ thấp và độ ẩm tương đối thấp"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "Transmission was efficient at 20–35% humidity, blocked at 80%, and more frequent at 5°C than at 20°C.",
+    "Sự lây hiệu quả ở độ ẩm 20–35%, bị chặn ở 80% và xảy ra nhiều hơn ở 5°C so với 20°C."
+   ]
+  },
+  {
+   "id": "fli-m011",
+   "ch": 8,
+   "page": "295",
+   "kind": "original",
+   "q": [
+    "Resistance to amantadine and Tamiflu has been detected in the avian influenza H7N9 virus isolated recently from humans in China. How do these antivirals inhibit replication?",
+    "Người ta đã phát hiện tính kháng amantadine và Tamiflu ở virus cúm gia cầm H7N9 phân lập gần đây từ người tại Trung Quốc. Các thuốc kháng virus này ức chế sự nhân lên bằng cách nào?"
+   ],
+   "o": [
+    [
+     "Tamiflu blocks the M2 ion channel",
+     "Tamiflu chặn kênh ion M2"
+    ],
+    [
+     "Amantadine targets the viral NA protein",
+     "Amantadine tác động vào protein NA của virus"
+    ],
+    [
+     "Tamiflu prevents viral spread after budding",
+     "Tamiflu ngăn virus lan truyền sau khi nảy chồi"
+    ],
+    [
+     "Amantadine is a nucleoside analog",
+     "Amantadine là một chất tương tự nucleoside"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "Oseltamivir (Tamiflu) inhibits neuraminidase, the enzyme that releases new particles from the cell surface, so spread is blocked after budding. Amantadine blocks the M2 ion channel and thereby prevents uncoating.",
+    "Oseltamivir (Tamiflu) ức chế neuraminidase, là enzyme giải phóng các hạt virus mới khỏi bề mặt tế bào, nên sự lan truyền bị chặn sau khi nảy chồi. Amantadine chặn kênh ion M2 và vì thế ngăn quá trình cởi vỏ."
+   ]
+  },
+  {
+   "id": "fli-m012",
+   "ch": 8,
+   "page": "295",
+   "kind": "original",
+   "q": [
+    "Why are there so few antiviral drugs?",
+    "Vì sao có quá ít thuốc kháng virus?"
+   ],
+   "o": [
+    [
+     "Compounds that interfere with virus growth can adversely affect the host cell",
+     "Các hợp chất cản trở virus phát triển có thể gây hại cho tế bào chủ"
+    ],
+    [
+     "Some viruses are dangerous and cannot be propagated in cell cultures or tested in model systems",
+     "Một số virus nguy hiểm và không thể nhân trong nuôi cấy tế bào hoặc thử nghiệm trên mô hình"
+    ],
+    [
+     "Many infections cannot be diagnosed in time for treatment",
+     "Nhiều bệnh nhiễm trùng không được chẩn đoán kịp thời để điều trị"
+    ],
+    [
+     "It is costly and time-consuming to develop antiviral drugs",
+     "Việc phát triển thuốc kháng virus tốn kém và mất nhiều thời gian"
+    ],
+    [
+     "All answers are correct",
+     "Tất cả các đáp án đều đúng"
+    ]
+   ],
+   "c": 4,
+   "why": [
+    "The chapter gives all of these reasons: the need for safety, the difficulty of propagating some viruses or modelling their disease, late diagnosis of short acute infections, and the high cost and long duration of development.",
+    "Chương nêu đủ các lý do này: yêu cầu về an toàn, khó khăn khi nuôi một số virus hoặc dựng mô hình bệnh, chẩn đoán muộn đối với nhiễm trùng cấp ngắn ngày, cùng chi phí cao và thời gian phát triển dài."
+   ]
+  },
+  {
+   "id": "fli-m013",
+   "ch": 8,
+   "page": "295",
+   "kind": "original",
+   "q": [
+    "Acyclovir and AZT are both nucleoside analogs. Which of the following DOES NOT pertain to both compounds?",
+    "Acyclovir và AZT đều là chất tương tự nucleoside. Phát biểu nào sau đây KHÔNG đúng cho cả hai hợp chất?"
+   ],
+   "o": [
+    [
+     "They are phosphorylated by kinases",
+     "Chúng được các kinase phosphoryl hóa"
+    ],
+    [
+     "They inhibit DNA synthesis by chain termination",
+     "Chúng ức chế tổng hợp DNA bằng cách kết thúc chuỗi"
+    ],
+    [
+     "Viral mutants resistant to the drug arise",
+     "Các đột biến virus kháng thuốc có thể xuất hiện"
+    ],
+    [
+     "Both are 100% selective for virus-infected cells",
+     "Cả hai chọn lọc 100% đối với tế bào nhiễm virus"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "Neither drug is perfectly selective. AZT is phosphorylated by cellular enzymes and causes side effects during long treatment. Acyclovir depends on the herpesvirus thymidine kinase and is very selective, but the chapter does not claim complete selectivity.",
+    "Không thuốc nào chọn lọc tuyệt đối. AZT được enzyme của tế bào phosphoryl hóa và gây tác dụng phụ khi dùng kéo dài. Acyclovir phụ thuộc vào thymidine kinase của herpesvirus nên chọn lọc rất cao, nhưng chương không khẳng định nó chọn lọc hoàn toàn."
+   ]
+  },
+  {
+   "id": "fli-m014",
+   "ch": 8,
+   "page": "264",
+   "kind": "supplementary",
+   "q": [
+    "Why are viral enzymes common targets of licensed antiviral drugs?",
+    "Vì sao enzyme của virus là đích phổ biến của các thuốc kháng virus được cấp phép?"
+   ],
+   "o": [
+    [
+     "They act as catalysts at low concentration and often bind small molecules",
+     "Chúng xúc tác ở nồng độ thấp và thường tương tác với phân tử nhỏ"
+    ],
+    [
+     "They are identical to host enzymes and therefore easy to inhibit safely",
+     "Chúng giống hệt enzyme vật chủ nên dễ ức chế một cách an toàn"
+    ],
+    [
+     "They never mutate and therefore resistance cannot develop against drugs",
+     "Chúng không bao giờ đột biến nên tính kháng thuốc không thể phát triển"
+    ],
+    [
+     "They are exposed on every virus particle and can be reached by antibodies",
+     "Chúng lộ trên mọi hạt virus và kháng thể có thể tiếp cận được"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "The chapter describes enzymes as good druggable targets, provided that they differ enough from host proteins.",
+    "Chương mô tả enzyme là đích thuốc tốt, miễn là chúng đủ khác protein vật chủ."
+   ]
+  },
+  {
+   "id": "fli-m015",
+   "ch": 8,
+   "page": "271-272",
+   "kind": "supplementary",
+   "q": [
+    "How can drug concentration influence the emergence of resistance?",
+    "Nồng độ thuốc ảnh hưởng đến sự xuất hiện kháng thuốc như thế nào?"
+   ],
+   "o": [
+    [
+     "Complete inhibition speeds up replication and creates mutants faster",
+     "Ức chế hoàn toàn làm sao chép nhanh hơn và tạo đột biến nhanh hơn"
+    ],
+    [
+     "Low doses are safest because mutants arise only at very high doses",
+     "Liều thấp an toàn nhất vì đột biến chỉ xuất hiện ở liều rất cao"
+    ],
+    [
+     "Incomplete inhibition lets replication continue and mutants accumulate",
+     "Ức chế không hoàn toàn cho phép sao chép tiếp diễn và đột biến tích lũy"
+    ],
+    [
+     "Concentration has no effect because mutations arise without replication",
+     "Nồng độ không có tác dụng vì đột biến xuất hiện mà không cần sao chép"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "Mutations arise when genomes replicate, so complete inhibition prevents new resistant mutants.",
+    "Đột biến phát sinh khi hệ gen sao chép, nên ức chế hoàn toàn sẽ ngăn đột biến kháng mới."
+   ]
+  },
+  {
+   "id": "fli-m016",
+   "ch": 8,
+   "page": "271",
+   "kind": "supplementary",
+   "q": [
+    "Which situation makes resistance likely to arise most quickly?",
+    "Tình huống nào khiến tính kháng dễ xuất hiện nhanh nhất?"
+   ],
+   "o": [
+    [
+     "Several specific changes must all occur together within a small population",
+     "Nhiều thay đổi đặc hiệu đều phải cùng xảy ra bên trong một quần thể nhỏ"
+    ],
+    [
+     "The only resistant mutants are much less fit and replicate very poorly",
+     "Các đột biến kháng duy nhất kém thích nghi và sao chép rất yếu"
+    ],
+    [
+     "The viral polymerase has efficient proofreading and replication is rare",
+     "Polymerase của virus đọc sửa hiệu quả và sự sao chép hiếm khi xảy ra"
+    ],
+    [
+     "Many different single changes can each give resistance in a large population",
+     "Nhiều thay đổi đơn lẻ khác nhau đều gây kháng được trong một quần thể lớn"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "A large mutational target and a large population increase the chance that resistant genomes already exist.",
+    "Đích đột biến lớn và quần thể lớn làm tăng khả năng hệ gen kháng đã tồn tại sẵn."
+   ]
+  },
+  {
+   "id": "fli-m017",
+   "ch": 8,
+   "page": "275",
+   "kind": "supplementary",
+   "q": [
+    "Why is acyclovir selective for herpes simplex virus-infected cells?",
+    "Vì sao acyclovir chọn lọc đối với tế bào nhiễm herpes simplex virus?"
+   ],
+   "o": [
+    [
+     "A cellular protease cuts the drug only inside cells that carry the virus",
+     "Protease của tế bào chỉ cắt thuốc bên trong tế bào mang virus"
+    ],
+    [
+     "A viral thymidine kinase adds the first phosphate needed for activation",
+     "Thymidine kinase của virus gắn nhóm phosphate đầu tiên cần cho hoạt hóa"
+    ],
+    [
+     "The drug binds a viral neuraminidase that uninfected cells do not have",
+     "Thuốc gắn neuraminidase của virus mà tế bào lành không có"
+    ],
+    [
+     "The drug is taken up only by cells whose membranes the virus has broken",
+     "Thuốc chỉ được hấp thu bởi tế bào bị virus làm thủng màng"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "Cellular enzymes cannot perform the first phosphorylation; they complete the next two.",
+    "Enzyme của tế bào không thực hiện được bước phosphoryl hóa đầu tiên; chúng hoàn tất hai bước sau."
+   ]
+  },
+  {
+   "id": "fli-m018",
+   "ch": 8,
+   "page": "275",
+   "kind": "supplementary",
+   "q": [
+    "Why is ganciclovir rather than acyclovir used against human cytomegalovirus?",
+    "Vì sao dùng ganciclovir thay cho acyclovir để chống cytomegalovirus ở người?"
+   ],
+   "o": [
+    [
+     "The virus lacks DNA polymerase so ganciclovir blocks its reverse transcriptase instead",
+     "Virus thiếu DNA polymerase nên ganciclovir chuyển sang chặn enzyme phiên mã ngược của nó"
+    ],
+    [
+     "Ganciclovir needs no phosphorylation and therefore is free of any toxicity",
+     "Ganciclovir không cần phosphoryl hóa nên không có độc tính"
+    ],
+    [
+     "The virus lacks thymidine kinase but its protein kinase can activate ganciclovir",
+     "Virus thiếu thymidine kinase nhưng protein kinase của nó hoạt hóa được ganciclovir"
+    ],
+    [
+     "Ganciclovir is a protease inhibitor that stops capsids from being assembled",
+     "Ganciclovir là chất ức chế protease làm capsid không lắp ráp được"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "Cytomegalovirus has no thymidine kinase gene; its protein kinase phosphorylates ganciclovir, which can still be toxic.",
+    "Cytomegalovirus không có gen thymidine kinase; protein kinase của nó phosphoryl hóa ganciclovir, và thuốc này vẫn có thể độc."
+   ]
+  },
+  {
+   "id": "fli-m019",
+   "ch": 8,
+   "page": "274",
+   "kind": "supplementary",
+   "q": [
+    "What is the mechanism of action of amantadine at low concentration?",
+    "Cơ chế tác dụng của amantadine ở nồng độ thấp là gì?"
+   ],
+   "o": [
+    [
+     "It blocks the M2 proton channel of influenza A virus and prevents uncoating",
+     "Nó chặn kênh proton M2 của virus cúm A và ngăn sự cởi vỏ"
+    ],
+    [
+     "It blocks the neuraminidase of influenza B virus and prevents release",
+     "Nó chặn neuraminidase của virus cúm B và ngăn sự giải phóng"
+    ],
+    [
+     "It blocks the viral endonuclease and prevents priming of mRNA synthesis",
+     "Nó chặn endonuclease của virus và ngăn tạo mồi tổng hợp mRNA"
+    ],
+    [
+     "It blocks the reverse transcriptase and terminates the growing DNA chain",
+     "Nó chặn enzyme phiên mã ngược và kết thúc chuỗi DNA đang kéo dài"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "Resistant mutants selected at low concentration carry changes in the M2 transmembrane region.",
+    "Các đột biến kháng được chọn lọc ở nồng độ thấp mang thay đổi ở vùng xuyên màng của M2."
+   ]
+  },
+  {
+   "id": "fli-m020",
+   "ch": 8,
+   "page": "280-281",
+   "kind": "supplementary",
+   "q": [
+    "Where do nonnucleoside inhibitors of HIV-1 reverse transcriptase bind?",
+    "Các chất ức chế không nucleoside gắn vào đâu trên enzyme phiên mã ngược của HIV-1?"
+   ],
+   "o": [
+    [
+     "In a hydrophobic pocket away from the nucleotide site, acting allosterically",
+     "Vào một túi kỵ nước xa vị trí nucleotide và tác động dị lập thể"
+    ],
+    [
+     "In the nucleotide site, followed by incorporation and chain termination",
+     "Vào vị trí nucleotide, sau đó được gắn vào chuỗi và kết thúc chuỗi"
+    ],
+    [
+     "In the protease dimer interface, preventing cleavage of the polyprotein",
+     "Vào mặt tiếp xúc của dimer protease, ngăn cắt polyprotein"
+    ],
+    [
+     "In the CCR5 coreceptor, preventing the envelope protein from attaching",
+     "Vào đồng thụ thể CCR5, ngăn protein vỏ bám vào"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "These compounds are allosteric inhibitors and do not inhibit HIV-2 reverse transcriptase.",
+    "Các hợp chất này là chất ức chế dị lập thể và không ức chế enzyme phiên mã ngược của HIV-2."
+   ]
+  },
+  {
+   "id": "fli-m021",
+   "ch": 8,
+   "page": "271",
+   "kind": "supplementary",
+   "q": [
+    "Why is valacyclovir used as an oral form of acyclovir?",
+    "Vì sao valacyclovir được dùng làm dạng uống của acyclovir?"
+   ],
+   "o": [
+    [
+     "Its valine ester skips viral kinase and acts directly on the polymerase",
+     "Ester valine của nó bỏ qua kinase virus và tác động thẳng lên polymerase"
+    ],
+    [
+     "Its valine ester blocks resistance by binding the mutated thymidine kinase",
+     "Ester valine của nó chặn kháng thuốc bằng cách gắn thymidine kinase đột biến"
+    ],
+    [
+     "Its valine ester improves uptake before cell enzymes release acyclovir",
+     "Ester valine của nó tăng hấp thu trước khi enzyme tế bào giải phóng acyclovir"
+    ],
+    [
+     "Its valine ester keeps the drug inactive until it reaches the lung",
+     "Ester valine của nó giữ thuốc bất hoạt cho đến khi đến phổi"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "Valacyclovir has up to five-fold higher oral bioavailability and is converted to acyclovir by cellular enzymes.",
+    "Valacyclovir có sinh khả dụng đường uống cao hơn tới năm lần và được enzyme tế bào chuyển thành acyclovir."
+   ]
+  },
+  {
+   "id": "fli-m022",
+   "ch": 8,
+   "page": "288",
+   "kind": "supplementary",
+   "q": [
+    "Why does combination therapy with drugs against distinct targets reduce resistance?",
+    "Vì sao phối hợp các thuốc tác động vào những đích khác nhau làm giảm kháng thuốc?"
+   ],
+   "o": [
+    [
+     "Each drug repairs the resistance mutations that the other drug has introduced",
+     "Mỗi thuốc sửa lại các đột biến kháng do thuốc kia gây ra"
+    ],
+    [
+     "A single genome is much less likely to carry all the needed changes at once",
+     "Một hệ gen đơn lẻ khó mang cùng lúc tất cả thay đổi cần thiết hơn nhiều"
+    ],
+    [
+     "Two drugs raise the fidelity of the polymerase so that mutation stops",
+     "Hai thuốc làm tăng độ trung thực của polymerase nên đột biến ngừng hẳn"
+    ],
+    [
+     "The second drug removes the need for patients to complete treatment",
+     "Thuốc thứ hai khiến người bệnh không cần uống đủ liệu trình"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "The probability of several independent changes is approximately multiplied. For HIV-1, three or more drugs are standard.",
+    "Xác suất xảy ra nhiều thay đổi độc lập xấp xỉ bằng tích các xác suất. Với HIV-1, dùng ba thuốc trở lên là tiêu chuẩn."
+   ]
+  },
+  {
+   "id": "fli-m023",
+   "ch": 8,
+   "page": "288",
+   "kind": "supplementary",
+   "q": [
+    "A patient on combination therapy feels better and stops the drugs. What does the chapter predict?",
+    "Một người đang dùng liệu pháp phối hợp thấy khỏe hơn và ngừng thuốc. Chương dự đoán điều gì?"
+   ],
+   "o": [
+    [
+     "The virus is eliminated because it has not been exposed to the drugs for long enough",
+     "Virus sẽ bị loại trừ hoàn toàn khỏi cơ thể vì nó chưa được tiếp xúc với các thuốc đủ lâu"
+    ],
+    [
+     "Replication resumes but mutation is impossible once a drug has been used",
+     "Sao chép tái diễn nhưng không thể đột biến sau khi đã dùng thuốc"
+    ],
+    [
+     "The viral population becomes permanently latent and harmless to the host",
+     "Quần thể virus trở nên tiềm ẩn vĩnh viễn và vô hại cho vật chủ"
+    ],
+    [
+     "Replication resumes, new mutations arise and restarting may no longer work",
+     "Sao chép tái diễn, đột biến mới xuất hiện và dùng lại thuốc có thể không còn hiệu quả"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "Poor adherence allows genome replication and therefore mutation, so the therapy may fail if resumed.",
+    "Tuân thủ kém cho phép hệ gen sao chép và do đó đột biến, nên liệu pháp có thể thất bại khi dùng lại."
+   ]
+  },
+  {
+   "id": "fli-m024",
+   "ch": 10,
+   "page": "360",
+   "kind": "original",
+   "q": [
+    "Viral diversity is driven by:",
+    "Tính đa dạng của virus được thúc đẩy bởi:"
+   ],
+   "o": [
+    [
+     "Mutation",
+     "Đột biến"
+    ],
+    [
+     "Recombination",
+     "Tái tổ hợp"
+    ],
+    [
+     "Gene reassortment",
+     "Tái phân bố các phân đoạn gen"
+    ],
+    [
+     "All of the above",
+     "Tất cả các yếu tố trên"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "The chapter names mutation, recombination and reassortment of viral genes as the sources of diversity.",
+    "Chương nêu đột biến, tái tổ hợp và tái phân bố phân đoạn gen là các nguồn tạo đa dạng."
+   ]
+  },
+  {
+   "id": "fli-m025",
+   "ch": 10,
+   "page": "360",
+   "kind": "original",
+   "q": [
+    "Numerous mutations are produced as viral genomes are replicated. Reducing the frequency of incorporation errors during replication affects virus populations (explain your choice):",
+    "Nhiều đột biến được tạo ra khi hệ gen virus được sao chép. Việc giảm tần số gắn sai nucleotide trong sao chép ảnh hưởng đến quần thể virus (hãy giải thích lựa chọn):"
+   ],
+   "o": [
+    [
+     "positively",
+     "theo hướng có lợi"
+    ],
+    [
+     "negatively",
+     "theo hướng bất lợi"
+    ],
+    [
+     "not at all",
+     "không ảnh hưởng gì"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "Higher fidelity reduces the diversity that lets a population adapt. The chapter reports that a lamivudine-resistant HIV-1 mutant with higher fidelity had a reproductive disadvantage, and that high-fidelity poliovirus mutants were much less pathogenic in animals.",
+    "Độ trung thực cao hơn làm giảm tính đa dạng, vốn là thứ giúp quần thể thích nghi. Chương cho biết một đột biến HIV-1 kháng lamivudine có độ trung thực cao hơn bị bất lợi về sinh sản, và các đột biến poliovirus có độ trung thực cao gây bệnh yếu hơn nhiều ở động vật."
+   ]
+  },
+  {
+   "id": "fli-m026",
+   "ch": 10,
+   "page": "334",
+   "kind": "supplementary",
+   "q": [
+    "Why do most DNA viruses mutate more slowly than most RNA viruses?",
+    "Vì sao phần lớn virus DNA đột biến chậm hơn phần lớn virus RNA?"
+   ],
+   "o": [
+    [
+     "Most DNA viruses never replicate their genomes inside the host cell",
+     "Phần lớn virus DNA không bao giờ sao chép hệ gen trong tế bào chủ"
+    ],
+    [
+     "Most DNA genomes are too small to be copied more than a single time",
+     "Phần lớn hệ gen DNA quá nhỏ để được sao chép quá một lần"
+    ],
+    [
+     "Most DNA polymerases can remove and replace misincorporated nucleotides",
+     "Phần lớn DNA polymerase có thể cắt bỏ và thay nucleotide gắn sai"
+    ],
+    [
+     "Most RNA polymerases add proofreading steps that introduce extra errors",
+     "Phần lớn RNA polymerase có bước đọc sửa làm sinh thêm lỗi"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "Error correction is the main reason; small single-stranded DNA viruses are an intermediate case.",
+    "Khả năng sửa lỗi là lý do chính; các virus DNA sợi đơn nhỏ là trường hợp trung gian."
+   ]
+  },
+  {
+   "id": "fli-m027",
+   "ch": 10,
+   "page": "333-335",
+   "kind": "supplementary",
+   "q": [
+    "What happens after selection picks one rare genome from a diverse virus population?",
+    "Điều gì xảy ra sau khi chọn lọc lấy ra một hệ gen hiếm từ quần thể virus đa dạng?"
+   ],
+   "o": [
+    [
+     "Its progeny share the selected and linked changes and diversify again",
+     "Hậu duệ của nó mang chung thay đổi được chọn và liên kết rồi đa dạng trở lại"
+    ],
+    [
+     "Its progeny remain identical from then on because selection stops further mutation",
+     "Hậu duệ của nó từ đó giống hệt nhau mãi vì chọn lọc làm ngừng mọi đột biến tiếp theo"
+    ],
+    [
+     "Its linked changes are erased so that only the selected change remains",
+     "Các thay đổi liên kết bị xóa nên chỉ còn thay đổi được chọn"
+    ],
+    [
+     "Its consensus sequence returns at once to that of the original population",
+     "Trình tự đồng thuận của nó trở lại ngay như quần thể ban đầu"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "Unselected linked mutations hitchhike with the selected one, and replication creates a new mutant swarm.",
+    "Các đột biến liên kết không được chọn đi kèm đột biến được chọn, và sự sao chép tạo ra một đám đột biến mới."
+   ]
+  },
+  {
+   "id": "fli-m028",
+   "ch": 10,
+   "page": "335",
+   "kind": "supplementary",
+   "q": [
+    "What does the error threshold describe?",
+    "Ngưỡng sai sót mô tả điều gì?"
+   ],
+   "o": [
+    [
+     "A mutation rate below which the virus population can no longer survive",
+     "Tốc độ đột biến mà thấp hơn thì quần thể virus không thể tồn tại"
+    ],
+    [
+     "A drug dose above which the host cell can no longer divide normally",
+     "Liều thuốc mà vượt quá thì tế bào chủ không phân chia bình thường"
+    ],
+    [
+     "A genome size above which the capsid can no longer package the genome",
+     "Kích thước hệ gen mà vượt quá thì capsid không đóng gói được"
+    ],
+    [
+     "A mutation rate above which the virus population can no longer survive",
+     "Tốc độ đột biến mà vượt quá thì quần thể virus không thể tồn tại"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "Beyond this rate, harmful mutations drive the population to extinction, which is called lethal mutagenesis.",
+    "Vượt quá tốc độ này, đột biến có hại đẩy quần thể đến tuyệt diệt, gọi là gây đột biến chết."
+   ]
+  },
+  {
+   "id": "fli-m029",
+   "ch": 10,
+   "page": "337",
+   "kind": "supplementary",
+   "q": [
+    "What is usually observed after many serial single-plaque passages of an RNA virus?",
+    "Người ta thường quan sát thấy gì sau nhiều lần cấy chuyền liên tiếp từ một đốm đơn của virus RNA?"
+   ],
+   "o": [
+    [
+     "Fitness rises because picking each plaque removes every harmful mutation",
+     "Độ thích nghi tăng vì việc chọn mỗi đốm sẽ loại bỏ toàn bộ đột biến có hại"
+    ],
+    [
+     "Fitness falls because harmful mutations accumulate at each bottleneck",
+     "Độ thích nghi giảm vì đột biến có hại tích lũy qua mỗi lần thắt cổ chai"
+    ],
+    [
+     "Fitness is unchanged because the environment is kept constant",
+     "Độ thích nghi không đổi vì môi trường được giữ ổn định"
+    ],
+    [
+     "Fitness rises because recombination is strongly favoured by small size",
+     "Độ thích nghi tăng vì quần thể nhỏ rất thuận lợi cho tái tổ hợp"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "This is the experimental demonstration of Muller's ratchet.",
+    "Đây là minh chứng thực nghiệm của bánh cóc Muller."
+   ]
+  },
+  {
+   "id": "fli-m030",
+   "ch": 10,
+   "page": "338",
+   "kind": "supplementary",
+   "q": [
+    "How does genetic shift differ from genetic drift?",
+    "Biến đổi đột ngột (shift) khác biến đổi dần (drift) ở điểm nào?"
+   ],
+   "o": [
+    [
+     "Shift comes from polymerase copying errors, drift from reassortment of segments",
+     "Shift do lỗi sao chép của polymerase, còn drift do tái phân bố các phân đoạn"
+    ],
+    [
+     "Shift comes from recombination or reassortment, drift from copying errors",
+     "Shift do tái tổ hợp hoặc tái phân bố phân đoạn, còn drift do lỗi sao chép"
+    ],
+    [
+     "Shift occurs at every replication, drift only once in several decades",
+     "Shift xảy ra ở mọi lần sao chép, còn drift chỉ vài chục năm một lần"
+    ],
+    [
+     "Shift affects only DNA viruses, drift affects only bacterial genomes",
+     "Shift chỉ xảy ra ở virus DNA, còn drift chỉ ở hệ gen vi khuẩn"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "Drift is possible at every replication, whereas shift is relatively rare.",
+    "Drift có thể xảy ra ở mọi lần sao chép, còn shift tương đối hiếm."
+   ]
+  },
+  {
+   "id": "fli-m031",
+   "ch": 10,
+   "page": "340",
+   "kind": "supplementary",
+   "q": [
+    "Why have pigs been important in the emergence of new influenza A strains?",
+    "Vì sao lợn có vai trò quan trọng trong sự xuất hiện các chủng cúm A mới?"
+   ],
+   "o": [
+    [
+     "Their cells lack a polymerase, so avian viruses mutate without limit",
+     "Tế bào của chúng thiếu polymerase nên virus gia cầm đột biến vô hạn"
+    ],
+    [
+     "Their immune system cannot recognise any influenza virus segment at all",
+     "Hệ miễn dịch của chúng không nhận ra bất kỳ phân đoạn virus cúm nào"
+    ],
+    [
+     "Their bodies turn DNA viruses into segmented RNA influenza viruses",
+     "Cơ thể chúng biến virus DNA thành virus cúm RNA phân đoạn"
+    ],
+    [
+     "Their throats carry receptors for both human and avian influenza viruses",
+     "Họng của chúng có thụ thể cho cả virus cúm người và cúm gia cầm"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "Mixed infection in pigs allows reassortment of genome segments.",
+    "Đồng nhiễm ở lợn cho phép tái phân bố các phân đoạn hệ gen."
+   ]
+  },
+  {
+   "id": "fli-m032",
+   "ch": 10,
+   "page": "340-342",
+   "kind": "supplementary",
+   "q": [
+    "What does the West African Ebola example suggest about the evolution of virulence?",
+    "Ví dụ Ebola ở Tây Phi gợi ý gì về tiến hóa của độc lực?"
+   ],
+   "o": [
+    [
+     "Transmission from corpses can favour the maintenance of high virulence",
+     "Sự lây từ thi thể có thể thúc đẩy việc duy trì độc lực cao"
+    ],
+    [
+     "Every virus must evolve to become harmless within a few years",
+     "Mọi virus đều phải tiến hóa thành vô hại trong vài năm"
+    ],
+    [
+     "High virulence always stops transmission before an epidemic begins",
+     "Độc lực cao luôn chặn sự lây truyền trước khi dịch bắt đầu"
+    ],
+    [
+     "Safe burial will certainly select harmless virus strains very quickly",
+     "Mai táng an toàn chắc chắn sẽ nhanh chóng chọn ra chủng vô hại"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "Postmortem transmission selects for high virulence; the effect of safer burial on future virulence remains uncertain.",
+    "Sự lây sau tử vong chọn lọc độc lực cao; tác động của mai táng an toàn đến độc lực về sau vẫn chưa chắc chắn."
+   ]
+  },
+  {
+   "id": "fli-m033",
+   "ch": 10,
+   "page": "352-353",
+   "kind": "supplementary",
+   "q": [
+    "What does a dN/dS ratio above 1 at a codon indicate?",
+    "Tỷ số dN/dS lớn hơn 1 tại một codon cho biết điều gì?"
+   ],
+   "o": [
+    [
+     "A high probability of strong selection to keep the same amino acid",
+     "Khả năng cao đang có chọn lọc mạnh để giữ nguyên amino acid"
+    ],
+    [
+     "A certainty that the codon lies inside a noncoding sequence",
+     "Chắc chắn codon nằm trong một trình tự không mã hóa"
+    ],
+    [
+     "A high probability of positive selection for amino acid change",
+     "Khả năng cao đang có chọn lọc dương cho thay đổi amino acid"
+    ],
+    [
+     "A certainty that the gene was recently acquired from a virus",
+     "Chắc chắn gen đó mới được thu nhận từ virus"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "Excess nonsynonymous change is the signature used to find arms-race sites.",
+    "Sự dư thừa thay đổi không đồng nghĩa là dấu hiệu dùng để tìm các vị trí chạy đua vũ trang."
+   ]
+  },
+  {
+   "id": "fli-m034",
+   "ch": 10,
+   "page": "342",
+   "kind": "supplementary",
+   "q": [
+    "Which statement about the origin of viruses agrees with the chapter?",
+    "Phát biểu nào về nguồn gốc virus phù hợp với chương?"
+   ],
+   "o": [
+    [
+     "All viruses have been proved to descend from one modern bacterium",
+     "Đã chứng minh mọi virus đều bắt nguồn từ một vi khuẩn hiện đại"
+    ],
+    [
+     "All viruses have been proved to be older than any form of RNA",
+     "Đã chứng minh mọi virus đều cổ hơn mọi dạng RNA"
+    ],
+    [
+     "No genome comparison can give information about virus ancestry",
+     "Không phép so sánh hệ gen nào cho thông tin về tổ tiên virus"
+    ],
+    [
+     "The before-cells and after-cells hypotheses are not mutually exclusive",
+     "Giả thuyết trước tế bào và sau tế bào không loại trừ lẫn nhau"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "Neither hypothesis can yet be proved, and different viruses may have different origins.",
+    "Chưa giả thuyết nào được chứng minh, và các virus khác nhau có thể có nguồn gốc khác nhau."
+   ]
+  },
+  {
+   "id": "fli-m035",
+   "ch": 10,
+   "page": "358",
+   "kind": "supplementary",
+   "q": [
+    "Why can short-term and long-term rates of viral evolution differ greatly?",
+    "Vì sao tốc độ tiến hóa ngắn hạn và dài hạn của virus có thể khác nhau rất lớn?"
+   ],
+   "o": [
+    [
+     "Long-term samples come only from viruses that stopped replicating entirely",
+     "Mẫu dài hạn chỉ đến từ virus đã ngừng sao chép hoàn toàn"
+    ],
+    [
+     "Short-term samples include transient variants that selection later removes",
+     "Mẫu ngắn hạn gồm cả biến thể tạm thời mà chọn lọc sẽ loại bỏ về sau"
+    ],
+    [
+     "Endogenous sequences mutate at the same rate as circulating RNA genomes",
+     "Trình tự nội sinh đột biến cùng tốc độ với hệ gen RNA đang lưu hành"
+    ],
+    [
+     "Host phylogenies cannot be used to date any sequence older than a century",
+     "Cây phát sinh vật chủ không định được tuổi trình tự nào quá một thế kỷ"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "Transient variants and transmission bottlenecks can inflate short-term estimates.",
+    "Các biến thể tạm thời và thắt cổ chai khi lây truyền có thể làm ước tính ngắn hạn cao lên."
+   ]
+  }
+ ],
+ "open": [
+  {
+   "id": "fli-o001",
+   "ch": 1,
+   "page": "28",
+   "kind": "original",
+   "q": [
+    "Imagine that you are an epidemiologist in a small, remote village in Epidemistan. Epidemistan is located in the high mountains, and the roads to access it are treacherous. Therefore, it takes over a week to reach it by car, and no other transportation in or out of the village is available. On Tuesday of your worst week ever, a child experiencing high fever, a bright pustular rash, and unremitting diarrhea comes into your clinic. You've seen these symptoms before, but not all at once, and not to this degree. You hydrate the child, provide fever-relieving drugs, and put the child under watchful surveillance. On Thursday, three more children appear with the same symptoms, and on Friday, one of the villagers who provides care to the children of the community also develops the same symptoms. The village leaders come to you for guidance. You have all the equipment for a modest molecular biology laboratory. You call the nearest clinic for help, and they are on the way, but because of your remote location, you are on your own for at least a week. What is your first step? Of all the things you could consider in this emergency, defend why this action is more paramount than others.",
+    "Hãy tưởng tượng bạn là nhà dịch tễ học tại một ngôi làng nhỏ, hẻo lánh ở Epidemistan. Epidemistan nằm trên núi cao và đường vào rất hiểm trở. Vì vậy phải mất hơn một tuần mới đến được làng bằng ô tô, và không có phương tiện nào khác để ra vào làng. Vào thứ Ba của tuần tồi tệ nhất đời bạn, một đứa trẻ bị sốt cao, phát ban mụn mủ rõ rệt và tiêu chảy không dứt được đưa đến phòng khám. Bạn từng gặp các triệu chứng này, nhưng chưa bao giờ xuất hiện cùng lúc và nặng đến vậy. Bạn bù nước, cho thuốc hạ sốt và theo dõi sát đứa trẻ. Đến thứ Năm, thêm ba trẻ có cùng triệu chứng, và đến thứ Sáu, một người dân làng chuyên chăm sóc trẻ trong cộng đồng cũng phát bệnh tương tự. Các trưởng làng đến xin bạn chỉ dẫn. Bạn có đủ thiết bị cho một phòng thí nghiệm sinh học phân tử cỡ nhỏ. Bạn đã gọi phòng khám gần nhất để xin hỗ trợ và họ đang trên đường đến, nhưng do làng quá xa xôi, bạn phải tự xoay xở ít nhất một tuần. Bước đầu tiên của bạn là gì? Trong tất cả những việc có thể cân nhắc trong tình huống khẩn cấp này, hãy lập luận vì sao hành động đó quan trọng hơn các việc khác."
+   ],
+   "model": [
+    "A defensible first step is to separate the sick people from the healthy and to apply contact and body-fluid precautions for anyone who gives care. The outbreak is spreading, a caregiver has already become ill, and person-to-person, common-source and vector routes are all still possible. Isolation can be done immediately and does not require knowing the agent. In parallel, I would collect descriptive data (who became ill, when and where, shared water, food, animals and insects), draw up a contact list, and take specimens with protection. The laboratory can then be used for PCR and, if available, sequencing to identify the agent. A different first step, such as securing the water supply, can also earn credit if the argument links it to the evidence.",
+    "Một bước đầu tiên có thể bảo vệ được là tách người bệnh khỏi người lành và áp dụng phòng ngừa tiếp xúc và dịch cơ thể cho người chăm sóc. Ổ dịch đang lan, một người chăm sóc đã mắc bệnh, và cả ba đường lây từ người sang người, từ nguồn chung và qua vector đều còn khả năng. Cách ly có thể làm ngay mà không cần biết tác nhân. Song song đó, tôi thu thập dữ liệu mô tả (ai mắc, khi nào, ở đâu, nước, thức ăn, động vật và côn trùng dùng chung hoặc tiếp xúc chung), lập danh sách người tiếp xúc và lấy bệnh phẩm khi có bảo hộ. Sau đó phòng thí nghiệm có thể chạy PCR và giải trình tự nếu có để xác định tác nhân. Một bước đầu khác, chẳng hạn bảo đảm nguồn nước, vẫn được tính nếu lập luận gắn nó với bằng chứng."
+   ],
+   "rubric": [
+    [
+     "The answer names one clear first action and defends its priority.",
+     "Câu trả lời nêu rõ một hành động đầu tiên và bảo vệ thứ tự ưu tiên của nó."
+    ],
+    [
+     "The answer protects caregivers and limits transmission before the agent is known.",
+     "Câu trả lời bảo vệ người chăm sóc và hạn chế lây lan trước khi biết tác nhân."
+    ],
+    [
+     "The answer includes descriptive data collection and contact tracing.",
+     "Câu trả lời có thu thập dữ liệu mô tả và truy vết tiếp xúc."
+    ],
+    [
+     "The answer uses the laboratory to identify the agent from safely collected specimens.",
+     "Câu trả lời dùng phòng thí nghiệm để xác định tác nhân từ bệnh phẩm được lấy an toàn."
+    ]
+   ]
+  },
+  {
+   "id": "fli-o002",
+   "ch": 1,
+   "page": "28",
+   "kind": "original",
+   "q": [
+    "Crossword clue: He developed the postulates that prove causality between a microbe and disease…except perhaps for viruses (4 letters).",
+    "Gợi ý ô chữ: Ông đã xây dựng các định đề chứng minh quan hệ nhân quả giữa vi sinh vật và bệnh, có lẽ ngoại trừ virus (4 chữ cái)."
+   ],
+   "model": [
+    "The answer is \"Koch\".",
+    "Đáp án là \"Koch\" (Robert Koch)."
+   ],
+   "rubric": [
+    [
+     "The learner gives the term \"Koch\".",
+     "Người học nêu đúng thuật ngữ \"Koch\"."
+    ]
+   ]
+  },
+  {
+   "id": "fli-o003",
+   "ch": 1,
+   "page": "28",
+   "kind": "original",
+   "q": [
+    "Crossword clue: An animal used to assess potential outbreaks (8 letters).",
+    "Gợi ý ô chữ: Động vật được dùng để đánh giá nguy cơ bùng phát dịch (8 chữ cái)."
+   ],
+   "model": [
+    "The answer is \"sentinel\".",
+    "Đáp án là \"sentinel\" (động vật chỉ điểm)."
+   ],
+   "rubric": [
+    [
+     "The learner gives the term \"sentinel\".",
+     "Người học nêu đúng thuật ngữ \"sentinel\"."
+    ]
+   ]
+  },
+  {
+   "id": "fli-o004",
+   "ch": 1,
+   "page": "28",
+   "kind": "original",
+   "q": [
+    "Crossword clue: Disease manifestation of a virus infection (12 letters).",
+    "Gợi ý ô chữ: Sự biểu hiện bệnh của một nhiễm virus (12 chữ cái)."
+   ],
+   "model": [
+    "The answer is \"pathogenesis\".",
+    "Đáp án là \"pathogenesis\" (sinh bệnh học)."
+   ],
+   "rubric": [
+    [
+     "The learner gives the term \"pathogenesis\".",
+     "Người học nêu đúng thuật ngữ \"pathogenesis\"."
+    ]
+   ]
+  },
+  {
+   "id": "fli-o005",
+   "ch": 1,
+   "page": "28",
+   "kind": "original",
+   "q": [
+    "Crossword clue: The probability that a meaningful difference or effect would be detected if it occurred (5 letters).",
+    "Gợi ý ô chữ: Xác suất phát hiện được một khác biệt hoặc hiệu ứng có ý nghĩa nếu nó thực sự xảy ra (5 chữ cái)."
+   ],
+   "model": [
+    "The answer is \"power\".",
+    "Đáp án là \"power\" (lực thống kê)."
+   ],
+   "rubric": [
+    [
+     "The learner gives the term \"power\".",
+     "Người học nêu đúng thuật ngữ \"power\"."
+    ]
+   ]
+  },
+  {
+   "id": "fli-o006",
+   "ch": 1,
+   "page": "28",
+   "kind": "original",
+   "q": [
+    "Crossword clue: The number of new cases in a population in a given period (9 letters).",
+    "Gợi ý ô chữ: Số ca mới trong một quần thể trong một khoảng thời gian (9 chữ cái)."
+   ],
+   "model": [
+    "The answer is \"incidence\". Incidence is usually expressed per unit of population and per period.",
+    "Đáp án là \"incidence\" (tỷ lệ mới mắc). Tỷ lệ mới mắc thường được biểu thị trên một đơn vị dân số và trong một khoảng thời gian."
+   ],
+   "rubric": [
+    [
+     "The learner gives the term \"incidence\".",
+     "Người học nêu đúng thuật ngữ \"incidence\"."
+    ]
+   ]
+  },
+  {
+   "id": "fli-o007",
+   "ch": 1,
+   "page": "28",
+   "kind": "original",
+   "q": [
+    "Crossword clue: Disease outbreak of worldwide proportions (8 letters).",
+    "Gợi ý ô chữ: Dịch bệnh bùng phát ở quy mô toàn cầu (8 chữ cái)."
+   ],
+   "model": [
+    "The answer is \"pandemic\".",
+    "Đáp án là \"pandemic\" (đại dịch)."
+   ],
+   "rubric": [
+    [
+     "The learner gives the term \"pandemic\".",
+     "Người học nêu đúng thuật ngữ \"pandemic\"."
+    ]
+   ]
+  },
+  {
+   "id": "fli-o008",
+   "ch": 1,
+   "page": "28",
+   "kind": "original",
+   "q": [
+    "Crossword clue: The first human virus to be identified (11 letters).",
+    "Gợi ý ô chữ: Virus ở người đầu tiên được xác định (11 chữ cái)."
+   ],
+   "model": [
+    "The answer is \"yellow fever\".",
+    "Đáp án là \"yellow fever\" (virus sốt vàng)."
+   ],
+   "rubric": [
+    [
+     "The learner gives the term \"yellow fever\".",
+     "Người học nêu đúng thuật ngữ \"yellow fever\"."
+    ]
+   ]
+  },
+  {
+   "id": "fli-o009",
+   "ch": 1,
+   "page": "28",
+   "kind": "original",
+   "q": [
+    "Crossword clue: Disease transmitted from other animals to humans (8 letters).",
+    "Gợi ý ô chữ: Bệnh lây từ động vật khác sang người (8 chữ cái)."
+   ],
+   "model": [
+    "The answer is \"zoonosis\".",
+    "Đáp án là \"zoonosis\" (bệnh lây từ động vật sang người)."
+   ],
+   "rubric": [
+    [
+     "The learner gives the term \"zoonosis\".",
+     "Người học nêu đúng thuật ngữ \"zoonosis\"."
+    ]
+   ]
+  },
+  {
+   "id": "fli-o010",
+   "ch": 1,
+   "page": "28",
+   "kind": "original",
+   "q": [
+    "Crossword clue: The percentage of deaths in a specified population of infected individuals (9 letters).",
+    "Gợi ý ô chữ: Tỷ lệ phần trăm tử vong trong một quần thể người nhiễm xác định (9 chữ cái)."
+   ],
+   "model": [
+    "The answer is \"mortality\". The clue follows the wording on page 16. Box 1.5 on the same page instead divides deaths by all individuals at risk, and a proportion of deaths among patients is called the case fatality ratio.",
+    "Đáp án là \"mortality\" (tỷ lệ tử vong). Gợi ý này theo cách diễn đạt ở trang 16. Tuy nhiên Hộp 1.5 cùng trang lại chia số tử vong cho toàn bộ người có nguy cơ, còn tỷ lệ tử vong trong số người bệnh được gọi là tỷ số tử vong trên ca bệnh."
+   ],
+   "rubric": [
+    [
+     "The learner gives the term \"mortality\".",
+     "Người học nêu đúng thuật ngữ \"mortality\"."
+    ]
+   ]
+  },
+  {
+   "id": "fli-o011",
+   "ch": 1,
+   "page": "28",
+   "kind": "original",
+   "q": [
+    "Crossword clue: A virus transmitted by mosquitos, and associated with severe birth defects (4 letters).",
+    "Gợi ý ô chữ: Virus do muỗi truyền và liên quan đến dị tật bẩm sinh nặng (4 chữ cái)."
+   ],
+   "model": [
+    "The answer is \"Zika\".",
+    "Đáp án là \"Zika\" (virus Zika)."
+   ],
+   "rubric": [
+    [
+     "The learner gives the term \"Zika\".",
+     "Người học nêu đúng thuật ngữ \"Zika\"."
+    ]
+   ]
+  },
+  {
+   "id": "fli-o012",
+   "ch": 1,
+   "page": "28",
+   "kind": "original",
+   "q": [
+    "Crossword clue: The host population in which a viral population is maintained (9 letters).",
+    "Gợi ý ô chữ: Quần thể vật chủ nơi quần thể virus được duy trì (9 chữ cái)."
+   ],
+   "model": [
+    "The answer is \"reservoir\".",
+    "Đáp án là \"reservoir\" (ổ chứa)."
+   ],
+   "rubric": [
+    [
+     "The learner gives the term \"reservoir\".",
+     "Người học nêu đúng thuật ngữ \"reservoir\"."
+    ]
+   ]
+  },
+  {
+   "id": "fli-o013",
+   "ch": 1,
+   "page": "28",
+   "kind": "original",
+   "q": [
+    "Crossword clue: The cause or causes of disease (8 letters).",
+    "Gợi ý ô chữ: Nguyên nhân hoặc các nguyên nhân gây bệnh (8 chữ cái)."
+   ],
+   "model": [
+    "The answer is \"etiology\".",
+    "Đáp án là \"etiology\" (căn nguyên)."
+   ],
+   "rubric": [
+    [
+     "The learner gives the term \"etiology\".",
+     "Người học nêu đúng thuật ngữ \"etiology\"."
+    ]
+   ]
+  },
+  {
+   "id": "fli-o014",
+   "ch": 1,
+   "page": "28",
+   "kind": "original",
+   "q": [
+    "Crossword clue: The total number of infected individuals in a population or area (10 letters).",
+    "Gợi ý ô chữ: Tổng số người nhiễm trong một quần thể hoặc khu vực (10 chữ cái)."
+   ],
+   "model": [
+    "The answer is \"prevalence\". Strictly, prevalence is this number divided by the size of the population at one moment.",
+    "Đáp án là \"prevalence\" (tỷ lệ hiện mắc). Nói chặt chẽ, tỷ lệ hiện mắc là con số này chia cho quy mô quần thể tại một thời điểm."
+   ],
+   "rubric": [
+    [
+     "The learner gives the term \"prevalence\".",
+     "Người học nêu đúng thuật ngữ \"prevalence\"."
+    ]
+   ]
+  },
+  {
+   "id": "fli-o015",
+   "ch": 1,
+   "page": "28",
+   "kind": "original",
+   "q": [
+    "Crossword clue: The founder of vaccination, with apologies to Jenner (7 letters).",
+    "Gợi ý ô chữ: Người khai sinh việc chủng ngừa, xin lỗi Jenner (7 chữ cái)."
+   ],
+   "model": [
+    "The answer is \"Montagu\". Lady Mary Wortley Montagu promoted variolation in England before Jenner. This name is not discussed in Chapter 1 itself.",
+    "Đáp án là \"Montagu\" (Lady Mary Wortley Montagu). Lady Mary Wortley Montagu đã cổ vũ phương pháp chủng đậu mùa bằng vật liệu từ người bệnh tại Anh trước Jenner. Bản thân Chương 1 không bàn đến tên này."
+   ],
+   "rubric": [
+    [
+     "The learner gives the term \"Montagu\".",
+     "Người học nêu đúng thuật ngữ \"Montagu\"."
+    ]
+   ]
+  },
+  {
+   "id": "fli-o016",
+   "ch": 1,
+   "page": "28",
+   "kind": "original",
+   "q": [
+    "Crossword clue: The percentage of individuals in a specified population who show symptoms of infection within a given period (9 letters).",
+    "Gợi ý ô chữ: Tỷ lệ phần trăm người trong một quần thể xác định có triệu chứng nhiễm trong một khoảng thời gian (9 chữ cái)."
+   ],
+   "model": [
+    "The answer is \"morbidity\".",
+    "Đáp án là \"morbidity\" (tỷ lệ mắc bệnh có triệu chứng)."
+   ],
+   "rubric": [
+    [
+     "The learner gives the term \"morbidity\".",
+     "Người học nêu đúng thuật ngữ \"morbidity\"."
+    ]
+   ]
+  },
+  {
+   "id": "fli-o017",
+   "ch": 1,
+   "page": "28",
+   "kind": "original",
+   "q": [
+    "Crossword clue: An event when a viral disease affects a greater number of people than is usual for the area, or when a disease spreads to a new area (8 letters).",
+    "Gợi ý ô chữ: Sự kiện một bệnh virus ảnh hưởng đến nhiều người hơn mức thường gặp của khu vực, hoặc bệnh lan sang khu vực mới (8 chữ cái)."
+   ],
+   "model": [
+    "The answer is \"epidemic\".",
+    "Đáp án là \"epidemic\" (dịch)."
+   ],
+   "rubric": [
+    [
+     "The learner gives the term \"epidemic\".",
+     "Người học nêu đúng thuật ngữ \"epidemic\"."
+    ]
+   ]
+  },
+  {
+   "id": "fli-o018",
+   "ch": 8,
+   "page": "295",
+   "kind": "original",
+   "q": [
+    "During development of an antiviral drug to inhibit enteroviruses, resistant viruses are isolated, and the responsible amino acid change is found in the RNA-dependent RNA polymerase away from the active site. Is the drug a nucleoside or a nonnucleoside inhibitor? Explain your answer.",
+    "Trong quá trình phát triển một thuốc kháng virus để ức chế enterovirus, người ta phân lập được virus kháng thuốc và tìm thấy thay đổi amino acid gây kháng nằm trong RNA polymerase phụ thuộc RNA, ở vị trí xa trung tâm hoạt động. Thuốc này là chất ức chế nucleoside hay không nucleoside? Hãy giải thích."
+   ],
+   "model": [
+    "It is most likely a nonnucleoside inhibitor. A nucleoside analog must enter the active site and be incorporated, whereas nonnucleoside inhibitors bind elsewhere and act allosterically, so a change at such a distant site can remove their binding site. The conclusion is an inference and not a proof, because a distant change can also affect nucleoside analogs; for example, some AZT-resistance changes in HIV-1 reverse transcriptase increase excision of the drug. A structural or biochemical binding study would confirm the class.",
+    "Nhiều khả năng đây là chất ức chế không nucleoside. Chất tương tự nucleoside phải vào trung tâm hoạt động và được gắn vào chuỗi, còn chất ức chế không nucleoside gắn ở nơi khác và tác động dị lập thể, nên một thay đổi ở vị trí xa có thể làm mất chỗ gắn của chúng. Kết luận này là suy luận chứ không phải bằng chứng, vì thay đổi ở xa cũng có thể ảnh hưởng đến chất tương tự nucleoside; chẳng hạn một số thay đổi kháng AZT ở enzyme phiên mã ngược của HIV-1 làm tăng việc cắt bỏ thuốc. Nghiên cứu cấu trúc hoặc sinh hóa về sự gắn thuốc sẽ xác nhận được nhóm thuốc."
+   ],
+   "rubric": [
+    [
+     "The answer chooses a nonnucleoside inhibitor.",
+     "Câu trả lời chọn chất ức chế không nucleoside."
+    ],
+    [
+     "The answer explains allosteric binding away from the active site.",
+     "Câu trả lời giải thích sự gắn dị lập thể ở xa trung tâm hoạt động."
+    ]
+   ]
+  },
+  {
+   "id": "fli-o019",
+   "ch": 8,
+   "page": "295",
+   "kind": "original",
+   "q": [
+    "Maraviroc inhibits human immunodeficiency virus type 1 entry by binding to the CCR5 coreceptor. Shortly after its introduction, viruses containing single amino acid changes were identified that are resistant to maraviroc. Where are the resistance mutations located, and how do they confer resistance to the drug?",
+    "Maraviroc ức chế sự xâm nhập của HIV-1 bằng cách gắn vào đồng thụ thể CCR5. Không lâu sau khi thuốc được đưa vào sử dụng, người ta phát hiện các virus mang thay đổi đơn amino acid kháng maraviroc. Các đột biến kháng thuốc nằm ở đâu và chúng tạo tính kháng thuốc như thế nào?"
+   ],
+   "model": [
+    "The changes are in the viral envelope surface subunit SU (gp120), not in the host CCR5, because CCR5 is encoded by the host and is not selected within the virus genome. The altered SU can bind CCR5 even when the drug is bound to it, and some of these variants become dependent on maraviroc. The chapter also warns that pre-existing CXCR4-using viruses cause treatment failure without any new CCR5-related mutation.",
+    "Các thay đổi nằm ở tiểu đơn vị bề mặt SU (gp120) của vỏ virus chứ không nằm ở CCR5 của vật chủ, vì CCR5 do vật chủ mã hóa và không được chọn lọc trong hệ gen virus. SU đã biến đổi có thể gắn CCR5 ngay cả khi thuốc đang gắn trên đó, và một số biến thể trở nên phụ thuộc vào maraviroc. Chương cũng lưu ý rằng các virus dùng CXCR4 có sẵn từ trước gây thất bại điều trị mà không cần đột biến mới liên quan đến CCR5."
+   ],
+   "rubric": [
+    [
+     "The answer places the mutations in viral Env SU (gp120).",
+     "Câu trả lời đặt đột biến ở Env SU (gp120) của virus."
+    ],
+    [
+     "The answer explains that SU binds the drug-occupied CCR5.",
+     "Câu trả lời giải thích rằng SU gắn được CCR5 đang bị thuốc chiếm."
+    ]
+   ]
+  },
+  {
+   "id": "fli-o020",
+   "ch": 8,
+   "page": "295",
+   "kind": "original",
+   "q": [
+    "Acyclovir is an effective anti-herpes simplex virus drug, but resistance does emerge. Resistance mutations are located in genes encoding two different viral proteins. What are the two viral proteins, and why do changes in them confer resistance to acyclovir?",
+    "Acyclovir là thuốc hiệu quả chống herpes simplex virus, nhưng tính kháng vẫn xuất hiện. Các đột biến kháng nằm trong gen mã hóa hai protein virus khác nhau. Hai protein đó là gì và vì sao thay đổi ở chúng tạo tính kháng acyclovir?"
+   ],
+   "model": [
+    "The two proteins are the viral thymidine kinase and the viral DNA polymerase. Acyclovir is a prodrug whose first phosphate is added by the viral thymidine kinase, so loss or reduction of this activity prevents formation of the active triphosphate. Most resistance mutations are in this gene. Changes in the DNA polymerase reduce its ability to incorporate phosphorylated drug into DNA, so chains are not terminated as efficiently.",
+    "Hai protein đó là thymidine kinase và DNA polymerase của virus. Acyclovir là tiền thuốc được thymidine kinase của virus gắn nhóm phosphate đầu tiên, nên mất hoặc giảm hoạt tính này sẽ ngăn việc tạo dạng triphosphate có hoạt tính. Phần lớn đột biến kháng nằm ở gen này. Thay đổi ở DNA polymerase làm giảm khả năng gắn thuốc đã phosphoryl hóa vào DNA, nên chuỗi không bị kết thúc hiệu quả như trước."
+   ],
+   "rubric": [
+    [
+     "The answer names thymidine kinase and DNA polymerase.",
+     "Câu trả lời nêu thymidine kinase và DNA polymerase."
+    ],
+    [
+     "The answer explains failed activation for thymidine kinase mutants.",
+     "Câu trả lời giải thích sự mất hoạt hóa ở đột biến thymidine kinase."
+    ],
+    [
+     "The answer explains reduced incorporation for polymerase mutants.",
+     "Câu trả lời giải thích sự giảm gắn thuốc ở đột biến polymerase."
+    ]
+   ]
+  },
+  {
+   "id": "fli-o021",
+   "ch": 8,
+   "page": "295",
+   "kind": "original",
+   "q": [
+    "Explain why most of the licensed antiviral drugs on the market are inhibitors of human immunodeficiency virus type 1, hepatitis C virus, and herpesviruses.",
+    "Hãy giải thích vì sao phần lớn thuốc kháng virus đã được cấp phép trên thị trường là chất ức chế HIV-1, virus viêm gan C và các herpesvirus."
+   ],
+   "model": [
+    "These viruses cause long-lasting or recurrent infections in many people, so there is an unmet medical need, a long window in which treatment can act, and a market large enough to repay development costs that the chapter estimates in hundreds of millions of dollars or more. They also encode enzymes such as polymerases, proteases and integrase that can be inhibited selectively, and laboratory systems allowed those targets to be studied. By contrast, many acute infections end before diagnosis, and emerging viruses often infect too few patients to support development and clinical trials.",
+    "Các virus này gây nhiễm trùng kéo dài hoặc tái phát ở nhiều người, nên có nhu cầu y tế chưa được đáp ứng, có khoảng thời gian dài để điều trị phát huy tác dụng và có thị trường đủ lớn để bù chi phí phát triển mà chương ước tính từ hàng trăm triệu đô la trở lên. Chúng cũng mã hóa các enzyme như polymerase, protease và integrase có thể bị ức chế chọn lọc, và các hệ thống thí nghiệm cho phép nghiên cứu những đích đó. Ngược lại, nhiều nhiễm trùng cấp kết thúc trước khi được chẩn đoán, còn virus mới nổi thường nhiễm quá ít bệnh nhân để đủ cơ sở phát triển thuốc và thử nghiệm lâm sàng."
+   ],
+   "rubric": [
+    [
+     "The answer mentions medical need and market size.",
+     "Câu trả lời đề cập nhu cầu y tế và quy mô thị trường."
+    ],
+    [
+     "The answer mentions chronic or persistent infection.",
+     "Câu trả lời đề cập nhiễm trùng mạn tính hoặc dai dẳng."
+    ],
+    [
+     "The answer mentions druggable viral enzymes.",
+     "Câu trả lời đề cập các enzyme virus có thể làm đích thuốc."
+    ]
+   ]
+  },
+  {
+   "id": "fli-o022",
+   "ch": 10,
+   "page": "360",
+   "kind": "original",
+   "q": [
+    "Describe the two main strategies for virus reproduction. Name a virus for which reproduction is typical for each strategy and the reasons that they are successful.",
+    "Hãy mô tả hai chiến lược sinh sản chính của virus. Với mỗi chiến lược, nêu một virus điển hình và lý do chiến lược đó thành công."
+   ],
+   "model": [
+    "In the r-strategy, short cycles produce very many progeny; poliovirus is an example, with about 10,000 particles per cell in as little as 8 hours, so a few particles almost always reach a new susceptible cell. In the K-strategy, few or no progeny are made during persistent or latent infection with little disease; latent herpes simplex virus is an example, and the genome survives as long as the host does. Some viruses, including herpes simplex virus and HIV-1, can use both.",
+    "Trong chiến lược r, chu kỳ ngắn tạo ra rất nhiều hạt con; poliovirus là một ví dụ, với khoảng 10.000 hạt mỗi tế bào chỉ trong 8 giờ, nên hầu như luôn có vài hạt đến được tế bào cảm nhiễm mới. Trong chiến lược K, virus tạo rất ít hoặc không tạo hạt con trong nhiễm trùng dai dẳng hoặc tiềm ẩn và ít gây bệnh; herpes simplex virus ở trạng thái tiềm ẩn là một ví dụ, và hệ gen tồn tại chừng nào vật chủ còn sống. Một số virus, gồm herpes simplex virus và HIV-1, có thể dùng cả hai."
+   ],
+   "rubric": [
+    [
+     "The answer defines both r and K strategies.",
+     "Câu trả lời định nghĩa cả chiến lược r và K."
+    ],
+    [
+     "The answer gives a suitable example and reason for each.",
+     "Câu trả lời nêu ví dụ và lý do phù hợp cho mỗi chiến lược."
+    ]
+   ]
+  },
+  {
+   "id": "fli-o023",
+   "ch": 10,
+   "page": "360",
+   "kind": "original",
+   "q": [
+    "Give two reasons that explain why the genomes of most RNA viruses are smaller than those of DNA viruses.",
+    "Hãy nêu hai lý do giải thích vì sao hệ gen của phần lớn virus RNA nhỏ hơn hệ gen của virus DNA."
+   ],
+   "model": [
+    "First, most viral RNA polymerases lack proofreading, so a long genome would accumulate too many harmful mutations per replication and pass the error threshold; coronaviruses, which have a proofreading exonuclease, have unusually large RNA genomes. Second, RNA is chemically less stable than DNA, and one break destroys the continuity of the genome, while double-stranded DNA also offers a complementary strand for repair.",
+    "Thứ nhất, phần lớn RNA polymerase của virus không có khả năng đọc sửa, nên hệ gen dài sẽ tích lũy quá nhiều đột biến có hại mỗi lần sao chép và vượt ngưỡng sai sót; coronavirus có exonuclease đọc sửa nên có hệ gen RNA lớn bất thường. Thứ hai, RNA kém bền về hóa học hơn DNA và chỉ một chỗ đứt đã phá vỡ tính liên tục của hệ gen, còn DNA sợi kép có thêm sợi bổ sung để sửa chữa."
+   ],
+   "rubric": [
+    [
+     "The answer links low fidelity to the error threshold.",
+     "Câu trả lời liên hệ độ trung thực thấp với ngưỡng sai sót."
+    ],
+    [
+     "The answer mentions the lower chemical stability of RNA or the lack of a repair template.",
+     "Câu trả lời đề cập RNA kém bền hoặc thiếu khuôn để sửa chữa."
+    ]
+   ]
+  },
+  {
+   "id": "fli-o024",
+   "ch": 10,
+   "page": "360",
+   "kind": "original",
+   "q": [
+    "What is a quasispecies in virology? Use this concept to explain potential bottlenecks.",
+    "Quasispecies trong virus học là gì? Hãy dùng khái niệm này để giải thích các hiện tượng thắt cổ chai có thể xảy ra."
+   ],
+   "model": [
+    "A quasispecies is a dynamic distribution of nonidentical but related and interacting genomes around a consensus sequence; selection acts on the population as a whole. A bottleneck occurs when only one or a few genomes found the next population, for example in a small aerosol inoculum, an insect bite or a single plaque. Diversity collapses, the mutations carried by the founders appear in every descendant, including unselected linked ones, and repeated bottlenecks usually lower fitness.",
+    "Quasispecies là một phân bố động gồm các hệ gen không giống hệt nhau nhưng có quan hệ và tương tác với nhau, tụ quanh một trình tự đồng thuận; chọn lọc tác động lên cả quần thể. Thắt cổ chai xảy ra khi chỉ một hoặc vài hệ gen khởi lập quần thể kế tiếp, ví dụ qua một lượng nhỏ giọt khí dung, một vết côn trùng đốt hoặc một đốm hoại tử đơn lẻ. Tính đa dạng sụt giảm, các đột biến của hạt khởi lập xuất hiện ở mọi hạt con cháu, kể cả đột biến liên kết không được chọn lọc, và thắt cổ chai lặp lại thường làm giảm độ thích nghi."
+   ],
+   "rubric": [
+    [
+     "The answer defines a quasispecies as a related mutant distribution.",
+     "Câu trả lời định nghĩa quasispecies là phân bố các đột biến có quan hệ."
+    ],
+    [
+     "The answer explains loss of diversity at a bottleneck.",
+     "Câu trả lời giải thích sự mất đa dạng tại điểm thắt cổ chai."
+    ]
+   ]
+  },
+  {
+   "id": "fli-o025",
+   "ch": 10,
+   "page": "360",
+   "kind": "original",
+   "q": [
+    "What is Muller's ratchet, and how may it be avoided?",
+    "Bánh cóc Muller (Muller's ratchet) là gì và có thể tránh nó bằng cách nào?"
+   ],
+   "model": [
+    "Muller's ratchet is the progressive loss of fitness in small, asexually reproducing populations with high mutation rates, because mutations accumulate at each cycle and cannot easily be removed; serial single-plaque passage shows it. It can be avoided by keeping a large and diverse population, so that recombination or reassortment can rebuild genomes without the harmful mutations or compensate for them. In one study, pools from 30 plaques maintained the original fitness.",
+    "Bánh cóc Muller là sự suy giảm dần độ thích nghi ở các quần thể nhỏ, sinh sản vô tính và có tốc độ đột biến cao, vì đột biến tích lũy qua mỗi chu kỳ và khó bị loại bỏ; thí nghiệm cấy chuyền liên tiếp từ một đốm đơn cho thấy điều này. Có thể tránh nó bằng cách duy trì quần thể lớn và đa dạng, để tái tổ hợp hoặc tái phân bố phân đoạn tạo lại hệ gen không mang đột biến có hại hoặc bù trừ cho chúng. Trong một nghiên cứu, hỗn hợp lấy từ 30 đốm giữ được độ thích nghi ban đầu."
+   ],
+   "rubric": [
+    [
+     "The answer explains irreversible accumulation of mutations in small populations.",
+     "Câu trả lời giải thích sự tích lũy đột biến không đảo ngược ở quần thể nhỏ."
+    ],
+    [
+     "The answer names diversity with recombination or reassortment as the escape.",
+     "Câu trả lời nêu tính đa dạng cùng tái tổ hợp hoặc tái phân bố là cách thoát."
+    ]
+   ]
+  },
+  {
+   "id": "fli-o026",
+   "ch": 10,
+   "page": "360",
+   "kind": "original",
+   "q": [
+    "What parameters affect the error threshold in viral genome replication? Why is the threshold lower for RNA viruses than DNA viruses?",
+    "Những thông số nào ảnh hưởng đến ngưỡng sai sót trong sao chép hệ gen virus? Vì sao ngưỡng này ở virus RNA thấp hơn ở virus DNA?"
+   ],
+   "model": [
+    "The threshold depends on the mutation rate per nucleotide (set by polymerase fidelity and proofreading), genome length, the fraction of mutations that are harmful (the tolerance of the genome), and the ability to restore good genomes by recombination or reassortment within a sufficiently large population. The wording of the question needs care: the chapter does not state that the threshold itself is lower for RNA viruses. It states that RNA viruses replicate close to their error threshold because their error rates are high, whereas DNA viruses operate far below it, so a small increase in mutation is enough to push an RNA virus such as poliovirus over the limit.",
+    "Ngưỡng phụ thuộc vào tốc độ đột biến trên mỗi nucleotide (do độ trung thực và khả năng đọc sửa của polymerase quyết định), chiều dài hệ gen, tỷ lệ đột biến có hại (khả năng chịu đựng của hệ gen) và khả năng khôi phục hệ gen tốt nhờ tái tổ hợp hoặc tái phân bố trong một quần thể đủ lớn. Cách đặt câu hỏi cần được hiểu cẩn thận: chương không nói rằng bản thân ngưỡng của virus RNA thấp hơn. Chương nói virus RNA sao chép sát ngưỡng sai sót vì tỷ lệ lỗi cao, còn virus DNA hoạt động xa dưới ngưỡng, nên chỉ cần tăng đột biến một chút là đủ đẩy một virus RNA như poliovirus qua giới hạn."
+   ],
+   "rubric": [
+    [
+     "The answer mentions mutation rate and genome length.",
+     "Câu trả lời đề cập tốc độ đột biến và chiều dài hệ gen."
+    ],
+    [
+     "The answer explains that RNA viruses replicate close to the threshold.",
+     "Câu trả lời giải thích rằng virus RNA sao chép sát ngưỡng."
+    ]
+   ]
+  },
+  {
+   "id": "fli-o027",
+   "ch": 10,
+   "page": "360",
+   "kind": "original",
+   "q": [
+    "Explain the host-virus arms race. How is it studied?",
+    "Hãy giải thích cuộc chạy đua vũ trang giữa vật chủ và virus. Người ta nghiên cứu nó như thế nào?"
+   ],
+   "model": [
+    "Host antiviral genes and viral genes repeatedly select changes in one another: a host variant escapes a viral protein, then a viral variant adapts, and the cycle repeats. It is studied by comparing orthologous genes of related hosts and finding codons where the ratio of nonsynonymous to synonymous substitutions (dN/dS) exceeds 1, which indicates positive selection; these sites are then mapped on protein structures and tested experimentally, as for the transferrin receptor. Historical releases such as myxoma virus in Australian rabbits, with genome comparisons against museum specimens, give further evidence.",
+    "Các gen kháng virus của vật chủ và các gen của virus liên tục chọn lọc thay đổi lẫn nhau: một biến thể vật chủ thoát khỏi protein virus, sau đó một biến thể virus thích nghi, và chu trình lặp lại. Người ta nghiên cứu bằng cách so sánh các gen tương đồng ở các vật chủ có họ hàng và tìm những codon có tỷ số thay thế không đồng nghĩa trên đồng nghĩa (dN/dS) lớn hơn 1, là dấu hiệu chọn lọc dương; sau đó các vị trí này được định vị trên cấu trúc protein và kiểm tra bằng thí nghiệm, như với thụ thể transferrin. Các đợt phóng thích trong lịch sử như virus myxoma ở thỏ tại Úc, cùng với so sánh hệ gen với mẫu vật bảo tàng, cung cấp thêm bằng chứng."
+   ],
+   "rubric": [
+    [
+     "The answer describes reciprocal selection.",
+     "Câu trả lời mô tả sự chọn lọc qua lại."
+    ],
+    [
+     "The answer explains dN/dS greater than 1.",
+     "Câu trả lời giải thích dN/dS lớn hơn 1."
+    ],
+    [
+     "The answer mentions experimental or historical confirmation.",
+     "Câu trả lời đề cập việc xác nhận bằng thí nghiệm hoặc dữ liệu lịch sử."
+    ]
+   ]
+  },
+  {
+   "id": "fli-o028",
+   "ch": 10,
+   "page": "360",
+   "kind": "original",
+   "q": [
+    "What are the two hypotheses for the evolutionary origin of viruses? Which do you favor and why?",
+    "Hai giả thuyết về nguồn gốc tiến hóa của virus là gì? Bạn nghiêng về giả thuyết nào và vì sao?"
+   ],
+   "model": [
+    "One hypothesis is that viruses arose before cells and may have helped to organise the first cells; the other is that they arose after cells, from genetic elements that became able to replicate autonomously and were packaged in transmissible particles. The chapter states that they are not mutually exclusive. A reasonable position is that both apply to different lineages: genomic reconstructions connect several eukaryotic groups to plasmids, introns, transposons and bacteriophages, while features shared by viruses across all three domains of life are consistent with very ancient origins. Any well-argued choice is acceptable, because neither hypothesis can yet be proved.",
+    "Một giả thuyết cho rằng virus xuất hiện trước tế bào và có thể đã góp phần tổ chức những tế bào đầu tiên; giả thuyết kia cho rằng virus xuất hiện sau tế bào, từ các yếu tố di truyền có khả năng tự sao chép và được đóng gói thành hạt lây truyền. Chương khẳng định hai giả thuyết không loại trừ nhau. Một quan điểm hợp lý là cả hai đúng cho những dòng virus khác nhau: các phục dựng hệ gen nối nhiều nhóm virus nhân thực với plasmid, intron, transposon và phage, còn những đặc điểm chung giữa virus ở cả ba lãnh giới sinh vật phù hợp với nguồn gốc rất cổ xưa. Mọi lựa chọn được lập luận tốt đều chấp nhận được, vì chưa giả thuyết nào được chứng minh."
+   ],
+   "rubric": [
+    [
+     "The answer states both hypotheses.",
+     "Câu trả lời nêu cả hai giả thuyết."
+    ],
+    [
+     "The answer supports a position with evidence and acknowledges uncertainty.",
+     "Câu trả lời bảo vệ quan điểm bằng bằng chứng và thừa nhận sự chưa chắc chắn."
+    ]
+   ]
+  },
+  {
+   "id": "fli-o029",
+   "ch": 10,
+   "page": "360",
+   "kind": "original",
+   "q": [
+    "What is paleovirology, and how has it contributed to our understanding of virus evolution?",
+    "Cổ virus học (paleovirology) là gì và nó đã đóng góp gì cho hiểu biết về tiến hóa của virus?"
+   ],
+   "model": [
+    "Paleovirology studies virus-derived sequences preserved in host genomes and dates them with the help of host phylogenies. It shows that retroviruses, and also relatives of filoviruses, bornaviruses, circoviruses, parvoviruses and hepadnaviruses, are millions of years old; that some viral sequences were repurposed by hosts, for example the syncytins in the placenta; and that long-term evolutionary rates are much slower than short-term estimates.",
+    "Cổ virus học nghiên cứu các trình tự có nguồn gốc virus còn lưu trong hệ gen vật chủ và định niên đại chúng nhờ cây phát sinh của vật chủ. Ngành này cho thấy retrovirus, cũng như họ hàng của filovirus, bornavirus, circovirus, parvovirus và hepadnavirus, đã tồn tại hàng triệu năm; một số trình tự virus được vật chủ tái sử dụng, ví dụ các syncytin ở nhau thai; và tốc độ tiến hóa dài hạn chậm hơn nhiều so với ước tính ngắn hạn."
+   ],
+   "rubric": [
+    [
+     "The answer defines paleovirology through endogenous viral sequences.",
+     "Câu trả lời định nghĩa cổ virus học qua các trình tự virus nội sinh."
+    ],
+    [
+     "The answer gives at least two contributions.",
+     "Câu trả lời nêu ít nhất hai đóng góp."
+    ]
+   ]
+  }
+ ]
+}
