@@ -96,6 +96,189 @@ def rich(text):
     return re.sub(r"(^|<br>)(\([a-z]\))", r"\1<b>\2</b>", t)
 
 
+
+SUP = str.maketrans("0123456789+-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻")
+ABBR = ("e.g", "i.e", "vs", "Fig", "approx")
+
+
+def sci(t):
+    """5.0e+11 -> 5.0×10¹¹ (display only)."""
+    return re.sub(r"(?<![\w.])(\d+(?:\.\d+)?)e([+-]\d+)(?!\w)", lambda m: f"{m.group(1)}×10{str(int(m.group(2))).translate(SUP)}", t)
+
+
+def sentences(text):
+    """Split at '. ' before a capital letter or digit, outside brackets and not after an abbreviation."""
+    res, depth, start = [], 0, 0
+    for i, ch in enumerate(text):
+        if ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            depth = max(0, depth - 1)
+        elif ch == "." and depth == 0 and text[i + 1:i + 2] == " " and re.match(r"[A-ZΑ-Ω0-9(]", text[i + 2:i + 3] or ""):
+            before = text[start:i]
+            if any(before.endswith(a) for a in ABBR) or (re.search(r"\d$", before) and text[i + 2:i + 3].isdigit()):
+                continue
+            res.append(text[start:i + 1].strip())
+            start = i + 2
+    if text[start:].strip():
+        res.append(text[start:].strip())
+    return res
+
+
+def split_semi(text):
+    """Split at '; ' outside brackets."""
+    out, depth, cur = [], 0, ""
+    for i, ch in enumerate(text):
+        if ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            depth = max(0, depth - 1)
+        if ch == ";" and depth == 0:
+            out.append(cur.strip())
+            cur = ""
+        else:
+            cur += ch
+    if cur.strip():
+        out.append(cur.strip())
+    return [o for o in out if o]
+
+
+def is_formula(t):
+    """A short line made of symbols and numbers rather than words."""
+    if not re.search(r"[=≈⇒→]", t) or len(t) > 130:
+        return False
+    return len(re.findall(r"[A-Za-z]{5,}", re.sub(r"\([^)]*\)", "", t))) <= 1
+
+
+def head_split(t):
+    """'Label: rest' -> (label, rest); the label is a short noun phrase, never a formula or a sentence."""
+    depth = 0
+    for i, ch in enumerate(t[:80]):
+        if ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            depth = max(0, depth - 1)
+        elif ch == ":" and depth == 0 and t[i + 1:i + 2] == " ":
+            lab = t[:i]
+            plain = re.sub(r"\([^)]*\)", "", lab)
+            if re.search(r"[=≈→⇒;]", plain) or len(plain.split()) > 6 or not plain.strip():
+                return "", t
+            return lab, t[i + 2:]
+    return "", t
+
+
+def formula_split(t):
+    """'dI/ds = … : explanation' -> (formula, explanation) when the part before the colon is a formula."""
+    depth = 0
+    for i, ch in enumerate(t):
+        if ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            depth = max(0, depth - 1)
+        elif ch == ":" and depth == 0 and t[i + 1:i + 2] == " ":
+            if is_formula(t[:i]) and re.search(r"[A-Za-z]{4,}", t[i + 2:]):
+                return t[:i], t[i + 2:]
+            break
+    return t, ""
+
+
+def li(text, extra=""):
+    """One line: formula lines are set apart; '+ ' and '− ' mark advantages and limits; an inline label is bold."""
+    t = sci(text.strip().rstrip(";"))
+    cls = []
+    m = re.match(r"^([+−])\s+(.*)$", t)
+    if m:
+        cls.append("pro" if m.group(1) == "+" else "con")
+        t = m.group(2)
+    lab, rest = head_split(t)
+    pre = f'<b class="ah">{html.escape(lab)}</b> ' if lab else ""
+    t2 = rest if lab else t
+    if is_formula(t2):
+        cls.append("fx")
+        t2 = t2.rstrip(".")
+    return f'<li class="{" ".join(cls + ([extra] if extra else []))}">{pre}{html.escape(t2, quote=False)}</li>'.replace(' class=""', "")
+
+
+def block_html(text):
+    """One part of an answer, as lines: every sentence is a line, '; ' makes steps, 'Label:' becomes a heading, numbers make a list."""
+    nodes = []                     # (kind, html)
+    for sent in sentences(text.strip()):
+        sent = sci(sent)
+        num = re.match(r"^\(?(\d)\)\s+(.*)$", sent)
+        if num:                    # '1) …' sentences form a numbered list
+            nodes.append(("ol", li(num.group(2))))
+            continue
+        marks = list(re.finditer(r"(?:(?<=\s)|^)\(?(\d)\)\s", sent))
+        if len(marks) >= 2:        # 'Heading: (1) … ; (2) …' inside one sentence
+            pre = sent[:marks[0].start()].strip()
+            if pre:
+                nodes.append(("ul", f'<li class="lead">{html.escape(pre, quote=False)}</li>' if pre.endswith(":") else li(pre)))
+            for k, mk in enumerate(marks):
+                end = marks[k + 1].start() if k + 1 < len(marks) else len(sent)
+                steps = split_semi(sent[mk.end():end])
+                nodes.append(("ol", li(steps[0])))
+                if k + 1 == len(marks):          # what follows the last number is a separate point
+                    nodes.extend(("ul", li(x)) for x in steps[1:])
+            continue
+        if sent.endswith(":") and len(sent) < 60:     # a line that only introduces what follows
+            nodes.append(("ul", f'<li class="lead">{html.escape(sent[:-1], quote=False)}:</li>'))
+            continue
+        lab, rest = head_split(sent)
+        steps = split_semi(rest if lab else sent)
+        if lab and (len(steps) > 1 or len(rest) > 60 or is_formula(steps[0])):
+            nodes.append(("grp", f'<li class="grp"><b class="ah">{html.escape(lab)}</b><ul>{"".join(li(x) for x in steps)}</ul></li>'))
+            continue
+        if lab:
+            nodes.append(("ul", li(sent)))
+            continue
+        for x in steps:
+            f, ex = formula_split(x)
+            if ex:
+                nodes.append(("ul", li(f)))
+                nodes.append(("ul", li(ex)))
+            else:
+                nodes.append(("ul", li(x)))
+    # the last formula line of a calculation is the result
+    fx = [i for i, (k, h) in enumerate(nodes) if k == "ul" and 'class="fx' in h]
+    if len(fx) >= 2 and re.search(r"[=≈⇒]\s*[^=≈⇒]*\d", re.sub(r"<[^>]+>", "", nodes[fx[-1]][1])) and fx[-1] == len(nodes) - 1:
+        k, h = nodes[fx[-1]]
+        nodes[fx[-1]] = (k, h.replace('class="fx', 'class="fx res', 1))
+    out, i = [], 0
+    while i < len(nodes):
+        k = nodes[i][0]
+        if k == "grp":
+            out.append(nodes[i][1]); i += 1
+            continue
+        j = i
+        while j < len(nodes) and nodes[j][0] == k:
+            j += 1
+        out.append(f'<{k} class="ans{" num" if k == "ol" else ""}">' + "".join(h for _, h in nodes[i:j]) + f"</{k}>")
+        i = j
+    return "".join(out)
+
+
+def answer_html(sol):
+    """Model answer as labelled parts (a) (b) (c) each with its own lines of reasoning and formulas."""
+    parts, cur = [], None
+    for line in [l.strip() for l in sol.strip().split("\n") if l.strip()]:
+        pieces = re.split(r"(?<=[.)\]])\s+(?=\([a-z]\)(?:\([ivx]+\))?\s)", line)
+        for piece in pieces:
+            m = re.match(r"^\(([a-z])\)((?:\([ivx]+\))?)\s*(.*)$", piece, re.S)
+            if m:
+                cur = [f"({m.group(1)}){m.group(2)}", m.group(3)]
+                parts.append(cur)
+            elif cur is not None and not re.match(r"^[A-Z][\w’' /–&-]{0,38}:\s", piece) and not re.match(r"^[A-Z]", piece):
+                cur[1] += " " + piece
+            else:
+                cur = ["", piece]
+                parts.append(cur)
+    out = []
+    for lab, txt in parts:
+        chip = f'<span class="pl">{html.escape(lab)}</span>' if lab else '<span class="pl none"></span>'
+        out.append(f'<div class="apart">{chip}<div class="pb">{block_html(txt)}</div></div>')
+    return "".join(out)
+
+
 # ------------------------------------------------------------------ cards
 LV, TT, ROLES, ALL3 = {}, {}, {}, []
 SEC_OF_PAGE = {}
@@ -129,7 +312,7 @@ def slide_item(lid, s):
     o.append(f'<div class="lgrid"><a class="lpic" href="{img}" target="_blank" rel="noopener" title="Open the picture in a new tab"><img loading="lazy" decoding="async" width="{w}" height="{h}" src="{img}" alt="{E(f"Slide {n}: {en}")}"></a>'
              f'<div class="ltext">{scripts(s["en"], s["vi"])}')
     if s["why"]:
-        o.append(f'<div class="why"><b>{bi("Why it matters", "Giá trị")}:</b>{scripts(*s["why"])}</div>')
+        o.append(f'<div class="fbw"><b>{bi("Why it matters", "Giá trị")}:</b>{scripts(*s["why"])}</div>')
     o.append("</div></div>")
     for k, e in enumerate(s["ex"], 1):
         ans = bi(inline(e["a"][0]), inline(e["a"][1])) if isinstance(e["a"], tuple) else inline(e["a"])
@@ -168,12 +351,13 @@ def mcq_html(m):
            else f'<span class="orig add" title="{E(src)}">{bi("added for practice", "bổ sung luyện tập")}</span>')
     return (f'<div class="q" id="q-{m["id"]}" data-v="{m["level"]}" data-id="{m["id"]}" data-c="{m["correct"]}"><div class="qh"><span class="qid">{m["id"]}</span> {lvl_chip(m["level"], names)} '
             f'<span class="topic">{E(m["topic"])}</span> {tag}</div><p class="qt">{E(m["q"])}</p><ol class="opts">{opts}</ol>'
-            f'<div class="fb" hidden><b class="fbv"></b> {E(m["explain"])}<span class="muted src"> {E(src)}</span></div></div>')
+            f'<div class="fb" hidden><div class="fbv"></div><div class="fbw"><b>{bi("Why", "Giải thích")}:</b> {E(m["explain"])}</div><span class="muted src">{E(src)}</span></div></div>')
 
 
 def essay_html(e, key=None):
     return (f'<details class="sol essay" data-v="{e["level"]}" id="e-{e["id"]}"><summary>{lvl_chip(e["level"], QLEVEL_NAME)} <b>{E(e["id"])}</b> · {E(e["topic"])} — {bi("question and model answer", "đề và đáp án mẫu")}</summary>'
-            f'<div class="eq">{rich(e["q"])}</div><div class="ea"><b>{bi("Model answer", "Đáp án mẫu")}:</b><br>{rich(e["sol"])}</div></details>')
+            f'<div class="aq"><b class="alab">{bi("Question", "Đề bài")}</b>{rich(e["q"])}</div>'
+            f'<div class="aa"><b class="alab">{bi("Model answer", "Đáp án mẫu")}</b>{answer_html(e["sol"])}</div></details>')
 
 
 def related(sec, mods):

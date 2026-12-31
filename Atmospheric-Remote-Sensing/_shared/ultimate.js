@@ -162,7 +162,7 @@ function mark(q, i, save){
   var c = +q.getAttribute('data-c'), right = i === c, btns = $$('.opts button', q);
   q.setAttribute('data-done', '1'); q.classList.add(right ? 'right' : 'wrong');
   btns.forEach(function(b, k){ b.disabled = true; if(k === c) b.classList.add('good'); else if(k === i) b.classList.add('bad'); });
-  var fb = $('.fb', q); fb.hidden = false; $('.fbv', fb).textContent = right ? '✔ Correct.' : '✘ Not quite: the answer is ' + 'ABCD'.charAt(c) + '.';
+  var fb = $('.fb', q); fb.hidden = false; var ct = btns[c].textContent.replace(/^[A-D]\.\s*/, ''); $('.fbv', fb).textContent = (right ? '✔ Correct. ' : '✘ Not quite. ') + 'Answer ' + 'ABCD'.charAt(c) + ': ' + ct;
   if(save){ ans[q.getAttribute('data-id')] = i; set('ans', ans); }
   score(q.closest('.item'));
 }
