@@ -1,0 +1,353 @@
+# Verification notes: L1 question bank (data/bank_parts/L1.json)
+
+## Method and its limits
+- All 87 slides were read as images and text layer.
+- Each MCQ lists the sources intended for it. A source counts as a match only when the key terms of the keyed fact occur in its title, abstract or retrieved full text (or web page).
+- This is a text-matching screen, not a sentence-by-sentence reading of each source. Second sources added by search were judged from title and one matching sentence.
+- Essays have NOT been screened this way. Their sources are listed, but their model answers are not independently verified sentence by sentence: ⚠️ CHƯA XÁC MINH at that level.
+- Result for MCQ: 117 with two or more matched sources, 14 with one, 4 with none. Items below two carry ⚠️ CHƯA XÁC MINH in their `why` field.
+- The CDC, WHO and CARD items are web pages opened on 2026-12-31.
+
+## Slide problems that the bank does not key on
+- s46: a 10^7 bp genome is larger than E. coli (about 4.6 Mb). m065 uses it only as a given number and says so.
+- s65: inhibitor and NDM-1 dates are wrong on the slide. s66: TEM and SHV counts are outdated. Neither is keyed.
+- s68: 'resistant to ALL' is too absolute (m100 asks about this); 'MNC' is probably NMC.
+- s72: the phoP branch is drawn colistin-susceptible, so m107 keys only mgrB disruption.
+- s78: VRSA is dated 2000 on the slide; the first US case was 2002 (m115). The arrows wrongly suggest that VRE derives from MRSA (essay on s78-80 corrects this).
+- s84: the title says transformation but the figure shows conjugation then transposition.
+- s62: 'DeepArgs' should read DeepARG. s56 and s60 contain typos.
+- s40: the 10 million deaths figure is a 2050 scenario, asked as such (m054).
+- s4: 'linage' means lineage.
+
+## Items below two matched sources
+- L1-m002 (L1 p.4): one
+- L1-m003 (L1 p.4): none
+- L1-m012 (L1 p.10): one
+- L1-m015 (L1 p.12): one
+- L1-m016 (L1 p.12): none
+- L1-m020 (L1 p.15): none
+- L1-m024 (L1 p.18): none
+- L1-m030 (L1 p.22): one
+- L1-m031 (L1 p.23): one
+- L1-m041 (L1 p.30): one
+- L1-m052 (L1 p.39): one
+- L1-m055 (L1 p.40): one
+- L1-m059 (L1 p.42): one
+- L1-m069 (L1 p.48): one
+- L1-m076 (L1 p.52): one
+- L1-m084 (L1 p.58): one
+- L1-m121 (L1 p.80): one
+- L1-m134 (L1 p.86): one
+
+## MCQ: slide and matched sources (keys refer to the list below)
+- L1-m001 | p.3 | matched: cdcepi, pm43009307 | listed: cdcepi, defme
+- L1-m002 | p.4 | matched: defme | listed: defme, typing
+- L1-m003 | p.4 | matched: - | listed: typing, defme
+- L1-m004 | p.5 | matched: meta, pm42949275 | listed: defme, meta
+- L1-m005 | p.6 | matched: typing, pm43248402 | listed: typing, defme
+- L1-m006 | p.6 | matched: europe, nordmann | listed: europe, nordmann
+- L1-m007 | p.7 | matched: hvkp, siderophore | listed: hvkp, siderophore
+- L1-m008 | p.8 | matched: hvkp, siderophore | listed: hvkp, siderophore
+- L1-m009 | p.8 | matched: hvkp, siderophore | listed: hvkp, siderophore
+- L1-m010 | p.9 | matched: mlst, partridge | listed: mlst, partridge
+- L1-m011 | p.9 | matched: partridge, pm43243208 | listed: partridge, frost
+- L1-m012 | p.10 | matched: boolch | listed: typing, boolch
+- L1-m013 | p.11 | matched: rapd, pm32095053 | listed: rapd, rapdrep
+- L1-m014 | p.11 | matched: rapd, eric | listed: rapd, eric
+- L1-m015 | p.12 | matched: rapdrep | listed: rapdrep, typing
+- L1-m016 | p.12 | matched: - | listed: rapdrep, typing
+- L1-m017 | p.13 | matched: eric2, eric | listed: eric2, eric
+- L1-m018 | p.14 | matched: eric, eric2 | listed: eric, eric2
+- L1-m019 | p.14 | matched: eric, pm42399835 | listed: eric, typing
+- L1-m020 | p.15 | matched: - | listed: eric, typing
+- L1-m021 | p.16 | matched: eric, box | listed: eric, box
+- L1-m022 | p.16 | matched: box, box2 | listed: box, eric
+- L1-m023 | p.17 | matched: eric, pm37089534 | listed: eric, typing
+- L1-m024 | p.18 | matched: - | listed: eric, typing
+- L1-m025 | p.19 | matched: eric, pm42399835 | listed: typing, eric
+- L1-m026 | p.20 | matched: tenover, pulsenet | listed: tenover, pulsenet
+- L1-m027 | p.20 | matched: tenover, pulsenet | listed: tenover, pulsenet
+- L1-m028 | p.21 | matched: tenover, pulsenet | listed: tenover, pulsenet
+- L1-m029 | p.21 | matched: tenover, pulsenet | listed: tenover, pulsenet
+- L1-m030 | p.22 | matched: pm35813112 | listed: pulsenet, tenover
+- L1-m031 | p.23 | matched: pm41437137 | listed: typing, cdcwgs
+- L1-m032 | p.24 | matched: pulsenet, cdcwgs | listed: pulsenet, cdcwgs
+- L1-m033 | p.25 | matched: mlst, mlstmrsa | listed: mlst, mlstmrsa
+- L1-m034 | p.26 | matched: mlst, mlstmrsa | listed: mlst, mlstmrsa
+- L1-m035 | p.27 | matched: mlst, pubmlst | listed: mlst, pubmlst
+- L1-m036 | p.27 | matched: mlstmrsa, pubmlst | listed: mlstmrsa, pubmlst
+- L1-m037 | p.28 | matched: mlst, pubmlst | listed: mlst, pubmlst
+- L1-m038 | p.28 | matched: st239, pm42594271 | listed: wgs1, st239
+- L1-m039 | p.29 | matched: st131, pm42714829 | listed: st131, ctxm
+- L1-m040 | p.29 | matched: st258, kpc | listed: st258, kpc
+- L1-m041 | p.30 | matched: wgs2 | listed: wgs2, wgs1
+- L1-m042 | p.31 | matched: wgs2, pm43102782 | listed: wgs2, cdcwgs
+- L1-m043 | p.32 | matched: wgs2, pm42807760 | listed: wgs2, wgs1
+- L1-m044 | p.33 | matched: wgs1, pubmlst | listed: wgs1, pubmlst
+- L1-m045 | p.33 | matched: partridge, wgs2 | listed: partridge, wgs2
+- L1-m046 | p.34 | matched: wgs2, pm42867800 | listed: wgs1, wgs2
+- L1-m047 | p.34 | matched: wgs2, meta | listed: wgs2, meta
+- L1-m048 | p.35 | matched: wgs2, pm42594271 | listed: wgs1, wgs2
+- L1-m049 | p.36 | matched: meta, cdcwgs | listed: meta, cdcwgs
+- L1-m050 | p.38 | matched: silver, lewis | listed: silver, lewis
+- L1-m051 | p.38 | matched: silver, lewis | listed: silver, lewis
+- L1-m052 | p.39 | matched: klein | listed: klein, who
+- L1-m053 | p.39 | matched: klein, pm43064126 | listed: klein, who
+- L1-m054 | p.40 | matched: dekraker, gbd2050 | listed: dekraker, gbd2050
+- L1-m055 | p.40 | matched: pm43033109 | listed: murray, gbd2050
+- L1-m056 | p.41 | matched: munita, pm42214061 | listed: blair, munita
+- L1-m057 | p.42 | matched: gyr, pm43023848 | listed: gyr, blair
+- L1-m058 | p.42 | matched: munita, pm42059878 | listed: blair, munita
+- L1-m059 | p.42 | matched: pm43247750 | listed: blair, lowy
+- L1-m060 | p.43 | matched: munita, pm42985202 | listed: blair, munita
+- L1-m061 | p.43 | matched: efflux, pm42801367 | listed: efflux, blair
+- L1-m062 | p.44 | matched: intrinsic, pm41212080 | listed: intrinsic, blair
+- L1-m063 | p.44 | matched: bush, lowy | listed: bush, lowy
+- L1-m064 | p.45 | matched: munita, pm42589549 | listed: munita, blair
+- L1-m065 | p.46 | matched: drake, lee | listed: drake, lee
+- L1-m066 | p.46 | matched: munita, drake | listed: munita, drake
+- L1-m067 | p.47 | matched: porin, munita | listed: porin, munita
+- L1-m068 | p.47 | matched: gyr, qrdr | listed: gyr, qrdr
+- L1-m069 | p.48 | matched: pm43141848 | listed: hgt, frost
+- L1-m070 | p.48 | matched: partridge, pm42041381 | listed: partridge, frost
+- L1-m071 | p.49 | matched: partridge, tn | listed: partridge, tn
+- L1-m072 | p.49 | matched: partridge, pm43046134 | listed: frost, partridge
+- L1-m073 | p.50 | matched: partridge, frost | listed: partridge, frost
+- L1-m074 | p.50 | matched: partridge, pm42685849 | listed: partridge, frost
+- L1-m075 | p.51 | matched: prophage, pm43091825 | listed: prophage, lindsay
+- L1-m076 | p.52 | matched: partridge | listed: partridge, tn
+- L1-m077 | p.53 | matched: gillings, pm43128712 | listed: gillings, mazel
+- L1-m078 | p.53 | matched: gillings, partridge | listed: gillings, partridge
+- L1-m079 | p.54 | matched: transform, hgt | listed: transform, hgt
+- L1-m080 | p.54 | matched: transd, pm42857538 | listed: transd, frost
+- L1-m081 | p.56 | matched: lpa, array | listed: lpa, array
+- L1-m082 | p.56 | matched: lamp, pm42867795 | listed: lamp, boolch
+- L1-m083 | p.57 | matched: boolch, funcmeta | listed: boolch, funcmeta
+- L1-m084 | p.58 | matched: boolch | listed: boolch, ariba
+- L1-m085 | p.58 | matched: boolch, groot | listed: boolch, groot
+- L1-m086 | p.59 | matched: funcmeta, boolch | listed: funcmeta, boolch
+- L1-m087 | p.60 | matched: card, cardweb | listed: card, cardweb
+- L1-m088 | p.60 | matched: ardb, boolch | listed: ardb, boolch
+- L1-m089 | p.61 | matched: resfinder, pointfinder | listed: resfinder, pointfinder
+- L1-m090 | p.61 | matched: amrfinder, boolch | listed: amrfinder, boolch
+- L1-m091 | p.62 | matched: deeparg, boolch | listed: deeparg, boolch
+- L1-m092 | p.62 | matched: srst2, ariba | listed: srst2, ariba
+- L1-m093 | p.65 | matched: paterson, ctxm | listed: paterson, ctxm
+- L1-m094 | p.65 | matched: bushpast, paterson | listed: bushpast, paterson
+- L1-m095 | p.66 | matched: paterson, bush | listed: paterson, bush
+- L1-m096 | p.66 | matched: paterson, bush | listed: paterson, bush
+- L1-m097 | p.67 | matched: paterson, bushpast | listed: paterson, bushpast
+- L1-m098 | p.68 | matched: bush, queenan | listed: bush, queenan
+- L1-m099 | p.68 | matched: queenan, bush | listed: queenan, bush
+- L1-m100 | p.68 | matched: oxa48, queenan | listed: oxa48, queenan
+- L1-m101 | p.69 | matched: kpc, nordmann | listed: kpc, nordmann
+- L1-m102 | p.69 | matched: kpc, pm42647465 | listed: kpc, kpc2
+- L1-m103 | p.70 | matched: mbl, queenan | listed: mbl, queenan
+- L1-m104 | p.70 | matched: ndm, nordmann | listed: ndm, nordmann
+- L1-m105 | p.71 | matched: kpcchr, kpc | listed: kpcchr, kpc
+- L1-m106 | p.71 | matched: kpcchr, partridge | listed: kpcchr, partridge
+- L1-m107 | p.72 | matched: mgrb, mgrb2 | listed: mgrb, mgrb2
+- L1-m108 | p.73 | matched: tetx, tetx2 | listed: tetx, tetx2
+- L1-m109 | p.73 | matched: tetxsrc, tetx | listed: tetxsrc, tetx
+- L1-m110 | p.75 | matched: agr, pm42892397 | listed: agr, lindsay
+- L1-m111 | p.75 | matched: agr, pm42965712 | listed: agr, lindsay
+- L1-m112 | p.76 | matched: iwg, pm42986781 | listed: iwg, lindsay
+- L1-m113 | p.76 | matched: lindsay, chambers | listed: lindsay, chambers
+- L1-m114 | p.77 | matched: chambers, pm43141213 | listed: chambers, grundmann
+- L1-m115 | p.78 | matched: cdcvrsa, perichon | listed: cdcvrsa, perichon
+- L1-m116 | p.78 | matched: chambers, jevons | listed: chambers, grundmann
+- L1-m117 | p.78 | matched: cdcvrsa, chambers | listed: cdcvrsa, chambers
+- L1-m118 | p.79 | matched: chambers, pm42938712 | listed: grundmann, chambers
+- L1-m119 | p.80 | matched: mecA, lowy | listed: mecA, lowy
+- L1-m120 | p.80 | matched: lowy, pm40007607 | listed: courvalin, lowy
+- L1-m121 | p.80 | matched: pm41972768 | listed: lowy, blair
+- L1-m122 | p.81 | matched: iwg, chambers | listed: iwg, chambers
+- L1-m123 | p.81 | matched: prophage, swp | listed: prophage, swp
+- L1-m124 | p.81 | matched: swp, chambers | listed: swp, chambers
+- L1-m125 | p.82 | matched: usa300, li | listed: usa300, li
+- L1-m126 | p.82 | matched: st239hyb, pm42941902 | listed: robinson, st239hyb
+- L1-m127 | p.83 | matched: iwg, pm42986781 | listed: iwg, mecA
+- L1-m128 | p.83 | matched: iwg, chambers | listed: iwg, chambers
+- L1-m129 | p.84 | matched: weigel, perichon | listed: weigel, perichon
+- L1-m130 | p.84 | matched: perichon, weigel | listed: perichon, weigel
+- L1-m131 | p.85 | matched: who, pm43228585 | listed: who, onehealth
+- L1-m132 | p.85 | matched: onehealth, who | listed: onehealth, who
+- L1-m133 | p.86 | matched: phagerev, mathe | listed: phagerev, mathe
+- L1-m134 | p.86 | matched: crispr | listed: crispr, phagerev
+- L1-m135 | p.86 | matched: stokes, pm42852752 | listed: stokes, aiabx
+
+## Essays: slide and listed sources
+- L1-e001 | p.3-5 | cdcepi, defme
+- L1-e002 | p.6-7 | hvkp, europe
+- L1-e003 | p.8-9 | hvkp, partridge, mlst
+- L1-e004 | p.10-12 | rapd, rapdrep
+- L1-e005 | p.13-19 | eric, typing
+- L1-e006 | p.20-24 | tenover, pulsenet, cdcwgs
+- L1-e007 | p.25-27 | mlst, pubmlst
+- L1-e008 | p.28-29 | st131, st258, wgs1
+- L1-e009 | p.30-32 | wgs2, wgs1, cdcwgs
+- L1-e010 | p.33-36 | wgs1, wgs2
+- L1-e011 | p.38-40 | klein, murray, dekraker
+- L1-e012 | p.41-42 | blair, munita
+- L1-e013 | p.43-45 | blair, intrinsic, munita
+- L1-e014 | p.46-47 | drake, lee, munita
+- L1-e015 | p.48-54 | hgt, partridge, gillings
+- L1-e016 | p.56-59 | boolch, lamp, funcmeta
+- L1-e017 | p.58-62 | boolch, card, ariba
+- L1-e018 | p.65-67 | paterson, bushpast, ctxm
+- L1-e019 | p.68-70 | queenan, bush, oxa48
+- L1-e020 | p.71-73 | kpcchr, mgrb2, tetxsrc
+- L1-e021 | p.75-77 | agr, lindsay, chambers
+- L1-e022 | p.78-80 | chambers, lowy, cdcvrsa
+- L1-e023 | p.81-83 | iwg, usa300, st239hyb, swp
+- L1-e024 | p.84 | weigel, perichon
+- L1-e025 | p.85-86 | who, onehealth, phagerev, crispr
+
+## Source list (access level reached)
+- agr [full text]: Jenul C (2019). Regulation of Staphylococcus aureus Virulence. PMID 30953424, doi:10.1128/microbiolspec.gpp3-0031-2018
+- aiabx [abstract]: Liu G (2023). Deep learning-guided discovery of an antibiotic targeting Acinetobacter baumannii. PMID 37231267, doi:10.1038/s41589-023-01349-8
+- amrfinder [full text]: Feldgarden M (2019). Validating the AMRFinder Tool and Resistance Gene Database by Using Antimicrobial Resistance Genotype-Phenotype Correlations in a Collection of Isolates. PMID 31427293, doi:10.1128/aac.00483-19
+- ardb [full text]: Liu B (2009). ARDB--Antibiotic Resistance Genes Database. PMID 18832362, doi:10.1093/nar/gkn656
+- ariba [full text]: Hunt M (2017). ARIBA: rapid antimicrobial resistance genotyping directly from sequencing reads. PMID 29177089, doi:10.1099/mgen.0.000131
+- array [full text]: Miller MB (2009). Basic concepts of microarrays and potential applications in clinical microbiology. PMID 19822891, doi:10.1128/cmr.00019-09
+- blair [abstract]: Blair JM (2015). Molecular mechanisms of antibiotic resistance. PMID 25435309, doi:10.1038/nrmicro3380
+- boolch [full text]: Boolchandani M (2019). Sequencing-based methods and resources to study antimicrobial resistance. PMID 30886350, doi:10.1038/s41576-019-0108-4
+- box [full text]: Martin B (1992). A highly conserved repeated DNA element located in the chromosome of Streptococcus pneumoniae. PMID 1630918, doi:10.1093/nar/20.13.3479
+- box2 [abstract]: Koeuth T (1995). Differential subsequence conservation of interspersed repetitive Streptococcus pneumoniae BOX elements in diverse bacteria. PMID 8750201, doi:10.1101/gr.5.4.408
+- bush [full text]: Bush K (2010). Updated functional classification of beta-lactamases. PMID 19995920, doi:10.1128/aac.01009-09
+- bushpast [full text]: Bush K. (2018). Past and Present Perspectives on β-Lactamases. PMID 30061284, doi:10.1128/aac.01076-18
+- card [full text]: Alcock BP (2023). CARD 2023: expanded curation, support for machine learning, and resistome prediction at the Comprehensive Antibiotic Resistance Database. PMID 36263822, doi:10.1093/nar/gkac920
+- cardweb [web page]: CARD, About page. https://card.mcmaster.ca/about
+- cdcepi [web page]: CDC, Principles of Epidemiology, Lesson 1. https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson1/section1.html
+- cdcvrsa [web page]: CDC MMWR 2002;51(26): VRSA, United States. https://www.cdc.gov/mmwr/preview/mmwrhtml/mm5126a1.htm
+- cdcwgs [web page]: CDC PulseNet, About whole genome sequencing. https://www.cdc.gov/pulsenet/php/wgs/index.html
+- chambers [full text]: Chambers HF (2009). Waves of resistance: Staphylococcus aureus in the antibiotic era. PMID 19680247, doi:10.1038/nrmicro2200
+- courvalin [abstract]: Courvalin P. (2006). Vancomycin resistance in gram-positive cocci. PMID 16323116, doi:10.1086/491711
+- crispr [full text]: Bikard D (2014). Exploiting CRISPR-Cas nucleases to produce sequence-specific antimicrobials. PMID 25282355, doi:10.1038/nbt.3043
+- ctxm [full text]: Bonnet R. (2004). Growing group of extended-spectrum beta-lactamases: the CTX-M enzymes. PMID 14693512, doi:10.1128/aac.48.1.1-14.2004
+- deeparg [full text]: Arango-Argoty G (2018). DeepARG: a deep learning approach for predicting antibiotic resistance genes from metagenomic data. PMID 29391044, doi:10.1186/s40168-018-0401-z
+- defme [abstract]: Foxman B (2001). Molecular epidemiology: focus on infection. PMID 11415945, doi:10.1093/aje/153.12.1135
+- dekraker [abstract]: de Kraker ME (2016). Will 10 Million People Die a Year due to Antimicrobial Resistance by 2050? PMID 27898664, doi:10.1371/journal.pmed.1002184
+- drake [full text]: Drake JW. (1991). A constant rate of spontaneous mutation in DNA-based microbes. PMID 1831267, doi:10.1073/pnas.88.16.7160
+- efflux [full text]: Li XZ (2015). The challenge of efflux-mediated antibiotic resistance in Gram-negative bacteria. PMID 25788514, doi:10.1128/cmr.00117-14
+- eric [full text]: Versalovic J (1991). Distribution of repetitive DNA sequences in eubacteria and application to fingerprinting of bacterial genomes. PMID 1762913, doi:10.1093/nar/19.24.6823
+- eric2 [abstract]: Hulton CS (1991). ERIC sequences: a novel family of repetitive elements in the genomes of Escherichia coli, Salmonella typhimurium and other enterobacteria. PMID 1713281, doi:10.1111/j.1365-2958.1991.tb00755.x
+- europe [full text]: David S (2019). Epidemic of carbapenem-resistant Klebsiella pneumoniae in Europe is driven by nosocomial spread. PMID 31358985, doi:10.1038/s41564-019-0492-8
+- frost [abstract]: Frost LS (2005). Mobile genetic elements: the agents of open source evolution. PMID 16138100, doi:10.1038/nrmicro1235
+- funcmeta [full text]: Sommer MOA (2009). Functional characterization of the antibiotic resistance reservoir in the human microflora. PMID 19713526, doi:10.1126/science.1176950
+- gbd2050 [full text]: GBD 2021 Antimicrobial Resistance Collaborators. (2024). Global burden of bacterial antimicrobial resistance 1990-2021: a systematic analysis with forecasts to 2050. PMID 39299261, doi:10.1016/s0140-6736(24)01867-1
+- gillings [full text]: Gillings MR. (2014). Integrons: past, present, and future. PMID 24847022, doi:10.1128/mmbr.00056-13
+- groot [full text]: Rowe WPM (2018). Indexed variation graphs for efficient and accurate resistome profiling. PMID 29762644, doi:10.1093/bioinformatics/bty387
+- grundmann [abstract]: Grundmann H (2006). Emergence and resurgence of meticillin-resistant Staphylococcus aureus as a public-health threat. PMID 16950365, doi:10.1016/s0140-6736(06)68853-3
+- gyr [full text]: Hooper DC (2016). Topoisomerase Inhibitors: Fluoroquinolone Mechanisms of Action and Resistance. PMID 27449972, doi:10.1101/cshperspect.a025320
+- hgt [abstract]: Thomas CM (2005). Mechanisms of, and barriers to, horizontal gene transfer between bacteria. PMID 16138099, doi:10.1038/nrmicro1234
+- hvkp [full text]: Russo TA (2019). Hypervirulent Klebsiella pneumoniae. PMID 31092506, doi:10.1128/cmr.00001-19
+- intrinsic [abstract]: Cox G (2013). Intrinsic antibiotic resistance: mechanisms, origins, challenges and solutions. PMID 23499305, doi:10.1016/j.ijmm.2013.02.009
+- iwg [full text]: International Working Group on the Classification of Staphylococcal Cassette Chromosome Elements (IWG-SCC). (2009). Classification of staphylococcal cassette chromosome mec (SCCmec): guidelines for reporting novel SCCmec elements. PMID 19721075, doi:10.1128/aac.00579-09
+- jevons [title only]:  (1961). “Celbenin” - resistant Staphylococci PMID None
+- klein [full text]: Klein EY (2018). Global increase and geographic convergence in antibiotic consumption between 2000 and 2015. PMID 29581252, doi:10.1073/pnas.1717295115
+- kpc [full text]: Munoz-Price LS (2013). Clinical epidemiology of the global expansion of Klebsiella pneumoniae carbapenemases. PMID 23969216, doi:10.1016/s1473-3099(13)70190-7
+- kpc2 [abstract]: Nordmann P (2009). The real threat of Klebsiella pneumoniae carbapenemase-producing bacteria. PMID 19324295, doi:10.1016/s1473-3099(09)70054-4
+- kpcchr [full text]: Mathers AJ (2017). Chromosomal Integration of the Klebsiella pneumoniae Carbapenemase Gene, blaKPC, in Klebsiella Species Is Elusive but Not Rare. PMID 28031204, doi:10.1128/aac.01823-16
+- lamp [full text]: Notomi T (2000). Loop-mediated isothermal amplification of DNA. PMID 10871386, doi:10.1093/nar/28.12.e63
+- lee [full text]: Lee H (2012). Rate and molecular spectrum of spontaneous mutations in the bacterium Escherichia coli as determined by whole-genome sequencing. PMID 22991466, doi:10.1073/pnas.1210309109
+- lewis [abstract]: Lewis K. (2013). Platforms for antibiotic discovery. PMID 23629505, doi:10.1038/nrd3975
+- li [abstract]: Li M (2009). Evolution of virulence in epidemic community-associated methicillin-resistant Staphylococcus aureus. PMID 19293374, doi:10.1073/pnas.0900743106
+- lindsay [abstract]: Lindsay JA. (2010). Genomic variation and evolution of Staphylococcus aureus. PMID 19811948, doi:10.1016/j.ijmm.2009.08.013
+- lowy [full text]: Lowy FD. (2003). Antimicrobial resistance: the example of Staphylococcus aureus. PMID 12727914, doi:10.1172/jci18535
+- lpa [full text]: Nathavitharana RR (2017). Accuracy of line probe assays for the diagnosis of pulmonary and multidrug-resistant tuberculosis: a systematic review and meta-analysis. PMID 28100546, doi:10.1183/13993003.01075-2016
+- mathe [full text]: Dedrick RM (2019). Engineered bacteriophages for treatment of a patient with a disseminated drug-resistant Mycobacterium abscessus. PMID 31068712, doi:10.1038/s41591-019-0437-z
+- mazel [abstract]: Mazel D. (2006). Integrons: agents of bacterial evolution. PMID 16845431, doi:10.1038/nrmicro1462
+- mbl [abstract]: Cornaglia G (2011). Metallo-β-lactamases: a last frontier for β-lactams? PMID 21530894, doi:10.1016/s1473-3099(11)70056-1
+- mecA [full text]: Hartman BJ (1984). Low-affinity penicillin-binding protein associated with beta-lactam resistance in Staphylococcus aureus. PMID 6563036, doi:10.1128/jb.158.2.513-516.1984
+- meta [full text]: Gardy JL (2018). Towards a genomics-informed, real-time, global pathogen surveillance system. PMID 29129921, doi:10.1038/nrg.2017.88
+- mgrb [abstract]: Poirel L (2015). The mgrB gene as a key target for acquired resistance to colistin in Klebsiella pneumoniae. PMID 25190723, doi:10.1093/jac/dku323
+- mgrb2 [abstract]: Cannatelli A (2014). MgrB inactivation is a common mechanism of colistin resistance in KPC-producing Klebsiella pneumoniae of clinical origin. PMID 25022583, doi:10.1128/aac.03110-14
+- mlst [full text]: Maiden MC (1998). Multilocus sequence typing: a portable approach to the identification of clones within populations of pathogenic microorganisms. PMID 9501229, doi:10.1073/pnas.95.6.3140
+- mlstmrsa [full text]: Enright MC (2000). Multilocus sequence typing for characterization of methicillin-resistant and methicillin-susceptible clones of Staphylococcus aureus. PMID 10698988, doi:10.1128/jcm.38.3.1008-1015.2000
+- munita [full text]: Munita JM (2016). Mechanisms of Antibiotic Resistance. PMID 27227291, doi:10.1128/microbiolspec.vmbf-0016-2015
+- murray [full text]: Antimicrobial Resistance Collaborators. (2022). Global burden of bacterial antimicrobial resistance in 2019: a systematic analysis. PMID 35065702, doi:10.1016/s0140-6736(21)02724-0
+- ndm [full text]: Yong D (2009). Characterization of a new metallo-beta-lactamase gene, bla(NDM-1), and a novel erythromycin esterase gene carried on a unique genetic structure in Klebsiella pneumoniae sequence type 14 from India. PMID 19770275, doi:10.1128/aac.00774-09
+- nordmann [full text]: Nordmann P (2011). Global spread of Carbapenemase-producing Enterobacteriaceae. PMID 22000347, doi:10.3201/eid1710.110655
+- onehealth [abstract]: Hernando-Amado S (2019). Defining and combating antibiotic resistance from One Health and Global Health perspectives. PMID 31439928, doi:10.1038/s41564-019-0503-9
+- oxa48 [abstract]: Poirel L (2012). OXA-48-like carbapenemases: the phantom menace. PMID 22499996, doi:10.1093/jac/dks121
+- partridge [full text]: Partridge SR (2018). Mobile Genetic Elements Associated with Antimicrobial Resistance. PMID 30068738, doi:10.1128/cmr.00088-17
+- paterson [full text]: Paterson DL (2005). Extended-spectrum beta-lactamases: a clinical update. PMID 16223952, doi:10.1128/cmr.18.4.657-686.2005
+- perichon [full text]: Périchon B (2009). VanA-type vancomycin-resistant Staphylococcus aureus. PMID 19506057, doi:10.1128/aac.00346-09
+- phagerev [full text]: Strathdee SA (2023). Phage therapy: From biological mechanisms to future directions. PMID 36608652, doi:10.1016/j.cell.2022.11.017
+- pm32095053 [abstract]: Lozano-Villegas K (2019). Effectiveness of six molecular typing methods as epidemiological tools for the study of Salmonella isolates in two Colombian regions. PMID 32095053, doi:10.14202/vetworld.2019.1998-2006
+- pm35813112 [abstract]: Dendani Chadi Z (2022). Usefulness of molecular typing methods for epidemiological and evolutionary studies of Staphylococcus aureus isolated from bovine intramammary infections. PMID 35813112, doi:10.1016/j.sjbs.2022.103338
+- pm37089534 [abstract]: Shin JI (2023). A novel repeat sequence-based PCR (rep-PCR) using specific repeat sequences of Mycobacterium intracellulare as a DNA fingerprinting. PMID 37089534, doi:10.3389/fmicb.2023.1161194
+- pm40007607 [abstract]: Caglayan N (2025). Discovery of amino acid substitutions in penicillin-binding proteins associated with adaptation to D-Ala-D-Lac in vancomycin-resistant Enterococcus faecalis. PMID 40007607, doi:10.3389/fcimb.2025.1522114
+- pm41212080 [abstract]: Chang T (2025). Unanticipated Quinoline Modification on Vancomycin as an Effective Strategy to Alter the Antibacterial Profile and Combat Multidrug Resistance. PMID 41212080, doi:10.1021/jacs.5c14268
+- pm41437137 [abstract]: Pérez Rodríguez L (2025). Evaluation of IR BIOTYPER® as a new tool for Enterobacter cloacae complex typing and its potential in management of nosocomial infections. PMID 41437137, doi:10.1186/s13756-025-01684-6
+- pm41972768 [abstract]: Le Scornet A (2026). Inactivation of a purine biosynthesis repressor promotes ribosome synthesis to overcome antibiotic stress. PMID 41972768, doi:10.1128/mbio.00118-26
+- pm42041381 [abstract]: Hossain H (2026). Mobile Genetic Elements as Central Drivers of Antimicrobial Resistance: Molecular Mechanisms, Evolutionary Ecology, One Health Implications and Control Strategies. PMID 42041381, doi:10.3390/antibiotics15040418
+- pm42059878 [abstract]: Manjari SR (2026). How Medically Important Antimicrobials Bind to the 30S Ribosomal Subunit in a Bacterial Pathogen. PMID 42059878, doi:10.1021/acs.biochem.6c00008
+- pm42214061 [abstract]: Tian GX (2026). Biomimetic Catalytic Atroposelective Ring-Opening Aminolysis of N-Sulfonylated Biaryl Lactams. PMID 42214061, doi:10.1021/jacs.5c19907
+- pm42399835 [abstract]: Rakici E (2026). Enrichment of the high-risk ST131 clone among ciprofloxacin-resistant Escherichia coli in a single-center cohort from Turkey: a molecular surveillance study. PMID 42399835, doi:10.1186/s12879-026-13957-5
+- pm42589549 [abstract]: López-Roa P (2026). Molecular Mechanisms Underlying Antimicrobial Resistance in Mycobacteria. PMID 42589549, doi:10.3390/ijms27156893
+- pm42594271 [abstract]: Aja-Macaya P (2026). FTIR typing of the emerging NDM-14-producing Klebsiella pneumoniae ST147 clone. PMID 42594271, doi:10.1128/jcm.00340-26
+- pm42647465 [abstract]: Ali S (2026). The Caribbean under the radar? A scoping review of carbapenemase-producing Enterobacterales across the region. PMID 42647465, doi:10.1371/journal.pgph.0007176
+- pm42685849 [abstract]: Hall RM (2026). Complete sequence of pIE545, the original Z-type plasmid. PMID 42685849, doi:10.1016/j.plasmid.2026.102776
+- pm42714829 [abstract]: Bouhalouene K (2026). Global diffusion of IncC plasmid harboring blaNDM-1 in the high-risk Escherichia coli ST131 clone. PMID 42714829, doi:10.1093/jambio/lxag229
+- pm42801367 [abstract]: Moura CDS (2026). A review of tigecycline resistance in nontuberculous mycobacteria. PMID 42801367, doi:10.1007/s11033-026-12747-1
+- pm42807760 [abstract]: Alshehri AA. (2026). Interpreting antimicrobial resistance from bacterial whole-genome sequencing: prediction tools, database fragmentation, analytical trade-offs, and harmonized reporting. PMID 42807760, doi:10.3389/fmicb.2026.1849165
+- pm42852752 [abstract]: Pathak M (2026). Artificial Intelligence-enabled Antibiotic Discovery and Repurposing: Precision Strategies to Combat Antimicrobial Resistance. PMID 42852752, doi:10.2174/0113895575477448260915102301
+- pm42857538 [abstract]: El Belghiti I (2026). Bacteriophages in the environmental control of antimicrobial resistance: opportunities, risks, and surveillance challenges. PMID 42857538, doi:10.3389/fmicb.2026.1938962
+- pm42867795 [abstract]: Cañete-Reyes Á (2027). Loop-Mediated Isothermal Amplification (LAMP) as a Rapid Molecular Tool for Salmonella Detection in Food. PMID 42867795, doi:10.1007/978-1-0716-5559-7_20
+- pm42867800 [abstract]: Wang H (2027). Genomic Tracing of Transmission Dynamics in Invasive Non-typhoidal Salmonella Outbreaks. PMID 42867800, doi:10.1007/978-1-0716-5559-7_25
+- pm42892397 [abstract]: Lakhanapuram HK (2026). Biofilm-mediated pathogenesis in staphylococcal bovine mastitis: A mechanistic review of virulence, pharmacokinetic barriers, and advanced anti-biofilm therapeutic strategies. PMID 42892397, doi:10.1016/j.micpath.2026.108880
+- pm42938712 [abstract]: Nakaminami H. (2026). Methicillin-Resistant Staphylococcus aureus: Global Epidemiology and Molecular Epidemiological Trends. PMID 42938712, doi:10.3390/antibiotics15100971
+- pm42941902 [abstract]: Vinueza A (2026). Genomic Characterization of Clinical Staphylococcus aureus Isolates from Ecuador Reveals Diverse Lineages and Genomic Similarity Among Sequence Type 2625 Isolates. PMID 42941902, doi:10.3390/ijms27209135
+- pm42949275 [abstract]: Downham RL (2026). The global landscape of Campylobacter: genomic epidemiology, AMR trends, and the path to vaccine development. PMID 42949275, doi:10.1128/cmr.00191-26
+- pm42965712 [abstract]: Bhuiyan MNI (2026). Quorum sensing beyond the virulence switch: communication, biofilm plasticity, and anti-virulence strategies in Staphylococcus aureus. PMID 42965712, doi:10.1007/s00203-026-05296-5
+- pm42985202 [abstract]: Nnah EP (2026). Shared resistome and mobilome signatures across One Health Escherichia coli sources. PMID 42985202, doi:10.3389/fbinf.2026.1930054
+- pm42986781 [abstract]: MacFadyen AC. (2026). SCCmecExtractor: a tool for extracting staphylococcal cassette chromosome elements from whole-genome sequences. PMID 42986781, doi:10.1099/mgen.0.001809
+- pm43009307 [abstract]: Matsuo K (2026). Descriptive Epidemiology in Cancer Research: A Coordinate System for Cancer Science. PMID 43009307, doi:10.1111/cas.70591
+- pm43023848 [abstract]: Armenia JF (2026). Effects of DNA Supercoil Handedness on Catalytic Inhibition of Mycobacterial Gyrase by Gepotidacin. PMID 43023848, doi:10.1021/acsinfecdis.6c00549
+- pm43033109 [abstract]: Moka MK (2026). Reviving the antibiotic pipeline: an industrial perspective on scientific, economic, and policy challenge. PMID 43033109, doi:10.1080/17460913.2026.2757709
+- pm43046134 [abstract]: Zhang M (2026). Genomic characterization and immunoinformatics analysis of the Brucella melitensis vaccine strain BA0711. PMID 43046134, doi:10.1186/s12864-026-13284-8
+- pm43064126 [abstract]: Yang D (2026). Trajectories of antibiotic consumption and associations with resistance across hospitals and primary care: A population-level ecological study in Shandong Province, China, 2012-2024. PMID 43064126, doi:10.1016/j.ijantimicag.2026.108073
+- pm43091825 [abstract]: Roumiantseva ML (2026). From Phage Signatures to Prophage Portrait: Rhizobiophage Sequences in the Genomes of Sinorhizobium spp. PMID 43091825, doi:10.3390/ijms272210201
+- pm43102782 [abstract]: Sargolzaeiaval F (2027). Hybridization-Based Library Preparation for Targeted Sequencing of Clinical Specimens. PMID 43102782, doi:10.1007/978-1-0716-5711-9_2
+- pm43128712 [abstract]: Li M (2026). Integron integrase can catalyze the circularization of free double-stranded linear gene cassettes transformed into bacteria. PMID 43128712, doi:10.3389/fmicb.2026.2013280
+- pm43141213 [abstract]: Nimer NA. (2026). Global comparative analysis of MRSA molecular epidemiology: positioning the Middle East in the global resistance landscape - a systematic review and meta-analysis. PMID 43141213, doi:10.3389/fpubh.2026.1958142
+- pm43141848 [abstract]: Huang W (2026). Biochar as a double-edged sword: mechanisms governing antibiotic resistance gene transfer in agricultural soils and the rhizosphere. PMID 43141848, doi:10.3389/fpls.2026.2036416
+- pm43228585 [abstract]: Dover JG (2027). Can aetiological management of acute proctitis reduce unnecessary antibiotic use? Results of a clinical audit in an urban Australian sexual health clinic. PMID 43228585, doi:10.1071/sh26307
+- pm43243208 [abstract]: Yin X (2026). Antimicrobial resistance phenotyping and genome-based characterization of resistance genes and plasmids in seafood-derived Shewanella spp. PMID 43243208, doi:10.1016/j.jgar.2026.12.027
+- pm43247750 [abstract]: Blasi B (2026). Genetic and functional characterization of the dihydropteroate synthase and dihydrofolate reductase genes in porcine Pneumocystis spp. reveals insights into sulfonamide drug resistance. PMID 43247750, doi:10.3389/fmicb.2026.2008223
+- pm43248402 [abstract]: Fayyazi A (2026). Molecular Epidemiology and Clonal Relatedness of Carbapenem-Resistant Pseudomonas aeruginosa Isolates from Selected Hospitals in Iran. PMID 43248402, doi:10.2147/idr.s656411
+- pointfinder [full text]: Zankari E (2017). PointFinder: a novel web tool for WGS-based detection of antimicrobial resistance associated with chromosomal point mutations in bacterial pathogens. PMID 29091202, doi:10.1093/jac/dkx217
+- porin [abstract]: Pagès JM (2008). The porin and the permeating antibiotic: a selective diffusion barrier in Gram-negative bacteria. PMID 18997824, doi:10.1038/nrmicro1994
+- prophage [full text]: Brüssow H (2004). Phages and the evolution of bacterial pathogens: from genomic rearrangements to lysogenic conversion. PMID 15353570, doi:10.1128/mmbr.68.3.560-602.2004
+- pubmlst [full text]: Jolley KA (2018). Open-access bacterial population genomics: BIGSdb software, the PubMLST.org website and their applications. PMID 30345391, doi:10.12688/wellcomeopenres.14826.1
+- pulsenet [full text]: Swaminathan B (2001). PulseNet: the molecular subtyping network for foodborne bacterial disease surveillance, United States. PMID 11384513, doi:10.3201/eid0703.010303
+- qrdr [full text]: Fournier B (1998). Mutations in topoisomerase IV and DNA gyrase of Staphylococcus aureus: novel pleiotropic effects on quinolone and coumarin activity. PMID 9449271, doi:10.1128/aac.42.1.121
+- queenan [full text]: Queenan AM (2007). Carbapenemases: the versatile beta-lactamases. PMID 17630334, doi:10.1128/cmr.00001-07
+- rapd [abstract]: Williams JG (1990). DNA polymorphisms amplified by arbitrary primers are useful as genetic markers. PMID 1979162, doi:10.1093/nar/18.22.6531
+- rapdrep [abstract]: Penner GA (1993). Reproducibility of random amplified polymorphic DNA (RAPD) analysis among laboratories. PMID 8324508, doi:10.1101/gr.2.4.341
+- resfinder [full text]: Zankari E (2012). Identification of acquired antimicrobial resistance genes. PMID 22782487, doi:10.1093/jac/dks261
+- robinson [abstract]: Robinson DA (2004). Evolution of Staphylococcus aureus by large chromosomal replacements. PMID 14762000, doi:10.1128/jb.186.4.1060-1064.2004
+- siderophore [full text]: Russo TA (2018). Identification of Biomarkers for Differentiation of Hypervirulent Klebsiella pneumoniae from Classical K. pneumoniae. PMID 29925642, doi:10.1128/jcm.00776-18
+- silver [full text]: Silver LL. (2011). Challenges of antibacterial discovery. PMID 21233508, doi:10.1128/cmr.00030-10
+- srst2 [full text]: Inouye M (2014). SRST2: Rapid genomic surveillance for public health and hospital microbiology labs. PMID 25422674, doi:10.1186/s13073-014-0090-6
+- st131 [full text]: Nicolas-Chanoine MH (2014). Escherichia coli ST131, an intriguing clonal group. PMID 24982321, doi:10.1128/cmr.00125-13
+- st239 [full text]: Harris SR (2010). Evolution of MRSA during hospital transmission and intercontinental spread. PMID 20093474, doi:10.1126/science.1182395
+- st239hyb [full text]: Gill JL (2021). Evolutionary Processes Driving the Rise and Fall of Staphylococcus aureus ST239, a Dominant Hybrid Pathogen. PMID 34903061, doi:10.1128/mbio.02168-21
+- st258 [full text]: Deleo FR (2014). Molecular dissection of the evolution of carbapenem-resistant multilocus sequence type 258 Klebsiella pneumoniae. PMID 24639510, doi:10.1073/pnas.1321364111
+- stokes [full text]: Stokes JM (2020). A Deep Learning Approach to Antibiotic Discovery. PMID 32084340, doi:10.1016/j.cell.2020.01.021
+- swp [abstract]: Robinson DA (2005). Re-emergence of early pandemic Staphylococcus aureus as a community-acquired meticillin-resistant clone. PMID 15811459, doi:10.1016/s0140-6736(05)74814-5
+- tenover [full text]: Tenover FC (1995). Interpreting chromosomal DNA restriction patterns produced by pulsed-field gel electrophoresis: criteria for bacterial strain typing. PMID 7494007, doi:10.1128/jcm.33.9.2233-2239.1995
+- tetx [abstract]: He T (2019). Emergence of plasmid-mediated high-level tigecycline resistance genes in animals and humans. PMID 31133751, doi:10.1038/s41564-019-0445-2
+- tetx2 [full text]: Sun J (2019). Plasmid-encoded tet(X) genes that confer high-level tigecycline resistance in Escherichia coli. PMID 31235960, doi:10.1038/s41564-019-0496-4
+- tetxsrc [abstract]: Cui CY (2020). Co-occurrence of Plasmid-Mediated Tigecycline and Carbapenem Resistance in Acinetobacter spp. from Waterfowls and Their Neighboring Environment. PMID 32122894, doi:10.1128/aac.02502-19
+- tn [abstract]: Babakhani S (2018). Transposons: the agents of antibiotic resistance in bacteria. PMID 30113080, doi:10.1002/jobm.201800204
+- transd [full text]: Chiang YN (2019). Genetic transduction by phages and chromosomal islands: The new and noncanonical. PMID 31393945, doi:10.1371/journal.ppat.1007878
+- transform [abstract]: Johnston C (2014). Bacterial transformation: distribution, shared mechanisms and divergent control. PMID 24509783, doi:10.1038/nrmicro3199
+- typing [abstract]: van Belkum A (2007). Guidelines for the validation and application of typing methods for use in bacterial epidemiology. PMID 17716294, doi:10.1111/j.1469-0691.2007.01786.x
+- usa300 [abstract]: Diep BA (2006). Complete genome sequence of USA300, an epidemic clone of community-acquired meticillin-resistant Staphylococcus aureus. PMID 16517273, doi:10.1016/s0140-6736(06)68231-7
+- weigel [abstract]: Weigel LM (2003). Genetic analysis of a high-level vancomycin-resistant isolate of Staphylococcus aureus. PMID 14645850, doi:10.1126/science.1090956
+- wgs1 [abstract]: Schürch AC (2018). Whole genome sequencing options for bacterial strain typing and epidemiologic analysis based on single nucleotide polymorphism versus gene-by-gene-based approaches. PMID 29309930, doi:10.1016/j.cmi.2017.12.016
+- wgs2 [full text]: Quainoo S (2017). Whole-Genome Sequencing of Bacterial Pathogens: the Future of Nosocomial Outbreak Analysis. PMID 28855266, doi:10.1128/cmr.00016-17
+- who [web page]: WHO fact sheet, Antimicrobial resistance. https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance
