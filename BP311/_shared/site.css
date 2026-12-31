@@ -37,3 +37,5 @@ details.sol>.sc{border-left:4px solid var(--usth-navy,#273896);padding:1px 0 1px
 details.sol>.sc.vi{border-left-color:var(--usth-red,#ED1C24)}
 details.sol>.sc>.lab{display:block;font-size:.7rem;font-weight:800;letter-spacing:.08em;color:var(--muted)}
 details.sol>.sc p{margin:.3em 0}
+.callout ol{margin:.3em 0;padding-left:1.4em}.callout ol li{margin:.3em 0}
+.kpi{min-width:110px}

@@ -42,10 +42,10 @@ function practice(items){
         choose("Questions",[[10,"10"],[20,"20"],[30,"30"],[50,"50"],[100000,"All"]],sel.n,function(v){sel.n=+v}),
         h("label",{},[chk," only unseen or wrong"]), langBar(setup)]),
       h("button",{"class":"btn",onclick:start},["Start"]),
-      h("p",{"class":"muted"},[count+" questions match this filter ("+items.length+" in total). Your record: "+right+" right, "+wrong+" wrong."]),
+      h("p",{"class":"muted"},["Your current filter matches "+count+" of the "+items.length+" questions. So far, you have answered "+right+" of them correctly and "+wrong+" incorrectly."]),
       h("button",{"class":"btn alt",onclick:function(){seen={};store.set("bp311:quiz",seen);setup()}},["Reset my record"])]));
   }
-  function start(){ queue=shuffle(items.filter(function(q){return matches(q,sel)&&(!sel.only||seen[q.id]!==1)})).slice(0,sel.n); i=0;score=0;done=0; if(!queue.length){alert("No question matches this filter.");return} show(); }
+  function start(){ queue=shuffle(items.filter(function(q){return matches(q,sel)&&(!sel.only||seen[q.id]!==1)})).slice(0,sel.n); i=0;score=0;done=0; if(!queue.length){alert("There is no question that matches this filter. Please choose another one.");return} show(); }
   function show(){
     var q=queue[i]; root.innerHTML="";
     var box=h("div",{"class":"panel","data-id":q.id},[h("p",{"class":"muted"},["Question "+(i+1)+" / "+queue.length+" · score "+score+" / "+done+" · "+topicName(q.topic)]), h("p",{},[pair(q.q)])]);
@@ -73,11 +73,11 @@ function essayPractice(items){
     root.append(h("div",{"class":"panel"},[h("div",{"class":"controls"},[
         choose("Lecture",lecOptions(),sel.lec,function(v){sel.lec=v;sel.topic="all";render()}),
         choose("Topic",topicOptions(items,sel.lec),sel.topic,function(v){sel.topic=v;render()}), langBar(render)]),
-      h("p",{"class":"muted"},[list.length+" written questions. Write your own answer first, then open the model answer and tick the points you covered. This is self-assessment, not an official grade."])]));
+      h("p",{"class":"muted"},["Your current filter shows "+list.length+" written questions. You mark these answers yourself, so the score is only a guide and it is not an official grade."])]));
     list.forEach(function(e){
       var got=marks[e.id]||{}, score=h("span",{"class":"escore"},[]);
       function upd(){ var s=0; e.rubric.forEach(function(_,j){ if(got[j]) s++ }); score.textContent=s+" / "+e.rubric.length+" points covered"; }
-      var draft=h("textarea",{rows:"5","class":"draft","aria-label":"Your answer",placeholder:"Write your answer here (saved only in this browser)",oninput:function(){drafts[e.id]=this.value;store.set("bp311:essaydrafts",drafts)}}); draft.value=drafts[e.id]||"";
+      var draft=h("textarea",{rows:"5","class":"draft","aria-label":"Your answer",placeholder:"You can write your answer here. It is saved only in this browser.",oninput:function(){drafts[e.id]=this.value;store.set("bp311:essaydrafts",drafts)}}); draft.value=drafts[e.id]||"";
       var det=h("details",{"class":"sol"},[h("summary",{},["Model answer and self-mark rubric"])]);
       if(LANG!=="vi") det.append(h("div",{"class":"sc en",lang:"en"},[h("span",{"class":"lab"},["EN"]),h("div",{html:e.model[0]})]));
       if(LANG!=="en") det.append(h("div",{"class":"sc vi",lang:"vi"},[h("span",{"class":"lab"},["VI"]),h("div",{html:e.model[1]})]));
@@ -96,7 +96,7 @@ function essayPractice(items){
 fetch("data/bank.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(b){
   TOPICS=b.topics||{};
   var items=MODE==="essay"?(b.essay||[]):(b.mcq||[]);
-  if(!items.length){root.innerHTML='<div class="panel">The question bank is still being prepared.</div>';return}
+  if(!items.length){root.innerHTML='<div class="panel">The questions are still being prepared, so please come back later.</div>';return}
   (MODE==="essay"?essayPractice:practice)(items);
-}).catch(function(e){root.innerHTML='<div class="panel">The question bank could not be loaded ('+e.message+'). Reload the page, or open the site through a web server.</div>'});
+}).catch(function(e){root.innerHTML='<div class="panel">The page could not load the questions ('+e.message+'). Please reload it, and make sure that you open the site through a web server.</div>'});
 })();

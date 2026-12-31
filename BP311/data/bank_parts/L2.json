@@ -108,7 +108,7 @@
    ],
    "c": 1,
    "why": [
-    "The slide attributes airborne spread and survival to the thick waxy cell wall. M. tuberculosis forms no true endospore in this context and has no flagellum.",
+    "The slide attributes airborne spread and survival to the thick waxy cell wall. M. tuberculosis has no flagellum, and it does not rely on endospores.",
     "Slide quy khả năng này cho thành tế bào dày giàu sáp. Vi khuẩn lao không có roi và không dựa vào nội bào tử."
    ]
   },
@@ -141,8 +141,8 @@
    ],
    "c": 3,
    "why": [
-    "The bacterium is a long, rod-like cell with a waxy appearance, hence the name TB bacilli.",
-    "Vi khuẩn là trực khuẩn dài, có vẻ ngoài như sáp, nên được gọi là trực khuẩn lao."
+    "The bacterium is a long, rod-like cell with a waxy appearance, so people call it the TB bacillus.",
+    "Vi khuẩn này là một trực khuẩn dài và có vẻ ngoài như sáp, nên người ta gọi nó là trực khuẩn lao."
    ]
   },
   {
@@ -174,8 +174,8 @@
    ],
    "c": 2,
    "why": [
-    "TB is airborne: coughing, sneezing, shouting or singing releases infectious particles. Utensils, touch and blood are not routes.",
-    "Lao lây qua không khí khi người bệnh ho, hắt hơi, hét hoặc hát. Dùng chung đồ ăn, tiếp xúc da hay máu không phải đường lây."
+    "TB is airborne, and a patient releases infectious particles by coughing, sneezing, shouting or singing. Utensils, touch and blood do not transmit it.",
+    "Lao lây qua không khí khi người bệnh ho, hắt hơi, hét hoặc hát. Bệnh không lây qua dùng chung đồ ăn, tiếp xúc da hay máu."
    ]
   },
   {
@@ -273,8 +273,8 @@
    ],
    "c": 3,
    "why": [
-    "Loss of infectiousness is not cure. Incomplete or single-drug therapy favours resistance.",
-    "Hết lây không có nghĩa là khỏi. Điều trị dở dang hoặc đơn trị tạo điều kiện cho kháng thuốc."
+    "A patient who is no longer infectious is not yet cured. Incomplete or single-drug therapy favours resistance.",
+    "Người bệnh hết khả năng lây chưa chắc đã khỏi bệnh. Việc điều trị dở dang hoặc chỉ dùng một thuốc tạo điều kiện cho vi khuẩn kháng thuốc."
    ]
   },
   {
@@ -307,7 +307,7 @@
    "c": 3,
    "why": [
     "Ventilation dilutes infectious particles and ultraviolet light can kill the bacteria.",
-    "Thông khí pha loãng hạt lây nhiễm, tia cực tím có thể diệt vi khuẩn."
+    "Thông khí làm loãng các hạt lây nhiễm, còn tia cực tím có thể diệt vi khuẩn."
    ]
   },
   {
@@ -406,7 +406,7 @@
    "c": 2,
    "why": [
     "CD4 helper cells sit at the centre of the response shown on the slide, so their loss removes a key control.",
-    "Tế bào CD4 nằm ở trung tâm đáp ứng trên slide, mất chúng là mất một khâu kiểm soát chủ chốt."
+    "Tế bào CD4 nằm ở trung tâm của đáp ứng miễn dịch trên slide, nên khi mất chúng, cơ thể mất một khâu kiểm soát chủ chốt."
    ]
   },
   {
@@ -439,7 +439,7 @@
    "c": 3,
    "why": [
     "Latent infection is silent and non-contagious, with a lifetime progression risk of about 5 to 10 percent according to WHO.",
-    "Nhiễm tiềm ẩn không triệu chứng, không lây; theo WHO nguy cơ tiến triển trong đời khoảng 5 đến 10 phần trăm."
+    "Người nhiễm lao tiềm ẩn không có triệu chứng và không lây cho người khác. Theo WHO, nguy cơ họ tiến triển thành bệnh trong đời là khoảng 5 đến 10 phần trăm."
    ]
   },
   {
@@ -449,7 +449,7 @@
    "src": "L2 p.9",
    "q": [
     "A person carries M. tuberculosis but feels well and has no signs of disease. How should this be classified?",
-    "Một người mang M. tuberculosis, khỏe mạnh và không có dấu hiệu bệnh. Nên xếp vào loại nào?"
+    "Một người mang M. tuberculosis nhưng khỏe mạnh và không có dấu hiệu bệnh. Chúng ta nên xếp người này vào loại nào?"
    ],
    "o": [
     [
@@ -471,8 +471,8 @@
    ],
    "c": 1,
    "why": [
-    "Disease requires active bacterial growth with clinical effects. Carriage without disease is latent infection.",
-    "Bệnh lao đòi hỏi vi khuẩn hoạt động gây biểu hiện. Mang khuẩn mà không bệnh là nhiễm tiềm ẩn."
+    "Disease requires active bacterial growth with clinical effects. A person who carries the bacterium without disease has latent infection.",
+    "Bệnh lao chỉ xảy ra khi vi khuẩn hoạt động và gây ra biểu hiện. Người mang vi khuẩn mà không phát bệnh là người nhiễm tiềm ẩn."
    ]
   },
   {
@@ -604,7 +604,7 @@
    "c": 2,
    "why": [
     "Since January 2021, pre-XDR means MDR/RR-TB that is also fluoroquinolone resistant.",
-    "Từ tháng 1/2021, pre-XDR là MDR/RR-TB đồng thời kháng fluoroquinolone."
+    "Từ tháng 1/2021, thuật ngữ pre-XDR dùng để chỉ lao MDR/RR đồng thời kháng fluoroquinolone."
    ]
   },
   {
@@ -637,7 +637,7 @@
    "c": 2,
    "why": [
     "The 2021 XDR definition is MDR/RR plus fluoroquinolone resistance plus at least one other Group A drug.",
-    "XDR 2021 là MDR/RR cộng kháng fluoroquinolone và ít nhất một thuốc nhóm A khác."
+    "Theo định nghĩa năm 2021, XDR-TB là lao MDR/RR kháng thêm fluoroquinolone và ít nhất một thuốc nhóm A khác."
    ]
   },
   {
@@ -670,7 +670,7 @@
    "c": 3,
    "why": [
     "The slide lists 4 to 6 months for DS-TB and 6 to 20 months for DR-TB. WHO guidance from 2022 also offers 6-month all-oral regimens for many DR-TB patients.",
-    "Slide ghi 4 đến 6 tháng cho lao nhạy và 6 đến 20 tháng cho lao kháng. Hướng dẫn WHO từ 2022 còn có phác đồ uống 6 tháng cho nhiều ca kháng."
+    "Slide ghi thời gian điều trị là 4 đến 6 tháng với lao nhạy thuốc và 6 đến 20 tháng với lao kháng thuốc. Hướng dẫn WHO từ 2022 còn có phác đồ uống 6 tháng cho nhiều ca kháng."
    ]
   },
   {
@@ -735,8 +735,8 @@
    ],
    "c": 1,
    "why": [
-    "The estimate was 10.0 million (range 8.9 to 11.0 million). The figure of about a quarter of humanity refers to infection, not disease.",
-    "Ước tính là 10,0 triệu (khoảng 8,9 đến 11,0 triệu). Con số một phần tư nhân loại là số nhiễm, không phải số bệnh."
+    "WHO estimated 10.0 million cases, with a range of 8.9 to 11.0 million. The figure of about a quarter of humanity refers to infection rather than disease.",
+    "WHO ước tính có 10,0 triệu người mắc, với khoảng dao động từ 8,9 đến 11,0 triệu. Con số một phần tư nhân loại nói về số người nhiễm chứ không phải số người mắc bệnh."
    ]
   },
   {
@@ -901,7 +901,7 @@
    "c": 2,
    "why": [
     "M. tuberculosis grows slowly, so culture is accurate but delayed.",
-    "Vi khuẩn lao mọc chậm nên nuôi cấy chính xác nhưng cho kết quả muộn."
+    "Vi khuẩn lao mọc chậm, nên phương pháp nuôi cấy chính xác nhưng cho kết quả muộn."
    ]
   },
   {
@@ -934,7 +934,7 @@
    "c": 1,
    "why": [
     "Smear is fast and cheap but misses many culture-positive cases, especially in people with HIV.",
-    "Soi đờm nhanh, rẻ nhưng bỏ sót nhiều ca cấy dương tính, nhất là ở người nhiễm HIV."
+    "Phương pháp soi đờm nhanh và rẻ, nhưng nó bỏ sót nhiều ca có kết quả cấy dương tính, nhất là ở người nhiễm HIV."
    ]
   },
   {
@@ -1000,7 +1000,7 @@
    "c": 0,
    "why": [
     "The slide groups methods into RFLP-based (IS6110), PCR-based (spoligotyping, MIRU-VNTR) and whole genome sequencing.",
-    "Slide chia thành nhóm RFLP (IS6110), nhóm PCR (spoligotyping, MIRU-VNTR) và giải trình tự toàn bộ hệ gen."
+    "Slide chia các phương pháp thành ba nhóm, gồm nhóm RFLP (IS6110), nhóm PCR (spoligotyping và MIRU-VNTR) và giải trình tự toàn bộ hệ gen."
    ]
   },
   {
@@ -1066,7 +1066,7 @@
    "c": 2,
    "why": [
     "IS6110 is a mobile insertion sequence. Its copy number and locations create strain-specific band patterns.",
-    "IS6110 là trình tự chèn di động; số bản sao và vị trí tạo nên mẫu băng đặc trưng cho chủng."
+    "IS6110 là một trình tự chèn di động. Số bản sao và vị trí của nó tạo nên mẫu băng đặc trưng cho từng chủng."
    ]
   },
   {
@@ -1099,7 +1099,7 @@
    "c": 3,
    "why": [
     "Matching fingerprints suggest relatedness. They do not prove direct transmission, identical genomes or identical resistance.",
-    "Trùng mẫu gợi ý quan hệ gần, nhưng không chứng minh lây trực tiếp, hệ gen giống hệt hay kháng thuốc giống nhau."
+    "Hai mẫu băng trùng nhau gợi ý quan hệ gần, nhưng điều đó không chứng minh có lây trực tiếp, hệ gen giống hệt hay kiểu kháng thuốc giống nhau."
    ]
   },
   {
@@ -1165,7 +1165,7 @@
    "c": 1,
    "why": [
     "Spacers are scored present or absent, giving a binary profile. Repeat counts are the output of MIRU-VNTR.",
-    "Đoạn đệm được chấm có hoặc không, tạo hồ sơ nhị phân. Đếm số lặp là kết quả của MIRU-VNTR."
+    "Mỗi đoạn đệm được ghi là có hoặc không, từ đó tạo ra hồ sơ nhị phân. Số bản lặp lại là kết quả của phương pháp MIRU-VNTR."
    ]
   },
   {
@@ -1198,7 +1198,7 @@
    "c": 1,
    "why": [
     "Conserved repeat primers amplify across the variable spacers, which are then hybridised to spacer probes on a membrane.",
-    "Mồi ở vùng lặp bảo tồn khuếch đại qua các đoạn đệm, sau đó lai với mẫu dò trên màng."
+    "Mồi gắn ở vùng lặp bảo tồn giúp khuếch đại qua các đoạn đệm, sau đó sản phẩm được lai với mẫu dò trên màng."
    ]
   },
   {
@@ -1231,7 +1231,7 @@
    "c": 2,
    "why": [
     "PCR product length reflects repeat number, giving a digit code across 12, 15 or 24 loci.",
-    "Chiều dài sản phẩm PCR phản ánh số lần lặp, tạo mã số qua 12, 15 hoặc 24 locus."
+    "Chiều dài sản phẩm PCR phản ánh số lần lặp, và kết quả ở 12, 15 hoặc 24 locus được ghép thành một mã số."
    ]
   },
   {
@@ -1264,7 +1264,7 @@
    "c": 2,
    "why": [
     "Supply and colleagues found that the optimised 24-locus set increased resolution and lowered apparent clustering compared with 12 loci.",
-    "Supply và cộng sự thấy bộ 24 locus tối ưu tăng độ phân giải và giảm tỷ lệ gom cụm so với 12 locus."
+    "Supply và cộng sự nhận thấy bộ 24 locus tối ưu tăng độ phân giải và giảm tỷ lệ gom cụm so với 12 locus."
    ]
   },
   {
@@ -1297,7 +1297,7 @@
    "c": 3,
    "why": [
     "Identical profiles form a cluster, which raises the question of an epidemiological link.",
-    "Hồ sơ giống nhau tạo thành cụm, gợi ý cần tìm liên hệ dịch tễ."
+    "Các hồ sơ giống nhau tạo thành một cụm, và điều này gợi ý cần tìm mối liên hệ dịch tễ."
    ]
   },
   {
@@ -1363,7 +1363,7 @@
    "c": 1,
    "why": [
     "Variation can arise anywhere, so reading the whole genome gives the highest resolution.",
-    "Biến thể có thể ở bất kỳ đâu nên đọc toàn bộ hệ gen cho độ phân giải cao nhất."
+    "Biến thể có thể xuất hiện ở bất kỳ vị trí nào, nên việc đọc toàn bộ hệ gen cho độ phân giải cao nhất."
    ]
   },
   {
@@ -1395,8 +1395,8 @@
    ],
    "c": 0,
    "why": [
-    "Non-synonymous substitutions alter the protein. Synonymous ones do not, and intergenic SNPs fall outside coding genes.",
-    "Thay thế không đồng nghĩa đổi protein; đồng nghĩa thì không; SNP liên gen nằm ngoài vùng mã hóa."
+    "Non-synonymous substitutions alter the protein. Synonymous substitutions leave the protein unchanged, and intergenic SNPs fall outside coding genes.",
+    "Thay thế không đồng nghĩa làm thay đổi protein, còn thay thế đồng nghĩa giữ nguyên protein. SNP liên gen nằm ngoài vùng mã hóa."
    ]
   },
   {
@@ -1429,7 +1429,7 @@
    "c": 3,
    "why": [
     "Clustering is an indicator of recent transmission, but common endemic strains can also cluster.",
-    "Gom cụm là chỉ dấu lây gần đây, nhưng chủng lưu hành phổ biến cũng có thể gom cụm."
+    "Hiện tượng gom cụm là chỉ dấu của lây truyền gần đây, nhưng chủng lưu hành phổ biến cũng có thể gom cụm."
    ]
   },
   {
@@ -1462,7 +1462,7 @@
    "c": 0,
    "why": [
     "Unique genotypes are usually read as reactivation or importation, though incomplete sampling can also explain them.",
-    "Kiểu gen đơn lẻ thường được hiểu là tái hoạt hoặc du nhập, dù lấy mẫu thiếu cũng có thể gây ra."
+    "Người ta thường hiểu kiểu gen đơn lẻ là do tái hoạt hoặc du nhập, dù việc lấy mẫu thiếu cũng có thể tạo ra kết quả này."
    ]
   },
   {
@@ -1495,7 +1495,7 @@
    "c": 0,
    "why": [
     "Lineage 2 includes Beijing. EAI is lineage 1, CAS lineage 3, and LAM, T and H belong to lineage 4.",
-    "Dòng 2 gồm Beijing; EAI là dòng 1; CAS là dòng 3; LAM, T, H thuộc dòng 4."
+    "Dòng 2 bao gồm họ Beijing. Họ EAI thuộc dòng 1, họ CAS thuộc dòng 3, còn các họ LAM, T và H thuộc dòng 4."
    ]
   },
   {
@@ -1561,7 +1561,7 @@
    "c": 2,
    "why": [
     "Beijing and EAI each made up 38.5% of isolates (Nguyen et al., PLoS One 2012).",
-    "Beijing và EAI mỗi dòng chiếm 38,5% phân lập (Nguyen và cs., PLoS One 2012)."
+    "Mỗi dòng Beijing và EAI chiếm 38,5% số phân lập (Nguyen và cộng sự, PLoS One 2012)."
    ]
   },
   {
@@ -1594,7 +1594,7 @@
    "c": 0,
    "why": [
     "The authors assigned nvn (northern Vietnam) names to spoligotypes not found in the database.",
-    "Tác giả đặt tên nvn (northern Vietnam) cho các spoligotype không có trong cơ sở dữ liệu."
+    "Các tác giả đặt tên nvn (northern Vietnam) cho các spoligotype không có trong cơ sở dữ liệu."
    ]
   },
   {
@@ -1627,7 +1627,7 @@
    "c": 1,
    "why": [
     "Single-drug therapy selected resistant mutants, which led to combination therapy.",
-    "Dùng đơn thuốc chọn lọc đột biến kháng, từ đó ra đời điều trị phối hợp."
+    "Việc dùng một thuốc đơn độc đã chọn lọc các đột biến kháng, và từ đó điều trị phối hợp ra đời."
    ]
   },
   {
@@ -1659,8 +1659,8 @@
    ],
    "c": 0,
    "why": [
-    "Rifampicin enabled short-course therapy. Pyrazinamide later shortened it to about 6 to 8 months.",
-    "Rifampicin mở ra điều trị ngắn ngày; sau đó pyrazinamide rút còn khoảng 6 đến 8 tháng."
+    "Rifampicin enabled short-course therapy. Pyrazinamide later shortened treatment to about 6 to 8 months.",
+    "Rifampicin mở ra liệu pháp ngắn ngày. Sau đó pyrazinamide giúp rút thời gian điều trị còn khoảng 6 đến 8 tháng."
    ]
   },
   {
@@ -1725,8 +1725,8 @@
    ],
    "c": 2,
    "why": [
-    "Drug-containing medium is compared with a drug-free control; growth means resistance.",
-    "So sánh môi trường có thuốc với chứng không thuốc; mọc nghĩa là kháng."
+    "The laboratory compares drug-containing medium with a drug-free control, and growth on the drug medium means resistance.",
+    "Phòng xét nghiệm so sánh môi trường có thuốc với chứng không thuốc. Vi khuẩn mọc trên môi trường có thuốc nghĩa là nó kháng thuốc."
    ]
   },
   {
@@ -1758,8 +1758,8 @@
    ],
    "c": 3,
    "why": [
-    "Culture, then drug culture, both depend on bacterial growth.",
-    "Cả nuôi cấy ban đầu lẫn nuôi cấy có thuốc đều phụ thuộc vi khuẩn mọc."
+    "The first culture and the drug-containing culture both depend on bacterial growth.",
+    "Cả bước nuôi cấy ban đầu lẫn bước nuôi cấy có thuốc đều phải chờ vi khuẩn mọc."
    ]
   },
   {
@@ -1792,7 +1792,7 @@
    "c": 3,
    "why": [
     "Resistance in MTB is mediated by mutations that these DNA-based methods detect.",
-    "Kháng thuốc ở MTB do đột biến, được các phương pháp dựa trên DNA phát hiện."
+    "Kháng thuốc ở MTB là do đột biến, và các phương pháp dựa trên DNA có thể phát hiện những đột biến này."
    ]
   },
   {
@@ -1825,7 +1825,7 @@
    "c": 1,
    "why": [
     "It is an automated molecular beacon PCR targeting rpoB, usable in peripheral laboratories.",
-    "Đây là PCR molecular beacon tự động nhắm gen rpoB, dùng được ở phòng xét nghiệm tuyến dưới."
+    "Đây là xét nghiệm PCR molecular beacon tự động nhắm vào gen rpoB, và phòng xét nghiệm tuyến dưới có thể sử dụng nó."
    ]
   },
   {
@@ -1857,8 +1857,8 @@
    ],
    "c": 1,
    "why": [
-    "Boehme et al. found about 98% sensitivity in smear-positive but about 73% in smear-negative culture-positive TB with a single test.",
-    "Boehme và cs. thấy độ nhạy khoảng 98% ở ca soi dương nhưng khoảng 73% ở ca soi âm, cấy dương với một lần xét nghiệm."
+    "Boehme and colleagues found about 98% sensitivity in smear-positive but about 73% in smear-negative culture-positive TB with a single test.",
+    "Với một lần xét nghiệm, Boehme và cộng sự thấy độ nhạy khoảng 98% ở ca soi dương tính, nhưng chỉ khoảng 73% ở ca soi âm tính mà cấy dương tính."
    ]
   },
   {
@@ -1891,7 +1891,7 @@
    "c": 3,
    "why": [
     "Extra multi-copy targets and a larger reaction volume raise sensitivity (about 16 versus over 100 CFU/ml).",
-    "Đích nhiều bản sao và thể tích phản ứng lớn hơn làm tăng độ nhạy (khoảng 16 so với hơn 100 CFU/ml)."
+    "Các đích nhiều bản sao và thể tích phản ứng lớn hơn làm tăng độ nhạy (khoảng 16 so với hơn 100 CFU/ml)."
    ]
   },
   {
@@ -1901,7 +1901,7 @@
    "src": "L2 p.36",
    "q": [
     "In the Dorman et al. multicentre study, what was the trade-off of Xpert Ultra?",
-    "Trong nghiên cứu đa trung tâm của Dorman và cs., Xpert Ultra đánh đổi điều gì?"
+    "Trong nghiên cứu đa trung tâm của Dorman và cộng sự, Xpert Ultra đánh đổi điều gì?"
    ],
    "o": [
     [
@@ -1924,7 +1924,7 @@
    "c": 2,
    "why": [
     "Sensitivity rose from 83% to 88% while specificity fell from 98% to 96%.",
-    "Độ nhạy tăng từ 83% lên 88%, độ đặc hiệu giảm từ 98% xuống 96%."
+    "Độ nhạy tăng từ 83% lên 88%, còn độ đặc hiệu giảm từ 98% xuống 96%."
    ]
   },
   {
@@ -1957,7 +1957,7 @@
    "c": 0,
    "why": [
     "Specificity was 93% with a TB history versus 98% for Xpert, and residual DNA from past disease is the usual explanation. PCR cannot tell live from dead cells.",
-    "Ở người có tiền sử lao, độ đặc hiệu là 93% so với 98% của Xpert; DNA tồn dư từ đợt cũ là lời giải thích thường dùng vì PCR không phân biệt sống chết."
+    "Ở người có tiền sử lao, độ đặc hiệu là 93% so với 98% của Xpert; Người ta thường giải thích điều này bằng DNA tồn dư từ đợt bệnh cũ, vì PCR không phân biệt được tế bào sống và tế bào chết."
    ]
   },
   {
@@ -1990,7 +1990,7 @@
    "c": 2,
    "why": [
     "Amplified DNA hybridises to strip probes for rpoB, katG and inhA. WHO endorsed it in 2008.",
-    "DNA khuếch đại lai với mẫu dò trên dải cho rpoB, katG và inhA. WHO khuyến cáo năm 2008."
+    "DNA khuếch đại được lai với các mẫu dò rpoB, katG và inhA trên dải giấy. WHO đã khuyến cáo xét nghiệm này năm 2008."
    ]
   },
   {
@@ -2023,7 +2023,7 @@
    "c": 3,
    "why": [
     "Loss of wild-type hybridisation or gain of a mutation probe signal indicates a variant. Failed controls invalidate the strip.",
-    "Mất tín hiệu kiểu dại hoặc có tín hiệu mẫu dò đột biến cho biết có biến thể. Hỏng băng chứng thì kết quả không hợp lệ."
+    "Mất tín hiệu kiểu dại hoặc có tín hiệu mẫu dò đột biến cho biết có biến thể. Nếu các băng chứng không hiện thì kết quả không hợp lệ."
    ]
   },
   {
@@ -2056,7 +2056,7 @@
    "c": 1,
    "why": [
     "It is the second-line line probe assay covering FQs and injectable drugs.",
-    "Đây là line probe hàng hai cho FQ và thuốc tiêm."
+    "Đây là xét nghiệm line probe hàng hai, dùng cho fluoroquinolone và thuốc tiêm."
    ]
   },
   {
@@ -2089,7 +2089,7 @@
    "c": 3,
    "why": [
     "With pooled sensitivity about 83% for FQ and 77% for injectables, some resistant strains are missed.",
-    "Độ nhạy gộp khoảng 83% với FQ và 77% với thuốc tiêm, nên vẫn bỏ sót một số chủng kháng."
+    "Độ nhạy gộp là khoảng 83% với FQ và 77% với thuốc tiêm, nên xét nghiệm vẫn bỏ sót một số chủng kháng."
    ]
   },
   {
@@ -2121,8 +2121,8 @@
    ],
    "c": 0,
    "why": [
-    "Cohen et al. dated katG S315T and a gidB deletion to about 1957, before MDR (about 1984) and XDR (about 1995).",
-    "Cohen và cs. định niên đại katG S315T và mất đoạn gidB khoảng 1957, trước MDR (khoảng 1984) và XDR (khoảng 1995)."
+    "Cohen and colleagues dated katG S315T and a gidB deletion to about 1957, before MDR (about 1984) and XDR (about 1995).",
+    "Cohen và cộng sự định niên đại katG S315T và mất đoạn gidB khoảng 1957, trước MDR (khoảng 1984) và XDR (khoảng 1995)."
    ]
   },
   {
@@ -2155,7 +2155,7 @@
    "c": 2,
    "why": [
     "Resistance was added in successive steps, mostly long before the outbreak was recognised.",
-    "Kháng thuốc được cộng dồn theo bước, phần lớn từ lâu trước khi vụ dịch được phát hiện."
+    "Chủng này cộng dồn tính kháng theo từng bước, và phần lớn các bước diễn ra từ lâu trước khi người ta phát hiện vụ dịch."
    ]
   },
   {
@@ -2187,8 +2187,8 @@
    ],
    "c": 0,
    "why": [
-    "Merker et al. linked putative compensatory mutations to transmission success and higher resistance rates.",
-    "Merker và cs. liên hệ đột biến bù trừ với lây truyền thành công và tỷ lệ kháng cao hơn."
+    "Merker and colleagues linked putative compensatory mutations to transmission success and higher resistance rates.",
+    "Merker và cộng sự liên hệ đột biến bù trừ với lây truyền thành công và tỷ lệ kháng cao hơn."
    ]
   },
   {
@@ -2220,8 +2220,8 @@
    ],
    "c": 2,
    "why": [
-    "Eldholm et al. estimated isoniazid, streptomycin and rifampicin resistance by around 1973, with more by 1979. Note: the slide labels the strains LAM, while published work places the outbreak M strain in the Haarlem family.",
-    "Eldholm và cs. ước tính kháng isoniazid, streptomycin, rifampicin từ khoảng 1973, thêm nữa vào 1979. Lưu ý: slide ghi LAM, còn công bố xếp chủng M gây dịch vào họ Haarlem."
+    "Eldholm and colleagues estimated that the strain resisted isoniazid, streptomycin and rifampicin by around 1973 and gained further resistance by 1979. The slide labels the strains LAM, while published work places the outbreak M strain in the Haarlem family.",
+    "Eldholm và cộng sự ước tính chủng này đã kháng isoniazid, streptomycin và rifampicin từ khoảng năm 1973, rồi kháng thêm vào khoảng năm 1979. Slide ghi các chủng này là LAM, còn công bố khoa học xếp chủng M gây dịch vào họ Haarlem."
    ]
   },
   {
@@ -2253,8 +2253,8 @@
    ],
    "c": 1,
    "why": [
-    "Casali et al. found MDR in 87% of the major clades, with rpoA or rpoC compensatory changes associated with the common rpoB mutation.",
-    "Casali và cs. thấy MDR ở 87% các nhánh lớn, đột biến bù trừ rpoA hoặc rpoC đi kèm đột biến rpoB phổ biến."
+    "Casali and colleagues found MDR in 87% of the major clades, with rpoA or rpoC compensatory changes associated with the common rpoB mutation.",
+    "Casali và cộng sự thấy MDR ở 87% phân lập thuộc các nhánh lớn, và đột biến bù trừ rpoA hoặc rpoC đi kèm đột biến rpoB phổ biến nhất."
    ]
   },
   {
@@ -2287,7 +2287,7 @@
    "c": 0,
    "why": [
     "Resistance mutations can carry a growth cost that later mutations offset while resistance is kept.",
-    "Đột biến kháng có thể làm giảm khả năng sinh trưởng; đột biến sau bù lại mà vẫn giữ tính kháng."
+    "Đột biến kháng thuốc có thể làm giảm khả năng sinh trưởng. Các đột biến xuất hiện sau bù lại thiệt hại này mà vẫn giữ tính kháng."
    ]
   },
   {
@@ -2319,8 +2319,8 @@
    ],
    "c": 1,
    "why": [
-    "rpoA, rpoB and rpoC encode RNA polymerase subunits; Comas et al. described compensatory changes in them.",
-    "rpoA, rpoB, rpoC mã hóa các tiểu đơn vị RNA polymerase; Comas và cs. mô tả đột biến bù trừ ở đây."
+    "rpoA, rpoB and rpoC encode RNA polymerase subunits; Comas and colleagues described compensatory changes in them.",
+    "rpoA, rpoB, rpoC mã hóa các tiểu đơn vị RNA polymerase; Comas và cộng sự đã mô tả đột biến bù trừ ở các gen này."
    ]
   },
   {
@@ -2352,8 +2352,8 @@
    ],
    "c": 1,
    "why": [
-    "The slide lists Ser315Leu among rpoB mutations; the well documented hotspots are rpoB Ser531Leu (S450L in MTB numbering) and katG Ser315Thr.",
-    "Slide ghi Ser315Leu trong nhóm rpoB; điểm nóng được ghi nhận rõ là rpoB Ser531Leu (S450L theo số MTB) và katG Ser315Thr."
+    "The slide lists Ser315Leu among rpoB mutations. However, the well documented hotspots are rpoB Ser531Leu (S450L in MTB numbering) and katG Ser315Thr.",
+    "Slide ghi Ser315Leu trong nhóm đột biến rpoB. Tuy nhiên, các điểm nóng đã được ghi nhận rõ là rpoB Ser531Leu (S450L theo số MTB) và katG Ser315Thr."
    ]
   },
   {
@@ -2386,7 +2386,7 @@
    "c": 0,
    "why": [
     "Interactions can affect fitness and resistance level, and genetic background such as lineage matters.",
-    "Tương tác có thể ảnh hưởng độ thích nghi và mức kháng, nền di truyền như dòng vi khuẩn cũng quan trọng."
+    "Các tương tác này có thể ảnh hưởng đến độ thích nghi và mức kháng, và nền di truyền như dòng vi khuẩn cũng đóng vai trò quan trọng."
    ]
   },
   {
@@ -2452,7 +2452,7 @@
    "c": 3,
    "why": [
     "Poor regimens and interrupted therapy select resistant mutants; transmission then spreads them.",
-    "Phác đồ kém và điều trị ngắt quãng chọn lọc đột biến kháng, sau đó lây truyền làm chúng lan rộng."
+    "Phác đồ kém và việc điều trị ngắt quãng chọn lọc các đột biến kháng, sau đó sự lây truyền làm chúng lan rộng."
    ]
   }
  ],
@@ -2472,16 +2472,16 @@
    ],
    "rubric": [
     [
-     "Describes airborne inhalation and excludes false routes",
-     "Mô tả đúng đường hít qua không khí và loại các đường sai"
+     "The answer describes airborne inhalation and excludes false routes.",
+     "Câu trả lời mô tả đúng đường hít qua không khí và loại các đường sai."
     ],
     [
-     "Covers source, contact and environment factors",
-     "Bao quát yếu tố ca nguồn, người tiếp xúc và môi trường"
+     "The answer covers source, contact and environment factors.",
+     "Câu trả lời bao quát yếu tố ca nguồn, người tiếp xúc và môi trường."
     ],
     [
-     "Proposes two justified controls",
-     "Đề xuất hai biện pháp có lý giải"
+     "The answer proposes two justified controls.",
+     "Câu trả lời đề xuất hai biện pháp có lý giải."
     ]
    ]
   },
@@ -2500,16 +2500,16 @@
    ],
    "rubric": [
     [
-     "Orders uptake, transport, presentation and activation",
-     "Nêu đúng trình tự bắt giữ, vận chuyển, trình diện, hoạt hóa"
+     "The answer orders uptake, transport, presentation and activation.",
+     "Câu trả lời nêu đúng trình tự bắt giữ, vận chuyển, trình diện, hoạt hóa."
     ],
     [
-     "Explains the central role of CD4 cells and cell-mediated immunity",
-     "Giải thích vai trò trung tâm của CD4 và miễn dịch tế bào"
+     "The answer explains the central role of CD4 cells and cell-mediated immunity.",
+     "Câu trả lời giải thích vai trò trung tâm của CD4 và miễn dịch tế bào."
     ],
     [
-     "Contrasts latent infection with active disease",
-     "Phân biệt nhiễm tiềm ẩn và bệnh hoạt động"
+     "The answer contrasts latent infection with active disease.",
+     "Câu trả lời phân biệt nhiễm tiềm ẩn và bệnh hoạt động."
     ]
    ]
   },
@@ -2528,16 +2528,16 @@
    ],
    "rubric": [
     [
-     "Gives all four definitions correctly",
-     "Nêu đúng cả bốn định nghĩa"
+     "The answer gives all four definitions correctly.",
+     "Câu trả lời nêu đúng cả bốn định nghĩa."
     ],
     [
-     "States the specific 2021 change",
-     "Chỉ rõ thay đổi năm 2021"
+     "The answer states the specific 2021 change.",
+     "Câu trả lời chỉ rõ thay đổi năm 2021."
     ],
     [
-     "Links the change to drug importance and testing needs",
-     "Liên hệ thay đổi với vai trò thuốc và nhu cầu xét nghiệm"
+     "The answer links the change to drug importance and testing needs.",
+     "Câu trả lời liên hệ thay đổi với vai trò thuốc và nhu cầu xét nghiệm."
     ]
    ]
   },
@@ -2556,16 +2556,16 @@
    ],
    "rubric": [
     [
-     "Reports key 2019 figures with their year",
-     "Nêu các số liệu chính kèm năm"
+     "The answer reports key 2019 figures with their year.",
+     "Câu trả lời nêu các số liệu chính kèm năm."
     ],
     [
-     "Explains causes and consequences of the gap",
-     "Giải thích nguyên nhân và hệ quả của khoảng cách"
+     "The answer explains causes and consequences of the gap.",
+     "Câu trả lời giải thích nguyên nhân và hệ quả của khoảng cách."
     ],
     [
-     "Proposes relevant actions for Viet Nam",
-     "Đề xuất hành động phù hợp cho Việt Nam"
+     "The answer proposes relevant actions for Viet Nam.",
+     "Câu trả lời đề xuất hành động phù hợp cho Việt Nam."
     ]
    ]
   },
@@ -2584,16 +2584,16 @@
    ],
    "rubric": [
     [
-     "Gives a strength and a limit for each method",
-     "Nêu một điểm mạnh và một hạn chế của mỗi phương pháp"
+     "The answer gives a strength and a limit for each method.",
+     "Câu trả lời nêu một điểm mạnh và một hạn chế của mỗi phương pháp."
     ],
     [
-     "Addresses resistance detection",
-     "Đề cập phát hiện kháng thuốc"
+     "The answer addresses resistance detection.",
+     "Câu trả lời đề cập phát hiện kháng thuốc."
     ],
     [
-     "Proposes a logical diagnostic pathway",
-     "Đề xuất lộ trình chẩn đoán hợp lý"
+     "The answer proposes a logical diagnostic pathway.",
+     "Câu trả lời đề xuất lộ trình chẩn đoán hợp lý."
     ]
    ]
   },
@@ -2612,16 +2612,16 @@
    ],
    "rubric": [
     [
-     "Explains the principle of each method",
-     "Giải thích nguyên lý từng phương pháp"
+     "The answer explains the principle of each method.",
+     "Câu trả lời giải thích nguyên lý từng phương pháp."
     ],
     [
-     "Contrasts band, binary and numeric outputs",
-     "Đối chiếu kết quả dạng băng, nhị phân, số"
+     "The answer contrasts band, binary and numeric outputs.",
+     "Câu trả lời đối chiếu kết quả dạng băng, nhị phân, số."
     ],
     [
-     "Ranks speed and discrimination with reasons",
-     "So sánh tốc độ và độ phân biệt có lý do"
+     "The answer ranks speed and discrimination with reasons.",
+     "Câu trả lời so sánh tốc độ và độ phân biệt có lý do."
     ]
    ]
   },
@@ -2640,16 +2640,16 @@
    ],
    "rubric": [
     [
-     "States the resolution advantage",
-     "Nêu ưu thế độ phân giải"
+     "The answer states the resolution advantage.",
+     "Câu trả lời nêu ưu thế độ phân giải."
     ],
     [
-     "Mentions resistance and lineage information",
-     "Đề cập thông tin kháng thuốc và dòng"
+     "The answer mentions resistance and lineage information.",
+     "Câu trả lời đề cập thông tin kháng thuốc và dòng."
     ],
     [
-     "Discusses at least two interpretive limits",
-     "Bàn ít nhất hai giới hạn diễn giải"
+     "The answer discusses at least two interpretive limits.",
+     "Câu trả lời bàn ít nhất hai giới hạn diễn giải."
     ]
    ]
   },
@@ -2668,16 +2668,16 @@
    ],
    "rubric": [
     [
-     "Explains clustered versus unique interpretation",
-     "Giải thích ý nghĩa gom cụm và đơn lẻ"
+     "The answer explains clustered versus unique interpretation.",
+     "Câu trả lời giải thích ý nghĩa gom cụm và đơn lẻ."
     ],
     [
-     "Summarises the Vietnam findings",
-     "Tóm tắt đúng kết quả ở Việt Nam"
+     "The answer summarises the Vietnam findings.",
+     "Câu trả lời tóm tắt đúng kết quả ở Việt Nam."
     ],
     [
-     "States the limits of the inference",
-     "Nêu giới hạn của suy luận"
+     "The answer states the limits of the inference.",
+     "Câu trả lời nêu giới hạn của suy luận."
     ]
    ]
   },
@@ -2696,16 +2696,16 @@
    ],
    "rubric": [
     [
-     "Outlines the sequence of regimens",
-     "Nêu trình tự các phác đồ"
+     "The answer outlines the sequence of regimens.",
+     "Câu trả lời nêu trình tự các phác đồ."
     ],
     [
-     "Explains selection and combination logic",
-     "Giải thích chọn lọc và logic phối hợp"
+     "The answer explains selection and combination logic.",
+     "Câu trả lời giải thích chọn lọc và logic phối hợp."
     ],
     [
-     "Links poor exposure to stepwise resistance",
-     "Liên hệ tiếp xúc thuốc kém với kháng từng bước"
+     "The answer links poor exposure to stepwise resistance.",
+     "Câu trả lời liên hệ tiếp xúc thuốc kém với kháng từng bước."
     ]
    ]
   },
@@ -2724,16 +2724,16 @@
    ],
    "rubric": [
     [
-     "Explains both principles",
-     "Giải thích cả hai nguyên lý"
+     "The answer explains both principles.",
+     "Câu trả lời giải thích cả hai nguyên lý."
     ],
     [
-     "Weighs speed, accuracy and coverage",
-     "Cân nhắc tốc độ, độ chính xác và phạm vi"
+     "The answer weighs speed, accuracy and coverage.",
+     "Câu trả lời cân nhắc tốc độ, độ chính xác và phạm vi."
     ],
     [
-     "Describes reading a line probe and combining methods",
-     "Mô tả cách đọc line probe và phối hợp phương pháp"
+     "The answer describes reading a line probe and combining methods.",
+     "Câu trả lời mô tả cách đọc line probe và phối hợp phương pháp."
     ]
    ]
   },
@@ -2752,16 +2752,16 @@
    ],
    "rubric": [
     [
-     "Uses the sensitivity and specificity evidence",
-     "Dùng đúng bằng chứng độ nhạy và đặc hiệu"
+     "The answer uses the sensitivity and specificity evidence.",
+     "Câu trả lời dùng đúng bằng chứng độ nhạy và đặc hiệu."
     ],
     [
-     "Explains the biological reason for false positives",
-     "Giải thích lý do sinh học của dương tính giả"
+     "The answer explains the biological reason for false positives.",
+     "Câu trả lời giải thích lý do sinh học của dương tính giả."
     ],
     [
-     "Gives a concrete confirmation plan",
-     "Đưa ra kế hoạch xác nhận cụ thể"
+     "The answer gives a concrete confirmation plan.",
+     "Câu trả lời đưa ra kế hoạch xác nhận cụ thể."
     ]
    ]
   },
@@ -2780,16 +2780,16 @@
    ],
    "rubric": [
     [
-     "Explains what dating a phylogeny does",
-     "Giải thích ý nghĩa định niên đại cây"
+     "The answer explains what dating a phylogeny does.",
+     "Câu trả lời giải thích ý nghĩa định niên đại cây."
     ],
     [
-     "Uses at least two examples accurately",
-     "Dùng đúng ít nhất hai ví dụ"
+     "The answer uses at least two examples accurately.",
+     "Câu trả lời dùng đúng ít nhất hai ví dụ."
     ],
     [
-     "Draws conclusions with their uncertainty",
-     "Rút kết luận kèm độ bất định"
+     "The answer draws conclusions with their uncertainty.",
+     "Câu trả lời rút kết luận kèm độ bất định."
     ]
    ]
   },
@@ -2808,16 +2808,16 @@
    ],
    "rubric": [
     [
-     "Defines fitness cost and compensation with an example",
-     "Định nghĩa chi phí thích nghi và bù trừ kèm ví dụ"
+     "The answer defines fitness cost and compensation with an example.",
+     "Câu trả lời định nghĩa chi phí thích nghi và bù trừ kèm ví dụ."
     ],
     [
-     "Explains epistasis and background",
-     "Giải thích epistasis và nền di truyền"
+     "The answer explains epistasis and background.",
+     "Câu trả lời giải thích epistasis và nền di truyền."
     ],
     [
-     "Connects to transmission and surveillance",
-     "Liên hệ với lây truyền và giám sát"
+     "The answer connects to transmission and surveillance.",
+     "Câu trả lời liên hệ với lây truyền và giám sát."
     ]
    ]
   },
@@ -2836,16 +2836,16 @@
    ],
    "rubric": [
     [
-     "Distinguishes latent infection from active disease",
-     "Phân biệt nhiễm tiềm ẩn và bệnh hoạt động"
+     "The answer distinguishes latent infection from active disease.",
+     "Câu trả lời phân biệt nhiễm tiềm ẩn và bệnh hoạt động."
     ],
     [
-     "Recognises extrapulmonary TB and possible lung involvement",
-     "Nhận ra lao ngoài phổi và khả năng kèm lao phổi"
+     "The answer recognises extrapulmonary TB and possible lung involvement.",
+     "Câu trả lời nhận ra lao ngoài phổi và khả năng kèm lao phổi."
     ],
     [
-     "Proposes appropriate tests and follow-up",
-     "Đề xuất xét nghiệm và theo dõi phù hợp"
+     "The answer proposes appropriate tests and follow-up.",
+     "Câu trả lời đề xuất xét nghiệm và theo dõi phù hợp."
     ]
    ]
   }

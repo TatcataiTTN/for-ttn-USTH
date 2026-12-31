@@ -182,7 +182,7 @@ def page(path, title, desc, body, *, katex=False, lecture=False, scripts=()):
 <main class="wrap">
 {body}
 </main>
-<footer class="foot"><div class="wrap">Self-study site for {COURSE}, {DEPT}. Lecturer: {LECTURER}. Slides belong to the lecturer and are shown here for study. The explanations and questions were written with AI assistance and can contain mistakes: when in doubt, check the slide, the cited sources and the lecturer. Progress is stored only in this browser.</div></footer>
+<footer class="foot"><div class="wrap">This is a self-study site for the {COURSE} course of the {DEPT}. The course is taught by {LECTURER}. The slides belong to the lecturer, and they are shown here so that you can study them. The explanations and questions were written with AI assistance, so they can contain mistakes; if you are in doubt, please check the slide and the cited sources, or ask the lecturer. Your progress is stored only in this browser.</div></footer>
 {tags}</body></html>
 """
 
@@ -228,7 +228,7 @@ def slide_card(root, lec, n, s):
     pic = (f'<a class="lpic" href="../{img}" target="_blank" rel="noopener"><img loading="lazy" decoding="async"{dims} '
            f'src="../{img}" alt="Slide {n}: {plain(title[0])}"></a>')
     if not s:
-        text = f'<div class="ltext"><p class="pending">{bi("Script in preparation", "Đang soạn lời giảng")}</p></div>'
+        text = f'<div class="ltext"><p class="pending">{bi("The explanation for this slide is still being written.", "Lời giảng cho slide này đang được soạn.")}</p></div>'
         return f'<section class="lslide" id="s{n}">{head}<div class="lgrid">{pic}{text}</div></section>'
     text = sc(money(s["en"]), money(s["vi"]))
     if is_pair(s.get("why")):
@@ -269,19 +269,22 @@ def lecture_page(root, lec, slides):
     legend = "".join(f'<span class="lvl {k}">{v[0]} {bi(v[1], v[2])}</span>' for k, v in LEVELS.items())
     body = (f'<p class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Lectures</a> › {lec}</p>'
             f'<h1>{lec} · {bi(ttl[0], ttl[1])}</h1>'
-            + sc(f"<p>{total} slides, one card each, numbered as the pages of the lecturer's PDF: the original slide, an explanation, "
-                 f"its value for study and exercises with hidden solutions ({st['core']} core slides, {st['ex']} exercises). "
-                 "Switch language with the buttons at the bottom right. Click a slide to view it full screen "
-                 "(← → to move, F full screen, Esc to close).</p>",
-                 f"<p>{total} slide, mỗi slide một thẻ, đánh số theo trang PDF của giảng viên: slide gốc, lời giảng, mức quan trọng "
-                 f"và bài tập có lời giải ẩn ({st['core']} slide cốt lõi, {st['ex']} bài tập). Đổi ngôn ngữ bằng các nút ở góc "
-                 "dưới bên phải. Bấm vào slide để xem toàn màn hình (← → để chuyển, F toàn màn hình, Esc để đóng).</p>")
+            + sc(f"<p>This lecture has {total} slides, and each of them has its own card. The slide numbers are the same as the page "
+                 "numbers in the lecturer's PDF. Each card shows the original slide, explains it, and tells you how important it is. "
+                 f"In this lecture, {st['core']} slides are marked as core, and there are {st['ex']} exercises whose solutions stay hidden "
+                 "until you open them. You can change the language with the buttons at the bottom right. If you click a slide, it opens "
+                 "in full screen, where the arrow keys move between slides, the F key switches full screen, and the Esc key closes the view.</p>",
+                 f"<p>Bài giảng này có {total} slide, và mỗi slide có một thẻ riêng. Số slide trùng với số trang trong file PDF của giảng viên. "
+                 "Mỗi thẻ cho bạn xem slide gốc, giải thích nội dung và cho biết slide đó quan trọng đến mức nào. "
+                 f"Trong bài này có {st['core']} slide được đánh dấu cốt lõi và {st['ex']} bài tập, lời giải được ẩn cho đến khi bạn mở ra. "
+                 "Bạn có thể đổi ngôn ngữ bằng các nút ở góc dưới bên phải. Khi bạn bấm vào một slide, nó mở toàn màn hình; "
+                 "bạn dùng phím mũi tên để chuyển slide, phím F để bật hoặc tắt toàn màn hình và phím Esc để đóng.</p>")
             + f'<div class="legend">{legend}</div>'
             + f'<details class="toc"><summary>{bi(f"Table of contents ({total} slides)", f"Mục lục ({total} slide)")}</summary>'
               f'<div class="tocgrid">{toc}</div></details>'
             + "".join(slide_card(root, lec, n, slides.get(n)) for n in range(1, total + 1))
             + f'<div class="modnav"><a href="index.html">All lectures</a>{others}</div>' + LANGFAB)
-    return page(f"lectures/{lec}.html", f"{lec} {ttl[0]}", f"Slide-by-slide walkthrough of {COURSE} {lec}",
+    return page(f"lectures/{lec}.html", f"{lec} {ttl[0]}", f"This page explains {COURSE} {lec} slide by slide.",
                 body, katex=True, lecture=True)
 
 
@@ -289,17 +292,17 @@ def lectures_index(data):
     cards = ""
     for lec, slides in data.items():
         st, t = stats(lec, slides), LECTURES[lec]["title"]
-        info = bi(f'{st["total"]} slides · {st["core"]} core · {st["ex"]} exercises',
-                  f'{st["total"]} slide · {st["core"]} cốt lõi · {st["ex"]} bài tập')
+        info = bi(f'This lecture has {st["total"]} slides, of which {st["core"]} are core slides, and it includes {st["ex"]} exercises.',
+                  f'Bài này có {st["total"]} slide, trong đó có {st["core"]} slide cốt lõi, và kèm theo {st["ex"]} bài tập.')
         if not st["done"]:
-            info += " · " + bi("Script in preparation", "Đang soạn lời giảng")
+            info = bi("The explanations for this lecture are still being written.", "Lời giảng của bài này đang được soạn.")
         cards += f'<a class="mod-card" href="{lec}.html"><b>{lec} · {bi(t[0], t[1])}</b><span>{info}</span></a>'
     body = ('<p class="crumbs"><a href="../index.html">Home</a> › Lectures</p>'
             f'<h1>{bi("Lecture walkthrough", "Giảng bài theo slide gốc")}</h1>'
-            + sc("<p>Each lecture follows one deck, slide by slide, with an explanation, a value rating and worked exercises.</p>",
-                 "<p>Mỗi bài đi theo một bộ slide gốc, từng slide một, có lời giảng, mức quan trọng và bài tập kèm lời giải.</p>")
+            + sc("<p>Each walkthrough follows one of the lecturer's slide decks from the first slide to the last. For every slide, it gives an explanation and shows how important the slide is, and many slides also have a worked exercise.</p>",
+                 "<p>Mỗi bài giảng đi theo một bộ slide của giảng viên, từ slide đầu đến slide cuối. Với mỗi slide, trang đưa ra lời giải thích và cho biết mức quan trọng, và nhiều slide còn có bài tập kèm lời giải.</p>")
             + f'<div class="cards">{cards}</div>' + LANGFAB)
-    return page("lectures/index.html", "Lectures", f"Slide-by-slide walkthrough of the {COURSE} lectures",
+    return page("lectures/index.html", "Lectures", f"These pages explain the {COURSE} lectures slide by slide.",
                 body, katex=True, lecture=True)
 
 
@@ -310,18 +313,24 @@ def home(data, bank):
         (len(LECTURES), "lectures"), (slides, "slides"), (len(bank["mcq"]), "quiz questions"),
         (len(bank["essay"]), "written questions")])
     cards = "".join(f'<a class="mod-card" href="{h}"><b>{t}</b><span>{d}</span></a>' for h, t, d in [
-        ("lectures/index.html", "Lecture walkthrough", "Every slide in order, with a bilingual (EN/VI) explanation, a value rating and worked exercises."),
-        ("quiz.html", "Multiple-choice quiz", "Explanations and a link back to the source slide after each answer."),
-        ("written.html", "Written questions", "Write your answer, compare with the model answer, self-mark against the rubric."),
-        ("ultimate/index.html", "Ultimate deck", "All lectures in one filterable deck with a question map."),
-        ("podcast/index.html", "Podcast", "Listen with synchronised slides and question checkpoints."),
-        ("sources.html", "Sources", "What this site is built from and which references were used to check it.")])
-    body = (f"<h1>{SITE_NAME}</h1><p class=\"lead\">{LECTURES['L1']['title'][0]}</p>"
-            f'<div class="callout hero"><b class="t">How to study</b><p>1. Read a lecture walkthrough, slide by slide. '
-            "2. Drill the multiple-choice quiz by topic. 3. Write out an answer, then self-mark it against the rubric. "
-            "4. Review with the Ultimate deck or the podcast.</p></div>"
+        ("lectures/index.html", "Lecture walkthrough", "This section takes you through every slide in order. Each slide has an explanation in English and Vietnamese, a rating of how important it is, and, where useful, a worked exercise."),
+        ("quiz.html", "Multiple-choice quiz", "The quiz asks you one question at a time. After you answer, it explains the correct choice and links you back to the slide that the question comes from."),
+        ("written.html", "Written questions", "You write your own answer to each question first. You can then compare it with a model answer and tick the points of the marking rubric that you covered."),
+        ("ultimate/index.html", "Ultimate deck", "The Ultimate deck brings both lectures together in one place. You can filter the slides by importance and use the question map to see which slides each question tests."),
+        ("podcast/index.html", "Podcast", "The podcast explains the material aloud while the matching slides change on screen. It pauses at marked points so that you can check your understanding with questions."),
+        ("sources.html", "Sources", "This page tells you what the site is built from. It also lists the references that were used to check the explanations.")])
+    steps = "".join(f"<li>{s}</li>" for s in [
+        "First, read a lecture walkthrough slide by slide, and try each exercise before you open its solution.",
+        "Next, practise with the multiple-choice quiz one topic at a time, and return to the source slide whenever you make a mistake.",
+        "Then write out an answer to a written question, and mark it yourself against the rubric.",
+        "Finally, review the whole course with the Ultimate deck, or listen to the podcast."])
+    body = (f"<h1>{SITE_NAME}</h1>"
+            f'<p class="lead">This site helps you study the {COURSE} course in English and Vietnamese. It covers two lectures: '
+            "the first one explains how molecular biology is used to study the epidemiology of bacterial virulence and antibiotic "
+            "resistance, and the second one looks at how resistance spreads and evolves in <i>Mycobacterium tuberculosis</i>.</p>"
+            f'<div class="callout hero"><b class="t">How to study</b><ol>{steps}</ol></div>'
             f'<div class="kpis">{kpis}</div><div class="cards">{cards}</div>')
-    return page("index.html", "Home", f"Bilingual self-study for {COURSE} at USTH", body)
+    return page("index.html", "Home", f"This site helps you study {COURSE} at USTH in English and Vietnamese.", body)
 
 
 def bank_page(path, mode, title, intro, desc):
@@ -335,12 +344,12 @@ def norm_url(u):
 
 def sources_page(data):
     body = ("<h1>Sources and coverage</h1><h2>Course material</h2><ul>"
-            + "".join(f'<li>{LECTURER}, "{v["title"][0]}", {v["slides"]} slides '
-                      f'(<a href="lectures/{k}.html">{k} walkthrough</a>).</li>' for k, v in LECTURES.items())
-            + "</ul><h2>How the content was checked</h2><p>The slides are the primary source. Claims added in the explanations "
-              "were checked against the external references listed below (for example PubMed articles, WHO and CDC pages, and "
-              "resistance or sequence databases). A statement that could not be verified is marked "
-              f"“⚠️ {UNVERIFIED}” where it appears. The text was written with AI assistance and can contain mistakes.</p>")
+            + "".join(f'<li>{LECTURER} gave the lecture "{v["title"][0]}", which has {v["slides"]} slides. '
+                      f'You can read it in the <a href="lectures/{k}.html">{k} walkthrough</a>.</li>' for k, v in LECTURES.items())
+            + "</ul><h2>How the content was checked</h2><p>The lecturer's slides are the main source of this site. When an explanation adds a claim that is not on a slide, "
+              "we checked that claim against the external references listed below, such as PubMed articles, pages from the WHO and the CDC, "
+              f"and databases of resistance genes or sequences. If a statement could not be verified, it is marked “⚠️ {UNVERIFIED}” "
+              "at the place where it appears. The text was written with AI assistance, so it can still contain mistakes.</p>")
     flagged = []
     for lec, slides in data.items():
         for n, s in sorted(slides.items()):
@@ -357,7 +366,7 @@ def sources_page(data):
                     refs.setdefault(norm_url(r), []).append(n)
         body += f"<h3>{lec}: {len(refs)} references</h3>"
         if not refs:
-            body += '<p class="muted">Script in preparation.</p>'
+            body += '<p class="muted">The explanations for this lecture are still being written.</p>'
             continue
         items = []
         for url in sorted(refs, key=lambda u: (urlparse(u).netloc, u)):
@@ -365,7 +374,7 @@ def sources_page(data):
             items.append(f'<li><a href="{html.escape(url)}" target="_blank" rel="noopener">{html.escape(url)}</a> '
                          f'<span class="muted">(slide {where})</span></li>')
         body += f'<ol class="filelist">{"".join(items)}</ol>'
-    return page("sources.html", "Sources", "Sources, coverage and how this site was checked", body)
+    return page("sources.html", "Sources", "This page lists the sources of the site and explains how it was checked.", body)
 
 
 def build(root):
@@ -379,11 +388,11 @@ def build(root):
         "index.html": home(data, bank),
         "lectures/index.html": lectures_index(data),
         "quiz.html": bank_page("quiz.html", "quiz", "Multiple-choice quiz",
-                               "One correct answer. Filter by lecture and topic; the explanation and a link to the source slide appear after each answer.",
-                               "Bilingual multiple-choice practice"),
+                               "Each question has exactly one correct answer. You can choose which lecture and topic you want to practise. After you answer, the page explains the correct choice and gives you a link to the slide it comes from.",
+                               "This page lets you practise multiple-choice questions in English and Vietnamese."),
         "written.html": bank_page("written.html", "essay", "Written questions",
-                                  "Exam-style questions with bilingual model answers and a self-mark rubric.",
-                                  "Written questions with model answers and a self-mark rubric"),
+                                  "Write your own answer to a question before you look at anything else. When you have finished, open the model answer and tick the rubric points that your answer covered.",
+                                  "This page offers written questions with model answers and a rubric for marking yourself."),
         "sources.html": sources_page(data),
     }
     for lec, slides in data.items():
