@@ -39,3 +39,22 @@ details.sol>.sc>.lab{display:block;font-size:.7rem;font-weight:800;letter-spacin
 details.sol>.sc p{margin:.3em 0}
 .callout ol{margin:.3em 0;padding-left:1.4em}.callout ol li{margin:.3em 0}
 .kpi{min-width:110px}
+/* textbook questions (books.html) */
+.chapter h3{margin-top:.2em}.chapter h4{margin:18px 0 4px;border-bottom:2px solid var(--border)}
+.chapter .bq{margin:12px 0;border:1px solid var(--border);border-radius:10px;padding:10px 14px}
+.bmeta{margin:4px 0}
+.tag.kind-original{background:var(--goodbg);color:var(--good);border-color:var(--good)}
+.tag.kind-supplementary{background:var(--warnbg);color:var(--warn);border-color:var(--warn)}
+.opts .opt{white-space:normal}.opts .opt .sc{margin:2px 0}.opts .opt .sc p{margin:0}
+.opt.picked{border-color:var(--usth-navy);background:var(--infobg)}
+.verdict{font-weight:800}.verdict.ok{color:var(--good)}.verdict.no{color:var(--bad)}
+.rub{list-style:none;padding:0}.rub li{margin:6px 0}
+.support{margin:8px 0}.support summary{cursor:pointer;font-weight:700}
+.support .tbl{font-size:.88rem;min-width:640px}
+.st-supports .tag.st{background:var(--goodbg);color:var(--good)}
+.st-partly .tag.st{background:var(--warnbg);color:var(--warn)}
+.st-contradicts .tag.st{background:var(--badbg);color:var(--bad)}
+.booktoc ul{margin:.2em 0 .6em}
+.slidebooks{margin-top:14px;border-top:3px double var(--border);padding-top:6px}
+.slidebooks h4{margin:4px 0}
+.lslide .slidebooks .bq{margin:10px 0;border:1px solid var(--border);border-radius:10px;padding:10px 14px;background:var(--card)}

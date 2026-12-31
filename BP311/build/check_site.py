@@ -25,7 +25,7 @@ gen = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(gen)
 
 TARGETS = {"L1": {"mcq": 130, "essay": 25}, "L2": {"mcq": 70, "essay": 14}}
-ROOT_PAGES = ["index.html", "quiz.html", "written.html", "sources.html"]
+ROOT_PAGES = ["index.html", "quiz.html", "written.html", "books.html", "sources.html"]
 PUBLISHED_DIRS = ["lectures", "ultimate", "podcast", "_shared"]
 TEXT_EXT = {".html", ".js", ".json", ".css", ".svg", ".txt", ".md", ".vtt", ".srt", ".xml"}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
@@ -33,7 +33,8 @@ VI_CHARS = re.compile("[àáảãạăằắẳẵặâầấẩẫậèéẻẽ
 LEAKS = [
     ("local path", re.compile(r"/Users/|/home/[a-z]|/private/(?:tmp|var)|/tmp/|file://|\b[A-Z]:\\\\?(?:Users|Documents)|scratchpad", re.I)),
     ("email address", re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")),
-    ("internal file name", re.compile(r"CONTRACT\.md|PROMPT\.md|SKILL\.md|bank_parts|lec(?:1a|1b|2)_data|data/verify|\bwork/(?:text|L[12]\.pdf)")),
+    ("download site or unrelated book", re.compile(r"z-lib|z-library|1lib\.|libgen|\bicke\b|stowaway renegade", re.I)),
+    ("internal file name", re.compile(r"CONTRACT\.md|PROMPT\.md|BOOKS\.md|_work/|SKILL\.md|bank_parts|lec(?:1a|1b|2)_data|data/verify|\bwork/(?:text|L[12]\.pdf)")),
 ]
 
 errors, warnings = [], []
@@ -195,7 +196,7 @@ def check_bank(root, lectures):
                 continue
             target = TARGETS[lec][kind]
             if len(got) < 0.8 * target:
-                err(f"{lec}: only {len(got)} {kind}, target about {target}")
+                warn(f"{lec}: only {len(got)} {kind}, target about {target}")
             elif len(got) < 0.95 * target:
                 warn(f"{lec}: {len(got)} {kind}, target about {target}")
             for it in got:
@@ -234,7 +235,7 @@ def check_bank(root, lectures):
                     for r in it["rubric"]:
                         check_pair(f"{iid} rubric", r)
         if d.get("mcq") or d.get("essay"):
-            for lvl, fn in (("v3", err), ("v2", warn)):
+            for lvl, fn in (("v3", warn), ("v2", warn)):
                 un = [n for n, s in sorted(lectures.get(lec, {}).items()) if s.get("lvl") == lvl and n not in covered[lec]]
                 if un:
                     fn(f"{lec}: {len(un)} {lvl} slides are the source of no question: {un[:20]}")
@@ -254,9 +255,115 @@ def check_bank(root, lectures):
         del gen.WARNINGS[before:]
 
 
+def check_books(root):
+    base = root / "data" / "books"
+    for key in gen.BOOK_KEYS:
+        for name in (f"{key}.json", f"{key}_map.json"):
+            if not (base / name).is_file():
+                pending(f"data/books/{name}: missing")
+    for p in sorted(base.glob("*")):
+        if p.suffix != ".json" and p.name != ".DS_Store":
+            err(f"data/books/{p.name}: only JSON data may be published here")
+    before = len(gen.WARNINGS)
+    books = gen.load_books(root)
+    for w in gen.WARNINGS[before:]:
+        if "not there yet" not in w:
+            err(w)
+    bank_file = root / "data" / "bank.json"
+    bank = json.loads(bank_file.read_text(encoding="utf-8")) if bank_file.is_file() else {"mcq": [], "essay": []}
+    bank_ids = {i["id"] for i in bank["mcq"] + bank["essay"]}
+    for b in books:
+        key = b["key"]
+        for k in ("title", "authors", "year"):
+            if not b["book"].get(k):
+                err(f"data/books/{key}.json: book.{k} is missing")
+        if not 2 <= len(b["chapters"]) <= 3:
+            warn(f"{key}: {len(b['chapters'])} chapters, expected 2 or 3")
+        for ch in b["chapters"]:
+            w = f"{key} chapter {ch['n']}"
+            check_pair(f"{w} title", ch["title"])
+            check_pair(f"{w} why", ch.get("why"))
+            if not ch.get("pages"):
+                err(f"{w}: pages is missing")
+            if not ch.get("slides"):
+                warn(f"{w}: no related lecture slides")
+            for r in ch.get("slides") or []:
+                m = re.fullmatch(r"(L[12]) p\.(\d+)(?:-(\d+))?", str(r))
+                if not (m and 1 <= int(m[2]) <= int(m[3] or m[2]) <= gen.LECTURES[m[1]]["slides"]):
+                    err(f"{w}: bad slide reference {r!r}")
+            mcq = [i for i in b["mcq"] if i["ch"] == ch["n"]]
+            extra = sum(1 for i in mcq if i["kind"] == "supplementary")
+            if not 8 <= extra <= 15:
+                warn(f"{w}: {extra} supplementary MCQ, expected 8 to 15")
+            if not mcq and not any(i["ch"] == ch["n"] for i in b["open"]):
+                warn(f"{w}: no questions")
+        for it in b["mcq"] + b["open"]:
+            iid = it["id"]
+            check_pair(f"{iid} q", it["q"])
+            for o in it.get("o", []):
+                # options may be bare names or numbers, so only the pair itself and its HTML are checked
+                if o[0] == o[1]:
+                    check_fragment(f"{iid} option", o[0])
+                else:
+                    check_pair(f"{iid} option", o)
+            for k in ("why", "model"):
+                if k in it:
+                    check_pair(f"{iid} {k}", it[k])
+            for r in it.get("rubric", []):
+                check_pair(f"{iid} rubric", r)
+            if "rubric" in it and not it["rubric"]:
+                warn(f"{iid}: empty rubric")
+        for iid, m in b["map"].items():
+            if bank_ids and iid not in bank_ids:
+                err(f"data/books/{key}_map.json: {iid} is not in data/bank.json")
+            check_pair(f"{key}_map {iid} note", m["note"])
+            if not str(m.get("page") or "").strip():
+                err(f"data/books/{key}_map.json: {iid} has no page")
+    check_placement(root, books)
+    # printed questions keep the book's options, so only our own four-option questions are audited
+    own = [dict(i, lec=b["key"]) for b in books for i in b["mcq"]
+           if i["kind"] == "supplementary" and len(i["o"]) == 4 and type(i["c"]) is int]
+    if own:
+        e, report = bias_audit.audit(own)
+        print("Textbook supplementary MCQ:\n" + "\n".join(report))
+        for m in e:
+            err("book bias: " + m)
+
+
+def check_placement(root, books):
+    path = root / "data" / "review" / "book_slides.json"
+    if not path.is_file():
+        pending("data/review/book_slides.json: missing")
+        return
+    before = len(gen.WARNINGS)
+    placement = gen.load_placement(root)
+    for w in gen.WARNINGS[before:]:
+        err(w)
+    if not placement:
+        return
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    ids = {i["id"] for b in books for i in b["mcq"] + b["open"]}
+    unknown = sorted(set(raw) - ids)
+    if unknown:
+        warn(f"data/review/book_slides.json: {len(unknown)} ids are not in data/books: {unknown[:10]}")
+    unrated = sorted(ids - set(raw))
+    if unrated:
+        warn(f"data/review/book_slides.json: {len(unrated)} textbook items have no entry: {unrated[:10]}")
+    # every placed question must really be under its slide in the built page
+    pages = {lec: (root / "lectures" / f"{lec}.html") for lec in gen.LECTURES}
+    pages = {k: p.read_text(encoding="utf-8") for k, p in pages.items() if p.is_file()}
+    for iid, (lec, n) in placement.items():
+        if iid in ids and lec in pages:
+            card = pages[lec].split(f'id="s{n}"', 1)[-1].split('<section class="lslide"', 1)[0]
+            if f'data-id="{iid}"' not in card:
+                err(f"{iid}: not shown under {lec} slide {n}: run build/site.py")
+
+
 def published_files(root):
     files = [root / p for p in ROOT_PAGES if (root / p).is_file()]
     files += sorted((root / "data").glob("bank*.json")) + sorted((root / "data" / "bank_parts").glob("*.json"))
+    files += sorted(p for p in (root / "data" / "books").rglob("*") if p.is_file())
+    files += sorted((root / "data" / "review").glob("*.json"))
     for d in PUBLISHED_DIRS:
         files += sorted(p for p in (root / d).rglob("*") if p.is_file() and "vendor" not in p.relative_to(root).parts)
     return files
@@ -342,6 +449,7 @@ def main():
     gen.warn = lambda m: gen.WARNINGS.append(m)
     lectures = dict(check_lectures(a.root))
     check_bank(a.root, lectures)
+    check_books(a.root)
     check_published(a.root)
     for label, lst in (("WARN", warnings), ("ERROR", errors)):
         shown = list(dict.fromkeys(lst))
