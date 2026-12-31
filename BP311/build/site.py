@@ -382,7 +382,7 @@ def build(root):
                                "One correct answer. Filter by lecture and topic; the explanation and a link to the source slide appear after each answer.",
                                "Bilingual multiple-choice practice"),
         "written.html": bank_page("written.html", "essay", "Written questions",
-                                  "Write your own answer first, then open the model answer and tick the rubric points you covered.",
+                                  "Exam-style questions with bilingual model answers and a self-mark rubric.",
                                   "Written questions with model answers and a self-mark rubric"),
         "sources.html": sources_page(data),
     }

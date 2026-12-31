@@ -32,3 +32,8 @@ main.wrap{padding-bottom:40px}
 .draft{width:100%;font:inherit;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);margin:4px 0;resize:vertical}
 .pair .vi{display:block}
 .rubricline .pair{display:inline-block;vertical-align:top;max-width:calc(100% - 28px)}
+/* bilingual model answers on pages without lectures.css */
+details.sol>.sc{border-left:4px solid var(--usth-navy,#273896);padding:1px 0 1px 12px;margin:8px 0;overflow-wrap:anywhere}
+details.sol>.sc.vi{border-left-color:var(--usth-red,#ED1C24)}
+details.sol>.sc>.lab{display:block;font-size:.7rem;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+details.sol>.sc p{margin:.3em 0}
