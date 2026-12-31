@@ -610,72 +610,6 @@
    ]
   },
   {
-   "id": "wil-m017",
-   "ch": 15,
-   "page": "404",
-   "kind": "supplementary",
-   "q": [
-    "In the Kirby-Bauer disc diffusion assay, what indicates that an antibiotic is more potent?",
-    "Trong thử nghiệm khuếch tán đĩa Kirby-Bauer, dấu hiệu nào cho thấy một kháng sinh mạnh hơn?"
-   ],
-   "o": [
-    [
-     "A smaller zone of growth inhibition around the disc",
-     "Vùng ức chế sự mọc xung quanh đĩa nhỏ hơn"
-    ],
-    [
-     "A larger zone of growth inhibition around the disc",
-     "Vùng ức chế sự mọc xung quanh đĩa lớn hơn"
-    ],
-    [
-     "A denser lawn of bacteria growing right up to the disc",
-     "Một thảm vi khuẩn dày hơn mọc sát đến mép đĩa"
-    ],
-    [
-     "A colour change of the agar underneath the disc",
-     "Sự đổi màu của thạch bên dưới đĩa"
-    ]
-   ],
-   "c": 1,
-   "why": [
-    "Discs soaked with the antibiotic are placed on a lawn of bacteria. The antibiotic diffuses into the agar and stops growth around the disc, and a larger clear zone at a lower dose means a more potent antibiotic.",
-    "Các đĩa tẩm kháng sinh được đặt lên thảm vi khuẩn. Kháng sinh khuếch tán vào thạch và ngăn sự mọc quanh đĩa, và vùng trong lớn hơn ở liều thấp hơn nghĩa là kháng sinh mạnh hơn."
-   ]
-  },
-  {
-   "id": "wil-m018",
-   "ch": 15,
-   "page": "405",
-   "kind": "supplementary",
-   "q": [
-    "How do antiseptics differ from disinfectants?",
-    "Chất sát khuẩn (antiseptic) khác chất khử khuẩn (disinfectant) ở điểm nào?"
-   ],
-   "o": [
-    [
-     "Antiseptics can be applied to skin, whereas disinfectants are used on inanimate objects and surfaces",
-     "Chất sát khuẩn dùng được trên da, còn chất khử khuẩn dùng cho đồ vật và bề mặt vô tri"
-    ],
-    [
-     "Antiseptics are taken internally by mouth or injection, whereas disinfectants are applied only to skin and mucosa",
-     "Chất sát khuẩn được dùng đường uống hoặc tiêm, còn chất khử khuẩn chỉ bôi lên da và niêm mạc"
-    ],
-    [
-     "Antiseptics target one specific enzyme, whereas disinfectants have no defined target",
-     "Chất sát khuẩn nhắm một enzyme đặc hiệu, còn chất khử khuẩn không có đích xác định"
-    ],
-    [
-     "Antiseptics kill spores reliably, whereas disinfectants cannot kill any bacteria",
-     "Chất sát khuẩn diệt bào tử chắc chắn, còn chất khử khuẩn không diệt được vi khuẩn nào"
-    ]
-   ],
-   "c": 0,
-   "why": [
-    "Both groups are chemicals that usually kill microbes through several targets and are too toxic for internal use. Antiseptics are weaker or diluted preparations suited to skin. Disinfectants such as phenol are for inanimate surfaces, and bacterial spores are generally resistant to both.",
-    "Cả hai nhóm đều là hóa chất thường diệt vi sinh vật qua nhiều đích và quá độc để dùng bên trong cơ thể. Chất sát khuẩn là chế phẩm yếu hơn hoặc pha loãng, phù hợp với da. Chất khử khuẩn như phenol dùng cho bề mặt vô tri, và bào tử vi khuẩn thường kháng cả hai nhóm."
-   ]
-  },
-  {
    "id": "wil-m019",
    "ch": 15,
    "page": "407",
@@ -874,39 +808,6 @@
    ]
   },
   {
-   "id": "wil-m025",
-   "ch": 15,
-   "page": "427",
-   "kind": "supplementary",
-   "q": [
-    "Which pair correctly matches an antibiotic with its target?",
-    "Cặp nào ghép đúng một kháng sinh với đích của nó?"
-   ],
-   "o": [
-    [
-     "Rifampin with the 30S ribosomal subunit",
-     "Rifampin với tiểu đơn vị ribosome 30S"
-    ],
-    [
-     "Rifampin with the beta subunit of DNA-dependent RNA polymerase",
-     "Rifampin với tiểu đơn vị beta của RNA polymerase phụ thuộc DNA"
-    ],
-    [
-     "Ciprofloxacin with dihydrofolate reductase",
-     "Ciprofloxacin với dihydrofolate reductase"
-    ],
-    [
-     "Trimethoprim with the transpeptidase of peptidoglycan synthesis",
-     "Trimethoprim với transpeptidase của quá trình tổng hợp peptidoglycan"
-    ]
-   ],
-   "c": 1,
-   "why": [
-    "Rifampin blocks transcription by binding the beta subunit of RNA polymerase. Ciprofloxacin, a fluoroquinolone, inhibits DNA gyrase, and trimethoprim inhibits dihydrofolate reductase.",
-    "Rifampin chặn phiên mã bằng cách gắn vào tiểu đơn vị beta của RNA polymerase. Ciprofloxacin, một fluoroquinolone, ức chế DNA gyrase, còn trimethoprim ức chế dihydrofolate reductase."
-   ]
-  },
-  {
    "id": "wil-m026",
    "ch": 15,
    "page": "429",
@@ -992,7 +893,7 @@
     ],
     [
      "The enoyl-acyl carrier protein reductase InhA",
-     "Enoyl-acyl carrier protein reductase InhA"
+     "Enzyme enoyl-acyl carrier protein reductase InhA"
     ],
     [
      "The 23S rRNA of the large ribosomal subunit",

@@ -113,39 +113,6 @@
    ]
   },
   {
-   "id": "L2-m003",
-   "lec": "L2",
-   "topic": "basics",
-   "src": "L2 p.4-5",
-   "q": [
-    "How does M. tuberculosis typically look under the microscope?",
-    "Dưới kính hiển vi, M. tuberculosis thường có hình dạng nào?"
-   ],
-   "o": [
-    [
-     "Curved comma-shaped cells",
-     "Tế bào cong hình dấu phẩy"
-    ],
-    [
-     "Round cocci in clusters",
-     "Cầu khuẩn tròn xếp thành chùm"
-    ],
-    [
-     "Tightly coiled spirochetes",
-     "Xoắn khuẩn cuộn chặt"
-    ],
-    [
-     "Long rod-shaped bacilli",
-     "Trực khuẩn hình que dài"
-    ]
-   ],
-   "c": 3,
-   "why": [
-    "The bacterium is a long, rod-like cell with a waxy appearance, so people call it the TB bacillus.",
-    "Vi khuẩn này là một trực khuẩn dài và có vẻ ngoài như sáp, nên người ta gọi nó là trực khuẩn lao."
-   ]
-  },
-  {
    "id": "L2-m004",
    "lec": "L2",
    "topic": "transmission",
@@ -176,39 +143,6 @@
    "why": [
     "TB is airborne, and a patient releases infectious particles by coughing, sneezing, shouting or singing. Utensils, touch and blood do not transmit it.",
     "Lao lây qua không khí khi người bệnh ho, hắt hơi, hét hoặc hát. Bệnh không lây qua dùng chung đồ ăn, tiếp xúc da hay máu."
-   ]
-  },
-  {
-   "id": "L2-m005",
-   "lec": "L2",
-   "topic": "transmission",
-   "src": "L2 p.6",
-   "q": [
-    "Where do inhaled infectious droplets settle to start infection?",
-    "Các hạt chứa vi khuẩn sau khi hít vào sẽ lắng ở đâu để khởi đầu nhiễm trùng?"
-   ],
-   "o": [
-    [
-     "On the mucosa of the stomach",
-     "Trên niêm mạc dạ dày"
-    ],
-    [
-     "In the lining of the nose only",
-     "Chỉ ở niêm mạc mũi"
-    ],
-    [
-     "In the alveoli of the lungs",
-     "Trong các phế nang của phổi"
-    ],
-    [
-     "In the bile ducts of the liver",
-     "Trong đường mật của gan"
-    ]
-   ],
-   "c": 2,
-   "why": [
-    "The droplets travel deep into the lungs and settle in the tiny air sacs.",
-    "Các hạt đi sâu vào phổi và lắng ở các túi khí nhỏ."
    ]
   },
   {
@@ -283,31 +217,31 @@
    "topic": "transmission",
    "src": "L2 p.7",
    "q": [
-    "Which environmental change would reduce TB transmission in a room?",
-    "Thay đổi môi trường nào sẽ làm giảm lây truyền lao trong phòng?"
+    "Which measure would most reduce TB transmission on a ward?",
+    "Biện pháp nào làm giảm lây truyền lao trong khoa phòng nhiều nhất?"
    ],
    "o": [
     [
-     "Closed windows and recirculated warm air",
-     "Đóng cửa sổ và tuần hoàn lại khí ấm"
+     "Disinfecting shared utensils after meals",
+     "Khử khuẩn dụng cụ ăn uống dùng chung sau bữa ăn"
     ],
     [
-     "A smaller room shared for longer periods",
-     "Phòng nhỏ hơn và ở chung lâu hơn"
+     "Wearing gloves to handle patients' belongings",
+     "Mang găng khi cầm đồ đạc của người bệnh"
     ],
     [
-     "Dim lighting and higher indoor crowding",
-     "Ánh sáng yếu và đông người hơn"
+     "Isolating patients' blood and body fluid samples",
+     "Cách ly mẫu máu và dịch cơ thể của người bệnh"
     ],
     [
-     "Better ventilation and exposure to UV light",
-     "Tăng thông khí và chiếu tia cực tím"
+     "Increasing ventilation and adding UV light",
+     "Tăng thông khí và bổ sung đèn tia cực tím"
     ]
    ],
    "c": 3,
    "why": [
-    "Ventilation dilutes infectious particles and ultraviolet light can kill the bacteria.",
-    "Thông khí làm loãng các hạt lây nhiễm, còn tia cực tím có thể diệt vi khuẩn."
+    "TB spreads through the air, so diluting and killing airborne bacilli matters; utensils, touch and blood are not routes.",
+    "Lao lây qua không khí nên cần pha loãng và diệt trực khuẩn trong không khí; dụng cụ, tiếp xúc và máu không phải đường lây."
    ]
   },
   {
@@ -443,39 +377,6 @@
    ]
   },
   {
-   "id": "L2-m013",
-   "lec": "L2",
-   "topic": "infection-disease",
-   "src": "L2 p.9",
-   "q": [
-    "A person carries M. tuberculosis but feels well and has no signs of disease. How should this be classified?",
-    "Một người mang M. tuberculosis nhưng khỏe mạnh và không có dấu hiệu bệnh. Chúng ta nên xếp người này vào loại nào?"
-   ],
-   "o": [
-    [
-     "Extrapulmonary TB disease",
-     "Bệnh lao ngoài phổi"
-    ],
-    [
-     "Latent TB infection",
-     "Nhiễm lao tiềm ẩn"
-    ],
-    [
-     "Multidrug-resistant TB disease",
-     "Bệnh lao đa kháng thuốc"
-    ],
-    [
-     "Active pulmonary TB",
-     "Lao phổi hoạt động"
-    ]
-   ],
-   "c": 1,
-   "why": [
-    "Disease requires active bacterial growth with clinical effects. A person who carries the bacterium without disease has latent infection.",
-    "Bệnh lao chỉ xảy ra khi vi khuẩn hoạt động và gây ra biểu hiện. Người mang vi khuẩn mà không phát bệnh là người nhiễm tiềm ẩn."
-   ]
-  },
-  {
    "id": "L2-m014",
    "lec": "L2",
    "topic": "infection-disease",
@@ -519,20 +420,20 @@
    ],
    "o": [
     [
-     "Healthy young adults and trained athletes",
-     "Người trẻ khỏe mạnh và vận động viên"
+     "Healthy adults between 20 and 40 years old",
+     "Người lớn khỏe mạnh từ 20 đến 40 tuổi"
     ],
     [
-     "Vaccinated adults with no other illness",
-     "Người lớn đã tiêm vắc-xin, không bệnh kèm"
+     "Older smokers with chronic lung disease only",
+     "Riêng người già hút thuốc có bệnh phổi mạn"
     ],
     [
      "Young children and people living with HIV",
-     "Trẻ nhỏ và người sống với HIV"
+     "Trẻ nhỏ và người sống chung với HIV"
     ],
     [
-     "Contacts wearing respirators at work",
-     "Người tiếp xúc có đeo khẩu trang lọc"
+     "Health workers with repeated close exposure",
+     "Nhân viên y tế phơi nhiễm gần nhiều lần"
     ]
    ],
    "c": 2,
@@ -737,39 +638,6 @@
    "why": [
     "WHO estimated 10.0 million cases, with a range of 8.9 to 11.0 million. The figure of about a quarter of humanity refers to infection rather than disease.",
     "WHO ước tính có 10,0 triệu người mắc, với khoảng dao động từ 8,9 đến 11,0 triệu. Con số một phần tư nhân loại nói về số người nhiễm chứ không phải số người mắc bệnh."
-   ]
-  },
-  {
-   "id": "L2-m022",
-   "lec": "L2",
-   "topic": "epidemiology",
-   "src": "L2 p.13",
-   "q": [
-    "Which WHO region held the largest share of people who developed TB in 2019?",
-    "Khu vực WHO nào chiếm tỷ lệ người mắc lao lớn nhất năm 2019?"
-   ],
-   "o": [
-    [
-     "South-East Asia (44%)",
-     "Đông Nam Á (44%)"
-    ],
-    [
-     "Africa (25%)",
-     "Châu Phi (25%)"
-    ],
-    [
-     "Europe (under 5%)",
-     "Châu Âu (dưới 5%)"
-    ],
-    [
-     "Western Pacific (18%)",
-     "Tây Thái Bình Dương (18%)"
-    ]
-   ],
-   "c": 0,
-   "why": [
-    "South-East Asia led with 44%, followed by Africa and the Western Pacific.",
-    "Đông Nam Á đứng đầu với 44%, sau đó là châu Phi và Tây Thái Bình Dương."
    ]
   },
   {
@@ -1499,39 +1367,6 @@
    ]
   },
   {
-   "id": "L2-m045",
-   "lec": "L2",
-   "topic": "lineages",
-   "src": "L2 p.28",
-   "q": [
-    "The LAM, T and H families belong to which lineage?",
-    "Các họ LAM, T và H thuộc dòng nào?"
-   ],
-   "o": [
-    [
-     "Lineage 2",
-     "Dòng 2"
-    ],
-    [
-     "Lineage 4",
-     "Dòng 4"
-    ],
-    [
-     "Lineage 1",
-     "Dòng 1"
-    ],
-    [
-     "Lineage 5",
-     "Dòng 5"
-    ]
-   ],
-   "c": 1,
-   "why": [
-    "These are Euro-American (lineage 4) families.",
-    "Đây là các họ thuộc dòng Âu - Mỹ (dòng 4)."
-   ]
-  },
-  {
    "id": "L2-m046",
    "lec": "L2",
    "topic": "lineages",
@@ -1562,39 +1397,6 @@
    "why": [
     "Beijing and EAI each made up 38.5% of isolates (Nguyen et al., PLoS One 2012).",
     "Mỗi dòng Beijing và EAI chiếm 38,5% số phân lập (Nguyen và cộng sự, PLoS One 2012)."
-   ]
-  },
-  {
-   "id": "L2-m047",
-   "lec": "L2",
-   "topic": "lineages",
-   "src": "L2 p.29",
-   "q": [
-    "What does a spoligotype label such as nvn1 mean on the slide?",
-    "Nhãn spoligotype như nvn1 trên slide có nghĩa gì?"
-   ],
-   "o": [
-    [
-     "A pattern absent from SITVITWEB, found in northern Vietnam",
-     "Mẫu không có trong SITVITWEB, gặp ở miền Bắc Việt Nam"
-    ],
-    [
-     "A strain with proven resistance to every first-line drug",
-     "Chủng đã chứng minh kháng mọi thuốc hàng một"
-    ],
-    [
-     "A new lineage formally defined from whole genome data",
-     "Một dòng mới được định nghĩa chính thức từ dữ liệu toàn hệ gen"
-    ],
-    [
-     "A laboratory control strain used to calibrate membranes",
-     "Chủng chứng phòng xét nghiệm dùng để hiệu chuẩn màng lai"
-    ]
-   ],
-   "c": 0,
-   "why": [
-    "The authors assigned nvn (northern Vietnam) names to spoligotypes not found in the database.",
-    "Các tác giả đặt tên nvn (northern Vietnam) cho các spoligotype không có trong cơ sở dữ liệu."
    ]
   },
   {
@@ -1773,16 +1575,16 @@
    ],
    "o": [
     [
-     "AFB smear, chest X-ray, tuberculin skin test",
-     "Soi AFB, X-quang phổi, thử tuberculin"
+     "IS6110 RFLP, spoligotyping, MIRU-VNTR typing",
+     "IS6110 RFLP, spoligotyping, định týp MIRU-VNTR"
     ],
     [
-     "Antibody titres, sputum volume, body weight",
-     "Hiệu giá kháng thể, lượng đờm, cân nặng"
+     "Proportion method, liquid culture, MIC testing",
+     "Phương pháp tỷ lệ, cấy lỏng, đo MIC"
     ],
     [
-     "Culture colour, colony shape, symptom scoring",
-     "Màu nuôi cấy, hình khuẩn lạc, chấm điểm triệu chứng"
+     "AFB smear, chest radiograph, tuberculin skin test",
+     "Soi đờm AFB, X quang ngực, phản ứng tuberculin"
     ],
     [
      "Molecular beacons, line probe assays, sequencing",
@@ -1791,8 +1593,8 @@
    ],
    "c": 3,
    "why": [
-    "Resistance in MTB is mediated by mutations that these DNA-based methods detect.",
-    "Kháng thuốc ở MTB là do đột biến, và các phương pháp dựa trên DNA có thể phát hiện những đột biến này."
+    "These DNA-based methods detect resistance mutations. The typing methods compare strains, and the others do not read DNA.",
+    "Các phương pháp dựa trên DNA này phát hiện đột biến kháng thuốc. Phương pháp định týp dùng để so sánh chủng, còn các phương pháp khác không đọc DNA."
    ]
   },
   {

@@ -8,15 +8,6 @@
    "Chương nêu rằng các lựa chọn hóa học để sửa đổi kháng sinh đã biết trở nên hạn chế vào khoảng thời gian việc khám phá nhóm mới gần như dừng lại."
   ]
  },
- "L1-m051": {
-  "ch": 16,
-  "page": "438",
-  "status": "supports",
-  "note": [
-   "Table 16-1 lists sulfonamides as deployed in the 1930s and penicillin in 1943.",
-   "Bảng 16-1 ghi sulfonamide được đưa vào dùng vào thập niên 1930 và penicillin năm 1943."
-  ]
- },
  "L1-m056": {
   "ch": 15,
   "page": "417",
@@ -80,15 +71,6 @@
    "Chương nêu rằng vancomycin quá cồng kềnh để khuếch tán qua porin của vi khuẩn Gram âm nên chúng đề kháng tự nhiên."
   ]
  },
- "L1-m063": {
-  "ch": 16,
-  "page": "447",
-  "status": "supports",
-  "note": [
-   "Beta-lactamases cleave the beta-lactam ring by hydrolysis, whereas aminoglycoside-modifying enzymes add phosphoryl, adenyl or acetyl groups (p.448).",
-   "β-lactamase cắt vòng β-lactam bằng thủy phân, còn enzyme biến đổi aminoglycoside gắn nhóm phosphoryl, adenyl hoặc acetyl (tr.448)."
-  ]
- },
  "L1-m064": {
   "ch": 16,
   "page": "461",
@@ -132,15 +114,6 @@
   "note": [
    "The chapter confirms that amino acid changes in DNA gyrase subunits A or B give quinolone resistance by target modification. It does not name parC or the quinolone resistance-determining region in the pages that I read.",
    "Chương xác nhận các thay đổi amino acid ở tiểu đơn vị A hoặc B của DNA gyrase gây kháng quinolone qua biến đổi đích. Chương không nêu parC hay vùng quyết định kháng quinolone ở các trang tôi đọc."
-  ]
- },
- "L1-m069": {
-  "ch": 7,
-  "page": "162",
-  "status": "supports",
-  "note": [
-   "The chapter states that bacteria can exchange DNA in three ways: transformation, conjugation and transduction. This is the second source needed for the unverified flag.",
-   "Chương nêu rằng vi khuẩn trao đổi DNA bằng ba cách: biến nạp, tiếp hợp và tải nạp. Đây là nguồn thứ hai cần cho dấu chưa xác minh."
   ]
  },
  "L1-m070": {
@@ -224,15 +197,6 @@
    "Biến nạp tự nhiên là sự hấp thu DNA do tế bào cho giải phóng vào môi trường."
   ]
  },
- "L1-m080": {
-  "ch": 7,
-  "page": "171",
-  "status": "supports",
-  "note": [
-   "Transduction is the transfer of DNA by bacteriophages, either by generalized or by specialized transduction.",
-   "Tải nạp là sự chuyển DNA nhờ bacteriophage, bằng tải nạp tổng quát hoặc chuyên biệt."
-  ]
- },
  "L1-m083": {
   "ch": 16,
   "page": "441",
@@ -249,15 +213,6 @@
   "note": [
    "CARD is listed with ARDB, ResFinder and Resfams as a public resource for resistance genes and annotation tools. The Antibiotic Resistance Ontology and the Resistance Gene Identifier are not mentioned in the pages that I read.",
    "CARD được liệt kê cùng ARDB, ResFinder và Resfams là nguồn công khai về gen kháng và công cụ chú giải. Ontology kháng kháng sinh và công cụ Resistance Gene Identifier không được nhắc ở các trang tôi đọc."
-  ]
- },
- "L1-m088": {
-  "ch": 16,
-  "page": "441",
-  "status": "partly",
-  "note": [
-   "The book lists ARDB next to CARD without saying that it is no longer maintained. The statement that CARD has superseded ARDB is not in the book and should be checked against the ARDB and CARD publications.",
-   "Sách liệt kê ARDB cạnh CARD mà không nói rằng nó không còn được duy trì. Nhận định rằng CARD đã thay thế ARDB không có trong sách và nên kiểm tra với các công bố về ARDB và CARD."
   ]
  },
  "L1-m089": {
@@ -305,15 +260,6 @@
    "Sách mô tả tetX là một oxidoreductase phụ thuộc NADPH bất hoạt tetracycline ở tế bào hiếu khí. Sách không nhắc tigecycline hay mô tả monooxygenase phụ thuộc flavin, nên nhận định cụ thể trong mục này không được nguồn này xác nhận."
   ]
  },
- "L1-m116": {
-  "ch": 16,
-  "page": "438",
-  "status": "supports",
-  "note": [
-   "Table 16-1 gives 1960 for the deployment of methicillin and 1961 for the first observed resistance.",
-   "Bảng 16-1 ghi 1960 là năm dùng methicillin và 1961 là năm quan sát được sự kháng đầu tiên."
-  ]
- },
  "L1-m119": {
   "ch": 16,
   "page": "451",
@@ -348,15 +294,6 @@
   "note": [
    "The chapter urges conservation of existing antibiotics by curbing overuse in medicine and agriculture. The term stewardship itself is not used.",
    "Chương kêu gọi bảo tồn các kháng sinh hiện có bằng cách hạn chế lạm dụng trong y học và nông nghiệp. Thuật ngữ stewardship không được dùng."
-  ]
- },
- "L1-m133": {
-  "ch": 16,
-  "page": "466",
-  "status": "supports",
-  "note": [
-   "The chapter describes lytic bacteriophage therapy and phage lysins as an alternative, and says that most of these approaches are still in their infancy.",
-   "Chương mô tả liệu pháp bacteriophage tan và lysin của phage như một lựa chọn thay thế, và nói rằng phần lớn các hướng này còn ở giai đoạn đầu."
   ]
  },
  "L1-m134": {

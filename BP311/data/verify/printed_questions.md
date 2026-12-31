@@ -154,7 +154,7 @@ The Ultimate deck therefore uses the light variant (skill reference 24.8): the q
 The rule is described below. The tables `RAISE` and `KEEP` in `build/question_map.py` hold every reviewed decision with its reason. The raises apply to the Ultimate deck only, because this build does not edit the lecture data files.
 
 <!-- star-raise-log:begin (written by build/ultimate.py) -->
-Bank: 208 MCQ, 39 written. Lecture data missing: none.
+Bank: 183 MCQ, 39 written. Lecture data missing: none.
 
 A slide is a candidate when at least two multiple-choice questions, or one written question, cite it alone. The builder read each candidate and raised it only when its content is core knowledge.
 
@@ -166,23 +166,15 @@ A slide is a candidate when at least two multiple-choice questions, or one writt
 - L2 slide 12 was raised from 2 to 3 stars. The slide sets out the first-line and second-line drugs that every discussion of resistant tuberculosis relies on. / Slide này trình bày thuốc hàng một và hàng hai, là cơ sở cho mọi nội dung về lao kháng thuốc.
 - L2 slide 31 was raised from 2 to 3 stars. The drug history shows why resistance emerges and why combination therapy is used, and a written question rests on it alone. / Lịch sử thuốc chống lao cho thấy vì sao kháng thuốc xuất hiện và vì sao phải phối hợp thuốc, và một câu tự luận chỉ dựa vào slide này.
 
-### Reviewed, not raised (15)
+### Reviewed, not raised (7)
 
-- L1 slide 38 stays at 2 stars. The slide gives historical, statistical or clinical background and not a method or mechanism of the course. / Slide này cung cấp bối cảnh lịch sử, số liệu hoặc lâm sàng, không phải phương pháp hay cơ chế của môn học.
-- L1 slide 39 stays at 2 stars. The slide gives historical, statistical or clinical background and not a method or mechanism of the course. / Slide này cung cấp bối cảnh lịch sử, số liệu hoặc lâm sàng, không phải phương pháp hay cơ chế của môn học.
-- L1 slide 60 stays at 2 stars. The slide is a reference list of tools or databases, which students consult and do not need to memorise. / Slide này là danh sách tra cứu công cụ hoặc cơ sở dữ liệu, người học tra khi cần và không phải học thuộc.
 - L1 slide 61 stays at 2 stars. The slide is a reference list of tools or databases, which students consult and do not need to memorise. / Slide này là danh sách tra cứu công cụ hoặc cơ sở dữ liệu, người học tra khi cần và không phải học thuộc.
-- L1 slide 62 stays at 1 stars. The slide is a reference list of tools or databases, which students consult and do not need to memorise. / Slide này là danh sách tra cứu công cụ hoặc cơ sở dữ liệu, người học tra khi cần và không phải học thuộc.
-- L1 slide 69 stays at 2 stars. The slide is one worked example or study result, and the principle behind it is taught on other slides. / Slide này là một ví dụ hoặc kết quả nghiên cứu cụ thể, còn nguyên lý của nó được dạy ở các slide khác.
-- L1 slide 70 stays at 2 stars. The slide is one worked example or study result, and the principle behind it is taught on other slides. / Slide này là một ví dụ hoặc kết quả nghiên cứu cụ thể, còn nguyên lý của nó được dạy ở các slide khác.
 - L1 slide 71 stays at 2 stars. The slide is one worked example or study result, and the principle behind it is taught on other slides. / Slide này là một ví dụ hoặc kết quả nghiên cứu cụ thể, còn nguyên lý của nó được dạy ở các slide khác.
 - L1 slide 73 stays at 2 stars. The slide is one worked example or study result, and the principle behind it is taught on other slides. / Slide này là một ví dụ hoặc kết quả nghiên cứu cụ thể, còn nguyên lý của nó được dạy ở các slide khác.
-- L1 slide 76 stays at 2 stars. The slide applies the general mobile genetic elements of slides 48 and 49 to one species. / Slide này áp dụng các yếu tố di truyền di động chung ở slide 48 và 49 cho một loài cụ thể.
 - L1 slide 82 stays at 2 stars. The slide is one worked example or study result, and the principle behind it is taught on other slides. / Slide này là một ví dụ hoặc kết quả nghiên cứu cụ thể, còn nguyên lý của nó được dạy ở các slide khác.
 - L1 slide 86 stays at 2 stars. The slide is an outlook on future therapies and is outside the core of molecular epidemiology. / Slide này là phần triển vọng về các liệu pháp tương lai, nằm ngoài trọng tâm dịch tễ học phân tử.
 - L2 slide 8 stays at 2 stars. The slide gives historical, statistical or clinical background and not a method or mechanism of the course. / Slide này cung cấp bối cảnh lịch sử, số liệu hoặc lâm sàng, không phải phương pháp hay cơ chế của môn học.
 - L2 slide 10 stays at 2 stars. The slide gives historical, statistical or clinical background and not a method or mechanism of the course. / Slide này cung cấp bối cảnh lịch sử, số liệu hoặc lâm sàng, không phải phương pháp hay cơ chế của môn học.
-- L2 slide 29 stays at 2 stars. The slide is one worked example or study result, and the principle behind it is taught on other slides. / Slide này là một ví dụ hoặc kết quả nghiên cứu cụ thể, còn nguyên lý của nó được dạy ở các slide khác.
 
 ### Bank items with an unusable src (0)
 

@@ -136,8 +136,8 @@
    ],
    "c": 1,
    "why": [
-    "Genetic markers add precision by testing whether cases share closely related strains. ⚠️ CHƯA XÁC MINH: This point has been matched to only one independent source.",
-    "Dấu ấn di truyền tăng độ chính xác bằng cách kiểm tra các ca bệnh có mang chủng gần nhau hay không. ⚠️ CHƯA XÁC MINH: Ý này mới được đối chiếu với một nguồn độc lập."
+    "Genetic markers add precision by testing whether cases share closely related strains.",
+    "Dấu ấn di truyền tăng độ chính xác bằng cách kiểm tra các ca bệnh có mang chủng gần nhau hay không."
    ]
   },
   {
@@ -151,26 +151,26 @@
    ],
    "o": [
     [
-     "A genus",
-     "Một chi"
+     "A species",
+     "Một loài"
     ],
     [
      "A clone",
      "Một dòng vô tính (clone)"
     ],
     [
-     "A resistome",
-     "Một resistome"
+     "A serotype",
+     "Một týp huyết thanh"
     ],
     [
-     "A serum",
-     "Một huyết thanh"
+     "A pan-genome",
+     "Một pan-genome"
     ]
    ],
    "c": 1,
    "why": [
-    "Strain, clone and lineage are the key concepts on the slide; a clone groups isolates that share a recent common ancestor. ⚠️ CHƯA XÁC MINH: This point has not yet been matched to any source.",
-    "Chủng, dòng vô tính và dòng dõi (lineage) là các khái niệm chính của slide; clone gồm các chủng có tổ tiên chung gần. ⚠️ CHƯA XÁC MINH: Ý này chưa được đối chiếu với nguồn nào."
+    "Strain, clone and lineage are the key concepts on the slide; a clone groups isolates that share a recent common ancestor.",
+    "Chủng, dòng vô tính và dòng dõi (lineage) là các khái niệm chính của slide; clone gồm các chủng có tổ tiên chung gần."
    ]
   },
   {
@@ -179,31 +179,31 @@
    "topic": "principles",
    "src": "L1 p.5",
    "q": [
-    "Which item is a concern of molecular epidemiology listed in the lecture?",
-    "Nội dung nào là mối quan tâm của dịch tễ học phân tử được liệt kê trong bài giảng?"
+    "Which question falls within the scope of molecular epidemiology as described in the lecture?",
+    "Câu hỏi nào thuộc phạm vi của dịch tễ học phân tử như bài giảng mô tả?"
    ],
    "o": [
     [
-     "The reservoir of an infectious agent",
-     "Ổ chứa của tác nhân gây nhiễm"
+     "Where does the infectious agent persist between outbreaks?",
+     "Tác nhân gây nhiễm tồn tại ở đâu giữa các vụ dịch?"
     ],
     [
-     "The crystal structure of a ribosome",
-     "Cấu trúc tinh thể của ribosome"
+     "How does the β-lactamase active site cleave the drug?",
+     "Trung tâm hoạt động của β-lactamase cắt thuốc ra sao?"
     ],
     [
-     "The patent life of an antibiotic",
-     "Thời hạn bằng sáng chế của kháng sinh"
+     "Which dose of the drug cures one particular patient?",
+     "Liều thuốc nào chữa khỏi cho một người bệnh cụ thể?"
     ],
     [
-     "The retail price of a diagnostic kit",
-     "Giá bán lẻ của một bộ xét nghiệm"
+     "How does the ribosome select each incoming tRNA?",
+     "Ribosome chọn từng tRNA đi vào bằng cách nào?"
     ]
    ],
    "c": 0,
    "why": [
-    "The lecture lists reservoirs, modes and settings of transmission, and host and pathogen factors.",
-    "Bài giảng liệt kê ổ chứa, phương thức và bối cảnh lây truyền, cùng các yếu tố của vật chủ và mầm bệnh."
+    "The lecture lists the reservoir of the infectious agent among the concerns of molecular epidemiology; the other questions belong to biochemistry, clinical pharmacology or molecular biology.",
+    "Bài giảng liệt kê ổ chứa của tác nhân trong các mối quan tâm của dịch tễ học phân tử; các câu còn lại thuộc hóa sinh, dược lý lâm sàng hoặc sinh học phân tử."
    ]
   },
   {
@@ -217,16 +217,16 @@
    ],
    "o": [
     [
-     "Phenotypes are determined only by the patient and not the microbe",
-     "Kiểu hình chỉ do người bệnh quyết định, không do vi khuẩn"
+     "Isolates of one clone can never share a susceptibility pattern",
+     "Các chủng cùng một clone không bao giờ có cùng kiểu nhạy cảm"
     ],
     [
-     "Bacteria lose every phenotype once they enter a hospital ward",
-     "Vi khuẩn mất mọi kiểu hình khi vào khoa phòng bệnh viện"
+     "Susceptibility testing reports only the genes and not the effect",
+     "Thử độ nhạy chỉ báo cáo gen mà không cho biết tác dụng"
     ],
     [
-     "Susceptibility tests cannot be performed on living bacteria",
-     "Không thể thử độ nhạy cảm trên vi khuẩn còn sống"
+     "Phenotypes can be read only after the whole genome is sequenced",
+     "Chỉ đọc được kiểu hình sau khi đã giải trình tự toàn genome"
     ],
     [
      "Isolates with the same phenotype may be genetically unrelated",
@@ -386,22 +386,22 @@
      "Gen giữ nhà cho biết quan hệ tiến hóa"
     ],
     [
-     "Mobile elements reveal only vertical inheritance",
-     "Yếu tố di động chỉ cho biết di truyền dọc"
+     "Resistance genes reveal evolutionary relationships best",
+     "Gen kháng thuốc cho biết quan hệ tiến hóa tốt nhất"
     ],
     [
-     "Resistance genes reveal the age of the infected host",
-     "Gen kháng thuốc cho biết tuổi của vật chủ nhiễm"
+     "Mobile elements reveal the vertical descent of a clone",
+     "Yếu tố di động cho biết di truyền dọc của một clone"
     ],
     [
-     "Virulence genes reveal the date the sample was taken",
-     "Gen độc lực cho biết ngày lấy mẫu bệnh phẩm"
+     "Virulence genes reveal the past selection by antibiotics",
+     "Gen độc lực cho biết sự chọn lọc trước đó của kháng sinh"
     ]
    ],
    "c": 0,
    "why": [
-    "Housekeeping genes change slowly, so their sequences track ancestry.",
-    "Gen giữ nhà biến đổi chậm nên trình tự của chúng phản ánh nguồn gốc tổ tiên."
+    "Housekeeping genes change slowly, so their sequences track ancestry. Resistance genes reflect selective pressure, mobile elements reflect gene dissemination and virulence genes reflect pathogenic potential.",
+    "Gen giữ nhà biến đổi chậm nên trình tự phản ánh tổ tiên. Gen kháng thuốc phản ánh áp lực chọn lọc, yếu tố di động phản ánh sự phát tán gen, còn gen độc lực phản ánh khả năng gây bệnh."
    ]
   },
   {
@@ -466,8 +466,8 @@
    ],
    "c": 0,
    "why": [
-    "The presence of a gene does not show that two isolates belong to the same clone. ⚠️ CHƯA XÁC MINH: This point has been matched to only one independent source.",
-    "Có cùng một gen không chứng tỏ hai chủng thuộc cùng một clone. ⚠️ CHƯA XÁC MINH: Ý này mới được đối chiếu với một nguồn độc lập."
+    "The presence of a gene does not show that two isolates belong to the same clone.",
+    "Có cùng một gen không chứng tỏ hai chủng thuộc cùng một clone."
    ]
   },
   {
@@ -551,55 +551,22 @@
      "Độ lặp lại giữa các phòng kém"
     ],
     [
-     "A need for living animals as hosts",
-     "Cần động vật sống làm vật chủ"
+     "A need to sequence each genome beforehand",
+     "Cần giải trình tự từng genome trước đó"
     ],
     [
-     "A need for a finished reference genome",
-     "Cần một genome tham chiếu hoàn chỉnh"
+     "A need to digest DNA with rare-cutting enzymes",
+     "Cần cắt DNA bằng enzyme giới hạn cắt thưa"
     ],
     [
-     "An inability to yield any DNA bands",
-     "Không tạo được băng DNA nào"
+     "A need for separate primers for every species",
+     "Cần mồi riêng cho từng loài vi khuẩn"
     ]
    ],
    "c": 0,
    "why": [
-    "Multi-laboratory testing showed that the same protocol often fails to reproduce the same pattern. ⚠️ CHƯA XÁC MINH: This point has been matched to only one independent source.",
-    "Thử nghiệm liên phòng cho thấy cùng một quy trình thường không cho cùng một kiểu băng. ⚠️ CHƯA XÁC MINH: Ý này mới được đối chiếu với một nguồn độc lập."
-   ]
-  },
-  {
-   "id": "L1-m016",
-   "lec": "L1",
-   "topic": "pcr",
-   "src": "L1 p.12",
-   "q": [
-    "For which task is RAPD-PCR still reasonably suited?",
-    "RAPD-PCR vẫn phù hợp ở mức hợp lý cho công việc nào?"
-   ],
-   "o": [
-    [
-     "Building a portable global naming scheme for clones",
-     "Xây dựng hệ danh pháp clone toàn cầu trao đổi được"
-    ],
-    [
-     "Base-by-base comparison of plasmids",
-     "So sánh plasmid tới từng base"
-    ],
-    [
-     "Long-term tracking of clones worldwide",
-     "Theo dõi dài hạn các clone trên toàn cầu"
-    ],
-    [
-     "Initial screening of a short local outbreak",
-     "Sàng lọc ban đầu một vụ dịch ngắn, tại chỗ"
-    ]
-   ],
-   "c": 3,
-   "why": [
-    "It is cheap and fast within one run, but its patterns are not portable. ⚠️ CHƯA XÁC MINH: This point has not yet been matched to any source.",
-    "Phương pháp rẻ và nhanh trong cùng một lần chạy, nhưng kiểu băng không trao đổi được. ⚠️ CHƯA XÁC MINH: Ý này chưa được đối chiếu với nguồn nào."
+    "Multi-laboratory testing showed that the same protocol often fails to reproduce the same pattern.",
+    "Thử nghiệm liên phòng cho thấy cùng một quy trình thường không cho cùng một kiểu băng."
    ]
   },
   {
@@ -679,20 +646,20 @@
    ],
    "o": [
     [
-     "Differences in the time the gel takes to solidify",
-     "Khác biệt về thời gian đông của gel"
+     "The nucleotide sequence read from each band",
+     "Trình tự nucleotide đọc được từ từng băng"
     ],
     [
-     "Differences in the number and size of the bands",
-     "Khác biệt về số lượng và kích thước các băng"
+     "The number and sizes of the amplified bands",
+     "Số lượng và kích thước các băng được khuếch đại"
     ],
     [
-     "Differences in the voltage that each sample needs to start moving",
-     "Khác biệt về điện thế mà mỗi mẫu cần để bắt đầu di chuyển trên gel"
+     "The allele number assigned to each repeat",
+     "Số alen được gán cho mỗi trình tự lặp"
     ],
     [
-     "Differences in the colour of the stained bands",
-     "Khác biệt về màu của các băng đã nhuộm"
+     "The melting temperature of a single product",
+     "Nhiệt độ nóng chảy của một sản phẩm duy nhất"
     ]
    ],
    "c": 1,
@@ -730,8 +697,8 @@
    ],
    "c": 0,
    "why": [
-    "Specific primers on conserved repeats help, but gel patterns remain laboratory dependent. ⚠️ CHƯA XÁC MINH: This point has not yet been matched to any source.",
-    "Mồi đặc hiệu trên trình tự lặp bảo tồn giúp ích, nhưng kiểu băng vẫn phụ thuộc phòng thí nghiệm. ⚠️ CHƯA XÁC MINH: Ý này chưa được đối chiếu với nguồn nào."
+    "Specific primers on conserved repeats help, but gel patterns remain laboratory dependent.",
+    "Mồi đặc hiệu trên trình tự lặp bảo tồn giúp ích, nhưng kiểu băng vẫn phụ thuộc phòng thí nghiệm."
    ]
   },
   {
@@ -740,64 +707,31 @@
    "topic": "pcr",
    "src": "L1 p.16",
    "q": [
-    "Which list contains only repetitive elements targeted by Rep-PCR in the lecture?",
-    "Danh sách nào chỉ gồm các yếu tố lặp mà Rep-PCR nhắm tới trong bài giảng?"
+    "What makes REP, ERIC and BOX elements useful as priming sites in Rep-PCR?",
+    "Điều gì khiến các yếu tố REP, ERIC và BOX hữu ích làm vị trí bắt mồi trong Rep-PCR?"
    ],
    "o": [
     [
-     "TEM, SHV and CTX-M",
-     "TEM, SHV and CTX-M"
+     "They are unique sequences present once in every genome",
+     "Chúng là trình tự duy nhất, có một lần trong mỗi genome"
     ],
     [
-     "SCC, PVL and ACME",
-     "SCC, PVL and ACME"
+     "They are mobile resistance genes shared between species",
+     "Chúng là gen kháng thuốc di động được chia sẻ giữa các loài"
     ],
     [
-     "REP, ERIC and BOX",
-     "REP, ERIC and BOX"
+     "They are conserved repeats scattered at many genomic sites",
+     "Chúng là trình tự lặp bảo tồn, rải ở nhiều vị trí trong genome"
     ],
     [
-     "IMP, VIM and NDM",
-     "IMP, VIM and NDM"
+     "They are protein-coding genes that evolve very slowly",
+     "Chúng là gen mã hóa protein tiến hóa rất chậm"
     ]
    ],
    "c": 2,
    "why": [
-    "REP (about 35 to 40 bp), ERIC (126 bp) and BOX elements are dispersed repeats used as priming sites.",
-    "REP (khoảng 35 đến 40 bp), ERIC (126 bp) và BOX là các trình tự lặp phân tán dùng làm vị trí bắt mồi."
-   ]
-  },
-  {
-   "id": "L1-m022",
-   "lec": "L1",
-   "topic": "pcr",
-   "src": "L1 p.16",
-   "q": [
-    "Which subunits make up a BOX element?",
-    "Yếu tố BOX gồm những tiểu đơn vị nào?"
-   ],
-   "o": [
-    [
-     "ccrA, ccrB and ccrC",
-     "ccrA, ccrB and ccrC"
-    ],
-    [
-     "boxA, boxB and boxC",
-     "boxA, boxB and boxC"
-    ],
-    [
-     "agrA, agrB and agrC",
-     "agrA, agrB and agrC"
-    ],
-    [
-     "attI, attC and intI",
-     "attI, attC and intI"
-    ]
-   ],
-   "c": 1,
-   "why": [
-    "BOX elements, first described in Streptococcus pneumoniae, are modular with boxA, boxB and boxC.",
-    "Yếu tố BOX, mô tả đầu tiên ở Streptococcus pneumoniae, có cấu trúc mô-đun boxA, boxB, boxC."
+    "Primers bind the dispersed repeats and amplify the DNA between neighbouring copies, whose spacing differs between strains.",
+    "Mồi bắt vào các trình tự lặp phân tán và khuếch đại đoạn DNA giữa các bản sao lân cận, mà khoảng cách này khác nhau giữa các chủng."
    ]
   },
   {
@@ -834,39 +768,6 @@
    ]
   },
   {
-   "id": "L1-m024",
-   "lec": "L1",
-   "topic": "pcr",
-   "src": "L1 p.18",
-   "q": [
-    "On which factor does Rep-PCR performance depend?",
-    "Hiệu năng của Rep-PCR phụ thuộc vào yếu tố nào?"
-   ],
-   "o": [
-    [
-     "How many antibiotic courses the patient received before sampling",
-     "Người bệnh đã dùng bao nhiêu đợt kháng sinh trước khi được lấy mẫu"
-    ],
-    [
-     "How many housekeeping alleles are listed in PubMLST",
-     "PubMLST liệt kê bao nhiêu alen gen giữ nhà"
-    ],
-    [
-     "How many repetitive elements the species carries and where",
-     "Loài đó mang bao nhiêu trình tự lặp và nằm ở đâu"
-    ],
-    [
-     "How many plasmids can be transferred by conjugation",
-     "Có bao nhiêu plasmid chuyển được qua tiếp hợp"
-    ]
-   ],
-   "c": 2,
-   "why": [
-    "With few or no target repeats the fingerprint carries little information. ⚠️ CHƯA XÁC MINH: This point has not yet been matched to any source.",
-    "Nếu ít hoặc không có trình tự lặp đích, dấu vân tay chứa rất ít thông tin. ⚠️ CHƯA XÁC MINH: Ý này chưa được đối chiếu với nguồn nào."
-   ]
-  },
-  {
    "id": "L1-m025",
    "lec": "L1",
    "topic": "pcr",
@@ -877,26 +778,26 @@
    ],
    "o": [
     [
-     "Bacterial transformation",
-     "Biến nạp vi khuẩn"
+     "Whole-genome SNP phylogeny",
+     "Cây phát sinh từ SNP toàn genome"
     ],
     [
-     "Rep-PCR",
-     "Rep-PCR"
+     "Rep-PCR fingerprinting",
+     "Định týp vân tay bằng Rep-PCR"
     ],
     [
-     "Functional metagenomics",
-     "Metagenomics chức năng"
+     "Seven-locus MLST by sequencing",
+     "MLST bảy locus bằng giải trình tự"
     ],
     [
-     "Phage therapy",
-     "Liệu pháp phage"
+     "Multiplex PCR for resistance genes",
+     "PCR đa mồi phát hiện gen kháng thuốc"
     ]
    ],
    "c": 1,
    "why": [
-    "Rep-PCR is listed for preliminary clustering and hospital outbreak work.",
-    "Rep-PCR được nêu cho gom cụm sơ bộ và điều tra dịch bệnh viện."
+    "Rep-PCR is listed for preliminary clustering before high-resolution typing. WGS and MLST need sequencing, and gene-detection PCR cannot define relatedness.",
+    "Rep-PCR được nêu cho gom cụm sơ bộ trước khi định týp độ phân giải cao. WGS và MLST cần giải trình tự, còn PCR phát hiện gen không xác định được quan hệ."
    ]
   },
   {
@@ -1004,31 +905,31 @@
    "topic": "pfge",
    "src": "L1 p.21",
    "q": [
-    "Which enzymes are given as examples of rare cutters for PFGE?",
-    "Enzyme nào được nêu làm ví dụ enzyme cắt thưa cho PFGE?"
+    "Why does PFGE use rare-cutting restriction enzymes such as XbaI, SpeI or NotI?",
+    "Vì sao PFGE dùng enzyme giới hạn cắt thưa như XbaI, SpeI hoặc NotI?"
    ],
    "o": [
     [
-     "NotI, XbaI and SpeI",
-     "NotI, XbaI and SpeI"
+     "To give a limited number of large fragments to compare",
+     "Để tạo một số ít đoạn lớn có thể đem so sánh"
     ],
     [
-     "IntI, TnpA and CcrB",
-     "IntI, TnpA and CcrB"
+     "To give thousands of short fragments for sequencing",
+     "Để tạo hàng nghìn đoạn ngắn dùng cho giải trình tự"
     ],
     [
-     "Taq, Pfu and Phi29",
-     "Taq, Pfu and Phi29"
+     "To cut only the plasmids and leave the chromosome whole",
+     "Để chỉ cắt plasmid và giữ nguyên nhiễm sắc thể"
     ],
     [
-     "Lipase, protease and coagulase",
-     "Lipase, protease và coagulase"
+     "To amplify the fragments before they are loaded",
+     "Để khuếch đại các đoạn trước khi nạp vào gel"
     ]
    ],
    "c": 0,
    "why": [
-    "Rare-cutting restriction enzymes keep the number of fragments small enough to read.",
-    "Enzyme cắt thưa giữ số mảnh đủ ít để đọc được."
+    "Few cutting sites give large fragments whose pattern is readable and strain specific.",
+    "Ít vị trí cắt cho các đoạn lớn, tạo kiểu băng đọc được và đặc trưng cho chủng."
    ]
   },
   {
@@ -1060,8 +961,8 @@
    ],
    "c": 1,
    "why": [
-    "Standard protocols let surveillance networks such as PulseNet compare patterns. ⚠️ CHƯA XÁC MINH: This point has been matched to only one independent source.",
-    "Quy trình chuẩn giúp mạng giám sát như PulseNet so sánh được kiểu băng. ⚠️ CHƯA XÁC MINH: Ý này mới được đối chiếu với một nguồn độc lập."
+    "Standard protocols let surveillance networks such as PulseNet compare patterns.",
+    "Quy trình chuẩn giúp mạng giám sát như PulseNet so sánh được kiểu băng."
    ]
   },
   {
@@ -1075,26 +976,26 @@
    ],
    "o": [
     [
-     "It can only type viral genomes",
-     "Chỉ định týp được genome virus"
+     "It separates only fragments below 10 kb",
+     "Chỉ tách được các đoạn nhỏ hơn 10 kb"
     ],
     [
-     "It cannot separate any fragment above 1 kb",
-     "Không tách được đoạn nào lớn hơn 1 kb"
+     "It has lower discrimination than RAPD",
+     "Phân giải thấp hơn RAPD"
     ],
     [
      "It is labour-intensive and slow",
      "Tốn công và mất nhiều thời gian"
     ],
     [
-     "It requires no restriction enzyme",
-     "Không cần enzyme giới hạn"
+     "It needs a finished genome sequence",
+     "Cần trình tự genome hoàn chỉnh"
     ]
    ],
    "c": 2,
    "why": [
-    "Plug preparation, digestion and long runs take days, and WGS is replacing it. ⚠️ CHƯA XÁC MINH: This point has been matched to only one independent source.",
-    "Chuẩn bị khối agarose, cắt và chạy dài mất nhiều ngày, và WGS đang thay thế. ⚠️ CHƯA XÁC MINH: Ý này mới được đối chiếu với một nguồn độc lập."
+    "Plug preparation, digestion and long runs take days, and WGS is replacing it.",
+    "Chuẩn bị khối agarose, cắt và chạy dài mất nhiều ngày, và WGS đang thay thế."
    ]
   },
   {
@@ -1108,16 +1009,16 @@
    ],
    "o": [
     [
-     "Predicting new drug targets with neural networks",
-     "Dự đoán đích thuốc mới bằng mạng nơ-ron"
+     "Assigning sequence types from seven housekeeping genes",
+     "Gán sequence type từ bảy gen giữ nhà"
     ],
     [
-     "Screening soil samples for unknown resistance genes",
-     "Sàng lọc gen kháng thuốc lạ trong mẫu đất"
+     "Detecting every point mutation that causes resistance",
+     "Phát hiện mọi đột biến điểm gây kháng thuốc"
     ],
     [
-     "Measuring antibiotic consumption across countries",
-     "Đo lượng tiêu thụ kháng sinh giữa các nước"
+     "Reconstructing bacterial evolution over many centuries",
+     "Dựng lại tiến hóa vi khuẩn qua nhiều thế kỷ"
     ],
     [
      "Subtyping foodborne pathogens across laboratories",
@@ -1362,39 +1263,6 @@
    ]
   },
   {
-   "id": "L1-m040",
-   "lec": "L1",
-   "topic": "mlst",
-   "src": "L1 p.29",
-   "q": [
-    "Which sequence type is the classic carbapenem-resistant K. pneumoniae clone named in the lecture?",
-    "Sequence type nào là clone K. pneumoniae kháng carbapenem kinh điển được nêu trong bài?"
-   ],
-   "o": [
-    [
-     "ST30",
-     "ST30"
-    ],
-    [
-     "ST131",
-     "ST131"
-    ],
-    [
-     "ST8",
-     "ST8"
-    ],
-    [
-     "ST258",
-     "ST258"
-    ]
-   ],
-   "c": 3,
-   "why": [
-    "ST258 has been a major KPC-producing lineage, particularly in the United States.",
-    "ST258 là dòng sinh KPC chủ yếu, nhất là ở Hoa Kỳ."
-   ]
-  },
-  {
    "id": "L1-m041",
    "lec": "L1",
    "topic": "wgs",
@@ -1423,8 +1291,8 @@
    ],
    "c": 2,
    "why": [
-    "One dataset gives relatedness plus resistome, virulome and mobilome information. ⚠️ CHƯA XÁC MINH: This point has been matched to only one independent source.",
-    "Một bộ dữ liệu cho cả quan hệ di truyền, resistome, virulome và mobilome. ⚠️ CHƯA XÁC MINH: Ý này mới được đối chiếu với một nguồn độc lập."
+    "One dataset gives relatedness plus resistome, virulome and mobilome information.",
+    "Một bộ dữ liệu cho cả quan hệ di truyền, resistome, virulome và mobilome."
    ]
   },
   {
@@ -1664,25 +1532,25 @@
    "topic": "wgs",
    "src": "L1 p.36",
    "q": [
-    "Which application is WGS especially suited to?",
-    "WGS đặc biệt phù hợp với ứng dụng nào?"
+    "Which task calls for WGS rather than a gene-specific PCR?",
+    "Công việc nào cần đến WGS thay vì PCR đặc hiệu một gen?"
    ],
    "o": [
     [
-     "Replacing infection prevention on hospital wards",
-     "Thay thế việc kiểm soát nhiễm khuẩn ở khoa phòng"
+     "Checking quickly whether one colony carries the mecA gene",
+     "Kiểm tra nhanh một khuẩn lạc có mang gen mecA hay không"
     ],
     [
-     "Curing infections without any antimicrobial drug",
-     "Chữa nhiễm khuẩn mà không cần thuốc kháng khuẩn"
+     "Screening new admissions for one known carbapenemase gene",
+     "Sàng lọc người mới nhập viện tìm một gen carbapenemase đã biết"
     ],
     [
-     "Tracking spread of MDR and hypervirulent clones",
-     "Theo dõi sự lan của clone đa kháng và độc lực cao"
+     "Tracking high-risk clones across hospitals and countries",
+     "Theo dõi clone nguy cơ cao giữa các bệnh viện và quốc gia"
     ],
     [
-     "Sterilising surgical instruments before operations",
-     "Tiệt trùng dụng cụ phẫu thuật trước mổ"
+     "Confirming the presence of a single named virulence gene",
+     "Xác nhận sự có mặt của một gen độc lực cụ thể"
     ]
    ],
    "c": 2,
@@ -1697,64 +1565,31 @@
    "topic": "burden",
    "src": "L1 p.38",
    "q": [
-    "According to the timeline, what characterises the period labelled the innovation gap?",
-    "Theo dòng thời gian, giai đoạn gọi là khoảng trống đổi mới có đặc điểm gì?"
+    "What does the antibiotic timeline's 'innovation gap' (about 1960s to 2000) refer to?",
+    "'Khoảng trống đổi mới' trên dòng thời gian kháng sinh (khoảng 1960 đến 2000) chỉ điều gì?"
    ],
    "o": [
     [
-     "Few new antibiotic classes were introduced for decades",
-     "Nhiều thập kỷ rất ít lớp kháng sinh mới được đưa ra"
+     "Few new classes appeared; work modified older ones",
+     "Ít nhóm mới ra đời; chủ yếu cải biến nhóm cũ"
     ],
     [
-     "Penicillin was withdrawn from medicine for decades",
-     "Penicillin bị rút khỏi y khoa nhiều thập kỷ"
+     "Many new classes appeared but none reached patients",
+     "Nhiều nhóm mới ra đời nhưng không nhóm nào đến được người bệnh"
     ],
     [
-     "All known resistance genes disappeared for decades",
-     "Mọi gen kháng thuốc đã biết biến mất nhiều thập kỷ"
+     "Resistance stopped rising, so research was paused",
+     "Kháng thuốc ngừng tăng nên nghiên cứu tạm dừng"
     ],
     [
-     "No antibiotic of any class was prescribed to patients for decades",
-     "Nhiều thập kỷ không kê bất kỳ kháng sinh nào cho người bệnh"
+     "Vaccines replaced the sulfonamides and β-lactams",
+     "Vắc xin thay thế sulfonamide và β-lactam"
     ]
    ],
    "c": 0,
    "why": [
     "Between the 1960s and about 2000 work concentrated on modifying known classes.",
     "Từ thập niên 1960 đến khoảng 2000, nghiên cứu chủ yếu cải biến các lớp đã biết."
-   ]
-  },
-  {
-   "id": "L1-m051",
-   "lec": "L1",
-   "topic": "burden",
-   "src": "L1 p.38",
-   "q": [
-    "Which antibiotic class in the slide timeline appeared before β-lactams?",
-    "Trong dòng thời gian trên slide, lớp kháng sinh nào xuất hiện trước β-lactam?"
-   ],
-   "o": [
-    [
-     "Glycopeptides",
-     "Glycopeptide"
-    ],
-    [
-     "Sulfonamides",
-     "Sulfonamide"
-    ],
-    [
-     "Oxazolidinones",
-     "Oxazolidinone"
-    ],
-    [
-     "Lipopeptides",
-     "Lipopeptide"
-    ]
-   ],
-   "c": 1,
-   "why": [
-    "Sulfonamides entered use in the 1930s, ahead of penicillin's clinical introduction.",
-    "Sulfonamide được dùng từ thập niên 1930, trước khi penicillin vào lâm sàng."
    ]
   },
   {
@@ -1786,41 +1621,8 @@
    ],
    "c": 3,
    "why": [
-    "Klein and colleagues reported a 65% rise in defined daily doses, mostly from low- and middle-income countries. ⚠️ CHƯA XÁC MINH: This point has been matched to only one independent source.",
-    "Klein và cộng sự ghi nhận liều xác định hằng ngày (DDD) tăng 65%, chủ yếu ở các nước thu nhập thấp và trung bình. ⚠️ CHƯA XÁC MINH: Ý này mới được đối chiếu với một nguồn độc lập."
-   ]
-  },
-  {
-   "id": "L1-m053",
-   "lec": "L1",
-   "topic": "burden",
-   "src": "L1 p.39",
-   "q": [
-    "What unit does the consumption chart use to compare countries?",
-    "Biểu đồ tiêu thụ dùng đơn vị nào để so sánh các nước?"
-   ],
-   "o": [
-    [
-     "Daily doses per 1,000 inhabitants",
-     "Số liều mỗi ngày trên 1.000 dân"
-    ],
-    [
-     "Tonnes of drug per hospital bed",
-     "Số tấn thuốc trên mỗi giường bệnh"
-    ],
-    [
-     "Deaths per 10,000 resistant cases",
-     "Số tử vong trên 10.000 ca kháng thuốc"
-    ],
-    [
-     "Money spent per prescribing doctor",
-     "Tiền chi trên mỗi bác sĩ kê đơn"
-    ]
-   ],
-   "c": 0,
-   "why": [
-    "Defined daily doses per 1,000 inhabitants per day adjusts for population size.",
-    "Liều xác định hằng ngày trên 1.000 dân mỗi ngày đã hiệu chỉnh theo quy mô dân số."
+    "Klein and colleagues reported a 65% rise in defined daily doses, mostly from low- and middle-income countries.",
+    "Klein và cộng sự ghi nhận liều xác định hằng ngày (DDD) tăng 65%, chủ yếu ở các nước thu nhập thấp và trung bình."
    ]
   },
   {
@@ -1885,8 +1687,8 @@
    ],
    "c": 0,
    "why": [
-    "The GBD analysis estimated 1.27 million attributable and 4.95 million associated deaths. ⚠️ CHƯA XÁC MINH: This point has been matched to only one independent source.",
-    "Phân tích GBD ước tính 1,27 triệu ca quy trực tiếp và 4,95 triệu ca có liên quan. ⚠️ CHƯA XÁC MINH: Ý này mới được đối chiếu với một nguồn độc lập."
+    "The GBD analysis estimated 1.27 million attributable and 4.95 million associated deaths.",
+    "Phân tích GBD ước tính 1,27 triệu ca quy trực tiếp và 4,95 triệu ca có liên quan."
    ]
   },
   {
@@ -1900,26 +1702,26 @@
    ],
    "o": [
     [
-     "A four-membered lactam ring",
-     "Vòng lactam bốn cạnh"
+     "A four-membered cyclic amide ring",
+     "Vòng amide kín bốn cạnh"
     ],
     [
-     "A nitroimidazole five-membered ring",
-     "Vòng nitroimidazole năm cạnh"
-    ],
-    [
-     "Four fused six-membered rings",
-     "Bốn vòng sáu cạnh ngưng tụ"
+     "A nitro-substituted five-membered imidazole ring",
+     "Vòng imidazole năm cạnh mang nhóm nitro"
     ],
     [
      "A large macrocyclic lactone ring",
-     "Vòng lactone lớn"
+     "Vòng lactone đại phân tử"
+    ],
+    [
+     "Four linearly fused six-membered rings",
+     "Bốn vòng sáu cạnh ngưng tụ thẳng hàng"
     ]
    ],
    "c": 0,
    "why": [
-    "Penicillins, cephalosporins, carbapenems and monobactams all contain the β-lactam ring.",
-    "Penicillin, cephalosporin, carbapenem và monobactam đều có vòng β-lactam."
+    "The β-lactam ring is a four-membered cyclic amide shared by penicillins, cephalosporins, carbapenems and monobactams.",
+    "Vòng β-lactam là amide vòng bốn cạnh, có ở penicillin, cephalosporin, carbapenem và monobactam."
    ]
   },
   {
@@ -2017,8 +1819,8 @@
    ],
    "c": 0,
    "why": [
-    "They block two successive enzymes of the folate pathway. ⚠️ CHƯA XÁC MINH: This point has been matched to only one independent source.",
-    "Chúng chặn hai enzyme liên tiếp trong con đường folate. ⚠️ CHƯA XÁC MINH: Ý này mới được đối chiếu với một nguồn độc lập."
+    "They block two successive enzymes of the folate pathway.",
+    "Chúng chặn hai enzyme liên tiếp trong con đường folate."
    ]
   },
   {
@@ -2121,39 +1923,6 @@
    ]
   },
   {
-   "id": "L1-m063",
-   "lec": "L1",
-   "topic": "mechanisms",
-   "src": "L1 p.44",
-   "q": [
-    "Which mechanism do β-lactamases use against β-lactam antibiotics?",
-    "β-lactamase chống lại kháng sinh β-lactam bằng cơ chế nào?"
-   ],
-   "o": [
-    [
-     "Methylation of 23S rRNA",
-     "Methyl hóa 23S rRNA"
-    ],
-    [
-     "Active pumping out of the drug",
-     "Bơm chủ động thuốc ra ngoài"
-    ],
-    [
-     "Phosphorylation of the drug",
-     "Phosphoryl hóa thuốc"
-    ],
-    [
-     "Hydrolysis of the β-lactam ring",
-     "Thủy phân vòng β-lactam"
-    ]
-   ],
-   "c": 3,
-   "why": [
-    "β-lactamases destroy the drug by hydrolysis; phosphorylation is typical of some aminoglycoside-modifying enzymes.",
-    "β-lactamase phá thuốc bằng thủy phân; phosphoryl hóa đặc trưng cho một số enzyme biến đổi aminoglycoside."
-   ]
-  },
-  {
    "id": "L1-m064",
    "lec": "L1",
    "topic": "mechanisms",
@@ -2164,20 +1933,20 @@
    ],
    "o": [
     [
-     "A previously susceptible bacterium gains it by mutation or new DNA",
-     "Vi khuẩn vốn nhạy cảm có được nhờ đột biến hoặc DNA mới"
+     "A susceptible strain gains it by mutation or new DNA",
+     "Chủng vốn nhạy có được nhờ đột biến hoặc DNA mới"
     ],
     [
-     "It disappears as soon as the antibiotic touches the cell",
-     "Nó biến mất ngay khi kháng sinh chạm tế bào"
+     "All strains of the species have it from their usual genes",
+     "Mọi chủng của loài đều có nhờ bộ gen thông thường"
     ],
     [
-     "It can be passed only to daughter cells and never sideways",
-     "Chỉ truyền cho tế bào con, không bao giờ truyền ngang"
+     "It lasts only while the drug is present and needs no genes",
+     "Chỉ tồn tại khi có thuốc và không cần gen nào"
     ],
     [
-     "Every member of the species has carried it since the species first arose",
-     "Mọi cá thể trong loài đã mang sẵn đặc tính này từ khi loài mới hình thành"
+     "It arises only by gene transfer and never by mutation",
+     "Chỉ xuất hiện do chuyển gen, không bao giờ do đột biến"
     ]
    ],
    "c": 0,
@@ -2230,20 +1999,20 @@
    ],
    "o": [
     [
-     "It stops susceptible cells from ever dying",
-     "Ngăn tế bào nhạy cảm bị chết"
+     "It directs each cell to make exactly the needed mutation",
+     "Nó điều khiển mỗi tế bào tạo đúng đột biến cần thiết"
     ],
     [
-     "It removes all mutations from the population",
-     "Loại bỏ mọi đột biến khỏi quần thể"
+     "It turns all cells resistant without any genetic change",
+     "Nó làm mọi tế bào kháng thuốc mà không đổi gen"
     ],
     [
-     "It turns every cell resistant at the same moment",
-     "Biến mọi tế bào thành kháng thuốc cùng lúc"
+     "It lowers the mutation rate of the surviving cells to zero",
+     "Nó hạ tần số đột biến của tế bào sống sót về không"
     ],
     [
-     "It selects resistant variants that then multiply",
-     "Chọn lọc các biến thể kháng thuốc rồi chúng nhân lên"
+     "It selects pre-existing resistant variants that multiply",
+     "Nó chọn lọc biến thể kháng có sẵn để chúng nhân lên"
     ]
    ],
    "c": 3,
@@ -2319,39 +2088,6 @@
    ]
   },
   {
-   "id": "L1-m069",
-   "lec": "L1",
-   "topic": "hgt",
-   "src": "L1 p.48",
-   "q": [
-    "Which three processes move DNA from one bacterium to another?",
-    "Ba quá trình nào chuyển DNA từ vi khuẩn này sang vi khuẩn khác?"
-   ],
-   "o": [
-    [
-     "Transcription, translation and replication",
-     "Phiên mã, dịch mã và nhân đôi"
-    ],
-    [
-     "Transformation, transduction and conjugation",
-     "Biến nạp, tải nạp và tiếp hợp"
-    ],
-    [
-     "Transposition, integration and excision",
-     "Chuyển vị, tích hợp và cắt rời"
-    ],
-    [
-     "Fragmentation, ligation and sequencing",
-     "Cắt nhỏ, nối và giải trình tự"
-    ]
-   ],
-   "c": 1,
-   "why": [
-    "These are the three canonical routes of horizontal gene transfer. ⚠️ CHƯA XÁC MINH: This point has been matched to only one independent source.",
-    "Đây là ba con đường chuyển gen ngang kinh điển. ⚠️ CHƯA XÁC MINH: Ý này mới được đối chiếu với một nguồn độc lập."
-   ]
-  },
-  {
    "id": "L1-m070",
    "lec": "L1",
    "topic": "hgt",
@@ -2423,25 +2159,25 @@
    "topic": "hgt",
    "src": "L1 p.49",
    "q": [
-    "Which is a genomic island as understood in bacteriology?",
-    "Theo vi khuẩn học, đảo gen (genomic island) là gì?"
+    "What is a genomic island in bacteriology?",
+    "Đảo gen (genomic island) trong vi khuẩn học là gì?"
    ],
    "o": [
     [
-     "A colony that grows apart from the others on a plate",
-     "Một khuẩn lạc mọc tách biệt trên đĩa"
+     "A small circular plasmid that replicates on its own",
+     "Một plasmid vòng nhỏ tự nhân đôi độc lập"
     ],
     [
      "A horizontally acquired block of genes in the chromosome",
      "Một khối gen nhận theo chiều ngang nằm trên nhiễm sắc thể"
     ],
     [
-     "A region of the genome that has never encoded any protein or RNA",
-     "Một vùng genome chưa bao giờ mã hóa bất kỳ protein hay RNA nào"
+     "A set of core genes inherited by every strain of a species",
+     "Một nhóm gen lõi di truyền ở mọi chủng của loài"
     ],
     [
-     "A short primer binding site used in RAPD-PCR",
-     "Một vị trí gắn mồi ngắn dùng trong RAPD-PCR"
+     "A cassette array that lacks any integrase or flanking site",
+     "Một dãy cassette không có integrase hay vị trí kề bên"
     ]
    ],
    "c": 1,
@@ -2461,20 +2197,20 @@
    ],
    "o": [
     [
-     "They are proteins that destroy every antibiotic directly",
-     "Là protein trực tiếp phá hủy mọi kháng sinh"
+     "They integrate every resistance gene permanently into the chromosome",
+     "Chúng gắn vĩnh viễn mọi gen kháng vào nhiễm sắc thể"
     ],
     [
-     "They are part of the chromosome and cannot leave the cell",
-     "Là một phần nhiễm sắc thể và không rời được tế bào"
+     "They are passed only to daughter cells during normal division",
+     "Chúng chỉ truyền cho tế bào con khi phân chia bình thường"
     ],
     [
-     "They exist only in bacteria that never met antibiotics",
-     "Chỉ có ở vi khuẩn chưa từng gặp kháng sinh"
+     "They carry the core genes that every cell needs to stay alive",
+     "Chúng mang các gen lõi mà mọi tế bào cần để sống"
     ],
     [
      "They replicate on their own and can carry genes between cells",
-     "Tự nhân đôi được và mang gen đi giữa các tế bào"
+     "Chúng tự nhân đôi và có thể mang gen giữa các tế bào"
     ]
    ],
    "c": 3,
@@ -2578,8 +2314,8 @@
    ],
    "c": 1,
    "why": [
-    "Replicative transposition increases copy number; cut-and-paste relocates the element. ⚠️ CHƯA XÁC MINH: This point has been matched to only one independent source.",
-    "Chuyển vị sao chép làm tăng số bản; cắt-dán chỉ dời vị trí. ⚠️ CHƯA XÁC MINH: Ý này mới được đối chiếu với một nguồn độc lập."
+    "Replicative transposition increases copy number; cut-and-paste relocates the element.",
+    "Chuyển vị sao chép làm tăng số bản; cắt-dán chỉ dời vị trí."
    ]
   },
   {
@@ -2654,43 +2390,14 @@
    "topic": "hgt",
    "src": "L1 p.54",
    "q": [
-    "Uptake of free DNA released from a dead donor cell is called what?",
-    "Việc thu nhận DNA tự do phóng ra từ tế bào cho đã chết gọi là gì?"
+    "DNA released by dead donor cells makes recipients resistant, and adding DNase stops the transfer. Which route is this?",
+    "DNA do tế bào cho đã chết giải phóng làm tế bào nhận trở nên kháng, và thêm DNase thì sự chuyển gen dừng lại. Đây là con đường nào?"
    ],
    "o": [
     [
      "Transduction",
      "Tải nạp"
     ],
-    [
-     "Transformation",
-     "Biến nạp"
-    ],
-    [
-     "Translation",
-     "Dịch mã"
-    ],
-    [
-     "Conjugation",
-     "Tiếp hợp"
-    ]
-   ],
-   "c": 1,
-   "why": [
-    "Naturally competent bacteria import and recombine naked DNA.",
-    "Vi khuẩn có khả năng khả biến tự nhiên đưa DNA trần vào và tái tổ hợp."
-   ]
-  },
-  {
-   "id": "L1-m080",
-   "lec": "L1",
-   "topic": "hgt",
-   "src": "L1 p.54",
-   "q": [
-    "Which transfer route uses a bacteriophage as the carrier?",
-    "Con đường chuyển gen nào dùng bacteriophage làm vật mang?"
-   ],
-   "o": [
     [
      "Transformation",
      "Biến nạp"
@@ -2702,16 +2409,12 @@
     [
      "Transposition",
      "Chuyển vị"
-    ],
-    [
-     "Transduction",
-     "Tải nạp"
     ]
    ],
-   "c": 3,
+   "c": 1,
    "why": [
-    "A phage particle packages donor DNA and injects it into a recipient.",
-    "Hạt phage đóng gói DNA của tế bào cho và bơm vào tế bào nhận."
+    "Only naked DNA is exposed to DNase. DNA inside a phage capsid or passed through cell contact is protected.",
+    "Chỉ DNA trần mới bị DNase phân hủy. DNA trong vỏ capsid của phage hoặc truyền qua tiếp xúc tế bào được bảo vệ."
    ]
   },
   {
@@ -2842,8 +2545,8 @@
    ],
    "c": 2,
    "why": [
-    "Contigs keep neighbouring regulatory and mobile element sequences. ⚠️ CHƯA XÁC MINH: This point has been matched to only one independent source.",
-    "Contig giữ được trình tự điều hòa và yếu tố di động lân cận. ⚠️ CHƯA XÁC MINH: Ý này mới được đối chiếu với một nguồn độc lập."
+    "Contigs keep neighbouring regulatory and mobile element sequences.",
+    "Contig giữ được trình tự điều hòa và yếu tố di động lân cận."
    ]
   },
   {
@@ -2946,39 +2649,6 @@
    ]
   },
   {
-   "id": "L1-m088",
-   "lec": "L1",
-   "topic": "databases",
-   "src": "L1 p.60",
-   "q": [
-    "Which statement about ARDB, listed on the slide, is correct?",
-    "Phát biểu nào đúng về ARDB, được liệt kê trên slide?"
-   ],
-   "o": [
-    [
-     "It is a phage library used to treat infections",
-     "Là thư viện phage dùng để điều trị nhiễm khuẩn"
-    ],
-    [
-     "It is a protocol for running PFGE in surveillance",
-     "Là quy trình chạy PFGE trong giám sát"
-    ],
-    [
-     "It is the newest database, released after CARD 2023",
-     "Là cơ sở dữ liệu mới nhất, ra sau CARD 2023"
-    ],
-    [
-     "It is a legacy database that CARD has superseded",
-     "Là cơ sở dữ liệu cũ, đã được CARD thay thế"
-    ]
-   ],
-   "c": 3,
-   "why": [
-    "ARDB was published in 2009 and is no longer maintained; users should prefer current resources.",
-    "ARDB công bố năm 2009 và không còn được duy trì; nên dùng nguồn hiện hành."
-   ]
-  },
-  {
    "id": "L1-m089",
    "lec": "L1",
    "topic": "databases",
@@ -3045,63 +2715,30 @@
    ]
   },
   {
-   "id": "L1-m091",
-   "lec": "L1",
-   "topic": "databases",
-   "src": "L1 p.62",
-   "q": [
-    "Which listed tool applies deep learning to predict resistance genes from metagenomic data?",
-    "Công cụ nào được liệt kê dùng học sâu để dự đoán gen kháng từ dữ liệu metagenome?"
-   ],
-   "o": [
-    [
-     "ARG-ANNOT",
-     "ARG-ANNOT"
-    ],
-    [
-     "RGI",
-     "RGI"
-    ],
-    [
-     "SRST2",
-     "SRST2"
-    ],
-    [
-     "DeepARG",
-     "DeepARG"
-    ]
-   ],
-   "c": 3,
-   "why": [
-    "DeepARG learns from sequence similarity features instead of a best-hit cut-off (the slide spells it DeepArgs).",
-    "DeepARG học từ đặc trưng tương đồng trình tự thay vì chỉ lấy kết quả khớp nhất (slide ghi là DeepArgs)."
-   ]
-  },
-  {
    "id": "L1-m092",
    "lec": "L1",
    "topic": "databases",
    "src": "L1 p.62",
    "q": [
-    "What does SRST2 take as its direct input approach?",
-    "SRST2 xử lý trực tiếp theo cách nào?"
+    "How does SRST2 detect resistance genes?",
+    "SRST2 phát hiện gen kháng thuốc bằng cách nào?"
    ],
    "o": [
     [
-     "Mapping sequencing reads to curated databases",
-     "Ánh xạ read vào cơ sở dữ liệu hiệu đính"
+     "It maps sequencing reads to curated databases",
+     "Nó gióng các read giải trình tự lên cơ sở dữ liệu đã hiệu đính"
     ],
     [
-     "Measuring turbidity of liquid cultures",
-     "Đo độ đục của môi trường lỏng"
+     "It assembles contigs first and then searches them",
+     "Nó lắp ráp contig trước rồi mới tìm trên contig"
     ],
     [
-     "Reading the positions of bands on a PFGE gel image",
-     "Đọc vị trí các băng trên ảnh chụp gel điện di PFGE"
+     "It selects cloned fragments that make a host resistant",
+     "Nó chọn các đoạn nhân dòng làm vật chủ kháng thuốc"
     ],
     [
-     "Modelling protein folding from scratch",
-     "Mô phỏng gấp cuộn protein từ đầu"
+     "It hybridises amplified genes to probes on a strip",
+     "Nó lai gen đã khuếch đại với mẫu dò trên thanh giấy"
     ]
    ],
    "c": 0,
@@ -3238,41 +2875,8 @@
    ],
    "c": 2,
    "why": [
-    "ESBLs also hydrolyse aztreonam and are frequently plasmid encoded.",
-    "ESBL còn thủy phân aztreonam và thường nằm trên plasmid."
-   ]
-  },
-  {
-   "id": "L1-m097",
-   "lec": "L1",
-   "topic": "betalactamase",
-   "src": "L1 p.67",
-   "q": [
-    "Which change turns a broad-spectrum TEM enzyme into a TEM-type ESBL?",
-    "Thay đổi nào biến enzyme TEM phổ rộng thành ESBL kiểu TEM?"
-   ],
-   "o": [
-    [
-     "Transformation",
-     "Biến nạp"
-    ],
-    [
-     "Glycosylation",
-     "Glycosyl hóa"
-    ],
-    [
-     "Efflux",
-     "Bơm đẩy"
-    ],
-    [
-     "Mutation",
-     "Đột biến"
-    ]
-   ],
-   "c": 3,
-   "why": [
-    "TEM-type ESBLs arise from point mutations, whereas the parent TEM gene spreads on plasmids.",
-    "ESBL kiểu TEM xuất hiện do đột biến điểm, còn gen TEM gốc lan truyền trên plasmid."
+    "Classical ESBLs hydrolyse third-generation cephalosporins and aztreonam and are inhibited by clavulanic acid (Paterson and Bonomo 2005, Clin Microbiol Rev 18:657). They are frequently plasmid encoded. One textbook words the ESBL definition as resistant to clavulanate, but the standard definition used here is the one in the primary review.",
+    "ESBL điển hình thủy phân cephalosporin thế hệ ba và aztreonam và bị acid clavulanic ức chế (Paterson và Bonomo 2005, Clin Microbiol Rev 18:657). Chúng thường nằm trên plasmid. Một giáo trình diễn đạt định nghĩa ESBL là kháng clavulanate, nhưng định nghĩa chuẩn dùng ở đây là định nghĩa trong bài tổng quan gốc."
    ]
   },
   {
@@ -3375,69 +2979,36 @@
    ]
   },
   {
-   "id": "L1-m101",
-   "lec": "L1",
-   "topic": "cre",
-   "src": "L1 p.69",
-   "q": [
-    "Where were KPC carbapenemases first identified?",
-    "KPC được phát hiện đầu tiên ở đâu?"
-   ],
-   "o": [
-    [
-     "China, 2004",
-     "Trung Quốc, 2004"
-    ],
-    [
-     "India, 2009",
-     "Ấn Độ, 2009"
-    ],
-    [
-     "Greece, 2007",
-     "Hy Lạp, 2007"
-    ],
-    [
-     "The United States, 1996",
-     "Hoa Kỳ, 1996"
-    ]
-   ],
-   "c": 3,
-   "why": [
-    "KPC was first reported from an isolate collected in the USA in 1996 and then spread internationally.",
-    "KPC được ghi nhận đầu tiên từ chủng phân lập ở Mỹ năm 1996 rồi lan ra quốc tế."
-   ]
-  },
-  {
    "id": "L1-m102",
    "lec": "L1",
    "topic": "cre",
    "src": "L1 p.69",
    "q": [
-    "What does the KPC map show about global distribution?",
-    "Bản đồ KPC cho thấy gì về phân bố toàn cầu?"
+    "A hospital in a country where KPC is only sporadic detects a KPC producer. What should be checked first?",
+    "Một bệnh viện ở nước chỉ có KPC rải rác phát hiện một chủng sinh KPC. Cần kiểm tra điều gì trước tiên?"
    ],
    "o": [
     [
-     "Every country has the same level of KPC endemicity",
-     "Mọi nước có mức lưu hành KPC như nhau"
+     "Conversion of the chromosomal SHV gene into a KPC gene",
+     "Sự biến đổi gen SHV trên nhiễm sắc thể thành gen KPC"
     ],
     [
-     "KPC has been eradicated wherever it had appeared",
-     "KPC đã bị loại trừ ở mọi nơi từng xuất hiện"
+     "Laboratory error, as KPC cannot occur outside endemic areas",
+     "Lỗi phòng xét nghiệm, vì KPC không thể có ngoài vùng lưu hành"
     ],
     [
-     "KPC has never been detected in any country outside North America",
-     "KPC chưa từng được phát hiện ở bất kỳ nước nào ngoài khu vực Bắc Mỹ"
+     "Intrinsic carriage, as every Klebsiella strain encodes KPC",
+     "Khả năng có sẵn, vì mọi chủng Klebsiella đều mã hóa KPC"
     ],
     [
-     "Endemicity differs greatly between countries and regions",
-     "Mức lưu hành khác nhau nhiều giữa các nước và vùng"
+     "Recent travel or transfer from an area where KPC is endemic",
+     "Việc đi lại hoặc chuyển viện gần đây từ vùng KPC lưu hành"
     ]
    ],
    "c": 3,
    "why": [
-    "Some countries are endemic while others report sporadic or imported cases.",
-    "Có nước lưu hành dịch, có nước chỉ có ca lẻ tẻ hoặc nhập khẩu."
+    "The KPC map shows uneven endemicity with imported cases, so travel and patient transfer are the first leads; local spread must then be excluded.",
+    "Bản đồ KPC cho thấy mức lưu hành không đều và có ca nhập, nên đi lại và chuyển viện là đầu mối đầu tiên; sau đó phải loại trừ lây tại chỗ."
    ]
   },
   {
@@ -3471,39 +3042,6 @@
    "why": [
     "IMP, VIM, NDM and others are class B enzymes.",
     "IMP, VIM, NDM và một số khác là enzyme lớp B."
-   ]
-  },
-  {
-   "id": "L1-m104",
-   "lec": "L1",
-   "topic": "cre",
-   "src": "L1 p.70",
-   "q": [
-    "NDM-1 was first characterised in which organism and setting?",
-    "NDM-1 được mô tả đầu tiên ở vi khuẩn nào, trong bối cảnh nào?"
-   ],
-   "o": [
-    [
-     "K. pneumoniae ST14 from a patient who had been in India",
-     "K. pneumoniae ST14 ở người bệnh từng đến Ấn Độ"
-    ],
-    [
-     "E. coli ST131 from a poultry farm worker living in southern Sweden",
-     "E. coli ST131 ở một công nhân trại gia cầm sống tại miền nam Thụy Điển"
-    ],
-    [
-     "S. aureus ST30 from a patient who had been in Brazil",
-     "S. aureus ST30 ở người bệnh từng đến Brazil"
-    ],
-    [
-     "Enterococcus faecium from a dialysis unit in Japan",
-     "Enterococcus faecium từ đơn vị lọc máu ở Nhật"
-    ]
-   ],
-   "c": 0,
-   "why": [
-    "Yong and colleagues described it in 2009 in a Swedish patient who acquired the infection in New Delhi.",
-    "Yong và cộng sự mô tả năm 2009 ở người bệnh Thụy Điển mắc nhiễm khuẩn tại New Delhi."
    ]
   },
   {
@@ -3550,16 +3088,16 @@
    ],
    "o": [
     [
-     "The gene becomes permanently silenced and can no longer cause any resistance",
-     "Gen bị tắt vĩnh viễn và từ đó không còn gây ra bất kỳ sự đề kháng nào"
+     "The gene can no longer be passed on to daughter cells at division",
+     "Gen không còn được truyền cho tế bào con khi phân chia"
     ],
     [
-     "The host species is converted into a Gram-positive coccus",
-     "Loài chủ biến thành cầu khuẩn Gram dương"
+     "The gene can no longer be detected by PCR or by genome sequencing",
+     "Gen không còn phát hiện được bằng PCR hay giải trình tự"
     ],
     [
-     "The gene turns into an aminoglycoside-modifying enzyme",
-     "Gen biến thành enzyme biến đổi aminoglycoside"
+     "The gene stops conferring resistance once it has left the plasmid",
+     "Gen mất khả năng gây kháng khi đã rời khỏi plasmid"
     ],
     [
      "The gene can persist stably and be missed if only plasmids are tracked",
@@ -3771,39 +3309,6 @@
    ]
   },
   {
-   "id": "L1-m113",
-   "lec": "L1",
-   "topic": "saureus",
-   "src": "L1 p.76",
-   "q": [
-    "How do mobile genetic elements shape S. aureus evolution?",
-    "Yếu tố di truyền vận động định hình tiến hóa S. aureus thế nào?"
-   ],
-   "o": [
-    [
-     "They act only in laboratory strains and never in patients",
-     "Chỉ hoạt động ở chủng phòng thí nghiệm, không ở người bệnh"
-    ],
-    [
-     "They replace the need for any chromosomal gene",
-     "Thay thế mọi nhu cầu về gen trên nhiễm sắc thể"
-    ],
-    [
-     "They keep every lineage genetically identical over time",
-     "Giữ mọi dòng giống hệt nhau theo thời gian"
-    ],
-    [
-     "They add virulence and resistance genes to successful lineages",
-     "Bổ sung gen độc lực và kháng thuốc cho các dòng thành công"
-    ]
-   ],
-   "c": 3,
-   "why": [
-    "Each lineage shows its own combination of plasmids, phages, islands and SCCmec.",
-    "Mỗi dòng có tổ hợp plasmid, phage, đảo gen và SCCmec riêng."
-   ]
-  },
-  {
    "id": "L1-m114",
    "lec": "L1",
    "topic": "saureus",
@@ -3837,102 +3342,36 @@
    ]
   },
   {
-   "id": "L1-m115",
-   "lec": "L1",
-   "topic": "saureus",
-   "src": "L1 p.78",
-   "q": [
-    "In which year was the first vancomycin-resistant S. aureus (VRSA) infection documented?",
-    "Ca nhiễm S. aureus kháng vancomycin (VRSA) đầu tiên được ghi nhận vào năm nào?"
-   ],
-   "o": [
-    [
-     "2000",
-     "2000"
-    ],
-    [
-     "2002",
-     "2002"
-    ],
-    [
-     "1961",
-     "1961"
-    ],
-    [
-     "1988",
-     "1988"
-    ]
-   ],
-   "c": 1,
-   "why": [
-    "CDC reported the first VRSA in 2002; the slide's arrow labelled 2000 is inaccurate.",
-    "CDC báo cáo ca VRSA đầu tiên năm 2002; mốc 2000 trên slide không chính xác."
-   ]
-  },
-  {
-   "id": "L1-m116",
-   "lec": "L1",
-   "topic": "saureus",
-   "src": "L1 p.78",
-   "q": [
-    "When was methicillin-resistant S. aureus first reported?",
-    "MRSA được báo cáo đầu tiên khi nào?"
-   ],
-   "o": [
-    [
-     "Early 1930s",
-     "Đầu thập niên 1930"
-    ],
-    [
-     "Early 1960s",
-     "Đầu thập niên 1960"
-    ],
-    [
-     "Early 2000s",
-     "Đầu thập niên 2000"
-    ],
-    [
-     "Late 1980s",
-     "Cuối thập niên 1980"
-    ]
-   ],
-   "c": 1,
-   "why": [
-    "MRSA was reported in 1961, soon after methicillin entered use.",
-    "MRSA được báo cáo năm 1961, ngay sau khi methicillin được dùng."
-   ]
-  },
-  {
    "id": "L1-m117",
    "lec": "L1",
    "topic": "saureus",
    "src": "L1 p.78",
    "q": [
-    "What does VISA stand for?",
-    "VISA là viết tắt của loại vi khuẩn nào?"
+    "How does VISA typically differ from vanA-type VRSA?",
+    "VISA thường khác VRSA kiểu vanA ở điểm nào?"
    ],
    "o": [
     [
-     "Vancomycin-inducible S. agalactiae",
-     "S. agalactiae cảm ứng bởi vancomycin"
+     "VISA carries the vanA cluster, but the genes are silent",
+     "VISA mang cụm vanA nhưng các gen không biểu hiện"
     ],
     [
-     "Vancomycin-inactivating S. anginosus",
-     "S. anginosus bất hoạt vancomycin"
+     "VISA has higher vancomycin MICs than any VRSA strain",
+     "VISA có MIC vancomycin cao hơn mọi chủng VRSA"
     ],
     [
-     "Virulence-increased S. aureus",
-     "S. aureus tăng độc lực"
+     "VISA results from a plasmid received from an enterococcus",
+     "VISA do nhận một plasmid từ cầu khuẩn đường ruột"
     ],
     [
-     "Vancomycin-intermediate S. aureus",
-     "S. aureus nhạy trung gian với vancomycin"
+     "VISA arises by chromosomal changes, often with a thick wall",
+     "VISA hình thành do biến đổi nhiễm sắc thể, thường dày vách"
     ]
    ],
    "c": 3,
    "why": [
-    "VISA was first described from Japan in the late 1990s.",
-    "VISA được mô tả đầu tiên ở Nhật vào cuối thập niên 1990."
+    "VISA is intermediate resistance built from the strain's own mutations, whereas VRSA is high-level resistance from the acquired vanA genes.",
+    "VISA là kháng mức trung gian do đột biến của chính chủng, còn VRSA kháng mức cao nhờ gen vanA nhận từ bên ngoài."
    ]
   },
   {
@@ -3941,31 +3380,31 @@
    "topic": "saureus",
    "src": "L1 p.79",
    "q": [
-    "What does the MRSA prevalence map illustrate?",
-    "Bản đồ tỷ lệ lưu hành MRSA minh họa điều gì?"
+    "A world map shows a national MRSA proportion for your country. How should a hospital use it?",
+    "Bản đồ thế giới cho biết tỷ lệ MRSA của nước bạn. Bệnh viện nên dùng số liệu này thế nào?"
    ],
    "o": [
     [
-     "MRSA is equally common in all countries",
-     "MRSA phổ biến như nhau ở mọi nước"
+     "As the exact risk for each patient admitted to the hospital",
+     "Như nguy cơ chính xác của từng người bệnh nhập viện"
     ],
     [
-     "MRSA has disappeared from North America",
-     "MRSA đã biến mất khỏi Bắc Mỹ"
+     "As the proportion of vancomycin resistance in the same area",
+     "Như tỷ lệ kháng vancomycin trong cùng khu vực"
     ],
     [
-     "MRSA occurs only in countries of the Southern Hemisphere",
-     "MRSA chỉ xuất hiện ở các quốc gia thuộc Nam bán cầu"
+     "As the yearly count of all S. aureus infections in the country",
+     "Như tổng số ca nhiễm S. aureus trong nước mỗi năm"
     ],
     [
-     "MRSA proportions vary widely between countries",
-     "Tỷ lệ MRSA khác nhau rất nhiều giữa các nước"
+     "As background only, checked against current local data",
+     "Chỉ để tham khảo, đối chiếu với số liệu tại chỗ hiện hành"
     ]
    ],
    "c": 3,
    "why": [
-    "Local surveillance matters because the proportion differs by country and time.",
-    "Cần giám sát tại chỗ vì tỷ lệ khác nhau theo nước và thời gian."
+    "The map shows that MRSA proportions differ widely, but a national figure does not describe one hospital or one year, so local surveillance guides therapy.",
+    "Bản đồ cho thấy tỷ lệ MRSA khác nhau rất nhiều, nhưng số liệu quốc gia không mô tả một bệnh viện hay một năm cụ thể, nên giám sát tại chỗ mới định hướng điều trị."
    ]
   },
   {
@@ -4063,8 +3502,8 @@
    ],
    "c": 1,
    "why": [
-    "Erm methylases modify 23S rRNA; blaZ is a β-lactamase, gyrA a gyrase subunit, dfrB a DHFR. ⚠️ CHƯA XÁC MINH: This point has been matched to only one independent source.",
-    "Methylase Erm biến đổi 23S rRNA; blaZ là β-lactamase, gyrA là tiểu đơn vị gyrase, dfrB là DHFR. ⚠️ CHƯA XÁC MINH: Ý này mới được đối chiếu với một nguồn độc lập."
+    "Erm methylases modify 23S rRNA; blaZ is a β-lactamase, gyrA a gyrase subunit, dfrB a DHFR.",
+    "Methylase Erm biến đổi 23S rRNA; blaZ là β-lactamase, gyrA là tiểu đơn vị gyrase, dfrB là DHFR."
    ]
   },
   {
@@ -4131,39 +3570,6 @@
    "why": [
     "lukSF genes on a prophage are a common marker of community-associated MRSA.",
     "Gen lukSF trên prophage là dấu ấn thường gặp của MRSA cộng đồng."
-   ]
-  },
-  {
-   "id": "L1-m124",
-   "lec": "L1",
-   "topic": "mrsaevo",
-   "src": "L1 p.81",
-   "q": [
-    "The Southwest Pacific clone is linked in the lecture to which background?",
-    "Trong bài, clone Southwest Pacific gắn với nền di truyền nào?"
-   ],
-   "o": [
-    [
-     "ST5-MRSA-II",
-     "ST5-MRSA-II"
-    ],
-    [
-     "ST239-MRSA-III",
-     "ST239-MRSA-III"
-    ],
-    [
-     "ST8-MRSA-I",
-     "ST8-MRSA-I"
-    ],
-    [
-     "ST30-MRSA-IV",
-     "ST30-MRSA-IV"
-    ]
-   ],
-   "c": 3,
-   "why": [
-    "Community ST30 MRSA with SCCmec IV and PVL relates to the historical 80/81 lineage.",
-    "MRSA cộng đồng ST30 mang SCCmec IV và PVL có liên hệ với dòng 80/81 trong lịch sử."
    ]
   },
   {
@@ -4304,21 +3710,21 @@
    "topic": "mrsaevo",
    "src": "L1 p.84",
    "q": [
-    "From which donor did S. aureus acquire vanA in the VRSA pathway?",
-    "Trong con đường hình thành VRSA, S. aureus nhận vanA từ sinh vật cho nào?"
+    "In the VRSA pathway shown in the lecture, which donor supplied the vanA genes to MRSA?",
+    "Trong con đường hình thành VRSA ở bài giảng, sinh vật cho nào đã cung cấp gen vanA cho MRSA?"
    ],
    "o": [
     [
-     "Pseudomonas",
-     "Pseudomonas"
+     "Streptococcus",
+     "Streptococcus"
     ],
     [
-     "Klebsiella",
-     "Klebsiella"
+     "Clostridioides",
+     "Clostridioides"
     ],
     [
-     "Acinetobacter",
-     "Acinetobacter"
+     "Bacillus",
+     "Bacillus"
     ],
     [
      "Enterococcus",
@@ -4375,26 +3781,26 @@
    ],
    "o": [
     [
-     "To maximise the volume of antibiotics sold",
-     "Tối đa hóa lượng kháng sinh bán ra"
+     "To replace every broad-spectrum drug with a new one",
+     "Thay mọi thuốc phổ rộng bằng một thuốc mới"
     ],
     [
      "To ensure antimicrobials are used appropriately",
-     "Bảo đảm thuốc kháng khuẩn được dùng hợp lý"
+     "Bảo đảm thuốc kháng vi sinh vật được dùng hợp lý"
     ],
     [
-     "To replace laboratory diagnosis with broad-spectrum drugs",
-     "Thay chẩn đoán xét nghiệm bằng thuốc phổ rộng"
+     "To stop the use of antibiotics in all food animals",
+     "Ngừng dùng kháng sinh ở mọi vật nuôi làm thực phẩm"
     ],
     [
-     "To end surveillance of resistant infections",
-     "Chấm dứt giám sát nhiễm khuẩn kháng thuốc"
+     "To treat every fever early with a broad-spectrum drug",
+     "Điều trị sớm mọi ca sốt bằng thuốc phổ rộng"
     ]
    ],
    "c": 1,
    "why": [
-    "Stewardship reduces misuse and overuse in health care and agriculture.",
-    "Quản lý sử dụng giúp giảm lạm dụng trong y tế và nông nghiệp."
+    "Stewardship aims at the right drug, dose and duration only when needed, which limits selection for resistance.",
+    "Quản lý kháng sinh nhằm đúng thuốc, đúng liều, đúng thời gian và chỉ khi cần, nhờ đó hạn chế chọn lọc kháng thuốc."
    ]
   },
   {
@@ -4408,16 +3814,16 @@
    ],
    "o": [
     [
-     "A single laboratory for a whole continent",
-     "Một phòng thí nghiệm cho cả châu lục"
+     "Hospital, outpatient and emergency care",
+     "Chăm sóc nội trú, ngoại trú và cấp cứu"
     ],
     [
-     "One drug for one patient at one time",
-     "Một thuốc cho một người bệnh một lúc"
+     "Stewardship, vaccines and new drug discovery",
+     "Quản lý kháng sinh, vắc xin và tìm thuốc mới"
     ],
     [
-     "Surgery, radiology and pharmacy only",
-     "Chỉ ngoại khoa, chẩn đoán hình ảnh và dược"
+     "Laboratory, pharmacy and infection control",
+     "Phòng xét nghiệm, khoa dược và kiểm soát nhiễm khuẩn"
     ],
     [
      "Human, animal and environmental health",
@@ -4428,39 +3834,6 @@
    "why": [
     "Resistance genes and clones circulate across these connected habitats.",
     "Gen và clone kháng thuốc lưu chuyển giữa các môi trường liên thông này."
-   ]
-  },
-  {
-   "id": "L1-m133",
-   "lec": "L1",
-   "topic": "control",
-   "src": "L1 p.86",
-   "q": [
-    "What is phage therapy?",
-    "Liệu pháp phage là gì?"
-   ],
-   "o": [
-    [
-     "Using radiation to sterilise the blood",
-     "Dùng phóng xạ để tiệt trùng máu"
-    ],
-    [
-     "Using vaccines to block viral entry",
-     "Dùng vắc-xin để chặn virus xâm nhập"
-    ],
-    [
-     "Using bacteriophages to kill target bacteria",
-     "Dùng bacteriophage để tiêu diệt vi khuẩn đích"
-    ],
-    [
-     "Using bacteria to digest human cells",
-     "Dùng vi khuẩn để tiêu hóa tế bào người"
-    ]
-   ],
-   "c": 2,
-   "why": [
-    "Lytic phages infect and lyse specific hosts; clinical evidence is still being built.",
-    "Phage ly giải nhiễm và phá vật chủ đặc hiệu; bằng chứng lâm sàng vẫn đang được xây dựng."
    ]
   },
   {
@@ -4492,8 +3865,8 @@
    ],
    "c": 1,
    "why": [
-    "Targeting a resistance or virulence gene gives sequence-specific killing. ⚠️ CHƯA XÁC MINH: This point has been matched to only one independent source.",
-    "Nhắm vào gen kháng hoặc độc lực cho tác dụng diệt đặc hiệu trình tự. ⚠️ CHƯA XÁC MINH: Ý này mới được đối chiếu với một nguồn độc lập."
+    "Targeting a resistance or virulence gene gives sequence-specific killing.",
+    "Nhắm vào gen kháng hoặc độc lực cho tác dụng diệt đặc hiệu trình tự."
    ]
   },
   {
@@ -4507,20 +3880,20 @@
    ],
    "o": [
     [
-     "A PFGE pattern revealed it in an outbreak",
-     "Kiểu băng PFGE phát hiện nó trong vụ dịch"
+     "Functional metagenomics selected clones from soil DNA",
+     "Metagenomics chức năng chọn các clone từ DNA trong đất"
     ],
     [
-     "A new soil fungus was found growing on an old culture plate",
-     "Tìm thấy một loài nấm đất mới mọc trên đĩa nuôi cấy cũ"
+     "CRISPR screening cut essential genes one at a time",
+     "Sàng lọc CRISPR cắt lần lượt các gen thiết yếu"
     ],
     [
-     "A patient survey ranked old dyes by colour",
-     "Khảo sát người bệnh xếp hạng thuốc nhuộm cũ theo màu"
+     "Phage display picked peptides that bind the cell wall",
+     "Phage display chọn các peptide gắn vào vách tế bào"
     ],
     [
      "A deep neural network screened chemical libraries",
-     "Mạng nơ-ron sâu sàng lọc các thư viện hóa chất"
+     "Một mạng nơ-ron sâu sàng lọc các thư viện hóa chất"
     ]
    ],
    "c": 3,

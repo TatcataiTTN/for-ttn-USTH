@@ -152,7 +152,7 @@
    ],
    "o": [
     [
-     "People are randomised to a treatment or placebo and then followed",
+     "People are randomised to a treatment or a placebo and then followed",
      "Người tham gia được phân ngẫu nhiên vào nhóm điều trị hoặc giả dược rồi theo dõi"
     ],
     [
@@ -160,12 +160,12 @@
      "Người có và không có kết cục được so sánh về phơi nhiễm trước đó"
     ],
     [
-     "People are infected on purpose and sampled daily under isolation",
-     "Người tham gia bị gây nhiễm có chủ đích và lấy mẫu hằng ngày trong cách ly"
+     "People with and without exposure are enrolled now and followed forward",
+     "Người có và không có phơi nhiễm được tuyển từ bây giờ rồi theo dõi về sau"
     ],
     [
-     "People are all vaccinated and then compared with historical myths",
-     "Mọi người đều được tiêm vắc xin rồi so với các lời đồn trong lịch sử"
+     "People are infected on purpose and sampled daily while in isolation",
+     "Người tham gia bị gây nhiễm có chủ đích và lấy mẫu hằng ngày trong cách ly"
     ]
    ],
    "c": 1,
@@ -304,39 +304,6 @@
    "why": [
     "Contact tracing uses transmission dynamics and does not require detailed knowledge of the etiology.",
     "Truy vết tiếp xúc dựa vào động học lây truyền và không đòi hỏi hiểu chi tiết căn nguyên."
-   ]
-  },
-  {
-   "id": "fli-m008",
-   "ch": 1,
-   "page": "10-11",
-   "kind": "supplementary",
-   "q": [
-    "What did genome sequencing contribute to the study of West Nile virus in New York in 1999?",
-    "Giải trình tự hệ gen đã đóng góp gì cho việc nghiên cứu virus West Nile tại New York năm 1999?"
-   ],
-   "o": [
-    [
-     "It proved which particular flight and which mosquito carried the virus to America",
-     "Nó chứng minh được chính xác chuyến bay nào và con muỗi nào đã mang virus đến Mỹ"
-    ],
-    [
-     "It linked the New York virus closely to an isolate from a goose in Israel",
-     "Nó cho thấy virus ở New York rất gần với chủng phân lập từ một con ngỗng ở Israel"
-    ],
-    [
-     "It showed that the virus had circulated in New York for a century",
-     "Nó cho thấy virus đã lưu hành ở New York suốt một thế kỷ"
-    ],
-    [
-     "It showed that bird deaths and human illness had unrelated causes",
-     "Nó cho thấy chim chết và người bệnh có nguyên nhân không liên quan"
-    ]
-   ],
-   "c": 1,
-   "why": [
-    "High genome identity suggested a Middle Eastern origin. The route of arrival is still not known conclusively.",
-    "Sự tương đồng hệ gen cao gợi ý nguồn gốc Trung Đông. Con đường virus đến Mỹ vẫn chưa được biết chắc."
    ]
   },
   {
@@ -1162,39 +1129,6 @@
    "why": [
     "Excess nonsynonymous change is the signature used to find arms-race sites.",
     "Sự dư thừa thay đổi không đồng nghĩa là dấu hiệu dùng để tìm các vị trí chạy đua vũ trang."
-   ]
-  },
-  {
-   "id": "fli-m034",
-   "ch": 10,
-   "page": "342",
-   "kind": "supplementary",
-   "q": [
-    "Which statement about the origin of viruses agrees with the chapter?",
-    "Phát biểu nào về nguồn gốc virus phù hợp với chương?"
-   ],
-   "o": [
-    [
-     "All viruses have been proved to descend from one modern bacterium",
-     "Đã chứng minh mọi virus đều bắt nguồn từ một vi khuẩn hiện đại"
-    ],
-    [
-     "All viruses have been proved to be older than any form of RNA",
-     "Đã chứng minh mọi virus đều cổ hơn mọi dạng RNA"
-    ],
-    [
-     "No genome comparison can give information about virus ancestry",
-     "Không phép so sánh hệ gen nào cho thông tin về tổ tiên virus"
-    ],
-    [
-     "The before-cells and after-cells hypotheses are not mutually exclusive",
-     "Giả thuyết trước tế bào và sau tế bào không loại trừ lẫn nhau"
-    ]
-   ],
-   "c": 3,
-   "why": [
-    "Neither hypothesis can yet be proved, and different viruses may have different origins.",
-    "Chưa giả thuyết nào được chứng minh, và các virus khác nhau có thể có nguồn gốc khác nhau."
    ]
   },
   {

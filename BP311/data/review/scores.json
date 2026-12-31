@@ -1,0 +1,5098 @@
+[
+ {
+  "id": "L1-m001",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L1-m002",
+  "scores": {
+   "correct": 4,
+   "single_answer": 4,
+   "distractors": 2,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 24,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate. Unverified mark removed after checking: https://pmc.ncbi.nlm.nih.gov/articles/PMC84917 ; https://pubmed.ncbi.nlm.nih.gov/17716294/"
+ },
+ {
+  "id": "L1-m003",
+  "scores": {
+   "correct": 5,
+   "single_answer": 4,
+   "distractors": 2,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 25,
+  "decision": "revise",
+  "reason": "Distractors (genus, serum, resistome) were not competitors; they now test clone against species, serotype and pan-genome."
+ },
+ {
+  "id": "L1-m004",
+  "scores": {
+   "correct": 5,
+   "single_answer": 4,
+   "distractors": 2,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 24,
+  "decision": "revise",
+  "reason": "The three distractors were absurd (patent life, retail price)."
+ },
+ {
+  "id": "L1-m005",
+  "scores": {
+   "correct": 5,
+   "single_answer": 4,
+   "distractors": 2,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 24,
+  "decision": "revise",
+  "reason": "Distractors were obviously false statements."
+ },
+ {
+  "id": "L1-m006",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Kept as basic recall for slide coverage; distractors are only moderately strong."
+ },
+ {
+  "id": "L1-m007",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L1-m008",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 2,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L1-m009",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 2,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L1-m010",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "revise",
+  "reason": "Three distractors were nonsense (age of host, date of sample)."
+ },
+ {
+  "id": "L1-m011",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L1-m012",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning. Unverified mark removed after checking: https://pmc.ncbi.nlm.nih.gov/articles/PMC6148190 ; https://pmc.ncbi.nlm.nih.gov/articles/PMC10612262"
+ },
+ {
+  "id": "L1-m013",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L1-m014",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L1-m015",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "revise",
+  "reason": "Distractors (living animals, no DNA bands) were absurd."
+ },
+ {
+  "id": "L1-m016",
+  "scores": {
+   "correct": 3,
+   "single_answer": 4,
+   "distractors": 2,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 23,
+  "decision": "drop",
+  "reason": "Duplicates L1-m015 (same RAPD portability point)."
+ },
+ {
+  "id": "L1-m017",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 2,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L1-m018",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L1-m019",
+  "scores": {
+   "correct": 5,
+   "single_answer": 4,
+   "distractors": 2,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 24,
+  "decision": "revise",
+  "reason": "Distractors (gel solidification time) were absurd."
+ },
+ {
+  "id": "L1-m020",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Kept as basic recall for slide coverage; distractors are only moderately strong. Unverified mark removed after checking: https://pmc.ncbi.nlm.nih.gov/articles/PMC84917 ; https://pmc.ncbi.nlm.nih.gov/articles/PMC262489"
+ },
+ {
+  "id": "L1-m021",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 1,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 24,
+  "decision": "revise",
+  "reason": "The old list question could be answered from the method name alone."
+ },
+ {
+  "id": "L1-m022",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 1,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 24,
+  "decision": "drop",
+  "reason": "Answerable from the name alone (BOX gives boxA, boxB, boxC)."
+ },
+ {
+  "id": "L1-m023",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L1-m024",
+  "scores": {
+   "correct": 3,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 24,
+  "decision": "drop",
+  "reason": "Answerable by common sense, and the claim could not be matched to two sources."
+ },
+ {
+  "id": "L1-m025",
+  "scores": {
+   "correct": 5,
+   "single_answer": 4,
+   "distractors": 2,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 24,
+  "decision": "revise",
+  "reason": "Distractors (transformation, phage therapy) were not typing methods."
+ },
+ {
+  "id": "L1-m026",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L1-m027",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate."
+ },
+ {
+  "id": "L1-m028",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L1-m029",
+  "scores": {
+   "correct": 5,
+   "single_answer": 4,
+   "distractors": 2,
+   "understanding": 2,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 23,
+  "decision": "revise",
+  "reason": "Enzyme-name recall with absurd distractors; it now asks why rare cutters are used."
+ },
+ {
+  "id": "L1-m030",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate. Unverified mark removed after checking: https://pubmed.ncbi.nlm.nih.gov/16602980/ ; https://archive.cdc.gov/www_cdc_gov/amd/whats-new/pulsenet-transition.html"
+ },
+ {
+  "id": "L1-m031",
+  "scores": {
+   "correct": 5,
+   "single_answer": 4,
+   "distractors": 2,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 24,
+  "decision": "revise",
+  "reason": "Distractors (viral genomes, 1 kb) were absurd."
+ },
+ {
+  "id": "L1-m032",
+  "scores": {
+   "correct": 5,
+   "single_answer": 4,
+   "distractors": 2,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 24,
+  "decision": "revise",
+  "reason": "Distractors (neural networks, soil screening) were off topic."
+ },
+ {
+  "id": "L1-m033",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L1-m034",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate."
+ },
+ {
+  "id": "L1-m035",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Kept as basic recall for slide coverage; distractors are only moderately strong."
+ },
+ {
+  "id": "L1-m036",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L1-m037",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 29,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L1-m038",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 29,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L1-m039",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 2,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L1-m040",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 2,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 25,
+  "decision": "drop",
+  "reason": "Duplicates L1-m039 and only asks for an ST number named on the slide."
+ },
+ {
+  "id": "L1-m041",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate. Unverified mark removed after checking: https://pmc.ncbi.nlm.nih.gov/articles/PMC3410874 ; https://pmc.ncbi.nlm.nih.gov/articles/PMC4156311"
+ },
+ {
+  "id": "L1-m042",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate."
+ },
+ {
+  "id": "L1-m043",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L1-m044",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate."
+ },
+ {
+  "id": "L1-m045",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L1-m046",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 29,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L1-m047",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L1-m048",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 29,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L1-m049",
+  "scores": {
+   "correct": 5,
+   "single_answer": 4,
+   "distractors": 2,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 25,
+  "decision": "revise",
+  "reason": "Distractors (sterilising instruments) were absurd."
+ },
+ {
+  "id": "L1-m050",
+  "scores": {
+   "correct": 5,
+   "single_answer": 4,
+   "distractors": 2,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 24,
+  "decision": "revise",
+  "reason": "The answer followed from the label \"innovation gap\" and absurd distractors."
+ },
+ {
+  "id": "L1-m051",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 2,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 25,
+  "decision": "drop",
+  "reason": "Timeline-order trivia."
+ },
+ {
+  "id": "L1-m052",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 2,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 25,
+  "decision": "keep",
+  "reason": "Kept as basic recall for slide coverage; distractors are only moderately strong. Unverified mark removed after checking: https://pmc.ncbi.nlm.nih.gov/articles/PMC5899442 ; https://pmc.ncbi.nlm.nih.gov/articles/PMC8654683"
+ },
+ {
+  "id": "L1-m053",
+  "scores": {
+   "correct": 5,
+   "single_answer": 4,
+   "distractors": 2,
+   "understanding": 2,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 23,
+  "decision": "drop",
+  "reason": "Chart-unit trivia with absurd distractors."
+ },
+ {
+  "id": "L1-m054",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate."
+ },
+ {
+  "id": "L1-m055",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate. Unverified mark removed after checking: https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance ; https://healthdata.org/node/9469"
+ },
+ {
+  "id": "L1-m056",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 2,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 25,
+  "decision": "revise",
+  "reason": "The word \"lactam\" appeared only in the correct option."
+ },
+ {
+  "id": "L1-m057",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L1-m058",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L1-m059",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall. Unverified mark removed after checking: https://www.msdmanuals.com/professional/infectious-diseases/bacteria-and-antibacterial-drugs/trimethoprim-and-sulfamethoxazole ; https://open.lib.umn.edu/swinedrugs/chapter/sulfonamides-and-trimethoprim"
+ },
+ {
+  "id": "L1-m060",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Kept as basic recall for slide coverage; distractors are only moderately strong."
+ },
+ {
+  "id": "L1-m061",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L1-m062",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 2,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 25,
+  "decision": "keep",
+  "reason": "Kept as basic recall for slide coverage; distractors are only moderately strong."
+ },
+ {
+  "id": "L1-m063",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "drop",
+  "reason": "Answerable from the enzyme name (β-lactamase acts on the β-lactam ring)."
+ },
+ {
+  "id": "L1-m064",
+  "scores": {
+   "correct": 5,
+   "single_answer": 4,
+   "distractors": 2,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 24,
+  "decision": "revise",
+  "reason": "Distractors used absolute nonsense."
+ },
+ {
+  "id": "L1-m065",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 29,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L1-m066",
+  "scores": {
+   "correct": 5,
+   "single_answer": 4,
+   "distractors": 2,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 24,
+  "decision": "revise",
+  "reason": "Distractors were absurd; they now reflect the common misconception that the drug induces resistance."
+ },
+ {
+  "id": "L1-m067",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L1-m068",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L1-m069",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 2,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "drop",
+  "reason": "Duplicates L1-m079 and L1-m080 and is pure list recall."
+ },
+ {
+  "id": "L1-m070",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Kept as basic recall for slide coverage; distractors are only moderately strong."
+ },
+ {
+  "id": "L1-m071",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L1-m072",
+  "scores": {
+   "correct": 5,
+   "single_answer": 4,
+   "distractors": 2,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 25,
+  "decision": "revise",
+  "reason": "Distractors were absurd."
+ },
+ {
+  "id": "L1-m073",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "revise",
+  "reason": "One distractor was absurd and others contradicted basic knowledge."
+ },
+ {
+  "id": "L1-m074",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L1-m075",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Kept as basic recall for slide coverage; distractors are only moderately strong."
+ },
+ {
+  "id": "L1-m076",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate. Unverified mark removed after checking: https://journals.asm.org/doi/10.1128/microbiolspec.mdna3-0034-2014 ; https://www.osti.gov/pages/servlets/purl/1718960"
+ },
+ {
+  "id": "L1-m077",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L1-m078",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate."
+ },
+ {
+  "id": "L1-m079",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 2,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "revise",
+  "reason": "The definition question duplicated others; it is now an applied scenario."
+ },
+ {
+  "id": "L1-m080",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 2,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 25,
+  "decision": "drop",
+  "reason": "Trivial definition (the stem says bacteriophage)."
+ },
+ {
+  "id": "L1-m081",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L1-m082",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L1-m083",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate."
+ },
+ {
+  "id": "L1-m084",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Kept as basic recall for slide coverage; distractors are only moderately strong. Unverified mark removed after checking: https://pmc.ncbi.nlm.nih.gov/articles/PMC6525649 ; https://pmc.ncbi.nlm.nih.gov/articles/PMC7881036"
+ },
+ {
+  "id": "L1-m085",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate."
+ },
+ {
+  "id": "L1-m086",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate."
+ },
+ {
+  "id": "L1-m087",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L1-m088",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "drop",
+  "reason": "Trivia about a discontinued database listed on a slide."
+ },
+ {
+  "id": "L1-m089",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L1-m090",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Kept as basic recall for slide coverage; distractors are only moderately strong."
+ },
+ {
+  "id": "L1-m091",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "drop",
+  "reason": "Answerable from the tool name (deep learning gives DeepARG)."
+ },
+ {
+  "id": "L1-m092",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "revise",
+  "reason": "Distractors (turbidity, protein folding) were off topic."
+ },
+ {
+  "id": "L1-m093",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Kept as basic recall for slide coverage; distractors are only moderately strong."
+ },
+ {
+  "id": "L1-m094",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L1-m095",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L1-m096",
+  "scores": {
+   "correct": 5,
+   "single_answer": 4,
+   "distractors": 2,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 25,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate. Conflicts with Wilson p.448; the standard clavulanate-inhibited definition was confirmed in Paterson and Bonomo 2005 (PMID 16223952) and kept."
+ },
+ {
+  "id": "L1-m097",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "drop",
+  "reason": "Duplicates L1-m095."
+ },
+ {
+  "id": "L1-m098",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 2,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 25,
+  "decision": "keep",
+  "reason": "Kept as basic recall for slide coverage; distractors are only moderately strong."
+ },
+ {
+  "id": "L1-m099",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L1-m100",
+  "scores": {
+   "correct": 4,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 4
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L1-m101",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 2,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 25,
+  "decision": "drop",
+  "reason": "Year-and-place trivia."
+ },
+ {
+  "id": "L1-m102",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 1,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 24,
+  "decision": "revise",
+  "reason": "The old item was answerable without the map; it now applies the distribution pattern."
+ },
+ {
+  "id": "L1-m103",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L1-m104",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 2,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "drop",
+  "reason": "Publication-history trivia with implausible distractors."
+ },
+ {
+  "id": "L1-m105",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L1-m106",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "revise",
+  "reason": "Two distractors were absurd."
+ },
+ {
+  "id": "L1-m107",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate."
+ },
+ {
+  "id": "L1-m108",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate."
+ },
+ {
+  "id": "L1-m109",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 29,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L1-m110",
+  "scores": {
+   "correct": 5,
+   "single_answer": 4,
+   "distractors": 2,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 24,
+  "decision": "keep",
+  "reason": "Kept as basic recall for slide coverage; distractors are only moderately strong."
+ },
+ {
+  "id": "L1-m111",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate."
+ },
+ {
+  "id": "L1-m112",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L1-m113",
+  "scores": {
+   "correct": 5,
+   "single_answer": 4,
+   "distractors": 2,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 25,
+  "decision": "drop",
+  "reason": "Answerable without any knowledge; the other three options were absurd."
+ },
+ {
+  "id": "L1-m114",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate."
+ },
+ {
+  "id": "L1-m115",
+  "scores": {
+   "correct": 4,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 2,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 24,
+  "decision": "drop",
+  "reason": "Year trivia, and the slide itself shows a different year."
+ },
+ {
+  "id": "L1-m116",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 2,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "drop",
+  "reason": "Year trivia."
+ },
+ {
+  "id": "L1-m117",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 2,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 25,
+  "decision": "revise",
+  "reason": "The item only asked for an abbreviation; it now tests how VISA differs from VRSA."
+ },
+ {
+  "id": "L1-m118",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 2,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "revise",
+  "reason": "Distractors were absurd; the item now asks how to use the map."
+ },
+ {
+  "id": "L1-m119",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 1,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 25,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L1-m120",
+  "scores": {
+   "correct": 5,
+   "single_answer": 4,
+   "distractors": 2,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 24,
+  "decision": "keep",
+  "reason": "Kept as basic recall for slide coverage; distractors are only moderately strong."
+ },
+ {
+  "id": "L1-m121",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate. Unverified mark removed after checking: https://pmc.ncbi.nlm.nih.gov/articles/PMC8615237 ; https://card.mcmaster.ca/ARO:3000347"
+ },
+ {
+  "id": "L1-m122",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L1-m123",
+  "scores": {
+   "correct": 5,
+   "single_answer": 4,
+   "distractors": 2,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 25,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate."
+ },
+ {
+  "id": "L1-m124",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 2,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "drop",
+  "reason": "Clone-label trivia."
+ },
+ {
+  "id": "L1-m125",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L1-m126",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L1-m127",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate."
+ },
+ {
+  "id": "L1-m128",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L1-m129",
+  "scores": {
+   "correct": 5,
+   "single_answer": 4,
+   "distractors": 2,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 25,
+  "decision": "revise",
+  "reason": "Gram-negative distractors gave the answer away."
+ },
+ {
+  "id": "L1-m130",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate."
+ },
+ {
+  "id": "L1-m131",
+  "scores": {
+   "correct": 5,
+   "single_answer": 4,
+   "distractors": 2,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 24,
+  "decision": "revise",
+  "reason": "Distractors were absurd."
+ },
+ {
+  "id": "L1-m132",
+  "scores": {
+   "correct": 5,
+   "single_answer": 4,
+   "distractors": 2,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 24,
+  "decision": "revise",
+  "reason": "Distractors were absurd."
+ },
+ {
+  "id": "L1-m133",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "drop",
+  "reason": "Answerable from the term itself."
+ },
+ {
+  "id": "L1-m134",
+  "scores": {
+   "correct": 5,
+   "single_answer": 4,
+   "distractors": 2,
+   "understanding": 2,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 23,
+  "decision": "keep",
+  "reason": "Kept as basic recall for slide coverage; distractors are only moderately strong. Unverified mark removed after checking: https://doi.org/10.1038/nbt.3043 ; https://www.nature.com/articles/nrmicro3381"
+ },
+ {
+  "id": "L1-m135",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "revise",
+  "reason": "Distractors were absurd."
+ },
+ {
+  "id": "L1-e001",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 19,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L1-e002",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 19,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L1-e003",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 19,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L1-e004",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 19,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L1-e005",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 19,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L1-e006",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 19,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L1-e007",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 19,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L1-e008",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 19,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L1-e009",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 19,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L1-e010",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 19,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L1-e011",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 19,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L1-e012",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 19,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L1-e013",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 19,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L1-e014",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 19,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L1-e015",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 19,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L1-e016",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 19,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L1-e017",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 19,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L1-e018",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 19,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L1-e019",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 19,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L1-e020",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 19,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L1-e021",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 19,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L1-e022",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 19,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L1-e023",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 19,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L1-e024",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 19,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L1-e025",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 19,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L2-m001",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Kept as basic recall for slide coverage; distractors are only moderately strong."
+ },
+ {
+  "id": "L2-m002",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L2-m003",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 2,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 25,
+  "decision": "drop",
+  "reason": "Answerable from the word bacillus; L2-m002 already covers the slide."
+ },
+ {
+  "id": "L2-m004",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L2-m005",
+  "scores": {
+   "correct": 5,
+   "single_answer": 4,
+   "distractors": 2,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 24,
+  "decision": "drop",
+  "reason": "Trivial (alveoli) with implausible distractors."
+ },
+ {
+  "id": "L2-m006",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L2-m007",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate."
+ },
+ {
+  "id": "L2-m008",
+  "scores": {
+   "correct": 5,
+   "single_answer": 4,
+   "distractors": 2,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 25,
+  "decision": "revise",
+  "reason": "All distractors were the obvious opposite of ventilation; they now test the false transmission routes."
+ },
+ {
+  "id": "L2-m009",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Kept as basic recall for slide coverage; distractors are only moderately strong."
+ },
+ {
+  "id": "L2-m010",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Kept as basic recall for slide coverage; distractors are only moderately strong."
+ },
+ {
+  "id": "L2-m011",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate."
+ },
+ {
+  "id": "L2-m012",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L2-m013",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "drop",
+  "reason": "Duplicates L2-m012 and essay L2-e014."
+ },
+ {
+  "id": "L2-m014",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L2-m015",
+  "scores": {
+   "correct": 5,
+   "single_answer": 4,
+   "distractors": 2,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 24,
+  "decision": "revise",
+  "reason": "Distractors (trained athletes, respirator wearers) were absurd."
+ },
+ {
+  "id": "L2-m016",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L2-m017",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate."
+ },
+ {
+  "id": "L2-m018",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L2-m019",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate."
+ },
+ {
+  "id": "L2-m020",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L2-m021",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 2,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L2-m022",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 2,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 25,
+  "decision": "drop",
+  "reason": "Percentage trivia from one annual report."
+ },
+ {
+  "id": "L2-m023",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L2-m024",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L2-m025",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 2,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 25,
+  "decision": "keep",
+  "reason": "Kept as basic recall for slide coverage; distractors are only moderately strong."
+ },
+ {
+  "id": "L2-m026",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L2-m027",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L2-m028",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate."
+ },
+ {
+  "id": "L2-m029",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L2-m030",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 29,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L2-m031",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L2-m032",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 29,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L2-m033",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L2-m034",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L2-m035",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate."
+ },
+ {
+  "id": "L2-m036",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L2-m037",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L2-m038",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Kept as basic recall for slide coverage; distractors are only moderately strong."
+ },
+ {
+  "id": "L2-m039",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 2,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 25,
+  "decision": "keep",
+  "reason": "Kept as basic recall for slide coverage; distractors are only moderately strong."
+ },
+ {
+  "id": "L2-m040",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L2-m041",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 29,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L2-m042",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 29,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L2-m043",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 29,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L2-m044",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Kept as basic recall for slide coverage; distractors are only moderately strong."
+ },
+ {
+  "id": "L2-m045",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 2,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 25,
+  "decision": "drop",
+  "reason": "Duplicates L2-m044, whose explanation gives the answer."
+ },
+ {
+  "id": "L2-m046",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L2-m047",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 2,
+   "relevance": 5,
+   "clarity": 4
+  },
+  "total": 24,
+  "decision": "drop",
+  "reason": "Trivia about a naming label used by one paper."
+ },
+ {
+  "id": "L2-m048",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L2-m049",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L2-m050",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L2-m051",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L2-m052",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L2-m053",
+  "scores": {
+   "correct": 5,
+   "single_answer": 4,
+   "distractors": 2,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 24,
+  "decision": "revise",
+  "reason": "Distractors were clearly non-molecular."
+ },
+ {
+  "id": "L2-m054",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L2-m055",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 29,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L2-m056",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L2-m057",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L2-m058",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 29,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L2-m059",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L2-m060",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L2-m061",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L2-m062",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 29,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L2-m063",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L2-m064",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L2-m065",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L2-m066",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate."
+ },
+ {
+  "id": "L2-m067",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Kept as basic recall for slide coverage; distractors are only moderately strong."
+ },
+ {
+  "id": "L2-m068",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L2-m069",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "L2-m070",
+  "scores": {
+   "correct": 4,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L2-m071",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "L2-m072",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate."
+ },
+ {
+  "id": "L2-m073",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Kept as basic recall for slide coverage; distractors are only moderately strong."
+ },
+ {
+  "id": "L2-e001",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 4
+  },
+  "total": 19,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall. Long model answer."
+ },
+ {
+  "id": "L2-e002",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 20,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L2-e003",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 20,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L2-e004",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 20,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L2-e005",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 20,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L2-e006",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 4
+  },
+  "total": 19,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall. Long model answer."
+ },
+ {
+  "id": "L2-e007",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 20,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L2-e008",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 20,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L2-e009",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 20,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L2-e010",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 20,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L2-e011",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 20,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L2-e012",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 20,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L2-e013",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 20,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "L2-e014",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 20,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "hat-m001",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 2,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "drop",
+  "reason": "Duplicates L2-m039 (genome size) and tests numbers only."
+ },
+ {
+  "id": "hat-m002",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Kept as basic recall for slide coverage; distractors are only moderately strong."
+ },
+ {
+  "id": "hat-m003",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate."
+ },
+ {
+  "id": "hat-m004",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "revise",
+  "reason": "Two options were plain negations of each other, which revealed the answer."
+ },
+ {
+  "id": "hat-m005",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "hat-m006",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "hat-m007",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "hat-m008",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "hat-m009",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "hat-m010",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Kept as basic recall for slide coverage; distractors are only moderately strong."
+ },
+ {
+  "id": "hat-m011",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Kept as basic recall for slide coverage; distractors are only moderately strong."
+ },
+ {
+  "id": "hat-m012",
+  "scores": {
+   "correct": 5,
+   "single_answer": 4,
+   "distractors": 2,
+   "understanding": 2,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 23,
+  "decision": "drop",
+  "reason": "Answerable from the stem (transposon plus hybridisation)."
+ },
+ {
+  "id": "hat-m013",
+  "scores": {
+   "correct": 5,
+   "single_answer": 4,
+   "distractors": 2,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 24,
+  "decision": "revise",
+  "reason": "Two distractors listed unrelated cell biology."
+ },
+ {
+  "id": "hat-m014",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "hat-m015",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "drop",
+  "reason": "Duplicates L2-m069 (rpoA and rpoC compensation)."
+ },
+ {
+  "id": "hat-m016",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "hat-m017",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "hat-m018",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "hat-m019",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "hat-m020",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 29,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "hat-m021",
+  "scores": {
+   "correct": 5,
+   "single_answer": 4,
+   "distractors": 2,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 24,
+  "decision": "revise",
+  "reason": "Distractors (spores) were absurd."
+ },
+ {
+  "id": "hat-m022",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "hat-m023",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate."
+ },
+ {
+  "id": "hat-m024",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "hat-m025",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate."
+ },
+ {
+  "id": "hat-m026",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "hat-m027",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "hat-m028",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "hat-m029",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "drop",
+  "reason": "Near-duplicate of hat-m017 (same inhA promoter mutation)."
+ },
+ {
+  "id": "hat-m030",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Kept as basic recall for slide coverage; distractors are only moderately strong."
+ },
+ {
+  "id": "hat-m031",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 29,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "hat-m032",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "hat-m033",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "hat-m034",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Kept as basic recall for slide coverage; distractors are only moderately strong."
+ },
+ {
+  "id": "hat-m035",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate."
+ },
+ {
+  "id": "hat-o001",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 20,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "hat-o002",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 20,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "hat-o003",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 20,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "hat-o004",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 20,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "hat-o005",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 20,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "hat-o006",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 20,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "hat-o007",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 20,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "hat-o008",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 20,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "hat-o009",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 20,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "hat-o010",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 20,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "hat-o011",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 20,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "hat-o012",
+  "scores": {
+   "correct": 5,
+   "single_answer": null,
+   "distractors": null,
+   "understanding": 5,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 20,
+  "decision": "keep",
+  "reason": "Open question: model answer and rubric agree with the source; requires explanation rather than recall."
+ },
+ {
+  "id": "fli-m001",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 5,
+   "understanding": 4,
+   "relevance": 3,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "fli-m002",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 5,
+   "relevance": 3,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "fli-m003",
+  "scores": {
+   "correct": 5,
+   "single_answer": 4,
+   "distractors": 2,
+   "understanding": 4,
+   "relevance": 3,
+   "clarity": 5
+  },
+  "total": 23,
+  "decision": "revise",
+  "reason": "One distractor (\"historical myths\") was nonsense."
+ },
+ {
+  "id": "fli-m004",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 5,
+   "relevance": 3,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "fli-m005",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 3,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "fli-m006",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 3,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "fli-m007",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 3,
+   "relevance": 3,
+   "clarity": 5
+  },
+  "total": 24,
+  "decision": "keep",
+  "reason": "Kept as basic recall for slide coverage; distractors are only moderately strong."
+ },
+ {
+  "id": "fli-m008",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 2,
+   "relevance": 2,
+   "clarity": 5
+  },
+  "total": 22,
+  "decision": "drop",
+  "reason": "Single-outbreak history trivia with little course relevance."
+ },
+ {
+  "id": "fli-m009",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 3,
+   "clarity": 5
+  },
+  "total": 25,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate."
+ },
+ {
+  "id": "fli-m010",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 2,
+   "relevance": 3,
+   "clarity": 5
+  },
+  "total": 23,
+  "decision": "keep",
+  "reason": "Kept as basic recall for slide coverage; distractors are only moderately strong."
+ },
+ {
+  "id": "fli-m014",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 3,
+   "relevance": 3,
+   "clarity": 5
+  },
+  "total": 24,
+  "decision": "keep",
+  "reason": "Kept as basic recall for slide coverage; distractors are only moderately strong."
+ },
+ {
+  "id": "fli-m015",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 3,
+   "clarity": 5
+  },
+  "total": 25,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "fli-m016",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 3,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "fli-m017",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 3,
+   "clarity": 5
+  },
+  "total": 25,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate."
+ },
+ {
+  "id": "fli-m018",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 5,
+   "relevance": 3,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "fli-m019",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 3,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "fli-m020",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 3,
+   "clarity": 5
+  },
+  "total": 25,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate."
+ },
+ {
+  "id": "fli-m021",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 3,
+   "clarity": 5
+  },
+  "total": 25,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate."
+ },
+ {
+  "id": "fli-m022",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 3,
+   "relevance": 3,
+   "clarity": 5
+  },
+  "total": 24,
+  "decision": "keep",
+  "reason": "Kept as basic recall for slide coverage; distractors are only moderately strong."
+ },
+ {
+  "id": "fli-m023",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 3,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "fli-m026",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 3,
+   "clarity": 5
+  },
+  "total": 25,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate."
+ },
+ {
+  "id": "fli-m027",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 3,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "fli-m028",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 3,
+   "clarity": 5
+  },
+  "total": 25,
+  "decision": "keep",
+  "reason": "Correct and tests understanding; some distractors are easy to eliminate."
+ },
+ {
+  "id": "fli-m029",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 3,
+   "relevance": 3,
+   "clarity": 5
+  },
+  "total": 24,
+  "decision": "keep",
+  "reason": "Kept as basic recall for slide coverage; distractors are only moderately strong."
+ },
+ {
+  "id": "fli-m030",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 3,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "fli-m031",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 3,
+   "clarity": 5
+  },
+  "total": 25,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "fli-m032",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 5,
+   "relevance": 3,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Correct against the source, one defensible answer, competitive distractors, tests reasoning."
+ },
+ {
+  "id": "fli-m033",
+  "scores": {
+   "correct": 5,
+   "single_answer": 4,
+   "distractors": 2,
+   "understanding": 3,
+   "relevance": 3,
+   "clarity": 5
+  },
+  "total": 22,
+  "decision": "keep",
+  "reason": "Kept as basic recall for slide coverage; distractors are only moderately strong."
+ },
+ {
+  "id": "fli-m034",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 3,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "drop",
+  "reason": "Answerable from the absolute wording of the distractors; low course relevance."
+ },
+ {
+  "id": "fli-m035",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 3,
+   "clarity": 5
+  },
+  "total": 25,
+  "decision": "keep",
+  "reason": "Correct with competitive distractors; mainly tests recall."
+ },
+ {
+  "id": "wil-m004",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 2,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 25,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer."
+ },
+ {
+  "id": "wil-m005",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer. Distractors are strong and the item tests mechanism."
+ },
+ {
+  "id": "wil-m006",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer. Distractors are strong and the item tests mechanism."
+ },
+ {
+  "id": "wil-m007",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer."
+ },
+ {
+  "id": "wil-m008",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer."
+ },
+ {
+  "id": "wil-m009",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer."
+ },
+ {
+  "id": "wil-m010",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer. Distractors are strong and the item tests mechanism."
+ },
+ {
+  "id": "wil-m011",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer. Distractors are strong and the item tests mechanism."
+ },
+ {
+  "id": "wil-m012",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer."
+ },
+ {
+  "id": "wil-m013",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer. Distractors are strong and the item tests mechanism."
+ },
+ {
+  "id": "wil-m014",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer. Distractors are strong and the item tests mechanism."
+ },
+ {
+  "id": "wil-m015",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer."
+ },
+ {
+  "id": "wil-m016",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 2,
+   "relevance": 3,
+   "clarity": 5
+  },
+  "total": 23,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer."
+ },
+ {
+  "id": "wil-m017",
+  "scores": {
+   "correct": 4,
+   "single_answer": 5,
+   "distractors": 2,
+   "understanding": 1,
+   "relevance": 3,
+   "clarity": 5
+  },
+  "total": 20,
+  "decision": "drop",
+  "reason": "Off the course content and the larger-zone answer can be guessed; the item tests a disc-assay convention."
+ },
+ {
+  "id": "wil-m018",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 2,
+   "relevance": 3,
+   "clarity": 5
+  },
+  "total": 23,
+  "decision": "drop",
+  "reason": "Definition recall (antiseptic versus disinfectant) that is not covered by any lecture."
+ },
+ {
+  "id": "wil-m019",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer."
+ },
+ {
+  "id": "wil-m020",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer. Distractors are strong and the item tests mechanism."
+ },
+ {
+  "id": "wil-m021",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer."
+ },
+ {
+  "id": "wil-m022",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer. Distractors are strong and the item tests mechanism."
+ },
+ {
+  "id": "wil-m023",
+  "scores": {
+   "correct": 4,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer. The book describes blocking of 50S joining; misreading is the other classic effect, so the stem stays on the book wording."
+ },
+ {
+  "id": "wil-m024",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer. Distractors are strong and the item tests mechanism."
+ },
+ {
+  "id": "wil-m025",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 2,
+   "understanding": 2,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 24,
+  "decision": "drop",
+  "reason": "Easy matching of drug and target with obviously wrong pairings; duplicates L1-m057 and L1-m058."
+ },
+ {
+  "id": "wil-m026",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer."
+ },
+ {
+  "id": "wil-m027",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer. Distractors are strong and the item tests mechanism."
+ },
+ {
+  "id": "wil-m028",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer. Distractors are strong and the item tests mechanism."
+ },
+ {
+  "id": "wil-m029",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer."
+ },
+ {
+  "id": "wil-m031",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer."
+ },
+ {
+  "id": "wil-m032",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 2,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 25,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer."
+ },
+ {
+  "id": "wil-m033",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer."
+ },
+ {
+  "id": "wil-m034",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer."
+ },
+ {
+  "id": "wil-m035",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer. Distractors are strong and the item tests mechanism."
+ },
+ {
+  "id": "wil-m036",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer. Distractors are strong and the item tests mechanism."
+ },
+ {
+  "id": "wil-m037",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 27,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer."
+ },
+ {
+  "id": "wil-m038",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer. Distractors are strong and the item tests mechanism."
+ },
+ {
+  "id": "wil-m039",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer. Distractors are strong and the item tests mechanism."
+ },
+ {
+  "id": "wil-m040",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer. Distractors are strong and the item tests mechanism."
+ },
+ {
+  "id": "wil-m041",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer. Distractors are strong and the item tests mechanism."
+ },
+ {
+  "id": "wil-m042",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 3,
+   "understanding": 3,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 26,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer."
+ },
+ {
+  "id": "wil-m043",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer. Distractors are strong and the item tests mechanism."
+ },
+ {
+  "id": "wil-m044",
+  "scores": {
+   "correct": 5,
+   "single_answer": 5,
+   "distractors": 4,
+   "understanding": 4,
+   "relevance": 5,
+   "clarity": 5
+  },
+  "total": 28,
+  "decision": "keep",
+  "reason": "Checked against the chapter text; one defensible answer. Distractors are strong and the item tests mechanism."
+ }
+]

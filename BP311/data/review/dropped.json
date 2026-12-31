@@ -1,0 +1,1294 @@
+[
+ {
+  "file": "data/the lecture bank/L1.json",
+  "list": "mcq",
+  "reason": "Duplicates L1-m015 (same RAPD portability point).",
+  "item": {
+   "id": "L1-m016",
+   "lec": "L1",
+   "topic": "pcr",
+   "src": "L1 p.12",
+   "q": [
+    "For which task is RAPD-PCR still reasonably suited?",
+    "RAPD-PCR vẫn phù hợp ở mức hợp lý cho công việc nào?"
+   ],
+   "o": [
+    [
+     "Building a portable global naming scheme for clones",
+     "Xây dựng hệ danh pháp clone toàn cầu trao đổi được"
+    ],
+    [
+     "Base-by-base comparison of plasmids",
+     "So sánh plasmid tới từng base"
+    ],
+    [
+     "Long-term tracking of clones worldwide",
+     "Theo dõi dài hạn các clone trên toàn cầu"
+    ],
+    [
+     "Initial screening of a short local outbreak",
+     "Sàng lọc ban đầu một vụ dịch ngắn, tại chỗ"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "It is cheap and fast within one run, but its patterns are not portable. ⚠️ CHƯA XÁC MINH: This point has not yet been matched to any source.",
+    "Phương pháp rẻ và nhanh trong cùng một lần chạy, nhưng kiểu băng không trao đổi được. ⚠️ CHƯA XÁC MINH: Ý này chưa được đối chiếu với nguồn nào."
+   ]
+  }
+ },
+ {
+  "file": "data/the lecture bank/L1.json",
+  "list": "mcq",
+  "reason": "Answerable from the name alone (BOX gives boxA, boxB, boxC).",
+  "item": {
+   "id": "L1-m022",
+   "lec": "L1",
+   "topic": "pcr",
+   "src": "L1 p.16",
+   "q": [
+    "Which subunits make up a BOX element?",
+    "Yếu tố BOX gồm những tiểu đơn vị nào?"
+   ],
+   "o": [
+    [
+     "ccrA, ccrB and ccrC",
+     "ccrA, ccrB and ccrC"
+    ],
+    [
+     "boxA, boxB and boxC",
+     "boxA, boxB and boxC"
+    ],
+    [
+     "agrA, agrB and agrC",
+     "agrA, agrB and agrC"
+    ],
+    [
+     "attI, attC and intI",
+     "attI, attC and intI"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "BOX elements, first described in Streptococcus pneumoniae, are modular with boxA, boxB and boxC.",
+    "Yếu tố BOX, mô tả đầu tiên ở Streptococcus pneumoniae, có cấu trúc mô-đun boxA, boxB, boxC."
+   ]
+  }
+ },
+ {
+  "file": "data/the lecture bank/L1.json",
+  "list": "mcq",
+  "reason": "Answerable by common sense, and the claim could not be matched to two sources.",
+  "item": {
+   "id": "L1-m024",
+   "lec": "L1",
+   "topic": "pcr",
+   "src": "L1 p.18",
+   "q": [
+    "On which factor does Rep-PCR performance depend?",
+    "Hiệu năng của Rep-PCR phụ thuộc vào yếu tố nào?"
+   ],
+   "o": [
+    [
+     "How many antibiotic courses the patient received before sampling",
+     "Người bệnh đã dùng bao nhiêu đợt kháng sinh trước khi được lấy mẫu"
+    ],
+    [
+     "How many housekeeping alleles are listed in PubMLST",
+     "PubMLST liệt kê bao nhiêu alen gen giữ nhà"
+    ],
+    [
+     "How many repetitive elements the species carries and where",
+     "Loài đó mang bao nhiêu trình tự lặp và nằm ở đâu"
+    ],
+    [
+     "How many plasmids can be transferred by conjugation",
+     "Có bao nhiêu plasmid chuyển được qua tiếp hợp"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "With few or no target repeats the fingerprint carries little information. ⚠️ CHƯA XÁC MINH: This point has not yet been matched to any source.",
+    "Nếu ít hoặc không có trình tự lặp đích, dấu vân tay chứa rất ít thông tin. ⚠️ CHƯA XÁC MINH: Ý này chưa được đối chiếu với nguồn nào."
+   ]
+  }
+ },
+ {
+  "file": "data/the lecture bank/L1.json",
+  "list": "mcq",
+  "reason": "Duplicates L1-m039 and only asks for an ST number named on the slide.",
+  "item": {
+   "id": "L1-m040",
+   "lec": "L1",
+   "topic": "mlst",
+   "src": "L1 p.29",
+   "q": [
+    "Which sequence type is the classic carbapenem-resistant K. pneumoniae clone named in the lecture?",
+    "Sequence type nào là clone K. pneumoniae kháng carbapenem kinh điển được nêu trong bài?"
+   ],
+   "o": [
+    [
+     "ST30",
+     "ST30"
+    ],
+    [
+     "ST131",
+     "ST131"
+    ],
+    [
+     "ST8",
+     "ST8"
+    ],
+    [
+     "ST258",
+     "ST258"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "ST258 has been a major KPC-producing lineage, particularly in the United States.",
+    "ST258 là dòng sinh KPC chủ yếu, nhất là ở Hoa Kỳ."
+   ]
+  }
+ },
+ {
+  "file": "data/the lecture bank/L1.json",
+  "list": "mcq",
+  "reason": "Timeline-order trivia.",
+  "item": {
+   "id": "L1-m051",
+   "lec": "L1",
+   "topic": "burden",
+   "src": "L1 p.38",
+   "q": [
+    "Which antibiotic class in the slide timeline appeared before β-lactams?",
+    "Trong dòng thời gian trên slide, lớp kháng sinh nào xuất hiện trước β-lactam?"
+   ],
+   "o": [
+    [
+     "Glycopeptides",
+     "Glycopeptide"
+    ],
+    [
+     "Sulfonamides",
+     "Sulfonamide"
+    ],
+    [
+     "Oxazolidinones",
+     "Oxazolidinone"
+    ],
+    [
+     "Lipopeptides",
+     "Lipopeptide"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "Sulfonamides entered use in the 1930s, ahead of penicillin's clinical introduction.",
+    "Sulfonamide được dùng từ thập niên 1930, trước khi penicillin vào lâm sàng."
+   ]
+  }
+ },
+ {
+  "file": "data/the lecture bank/L1.json",
+  "list": "mcq",
+  "reason": "Chart-unit trivia with absurd distractors.",
+  "item": {
+   "id": "L1-m053",
+   "lec": "L1",
+   "topic": "burden",
+   "src": "L1 p.39",
+   "q": [
+    "What unit does the consumption chart use to compare countries?",
+    "Biểu đồ tiêu thụ dùng đơn vị nào để so sánh các nước?"
+   ],
+   "o": [
+    [
+     "Daily doses per 1,000 inhabitants",
+     "Số liều mỗi ngày trên 1.000 dân"
+    ],
+    [
+     "Tonnes of drug per hospital bed",
+     "Số tấn thuốc trên mỗi giường bệnh"
+    ],
+    [
+     "Deaths per 10,000 resistant cases",
+     "Số tử vong trên 10.000 ca kháng thuốc"
+    ],
+    [
+     "Money spent per prescribing doctor",
+     "Tiền chi trên mỗi bác sĩ kê đơn"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "Defined daily doses per 1,000 inhabitants per day adjusts for population size.",
+    "Liều xác định hằng ngày trên 1.000 dân mỗi ngày đã hiệu chỉnh theo quy mô dân số."
+   ]
+  }
+ },
+ {
+  "file": "data/the lecture bank/L1.json",
+  "list": "mcq",
+  "reason": "Answerable from the enzyme name (β-lactamase acts on the β-lactam ring).",
+  "item": {
+   "id": "L1-m063",
+   "lec": "L1",
+   "topic": "mechanisms",
+   "src": "L1 p.44",
+   "q": [
+    "Which mechanism do β-lactamases use against β-lactam antibiotics?",
+    "β-lactamase chống lại kháng sinh β-lactam bằng cơ chế nào?"
+   ],
+   "o": [
+    [
+     "Methylation of 23S rRNA",
+     "Methyl hóa 23S rRNA"
+    ],
+    [
+     "Active pumping out of the drug",
+     "Bơm chủ động thuốc ra ngoài"
+    ],
+    [
+     "Phosphorylation of the drug",
+     "Phosphoryl hóa thuốc"
+    ],
+    [
+     "Hydrolysis of the β-lactam ring",
+     "Thủy phân vòng β-lactam"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "β-lactamases destroy the drug by hydrolysis; phosphorylation is typical of some aminoglycoside-modifying enzymes.",
+    "β-lactamase phá thuốc bằng thủy phân; phosphoryl hóa đặc trưng cho một số enzyme biến đổi aminoglycoside."
+   ]
+  }
+ },
+ {
+  "file": "data/the lecture bank/L1.json",
+  "list": "mcq",
+  "reason": "Duplicates L1-m079 and L1-m080 and is pure list recall.",
+  "item": {
+   "id": "L1-m069",
+   "lec": "L1",
+   "topic": "hgt",
+   "src": "L1 p.48",
+   "q": [
+    "Which three processes move DNA from one bacterium to another?",
+    "Ba quá trình nào chuyển DNA từ vi khuẩn này sang vi khuẩn khác?"
+   ],
+   "o": [
+    [
+     "Transcription, translation and replication",
+     "Phiên mã, dịch mã và nhân đôi"
+    ],
+    [
+     "Transformation, transduction and conjugation",
+     "Biến nạp, tải nạp và tiếp hợp"
+    ],
+    [
+     "Transposition, integration and excision",
+     "Chuyển vị, tích hợp và cắt rời"
+    ],
+    [
+     "Fragmentation, ligation and sequencing",
+     "Cắt nhỏ, nối và giải trình tự"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "These are the three canonical routes of horizontal gene transfer. ⚠️ CHƯA XÁC MINH: This point has been matched to only one independent source.",
+    "Đây là ba con đường chuyển gen ngang kinh điển. ⚠️ CHƯA XÁC MINH: Ý này mới được đối chiếu với một nguồn độc lập."
+   ]
+  }
+ },
+ {
+  "file": "data/the lecture bank/L1.json",
+  "list": "mcq",
+  "reason": "Trivial definition (the stem says bacteriophage).",
+  "item": {
+   "id": "L1-m080",
+   "lec": "L1",
+   "topic": "hgt",
+   "src": "L1 p.54",
+   "q": [
+    "Which transfer route uses a bacteriophage as the carrier?",
+    "Con đường chuyển gen nào dùng bacteriophage làm vật mang?"
+   ],
+   "o": [
+    [
+     "Transformation",
+     "Biến nạp"
+    ],
+    [
+     "Conjugation",
+     "Tiếp hợp"
+    ],
+    [
+     "Transposition",
+     "Chuyển vị"
+    ],
+    [
+     "Transduction",
+     "Tải nạp"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "A phage particle packages donor DNA and injects it into a recipient.",
+    "Hạt phage đóng gói DNA của tế bào cho và bơm vào tế bào nhận."
+   ]
+  }
+ },
+ {
+  "file": "data/the lecture bank/L1.json",
+  "list": "mcq",
+  "reason": "Trivia about a discontinued database listed on a slide.",
+  "item": {
+   "id": "L1-m088",
+   "lec": "L1",
+   "topic": "databases",
+   "src": "L1 p.60",
+   "q": [
+    "Which statement about ARDB, listed on the slide, is correct?",
+    "Phát biểu nào đúng về ARDB, được liệt kê trên slide?"
+   ],
+   "o": [
+    [
+     "It is a phage library used to treat infections",
+     "Là thư viện phage dùng để điều trị nhiễm khuẩn"
+    ],
+    [
+     "It is a protocol for running PFGE in surveillance",
+     "Là quy trình chạy PFGE trong giám sát"
+    ],
+    [
+     "It is the newest database, released after CARD 2023",
+     "Là cơ sở dữ liệu mới nhất, ra sau CARD 2023"
+    ],
+    [
+     "It is a legacy database that CARD has superseded",
+     "Là cơ sở dữ liệu cũ, đã được CARD thay thế"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "ARDB was published in 2009 and is no longer maintained; users should prefer current resources.",
+    "ARDB công bố năm 2009 và không còn được duy trì; nên dùng nguồn hiện hành."
+   ]
+  }
+ },
+ {
+  "file": "data/the lecture bank/L1.json",
+  "list": "mcq",
+  "reason": "Answerable from the tool name (deep learning gives DeepARG).",
+  "item": {
+   "id": "L1-m091",
+   "lec": "L1",
+   "topic": "databases",
+   "src": "L1 p.62",
+   "q": [
+    "Which listed tool applies deep learning to predict resistance genes from metagenomic data?",
+    "Công cụ nào được liệt kê dùng học sâu để dự đoán gen kháng từ dữ liệu metagenome?"
+   ],
+   "o": [
+    [
+     "ARG-ANNOT",
+     "ARG-ANNOT"
+    ],
+    [
+     "RGI",
+     "RGI"
+    ],
+    [
+     "SRST2",
+     "SRST2"
+    ],
+    [
+     "DeepARG",
+     "DeepARG"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "DeepARG learns from sequence similarity features instead of a best-hit cut-off (the slide spells it DeepArgs).",
+    "DeepARG học từ đặc trưng tương đồng trình tự thay vì chỉ lấy kết quả khớp nhất (slide ghi là DeepArgs)."
+   ]
+  }
+ },
+ {
+  "file": "data/the lecture bank/L1.json",
+  "list": "mcq",
+  "reason": "Duplicates L1-m095.",
+  "item": {
+   "id": "L1-m097",
+   "lec": "L1",
+   "topic": "betalactamase",
+   "src": "L1 p.67",
+   "q": [
+    "Which change turns a broad-spectrum TEM enzyme into a TEM-type ESBL?",
+    "Thay đổi nào biến enzyme TEM phổ rộng thành ESBL kiểu TEM?"
+   ],
+   "o": [
+    [
+     "Transformation",
+     "Biến nạp"
+    ],
+    [
+     "Glycosylation",
+     "Glycosyl hóa"
+    ],
+    [
+     "Efflux",
+     "Bơm đẩy"
+    ],
+    [
+     "Mutation",
+     "Đột biến"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "TEM-type ESBLs arise from point mutations, whereas the parent TEM gene spreads on plasmids.",
+    "ESBL kiểu TEM xuất hiện do đột biến điểm, còn gen TEM gốc lan truyền trên plasmid."
+   ]
+  }
+ },
+ {
+  "file": "data/the lecture bank/L1.json",
+  "list": "mcq",
+  "reason": "Year-and-place trivia.",
+  "item": {
+   "id": "L1-m101",
+   "lec": "L1",
+   "topic": "cre",
+   "src": "L1 p.69",
+   "q": [
+    "Where were KPC carbapenemases first identified?",
+    "KPC được phát hiện đầu tiên ở đâu?"
+   ],
+   "o": [
+    [
+     "China, 2004",
+     "Trung Quốc, 2004"
+    ],
+    [
+     "India, 2009",
+     "Ấn Độ, 2009"
+    ],
+    [
+     "Greece, 2007",
+     "Hy Lạp, 2007"
+    ],
+    [
+     "The United States, 1996",
+     "Hoa Kỳ, 1996"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "KPC was first reported from an isolate collected in the USA in 1996 and then spread internationally.",
+    "KPC được ghi nhận đầu tiên từ chủng phân lập ở Mỹ năm 1996 rồi lan ra quốc tế."
+   ]
+  }
+ },
+ {
+  "file": "data/the lecture bank/L1.json",
+  "list": "mcq",
+  "reason": "Publication-history trivia with implausible distractors.",
+  "item": {
+   "id": "L1-m104",
+   "lec": "L1",
+   "topic": "cre",
+   "src": "L1 p.70",
+   "q": [
+    "NDM-1 was first characterised in which organism and setting?",
+    "NDM-1 được mô tả đầu tiên ở vi khuẩn nào, trong bối cảnh nào?"
+   ],
+   "o": [
+    [
+     "K. pneumoniae ST14 from a patient who had been in India",
+     "K. pneumoniae ST14 ở người bệnh từng đến Ấn Độ"
+    ],
+    [
+     "E. coli ST131 from a poultry farm worker living in southern Sweden",
+     "E. coli ST131 ở một công nhân trại gia cầm sống tại miền nam Thụy Điển"
+    ],
+    [
+     "S. aureus ST30 from a patient who had been in Brazil",
+     "S. aureus ST30 ở người bệnh từng đến Brazil"
+    ],
+    [
+     "Enterococcus faecium from a dialysis unit in Japan",
+     "Enterococcus faecium từ đơn vị lọc máu ở Nhật"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "Yong and colleagues described it in 2009 in a Swedish patient who acquired the infection in New Delhi.",
+    "Yong và cộng sự mô tả năm 2009 ở người bệnh Thụy Điển mắc nhiễm khuẩn tại New Delhi."
+   ]
+  }
+ },
+ {
+  "file": "data/the lecture bank/L1.json",
+  "list": "mcq",
+  "reason": "Answerable without any knowledge; the other three options were absurd.",
+  "item": {
+   "id": "L1-m113",
+   "lec": "L1",
+   "topic": "saureus",
+   "src": "L1 p.76",
+   "q": [
+    "How do mobile genetic elements shape S. aureus evolution?",
+    "Yếu tố di truyền vận động định hình tiến hóa S. aureus thế nào?"
+   ],
+   "o": [
+    [
+     "They act only in laboratory strains and never in patients",
+     "Chỉ hoạt động ở chủng phòng thí nghiệm, không ở người bệnh"
+    ],
+    [
+     "They replace the need for any chromosomal gene",
+     "Thay thế mọi nhu cầu về gen trên nhiễm sắc thể"
+    ],
+    [
+     "They keep every lineage genetically identical over time",
+     "Giữ mọi dòng giống hệt nhau theo thời gian"
+    ],
+    [
+     "They add virulence and resistance genes to successful lineages",
+     "Bổ sung gen độc lực và kháng thuốc cho các dòng thành công"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "Each lineage shows its own combination of plasmids, phages, islands and SCCmec.",
+    "Mỗi dòng có tổ hợp plasmid, phage, đảo gen và SCCmec riêng."
+   ]
+  }
+ },
+ {
+  "file": "data/the lecture bank/L1.json",
+  "list": "mcq",
+  "reason": "Year trivia, and the slide itself shows a different year.",
+  "item": {
+   "id": "L1-m115",
+   "lec": "L1",
+   "topic": "saureus",
+   "src": "L1 p.78",
+   "q": [
+    "In which year was the first vancomycin-resistant S. aureus (VRSA) infection documented?",
+    "Ca nhiễm S. aureus kháng vancomycin (VRSA) đầu tiên được ghi nhận vào năm nào?"
+   ],
+   "o": [
+    [
+     "2000",
+     "2000"
+    ],
+    [
+     "2002",
+     "2002"
+    ],
+    [
+     "1961",
+     "1961"
+    ],
+    [
+     "1988",
+     "1988"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "CDC reported the first VRSA in 2002; the slide's arrow labelled 2000 is inaccurate.",
+    "CDC báo cáo ca VRSA đầu tiên năm 2002; mốc 2000 trên slide không chính xác."
+   ]
+  }
+ },
+ {
+  "file": "data/the lecture bank/L1.json",
+  "list": "mcq",
+  "reason": "Year trivia.",
+  "item": {
+   "id": "L1-m116",
+   "lec": "L1",
+   "topic": "saureus",
+   "src": "L1 p.78",
+   "q": [
+    "When was methicillin-resistant S. aureus first reported?",
+    "MRSA được báo cáo đầu tiên khi nào?"
+   ],
+   "o": [
+    [
+     "Early 1930s",
+     "Đầu thập niên 1930"
+    ],
+    [
+     "Early 1960s",
+     "Đầu thập niên 1960"
+    ],
+    [
+     "Early 2000s",
+     "Đầu thập niên 2000"
+    ],
+    [
+     "Late 1980s",
+     "Cuối thập niên 1980"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "MRSA was reported in 1961, soon after methicillin entered use.",
+    "MRSA được báo cáo năm 1961, ngay sau khi methicillin được dùng."
+   ]
+  }
+ },
+ {
+  "file": "data/the lecture bank/L1.json",
+  "list": "mcq",
+  "reason": "Clone-label trivia.",
+  "item": {
+   "id": "L1-m124",
+   "lec": "L1",
+   "topic": "mrsaevo",
+   "src": "L1 p.81",
+   "q": [
+    "The Southwest Pacific clone is linked in the lecture to which background?",
+    "Trong bài, clone Southwest Pacific gắn với nền di truyền nào?"
+   ],
+   "o": [
+    [
+     "ST5-MRSA-II",
+     "ST5-MRSA-II"
+    ],
+    [
+     "ST239-MRSA-III",
+     "ST239-MRSA-III"
+    ],
+    [
+     "ST8-MRSA-I",
+     "ST8-MRSA-I"
+    ],
+    [
+     "ST30-MRSA-IV",
+     "ST30-MRSA-IV"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "Community ST30 MRSA with SCCmec IV and PVL relates to the historical 80/81 lineage.",
+    "MRSA cộng đồng ST30 mang SCCmec IV và PVL có liên hệ với dòng 80/81 trong lịch sử."
+   ]
+  }
+ },
+ {
+  "file": "data/the lecture bank/L1.json",
+  "list": "mcq",
+  "reason": "Answerable from the term itself.",
+  "item": {
+   "id": "L1-m133",
+   "lec": "L1",
+   "topic": "control",
+   "src": "L1 p.86",
+   "q": [
+    "What is phage therapy?",
+    "Liệu pháp phage là gì?"
+   ],
+   "o": [
+    [
+     "Using radiation to sterilise the blood",
+     "Dùng phóng xạ để tiệt trùng máu"
+    ],
+    [
+     "Using vaccines to block viral entry",
+     "Dùng vắc-xin để chặn virus xâm nhập"
+    ],
+    [
+     "Using bacteriophages to kill target bacteria",
+     "Dùng bacteriophage để tiêu diệt vi khuẩn đích"
+    ],
+    [
+     "Using bacteria to digest human cells",
+     "Dùng vi khuẩn để tiêu hóa tế bào người"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "Lytic phages infect and lyse specific hosts; clinical evidence is still being built.",
+    "Phage ly giải nhiễm và phá vật chủ đặc hiệu; bằng chứng lâm sàng vẫn đang được xây dựng."
+   ]
+  }
+ },
+ {
+  "file": "data/the lecture bank/L2.json",
+  "list": "mcq",
+  "reason": "Answerable from the word bacillus; L2-m002 already covers the slide.",
+  "item": {
+   "id": "L2-m003",
+   "lec": "L2",
+   "topic": "basics",
+   "src": "L2 p.4-5",
+   "q": [
+    "How does M. tuberculosis typically look under the microscope?",
+    "Dưới kính hiển vi, M. tuberculosis thường có hình dạng nào?"
+   ],
+   "o": [
+    [
+     "Curved comma-shaped cells",
+     "Tế bào cong hình dấu phẩy"
+    ],
+    [
+     "Round cocci in clusters",
+     "Cầu khuẩn tròn xếp thành chùm"
+    ],
+    [
+     "Tightly coiled spirochetes",
+     "Xoắn khuẩn cuộn chặt"
+    ],
+    [
+     "Long rod-shaped bacilli",
+     "Trực khuẩn hình que dài"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "The bacterium is a long, rod-like cell with a waxy appearance, so people call it the TB bacillus.",
+    "Vi khuẩn này là một trực khuẩn dài và có vẻ ngoài như sáp, nên người ta gọi nó là trực khuẩn lao."
+   ]
+  }
+ },
+ {
+  "file": "data/the lecture bank/L2.json",
+  "list": "mcq",
+  "reason": "Trivial (alveoli) with implausible distractors.",
+  "item": {
+   "id": "L2-m005",
+   "lec": "L2",
+   "topic": "transmission",
+   "src": "L2 p.6",
+   "q": [
+    "Where do inhaled infectious droplets settle to start infection?",
+    "Các hạt chứa vi khuẩn sau khi hít vào sẽ lắng ở đâu để khởi đầu nhiễm trùng?"
+   ],
+   "o": [
+    [
+     "On the mucosa of the stomach",
+     "Trên niêm mạc dạ dày"
+    ],
+    [
+     "In the lining of the nose only",
+     "Chỉ ở niêm mạc mũi"
+    ],
+    [
+     "In the alveoli of the lungs",
+     "Trong các phế nang của phổi"
+    ],
+    [
+     "In the bile ducts of the liver",
+     "Trong đường mật của gan"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "The droplets travel deep into the lungs and settle in the tiny air sacs.",
+    "Các hạt đi sâu vào phổi và lắng ở các túi khí nhỏ."
+   ]
+  }
+ },
+ {
+  "file": "data/the lecture bank/L2.json",
+  "list": "mcq",
+  "reason": "Duplicates L2-m012 and essay L2-e014.",
+  "item": {
+   "id": "L2-m013",
+   "lec": "L2",
+   "topic": "infection-disease",
+   "src": "L2 p.9",
+   "q": [
+    "A person carries M. tuberculosis but feels well and has no signs of disease. How should this be classified?",
+    "Một người mang M. tuberculosis nhưng khỏe mạnh và không có dấu hiệu bệnh. Chúng ta nên xếp người này vào loại nào?"
+   ],
+   "o": [
+    [
+     "Extrapulmonary TB disease",
+     "Bệnh lao ngoài phổi"
+    ],
+    [
+     "Latent TB infection",
+     "Nhiễm lao tiềm ẩn"
+    ],
+    [
+     "Multidrug-resistant TB disease",
+     "Bệnh lao đa kháng thuốc"
+    ],
+    [
+     "Active pulmonary TB",
+     "Lao phổi hoạt động"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "Disease requires active bacterial growth with clinical effects. A person who carries the bacterium without disease has latent infection.",
+    "Bệnh lao chỉ xảy ra khi vi khuẩn hoạt động và gây ra biểu hiện. Người mang vi khuẩn mà không phát bệnh là người nhiễm tiềm ẩn."
+   ]
+  }
+ },
+ {
+  "file": "data/the lecture bank/L2.json",
+  "list": "mcq",
+  "reason": "Percentage trivia from one annual report.",
+  "item": {
+   "id": "L2-m022",
+   "lec": "L2",
+   "topic": "epidemiology",
+   "src": "L2 p.13",
+   "q": [
+    "Which WHO region held the largest share of people who developed TB in 2019?",
+    "Khu vực WHO nào chiếm tỷ lệ người mắc lao lớn nhất năm 2019?"
+   ],
+   "o": [
+    [
+     "South-East Asia (44%)",
+     "Đông Nam Á (44%)"
+    ],
+    [
+     "Africa (25%)",
+     "Châu Phi (25%)"
+    ],
+    [
+     "Europe (under 5%)",
+     "Châu Âu (dưới 5%)"
+    ],
+    [
+     "Western Pacific (18%)",
+     "Tây Thái Bình Dương (18%)"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "South-East Asia led with 44%, followed by Africa and the Western Pacific.",
+    "Đông Nam Á đứng đầu với 44%, sau đó là châu Phi và Tây Thái Bình Dương."
+   ]
+  }
+ },
+ {
+  "file": "data/the lecture bank/L2.json",
+  "list": "mcq",
+  "reason": "Duplicates L2-m044, whose explanation gives the answer.",
+  "item": {
+   "id": "L2-m045",
+   "lec": "L2",
+   "topic": "lineages",
+   "src": "L2 p.28",
+   "q": [
+    "The LAM, T and H families belong to which lineage?",
+    "Các họ LAM, T và H thuộc dòng nào?"
+   ],
+   "o": [
+    [
+     "Lineage 2",
+     "Dòng 2"
+    ],
+    [
+     "Lineage 4",
+     "Dòng 4"
+    ],
+    [
+     "Lineage 1",
+     "Dòng 1"
+    ],
+    [
+     "Lineage 5",
+     "Dòng 5"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "These are Euro-American (lineage 4) families.",
+    "Đây là các họ thuộc dòng Âu - Mỹ (dòng 4)."
+   ]
+  }
+ },
+ {
+  "file": "data/the lecture bank/L2.json",
+  "list": "mcq",
+  "reason": "Trivia about a naming label used by one paper.",
+  "item": {
+   "id": "L2-m047",
+   "lec": "L2",
+   "topic": "lineages",
+   "src": "L2 p.29",
+   "q": [
+    "What does a spoligotype label such as nvn1 mean on the slide?",
+    "Nhãn spoligotype như nvn1 trên slide có nghĩa gì?"
+   ],
+   "o": [
+    [
+     "A pattern absent from SITVITWEB, found in northern Vietnam",
+     "Mẫu không có trong SITVITWEB, gặp ở miền Bắc Việt Nam"
+    ],
+    [
+     "A strain with proven resistance to every first-line drug",
+     "Chủng đã chứng minh kháng mọi thuốc hàng một"
+    ],
+    [
+     "A new lineage formally defined from whole genome data",
+     "Một dòng mới được định nghĩa chính thức từ dữ liệu toàn hệ gen"
+    ],
+    [
+     "A laboratory control strain used to calibrate membranes",
+     "Chủng chứng phòng xét nghiệm dùng để hiệu chuẩn màng lai"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "The authors assigned nvn (northern Vietnam) names to spoligotypes not found in the database.",
+    "Các tác giả đặt tên nvn (northern Vietnam) cho các spoligotype không có trong cơ sở dữ liệu."
+   ]
+  }
+ },
+ {
+  "file": "data/books/hatfull.json",
+  "list": "mcq",
+  "reason": "Duplicates L2-m039 (genome size) and tests numbers only.",
+  "item": {
+   "id": "hat-m001",
+   "ch": 2,
+   "page": "28",
+   "kind": "supplementary",
+   "q": [
+    "Which description of the M. tuberculosis H37Rv genome matches the chapter?",
+    "Mô tả nào về hệ gen của M. tuberculosis H37Rv phù hợp với chương này?"
+   ],
+   "o": [
+    [
+     "About 2.2 Mb, roughly 2,000 proteins and about 38% G+C",
+     "Khoảng 2,2 Mb, chừng 2.000 protein và khoảng 38% G+C"
+    ],
+    [
+     "About 4.4 Mb, roughly 4,000 proteins and about 66% G+C",
+     "Khoảng 4,4 Mb, chừng 4.000 protein và khoảng 66% G+C"
+    ],
+    [
+     "About 6.4 Mb, roughly 6,000 proteins and about 50% G+C",
+     "Khoảng 6,4 Mb, chừng 6.000 protein và khoảng 50% G+C"
+    ],
+    [
+     "About 4.4 Mb, roughly 1,000 proteins and about 33% G+C",
+     "Khoảng 4,4 Mb, chừng 1.000 protein và khoảng 33% G+C"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "The chapter reports a 4.4 Mb genome with around 4,000 predicted proteins, 50 RNA molecules and almost 66% G+C.",
+    "Chương này nêu hệ gen dài 4,4 Mb với khoảng 4.000 protein được dự đoán, 50 phân tử RNA và gần 66% G+C."
+   ]
+  }
+ },
+ {
+  "file": "data/books/hatfull.json",
+  "list": "mcq",
+  "reason": "Answerable from the stem (transposon plus hybridisation).",
+  "item": {
+   "id": "hat-m012",
+   "ch": 2,
+   "page": "34",
+   "kind": "supplementary",
+   "q": [
+    "Which approach combined transposon mutagenesis with hybridisation to find essential genes?",
+    "Phương pháp nào kết hợp đột biến bằng transposon với lai phân tử để tìm gen thiết yếu?"
+   ],
+   "o": [
+    [
+     "Spacer oligonucleotide typing, known as spoligotyping",
+     "Định típ oligonucleotide vùng đệm, gọi là spoligotyping"
+    ],
+    [
+     "IS6110 restriction fragment length polymorphism typing",
+     "Định típ đa hình độ dài đoạn cắt IS6110"
+    ],
+    [
+     "Transposon site hybridisation, known by the abbreviation TraSH",
+     "Lai vị trí chèn transposon, viết tắt là TraSH"
+    ],
+    [
+     "Variable-number tandem repeat typing, known as MIRU-VNTR",
+     "Định típ số lần lặp song song, gọi là MIRU-VNTR"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "Sassetti and colleagues used high-density mariner mutagenesis with TraSH and identified around 700 genes needed for optimal growth of H37Rv in vitro.",
+    "Sassetti và cộng sự dùng đột biến mariner mật độ cao kết hợp TraSH, xác định khoảng 700 gen cần cho sự sinh trưởng tối ưu của H37Rv in vitro."
+   ]
+  }
+ },
+ {
+  "file": "data/books/hatfull.json",
+  "list": "mcq",
+  "reason": "Duplicates L2-m069 (rpoA and rpoC compensation).",
+  "item": {
+   "id": "hat-m015",
+   "ch": 21,
+   "page": "415-416",
+   "kind": "supplementary",
+   "q": [
+    "How can rifampicin-resistant strains regain fitness while staying resistant?",
+    "Chủng kháng rifampicin có thể lấy lại độ thích nghi mà vẫn kháng thuốc bằng cách nào?"
+   ],
+   "o": [
+    [
+     "By losing the whole katG gene together with furA",
+     "Mất toàn bộ gen katG cùng với gen furA"
+    ],
+    [
+     "By acquiring compensatory mutations in rpoA or rpoC",
+     "Nhận thêm đột biến bù trừ ở gen rpoA hoặc rpoC"
+    ],
+    [
+     "By picking up a second copy of rpoB on a plasmid",
+     "Nhận thêm bản sao rpoB thứ hai trên plasmid"
+    ],
+    [
+     "By reverting the rpoB mutation to the wild-type codon",
+     "Đảo đột biến rpoB trở về codon kiểu dại"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "Putative compensatory mutations lie in rpoA (α subunit) and rpoC (β′ subunit). The chapter notes that functional analysis in M. tuberculosis was still incomplete.",
+    "Các đột biến được cho là bù trừ nằm ở rpoA (tiểu đơn vị α) và rpoC (tiểu đơn vị β′). Chương này lưu ý rằng phân tích chức năng ở M. tuberculosis khi đó chưa hoàn tất."
+   ]
+  }
+ },
+ {
+  "file": "data/books/hatfull.json",
+  "list": "mcq",
+  "reason": "Near-duplicate of hat-m017 (same inhA promoter mutation).",
+  "item": {
+   "id": "hat-m029",
+   "ch": 22,
+   "page": "435",
+   "kind": "supplementary",
+   "q": [
+    "The inhA c-15t promoter mutation confers resistance mainly by which means?",
+    "Đột biến vùng khởi động inhA c-15t gây kháng chủ yếu bằng cách nào?"
+   ],
+   "o": [
+    [
+     "Overexpression of InhA, which titrates the activated drug",
+     "Biểu hiện quá mức InhA, làm chuẩn độ hết thuốc đã hoạt hóa"
+    ],
+    [
+     "Methylation of 16S rRNA at the binding site of the drug",
+     "Methyl hóa 16S rRNA tại vị trí gắn của thuốc"
+    ],
+    [
+     "Acetylation of isoniazid by a plasmid-encoded enzyme",
+     "Acetyl hóa isoniazid bởi enzyme mã hóa trên plasmid"
+    ],
+    [
+     "Loss of KatG, which prevents any activation of the drug",
+     "Mất KatG, khiến thuốc hoàn toàn không được hoạt hóa"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "The mutation raises inhA mRNA about 20-fold and increases INH and ethionamide MICs about eightfold in M. tuberculosis.",
+    "Đột biến làm tăng mRNA của inhA khoảng 20 lần và làm MIC của INH và ethionamide tăng khoảng tám lần ở M. tuberculosis."
+   ]
+  }
+ },
+ {
+  "file": "data/books/flint.json",
+  "list": "mcq",
+  "reason": "Single-outbreak history trivia with little course relevance.",
+  "item": {
+   "id": "fli-m008",
+   "ch": 1,
+   "page": "10-11",
+   "kind": "supplementary",
+   "q": [
+    "What did genome sequencing contribute to the study of West Nile virus in New York in 1999?",
+    "Giải trình tự hệ gen đã đóng góp gì cho việc nghiên cứu virus West Nile tại New York năm 1999?"
+   ],
+   "o": [
+    [
+     "It proved which particular flight and which mosquito carried the virus to America",
+     "Nó chứng minh được chính xác chuyến bay nào và con muỗi nào đã mang virus đến Mỹ"
+    ],
+    [
+     "It linked the New York virus closely to an isolate from a goose in Israel",
+     "Nó cho thấy virus ở New York rất gần với chủng phân lập từ một con ngỗng ở Israel"
+    ],
+    [
+     "It showed that the virus had circulated in New York for a century",
+     "Nó cho thấy virus đã lưu hành ở New York suốt một thế kỷ"
+    ],
+    [
+     "It showed that bird deaths and human illness had unrelated causes",
+     "Nó cho thấy chim chết và người bệnh có nguyên nhân không liên quan"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "High genome identity suggested a Middle Eastern origin. The route of arrival is still not known conclusively.",
+    "Sự tương đồng hệ gen cao gợi ý nguồn gốc Trung Đông. Con đường virus đến Mỹ vẫn chưa được biết chắc."
+   ]
+  }
+ },
+ {
+  "file": "data/books/flint.json",
+  "list": "mcq",
+  "reason": "Answerable from the absolute wording of the distractors; low course relevance.",
+  "item": {
+   "id": "fli-m034",
+   "ch": 10,
+   "page": "342",
+   "kind": "supplementary",
+   "q": [
+    "Which statement about the origin of viruses agrees with the chapter?",
+    "Phát biểu nào về nguồn gốc virus phù hợp với chương?"
+   ],
+   "o": [
+    [
+     "All viruses have been proved to descend from one modern bacterium",
+     "Đã chứng minh mọi virus đều bắt nguồn từ một vi khuẩn hiện đại"
+    ],
+    [
+     "All viruses have been proved to be older than any form of RNA",
+     "Đã chứng minh mọi virus đều cổ hơn mọi dạng RNA"
+    ],
+    [
+     "No genome comparison can give information about virus ancestry",
+     "Không phép so sánh hệ gen nào cho thông tin về tổ tiên virus"
+    ],
+    [
+     "The before-cells and after-cells hypotheses are not mutually exclusive",
+     "Giả thuyết trước tế bào và sau tế bào không loại trừ lẫn nhau"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "Neither hypothesis can yet be proved, and different viruses may have different origins.",
+    "Chưa giả thuyết nào được chứng minh, và các virus khác nhau có thể có nguồn gốc khác nhau."
+   ]
+  }
+ },
+ {
+  "file": "data/books/wilson.json",
+  "list": "mcq",
+  "reason": "Off the course content and the larger-zone answer can be guessed; the item tests a disc-assay convention.",
+  "item": {
+   "id": "wil-m017",
+   "ch": 15,
+   "page": "404",
+   "kind": "supplementary",
+   "q": [
+    "In the Kirby-Bauer disc diffusion assay, what indicates that an antibiotic is more potent?",
+    "Trong thử nghiệm khuếch tán đĩa Kirby-Bauer, dấu hiệu nào cho thấy một kháng sinh mạnh hơn?"
+   ],
+   "o": [
+    [
+     "A smaller zone of growth inhibition around the disc",
+     "Vùng ức chế sự mọc xung quanh đĩa nhỏ hơn"
+    ],
+    [
+     "A larger zone of growth inhibition around the disc",
+     "Vùng ức chế sự mọc xung quanh đĩa lớn hơn"
+    ],
+    [
+     "A denser lawn of bacteria growing right up to the disc",
+     "Một thảm vi khuẩn dày hơn mọc sát đến mép đĩa"
+    ],
+    [
+     "A colour change of the agar underneath the disc",
+     "Sự đổi màu của thạch bên dưới đĩa"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "Discs soaked with the antibiotic are placed on a lawn of bacteria. The antibiotic diffuses into the agar and stops growth around the disc, and a larger clear zone at a lower dose means a more potent antibiotic.",
+    "Các đĩa tẩm kháng sinh được đặt lên thảm vi khuẩn. Kháng sinh khuếch tán vào thạch và ngăn sự mọc quanh đĩa, và vùng trong lớn hơn ở liều thấp hơn nghĩa là kháng sinh mạnh hơn."
+   ]
+  }
+ },
+ {
+  "file": "data/books/wilson.json",
+  "list": "mcq",
+  "reason": "Definition recall (antiseptic versus disinfectant) that is not covered by any lecture.",
+  "item": {
+   "id": "wil-m018",
+   "ch": 15,
+   "page": "405",
+   "kind": "supplementary",
+   "q": [
+    "How do antiseptics differ from disinfectants?",
+    "Chất sát khuẩn (antiseptic) khác chất khử khuẩn (disinfectant) ở điểm nào?"
+   ],
+   "o": [
+    [
+     "Antiseptics can be applied to skin, whereas disinfectants are used on inanimate objects and surfaces",
+     "Chất sát khuẩn dùng được trên da, còn chất khử khuẩn dùng cho đồ vật và bề mặt vô tri"
+    ],
+    [
+     "Antiseptics are taken internally by mouth or injection, whereas disinfectants are applied only to skin and mucosa",
+     "Chất sát khuẩn được dùng đường uống hoặc tiêm, còn chất khử khuẩn chỉ bôi lên da và niêm mạc"
+    ],
+    [
+     "Antiseptics target one specific enzyme, whereas disinfectants have no defined target",
+     "Chất sát khuẩn nhắm một enzyme đặc hiệu, còn chất khử khuẩn không có đích xác định"
+    ],
+    [
+     "Antiseptics kill spores reliably, whereas disinfectants cannot kill any bacteria",
+     "Chất sát khuẩn diệt bào tử chắc chắn, còn chất khử khuẩn không diệt được vi khuẩn nào"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "Both groups are chemicals that usually kill microbes through several targets and are too toxic for internal use. Antiseptics are weaker or diluted preparations suited to skin. Disinfectants such as phenol are for inanimate surfaces, and bacterial spores are generally resistant to both.",
+    "Cả hai nhóm đều là hóa chất thường diệt vi sinh vật qua nhiều đích và quá độc để dùng bên trong cơ thể. Chất sát khuẩn là chế phẩm yếu hơn hoặc pha loãng, phù hợp với da. Chất khử khuẩn như phenol dùng cho bề mặt vô tri, và bào tử vi khuẩn thường kháng cả hai nhóm."
+   ]
+  }
+ },
+ {
+  "file": "data/books/wilson.json",
+  "list": "mcq",
+  "reason": "Easy matching of drug and target with obviously wrong pairings; duplicates L1-m057 and L1-m058.",
+  "item": {
+   "id": "wil-m025",
+   "ch": 15,
+   "page": "427",
+   "kind": "supplementary",
+   "q": [
+    "Which pair correctly matches an antibiotic with its target?",
+    "Cặp nào ghép đúng một kháng sinh với đích của nó?"
+   ],
+   "o": [
+    [
+     "Rifampin with the 30S ribosomal subunit",
+     "Rifampin với tiểu đơn vị ribosome 30S"
+    ],
+    [
+     "Rifampin with the beta subunit of DNA-dependent RNA polymerase",
+     "Rifampin với tiểu đơn vị beta của RNA polymerase phụ thuộc DNA"
+    ],
+    [
+     "Ciprofloxacin with dihydrofolate reductase",
+     "Ciprofloxacin với dihydrofolate reductase"
+    ],
+    [
+     "Trimethoprim with the transpeptidase of peptidoglycan synthesis",
+     "Trimethoprim với transpeptidase của quá trình tổng hợp peptidoglycan"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "Rifampin blocks transcription by binding the beta subunit of RNA polymerase. Ciprofloxacin, a fluoroquinolone, inhibits DNA gyrase, and trimethoprim inhibits dihydrofolate reductase.",
+    "Rifampin chặn phiên mã bằng cách gắn vào tiểu đơn vị beta của RNA polymerase. Ciprofloxacin, một fluoroquinolone, ức chế DNA gyrase, còn trimethoprim ức chế dihydrofolate reductase."
+   ]
+  }
+ }
+]
