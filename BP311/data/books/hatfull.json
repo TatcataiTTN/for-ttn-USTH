@@ -1,0 +1,1573 @@
+{
+ "book": {
+  "key": "hatfull",
+  "title": "Molecular Genetics of Mycobacteria",
+  "authors": "Graham F. Hatfull and William R. Jacobs, Jr. (editors)",
+  "edition": "2nd",
+  "publisher": "ASM Press",
+  "year": 2014
+ },
+ "chapters": [
+  {
+   "n": 2,
+   "title": [
+    "Mycobacterial Pathogenomics and Evolution",
+    "Di truyền học hệ gen gây bệnh và tiến hóa của Mycobacterium"
+   ],
+   "pages": "27-48",
+   "lectures": [
+    "L2"
+   ],
+   "slides": [
+    "L2 p.5",
+    "L2 p.25",
+    "L2 p.28"
+   ],
+   "why": [
+    "The chapter explains the genome of Mycobacterium tuberculosis, the lineages of the M. tuberculosis complex and the genomic basis of virulence, which underpin the typing and lineage slides of Lecture 2.",
+    "Chương này giải thích hệ gen của Mycobacterium tuberculosis, các dòng (lineage) của phức hệ M. tuberculosis và cơ sở hệ gen của độc lực, là nền tảng cho các slide về định típ và dòng vi khuẩn trong Bài giảng 2."
+   ]
+  },
+  {
+   "n": 21,
+   "title": [
+    "Molecular Basis of Drug Resistance in Mycobacterium tuberculosis",
+    "Cơ sở phân tử của tính kháng thuốc ở Mycobacterium tuberculosis"
+   ],
+   "pages": "413-430",
+   "lectures": [
+    "L2",
+    "L1"
+   ],
+   "slides": [
+    "L2 p.11",
+    "L2 p.33",
+    "L2 p.34",
+    "L2 p.37",
+    "L2 p.38",
+    "L2 p.44",
+    "L1 p.43",
+    "L1 p.47"
+   ],
+   "why": [
+    "The chapter links each anti-tuberculosis drug to its resistance genes and mechanisms, and it connects these mutations to the molecular diagnostic tests taught in Lecture 2.",
+    "Chương này gắn mỗi thuốc chống lao với các gen và cơ chế kháng tương ứng, đồng thời liên hệ các đột biến đó với những xét nghiệm chẩn đoán phân tử được dạy trong Bài giảng 2."
+   ]
+  },
+  {
+   "n": 22,
+   "title": [
+    "Resistance to Isoniazid and Ethionamide in Mycobacterium tuberculosis: Genes, Mutations, and Causalities",
+    "Kháng isoniazid và ethionamide ở Mycobacterium tuberculosis: gen, đột biến và quan hệ nhân quả"
+   ],
+   "pages": "431-454",
+   "lectures": [
+    "L2"
+   ],
+   "slides": [
+    "L2 p.31",
+    "L2 p.39",
+    "L2 p.44"
+   ],
+   "why": [
+    "The chapter examines isoniazid resistance in depth, including katG S315T, inhA promoter mutations and fitness, which explains why isoniazid resistance often appears first in the evolution of resistant strains.",
+    "Chương này phân tích sâu tính kháng isoniazid, gồm đột biến katG S315T, đột biến vùng khởi động inhA và độ thích nghi, qua đó giải thích vì sao kháng isoniazid thường xuất hiện đầu tiên trong quá trình tiến hóa của các chủng kháng thuốc."
+   ]
+  }
+ ],
+ "mcq": [
+  {
+   "id": "hat-m001",
+   "ch": 2,
+   "page": "28",
+   "kind": "supplementary",
+   "q": [
+    "Which description of the M. tuberculosis H37Rv genome matches the chapter?",
+    "Mô tả nào về hệ gen của M. tuberculosis H37Rv phù hợp với chương này?"
+   ],
+   "o": [
+    [
+     "About 2.2 Mb, roughly 2,000 proteins and about 38% G+C",
+     "Khoảng 2,2 Mb, chừng 2.000 protein và khoảng 38% G+C"
+    ],
+    [
+     "About 4.4 Mb, roughly 4,000 proteins and about 66% G+C",
+     "Khoảng 4,4 Mb, chừng 4.000 protein và khoảng 66% G+C"
+    ],
+    [
+     "About 6.4 Mb, roughly 6,000 proteins and about 50% G+C",
+     "Khoảng 6,4 Mb, chừng 6.000 protein và khoảng 50% G+C"
+    ],
+    [
+     "About 4.4 Mb, roughly 1,000 proteins and about 33% G+C",
+     "Khoảng 4,4 Mb, chừng 1.000 protein và khoảng 33% G+C"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "The chapter reports a 4.4 Mb genome with around 4,000 predicted proteins, 50 RNA molecules and almost 66% G+C.",
+    "Chương này nêu hệ gen dài 4,4 Mb với khoảng 4.000 protein được dự đoán, 50 phân tử RNA và gần 66% G+C."
+   ]
+  },
+  {
+   "id": "hat-m002",
+   "ch": 2,
+   "page": "28",
+   "kind": "supplementary",
+   "q": [
+    "The PE and PPE gene families are notable for which reason?",
+    "Các họ gen PE và PPE đáng chú ý vì lý do nào?"
+   ],
+   "o": [
+    [
+     "They are restricted to fast-growing saprophytes and are absent from M. tuberculosis",
+     "Chúng chỉ có ở loài hoại sinh mọc nhanh và không có ở M. tuberculosis"
+    ],
+    [
+     "They encode the ribosomal proteins and are identical in all mycobacterial species",
+     "Chúng mã hóa protein ribosome và giống hệt nhau ở mọi loài Mycobacterium"
+    ],
+    [
+     "They are carried on plasmids and move freely between different species of bacteria",
+     "Chúng nằm trên plasmid và di chuyển tự do giữa nhiều loài vi khuẩn khác nhau"
+    ],
+    [
+     "They form a large share of coding capacity and expanded in slow-growing pathogens",
+     "Chúng chiếm tỷ lệ lớn năng lực mã hóa và mở rộng ở các loài gây bệnh mọc chậm"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "H37Rv has 169 PE and PPE proteins, about 7.1% of its coding capacity, and slow-growing pathogens carry many more such genes than fast-growing saprophytes.",
+    "H37Rv có 169 protein PE và PPE, chiếm khoảng 7,1% năng lực mã hóa, và các loài gây bệnh mọc chậm mang nhiều gen loại này hơn hẳn các loài hoại sinh mọc nhanh."
+   ]
+  },
+  {
+   "id": "hat-m003",
+   "ch": 2,
+   "page": "29",
+   "kind": "supplementary",
+   "q": [
+    "What evolutionary scenario do genome comparisons with M. marinum and M. ulcerans support?",
+    "Việc so sánh hệ gen với M. marinum và M. ulcerans ủng hộ kịch bản tiến hóa nào?"
+   ],
+   "o": [
+    [
+     "A common environmental ancestor, with gene loss and horizontal gain during specialisation",
+     "Một tổ tiên chung sống ngoài môi trường, kèm mất gen và nhận gen theo chiều ngang khi chuyên hóa"
+    ],
+    [
+     "Independent origins from unrelated phyla, with later convergence of their cell envelopes",
+     "Nguồn gốc độc lập từ các ngành không liên quan, sau đó vỏ tế bào hội tụ giống nhau"
+    ],
+    [
+     "Direct descent of M. tuberculosis from M. ulcerans, with no further change in genome size",
+     "M. tuberculosis bắt nguồn trực tiếp từ M. ulcerans và kích thước hệ gen không đổi nữa"
+    ],
+    [
+     "A common human-adapted ancestor, with every species gaining the same set of new genes",
+     "Một tổ tiên chung đã thích nghi với người, và mọi loài đều nhận cùng một bộ gen mới"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "The chapter proposes a common environmental ancestor, with tuberculosis-causing mycobacteria losing many genes and gaining at least 600 new ones by horizontal transfer.",
+    "Chương này đề xuất một tổ tiên chung sống trong môi trường; nhóm gây lao đã mất nhiều gen và nhận ít nhất 600 gen mới qua chuyển gen ngang."
+   ]
+  },
+  {
+   "id": "hat-m004",
+   "ch": 2,
+   "page": "31",
+   "kind": "supplementary",
+   "q": [
+    "Which statement about M. bovis follows from the RD9 region analysis?",
+    "Nhận định nào về M. bovis được rút ra từ phân tích vùng RD9?"
+   ],
+   "o": [
+    [
+     "M. bovis is the direct ancestor from which M. tuberculosis later arose",
+     "M. bovis là tổ tiên trực tiếp mà từ đó M. tuberculosis xuất hiện về sau"
+    ],
+    [
+     "M. bovis is not the ancestor of the human pathogen M. tuberculosis",
+     "M. bovis không phải là tổ tiên của tác nhân gây bệnh ở người M. tuberculosis"
+    ],
+    [
+     "M. bovis belongs to lineage 2 together with the other Beijing strains",
+     "M. bovis thuộc dòng 2 cùng với các chủng Beijing còn lại"
+    ],
+    [
+     "M. bovis cannot infect any host other than domestic and wild cattle",
+     "M. bovis không thể gây nhiễm vật chủ nào ngoài bò nhà và bò rừng"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "The RD9-deleted group includes M. bovis, so it cannot be the ancestor of the RD9-intact M. tuberculosis; ancient human remains also show M. tuberculosis.",
+    "Nhóm mất vùng RD9 bao gồm M. bovis, nên loài này không thể là tổ tiên của M. tuberculosis còn nguyên RD9; di cốt người cổ cũng cho thấy sự hiện diện của M. tuberculosis."
+   ]
+  },
+  {
+   "id": "hat-m005",
+   "ch": 2,
+   "page": "31",
+   "kind": "supplementary",
+   "q": [
+    "Which strains are called 'ancestral' or TbD1-intact in the chapter?",
+    "Chương này gọi những chủng nào là chủng 'tổ tiên' hay còn nguyên TbD1?"
+   ],
+   "o": [
+    [
+     "Animal-adapted strains, which have lost RD9 and infect wild hosts",
+     "Các chủng thích nghi với động vật, đã mất RD9 và nhiễm vật chủ hoang dã"
+    ],
+    [
+     "Lineage 2, 3 and 4 strains, which have all lost the TbD1 region",
+     "Các chủng dòng 2, 3 và 4, tất cả đều đã mất vùng TbD1"
+    ],
+    [
+     "Lineage 1 strains, which keep both the RD9 and TbD1 regions",
+     "Các chủng dòng 1, còn giữ cả hai vùng RD9 và TbD1"
+    ],
+    [
+     "Lineage 5 and 6 strains, which have both lost the RD9 region",
+     "Các chủng dòng 5 và 6, cả hai đều đã mất vùng RD9"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "Lineage 1 strains have RD9 and TbD1 intact. TbD1-deleted, RD9-intact strains are the 'modern' lineages 2, 3 and 4. Lineage 7 is another TbD1-intact exception.",
+    "Các chủng dòng 1 còn nguyên RD9 và TbD1. Các chủng mất TbD1 nhưng còn RD9 là các dòng 'hiện đại' 2, 3 và 4. Dòng 7 là một ngoại lệ khác còn nguyên TbD1."
+   ]
+  },
+  {
+   "id": "hat-m006",
+   "ch": 2,
+   "page": "32",
+   "kind": "supplementary",
+   "q": [
+    "How does the chapter describe the population structure of the classical M. tuberculosis complex?",
+    "Chương này mô tả cấu trúc quần thể của phức hệ M. tuberculosis cổ điển như thế nào?"
+   ],
+   "o": [
+    [
+     "Highly clonal, with little evidence of significant recent horizontal gene transfer",
+     "Vô tính cao độ, hầu như không có bằng chứng về chuyển gen ngang đáng kể gần đây"
+    ],
+    [
+     "Driven by conjugative plasmids that spread resistance genes between distinct lineages",
+     "Bị chi phối bởi plasmid tiếp hợp lan truyền gen kháng giữa các dòng khác nhau"
+    ],
+    [
+     "Highly diverse, with several percent nucleotide differences between most isolates",
+     "Đa dạng rất cao, đa số chủng phân lập khác nhau vài phần trăm nucleotide"
+    ],
+    [
+     "Freely recombining, with frequent exchange of large genomic regions between strains",
+     "Tái tổ hợp tự do, các chủng thường xuyên trao đổi những đoạn hệ gen lớn"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "Outbreak genome studies confirm clonal descent. Possible small recombination tracts have been proposed, so the question is still being studied.",
+    "Các nghiên cứu hệ gen của những vụ dịch xác nhận sự di truyền theo dòng vô tính. Một số đoạn tái tổ hợp nhỏ đã được đề xuất, nên câu hỏi này vẫn đang được nghiên cứu."
+   ]
+  },
+  {
+   "id": "hat-m007",
+   "ch": 2,
+   "page": "33",
+   "kind": "supplementary",
+   "q": [
+    "Compared with the classical M. tuberculosis complex, smooth tubercle bacilli (M. canettii) show what?",
+    "So với phức hệ M. tuberculosis cổ điển, trực khuẩn lao khuẩn lạc trơn (M. canettii) thể hiện điều gì?"
+   ],
+   "o": [
+    [
+     "A completely different core genome that shares few genes with M. tuberculosis",
+     "Hệ gen lõi hoàn toàn khác, chia sẻ rất ít gen với M. tuberculosis"
+    ],
+    [
+     "Higher virulence and persistence than H37Rv in the mouse infection models",
+     "Độc lực và khả năng tồn tại cao hơn H37Rv trên mô hình nhiễm ở chuột"
+    ],
+    [
+     "Much greater genetic diversity, with signs of recombination and gene transfer",
+     "Đa dạng di truyền lớn hơn nhiều, có dấu hiệu tái tổ hợp và chuyển gen"
+    ],
+    [
+     "Much lower genetic diversity, with a single clone spread across every continent",
+     "Đa dạng di truyền thấp hơn nhiều, chỉ một dòng vô tính lan khắp các châu lục"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "Strains differ by 16,000 to 65,000 SNPs from M. tuberculosis, share most of the core genome and show recombination; they are less virulent and persistent in mice.",
+    "Các chủng này khác M. tuberculosis từ 16.000 đến 65.000 SNP, chia sẻ phần lớn hệ gen lõi và có dấu hiệu tái tổ hợp; chúng có độc lực và khả năng tồn tại thấp hơn ở chuột."
+   ]
+  },
+  {
+   "id": "hat-m008",
+   "ch": 2,
+   "page": "35",
+   "kind": "supplementary",
+   "q": [
+    "Deletion of which region is a key reason for the attenuation of the BCG vaccine strain?",
+    "Việc mất vùng nào là lý do then chốt khiến chủng vắc-xin BCG bị giảm độc lực?"
+   ],
+   "o": [
+    [
+     "RD1, which encodes ESAT-6 and parts of the ESX-1 secretion system",
+     "RD1, vùng mã hóa ESAT-6 và một phần hệ tiết ESX-1"
+    ],
+    [
+     "TbD1, which truncates a member of the mmpL family of membrane proteins",
+     "TbD1, vùng làm cụt một thành viên họ protein màng mmpL"
+    ],
+    [
+     "The rpoB resistance region, which lowers the activity of RNA polymerase",
+     "Vùng kháng thuốc của rpoB, làm giảm hoạt tính RNA polymerase"
+    ],
+    [
+     "RD7, which removes the Mce3 operon involved in entry into host cells",
+     "RD7, vùng loại bỏ operon Mce3 liên quan đến xâm nhập tế bào chủ"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "RD1 is deleted from BCG. Adding back the extended RD1 locus restores ESAT-6 secretion and partly increases virulence.",
+    "BCG đã mất vùng RD1. Khi bổ sung lại locus RD1 mở rộng, khả năng tiết ESAT-6 được phục hồi và độc lực tăng lên một phần."
+   ]
+  },
+  {
+   "id": "hat-m009",
+   "ch": 2,
+   "page": "37",
+   "kind": "supplementary",
+   "q": [
+    "A point mutation in phoP helps explain the attenuation of which strain?",
+    "Một đột biến điểm ở gen phoP góp phần giải thích sự giảm độc lực của chủng nào?"
+   ],
+   "o": [
+    [
+     "M. marinum, where it abolishes the orange pigment",
+     "M. marinum, đột biến làm mất sắc tố màu cam"
+    ],
+    [
+     "M. bovis BCG, where it removes the whole RD1 region",
+     "M. bovis BCG, đột biến làm mất toàn bộ vùng RD1"
+    ],
+    [
+     "M. tuberculosis H37Ra, where it reduces ESAT-6 secretion",
+     "M. tuberculosis H37Ra, đột biến làm giảm khả năng tiết ESAT-6"
+    ],
+    [
+     "M. leprae, where it causes massive gene decay",
+     "M. leprae, đột biến gây suy thoái gen trên diện rộng"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "H37Ra carries a mutation in the DNA-binding region of PhoP, and a wild-type phoP copy restores ESAT-6 secretion and partly restores virulence.",
+    "H37Ra mang đột biến ở vùng gắn DNA của PhoP; bổ sung bản sao phoP kiểu dại sẽ phục hồi tiết ESAT-6 và phục hồi một phần độc lực."
+   ]
+  },
+  {
+   "id": "hat-m010",
+   "ch": 2,
+   "page": "37",
+   "kind": "supplementary",
+   "q": [
+    "What is the chapter's view of the ESX-1 system during infection of macrophages?",
+    "Theo chương này, hệ ESX-1 đóng vai trò gì khi vi khuẩn nhiễm vào đại thực bào?"
+   ],
+   "o": [
+    [
+     "It copies the bacterial chromosome while the cell is inside the host",
+     "Nó sao chép nhiễm sắc thể vi khuẩn khi tế bào ở trong vật chủ"
+    ],
+    [
+     "It pumps first-line drugs out of the bacterium and causes drug resistance",
+     "Nó bơm thuốc hàng một ra khỏi vi khuẩn và gây kháng thuốc"
+    ],
+    [
+     "It builds the mycolic acid layer that makes the bacterium acid-fast",
+     "Nó tổng hợp lớp acid mycolic làm vi khuẩn có tính kháng acid"
+    ],
+    [
+     "It helps the bacilli disrupt the phagosomal membrane and reach the cytosol",
+     "Nó giúp trực khuẩn phá màng phagosome và tiếp cận bào tương"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "Strains with intact ESX-1 translocate from the phagosome into the cytosol, whereas strains with a disrupted system stay enclosed; ESAT-6 can lyse membranes, but other effectors are unresolved.",
+    "Các chủng có ESX-1 nguyên vẹn chuyển từ phagosome ra bào tương, còn chủng có hệ bị hỏng vẫn bị nhốt lại; ESAT-6 có thể làm tan màng, nhưng vai trò của các yếu tố khác chưa rõ."
+   ]
+  },
+  {
+   "id": "hat-m011",
+   "ch": 2,
+   "page": "39",
+   "kind": "supplementary",
+   "q": [
+    "Which observation supports the importance of ESX-5 for M. tuberculosis?",
+    "Quan sát nào chứng minh tầm quan trọng của ESX-5 đối với M. tuberculosis?"
+   ],
+   "o": [
+    [
+     "The system exports ESAT-6 itself and is deleted from all virulent strains",
+     "Hệ này tự tiết ESAT-6 và đã bị mất ở mọi chủng có độc lực"
+    ],
+    [
+     "Mutants lacking core components are attenuated and have damaged cell envelopes",
+     "Đột biến mất thành phần lõi bị giảm độc lực và có vỏ tế bào bị tổn hại"
+    ],
+    [
+     "Mutants lacking core components grow faster and kill mice sooner than wild type",
+     "Đột biến mất thành phần lõi mọc nhanh hơn và giết chuột sớm hơn chủng dại"
+    ],
+    [
+     "The system is found only in fast-growing saprophytes that do not cause disease",
+     "Hệ này chỉ có ở các loài hoại sinh mọc nhanh không gây bệnh"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "ESX-5 transports many PE and PPE proteins. Its inactivation damages the envelope and attenuates the bacterium, and the system is absent from fast-growing saprophytes.",
+    "ESX-5 vận chuyển nhiều protein PE và PPE. Bất hoạt hệ này làm tổn hại vỏ tế bào và giảm độc lực, và hệ này không có ở các loài hoại sinh mọc nhanh."
+   ]
+  },
+  {
+   "id": "hat-m012",
+   "ch": 2,
+   "page": "34",
+   "kind": "supplementary",
+   "q": [
+    "Which approach combined transposon mutagenesis with hybridisation to find essential genes?",
+    "Phương pháp nào kết hợp đột biến bằng transposon với lai phân tử để tìm gen thiết yếu?"
+   ],
+   "o": [
+    [
+     "Spacer oligonucleotide typing, known as spoligotyping",
+     "Định típ oligonucleotide vùng đệm, gọi là spoligotyping"
+    ],
+    [
+     "IS6110 restriction fragment length polymorphism typing",
+     "Định típ đa hình độ dài đoạn cắt IS6110"
+    ],
+    [
+     "Transposon site hybridisation, known by the abbreviation TraSH",
+     "Lai vị trí chèn transposon, viết tắt là TraSH"
+    ],
+    [
+     "Variable-number tandem repeat typing, known as MIRU-VNTR",
+     "Định típ số lần lặp song song, gọi là MIRU-VNTR"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "Sassetti and colleagues used high-density mariner mutagenesis with TraSH and identified around 700 genes needed for optimal growth of H37Rv in vitro.",
+    "Sassetti và cộng sự dùng đột biến mariner mật độ cao kết hợp TraSH, xác định khoảng 700 gen cần cho sự sinh trưởng tối ưu của H37Rv in vitro."
+   ]
+  },
+  {
+   "id": "hat-m013",
+   "ch": 21,
+   "page": "414",
+   "kind": "supplementary",
+   "q": [
+    "Which list gives the traditional antimicrobial resistance mechanisms that M. tuberculosis uses, according to the chapter?",
+    "Theo chương này, danh sách nào nêu đúng các cơ chế kháng thuốc kinh điển mà M. tuberculosis sử dụng?"
+   ],
+   "o": [
+    [
+     "Conjugative plasmids, transposons, integrons and natural transformation",
+     "Plasmid tiếp hợp, transposon, integron và biến nạp tự nhiên"
+    ],
+    [
+     "Antigenic variation, toxin release, biofilm dispersal and iron uptake",
+     "Biến đổi kháng nguyên, tiết độc tố, phân tán màng sinh học và thu nhận sắt"
+    ],
+    [
+     "Barriers or efflux, drug inactivation, altered activation and target change",
+     "Hàng rào hoặc bơm đẩy, bất hoạt thuốc, đổi đường hoạt hóa và đổi đích"
+    ],
+    [
+     "Spore formation, flagellar motility, capsule switching and quorum sensing",
+     "Hình thành bào tử, di động bằng roi, đổi vỏ nang và cảm ứng mật độ"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "The chapter lists barrier mechanisms, degrading or inactivating enzymes, changes in drug activation and target modification or amplification, and says M. tuberculosis uses all of them.",
+    "Chương này liệt kê cơ chế hàng rào, enzyme phân hủy hoặc bất hoạt, thay đổi quá trình hoạt hóa thuốc, và biến đổi hoặc khuếch đại đích, đồng thời khẳng định M. tuberculosis dùng tất cả."
+   ]
+  },
+  {
+   "id": "hat-m014",
+   "ch": 21,
+   "page": "415",
+   "kind": "supplementary",
+   "q": [
+    "Where do most rifampicin-resistance mutations cluster?",
+    "Phần lớn đột biến kháng rifampicin tập trung ở đâu?"
+   ],
+   "o": [
+    [
+     "The promoter region lying upstream of the inhA gene",
+     "Vùng khởi động nằm ở thượng nguồn gen inhA"
+    ],
+    [
+     "Codon 306 of the embB arabinosyltransferase gene",
+     "Codon 306 của gen arabinosyltransferase embB"
+    ],
+    [
+     "Codon 315 of the katG catalase-peroxidase gene",
+     "Codon 315 của gen catalase-peroxidase katG"
+    ],
+    [
+     "An 81 bp resistance-determining region of rpoB",
+     "Một vùng quyết định kháng dài 81 bp của gen rpoB"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "More than 95% of rifampicin-resistant strains have non-synonymous rpoB mutations, clustered in the 81 bp RRDR.",
+    "Hơn 95% chủng kháng rifampicin mang đột biến sai nghĩa ở rpoB, tập trung trong vùng RRDR dài 81 bp."
+   ]
+  },
+  {
+   "id": "hat-m015",
+   "ch": 21,
+   "page": "415-416",
+   "kind": "supplementary",
+   "q": [
+    "How can rifampicin-resistant strains regain fitness while staying resistant?",
+    "Chủng kháng rifampicin có thể lấy lại độ thích nghi mà vẫn kháng thuốc bằng cách nào?"
+   ],
+   "o": [
+    [
+     "By losing the whole katG gene together with furA",
+     "Mất toàn bộ gen katG cùng với gen furA"
+    ],
+    [
+     "By acquiring compensatory mutations in rpoA or rpoC",
+     "Nhận thêm đột biến bù trừ ở gen rpoA hoặc rpoC"
+    ],
+    [
+     "By picking up a second copy of rpoB on a plasmid",
+     "Nhận thêm bản sao rpoB thứ hai trên plasmid"
+    ],
+    [
+     "By reverting the rpoB mutation to the wild-type codon",
+     "Đảo đột biến rpoB trở về codon kiểu dại"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "Putative compensatory mutations lie in rpoA (α subunit) and rpoC (β′ subunit). The chapter notes that functional analysis in M. tuberculosis was still incomplete.",
+    "Các đột biến được cho là bù trừ nằm ở rpoA (tiểu đơn vị α) và rpoC (tiểu đơn vị β′). Chương này lưu ý rằng phân tích chức năng ở M. tuberculosis khi đó chưa hoàn tất."
+   ]
+  },
+  {
+   "id": "hat-m016",
+   "ch": 21,
+   "page": "416",
+   "kind": "supplementary",
+   "q": [
+    "Why is katG S315T so common among isoniazid-resistant isolates?",
+    "Vì sao đột biến katG S315T rất phổ biến ở các chủng kháng isoniazid?"
+   ],
+   "o": [
+    [
+     "It deletes the whole gene and removes every cost linked to the enzyme",
+     "Nó xóa toàn bộ gen và loại bỏ mọi chi phí gắn với enzyme này"
+    ],
+    [
+     "It increases drug activation and therefore produces more reactive oxygen",
+     "Nó tăng hoạt hóa thuốc và do đó sinh nhiều gốc oxy phản ứng hơn"
+    ],
+    [
+     "It blocks drug activation while keeping some catalase-peroxidase activity",
+     "Nó chặn hoạt hóa thuốc nhưng vẫn giữ một phần hoạt tính catalase-peroxidase"
+    ],
+    [
+     "It changes the ribosome so that isoniazid can no longer bind to it",
+     "Nó làm biến đổi ribosome khiến isoniazid không còn gắn được"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "S315T prevents INH activation but retains peroxidase and catalase activity, so the fitness cost is small.",
+    "S315T ngăn việc hoạt hóa INH nhưng vẫn giữ hoạt tính peroxidase và catalase, nên chi phí thích nghi nhỏ."
+   ]
+  },
+  {
+   "id": "hat-m017",
+   "ch": 21,
+   "page": "416-417",
+   "kind": "supplementary",
+   "q": [
+    "What is the expected effect of an inhA promoter mutation such as -15T?",
+    "Đột biến vùng khởi động inhA như -15T dự kiến gây hiệu quả nào?"
+   ],
+   "o": [
+    [
+     "Low-level isoniazid resistance with cross-resistance to ethionamide",
+     "Kháng isoniazid mức thấp kèm kháng chéo với ethionamide"
+    ],
+    [
+     "High-level rifampicin resistance with cross-resistance to rifabutin",
+     "Kháng rifampicin mức cao kèm kháng chéo với rifabutin"
+    ],
+    [
+     "High-level isoniazid resistance with preserved ethionamide activity",
+     "Kháng isoniazid mức cao trong khi ethionamide vẫn còn tác dụng"
+    ],
+    [
+     "Selective kanamycin resistance with amikacin activity preserved",
+     "Kháng chọn lọc kanamycin trong khi amikacin vẫn còn tác dụng"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "Promoter mutations cause inhA overexpression, giving low-level INH resistance and cross-resistance to ethionamide.",
+    "Đột biến vùng khởi động làm inhA biểu hiện quá mức, gây kháng INH mức thấp và kháng chéo với ethionamide."
+   ]
+  },
+  {
+   "id": "hat-m018",
+   "ch": 21,
+   "page": "417",
+   "kind": "supplementary",
+   "q": [
+    "Pyrazinamide resistance most often results from which change?",
+    "Kháng pyrazinamide thường bắt nguồn từ thay đổi nào nhất?"
+   ],
+   "o": [
+    [
+     "Mutations in atpE that stop the drug inhibiting ATP synthase",
+     "Đột biến ở atpE khiến thuốc không ức chế được ATP synthase"
+    ],
+    [
+     "Mutations in gyrA that stop the drug from binding gyrase",
+     "Đột biến ở gyrA khiến thuốc không gắn được vào gyrase"
+    ],
+    [
+     "Mutations in rpsL that stop the drug binding to ribosomes",
+     "Đột biến ở rpsL khiến thuốc không gắn được vào ribosome"
+    ],
+    [
+     "Mutations in pncA that stop the drug from being activated",
+     "Đột biến ở pncA khiến thuốc không còn được hoạt hóa"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "PZA is a prodrug converted by pyrazinamidase to pyrazinoic acid. Loss-of-function pncA mutations are widely dispersed; some resistant isolates keep an intact pncA.",
+    "PZA là tiền thuốc được pyrazinamidase chuyển thành acid pyrazinoic. Các đột biến mất chức năng ở pncA phân bố rải rác; một số chủng kháng vẫn có pncA nguyên vẹn."
+   ]
+  },
+  {
+   "id": "hat-m019",
+   "ch": 21,
+   "page": "418-419",
+   "kind": "supplementary",
+   "q": [
+    "Which genes are most strongly associated with ethambutol resistance?",
+    "Những gen nào liên quan chặt chẽ nhất với tính kháng ethambutol?"
+   ],
+   "o": [
+    [
+     "The gyrA and gyrB genes, especially the QRDR codons",
+     "Các gen gyrA và gyrB, đặc biệt là codon vùng QRDR"
+    ],
+    [
+     "The embCAB operon, especially codon 306 of embB",
+     "Operon embCAB, đặc biệt là codon 306 của embB"
+    ],
+    [
+     "The rrs gene, especially the nucleotide position 1401",
+     "Gen rrs, đặc biệt là vị trí nucleotide 1401"
+    ],
+    [
+     "The ethA and ethR genes, especially their intergenic DNA",
+     "Các gen ethA và ethR, đặc biệt là DNA liên gen giữa chúng"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "The arabinosyltransferases encoded by embCAB are the targets. embB codons 306, 406 and 497 are the most common sites, yet some resistant isolates lack them.",
+    "Các arabinosyltransferase do embCAB mã hóa là đích của thuốc. Codon 306, 406 và 497 của embB là vị trí hay gặp nhất, nhưng một số chủng kháng không mang các đột biến này."
+   ]
+  },
+  {
+   "id": "hat-m020",
+   "ch": 21,
+   "page": "420",
+   "kind": "supplementary",
+   "q": [
+    "An isolate is resistant to kanamycin but remains relatively susceptible to amikacin. Which mutation fits best?",
+    "Một chủng kháng kanamycin nhưng vẫn tương đối nhạy với amikacin. Đột biến nào phù hợp nhất?"
+   ],
+   "o": [
+    [
+     "A tlyA frameshift that abolishes rRNA methyltransferase activity",
+     "Đột biến lệch khung tlyA làm mất hoạt tính methyltransferase rRNA"
+    ],
+    [
+     "The rrs A1401G change in the 16S ribosomal RNA gene",
+     "Thay đổi rrs A1401G ở gen RNA ribosome 16S"
+    ],
+    [
+     "The rpsL K43R substitution in ribosomal protein S12",
+     "Thay thế rpsL K43R ở protein ribosome S12"
+    ],
+    [
+     "An eis promoter mutation that raises acetyltransferase expression",
+     "Đột biến vùng khởi động eis làm tăng biểu hiện acetyltransferase"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "Eis acetylates kanamycin well but amikacin poorly. rrs A1401G gives co-resistance to both, tlyA affects capreomycin and rpsL affects streptomycin.",
+    "Eis acetyl hóa kanamycin tốt nhưng amikacin kém. rrs A1401G gây kháng đồng thời cả hai, tlyA ảnh hưởng capreomycin còn rpsL ảnh hưởng streptomycin."
+   ]
+  },
+  {
+   "id": "hat-m021",
+   "ch": 21,
+   "page": "421",
+   "kind": "supplementary",
+   "q": [
+    "Why is DNA gyrase the only quinolone target in M. tuberculosis?",
+    "Vì sao DNA gyrase là đích duy nhất của quinolone ở M. tuberculosis?"
+   ],
+   "o": [
+    [
+     "Its topoisomerase IV is hidden inside spores",
+     "Topoisomerase IV của nó ẩn bên trong bào tử"
+    ],
+    [
+     "The bacterium has no topoisomerase IV",
+     "Vi khuẩn này không có topoisomerase IV"
+    ],
+    [
+     "Its topoisomerase IV is carried on a plasmid",
+     "Topoisomerase IV của nó nằm trên plasmid"
+    ],
+    [
+     "Its cell wall keeps all quinolones outside",
+     "Thành tế bào giữ mọi quinolone ở bên ngoài"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "M. tuberculosis lacks topoisomerase IV, so resistance arises mainly through gyrA and gyrB mutations, classically at gyrA codons 90 and 94.",
+    "M. tuberculosis không có topoisomerase IV, nên kháng thuốc chủ yếu do đột biến gyrA và gyrB, điển hình ở codon 90 và 94 của gyrA."
+   ]
+  },
+  {
+   "id": "hat-m022",
+   "ch": 21,
+   "page": "422-423",
+   "kind": "supplementary",
+   "q": [
+    "Which drug-gene pair from the chapter is correct?",
+    "Cặp thuốc và gen nào trong chương này là đúng?"
+   ],
+   "o": [
+    [
+     "Linezolid and pncA, which encodes the pyrazinamidase enzyme",
+     "Linezolid và pncA, gen mã hóa enzyme pyrazinamidase"
+    ],
+    [
+     "Cycloserine and gyrB, which encodes a DNA gyrase subunit",
+     "Cycloserine và gyrB, gen mã hóa tiểu đơn vị DNA gyrase"
+    ],
+    [
+     "Bedaquiline and atpE, which encodes part of ATP synthase",
+     "Bedaquiline và atpE, gen mã hóa một phần ATP synthase"
+    ],
+    [
+     "Capreomycin and rpoB, which encodes an RNA polymerase subunit",
+     "Capreomycin và rpoB, gen mã hóa tiểu đơn vị RNA polymerase"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "Bedaquiline inhibits ATP synthase through AtpE. Some resistant mutants have no atpE change, which points to other mechanisms.",
+    "Bedaquiline ức chế ATP synthase thông qua AtpE. Một số đột biến kháng không thay đổi atpE, cho thấy còn cơ chế khác."
+   ]
+  },
+  {
+   "id": "hat-m023",
+   "ch": 21,
+   "page": "423",
+   "kind": "supplementary",
+   "q": [
+    "Why are β-lactams alone ineffective against M. tuberculosis?",
+    "Vì sao β-lactam dùng đơn độc không có hiệu quả đối với M. tuberculosis?"
+   ],
+   "o": [
+    [
+     "Every strain carries a plasmid that pumps β-lactams out of the cell",
+     "Mọi chủng đều mang plasmid bơm β-lactam ra khỏi tế bào"
+    ],
+    [
+     "The bacterium has no peptidoglycan, so the drugs have no target at all",
+     "Vi khuẩn không có peptidoglycan nên thuốc hoàn toàn không có đích"
+    ],
+    [
+     "The rpoB gene product binds them before they reach the cell wall",
+     "Sản phẩm gen rpoB gắn chúng trước khi chúng tới được thành tế bào"
+    ],
+    [
+     "The enzyme BlaC hydrolyses them unless a β-lactamase inhibitor is added",
+     "Enzyme BlaC thủy phân chúng, trừ khi thêm chất ức chế β-lactamase"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "BlaC is a highly active β-lactamase. Meropenem with clavulanate gave encouraging results in a small number of XDR-TB patients.",
+    "BlaC là một β-lactamase hoạt tính cao. Phối hợp meropenem với clavulanate cho kết quả đáng khích lệ ở một số ít bệnh nhân XDR-TB."
+   ]
+  },
+  {
+   "id": "hat-m024",
+   "ch": 21,
+   "page": "423",
+   "kind": "supplementary",
+   "q": [
+    "What limitation of genotypic tests such as GeneXpert and MTBDRplus does the chapter stress?",
+    "Chương này nhấn mạnh hạn chế nào của các xét nghiệm kiểu gen như GeneXpert và MTBDRplus?"
+   ],
+   "o": [
+    [
+     "They report phenotypic growth and ignore the DNA of the strain",
+     "Chúng báo cáo sự mọc kiểu hình và bỏ qua DNA của chủng"
+    ],
+    [
+     "They probe only known mutations, so some resistant strains are missed",
+     "Chúng chỉ dò các đột biến đã biết nên bỏ sót một số chủng kháng"
+    ],
+    [
+     "They need several weeks of culture before any result can be read",
+     "Chúng cần nuôi cấy vài tuần mới đọc được bất kỳ kết quả nào"
+    ],
+    [
+     "They detect resistance only to injectable second-line drugs",
+     "Chúng chỉ phát hiện kháng các thuốc tiêm hàng hai"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "The assays cover selected mutations; the chapter says MTBDRplus fails to identify 15 to 30% of isoniazid resistance and about 5% of rifampicin resistance.",
+    "Các xét nghiệm chỉ bao phủ một số đột biến chọn lọc; chương này cho biết MTBDRplus bỏ sót 15 đến 30% trường hợp kháng isoniazid và khoảng 5% kháng rifampicin."
+   ]
+  },
+  {
+   "id": "hat-m025",
+   "ch": 22,
+   "page": "431",
+   "kind": "supplementary",
+   "q": [
+    "Why were streptomycin, PAS and isoniazid combined in 1959?",
+    "Vì sao streptomycin, PAS và isoniazid được phối hợp vào năm 1959?"
+   ],
+   "o": [
+    [
+     "To shorten chemotherapy to the present six-month regimen",
+     "Để rút ngắn hóa trị xuống phác đồ sáu tháng như hiện nay"
+    ],
+    [
+     "To treat latent infection without any need for monitoring",
+     "Để điều trị nhiễm lao tiềm ẩn mà không cần theo dõi"
+    ],
+    [
+     "To prevent the rapid emergence of drug-resistant mutants",
+     "Để ngăn sự xuất hiện nhanh của các đột biến kháng thuốc"
+    ],
+    [
+     "To activate isoniazid, which is inactive without streptomycin",
+     "Để hoạt hóa isoniazid, vốn không có tác dụng nếu thiếu streptomycin"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "Resistant mutants emerged rapidly with each drug used alone in trials, so the three were combined as the first successful multidrug regimen.",
+    "Đột biến kháng xuất hiện nhanh khi mỗi thuốc được dùng đơn độc trong thử nghiệm, nên ba thuốc được phối hợp thành phác đồ đa thuốc thành công đầu tiên."
+   ]
+  },
+  {
+   "id": "hat-m026",
+   "ch": 22,
+   "page": "433",
+   "kind": "supplementary",
+   "q": [
+    "Which sequence describes how isoniazid kills M. tuberculosis?",
+    "Trình tự nào mô tả đúng cách isoniazid tiêu diệt M. tuberculosis?"
+   ],
+   "o": [
+    [
+     "EthA activates it, an INH-FAD adduct forms, RpoB is inhibited",
+     "EthA hoạt hóa thuốc, tạo phức INH-FAD, RpoB bị ức chế"
+    ],
+    [
+     "KatG activates it, an INH-NAD adduct forms, InhA is inhibited",
+     "KatG hoạt hóa thuốc, tạo phức INH-NAD, InhA bị ức chế"
+    ],
+    [
+     "PncA activates it, pyrazinoic acid forms, the membrane collapses",
+     "PncA hoạt hóa thuốc, tạo acid pyrazinoic, màng bị sụp đổ"
+    ],
+    [
+     "No activation occurs, the drug binds the ribosome, translation stops",
+     "Thuốc không cần hoạt hóa, gắn vào ribosome, dịch mã dừng lại"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "The INH-NAD adduct binds InhA, an enoyl-ACP reductase of FASII, and blocks mycolic acid synthesis.",
+    "Phức INH-NAD gắn vào InhA, một enoyl-ACP reductase thuộc hệ FASII, và chặn sinh tổng hợp acid mycolic."
+   ]
+  },
+  {
+   "id": "hat-m027",
+   "ch": 22,
+   "page": "433-434",
+   "kind": "supplementary",
+   "q": [
+    "How do ethionamide and isoniazid compare?",
+    "Ethionamide và isoniazid được so sánh như thế nào?"
+   ],
+   "o": [
+    [
+     "They act on different enzymes, and neither one needs any activation",
+     "Chúng tác động lên các enzyme khác nhau và không thuốc nào cần hoạt hóa"
+    ],
+    [
+     "Both act on InhA, but EthA activates ethionamide and KatG activates INH",
+     "Cả hai tác động lên InhA, nhưng EthA hoạt hóa ethionamide còn KatG hoạt hóa INH"
+    ],
+    [
+     "They act on different enzymes, but EthA activates both of the prodrugs",
+     "Chúng tác động lên các enzyme khác nhau, nhưng EthA hoạt hóa cả hai"
+    ],
+    [
+     "Both act on InhA, and KatG is the single activator of both prodrugs",
+     "Cả hai tác động lên InhA, và KatG là enzyme hoạt hóa duy nhất của cả hai"
+    ]
+   ],
+   "c": 1,
+   "why": [
+    "Ethionamide is activated by the monooxygenase EthA and forms an ETH-NAD adduct that inhibits InhA; EthA does not activate INH.",
+    "Ethionamide được monooxygenase EthA hoạt hóa và tạo phức ETH-NAD ức chế InhA; EthA không hoạt hóa INH."
+   ]
+  },
+  {
+   "id": "hat-m028",
+   "ch": 22,
+   "page": "434",
+   "kind": "supplementary",
+   "q": [
+    "How does the InhA S94A substitution cause resistance?",
+    "Đột biến thay thế InhA S94A gây kháng thuốc bằng cách nào?"
+   ],
+   "o": [
+    [
+     "It lowers NADH affinity and weakens inhibition by the INH-NAD adduct",
+     "Nó giảm ái lực với NADH và làm yếu khả năng ức chế của phức INH-NAD"
+    ],
+    [
+     "It abolishes enoyl substrate binding and stops the FASII system entirely",
+     "Nó làm mất khả năng gắn cơ chất enoyl và dừng hẳn hệ FASII"
+    ],
+    [
+     "It raises inhA mRNA levels twentyfold and floods the cell with enzyme",
+     "Nó tăng mRNA của inhA gấp hai mươi lần và làm tế bào ngập enzyme"
+    ],
+    [
+     "It converts InhA into a catalase that destroys the drug before it acts",
+     "Nó biến InhA thành catalase phá hủy thuốc trước khi thuốc tác dụng"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "S94A raises the KM for NADH about fivefold and raises the IC50 and Ki of the adduct, while enoyl substrate binding is unchanged.",
+    "S94A làm tăng KM đối với NADH khoảng năm lần và tăng IC50 cùng Ki của phức, trong khi khả năng gắn cơ chất enoyl không đổi."
+   ]
+  },
+  {
+   "id": "hat-m029",
+   "ch": 22,
+   "page": "435",
+   "kind": "supplementary",
+   "q": [
+    "The inhA c-15t promoter mutation confers resistance mainly by which means?",
+    "Đột biến vùng khởi động inhA c-15t gây kháng chủ yếu bằng cách nào?"
+   ],
+   "o": [
+    [
+     "Overexpression of InhA, which titrates the activated drug",
+     "Biểu hiện quá mức InhA, làm chuẩn độ hết thuốc đã hoạt hóa"
+    ],
+    [
+     "Methylation of 16S rRNA at the binding site of the drug",
+     "Methyl hóa 16S rRNA tại vị trí gắn của thuốc"
+    ],
+    [
+     "Acetylation of isoniazid by a plasmid-encoded enzyme",
+     "Acetyl hóa isoniazid bởi enzyme mã hóa trên plasmid"
+    ],
+    [
+     "Loss of KatG, which prevents any activation of the drug",
+     "Mất KatG, khiến thuốc hoàn toàn không được hoạt hóa"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "The mutation raises inhA mRNA about 20-fold and increases INH and ethionamide MICs about eightfold in M. tuberculosis.",
+    "Đột biến làm tăng mRNA của inhA khoảng 20 lần và làm MIC của INH và ethionamide tăng khoảng tám lần ở M. tuberculosis."
+   ]
+  },
+  {
+   "id": "hat-m030",
+   "ch": 22,
+   "page": "439",
+   "kind": "supplementary",
+   "q": [
+    "Which statement about katG mutations in clinical isolates is correct?",
+    "Nhận định nào về đột biến katG ở chủng lâm sàng là đúng?"
+   ],
+   "o": [
+    [
+     "Many mutations occur along the gene, and codon 315 is the most frequent",
+     "Nhiều đột biến xảy ra dọc gen, trong đó codon 315 gặp nhiều nhất"
+    ],
+    [
+     "Complete gene deletion is never found in patients, only in the laboratory",
+     "Xóa toàn bộ gen không bao giờ gặp ở bệnh nhân, chỉ có trong phòng thí nghiệm"
+    ],
+    [
+     "All katG mutations give the same high level of isoniazid resistance",
+     "Mọi đột biến katG đều gây cùng một mức kháng isoniazid cao"
+    ],
+    [
+     "Only codon 315 is ever mutated, so sequencing that site is sufficient",
+     "Chỉ codon 315 bị đột biến, nên giải trình tự vị trí đó là đủ"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "More than 300 katG mutations are reported, including deletions; variants differ in INH oxidase activity and resistance level.",
+    "Đã ghi nhận hơn 300 đột biến katG, gồm cả mất đoạn; các biến thể khác nhau về hoạt tính oxy hóa INH và mức kháng."
+   ]
+  },
+  {
+   "id": "hat-m031",
+   "ch": 22,
+   "page": "440-441",
+   "kind": "supplementary",
+   "q": [
+    "What did the mouse study comparing KatG T275P and S315T show?",
+    "Nghiên cứu trên chuột so sánh KatG T275P và S315T cho thấy điều gì?"
+   ],
+   "o": [
+    [
+     "Both variants lost virulence and could not be transmitted at all",
+     "Cả hai biến thể đều mất độc lực và hoàn toàn không lây truyền được"
+    ],
+    [
+     "S315T was highly attenuated, whereas T275P stayed fully virulent",
+     "S315T bị giảm độc lực mạnh, trong khi T275P vẫn giữ nguyên độc lực"
+    ],
+    [
+     "Both variants became more virulent than the susceptible parent",
+     "Cả hai biến thể đều độc hơn chủng bố mẹ còn nhạy thuốc"
+    ],
+    [
+     "T275P was highly attenuated, whereas S315T stayed fully virulent",
+     "T275P bị giảm độc lực mạnh, trong khi S315T vẫn giữ nguyên độc lực"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "T275P lacks detectable catalase-peroxidase activity and is attenuated. S315T retains activity, has no measured fitness cost and is transmissible.",
+    "T275P không còn hoạt tính catalase-peroxidase phát hiện được và bị giảm độc lực. S315T giữ được hoạt tính, không thấy chi phí thích nghi và vẫn lây truyền được."
+   ]
+  },
+  {
+   "id": "hat-m032",
+   "ch": 22,
+   "page": "442",
+   "kind": "supplementary",
+   "q": [
+    "Why might ahpC promoter mutations appear in some isoniazid-resistant strains?",
+    "Vì sao đột biến vùng khởi động ahpC có thể xuất hiện ở một số chủng kháng isoniazid?"
+   ],
+   "o": [
+    [
+     "Higher AhpC activates isoniazid more strongly than KatG normally does",
+     "AhpC tăng hoạt hóa isoniazid mạnh hơn KatG bình thường"
+    ],
+    [
+     "Higher AhpC replaces InhA in the elongation of mycolic acid chains",
+     "AhpC tăng thay thế InhA trong việc kéo dài chuỗi acid mycolic"
+    ],
+    [
+     "Higher AhpC pumps the INH-NAD adduct out through the cell wall",
+     "AhpC tăng bơm phức INH-NAD ra ngoài qua thành tế bào"
+    ],
+    [
+     "Higher AhpC may compensate for peroxidase loss when KatG is defective",
+     "AhpC tăng có thể bù cho việc mất peroxidase khi KatG bị hỏng"
+    ]
+   ],
+   "c": 3,
+   "why": [
+    "AhpC is an alkyl hydroperoxide reductase thought to compensate for lost KatG activity; its direct role in resistance is debated.",
+    "AhpC là alkyl hydroperoxide reductase được cho là bù cho hoạt tính KatG đã mất; vai trò trực tiếp của nó trong kháng thuốc còn đang tranh luận."
+   ]
+  },
+  {
+   "id": "hat-m033",
+   "ch": 22,
+   "page": "443-444",
+   "kind": "supplementary",
+   "q": [
+    "What is the role of EthR in ethionamide susceptibility?",
+    "EthR có vai trò gì đối với độ nhạy ethionamide?"
+   ],
+   "o": [
+    [
+     "It represses ethA, so its overexpression raises ethionamide resistance",
+     "Nó ức chế ethA, nên khi biểu hiện quá mức sẽ tăng kháng ethionamide"
+    ],
+    [
+     "It activates ethA, so its overexpression raises ethionamide susceptibility",
+     "Nó hoạt hóa ethA, nên khi biểu hiện quá mức sẽ tăng nhạy ethionamide"
+    ],
+    [
+     "It degrades ethionamide directly by removing its sulfur atom",
+     "Nó phân hủy trực tiếp ethionamide bằng cách tách nguyên tử lưu huỳnh"
+    ],
+    [
+     "It binds the ETH-NAD adduct and protects InhA from being inhibited",
+     "Nó gắn phức ETH-NAD và bảo vệ InhA khỏi bị ức chế"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "EthR is a TetR-family repressor of ethA. An ethR transposon mutant is very sensitive to ethionamide.",
+    "EthR là protein ức chế thuộc họ TetR của gen ethA. Đột biến chèn transposon ở ethR rất nhạy với ethionamide."
+   ]
+  },
+  {
+   "id": "hat-m034",
+   "ch": 22,
+   "page": "437",
+   "kind": "supplementary",
+   "q": [
+    "Which finding about mshA is reported for M. tuberculosis?",
+    "Phát hiện nào về mshA được ghi nhận ở M. tuberculosis?"
+   ],
+   "o": [
+    [
+     "Deleting it is lethal because mycothiol is required for growth in vivo",
+     "Xóa gen này gây chết vì mycothiol cần cho sinh trưởng in vivo"
+    ],
+    [
+     "Deleting it has no effect on susceptibility to any antituberculosis drug",
+     "Xóa gen này không ảnh hưởng đến độ nhạy với bất kỳ thuốc lao nào"
+    ],
+    [
+     "Deleting it removes mycothiol and gives strong ethionamide resistance",
+     "Xóa gen này làm mất mycothiol và gây kháng ethionamide mạnh"
+    ],
+    [
+     "Deleting it increases mycothiol and gives strong rifampicin resistance",
+     "Xóa gen này làm tăng mycothiol và gây kháng rifampicin mạnh"
+    ]
+   ],
+   "c": 2,
+   "why": [
+    "The ΔmshA strain made no mycothiol, was highly ethionamide resistant yet fully INH sensitive, and mycothiol-deficient strains had no growth defect in vivo.",
+    "Chủng ΔmshA không tạo mycothiol, kháng ethionamide mạnh nhưng vẫn nhạy hoàn toàn với INH, và các chủng thiếu mycothiol không bị suy giảm sinh trưởng in vivo."
+   ]
+  },
+  {
+   "id": "hat-m035",
+   "ch": 22,
+   "page": "444-445",
+   "kind": "supplementary",
+   "q": [
+    "What must be done to prove that a mutation causes isoniazid or ethionamide resistance?",
+    "Cần làm gì để chứng minh một đột biến gây kháng isoniazid hoặc ethionamide?"
+   ],
+   "o": [
+    [
+     "Transfer it into wild-type M. tuberculosis and measure the resistance",
+     "Chuyển đột biến vào M. tuberculosis kiểu dại rồi đo mức kháng"
+    ],
+    [
+     "Show that the encoded protein binds the drug in a test tube",
+     "Chứng minh protein được mã hóa gắn với thuốc trong ống nghiệm"
+    ],
+    [
+     "Find it once in a resistant clinical isolate from any country",
+     "Tìm thấy nó một lần trong một chủng lâm sàng kháng thuốc ở bất kỳ nước nào"
+    ],
+    [
+     "Show that the gene is upregulated after exposure to the drug",
+     "Chứng minh gen đó tăng biểu hiện sau khi tiếp xúc với thuốc"
+    ]
+   ],
+   "c": 0,
+   "why": [
+    "The chapter states that validation requires allelic transfer into wild-type M. tuberculosis; association in isolates, induction or binding alone does not prove causality.",
+    "Chương này nêu rằng muốn xác nhận phải chuyển alen vào M. tuberculosis kiểu dại; chỉ có mối liên quan ở chủng phân lập, sự cảm ứng hay sự gắn kết thì chưa chứng minh được nhân quả."
+   ]
+  }
+ ],
+ "open": [
+  {
+   "id": "hat-o001",
+   "ch": 2,
+   "page": "28-29",
+   "kind": "supplementary",
+   "q": [
+    "Explain what the H37Rv genome sequence revealed about the lifestyle of M. tuberculosis.",
+    "Hãy giải thích trình tự hệ gen H37Rv cho biết gì về lối sống của M. tuberculosis."
+   ],
+   "model": [
+    "The 4.4 Mb genome of H37Rv encodes about 4,000 proteins and has almost 66% G+C. About 8% of the genome encodes lipid metabolism proteins, which fits a lipid-rich envelope and the use of host lipids and sterols as energy sources. The genome also revealed large PE and PPE families, several mce clusters linked to host cell entry and cholesterol uptake, and more than twenty esx genes whose products are exported by specialised secretion systems. Together these features describe a bacterium adapted to an intracellular life.",
+    "Hệ gen 4,4 Mb của H37Rv mã hóa khoảng 4.000 protein và có gần 66% G+C. Khoảng 8% hệ gen mã hóa protein chuyển hóa lipid, phù hợp với vỏ tế bào giàu lipid và việc sử dụng lipid cùng sterol của vật chủ làm nguồn năng lượng. Hệ gen còn cho thấy hai họ gen lớn PE và PPE, một số cụm mce liên quan đến xâm nhập tế bào chủ và hấp thu cholesterol, cùng hơn hai mươi gen esx có sản phẩm được xuất qua các hệ tiết chuyên biệt. Các đặc điểm này mô tả một vi khuẩn thích nghi với đời sống nội bào."
+   ],
+   "rubric": [
+    [
+     "The answer gives the size, gene number and G+C content.",
+     "Câu trả lời nêu được kích thước, số gen và hàm lượng G+C."
+    ],
+    [
+     "The answer links lipid genes to envelope and nutrition.",
+     "Câu trả lời liên hệ gen lipid với vỏ tế bào và dinh dưỡng."
+    ],
+    [
+     "The answer names at least two virulence-related gene families.",
+     "Câu trả lời kể được ít nhất hai họ gen liên quan đến độc lực."
+    ]
+   ]
+  },
+  {
+   "id": "hat-o002",
+   "ch": 2,
+   "page": "31-32",
+   "kind": "supplementary",
+   "q": [
+    "Describe how RD9 and TbD1 are used to separate members of the M. tuberculosis complex, and why this matters for epidemiology.",
+    "Hãy mô tả cách dùng RD9 và TbD1 để phân tách các thành viên của phức hệ M. tuberculosis và giải thích ý nghĩa đối với dịch tễ học."
+   ],
+   "model": [
+    "RD9 and TbD1 are genomic regions whose presence or absence marks branches of the phylogeny. RD9 is deleted in M. africanum and the animal-adapted members, including M. bovis. TbD1 is deleted from the modern M. tuberculosis lineages 2, 3 and 4, while lineage 1 strains keep both regions and are called ancestral. Because large deletions are stable in a clonal organism, they are reliable lineage markers. The lineages are linked to geography and host populations, so lineage typing helps to interpret where a strain may have come from and how it is spreading.",
+    "RD9 và TbD1 là các vùng hệ gen mà sự có mặt hay vắng mặt đánh dấu các nhánh của cây phát sinh. RD9 bị mất ở M. africanum và các thành viên thích nghi với động vật, gồm cả M. bovis. TbD1 bị mất ở các dòng M. tuberculosis hiện đại 2, 3 và 4, còn các chủng dòng 1 giữ cả hai vùng và được gọi là chủng tổ tiên. Vì các đoạn mất lớn ổn định ở một sinh vật sinh sản theo dòng vô tính, chúng là chỉ dấu dòng đáng tin cậy. Các dòng gắn với địa lý và quần thể vật chủ, nên việc định dòng giúp suy đoán nguồn gốc của một chủng và cách nó lan truyền."
+   ],
+   "rubric": [
+    [
+     "The answer states which groups lack RD9 and which lack TbD1.",
+     "Câu trả lời nêu đúng nhóm nào mất RD9 và nhóm nào mất TbD1."
+    ],
+    [
+     "The answer explains why deletions are stable markers in a clonal population.",
+     "Câu trả lời giải thích vì sao đoạn mất là chỉ dấu ổn định trong quần thể vô tính."
+    ],
+    [
+     "The answer connects lineage with geography or transmission.",
+     "Câu trả lời liên hệ dòng vi khuẩn với địa lý hoặc sự lây truyền."
+    ]
+   ]
+  },
+  {
+   "id": "hat-o003",
+   "ch": 2,
+   "page": "32-33",
+   "kind": "supplementary",
+   "q": [
+    "Evaluate the evidence that horizontal gene transfer shaped tubercle bacilli before the clonal expansion of the M. tuberculosis complex.",
+    "Hãy đánh giá bằng chứng cho thấy chuyển gen ngang đã định hình trực khuẩn lao trước khi phức hệ M. tuberculosis bành trướng theo dòng vô tính."
+   ],
+   "model": [
+    "Comparisons with M. marinum and M. kansasii indicate that genes were acquired horizontally during the emergence of tuberculosis-causing mycobacteria. The smooth M. canettii strains are far more diverse than the complex, add many accessory genes and show mosaic regions consistent with recombination. In contrast, classical members of the complex are strongly clonal, and the few suggested recombination tracts are mostly explained by adjacent mutations. The mechanism of transfer is unknown; conjugation and phages are only hypotheses. The evidence therefore supports past exchange in an ancestral pool, followed by clonal expansion, while leaving recent exchange within the complex unresolved.",
+    "So sánh với M. marinum và M. kansasii cho thấy các gen đã được nhận theo chiều ngang trong quá trình hình thành nhóm Mycobacterium gây lao. Các chủng M. canettii khuẩn lạc trơn đa dạng hơn phức hệ rất nhiều, mang thêm nhiều gen phụ và có các vùng khảm phù hợp với tái tổ hợp. Ngược lại, các thành viên cổ điển của phức hệ sinh sản theo dòng vô tính rõ rệt, và vài đoạn tái tổ hợp được đề xuất phần lớn được giải thích bằng các đột biến liền kề. Cơ chế chuyển gen chưa rõ; tiếp hợp và phage mới chỉ là giả thuyết. Vì vậy bằng chứng ủng hộ sự trao đổi trong quá khứ ở một vốn gen tổ tiên, tiếp theo là bành trướng vô tính, còn việc trao đổi gần đây bên trong phức hệ vẫn chưa được giải quyết."
+   ],
+   "rubric": [
+    [
+     "The answer contrasts M. canettii diversity with the clonality of the complex.",
+     "Câu trả lời đối chiếu sự đa dạng của M. canettii với tính vô tính của phức hệ."
+    ],
+    [
+     "The answer separates observed evidence from hypotheses about mechanism.",
+     "Câu trả lời tách bằng chứng quan sát được khỏi giả thuyết về cơ chế."
+    ],
+    [
+     "The answer states what remains unresolved.",
+     "Câu trả lời nêu được điều còn chưa giải quyết."
+    ]
+   ]
+  },
+  {
+   "id": "hat-o004",
+   "ch": 2,
+   "page": "35-37",
+   "kind": "supplementary",
+   "q": [
+    "Explain the role of ESX-1 in virulence, using BCG and H37Ra as examples.",
+    "Hãy giải thích vai trò của ESX-1 đối với độc lực, lấy BCG và H37Ra làm ví dụ."
+   ],
+   "model": [
+    "ESX-1 is a type VII secretion system that exports ESAT-6 and CFP-10 and related proteins. BCG lost the RD1 region and therefore lacks a working ESX-1, and restoring the extended locus returns ESAT-6 secretion and part of the virulence. H37Ra keeps the locus but has a phoP mutation that disturbs the regulation of ESX-1 secretion, partly through the espACD operon; a wild-type phoP restores secretion and some virulence. Bacteria with functional ESX-1 can rupture the phagosome and reach the cytosol, which changes immune recognition. Because restoration is only partial, other differences also contribute to attenuation.",
+    "ESX-1 là hệ tiết típ VII xuất ESAT-6, CFP-10 và các protein liên quan. BCG đã mất vùng RD1 nên không có ESX-1 hoạt động, và khi phục hồi locus mở rộng thì việc tiết ESAT-6 cùng một phần độc lực trở lại. H37Ra còn giữ locus nhưng có đột biến phoP làm rối loạn điều hòa tiết qua ESX-1, một phần thông qua operon espACD; bản phoP kiểu dại phục hồi việc tiết và một phần độc lực. Vi khuẩn có ESX-1 chức năng có thể phá phagosome và ra bào tương, làm thay đổi sự nhận diện miễn dịch. Vì sự phục hồi chỉ một phần, các khác biệt khác cũng góp phần vào sự giảm độc lực."
+   ],
+   "rubric": [
+    [
+     "The answer describes what ESX-1 secretes and does.",
+     "Câu trả lời mô tả ESX-1 tiết gì và làm gì."
+    ],
+    [
+     "The answer explains both the BCG deletion and the H37Ra phoP mutation.",
+     "Câu trả lời giải thích cả đoạn mất ở BCG lẫn đột biến phoP ở H37Ra."
+    ],
+    [
+     "The answer notes that complementation restores virulence only partly.",
+     "Câu trả lời lưu ý việc bổ sung gen chỉ phục hồi độc lực một phần."
+    ]
+   ]
+  },
+  {
+   "id": "hat-o005",
+   "ch": 21,
+   "page": "415-416",
+   "kind": "supplementary",
+   "q": [
+    "Explain how rifampicin works, how resistance arises and how fitness cost can be compensated.",
+    "Hãy giải thích cơ chế tác dụng của rifampicin, cách tính kháng phát sinh và cách bù trừ chi phí thích nghi."
+   ],
+   "model": [
+    "Rifampicin binds the β subunit of RNA polymerase and blocks the RNA path, so transcripts cannot grow beyond a few nucleotides. Most resistant strains carry non-synonymous mutations in the 81 bp region of rpoB, which either change residues that touch the drug or distort the binding pocket. These mutations can slow growth. Clinical strains often show smaller costs than laboratory mutants, and secondary mutations in rpoA and rpoC are associated with restored fitness. Under treatment the resistant cell is selected, and compensation helps it to persist and spread afterwards.",
+    "Rifampicin gắn vào tiểu đơn vị β của RNA polymerase và chặn đường đi của RNA, nên bản phiên mã không thể dài quá vài nucleotide. Đa số chủng kháng mang đột biến sai nghĩa trong vùng 81 bp của rpoB, làm thay đổi các gốc tiếp xúc với thuốc hoặc làm méo túi gắn. Các đột biến này có thể làm vi khuẩn mọc chậm lại. Chủng lâm sàng thường chịu chi phí thấp hơn đột biến tạo trong phòng thí nghiệm, và các đột biến thứ cấp ở rpoA, rpoC đi kèm với độ thích nghi được phục hồi. Khi điều trị, tế bào kháng được chọn lọc, và sự bù trừ giúp nó tồn tại và lan truyền về sau."
+   ],
+   "rubric": [
+    [
+     "The answer states the target and the block of RNA elongation.",
+     "Câu trả lời nêu được đích và việc chặn kéo dài RNA."
+    ],
+    [
+     "The answer locates resistance mutations in rpoB.",
+     "Câu trả lời định vị đột biến kháng trong rpoB."
+    ],
+    [
+     "The answer explains fitness cost and compensation through rpoA or rpoC.",
+     "Câu trả lời giải thích chi phí thích nghi và sự bù trừ qua rpoA hoặc rpoC."
+    ]
+   ]
+  },
+  {
+   "id": "hat-o006",
+   "ch": 21,
+   "page": "417-418",
+   "kind": "supplementary",
+   "q": [
+    "Why is pyrazinamide resistance harder to detect than rifampicin resistance? Use the mechanism of pyrazinamide in your answer.",
+    "Vì sao kháng pyrazinamide khó phát hiện hơn kháng rifampicin? Hãy vận dụng cơ chế của pyrazinamide trong câu trả lời."
+   ],
+   "model": [
+    "Pyrazinamide is a prodrug that pyrazinamidase, encoded by pncA, converts to pyrazinoic acid. It does not act under ordinary culture conditions and needs acidic pH, so phenotypic testing is difficult and poorly standardised. Resistance mutations are scattered throughout pncA because almost any loss of enzyme function is enough, unlike the compact rpoB region. Some resistant isolates have an intact pncA, so other mechanisms, such as rpsA changes, have been proposed. A genotypic test must therefore read the whole gene and its promoter, and a negative result does not exclude resistance.",
+    "Pyrazinamide là tiền thuốc được pyrazinamidase, do gen pncA mã hóa, chuyển thành acid pyrazinoic. Thuốc không tác dụng trong điều kiện nuôi cấy thông thường và cần pH acid, nên thử nghiệm kiểu hình khó và chưa được chuẩn hóa tốt. Đột biến kháng rải khắp gen pncA vì gần như mọi sự mất chức năng enzyme đều đủ gây kháng, khác với vùng rpoB gọn. Một số chủng kháng vẫn có pncA nguyên vẹn, nên các cơ chế khác, chẳng hạn thay đổi ở rpsA, đã được đề xuất. Do đó xét nghiệm kiểu gen phải đọc toàn bộ gen và vùng khởi động, và kết quả âm tính không loại trừ được tính kháng."
+   ],
+   "rubric": [
+    [
+     "The answer describes activation by PncA.",
+     "Câu trả lời mô tả việc PncA hoạt hóa thuốc."
+    ],
+    [
+     "The answer explains the difficulty of phenotypic testing.",
+     "Câu trả lời giải thích khó khăn của thử nghiệm kiểu hình."
+    ],
+    [
+     "The answer contrasts scattered pncA mutations with a compact hotspot.",
+     "Câu trả lời đối chiếu đột biến pncA rải rác với vùng điểm nóng gọn."
+    ]
+   ]
+  },
+  {
+   "id": "hat-o007",
+   "ch": 21,
+   "page": "419-421",
+   "kind": "supplementary",
+   "q": [
+    "A laboratory finds rrs A1401G in one isolate and an eis promoter mutation in another. Interpret both results for the injectable drugs.",
+    "Một phòng xét nghiệm phát hiện rrs A1401G ở một chủng và đột biến vùng khởi động eis ở chủng khác. Hãy diễn giải cả hai kết quả đối với các thuốc tiêm."
+   ],
+   "model": [
+    "rrs A1401G changes the 16S rRNA binding site and is the most frequent cause of resistance to amikacin and kanamycin; it is also found in most capreomycin-resistant XDR strains, but it does not confer streptomycin resistance. An eis promoter mutation increases an acetyltransferase that inactivates kanamycin much more than amikacin, so it usually predicts kanamycin resistance with relatively preserved amikacin susceptibility, although exceptions have been described. The two results therefore should not be reported as the same class effect, and phenotypic testing can confirm uncertain cases. Current treatment guidance should be checked, because the role of injectables has changed since the chapter was written.",
+    "rrs A1401G làm thay đổi vị trí gắn trên 16S rRNA và là nguyên nhân thường gặp nhất gây kháng amikacin và kanamycin; đột biến này cũng có ở phần lớn chủng XDR kháng capreomycin, nhưng không gây kháng streptomycin. Đột biến vùng khởi động eis làm tăng một acetyltransferase bất hoạt kanamycin mạnh hơn nhiều so với amikacin, nên thường dự báo kháng kanamycin trong khi amikacin còn tương đối nhạy, dù đã có ngoại lệ được mô tả. Vì vậy không nên báo cáo hai kết quả như cùng một tác động của cả nhóm thuốc, và thử nghiệm kiểu hình có thể xác nhận các trường hợp chưa chắc chắn. Cần đối chiếu hướng dẫn điều trị hiện hành, vì vai trò của thuốc tiêm đã thay đổi từ khi chương này được viết."
+   ],
+   "rubric": [
+    [
+     "The answer interprets rrs A1401G across amikacin, kanamycin, capreomycin and streptomycin.",
+     "Câu trả lời diễn giải rrs A1401G với amikacin, kanamycin, capreomycin và streptomycin."
+    ],
+    [
+     "The answer explains the selective effect of eis.",
+     "Câu trả lời giải thích tác động chọn lọc của eis."
+    ],
+    [
+     "The answer acknowledges exceptions and the need for confirmation.",
+     "Câu trả lời thừa nhận ngoại lệ và nhu cầu xác nhận."
+    ]
+   ]
+  },
+  {
+   "id": "hat-o008",
+   "ch": 21,
+   "page": "423",
+   "kind": "supplementary",
+   "q": [
+    "Discuss what molecular tests can and cannot tell a clinician about drug resistance.",
+    "Hãy thảo luận xét nghiệm phân tử có thể và không thể cho bác sĩ lâm sàng biết điều gì về tính kháng thuốc."
+   ],
+   "model": [
+    "Tests such as GeneXpert and MTBDRplus detect selected mutations within hours or days, much faster than culture, mainly for rifampicin and isoniazid, with a related test for some second-line drugs. A detected known mutation can guide early treatment. A negative result is weaker evidence, because the assays do not include every mechanism; the chapter reports that MTBDRplus misses 15 to 30% of isoniazid resistance and about 5% of rifampicin resistance. Genome sequencing covers more loci, yet some resistance remains unexplained and some variants are not predictive. Results should be combined with phenotypic testing and clinical information.",
+    "Các xét nghiệm như GeneXpert và MTBDRplus phát hiện một số đột biến chọn lọc trong vài giờ hoặc vài ngày, nhanh hơn nuôi cấy nhiều, chủ yếu cho rifampicin và isoniazid, và có xét nghiệm liên quan cho một số thuốc hàng hai. Một đột biến đã biết được phát hiện có thể định hướng điều trị sớm. Kết quả âm tính là bằng chứng yếu hơn, vì xét nghiệm không bao gồm mọi cơ chế; chương này cho biết MTBDRplus bỏ sót 15 đến 30% trường hợp kháng isoniazid và khoảng 5% kháng rifampicin. Giải trình tự hệ gen bao phủ nhiều locus hơn, nhưng vẫn có trường hợp kháng chưa giải thích được và một số biến thể không có giá trị dự báo. Cần kết hợp kết quả với thử nghiệm kiểu hình và thông tin lâm sàng."
+   ],
+   "rubric": [
+    [
+     "The answer gives the speed advantage and the targets.",
+     "Câu trả lời nêu lợi thế về tốc độ và các đích phát hiện."
+    ],
+    [
+     "The answer explains why a negative result does not exclude resistance.",
+     "Câu trả lời giải thích vì sao kết quả âm tính không loại trừ kháng thuốc."
+    ],
+    [
+     "The answer proposes combining methods.",
+     "Câu trả lời đề xuất kết hợp các phương pháp."
+    ]
+   ]
+  },
+  {
+   "id": "hat-o009",
+   "ch": 22,
+   "page": "433-435",
+   "kind": "supplementary",
+   "q": [
+    "Compare loss of activation and target alteration as routes to isoniazid resistance.",
+    "Hãy so sánh mất khả năng hoạt hóa và biến đổi đích như hai con đường dẫn đến kháng isoniazid."
+   ],
+   "model": [
+    "Isoniazid needs activation by KatG before it forms the INH-NAD adduct that inhibits InhA. Mutations or deletions in katG reduce activation, often give high-level resistance and affect isoniazid but not ethionamide. Changes at the target act differently: an inhA promoter mutation such as c-15t increases InhA so that the adduct is titrated, and a coding change such as S94A weakens binding of the adduct. These usually give lower-level resistance and cross-resistance to ethionamide. Detecting which route is present therefore informs the use of ethionamide.",
+    "Isoniazid cần được KatG hoạt hóa trước khi tạo phức INH-NAD ức chế InhA. Đột biến hoặc mất đoạn ở katG làm giảm hoạt hóa, thường gây kháng mức cao và ảnh hưởng đến isoniazid nhưng không ảnh hưởng đến ethionamide. Thay đổi ở đích hoạt động khác: đột biến vùng khởi động inhA như c-15t làm tăng InhA khiến phức bị chuẩn độ hết, còn thay đổi vùng mã hóa như S94A làm yếu sự gắn của phức. Những thay đổi này thường gây kháng mức thấp hơn và kháng chéo với ethionamide. Vì vậy, xác định con đường nào đang có mặt giúp quyết định việc dùng ethionamide."
+   ],
+   "rubric": [
+    [
+     "The answer explains activation and the adduct.",
+     "Câu trả lời giải thích sự hoạt hóa và phức cộng."
+    ],
+    [
+     "The answer contrasts resistance levels of the two routes.",
+     "Câu trả lời đối chiếu mức kháng của hai con đường."
+    ],
+    [
+     "The answer states the consequence for ethionamide.",
+     "Câu trả lời nêu hệ quả đối với ethionamide."
+    ]
+   ]
+  },
+  {
+   "id": "hat-o010",
+   "ch": 22,
+   "page": "439-441",
+   "kind": "supplementary",
+   "q": [
+    "Explain why katG S315T is favoured during transmission and what this implies for MDR-TB.",
+    "Hãy giải thích vì sao katG S315T được ưu thế trong lây truyền và điều đó hàm ý gì đối với MDR-TB."
+   ],
+   "model": [
+    "S315T greatly reduces activation of isoniazid but keeps catalase-peroxidase activity, so the bacterium can still handle oxidative stress. In a mouse model it remained virulent, unlike a variant without catalase-peroxidase activity, and it was reported to have no fitness cost and to be transmissible. The mutation is more frequent among MDR patients than among isolates resistant only to isoniazid. A resistant strain that transmits well provides a background on which further resistance can accumulate, so rapid detection of isoniazid resistance matters for infection control. Fitness also depends on strain background, so model results need caution.",
+    "S315T làm giảm mạnh sự hoạt hóa isoniazid nhưng vẫn giữ hoạt tính catalase-peroxidase, nên vi khuẩn vẫn đối phó được với stress oxy hóa. Trên mô hình chuột, chủng này vẫn độc, khác với biến thể không còn hoạt tính catalase-peroxidase, và được ghi nhận là không có chi phí thích nghi, vẫn lây truyền được. Đột biến gặp nhiều hơn ở bệnh nhân MDR so với các chủng chỉ kháng isoniazid. Một chủng kháng thuốc lây truyền tốt tạo nền để tích lũy thêm tính kháng, nên phát hiện nhanh kháng isoniazid có ý nghĩa đối với kiểm soát nhiễm khuẩn. Độ thích nghi còn phụ thuộc vào nền di truyền của chủng, nên cần thận trọng với kết quả trên mô hình."
+   ],
+   "rubric": [
+    [
+     "The answer links retained enzyme activity to low fitness cost.",
+     "Câu trả lời liên hệ hoạt tính enzyme còn lại với chi phí thích nghi thấp."
+    ],
+    [
+     "The answer uses the comparison with a catalase-negative variant.",
+     "Câu trả lời dùng phép so sánh với biến thể mất catalase."
+    ],
+    [
+     "The answer draws an implication for MDR-TB and states a limit.",
+     "Câu trả lời rút ra hàm ý cho MDR-TB và nêu một giới hạn."
+    ]
+   ]
+  },
+  {
+   "id": "hat-o011",
+   "ch": 22,
+   "page": "442-445",
+   "kind": "supplementary",
+   "q": [
+    "A newly observed mutation is found only in isoniazid-resistant isolates. Explain why this does not yet prove causation and describe how to test it.",
+    "Một đột biến mới chỉ được thấy ở các chủng kháng isoniazid. Hãy giải thích vì sao điều này chưa chứng minh quan hệ nhân quả và mô tả cách kiểm tra."
+   ],
+   "model": [
+    "Association can arise because the mutation travels with a known resistance mutation in katG or inhA, or because of the genetic background of a clone. Several reported genes, such as some kasA or iniBAC changes, occurred only with other resistance mutations or also in susceptible strains. The first step is to sequence katG, inhA and their regulatory regions completely. The decisive step is to move the mutation into susceptible wild-type M. tuberculosis, measure the MIC against isoniazid and ethionamide, and ideally revert or complement it. Effects seen only in surrogate species or with overexpression may not apply to M. tuberculosis.",
+    "Mối liên quan có thể xuất hiện vì đột biến đi cùng một đột biến kháng đã biết ở katG hoặc inhA, hoặc do nền di truyền của một dòng vô tính. Nhiều gen được báo cáo, chẳng hạn một số thay đổi ở kasA hay iniBAC, chỉ xuất hiện cùng các đột biến kháng khác hoặc cũng có ở chủng nhạy. Bước đầu tiên là giải trình tự đầy đủ katG, inhA và các vùng điều hòa của chúng. Bước quyết định là chuyển đột biến vào M. tuberculosis kiểu dại còn nhạy, đo MIC với isoniazid và ethionamide, và tốt nhất là đảo ngược hoặc bổ sung lại. Hiệu ứng chỉ thấy ở loài thay thế hoặc khi biểu hiện quá mức có thể không đúng với M. tuberculosis."
+   ],
+   "rubric": [
+    [
+     "The answer gives at least one alternative explanation for association.",
+     "Câu trả lời nêu ít nhất một cách giải thích khác cho mối liên quan."
+    ],
+    [
+     "The answer proposes allelic transfer and MIC measurement.",
+     "Câu trả lời đề xuất chuyển alen và đo MIC."
+    ],
+    [
+     "The answer warns about surrogate species or overexpression.",
+     "Câu trả lời cảnh báo về loài thay thế hoặc biểu hiện quá mức."
+    ]
+   ]
+  },
+  {
+   "id": "hat-o012",
+   "ch": 22,
+   "page": "435-437",
+   "kind": "supplementary",
+   "q": [
+    "Explain why ndh and mshA mutations show that the genetic background and species matter when interpreting resistance.",
+    "Hãy giải thích vì sao đột biến ndh và mshA cho thấy nền di truyền và loài có ý nghĩa khi diễn giải tính kháng."
+   ],
+   "model": [
+    "ndh mutants raise NADH, which competes with the INH-NAD adduct at InhA, and were readily obtained in M. smegmatis and BCG. M. tuberculosis has a second NADH dehydrogenase, and its clinical ndh mutations appear in both susceptible and resistant isolates, so their role is uncertain. mshA affects mycothiol synthesis; in M. tuberculosis its loss gives high ethionamide resistance but not consistent isoniazid resistance, whereas results in M. smegmatis differ. Findings from a model species or laboratory mutant should therefore be confirmed in M. tuberculosis before they are used for diagnosis.",
+    "Đột biến ndh làm tăng NADH, chất này cạnh tranh với phức INH-NAD tại InhA, và dễ thu được ở M. smegmatis và BCG. M. tuberculosis có một NADH dehydrogenase thứ hai, và các đột biến ndh lâm sàng của loài này xuất hiện ở cả chủng nhạy lẫn chủng kháng, nên vai trò của chúng chưa chắc chắn. mshA ảnh hưởng đến tổng hợp mycothiol; ở M. tuberculosis, mất gen này gây kháng ethionamide mạnh nhưng không gây kháng isoniazid một cách nhất quán, còn kết quả ở M. smegmatis lại khác. Vì vậy, phát hiện từ loài mô hình hoặc đột biến trong phòng thí nghiệm cần được xác nhận ở M. tuberculosis trước khi dùng cho chẩn đoán."
+   ],
+   "rubric": [
+    [
+     "The answer explains the NADH competition mechanism.",
+     "Câu trả lời giải thích cơ chế cạnh tranh của NADH."
+    ],
+    [
+     "The answer describes the different effects of mshA loss.",
+     "Câu trả lời mô tả các hiệu ứng khác nhau khi mất mshA."
+    ],
+    [
+     "The answer concludes that confirmation in M. tuberculosis is needed.",
+     "Câu trả lời kết luận rằng cần xác nhận ở M. tuberculosis."
+    ]
+   ]
+  }
+ ]
+}

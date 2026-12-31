@@ -1,0 +1,236 @@
+{
+ "L2-m002": {
+  "ch": 2,
+  "page": "27",
+  "status": "partly",
+  "note": [
+   "The chapter confirms a lipid-rich cell envelope, but it does not discuss airborne spread or survival outside the body. No change is needed because the item attributes the link to the lecture.",
+   "Chương này xác nhận vỏ tế bào giàu lipid, nhưng không bàn về lây qua không khí hay sự sống sót ngoài cơ thể. Không cần sửa vì câu hỏi ghi rõ mối liên hệ này là theo bài giảng."
+  ]
+ },
+ "L2-m039": {
+  "ch": 2,
+  "page": "28",
+  "status": "supports",
+  "note": [
+   "The chapter gives a 4.4 Mb genome for H37Rv.",
+   "Chương này nêu hệ gen H37Rv dài 4,4 Mb."
+  ]
+ },
+ "L2-m016": {
+  "ch": 21,
+  "page": "413",
+  "status": "supports",
+  "note": [
+   "The chapter defines MDR-TB as resistance to isoniazid and rifampicin.",
+   "Chương này định nghĩa MDR-TB là kháng isoniazid và rifampicin."
+  ]
+ },
+ "L2-m018": {
+  "ch": 21,
+  "page": "413",
+  "status": "partly",
+  "note": [
+   "The chapter (2014) gives only the older XDR definition with a second-line injectable. It supports the pre-2021 side of the comparison but predates the 2021 change. No change to the item is needed.",
+   "Chương này (2014) chỉ nêu định nghĩa XDR cũ có thuốc tiêm hàng hai. Nó ủng hộ vế trước năm 2021 của phép so sánh nhưng ra đời trước thay đổi năm 2021. Không cần sửa câu hỏi."
+  ]
+ },
+ "L2-e003": {
+  "ch": 21,
+  "page": "413",
+  "status": "partly",
+  "note": [
+   "The chapter supports the MDR definition and the old XDR definition only. The 2021 definitions must rest on the WHO source. No change is needed.",
+   "Chương này chỉ ủng hộ định nghĩa MDR và định nghĩa XDR cũ. Các định nghĩa năm 2021 phải dựa vào nguồn của WHO. Không cần sửa."
+  ]
+ },
+ "L2-m019": {
+  "ch": 21,
+  "page": "413",
+  "status": "supports",
+  "note": [
+   "The chapter gives 6 months for susceptible TB and 18 to 24 months for resistant TB at that time.",
+   "Chương này nêu 6 tháng cho lao nhạy thuốc và 18 đến 24 tháng cho lao kháng thuốc vào thời điểm đó."
+  ]
+ },
+ "L2-m073": {
+  "ch": 21,
+  "page": "413",
+  "status": "supports",
+  "note": [
+   "The chapter says that premature discontinuation of therapy leads to treatment failure and further resistance.",
+   "Chương này nêu rằng bỏ trị sớm dẫn đến thất bại điều trị và kháng thêm thuốc."
+  ]
+ },
+ "L2-m020": {
+  "ch": 22,
+  "page": "431",
+  "status": "supports",
+  "note": [
+   "The chapter lists isoniazid, rifampicin, pyrazinamide and ethambutol for the first two months of short-course therapy.",
+   "Chương này liệt kê isoniazid, rifampicin, pyrazinamide và ethambutol cho hai tháng đầu của phác đồ ngắn ngày."
+  ]
+ },
+ "L2-m048": {
+  "ch": 22,
+  "page": "431",
+  "status": "supports",
+  "note": [
+   "The chapter says that resistant mutants emerged rapidly during the early single-drug trials.",
+   "Chương này nêu rằng đột biến kháng xuất hiện nhanh trong các thử nghiệm đơn trị liệu ban đầu."
+  ]
+ },
+ "L2-m049": {
+  "ch": 21,
+  "page": "415",
+  "status": "supports",
+  "note": [
+   "The chapter says that rifampicin shortened therapy from 18 months to 9 months.",
+   "Chương này nêu rằng rifampicin rút ngắn điều trị từ 18 tháng xuống 9 tháng."
+  ]
+ },
+ "L2-m050": {
+  "ch": 22,
+  "page": "431",
+  "status": "supports",
+  "note": [
+   "The chapter says that drugs were combined to prevent resistance. The argument about independent mutations is not stated in this passage.",
+   "Chương này nêu rằng các thuốc được phối hợp để ngăn kháng thuốc. Lập luận về các đột biến độc lập không được nói trong đoạn này."
+  ]
+ },
+ "L2-e009": {
+  "ch": 22,
+  "page": "431",
+  "status": "supports",
+  "note": [
+   "The chapter supports the sequence from single drugs to the 1959 combination and later short-course therapy.",
+   "Chương này ủng hộ trình tự từ đơn trị liệu đến phối hợp năm 1959 và phác đồ ngắn ngày sau đó."
+  ]
+ },
+ "L2-m053": {
+  "ch": 21,
+  "page": "423",
+  "status": "supports",
+  "note": [
+   "The chapter describes a molecular beacon assay, a line probe assay and genome sequencing.",
+   "Chương này mô tả xét nghiệm molecular beacon, line probe và giải trình tự hệ gen."
+  ]
+ },
+ "L2-m054": {
+  "ch": 21,
+  "page": "423",
+  "status": "supports",
+  "note": [
+   "The chapter says that GeneXpert detects the M. tuberculosis complex and rifampicin resistance.",
+   "Chương này nêu GeneXpert phát hiện phức hệ M. tuberculosis và kháng rifampicin."
+  ]
+ },
+ "L2-m059": {
+  "ch": 21,
+  "page": "423",
+  "status": "supports",
+  "note": [
+   "The chapter says that MTBDRplus detects rpoB, katG and inhA mutations.",
+   "Chương này nêu MTBDRplus phát hiện đột biến rpoB, katG và inhA."
+  ]
+ },
+ "L2-m061": {
+  "ch": 21,
+  "page": "423",
+  "status": "partly",
+  "note": [
+   "The chapter mentions a similar test for selected second-line agents but does not name MTBDRsl or its drug classes. No change is needed.",
+   "Chương này chỉ nhắc một xét nghiệm tương tự cho một số thuốc hàng hai, không nêu tên MTBDRsl hay nhóm thuốc. Không cần sửa."
+  ]
+ },
+ "L2-e010": {
+  "ch": 21,
+  "page": "423",
+  "status": "supports",
+  "note": [
+   "The chapter supports the point that genotypic assays are fast but miss some resistance.",
+   "Chương này ủng hộ ý rằng xét nghiệm kiểu gen nhanh nhưng bỏ sót một phần tính kháng."
+  ]
+ },
+ "L2-m068": {
+  "ch": 21,
+  "page": "415-416",
+  "status": "supports",
+  "note": [
+   "The chapter describes secondary mutations that reduce the fitness cost of rifampicin resistance.",
+   "Chương này mô tả đột biến thứ cấp làm giảm chi phí thích nghi của tính kháng rifampicin."
+  ]
+ },
+ "L2-m069": {
+  "ch": 21,
+  "page": "415-416",
+  "status": "supports",
+  "note": [
+   "The chapter places putative compensatory mutations in rpoA and rpoC.",
+   "Chương này đặt các đột biến bù trừ giả định ở rpoA và rpoC."
+  ]
+ },
+ "L2-m070": {
+  "ch": 21,
+  "page": "415-416",
+  "status": "supports",
+  "note": [
+   "The chapter gives S531L among common rpoB mutations (E. coli numbering) and S315T as the commonest katG mutation.",
+   "Chương này nêu S531L trong số các đột biến rpoB phổ biến (đánh số theo E. coli) và S315T là đột biến katG thường gặp nhất."
+  ]
+ },
+ "L2-e013": {
+  "ch": 22,
+  "page": "440-441",
+  "status": "partly",
+  "note": [
+   "The chapter supports the role of fitness cost, using katG S315T, and compensation (Chapter 21). It does not discuss epistasis or lineage background for rpoB S450L. No change is needed.",
+   "Chương này ủng hộ vai trò của chi phí thích nghi qua katG S315T và sự bù trừ (Chương 21). Chương không bàn về tương tác epistasis hay nền dòng đối với rpoB S450L. Không cần sửa."
+  ]
+ },
+ "L1-m057": {
+  "ch": 21,
+  "page": "421",
+  "status": "supports",
+  "note": [
+   "The general statement is correct. The chapter adds that M. tuberculosis lacks topoisomerase IV, so gyrase is its only quinolone target.",
+   "Nhận định chung là đúng. Chương này bổ sung rằng M. tuberculosis không có topoisomerase IV nên gyrase là đích quinolone duy nhất."
+  ]
+ },
+ "L1-m068": {
+  "ch": 21,
+  "page": "421",
+  "status": "supports",
+  "note": [
+   "The chapter supports gyrA mutations as target modification. parC does not exist in M. tuberculosis, which lacks topoisomerase IV.",
+   "Chương này ủng hộ việc đột biến gyrA là biến đổi đích. M. tuberculosis không có parC vì không có topoisomerase IV."
+  ]
+ },
+ "L1-m058": {
+  "ch": 21,
+  "page": "419",
+  "status": "partly",
+  "note": [
+   "The chapter confirms that aminoglycosides act on the 30S ribosomal subunit; it does not cover tetracyclines. No change is needed.",
+   "Chương này xác nhận aminoglycoside tác động lên tiểu đơn vị 30S; chương không đề cập tetracycline. Không cần sửa."
+  ]
+ },
+ "L1-m061": {
+  "ch": 22,
+  "page": "444",
+  "status": "supports",
+  "note": [
+   "The chapter describes efflux pumps as active export of drugs from the cell.",
+   "Chương này mô tả bơm đẩy là sự chủ động xuất thuốc ra khỏi tế bào."
+  ]
+ },
+ "L1-m063": {
+  "ch": 21,
+  "page": "423",
+  "status": "supports",
+  "note": [
+   "The chapter says that the β-lactamase BlaC hydrolyses β-lactams.",
+   "Chương này nêu β-lactamase BlaC thủy phân các β-lactam."
+  ]
+ }
+}
