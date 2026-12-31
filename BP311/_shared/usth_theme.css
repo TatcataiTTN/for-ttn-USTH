@@ -40,9 +40,13 @@ header.top .brand img{height:28px;width:auto}
 :root:root[data-theme=contrast]{--bg:#000000;--card:#000000;--text:#ffffff;--muted:#e6e6e6;--border:#ffffff;--accent:#ffe100;--accent2:#7fe7ff;--code:#1a1a1a;--good:#6dff8f;--goodbg:#002b0c;--warn:#ffc400;--warnbg:#2b2000;--bad:#ff9a9a;--badbg:#3a0000;--infobg:#001e33;--on-fill:#000000;--info:var(--accent2);--usth-navy:var(--accent2);--usth-red:var(--accent);--navy:var(--accent2);--red:var(--accent);--shadow:none;color-scheme:dark}
 .muted,.vi{opacity:1}.muted{color:var(--muted)}
 /* text on coloured fills: white in light themes, dark in dark themes (also covers ultimate.css and podcast.css) */
-:root:root :is(.btn:not(.alt),.lslide .lvl.v3,.lslide .lvl.v2,.legend .lvl.v3,.legend .lvl.v2,.langfab button.on,.utb button.on,.mapbtn,.unav button,a.modchip:hover,.ctrl-row button,.tabs button.on,.quiz-header,.quiz-close,.quiz-reveal,.audiolang button.on,#btn-start,.quiz-foot .btn){color:var(--on-fill)!important}
+:root:root :is(.btn:not(.alt),.lslide .lvl.v3,.lslide .lvl.v2,.legend .lvl.v3,.legend .lvl.v2,.maplegend .lvl.v3,.maplegend .lvl.v2,.langfab button.on,.utb button.on,.mapbtn,.unav button,a.modchip:hover,.ctrl-row button,.tabs button.on,.quiz-header,.quiz-close,.quiz-reveal,.audiolang button.on,#btn-start,.quiz-foot .btn){color:var(--on-fill)!important}
 :root:root :is(#btn-start,#btn-playpause,.quiz-foot .btn){background:var(--usth-red)}
 :root:root .dses-chip{color:#1d2433}
+/* the blue and red logo keeps a white plate so it stays readable on dark themes */
+header.top .brand img{background:#fff;border-radius:6px;padding:2px 4px}
+/* lecture banners of the Ultimate deck keep their fixed navy background in every theme */
+:root:root .sechead{--text:#fff;--muted:#dbe2ff;color:#fff}:root:root .sechead .lvl.v2{background:#4a5cc4;border-color:#4a5cc4;color:#fff!important}:root:root .sechead .lvl.v3{background:#b3122f;border-color:#b3122f;color:#fff!important}
 /* theme swatches in the Appearance menu */
 details.menu .pop{width:270px;max-height:calc(100vh - 80px);overflow:auto}
 .swgroup{font-size:.72rem;font-weight:800;color:var(--muted);padding:4px 4px 2px}

@@ -154,4 +154,63 @@ The Ultimate deck therefore uses the light variant (skill reference 24.8): the q
 Rule: a slide that is the single cited page of at least one multiple-choice question is essential and is shown with three stars in the Ultimate deck, unless reviewed and kept (table `REVIEW` in `build/question_map.py`). Pages cited only inside a range are supporting. Raises apply to the deck; the lecture data files are not edited by this build.
 
 <!-- star-raise-log:begin (written by build/ultimate.py) -->
+Bank: 208 MCQ, 39 written. Lecture data missing: none.
+
+### Raised to three stars (48)
+
+- L1 slide 3 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m001).
+- L1 slide 5 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m004).
+- L1 slide 7 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m007).
+- L1 slide 13 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m017).
+- L1 slide 15 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m020).
+- L1 slide 17 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m023).
+- L1 slide 18 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m024).
+- L1 slide 19 (1 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m025).
+- L1 slide 22 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m030).
+- L1 slide 23 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m031).
+- L1 slide 24 (1 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m032).
+- L1 slide 31 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m042).
+- L1 slide 36 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m049).
+- L1 slide 38 (2 -> 3 stars): Only cited source of 2 multiple-choice questions (L1-m050, L1-m051).
+- L1 slide 39 (2 -> 3 stars): Only cited source of 2 multiple-choice questions (L1-m052, L1-m053).
+- L1 slide 49 (2 -> 3 stars): Only cited source of 2 multiple-choice questions (L1-m071, L1-m072).
+- L1 slide 50 (2 -> 3 stars): Only cited source of 2 multiple-choice questions (L1-m073, L1-m074).
+- L1 slide 51 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m075).
+- L1 slide 52 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m076).
+- L1 slide 57 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m083).
+- L1 slide 59 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m086).
+- L1 slide 60 (2 -> 3 stars): Only cited source of 2 multiple-choice questions (L1-m087, L1-m088).
+- L1 slide 61 (2 -> 3 stars): Only cited source of 2 multiple-choice questions (L1-m089, L1-m090).
+- L1 slide 62 (1 -> 3 stars): Only cited source of 2 multiple-choice questions (L1-m091, L1-m092).
+- L1 slide 67 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m097).
+- L1 slide 69 (2 -> 3 stars): Only cited source of 2 multiple-choice questions (L1-m101, L1-m102).
+- L1 slide 70 (2 -> 3 stars): Only cited source of 2 multiple-choice questions (L1-m103, L1-m104).
+- L1 slide 71 (2 -> 3 stars): Only cited source of 2 multiple-choice questions (L1-m105, L1-m106).
+- L1 slide 72 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m107).
+- L1 slide 73 (2 -> 3 stars): Only cited source of 2 multiple-choice questions (L1-m108, L1-m109).
+- L1 slide 75 (2 -> 3 stars): Only cited source of 2 multiple-choice questions (L1-m110, L1-m111).
+- L1 slide 76 (2 -> 3 stars): Only cited source of 2 multiple-choice questions (L1-m112, L1-m113).
+- L1 slide 79 (1 -> 3 stars): Only cited source of 1 multiple-choice question (L1-m118).
+- L1 slide 82 (2 -> 3 stars): Only cited source of 2 multiple-choice questions (L1-m125, L1-m126).
+- L1 slide 86 (2 -> 3 stars): Only cited source of 3 multiple-choice questions (L1-m133, L1-m134, L1-m135).
+- L2 slide 4 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L2-m001).
+- L2 slide 5 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L2-m002).
+- L2 slide 8 (2 -> 3 stars): Only cited source of 3 multiple-choice questions (L2-m009, L2-m010, L2-m011).
+- L2 slide 10 (2 -> 3 stars): Only cited source of 2 multiple-choice questions (L2-m014, L2-m015).
+- L2 slide 12 (2 -> 3 stars): Only cited source of 2 multiple-choice questions (L2-m019, L2-m020).
+- L2 slide 14 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L2-m023).
+- L2 slide 15 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L2-m024).
+- L2 slide 16 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L2-m025).
+- L2 slide 18 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L2-m028).
+- L2 slide 21 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L2-m032).
+- L2 slide 29 (2 -> 3 stars): Only cited source of 2 multiple-choice questions (L2-m046, L2-m047).
+- L2 slide 31 (2 -> 3 stars): Only cited source of 3 multiple-choice questions (L2-m048, L2-m049, L2-m050).
+- L2 slide 47 (2 -> 3 stars): Only cited source of 1 multiple-choice question (L2-m073).
+
+### Reviewed, not raised (0)
+
+
+### Bank items with an unusable src (0)
+
+
 <!-- star-raise-log:end -->

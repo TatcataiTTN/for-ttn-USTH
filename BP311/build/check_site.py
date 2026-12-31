@@ -62,6 +62,8 @@ class Page(HTMLParser):
         if a.get("id"):
             self.ids.append(a["id"])
         for k in ("href", "src", "poster", "data-src"):
+            if a.get(k) == "" and tag in ("img", "audio", "source") and a.get("id"):
+                continue  # placeholder that a script fills in
             if a.get(k) is not None:
                 self.links.append(a[k])
         if tag not in VOID:
@@ -105,7 +107,9 @@ def check_pair(where, p):
         return
     for s in p:
         check_fragment(where, s)
-    if len(p[1]) > 40 and not VI_CHARS.search(p[1]):
+    # identical EN and VI without English function words is a list of names (drugs, genes), not untranslated prose
+    names_only = p[0] == p[1] and not re.search(r"\b(the|of|and|is|are|with|to|in)\b", p[0], re.I)
+    if len(p[1]) > 40 and not VI_CHARS.search(p[1]) and not names_only:
         err(f"{where}: Vietnamese text has no diacritics")
 
 
