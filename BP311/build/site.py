@@ -43,6 +43,7 @@ LECTURES = {
 }
 
 NAV = [("index.html", "Home"), ("lectures/index.html", "Lectures"), ("quiz.html", "Quiz"),
+       ("exam.html", "Mock exam"),
        ("written.html", "Written"), ("books.html", "Books"), ("ultimate/index.html", "Ultimate deck"),
        ("podcast/index.html", "Podcast"), ("sources.html", "Sources")]
 
@@ -617,6 +618,20 @@ def bank_page(path, mode, title, intro, desc):
     return page(path, title, desc, body, katex=True, scripts=("_shared/bank.js",))
 
 
+def exam_page(bank):
+    body = ('<p class="crumbs"><a href="index.html">Home</a> › Mock exam</p><h1>Mock exam</h1>'
+            + pair_p(["Each paper draws 15 multiple-choice questions and 3 written questions from the site question bank, spread over the topics you choose. "
+                      "You have 30 minutes for the multiple-choice part. These are practice papers made for this site, and they are not past exams of the course.",
+                      "Mỗi đề rút 15 câu trắc nghiệm và 3 câu tự luận từ ngân hàng câu hỏi của trang, trải đều trên các chủ đề bạn chọn. "
+                      "Bạn có 30 phút cho phần trắc nghiệm. Đây là đề luyện tập do trang web soạn, không phải đề thi các năm trước của môn."])
+            + '<p class="exbar"><label>Lectures <select id="exlec"><option value="">L1 and L2</option><option value="L1">L1 only</option><option value="L2">L2 only</option></select></label> '
+              '<button type="button" class="btn" id="exnew">Start a new paper</button> <button type="button" class="btn" id="exsub" hidden>Submit</button> '
+              '<b id="extime" aria-live="off"></b></p><p id="exres" class="verdict" role="status"></p><div id="exam"></div>'
+            + '<script type="application/json" id="exdata">' + json.dumps({"mcq": bank["mcq"], "essay": bank["essay"]}, ensure_ascii=False).replace("</", "<\\/") + '</script>'
+            + LANGFAB)
+    return page("exam.html", "Mock exam", "This page builds timed practice papers from the question bank.", body, lecture=True, scripts=("_shared/exam.js",))
+
+
 def norm_url(u):
     return u.strip().rstrip("/")
 
@@ -689,6 +704,7 @@ def build(root):
                                   "This page offers written questions with model answers and a rubric for marking yourself."),
         "books.html": books_page(books, bank, placed),
         "sources.html": sources_page(data, books),
+        "exam.html": exam_page(bank),
     }
     for lec, slides in data.items():
         out[f"lectures/{lec}.html"] = lecture_page(root, lec, slides, textbook)

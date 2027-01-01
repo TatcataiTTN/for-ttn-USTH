@@ -97,13 +97,33 @@ def mcq_html(q):
             % (q['id'], qhead('Multiple choice', q), pair(side(0), side(1)), pair(ans(0, 'Answer'), ans(1, '\u0110\u00e1p \u00e1n'))))
 
 
-def essay_html(q):
+def essay_html(q, prefix='q'):
     def side(i, head):
         return para(q['model'][i]) + '<p><b>%s</b></p><ul>%s</ul>' % (head, ''.join('<li>%s</li>' % money(r[i]) for r in q['rubric']))
 
-    return ('<div class="ex qitem" id="q-%s">%s%s<details class="sol"><summary>Model answer</summary>%s</details></div>'
-            % (q['id'], qhead('Written question', q), pair(para(q['q'][0]), para(q['q'][1])),
+    return ('<div class="ex qitem" id="%s-%s">%s%s<details class="sol"><summary>Model answer</summary>%s</details></div>'
+            % (prefix, q['id'], qhead('Written question', q), pair(para(q['q'][0]), para(q['q'][1])),
                pair(side(0, 'Self-check rubric'), side(1, 'Ti\u00eau ch\u00ed t\u1ef1 ch\u1ea5m'))))
+
+
+def test_mcq(q):
+    """A clickable copy of a bank question for the self-test that follows a topic."""
+    opts = ''.join('<button type="button" class="opt" data-k="%d"><b>%s.</b> %s</button>' % (i, 'ABCD'[i], pair(para(o[0]), para(o[1])))
+                   for i, o in enumerate(q['o']))
+    return ('<div class="ex tq" id="t-%s" data-c="%d">%s%s<div class="opts">%s</div><div class="fb" hidden><p class="verdict" role="status"></p>%s</div></div>'
+            % (q['id'], q['c'], qhead('Multiple choice', q), pair(para(q['q'][0]), para(q['q'][1])), opts,
+               pair(para(q['why'][0]), para(q['why'][1]))))
+
+
+def test_item(d, lec, g):
+    key = anchor(lec, g['slug'])
+    name = bi(*QM.topic_name(d['bank'], g['slug']))
+    qs = ''.join(test_mcq(q) for q in g['mcq']) + ''.join(essay_html(q, 't') for q in g['essay'])
+    return ('<section class="item sectest" id="test-%s" data-kind="test" data-v="3" data-r="%s" data-sec="Check: %s">'
+            '<div class="secnum">CHECK YOURSELF &middot; %s</div><h2>%s</h2>'
+            '<p class="muted">%d multiple choice, %d written <span class="tscore" aria-live="polite"></span></p>'
+            '<details class="sol testbox"><summary>Take the test &middot; Làm bài kiểm tra</summary>%s</details></section>'
+            % (key, key, SITE.html.escape(SITE.plain(QM.topic_name(d['bank'], g['slug'])[0])), lec, name, len(g['mcq']), len(g['essay']), qs))
 
 
 def map_item(d, lv, up, kept):
@@ -114,9 +134,11 @@ def map_item(d, lv, up, kept):
             qs = ''.join(mcq_html(q) for q in g['mcq']) + ''.join(essay_html(q) for q in g['essay'])
             blocks.append(
                 '<div class="qtopic" id="%s"><h4>%s</h4>'
+                '<p class="chips"><button type="button" class="rbtn" data-route="%s">Study only this topic &middot; Chỉ học chủ đề này</button> '
+                '<a class="modchip" href="#test-%s">Take the test</a></p>'
                 '<p class="chips"><b>Cited alone</b> %s</p><p class="chips"><b>Cited in a range</b> %s</p>'
                 '<details class="qlist"><summary>Questions: %d multiple choice, %d written</summary>%s</details></div>'
-                % (anchor(lec, g['slug']), bi(*QM.topic_name(d['bank'], g['slug'])),
+                % (anchor(lec, g['slug']), bi(*QM.topic_name(d['bank'], g['slug'])), anchor(lec, g['slug']), anchor(lec, g['slug']),
                    ''.join(chip(lec, n, lv) for n in g['essential']) or '&ndash;',
                    ''.join(chip(lec, n, lv) for n in g['supporting']) or '&ndash;',
                    len(g['mcq']), len(g['essay']), qs))
@@ -183,8 +205,9 @@ def slide_item(root, lec, n, s, d, lv, raised):
     if refs:
         body += '<p class="muted refs">Sources checked: %s</p>' % ' '.join(
             '<a href="%s" target="_blank" rel="noopener">[%d]</a>' % (SITE.html.escape(u), i) for i, u in enumerate(refs, 1))
-    return ('<section class="item lslide" id="%s-s%d" data-kind="slide" data-v="%d" data-sec="%s">%s'
-            '<div class="lgrid">%s<div class="ltext">%s</div></div>%s</section>' % (lec, n, v, lec, head, pic, body, ex))
+    keys = ' '.join(anchor(lec, t) for t in slugs)
+    return ('<section class="item lslide" id="%s-s%d" data-kind="slide" data-v="%d" data-r="%s" data-sec="%s">%s'
+            '<div class="lgrid">%s<div class="ltext">%s</div></div>%s</section>' % (lec, n, v, keys, lec, head, pic, body, ex))
 
 
 def head_item(lec, slides, lv):
@@ -208,7 +231,13 @@ def page(root, d):
     items, cells = [map_item(d, lv, up, kept)], []
     for lec, slides in d['slides'].items():
         items.append(head_item(lec, slides, lv))
-        items += [slide_item(root, lec, n, s, d, lv, raised) for n, s in slides]
+        after = collections.defaultdict(list)          # each topic's test follows the last slide it cites
+        for g in d['topics'][lec]:
+            cited = list(g['essential']) + list(g['supporting'])
+            after[max(cited) if cited else slides[-1][0]].append(g)
+        for n, s in slides:
+            items.append(slide_item(root, lec, n, s, d, lv, raised))
+            items += [test_item(d, lec, g) for g in after[n]]
         cells.append('<span class="mapsec"><a class="mapname" href="#%s">%s</a>%s</span>' % (lec, lec, ''.join(
             '<a class="cell v%d" data-v="%d" href="#%s-s%d" title="%s"></a>'
             % (lv[(lec, n)], lv[(lec, n)], lec, n, '%s slide %d %s %s' % (lec, n, STARS[lv[(lec, n)]], SITE.plain(d['titles'][(lec, n)])))
@@ -229,7 +258,9 @@ def page(root, d):
                '<div class="grp g3"><span class="gl">LANGUAGE</span><button type="button" data-lang-set="en">EN</button>'
                '<button type="button" data-lang-set="both">EN + VI</button><button type="button" data-lang-set="side">EN \u2016 VI</button>'
                '<button type="button" data-lang-set="vi">VI</button></div>'
-               '<div class="grp g4"><button type="button" id="usolall" title="Open or close every answer">All answers</button></div>'
+               '<div class="grp g4"><button type="button" id="usolall" title="Open or close every answer">All answers</button>'
+               '<button type="button" id="ureset" title="Forget the answers you have chosen">Reset answers</button>'
+               '<button type="button" id="uroute" hidden>Show all slides</button></div>'
                '<div class="grp g5"><span id="shown" aria-live="polite"></span></div></div>' % depth)
     n_ex = sum(len(exercises(s)) for ss in d['slides'].values() for _, s in ss)
     howto = ('<details class="howto"><summary>How to use this page</summary><ul>'
@@ -237,6 +268,7 @@ def page(root, d):
              '<li>The <b>View</b> buttons let you scroll through the whole deck or read one slide at a time and move with the \u2190 and \u2192 keys.</li>'
              '<li>The <b>Language</b> buttons show English, both languages, both side by side or Vietnamese, and the lecture pages use the same choice.</li>'
              '<li>The <b>Hide</b> button folds the toolbar into one line, and the <b>More</b> button opens it again.</li>'
+             '<li>Each topic ends with a <b>Check yourself</b> test, and <b>Study only this topic</b> in the question map keeps just its slides and its test.</li>'
              '<li>The coloured strip represents the whole deck, and clicking a square takes you to that slide.</li></ul></details>' % (cum[3], cum[2], total))
     minimap = ('<div id="map" class="umap" aria-label="Deck map"><div class="maplegend"><span class="lvl v3">\u2605\u2605\u2605</span> '
                '<span class="lvl v2">\u2605\u2605</span> <span class="lvl v1">\u2605</span></div>%s</div>' % ''.join(cells))

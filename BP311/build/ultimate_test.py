@@ -39,7 +39,20 @@ for lec, n, *_ in up:
 tot = collections.Counter(levels.values())
 TOTAL = len(levels)
 CUM = {3: tot[3], 2: tot[3] + tot[2], 1: TOTAL}
-ORDER = ['qmap'] + [x for lec, n in U.PAGES.items() for x in [lec] + ['%s-s%d' % (lec, i) for i in range(1, n + 1)]]
+def _order():
+    out = ['qmap']
+    bank = data['bank'] if 'data' in globals() else U.load(__import__('pathlib').Path(ROOT))['bank']
+    topics = U.QM.build_map(bank, U.PAGES)[0]
+    for lec, n in U.PAGES.items():
+        out.append(lec)
+        after = {}
+        for g in topics[lec]:
+            cited = list(g['essential']) + list(g['supporting'])
+            after.setdefault(max(cited) if cited else n, []).append('test-' + U.anchor(lec, g['slug']))
+        for i in range(1, n + 1):
+            out += ['%s-s%d' % (lec, i)] + after.get(i, [])
+    return out
+ORDER = _order()
 NQ = len(data['bank']['mcq']) + len(data['bank']['essay']) - len(data['problems'])
 
 fails, checks = [], 0
@@ -233,7 +246,7 @@ try:
     ok(cur_id() == 'L1', 'left arrow goes back')
     ok(js("return [].filter.call(document.querySelectorAll('#stage > .item'),function(e){return e.offsetParent}).length") == 1, 'exactly one item on screen')
     key(Keys.END)
-    ok(cur_id() == 'L2-s47', 'End reaches the last slide')
+    ok(cur_id() == ORDER[-1], 'End reaches the last item')
     for i in ('L1-s80', 'L1-s8', 'L2-s31'):
         js('window.__ult.jump(arguments[0])', i)
         time.sleep(0.5)
@@ -242,11 +255,32 @@ try:
     shot('one-slide')
     click('.dbtn[data-lvl="3"]')
     seen = js("var u=window.__ult,o=[];for(var i=0;i<u.state().n;i++){u.go(i);o.push(document.querySelector('#stage>.item.cur').id)}return o")
-    ok(seen == [x for x in ORDER if '-s' not in x or levels[(x.split('-s')[0], int(x.split('-s')[1]))] == 3], 'at three stars the arrows walk exactly the core slides, in order')
+    ok(seen == [x for x in ORDER if x.startswith('test-') or '-s' not in x or levels[(x.split('-s')[0], int(x.split('-s')[1]))] == 3], 'at three stars the arrows walk exactly the core slides, in order')
     click('.dbtn[data-lvl="1"]')
     load()
     ok(count('body.ult-slide') == 1, 'the view is remembered')
     click('[data-view="scroll"]')
+
+    # topic tests, answer reset, topic route
+    tests = [x for x in ORDER if x.startswith('test-')]
+    ok(count('#stage .tq') == len(data['bank']['mcq']), 'every multiple-choice question is in exactly one topic test')
+    t = tests[0]
+    js("window.__ult.jump(arguments[0]); document.querySelector('#'+arguments[0]+' .testbox').open=true", t)
+    time.sleep(0.3)
+    right = js("return document.querySelector('#'+arguments[0]+' .tq').getAttribute('data-c')", t)
+    js("document.getElementById(arguments[0]).querySelectorAll('.tq .opt')[+arguments[1]].click()", t, right)
+    ok(count('#%s .tq[data-done="ok"]' % t) == 1 and '1 correct' in js("return document.querySelector('#'+arguments[0]+' .tscore').textContent", t), 'a right answer is marked and counted')
+    load()
+    ok(count('#%s .tq[data-done="ok"]' % t) == 1, 'the answer is remembered')
+    js("document.getElementById('ureset').click()")
+    ok(count('#stage .tq[data-done]') == 0, 'reset forgets every answer')
+    key_ = t[len('test-'):]
+    js("var k=arguments[0]; [].slice.call(document.querySelectorAll('#qmap .rbtn')).filter(function(b){return b.getAttribute('data-route')===k})[0].click()", key_)
+    n_vis = js("return [].filter.call(document.querySelectorAll('#stage .lslide'),function(e){return e.offsetParent}).length")
+    n_all = js("var k=arguments[0];return [].filter.call(document.querySelectorAll('#stage .lslide'),function(e){return e.getAttribute('data-r').split(' ').indexOf(k)>=0}).length", key_)
+    ok(0 < n_vis == n_all < TOTAL, 'a topic route keeps only the slides of that topic (%d)' % n_vis)
+    js("document.getElementById('uroute').click()")
+    ok(count('#stage .rhide') == 0, 'show all slides leaves the route')
 
     # language modes
     js("window.__ult.jump('L1-s4')")

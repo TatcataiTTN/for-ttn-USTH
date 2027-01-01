@@ -28,14 +28,17 @@ function docTop(el){ return el.getBoundingClientRect().top + window.pageYOffset;
 
 /* ---- depth filter ---- */
 function applyLevel(){
-  items.forEach(function(el){ el.classList.toggle('lvlhide', +el.getAttribute('data-v') < lvl); });
+  items.forEach(function(el){
+    el.classList.toggle('lvlhide', !route && +el.getAttribute('data-v') < lvl);
+    el.classList.toggle('rhide', !!route && el.getAttribute('data-kind') !== 'map' && (el.getAttribute('data-r') || '').split(' ').indexOf(route) < 0);
+  });
   $$('#map .cell').forEach(function(c){ c.classList.toggle('off', +c.getAttribute('data-v') < lvl); });
   $$('.dbtn').forEach(function(b){
     var on = +b.getAttribute('data-lvl') === lvl;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
-  vis = items.filter(function(it){ return !it.classList.contains('lvlhide'); });
-  $('#shown').innerHTML = '<b>' + $$('#stage .lslide:not(.lvlhide)').length + '</b> / ' + total + ' slides';
+  vis = items.filter(function(it){ return !it.classList.contains('lvlhide') && !it.classList.contains('rhide'); });
+  $('#shown').innerHTML = (route ? 'One topic: ' : '') + '<b>' + $$('#stage .lslide:not(.lvlhide):not(.rhide)').length + '</b> / ' + total + ' slides';
   $('#useek').max = Math.max(0, vis.length - 1);
 }
 function nearest(item){                       /* the visible item at or after a hidden one */
@@ -48,7 +51,45 @@ function reading(){
   for(var i = 0; i < vis.length; i++){ var r = vis[i].getBoundingClientRect(); if(r.bottom > y) return vis[i]; }
   return null;
 }
+/* ---- topic route and self-tests ---- */
+var route = '';
+function setRoute(k){
+  route = k || '';
+  applyLevel();
+  $('#uroute').hidden = !route;
+  if(view === 'slide') go(0, false);
+  else if(route && vis.length > 1) scrollToY(docTop(vis[1]) - stk());
+}
+var answers = get('ans', {});
+function score(box){
+  var qs = [].slice.call(box.querySelectorAll('.tq')), done = qs.filter(function(q){ return q.getAttribute('data-done'); });
+  var ok = done.filter(function(q){ return q.getAttribute('data-done') === 'ok'; }).length;
+  box.querySelector('.tscore').textContent = done.length ? '\u00b7 ' + done.length + ' / ' + qs.length + ' answered, ' + ok + ' correct' : '';
+}
+function grade(q, k, save){
+  var c = +q.getAttribute('data-c');
+  q.setAttribute('data-done', k === c ? 'ok' : 'no');
+  [].slice.call(q.querySelectorAll('.opt')).forEach(function(b, i){ b.setAttribute('data-done', '1'); if(i === c) b.classList.add('right'); else if(i === k) b.classList.add('wrong'); });
+  var v = q.querySelector('.verdict'); v.textContent = k === c ? 'Your answer is correct.' : 'Your answer is not correct.'; v.className = 'verdict ' + (k === c ? 'ok' : 'no');
+  q.querySelector('.fb').hidden = false;
+  if(save){ answers[q.id] = k; set('ans', answers); }
+  score(q.closest('.sectest'));
+}
+stage.addEventListener('click', function(e){
+  var b = e.target.closest('.tq .opt'); if(b){ var q = b.closest('.tq'); if(!q.getAttribute('data-done')) grade(q, +b.getAttribute('data-k'), true); return; }
+  var r = e.target.closest('[data-route]'); if(r && r.tagName === 'BUTTON') setRoute(r.getAttribute('data-route'));
+});
+$('#uroute').addEventListener('click', function(){ setRoute(''); });
+$('#ureset').addEventListener('click', function(){
+  answers = {}; set('ans', answers);
+  $$('#stage .tq').forEach(function(q){ q.removeAttribute('data-done'); q.querySelector('.fb').hidden = true;
+    [].slice.call(q.querySelectorAll('.opt')).forEach(function(b){ b.removeAttribute('data-done'); b.classList.remove('right', 'wrong'); }); });
+  $$('#stage .sectest').forEach(score);
+});
+$$('#stage .tq').forEach(function(q){ if(answers[q.id] !== undefined) grade(q, answers[q.id], false); });
+
 function setLevel(v){
+  if(route){ route = ''; $('#uroute').hidden = true; }
   var keep = view === 'slide' ? vis[cur] : reading();
   var scrolled = view === 'scroll' && keep && keep !== items[0] && keep.getBoundingClientRect().top < stk() + 4;
   lvl = v; set('lvl', v); applyLevel();
@@ -84,6 +125,7 @@ function jump(id){
   var el = document.getElementById(id); if(!el) return false;
   var it = el.closest('#stage > .item');
   if(!it) return false;
+  if(it.classList.contains('rhide')) setRoute('');
   if(it.classList.contains('lvlhide')) setLevel(+it.getAttribute('data-v'));   /* lower the depth so it shows */
   if(view === 'slide'){ var i = vis.indexOf(it); if(i >= 0) go(i); }
   for(var p = el; p && p !== it; p = p.parentElement){ if(p.tagName === 'DETAILS') p.open = true; }
