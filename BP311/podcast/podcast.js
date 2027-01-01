@@ -102,11 +102,12 @@
     });
   }
 
+  var pending = null;   // position to apply once the new audio file has its metadata
   function seekTo(t) {
     lastT = t;
-    if (audio.readyState >= 1) audio.currentTime = t;
-    else audio.addEventListener("loadedmetadata", function () { audio.currentTime = lastT; }, { once: true });
+    if (audio.readyState >= 1) { pending = null; audio.currentTime = t; } else pending = t;
   }
+  audio.addEventListener("loadedmetadata", function () { if (pending != null) { lastT = audio.currentTime = pending; pending = null; } });
   // at: {session index, fraction inside it}
   function loadPart(i, autoplay, at) {
     if (!has(i)) return Promise.resolve(false);
@@ -155,7 +156,7 @@
   function idx(a, t) { var lo = 0, hi = a.length - 1, r = 0; while (lo <= hi) { var m = (lo + hi) >> 1; if (a[m].t <= t + 0.01) { r = m; lo = m + 1; } else hi = m - 1; } return r; }
 
   function onTime() {
-    if (!part) return;
+    if (!part || pending != null || audio.readyState < 1) return;
     var t = audio.currentTime;
     applyCue(idx(cues, t)); applyLine(idx(part.lyrics, t));
     if (!seeking) $("seek").value = Math.floor(t);

@@ -123,7 +123,8 @@ try:
     ok(len(S(".o-part")) == len(parts), "outline lists parts")
     ess = [e for e in S(".o-part[open] .o-ess")]
     if ess:
-        js("__pod.audio.pause()"); ess[0].click()
+        js("__pod.audio.pause()"); time.sleep(1)  # the outline is redrawn while audio settles
+        S(".o-part[open] .o-ess")[0].click()
         ok(until("!!document.querySelector('#quiz-box textarea')"), "essay modal with answer box")
         S("#quiz-box .quiz-reveal")[0].click()
         ok(len(S("#quiz-box .quiz-sol:not([hidden]) input[type=checkbox]")) > 0, "model answer and rubric")

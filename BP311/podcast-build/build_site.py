@@ -20,14 +20,19 @@ PER_CHECKPOINT = 4
 
 
 def src_pages(item):
-    m = re.fullmatch(r"(L[12]) p\.(\d+)(?:-(\d+))?", item["src"].strip())
-    assert m, f"{item['id']}: bad src {item['src']!r}"
+    """(lecture, slide pages). Items without an "L2 p.N" source (e.g. textbook questions) keep
+    their lecture and get no pages: they are spread over that lecture's sessions by load."""
+    m = re.search(r"\b(L[12]) p\.(\d+)(?:-(\d+))?", item.get("src", ""))
+    if not m:
+        return item.get("lec"), range(0)
     a = int(m.group(2))
     return m.group(1), range(a, int(m.group(3) or a) + 1)
 
 
 def pick(sessions, pages, load):
     """Key of the session that should take an item: overlap first, then distance to the first page."""
+    if not pages:
+        return min(sessions, key=lambda ks: load[ks[0]])[0]
     inside = [k for k, sl in sessions if pages[0] in sl] or [k for k, sl in sessions if set(pages) & set(sl)]
     if inside:
         return min(inside, key=lambda k: load[k])
@@ -78,7 +83,7 @@ def main(argv):
     for kind in ("mcq", "essay"):
         for it in sorted(bank[kind], key=lambda x: x["id"]):
             lec, pages = src_pages(it)
-            if not sess[lec]:
+            if not sess.get(lec):
                 unplaced.append(it["id"])
                 continue
             if kind == "mcq":
@@ -146,7 +151,7 @@ BODY = """<link rel="stylesheet" href="podcast.css">
 <div id="pod">
  <section id="pod-left">
   <div id="stage"><img id="slide-img" alt="Lecture slide" src=""><div id="caption"></div>
-   <div id="overlay-start"><h2>Press play to start</h2><p>The slides follow the voice. <b class="ylw">Yellow marks</b> on the progress bar are quiz points: the podcast pauses there and asks.</p><button type="button" id="btn-start">&#9654; Start the podcast</button></div></div>
+   <div id="overlay-start"><h2>Press play to start</h2><p>The slides follow the voice. <b class="ylw">Amber marks</b> on the progress bar are quiz points: the podcast pauses there and asks.</p><button type="button" id="btn-start">&#9654; Start the podcast</button></div></div>
   <div id="controls">
    <div id="titlebar"><div><b id="part-title">Loading&hellip;</b> <span id="part-sub"></span></div>
     <div class="audiolang" role="group" aria-label="Audio language"><span>Audio</span><button type="button" data-audio="en">EN</button><button type="button" data-audio="vi">VI</button></div>
@@ -159,7 +164,7 @@ BODY = """<link rel="stylesheet" href="podcast.css">
     <button type="button" id="btn-next-session">Session &#9197;</button><button type="button" id="btn-next-part">Part &#9197;</button></div>
    <div class="ctrl-row" id="seek-row"><div id="seekwrap"><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position"><div id="marks"></div></div><span id="time">0:00 / 0:00</span></div>
    <div class="ctrl-row" id="speed-row"><label for="speed">Speed</label><input id="speed" type="range" min="0.5" max="3" step="0.05" value="1"><span id="speed-val">1.00&times;</span>
-    <label class="auto"><input type="checkbox" id="autoquiz" checked> Quiz at the yellow marks</label></div>
+    <label class="auto"><input type="checkbox" id="autoquiz" checked> Quiz at the amber marks</label></div>
   </div>
  </section>
  <aside id="pod-right">

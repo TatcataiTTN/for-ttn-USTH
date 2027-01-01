@@ -128,22 +128,22 @@ async def render(stem, lang, chs):
     if not todo:
         return
     import edge_tts
-    sem = asyncio.Semaphore(4)
+    sem = asyncio.Semaphore(2)
     fails = []
 
     async def one(p, text):
         p.parent.mkdir(parents=True, exist_ok=True)
         tmp = p.with_suffix(".tmp.mp3")
         async with sem:
-            for attempt in range(6):
+            for attempt in range(10):
                 try:
-                    await asyncio.wait_for(edge_tts.Communicate(text, VOICES[lang]).save(str(tmp)), timeout=90)
+                    await asyncio.wait_for(edge_tts.Communicate(text, VOICES[lang]).save(str(tmp)), timeout=60)
                     if dur(tmp) > 0.5:
                         tmp.rename(p)
                         return
                 except Exception as e:
                     print(f"  retry {attempt + 1} {p.name}: {type(e).__name__}", flush=True)
-                await asyncio.sleep(2 + attempt * 4)
+                await asyncio.sleep(min(2 + attempt * 4, 20))
             fails.append(p.name)
 
     await asyncio.gather(*[one(p, t) for p, t in todo.items()])
@@ -204,6 +204,7 @@ def assemble(stem, lang, part, chs):
 def main(argv):
     langs = [argv[argv.index("--lang") + 1]] if "--lang" in argv else ["en", "vi"]
     wanted = [a for a in argv if re.fullmatch(r"L[12]_\w+", a)]
+    failed = []   # keep going past a part whose chunks fail, report all of them at the end
     for stem in wanted or stems():
         parts = {l: parse(stem, l) for l in ("en", "vi")}   # both languages must exist
         shape = lambda p: [(s["id"], s["slides"]) for s in p["sessions"]]
@@ -214,8 +215,15 @@ def main(argv):
             words = sum(len(p["text"].split()) for s in part["sessions"] for p in s["paras"])
             print(f"{stem}.{lang}: {len(part['sessions'])} sessions, {words} words, {len(chs)} chunks")
             if "--tts" in argv:
-                asyncio.run(render(stem, lang, chs))
+                try:
+                    asyncio.run(render(stem, lang, chs))
+                except SystemExit as e:
+                    print(e, flush=True)
+                    failed.append(f"{stem}.{lang}")
+                    continue
                 assemble(stem, lang, part, chs)
+    if failed:
+        raise SystemExit(f"FAILED parts (run again to retry): {failed}")
 
 
 if __name__ == "__main__":
