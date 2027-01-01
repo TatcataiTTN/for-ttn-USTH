@@ -1,0 +1,1296 @@
+{
+ "id": "B",
+ "title": "Sample Exam B - Particles, size, measurements and the light field",
+ "minutes": 90,
+ "total_points": 100,
+ "sections": [
+  {
+   "name": "I. Multiple choice",
+   "type": "mcq",
+   "parts": [
+    {
+     "n": "I.1",
+     "points": 2,
+     "question": "In the radiative transfer equation of slide 5,\n\n$$\\frac{dL}{dr} = -cL + \\left(\\text{scattering integral}\\right) + S$$\n\nthe last term S represents",
+     "answer_key": "Correct option: B. Yes: S is the source term (internal sources, for example fluorescence of chlorophyll or CDOM and Raman scattering).",
+     "tier": 1,
+     "src": "Slide 5 (Marine Optics)",
+     "slides": [
+      "MO5"
+     ],
+     "textbook_pages": [],
+     "topic": "A",
+     "level": "A",
+     "options": [
+      "the loss of radiance from the beam by absorption and by scattering out of its direction",
+      "internal sources, such as fluorescence or Raman scattering, that add radiance by themselves",
+      "the gain of radiance by scattering from all the other directions into the beam direction",
+      "the integral of the volume scattering function over the whole sphere, which gives b"
+     ],
+     "correct": 1,
+     "explanations": [
+      "No: the loss term is\n\n$$-cL, \\qquad c = a + b$$\n\n(brace of the slide).",
+      "Yes: S is the source term (internal sources, for example fluorescence of chlorophyll or CDOM and Raman scattering).",
+      "No: the gain by scattering is the integral term containing β, labelled \"Gain by scattering (b)\".",
+      "No: the integral of β over all directions gives b, not the source."
+     ],
+     "qtype": "T1"
+    },
+    {
+     "n": "I.2",
+     "points": 2,
+     "question": "Slides 119–120 show an elephant seal carrying a small tag that records temperature and chlorophyll profiles. Which statement gives the best reason why such an animal is a useful platform?",
+     "answer_key": "Correct option: D. Yes: the message of slides 119–120 is that animals can sample polar areas not accessible to floats and ships.",
+     "tier": 1,
+     "src": "Slides 119 and 120 (Marine Optics)",
+     "slides": [
+      "MO119",
+      "MO120"
+     ],
+     "textbook_pages": [],
+     "topic": "H",
+     "level": "A",
+     "options": [
+      "Seals dive deeper than floats, so that they make satellite ocean colour unnecessary in the open ocean.",
+      "Seals carry the same radiometers as gliders and therefore measure the reflectance more accurately than satellites.",
+      "The tag needs no energy, so that it can stay in the water for years like a mooring without maintenance.",
+      "The seal moves actively to polar regions, including those that ships and floats can hardly sample."
+     ],
+     "correct": 3,
+     "explanations": [
+      "No: the slide does not claim that; satellites and animals are complementary.",
+      "No: the tag measures temperature and chlorophyll profiles, not reflectance.",
+      "No: a tag is carried by an animal for a limited time (about 100 days on slide 120) and needs a battery.",
+      "Yes: the message of slides 119–120 is that animals can sample polar areas not accessible to floats and ships."
+     ],
+     "qtype": "T9"
+    },
+    {
+     "n": "I.3",
+     "points": 2,
+     "question": "Slide 23 (\"20 years later\") changes the spectral exponent of pure-water scattering from −4.32 (Morel, 1974) to −4.14 (Buiteveld et al., 1994). What reason does the slide give?",
+     "answer_key": "Correct option: A. Yes: this is the box on the slide; the new exponent also goes with a new constant 1.29 and with the new value of the depolarisation factor:\n\n$$\\delta = 0.051$$",
+     "tier": 1,
+     "src": "Slide 23 (Marine Optics)",
+     "slides": [
+      "MO23"
+     ],
+     "textbook_pages": [],
+     "topic": "B",
+     "level": "B",
+     "options": [
+      "The refractive index was reformulated and the isothermal compressibility was included.",
+      "New measurements showed that sea salt scatters more strongly at the blue end of the spectrum.",
+      "The depolarisation factor was found to depend on the wavelength, which modifies the exponent.",
+      "Raman scattering by water molecules was added, which puts light back at longer wavelengths."
+     ],
+     "correct": 0,
+     "explanations": [
+      "Yes: this is the box on the slide; the new exponent also goes with a new constant 1.29 and with the new value of the depolarisation factor:\n\n$$\\delta = 0.051$$",
+      "No: the salt dependence is the separate factor\n\n$$1 + 0.3\\,\\frac{S}{37}$$\n\nwhich is unchanged.",
+      "No: δ is a constant in both versions (0.09 and 0.051); it is not a function of λ on the slide.",
+      "No: Raman scattering is an inelastic process and is not part of the elastic VSF formula."
+     ],
+     "qtype": "T5"
+    },
+    {
+     "n": "I.4",
+     "points": 2,
+     "question": "Slide 25 compares five data sets of the absorption of pure water between 250 and 600 nm on a logarithmic axis. Which statement agrees with the figure (values read from the graph)?",
+     "answer_key": "Correct option: C. Yes: Smith and Baker (dashed) ≈ 0.015 m⁻¹ against ≈ 0.005 m⁻¹ (read from the graph, about ±30 %).",
+     "tier": 1,
+     "src": "Slides 24, 25 (Marine Optics)",
+     "slides": [
+      "MO24",
+      "MO25"
+     ],
+     "textbook_pages": [],
+     "topic": "B",
+     "level": "B",
+     "options": [
+      "Pope and Fry give the highest absorption of all the data sets in the blue, with a minimum near 550 nm.",
+      "All five data sets agree to within about 10 % of each other over the whole near-ultraviolet range, 250 to 350 nm.",
+      "Near 420–430 nm Smith and Baker is about three times above Pope and Fry; all curves converge above about 520 nm.",
+      "The absorption minimum lies near 700 nm, in the red, where all the data sets also agree closely."
+     ],
+     "correct": 2,
+     "explanations": [
+      "No: Pope and Fry are the lowest in the blue, with a minimum ≈ 0.004–0.005 m⁻¹ near 415–420 nm.",
+      "No: the UV region is where the data sets disagree most (\"new UV data\", noisy Quickenden and Irvin points).",
+      "Yes: Smith and Baker (dashed) ≈ 0.015 m⁻¹ against ≈ 0.005 m⁻¹ (read from the graph, about ±30 %).",
+      "No: the figure stops at 600 nm and the water absorption rises strongly towards the red (slide 24)."
+     ],
+     "qtype": "T4"
+    },
+    {
+     "n": "I.5",
+     "points": 2,
+     "question": "The fit of slide 38 gives, for the mass-specific absorption of mineral particles at 300 nm,\n\n$$a^{*}_m(300) = 0.033\\,[\\mathrm{Fe}] + 0.052 \\qquad \\left(\\mathrm{m^2\\,g^{-1}},\\ [\\mathrm{Fe}]\\ \\text{in}\\ \\%\\right)$$\n\nFor a mineral with 20 % iron, the mass-specific absorption at 300 nm, in m² g⁻¹, is about",
+     "answer_key": "Correct option: D. Yes:\n\n$$0.033 \\times 20 + 0.052 = 0.712\\ \\mathrm{m^2\\,g^{-1}}$$",
+     "tier": 1,
+     "src": "Slide 38 (Marine Optics)",
+     "slides": [
+      "MO38"
+     ],
+     "textbook_pages": [],
+     "topic": "C",
+     "level": "A",
+     "numeric": [
+      {
+       "id": "B.I.5.astar",
+       "value": 0.712,
+       "unit": "m2 g-1",
+       "tol_rel": 0.002
+      }
+     ],
+     "options": [
+      "0.30",
+      "0.58",
+      "0.66",
+      "0.71"
+     ],
+     "correct": 3,
+     "explanations": [
+      "No: this is the 500 nm fit,\n\n$$0.017 \\times 20 - 0.036$$",
+      "No: this is the 400 nm fit,\n\n$$0.031 \\times 20 - 0.043$$",
+      "No: this forgets the intercept,\n\n$$0.033 \\times 20$$",
+      "Yes:\n\n$$0.033 \\times 20 + 0.052 = 0.712\\ \\mathrm{m^2\\,g^{-1}}$$"
+     ],
+     "qtype": "T2"
+    },
+    {
+     "n": "I.6",
+     "points": 2,
+     "question": "On slide 33 the package index\n\n$$Q^{*}_a(440)$$\n\ndecreases from about 1 at Chl of about 0.03–0.1 mg m⁻³ to about 0.4 at 10–30 mg m⁻³. What explains this decrease?",
+     "answer_key": "Correct option: B. Yes: the lower right panel of slide 33 shows the size index increasing with Chl. The limit\n\n$$Q^{*}_a \\to 0$$\n\nmeans maximal package effect.",
+     "tier": 1,
+     "src": "Slide 33 (Marine Optics)",
+     "slides": [
+      "MO33"
+     ],
+     "textbook_pages": [],
+     "topic": "C",
+     "level": "B",
+     "options": [
+      "Chlorophyll molecules shift their absorption peaks to shorter wavelengths when they become concentrated inside the cell.",
+      "The cells are larger where Chl is high (size index from 1–3 µm to over 10 µm), so pigments shade one another.",
+      "CDOM absorption grows together with Chl and masks the absorption of the phytoplankton cells.",
+      "Carotenoids replace chlorophyll in the large cells and absorb mainly in the green and the red."
+     ],
+     "correct": 1,
+     "explanations": [
+      "No: the slide is about the cell-level packaging, not a shift of the molecular spectrum.",
+      "Yes: the lower right panel of slide 33 shows the size index increasing with Chl. The limit\n\n$$Q^{*}_a \\to 0$$\n\nmeans maximal package effect.",
+      "No: the package index is a ratio of the cells to the same pigments in solution; other absorbers are not involved.",
+      "No: carotenoids absorb at 450–520 nm and are about zero above 550 nm (slide 29)."
+     ],
+     "qtype": "T6"
+    },
+    {
+     "n": "I.7",
+     "points": 2,
+     "question": "An ac-type instrument reports\n\n$$c = 0.50\\ \\mathrm{m^{-1}},\\qquad a = 0.30\\ \\mathrm{m^{-1}}$$\n\nwith a possible error of 10 % on c and of 5 % on a. The largest possible relative error of the derived coefficient b, where\n\n$$b = c - a$$\n\nis about",
+     "answer_key": "Correct option: C. Yes:\n\n$$|\\Delta b| \\le 0.05 + 0.015 = 0.065\\ \\mathrm{m^{-1}},\\qquad b = 0.20\\ \\mathrm{m^{-1}}$$\n\nso\n\n$$\\frac{0.065}{0.20} = 32.5\\,\\%$$\n\nA difference of two large numbers amplifies the relative error.",
+     "tier": 3,
+     "src": "Self-generated (error propagation for b = c - a of slide 61)",
+     "slides": [],
+     "textbook_pages": [],
+     "topic": "E",
+     "level": "B",
+     "numeric": [
+      {
+       "id": "B.I.7.rel",
+       "value": 32.5,
+       "unit": "%",
+       "tol_rel": 0.001
+      }
+     ],
+     "options": [
+      "7.5 %",
+      "15 %",
+      "32.5 %",
+      "50 %"
+     ],
+     "correct": 2,
+     "explanations": [
+      "No: this is the mean of the two relative errors; it ignores that b is a small difference.",
+      "No: this is the sum of the relative errors, as if they applied to b itself.",
+      "Yes:\n\n$$|\\Delta b| \\le 0.05 + 0.015 = 0.065\\ \\mathrm{m^{-1}},\\qquad b = 0.20\\ \\mathrm{m^{-1}}$$\n\nso\n\n$$\\frac{0.065}{0.20} = 32.5\\,\\%$$\n\nA difference of two large numbers amplifies the relative error.",
+      "No: this would need errors of 0.10 m⁻¹ in the absolute terms."
+     ],
+     "qtype": "T7"
+    },
+    {
+     "n": "I.8",
+     "points": 2,
+     "question": "In Mie theory the size parameter is\n\n$$x = \\frac{2\\pi\\, r\\, n_m}{\\lambda},\\qquad n_m = \\text{refractive index of the medium}$$\n\nwhere r is the radius and λ the wavelength in vacuum. For a spherical cell of radius 0.5 µm in sea water (refractive index of the medium 1.34) at a wavelength of 550 nm, x is about",
+     "answer_key": "Correct option: B. Yes:\n\n$$x = \\frac{2\\pi \\times 0.5 \\times 1.34}{0.55} = 7.65$$\n\nan intermediate size with a clear forward lobe (slide 47).",
+     "tier": 2,
+     "src": "Textbook (Ocean Optics Web Book, oceanopticsbook.info, CC BY 2.0): scattering/physics-scattering",
+     "slides": [],
+     "textbook_pages": [
+      "scattering/physics-scattering"
+     ],
+     "topic": "D",
+     "level": "B",
+     "numeric": [
+      {
+       "id": "B.I.8.x",
+       "value": 7.654,
+       "unit": "1",
+       "tol_rel": 0.002
+      }
+     ],
+     "options": [
+      "15",
+      "7.7",
+      "5.7",
+      "3.8"
+     ],
+     "correct": 1,
+     "explanations": [
+      "No: this uses the diameter (1 µm) instead of the radius.",
+      "Yes:\n\n$$x = \\frac{2\\pi \\times 0.5 \\times 1.34}{0.55} = 7.65$$\n\nan intermediate size with a clear forward lobe (slide 47).",
+      "No: this forgets the refractive index of the medium.",
+      "No: this forgets the factor 2 and gives only\n\n$$\\frac{\\pi\\, r\\, n_m}{\\lambda}$$"
+     ],
+     "qtype": "T2"
+    },
+    {
+     "n": "I.9",
+     "points": 2,
+     "question": "Measured attenuation at two wavelengths gives a spectral slope\n\n$$\\gamma = 0.6$$\n\nfor the particulate attenuation\n\n$$c_p(\\lambda) = A\\,\\lambda^{-\\gamma}$$\n\nWith the relation of slide 68 (Boss et al., 2001), the slope ξ of the power-law size distribution\n\n$$N(D) \\propto D^{-\\xi}$$\n\nis about",
+     "answer_key": "Correct option: C. Yes:\n\n$$\\xi = \\gamma + 3 = 3.6$$\n\nThe refined form gives\n\n$$3.6 - 0.5\\,e^{-3.6} = 3.59$$",
+     "tier": 1,
+     "src": "Slide 68 (Marine Optics)",
+     "slides": [
+      "MO68"
+     ],
+     "textbook_pages": [],
+     "topic": "F",
+     "level": "B",
+     "numeric": [
+      {
+       "id": "B.I.9.xi",
+       "value": 3.6,
+       "unit": "1",
+       "tol_rel": 0.001
+      }
+     ],
+     "options": [
+      "0.6",
+      "2.4",
+      "3.6",
+      "4.6"
+     ],
+     "correct": 2,
+     "explanations": [
+      "No: ξ is not equal to γ.",
+      "No: this would correspond to\n\n$$\\xi = 3 - \\gamma$$",
+      "Yes:\n\n$$\\xi = \\gamma + 3 = 3.6$$\n\nThe refined form gives\n\n$$3.6 - 0.5\\,e^{-3.6} = 3.59$$",
+      "No: this would correspond to\n\n$$\\xi = \\gamma + 4,$$\n\nwhereas the lecture relation is\n\n$$\\xi = \\gamma + 3$$"
+     ],
+     "qtype": "T2"
+    },
+    {
+     "n": "I.10",
+     "points": 2,
+     "question": "According to the textbook, why is the beam attenuation coefficient c always greater than the diffuse attenuation coefficient of the downwelling irradiance in real water?",
+     "answer_key": "Correct option: A. Yes:\n\nthis is the argument of the K functions page; the two coefficients are equal,\n\n$$c = K_d,$$\n\nonly for a perfectly collimated downward beam in non-scattering water.",
+     "tier": 2,
+     "src": "Textbook (Ocean Optics Web Book, oceanopticsbook.info, CC BY 2.0): inherent-and-apparent-optical-properties/k-functions",
+     "slides": [],
+     "textbook_pages": [
+      "inherent-and-apparent-optical-properties/k-functions"
+     ],
+     "topic": "AOP",
+     "level": "B",
+     "options": [
+      "An irradiance sensor with a wide field also receives light scattered from neighbouring beams, so the downwelling irradiance decays less.",
+      "Because c includes the absorption by CDOM, which the diffuse attenuation coefficient leaves out.",
+      "Because the diffuse attenuation coefficient is usually measured in the visible and c in the near infrared, where water is more absorbing.",
+      "Because the diffuse attenuation coefficient is obtained by dividing by the mean cosine of the downwelling light, which is always larger than one."
+     ],
+     "correct": 0,
+     "explanations": [
+      "Yes:\n\nthis is the argument of the K functions page; the two coefficients are equal,\n\n$$c = K_d,$$\n\nonly for a perfectly collimated downward beam in non-scattering water.",
+      "No: CDOM absorption is included in both the absorption coefficient a and the diffuse attenuation coefficient.",
+      "No: both are defined at the same wavelength.",
+      "No: the mean cosine of the downwelling light satisfies\n\n$$\\bar{\\mu}_d \\le 1,$$\n\nand the textbook inequality is\n\n$$a \\le K_d\\,\\bar{\\mu}_d \\le c$$"
+     ],
+     "qtype": "T6"
+    }
+   ],
+   "points": 20
+  },
+  {
+   "name": "II. Short answer and definitions",
+   "type": "short",
+   "parts": [
+    {
+     "n": "II.1",
+     "points": 5,
+     "question": "Slides 101, 104 and 105 show float-based examples. (a) Slide 104 (Boss et al., 2008) and slide 105 (Bishop et al., 2002) each illustrate at least one of the seven contributions of autonomous platforms listed on slide 101: give the number(s) of the contribution(s) and a one-line justification for each slide. (b) For each of the two examples, say what the float measured and why the satellite alone could not provide it.",
+     "answer_key": "(a) Slide 104: the float was trapped in an eddy at the end of 2006 and the particulate backscattering coefficient increased at depth; the eddy signature was not discernible in surface data: contribution 7 (patterns in the ocean interior missed by ocean colour) and 1 (extension of the satellite signal to the interior). Slide 105: the SOLO \"Carbon explorer\" derived POC from the beam attenuation at 660 nm during two blooms after a dust-deposition event; it provides carbon-based information usable to validate carbon-based primary-production models (3) and links to satellite Chl/POC (2, 6); other well-argued matches are accepted. (b) Slide 104: profiles of the particulate backscattering coefficient to 400 m (particles at depth, independent of surface colour); the satellite sees only the first optical depth. Slide 105: the particulate attenuation at 660 nm follows particle load and does not depend on quenching or photoadaptation (slides 66, 79–80), while the satellite gives Chl, not carbon, and only at the surface.",
+     "tier": 1,
+     "src": "Slides 101, 104 and 105 (Marine Optics)",
+     "slides": [
+      "MO101",
+      "MO104",
+      "MO105"
+     ],
+     "textbook_pages": [],
+     "topic": "H",
+     "level": "B",
+     "marking": [
+      [
+       "(a) contribution numbers with justification, slide 104",
+       1.5
+      ],
+      [
+       "(a) slide 105",
+       1.5
+      ],
+      [
+       "(b) measurement and limit of the satellite, both examples",
+       2
+      ]
+     ],
+     "hedge": "The mapping of slide 105 to the contribution numbers is our interpretation; the slide does not number them.",
+     "qtype": "T9"
+    },
+    {
+     "n": "II.2",
+     "points": 5,
+     "question": "Slide 41 gives the spectral dependence of the CDOM absorption coefficient\n\n$$a_{\\mathrm{cdom}}(\\lambda) = a_{\\mathrm{cdom}}(\\lambda_0)\\,\\exp\\!\\left[-S'(\\lambda - \\lambda_0)\\right]$$\n\nwith a mean slope\n\n$$S' = 0.014\\ \\mathrm{nm^{-1}}$$\n\n(Bricaud et al., 1981), and slide 42 lists measured slopes. (a) Compute the ratio\n\n$$\\frac{a_{\\mathrm{cdom}}(350)}{a_{\\mathrm{cdom}}(440)}$$\n\nfor the mean slope 0.014 and for the Danish-fjord value 0.0194 nm⁻¹ listed on slide 42. (b) What error do you make on the CDOM absorption at 350 nm if you extrapolate from 440 nm with the mean slope while the true slope is 0.0194? (c) What do a high and a low slope S′ tell you about the origin of the CDOM (slide 41), which trend with the CDOM absorption at 443 nm does the right-hand plot of slide 42 suggest, and which pattern of the spectral slope of the CDOM plus detritus absorption do the global maps of slide 44 show for the gyres and for the coasts?",
+     "answer_key": "(a) The ratio of the absorption at 350 nm to that at 440 nm is\n\n$$\\exp(90 \\times 0.014) = \\exp(1.26) = 3.53$$\n\nfor the mean slope and\n\n$$\\exp(90 \\times 0.0194) = \\exp(1.746) = 5.73$$\n\nfor the fjord slope. (b) The extrapolated factor is 3.53 against a true 5.73, i.e.\n\n$$\\frac{3.53}{5.73} = 0.615$$\n\nan underestimate of about 38 %. (c) High S′: CDOM dominated by fulvic acid (marine origin); low S′: dominated by humic acid (terrestrial). The right-hand plot (Loisel et al., 2009; the y label is cut off, read as the slope) shows a slope that tends to decrease as the CDOM absorption at 443 nm increases, from ≈ 0.033 near zero to ≈ 0.015–0.02 for 0.3–0.8 m⁻¹: so the slope is not a constant and is related to the amount and type of CDOM. Slide 44 (May 2007, colour bars read): in the gyres the absorption by CDOM plus detritus at 443 nm is lowest (below about 0.01 m⁻¹) and its slope highest (≈ 0.02–0.03 nm⁻¹); near the coasts and at high latitudes that absorption is higher (up to 0.3 m⁻¹) and the slope lower (≈ 0.005–0.015 nm⁻¹).",
+     "tier": 1,
+     "src": "Slides 41, 42 and 44 (Marine Optics)",
+     "slides": [
+      "MO41",
+      "MO42",
+      "MO44"
+     ],
+     "textbook_pages": [],
+     "topic": "C",
+     "level": "B",
+     "marking": [
+      [
+       "(a) two ratios",
+       2
+      ],
+      [
+       "(b) error",
+       1.5
+      ],
+      [
+       "(c) origin, trend (slide 42) and global pattern (slide 44)",
+       1.5
+      ]
+     ],
+     "numeric": [
+      {
+       "id": "B.II.2.r14",
+       "value": 3.525,
+       "unit": "1",
+       "tol_rel": 0.003
+      },
+      {
+       "id": "B.II.2.r194",
+       "value": 5.733,
+       "unit": "1",
+       "tol_rel": 0.003
+      },
+      {
+       "id": "B.II.2.err",
+       "value": 38.5,
+       "unit": "%",
+       "tol_rel": 0.01
+      }
+     ],
+     "hedge": "Right-hand plot values read from a graph with a cut-off y label.",
+     "qtype": "T2"
+    },
+    {
+     "n": "II.3",
+     "points": 5,
+     "question": "Slide 53 (Doxaran et al., 2009) states that particulate absorption systematically leads to particulate scattering coefficients 5–30 % lower than a power law fitted in the near infrared (715–870 nm) and extrapolated to 440 nm, and gives\n\n$$\\frac{\\Delta b_p}{a_p} = 1 - \\tanh\\!\\left(0.5\\,\\gamma^2\\right)$$\n\n(a) Evaluate the factor for\n\n$$\\gamma = 1.5$$\n\nand the correction\n\n$$\\Delta b_p$$\n\nfor a particulate absorption\n\n$$a_p(440) = 0.8\\ \\mathrm{m^{-1}}$$\n\n(b) What does the result imply for the spectral exponent n of slide 49,\n\n$$b_p(\\lambda) = b_p(550)\\left(\\frac{\\lambda}{550}\\right)^{n}$$\n\nif n were fitted only on the near-infrared data and then used in the blue? (c) Which sentence of slide 49 already warns about this, and which typical exponents for the particulate scattering and for the particulate backscattering coefficient do slides 50 and 51 show?",
+     "answer_key": "(a)\n\n$$\\tanh(0.5 \\times 2.25) = \\tanh(1.125) = 0.8093$$\n\nso the factor is 0.1907 and\n\n$$\\Delta b_p = 0.1907 \\times 0.8 = 0.153\\ \\mathrm{m^{-1}}$$\n\n(b) A power law fitted on the NIR data and extrapolated to 440 nm overestimates the particulate scattering at 440 nm by the correction of part (a) (5–30 %); equivalently, the exponent n deduced from the measured blue-to-red ratio is less negative (weaker spectral dependence) than the exponent of the NIR fit. So n inferred from data affected by absorption is not a pure size indicator. (c) \"Absorption can affect the spectral shape of the scattering coefficients\" (slide 49), and \"in absence of absorption processes this spectral dependency is related to size\". Slide 50 (Babin et al., 2003): the measured spectral dependence of the particulate scattering is weaker than\n\n$$\\lambda^{-1}$$\n\n(normalised curves falling from about 1.1 to 0.85, closer to flat). Slide 51 (Snyder et al., 2008): typical exponent of the particulate scattering about −0.3 (scatter from −1 to +1) and of the particulate backscattering about −1 (−2 to 0); values read from graphs.",
+     "tier": 1,
+     "src": "Slides 49, 50, 51 and 53 (Marine Optics)",
+     "slides": [
+      "MO49",
+      "MO50",
+      "MO51",
+      "MO53"
+     ],
+     "textbook_pages": [],
+     "topic": "D",
+     "level": "C",
+     "marking": [
+      [
+       "(a) factor and correction",
+       1.5
+      ],
+      [
+       "(b) direction of the error and link to n",
+       2
+      ],
+      [
+       "(c) the sentence of slide 49 and the typical exponents of slides 50-51",
+       1.5
+      ]
+     ],
+     "numeric": [
+      {
+       "id": "B.II.3.factor",
+       "value": 0.1907,
+       "unit": "1",
+       "tol_rel": 0.003
+      },
+      {
+       "id": "B.II.3.dbp",
+       "value": 0.1526,
+       "unit": "m-1",
+       "tol_rel": 0.003
+      }
+     ],
+     "hedge": "The exponent 2 of gamma in the slide formula was read from the page image (see notes/formulas_from_slides.md).",
+     "qtype": "T8"
+    },
+    {
+     "n": "II.4",
+     "points": 5,
+     "question": "The textbook page on particle size distributions stresses that the \"average size\" of a population of particles is not unique. (a) For three spheres of radius 1, 2 and 3 µm, give the mean radius, the radius corresponding to the mean surface area and the radius corresponding to the mean volume. (b) What type of equivalent sphere does a Coulter counter, and what type does a laser-diffraction instrument, measure? (c) For a cube of side ℓ give the diameters of the equivalent-volume and equivalent-area spheres and their ratio.",
+     "answer_key": "(a) Mean radius 2.00 µm; area-based:\n\n$$r = \\sqrt{\\frac{1^2 + 2^2 + 3^2}{3}} = 2.16\\ \\mu\\mathrm{m}$$\n\nvolume-based:\n\n$$r = \\left[\\frac{1^3 + 2^3 + 3^3}{3}\\right]^{1/3} = 2.29\\ \\mu\\mathrm{m}$$\n\n(b) Coulter counter: proportional to the particle volume, so the volume-equivalent sphere; laser diffraction: determined by the projected (cross-sectional) area, so the area-equivalent sphere. (c) The equivalent-volume and equivalent-area diameters of a cube of side ℓ are\n\n$$D_{\\mathrm{vol}} = \\left(\\frac{6}{\\pi}\\right)^{1/3} \\ell = 1.24\\,\\ell$$\n\n$$D_{\\mathrm{area}} = \\left(\\frac{6}{\\pi}\\right)^{1/2} \\ell = 1.38\\,\\ell$$\n\n(the average projected area of a cube is one quarter of its surface, Cauchy), and their ratio is\n\n$$\\frac{D_{\\mathrm{area}}}{D_{\\mathrm{vol}}} = 1.11$$\n\nConsequence: two instruments give different sizes for the same particles, so the instrument must be stated.",
+     "tier": 2,
+     "src": "Textbook (Ocean Optics Web Book, oceanopticsbook.info, CC BY 2.0): optical-constituents-of-the-ocean/level-2/particle-size-distributions",
+     "slides": [],
+     "textbook_pages": [
+      "optical-constituents-of-the-ocean/level-2/particle-size-distributions"
+     ],
+     "topic": "D",
+     "level": "B",
+     "marking": [
+      [
+       "(a) three values",
+       2
+      ],
+      [
+       "(b) two instruments",
+       1.5
+      ],
+      [
+       "(c) cube diameters and ratio",
+       1.5
+      ]
+     ],
+     "numeric": [
+      {
+       "id": "B.II.4.r_area",
+       "value": 2.16,
+       "unit": "um",
+       "tol_rel": 0.002
+      },
+      {
+       "id": "B.II.4.r_vol",
+       "value": 2.289,
+       "unit": "um",
+       "tol_rel": 0.002
+      },
+      {
+       "id": "B.II.4.dvol",
+       "value": 1.2407,
+       "unit": "1",
+       "tol_rel": 0.002
+      },
+      {
+       "id": "B.II.4.darea",
+       "value": 1.382,
+       "unit": "1",
+       "tol_rel": 0.002
+      },
+      {
+       "id": "B.II.4.ratio",
+       "value": 1.1138,
+       "unit": "1",
+       "tol_rel": 0.002
+      }
+     ],
+     "qtype": "T1"
+    }
+   ],
+   "points": 20
+  },
+  {
+   "name": "III. Numerical problems",
+   "type": "numerical",
+   "parts": [
+    {
+     "n": "III.1a",
+     "points": 4,
+     "question": "(a) Compute the pure-water contribution\n\n$$\\beta_w(117^\\circ)$$\n\nand its share of the measured signal.",
+     "answer_key": "Spectral factor:\n\n$$\\left(\\frac{550}{500}\\right)^{-4.32} = 0.6622$$\n\nsalt factor:\n\n$$1 + 0.3 \\times \\frac{35}{37} = 1.2838$$\n\nangular term, with the factor k of the Morel formula:\n\n$$\\cos^2(117^\\circ) = \\sin^2(27^\\circ) = 0.2061,\\qquad k = 0.8349$$\n\nangular bracket:\n\n$$1 + 0.2061 \\times 0.8349 = 1.1721$$\n\nHence\n\n$$\\beta_w(117^\\circ) = 1.38\\times10^{-4} \\times 0.6622 \\times 1.2838 \\times 1.1721 = 1.376\\times10^{-4}\\ \\mathrm{m^{-1}\\,sr^{-1}}$$\n\ni.e. 34 % of the measured value\n\n$$\\beta(117^\\circ) = 4.0\\times10^{-4}\\ \\mathrm{m^{-1}\\,sr^{-1}}$$",
+     "tier": 1,
+     "src": "Slides 20 and 62 (Marine Optics)",
+     "slides": [
+      "MO20",
+      "MO62"
+     ],
+     "textbook_pages": [],
+     "topic": "E",
+     "level": "B",
+     "marking": [
+      [
+       "spectral and salt factors",
+       1.5
+      ],
+      [
+       "angular bracket",
+       1.5
+      ],
+      [
+       "value and share",
+       1
+      ]
+     ],
+     "numeric": [
+      {
+       "id": "B.N1a.bw117",
+       "value": 0.00013757,
+       "unit": "m-1 sr-1",
+       "tol_rel": 0.002
+      },
+      {
+       "id": "B.N1a.share",
+       "value": 0.3439,
+       "unit": "1",
+       "tol_rel": 0.005
+      }
+     ],
+     "group": "III.1",
+     "stem": "A Boss and Pegau (2001) type backscattering sensor (slide 62) measures at a centroid angle of 117°, at a wavelength of 550 nm, in sea water of salinity 35. The measured volume scattering (after the correction for attenuation) is\n\n$$\\beta(117^\\circ) = 4.0\\times10^{-4}\\ \\mathrm{m^{-1}\\,sr^{-1}}$$\n\nUse the Morel (1974) formula of slide 20 for pure water, with the angular term read as the square of the cosine of the scattering angle, and the parameters\n\n$$\\delta = 0.09,\\qquad \\chi = 1.1$$\n\nwhere δ is the depolarisation factor and χ the conversion factor of the sensor.",
+     "qtype": "T2"
+    },
+    {
+     "n": "III.1b",
+     "points": 3,
+     "question": "(b) Compute the particulate signal\n\n$$\\beta_p(117^\\circ)$$\n\nand the particulate backscattering coefficient\n\n$$b_{bp} = 2\\pi\\,\\chi\\,\\beta_p(117^\\circ)$$",
+     "answer_key": "The particulate signal is the measured signal minus the water signal:\n\n$$\\beta_p = 4.0\\times10^{-4} - 1.376\\times10^{-4} = 2.624\\times10^{-4}\\ \\mathrm{m^{-1}\\,sr^{-1}}$$\n\n$$b_{bp} = 2\\pi \\times 1.1 \\times 2.624\\times10^{-4} = 1.81\\times10^{-3}\\ \\mathrm{m^{-1}}$$\n\nThe water signal has to be subtracted first because the sensor sees water and particles together (additivity, slide 19).",
+     "tier": 1,
+     "src": "Slide 62 (Marine Optics)",
+     "slides": [
+      "MO62"
+     ],
+     "textbook_pages": [],
+     "topic": "E",
+     "level": "B",
+     "marking": [
+      [
+       "subtraction",
+       1.5
+      ],
+      [
+       "backscattering coefficient with unit",
+       1.5
+      ]
+     ],
+     "numeric": [
+      {
+       "id": "B.N1b.bp",
+       "value": 0.00026243,
+       "unit": "m-1 sr-1",
+       "tol_rel": 0.003
+      },
+      {
+       "id": "B.N1b.bbp",
+       "value": 0.0018138,
+       "unit": "m-1",
+       "tol_rel": 0.003
+      }
+     ],
+     "group": "III.1",
+     "qtype": "T2"
+    },
+    {
+     "n": "III.1c",
+     "points": 3,
+     "question": "(c) An ac-type instrument in the same water gives, after subtraction of pure water,\n\n$$c_p = 0.30\\ \\mathrm{m^{-1}},\\qquad a_p = 0.12\\ \\mathrm{m^{-1}}$$\n\nCompute the particulate scattering coefficient, the backscattering ratio\n\n$$\\frac{b_{bp}}{b_p}$$\n\nand say what slide 71 suggests about the particles.",
+     "answer_key": "The particulate scattering coefficient is the difference of attenuation and absorption (slide 61):\n\n$$b_p = c_p - a_p = 0.18\\ \\mathrm{m^{-1}}$$\n\nThe backscattering ratio is\n\n$$\\frac{b_{bp}}{b_p} = \\frac{1.81\\times10^{-3}}{0.18} = 0.0101$$\n\nOn slide 71 a ratio of about 0.005–0.015 corresponds to the low POC/Chl points (low index, organic/phytoplankton-dominated particles), while mineral-rich particles reach 0.015–0.035 (values read from the graph): the particles here are most likely organic and phytoplankton-dominated.",
+     "tier": 1,
+     "src": "Slides 61 and 71 (Marine Optics)",
+     "slides": [
+      "MO61",
+      "MO71"
+     ],
+     "textbook_pages": [],
+     "topic": "F",
+     "level": "B",
+     "marking": [
+      [
+       "particulate scattering",
+       1
+      ],
+      [
+       "ratio",
+       1
+      ],
+      [
+       "interpretation",
+       1
+      ]
+     ],
+     "numeric": [
+      {
+       "id": "B.N1c.bp",
+       "value": 0.18,
+       "unit": "m-1",
+       "tol_rel": 0.001
+      },
+      {
+       "id": "B.N1c.ratio",
+       "value": 0.010077,
+       "unit": "1",
+       "tol_rel": 0.003
+      }
+     ],
+     "group": "III.1",
+     "hedge": "Ranges of slide 71 read from a graph.",
+     "qtype": "T8"
+    },
+    {
+     "n": "III.2a",
+     "points": 4,
+     "question": "(a) A population of spherical cells with a number concentration of\n\n$$1.5\\times10^{10}\\ \\text{cells per }\\mathrm{m^3}\\ \\ (15\\,000\\ \\text{cells per mL})$$\n\nhas a diameter of 3 µm and an attenuation efficiency\n\n$$Q_c = 2$$\n\nCompute the geometrical cross-section S, the attenuation coefficient of the population, and check the result with the units of \"per mL\" and µm². Then, for the same number concentration, what would the attenuation coefficient be if all the cells were twice as large (diameter 6 µm, attenuation efficiency still 2, response proportional to the cross-sectional area as for large particles on slide 64)?",
+     "answer_key": "The cross-section of one cell is\n\n$$S = \\pi r^2 = \\pi\\,(1.5\\times10^{-6}\\ \\mathrm{m})^2 = 7.07\\times10^{-12}\\ \\mathrm{m^2}$$\n\nThe attenuation coefficient of the population is\n\n$$c_p = N\\,Q_c\\,S = 1.5\\times10^{10} \\times 2 \\times 7.07\\times10^{-12} = 0.212\\ \\mathrm{m^{-1}}$$\n\nCheck with the units of \"per mL\" and µm²:\n\n$$15\\,000\\ \\mathrm{mL^{-1}} \\times 2 \\times 7.07\\ \\mu\\mathrm{m^2} = 2.12\\times10^{5}\\ \\mu\\mathrm{m^2\\,mL^{-1}} = \\frac{2.12\\times10^{5} \\times 10^{-12}\\ \\mathrm{m^2}}{10^{-6}\\ \\mathrm{m^3}} = 0.212\\ \\mathrm{m^{-1}}$$\n\nDoubling the diameter multiplies the area by 4 (slide 64: large particles respond to their cross-sectional area; at a given biomass, fewer larger cells would scatter less, as in the 2 µm to 20 µm example), so\n\n$$c_p = 0.848\\ \\mathrm{m^{-1}}$$",
+     "tier": 1,
+     "src": "Slides 63 and 64 (Marine Optics)",
+     "slides": [
+      "MO63",
+      "MO64"
+     ],
+     "textbook_pages": [],
+     "topic": "F",
+     "level": "A",
+     "marking": [
+      [
+       "S",
+       0.5
+      ],
+      [
+       "attenuation coefficient with unit",
+       1.5
+      ],
+      [
+       "unit check",
+       1
+      ],
+      [
+       "cells twice as large",
+       1
+      ]
+     ],
+     "numeric": [
+      {
+       "id": "B.N2a.S",
+       "value": 7.0686e-12,
+       "unit": "m2",
+       "tol_rel": 0.001
+      },
+      {
+       "id": "B.N2a.c",
+       "value": 0.21206,
+       "unit": "m-1",
+       "tol_rel": 0.001
+      },
+      {
+       "id": "B.N2a.c6",
+       "value": 0.84823,
+       "unit": "m-1",
+       "tol_rel": 0.001
+      }
+     ],
+     "group": "III.2",
+     "stem": "Particle populations (slides 63, 64 and 68). For the contribution of a population of identical spheres use\n\n$$\\mathrm{IOP} = \\frac{N}{V}\\,Q\\,S$$",
+     "qtype": "T2"
+    },
+    {
+     "n": "III.2b",
+     "points": 3,
+     "question": "(b) Measured particle attenuation is\n\n$$c_p(490) = 0.30\\ \\mathrm{m^{-1}},\\qquad c_p(660) = 0.21\\ \\mathrm{m^{-1}}$$\n\nFind the exponent γ in\n\n$$c_p = A\\,\\lambda^{-\\gamma}$$\n\nthen the size-distribution slope ξ from both relations of slide 68:\n\n$$\\xi = \\gamma + 3 \\qquad\\text{and}\\qquad \\xi = \\gamma + 3 - 0.5\\,\\exp(-6\\gamma)$$",
+     "answer_key": "$$\\gamma = \\frac{\\ln(0.30/0.21)}{\\ln(660/490)} = \\frac{0.3567}{0.2980} = 1.20$$\n\nThe simple relation gives\n\n$$\\xi = 4.20$$\n\nand the refined relation gives\n\n$$\\xi = 4.20 - 0.5\\,\\exp(-7.19) = 4.197$$\n\nThe correction is negligible for such γ. A slope close to 4 is the value of a Junge distribution.",
+     "tier": 1,
+     "src": "Slide 68 (Marine Optics)",
+     "slides": [
+      "MO68"
+     ],
+     "textbook_pages": [],
+     "topic": "F",
+     "level": "B",
+     "marking": [
+      [
+       "γ",
+       1.5
+      ],
+      [
+       "ξ both forms",
+       1.5
+      ]
+     ],
+     "numeric": [
+      {
+       "id": "B.N2b.gamma",
+       "value": 1.1976,
+       "unit": "1",
+       "tol_rel": 0.002
+      },
+      {
+       "id": "B.N2b.xi",
+       "value": 4.1976,
+       "unit": "1",
+       "tol_rel": 0.001
+      },
+      {
+       "id": "B.N2b.xi2",
+       "value": 4.1972,
+       "unit": "1",
+       "tol_rel": 0.001
+      }
+     ],
+     "group": "III.2",
+     "qtype": "T2"
+    },
+    {
+     "n": "III.2c",
+     "points": 3,
+     "question": "(c) The textbook writes a Junge distribution as\n\n$$n(D) = \\frac{dN}{dD} \\propto D^{-4}$$\n\nHow many times more particles are there with diameters 1–2 µm than with 10–20 µm? Compare the volume contained in the two classes, the volume of one particle being proportional to\n\n$$D^3$$",
+     "answer_key": "The number of particles in a size class is\n\n$$N \\propto \\int D^{-4}\\,dD = \\left[-\\frac{D^{-3}}{3}\\right]$$\n\nso the ratio of the two classes is\n\n$$\\frac{1 - 2^{-3}}{10^{-3} - 20^{-3}} = \\frac{0.875}{0.000875} = 1000$$\n\ntimes more particles in the small class. The volume per class is\n\n$$\\int D^3\\,D^{-4}\\,dD = \\int \\frac{dD}{D} = \\ln 2$$\n\nfor both classes: the same volume in each (per factor-2 size class). Many small particles, but an equal share of the volume in each logarithmic size class, for the slope −4.",
+     "tier": 2,
+     "src": "Textbook (Ocean Optics Web Book, oceanopticsbook.info, CC BY 2.0): optical-constituents-of-the-ocean/level-2/particle-size-distributions",
+     "slides": [
+      "MO68"
+     ],
+     "textbook_pages": [
+      "optical-constituents-of-the-ocean/level-2/particle-size-distributions"
+     ],
+     "topic": "F",
+     "level": "C",
+     "marking": [
+      [
+       "number ratio",
+       1.5
+      ],
+      [
+       "volume comparison",
+       1.5
+      ]
+     ],
+     "numeric": [
+      {
+       "id": "B.N2c.nratio",
+       "value": 1000.0,
+       "unit": "1",
+       "tol_rel": 0.001
+      },
+      {
+       "id": "B.N2c.vratio",
+       "value": 1.0,
+       "unit": "1",
+       "tol_rel": 0.001
+      }
+     ],
+     "group": "III.2",
+     "qtype": "T2"
+    },
+    {
+     "n": "III.3a",
+     "points": 3,
+     "question": "(a) Compute the diffuse attenuation coefficient and the depth of the 1 % light level (euphotic depth).",
+     "answer_key": "The diffuse attenuation coefficient is\n\n$$K_d = \\frac{\\ln(1.00/0.22)}{15} = \\frac{1.514}{15} = 0.101\\ \\mathrm{m^{-1}}$$\n\nand the depth of the 1 % light level is\n\n$$z_{1\\%} = \\frac{\\ln(100)}{K_d} = \\frac{4.605}{0.1009} = 45.6\\ \\mathrm{m}$$",
+     "tier": 1,
+     "src": "IOP-AOP deck, page 14 (K_d)",
+     "slides": [
+      "LT14"
+     ],
+     "textbook_pages": [],
+     "topic": "AOP",
+     "level": "A",
+     "marking": [
+      [
+       "diffuse attenuation coefficient",
+       1.5
+      ],
+      [
+       "1 % light depth",
+       1.5
+      ]
+     ],
+     "numeric": [
+      {
+       "id": "B.N3a.Kd",
+       "value": 0.100942,
+       "unit": "m-1",
+       "tol_rel": 0.002
+      },
+      {
+       "id": "B.N3a.z1",
+       "value": 45.62,
+       "unit": "m",
+       "tol_rel": 0.002
+      }
+     ],
+     "group": "III.3",
+     "stem": "Light field and reflectance (IOP-AOP deck, textbook). In a station profile the downwelling irradiance is\n\n$$E_d(0) = 1.00\\ \\text{(relative) at the surface},\\qquad E_d(15\\ \\mathrm{m}) = 0.22$$\n\nAssume that the diffuse attenuation coefficient\n\n$$K_d$$\n\nis constant with depth.",
+     "qtype": "T2"
+    },
+    {
+     "n": "III.3b",
+     "points": 4,
+     "question": "(b) The Sun is at a zenith angle of 40° in air (refractive index of water 1.34). The textbook gives\n\n$$K_d \\approx \\frac{a}{\\cos\\theta_{sw}} \\quad (b_b \\ll a),\\qquad \\theta_{sw} = \\text{refracted Sun angle in water}$$\n\nCompute the refracted angle and the absorption coefficient a implied by the diffuse attenuation coefficient of part (a).",
+     "answer_key": "Snell:\n\n$$\\sin\\theta_{sw} = \\frac{\\sin 40^\\circ}{1.34} = \\frac{0.6428}{1.34} = 0.4797$$\n\n$$\\theta_{sw} = 28.7^\\circ,\\qquad \\cos\\theta_{sw} = 0.877$$\n\nso\n\n$$a \\approx K_d\\cos\\theta_{sw} = 0.1009 \\times 0.877 = 0.0886\\ \\mathrm{m^{-1}}$$\n\nIf the Sun were at the zenith, a would equal the diffuse attenuation coefficient; the oblique path lengthens the path in the water and raises the diffuse attenuation coefficient.",
+     "tier": 2,
+     "src": "Textbook (Ocean Optics Web Book, oceanopticsbook.info, CC BY 2.0): absorption/absorption-overview",
+     "slides": [],
+     "textbook_pages": [
+      "absorption/absorption-overview"
+     ],
+     "topic": "AOP",
+     "level": "B",
+     "marking": [
+      [
+       "Snell law",
+       1.5
+      ],
+      [
+       "cos and a",
+       2
+      ],
+      [
+       "comment",
+       0.5
+      ]
+     ],
+     "numeric": [
+      {
+       "id": "B.N3b.theta",
+       "value": 28.665,
+       "unit": "deg",
+       "tol_rel": 0.002
+      },
+      {
+       "id": "B.N3b.a",
+       "value": 0.08857,
+       "unit": "m-1",
+       "tol_rel": 0.003
+      }
+     ],
+     "group": "III.3",
+     "qtype": "T2"
+    },
+    {
+     "n": "III.3c",
+     "points": 3,
+     "question": "(c) With the compact formula of the IOP-AOP deck (page 18)\n\n$$R_{rs} = 0.54\\,\\frac{f}{Q}\\,\\frac{b_b}{a}$$\n\nwith\n\n$$\\frac{f}{Q} = 0.10,\\qquad b_b = 0.0040\\ \\mathrm{m^{-1}}$$\n\ncompute the remote-sensing reflectance with the a of (b), and the reflectance\n\n$$\\rho = \\pi\\,R_{rs}$$\n\nBy what factor would the remote-sensing reflectance change if a were doubled?",
+     "answer_key": "$$R_{rs} = 0.54 \\times 0.10 \\times \\frac{0.0040}{0.0886} = 2.44\\times10^{-3}\\ \\mathrm{sr^{-1}}$$\n\n$$\\rho = \\pi\\,R_{rs} = 7.7\\times10^{-3}\\ \\ (0.77\\,\\%)$$\n\nDoubling a halves the remote-sensing reflectance (factor 0.5) when the backscattering coefficient is unchanged: clear, low-absorption water is brighter in the blue, which is the basis of the ocean colour signal.",
+     "tier": 1,
+     "src": "IOP-AOP deck, page 18 (compact formula)",
+     "slides": [
+      "LT18"
+     ],
+     "textbook_pages": [],
+     "topic": "AOP",
+     "level": "B",
+     "marking": [
+      [
+       "remote-sensing reflectance",
+       1.5
+      ],
+      [
+       "ρ",
+       0.5
+      ],
+      [
+       "factor 0.5",
+       1
+      ]
+     ],
+     "numeric": [
+      {
+       "id": "B.N3c.Rrs",
+       "value": 0.0024387,
+       "unit": "sr-1",
+       "tol_rel": 0.003
+      },
+      {
+       "id": "B.N3c.rho",
+       "value": 0.0076615,
+       "unit": "1",
+       "tol_rel": 0.003
+      }
+     ],
+     "group": "III.3",
+     "qtype": "T2"
+    }
+   ],
+   "points": 30
+  },
+  {
+   "name": "IV. Graph reading: slide 84",
+   "type": "graph",
+   "parts": [
+    {
+     "n": "IV.a",
+     "points": 3,
+     "question": "Open slide 84 (Boss et al., 2004; section of 27 July 2000). The five panels are\n\n$$c_p(440),\\quad [\\mathrm{chl}],\\quad b_{bp}(440),\\quad \\frac{b_{bp}}{b_p}(440),\\quad \\sigma_T$$\n\nand the horizontal axis is in km, decreasing from left to right. (a) For the surface \"Bloom\" (left, about 10–18 km), read approximate values of the five quantities and say where the backscattering ratio is highest in the section.",
+     "answer_key": "Bloom surface readings:\n\n$$\\begin{aligned} c_p(440) &\\approx 3.3\\ \\mathrm{m^{-1}}\\\\ {[\\mathrm{chl}]} &\\approx 8\\\\ b_{bp}(440) &\\approx 15\\\\ \\frac{b_{bp}}{b_p} &\\approx 0.006\\\\ \\sigma_T &\\approx 20.5\\text{--}21\\ \\mathrm{kg\\,m^{-3}} \\end{aligned}$$\n\nThe chlorophyll colour bar runs from 0 to 8 and its unit is not printed on the slide. The backscattering colour bar runs from 5 to 15 and its unit, taken as\n\n$$\\times 10^{-3}\\ \\mathrm{m^{-1}}$$\n\nis not printed either. The ratio is highest (≈ 0.012–0.018) in the bottom few metres, the \"nepheloid layer\" (the black area has no data). Values read from the contour labels, ±10–20 %.",
+     "tier": 1,
+     "src": "Slide 84 (Marine Optics)",
+     "slides": [
+      "MO84"
+     ],
+     "textbook_pages": [],
+     "topic": "F",
+     "level": "A",
+     "marking": [
+      [
+       "four or five readings",
+       2
+      ],
+      [
+       "location of high ratio",
+       1
+      ]
+     ],
+     "group": "IV",
+     "hedge": "Values read from contour labels; the unit of the backscattering coefficient is not printed on the slide.",
+     "qtype": "T4"
+    },
+    {
+     "n": "IV.b",
+     "points": 4,
+     "question": "(b) Assume that the colour bar of the particulate backscattering coefficient is in units of\n\n$$10^{-3}\\ \\mathrm{m^{-1}}$$\n\nCheck the consistency of the bloom values: estimate the scattering and the absorption of the particles,\n\n$$b_p = \\frac{b_{bp}}{b_{bp}/b_p},\\qquad a_p = c_p - b_p$$",
+     "answer_key": "The particulate scattering coefficient is\n\n$$b_p \\approx \\frac{15\\times10^{-3}}{0.006} = 2.5\\ \\mathrm{m^{-1}}$$\n\nWith\n\n$$c_p = 3.3\\ \\mathrm{m^{-1}}$$\n\nthis gives\n\n$$a_p = c_p - b_p \\approx 0.8\\ \\mathrm{m^{-1}}$$\n\nand\n\n$$\\frac{b_p}{c_p} \\approx 0.76$$\n\na plausible value for a productive bloom (single-scattering albedo of particles about 0.75). The arithmetic is consistent, which supports the assumed unit, but it is not a proof (the unit is not on the slide).",
+     "tier": 1,
+     "src": "Slides 61, 71 and 84 (Marine Optics)",
+     "slides": [
+      "MO61",
+      "MO71",
+      "MO84"
+     ],
+     "textbook_pages": [],
+     "topic": "F",
+     "level": "B",
+     "marking": [
+      [
+       "particulate scattering",
+       2
+      ],
+      [
+       "absorption and plausibility",
+       2
+      ]
+     ],
+     "numeric": [
+      {
+       "id": "B.IV.b.bp",
+       "value": 2.5,
+       "unit": "m-1",
+       "tol_rel": 0.001
+      },
+      {
+       "id": "B.IV.b.ap",
+       "value": 0.8,
+       "unit": "m-1",
+       "tol_rel": 0.001
+      },
+      {
+       "id": "B.IV.b.albedo",
+       "value": 0.7576,
+       "unit": "1",
+       "tol_rel": 0.003
+      }
+     ],
+     "group": "IV",
+     "hedge": "Unit of the backscattering coefficient assumed.",
+     "qtype": "T8"
+    },
+    {
+     "n": "IV.c",
+     "points": 4,
+     "question": "(c) In the bottom layer (about 5–10 m above the bottom) the backscattering ratio is 0.012–0.018 and the density anomaly is higher. Use the mid-values\n\n$$b_{bp} \\approx 11\\times10^{-3}\\ \\mathrm{m^{-1}},\\qquad \\frac{b_{bp}}{b_p} \\approx 0.015$$\n\nto estimate the particulate scattering coefficient there, compare the ratio with that of the bloom, and interpret with slide 71.",
+     "answer_key": "The scattering coefficient is\n\n$$b_p \\approx \\frac{11\\times10^{-3}}{0.015} = 0.73\\ \\mathrm{m^{-1}}$$\n\nlower than in the bloom (2.5 m⁻¹), while the backscattering coefficient is of the same order (≈ 9–13 against 15). The ratio is higher than in the bloom by the factor\n\n$$\\frac{0.015}{0.006} = 2.5$$\n\nSlide 71: the ratio increases with the refractive index: resuspended mineral particles (index 1.15–1.20, textbook) are also denser (density anomaly up to ≈ 22–24), so the layer is a nepheloid layer of inorganic particles, whereas the bloom is organic with a low index. Readings ±20 %.",
+     "tier": 1,
+     "src": "Slides 71 and 84 (Marine Optics)",
+     "slides": [
+      "MO71",
+      "MO84"
+     ],
+     "textbook_pages": [],
+     "topic": "F",
+     "level": "B",
+     "marking": [
+      [
+       "scattering estimate",
+       1.5
+      ],
+      [
+       "factor 2.5 between ratios",
+       1
+      ],
+      [
+       "interpretation with index and density",
+       1.5
+      ]
+     ],
+     "numeric": [
+      {
+       "id": "B.IV.c.bp",
+       "value": 0.7333,
+       "unit": "m-1",
+       "tol_rel": 0.003
+      },
+      {
+       "id": "B.IV.c.rr",
+       "value": 2.5,
+       "unit": "1",
+       "tol_rel": 0.001
+      }
+     ],
+     "group": "IV",
+     "hedge": "Mid-values read from contours.",
+     "qtype": "T6"
+    },
+    {
+     "n": "IV.d",
+     "points": 4,
+     "question": "(d) Critical reading. (i) In the upper 10 m the ratio is about 0.006 across the whole section, including the low-attenuation water on the right (attenuation coefficient of about 1): what does this say about what the ratio can and cannot tell you? (ii) Can a threshold on the backscattering coefficient alone separate the bloom from the nepheloid layer? (iii) Give two limits of this figure as evidence.",
+     "answer_key": "(i) The ratio is nearly the same in all the upper water whatever its amount of particles (attenuation coefficient from ≈ 1 to 3.3), so it reflects the type (composition/index) of the particles, not their amount: it separates organic from inorganic assemblages, not bloom from no bloom. (ii) No: the backscattering coefficient, ≈ 15 in the bloom and ≈ 9–13 in the nepheloid layer, is of the same order; the ratio (or Chl) is needed. (iii) Limits: one section on one day; the backscattering unit is not printed; no independent composition data (no POC/SPM, no mineral fraction); the black region has no data; the interpretation (mineral resuspension) rests on slide 71 and on the density, not on a direct measurement.",
+     "tier": 1,
+     "src": "Slides 71 and 84 (Marine Optics)",
+     "slides": [
+      "MO71",
+      "MO84"
+     ],
+     "textbook_pages": [],
+     "topic": "F",
+     "level": "C",
+     "marking": [
+      [
+       "(i) type, not amount",
+       1.5
+      ],
+      [
+       "(ii) threshold on the backscattering coefficient",
+       1
+      ],
+      [
+       "(iii) two limits",
+       1.5
+      ]
+     ],
+     "group": "IV",
+     "qtype": "T8"
+    }
+   ],
+   "points": 15
+  },
+  {
+   "name": "V. Synthesis and critical question",
+   "type": "synthesis",
+   "parts": [
+    {
+     "n": "V.a",
+     "points": 5,
+     "question": "(a) On slide 25 the values of pure-water absorption near 415–430 nm are about 0.015 m⁻¹ (Smith and Baker) and about 0.0045 m⁻¹ (Pope and Fry). A clear water has a non-water absorption (CDOM and particles) of 0.003 m⁻¹ at that wavelength. Compute the total absorption with each data set and the resulting ratio of the reflectances, which follow\n\n$$R \\propto \\frac{b_b}{a}$$\n\nfor the same backscattering coefficient. Compare with the simple ratio 3 of the two pure-water absorption values and explain the difference.",
+     "answer_key": "The total absorption is\n\n$$a = 0.015 + 0.003 = 0.018\\ \\mathrm{m^{-1}}\\quad\\text{(Smith and Baker)}$$\n\nand\n\n$$a = 0.0045 + 0.003 = 0.0075\\ \\mathrm{m^{-1}}\\quad\\text{(Pope and Fry)}$$\n\nSince\n\n$$R \\propto \\frac{1}{a}$$\n\nthe ratio of the reflectances is\n\n$$\\frac{R_{\\mathrm{PF}}}{R_{\\mathrm{SB}}} = \\frac{0.018}{0.0075} = 2.4$$\n\nThe ratio is smaller than 3 because the non-water absorption is the same in both totals and dilutes the difference; a reflectance model based on Smith and Baker would underestimate the blue reflectance of such water by a factor of about 2.4. All readings ±30 %.",
+     "tier": 1,
+     "src": "Slides 25 and 27 (Marine Optics); IOP-AOP deck page 18",
+     "slides": [
+      "MO25",
+      "MO27",
+      "LT18"
+     ],
+     "textbook_pages": [],
+     "topic": "B",
+     "level": "B",
+     "marking": [
+      [
+       "two totals",
+       2
+      ],
+      [
+       "ratio 2.4",
+       1.5
+      ],
+      [
+       "why not 3",
+       1.5
+      ]
+     ],
+     "numeric": [
+      {
+       "id": "B.V.a.atot_sb",
+       "value": 0.018,
+       "unit": "m-1",
+       "tol_rel": 0.001
+      },
+      {
+       "id": "B.V.a.atot_pf",
+       "value": 0.0075,
+       "unit": "m-1",
+       "tol_rel": 0.001
+      },
+      {
+       "id": "B.V.a.ratio",
+       "value": 2.4,
+       "unit": "1",
+       "tol_rel": 0.001
+      }
+     ],
+     "group": "V",
+     "stem": "How well do we know the absorption of pure water in the blue, and why does it matter? (slides 24–27, textbook page \"Water\", IOP-AOP deck page 18). Readings from graphs are approximate.",
+     "hedge": "Pure-water absorption values read from slide 25.",
+     "qtype": "T5"
+    },
+    {
+     "n": "V.b",
+     "points": 4,
+     "question": "(b) The textbook relates the absorption coefficient to the imaginary part k of the refractive index by\n\n$$a = \\frac{4\\pi k}{\\lambda}$$\n\nCompute k for a pure-water absorption of 0.0045 m⁻¹ at 415 nm and for 0.6 m⁻¹ at 700 nm (value read from slide 24), and say by what factor k, and the absorption, differ. What physical message does this carry?",
+     "answer_key": "Inverting the relation,\n\n$$k = \\frac{a\\,\\lambda}{4\\pi}$$\n\n$$k(415) = \\frac{0.0045 \\times 415\\times10^{-9}}{4\\pi} = 1.49\\times10^{-10}$$\n\n$$k(700) = \\frac{0.6 \\times 700\\times10^{-9}}{4\\pi} = 3.34\\times10^{-8}$$\n\nThe ratio of k is 225:\n\n$$\\frac{k(700)}{k(415)} = 225 = 133 \\times 1.69$$\n\nwhere 133 is the ratio of the absorption coefficients and 1.69 the ratio of the wavelengths. Liquid water is a far stronger absorber in the red than in the blue; k is tiny everywhere in the visible,\n\n$$k \\sim 10^{-10}\\ \\text{to}\\ 10^{-8}$$\n\nso water is a weak absorber, and the minimum of the pure-water absorption in the blue is what makes the clearest waters blue; the real part n (1.33–1.35) governs the elastic scattering (textbook).",
+     "tier": 2,
+     "src": "Textbook (Ocean Optics Web Book, oceanopticsbook.info, CC BY 2.0): optical-constituents-of-the-ocean/water",
+     "slides": [
+      "MO24"
+     ],
+     "textbook_pages": [
+      "optical-constituents-of-the-ocean/water"
+     ],
+     "topic": "B",
+     "level": "B",
+     "marking": [
+      [
+       "two k values",
+       2
+      ],
+      [
+       "ratio",
+       1
+      ],
+      [
+       "message",
+       1
+      ]
+     ],
+     "numeric": [
+      {
+       "id": "B.V.b.k415",
+       "value": 1.4861e-10,
+       "unit": "1",
+       "tol_rel": 0.003
+      },
+      {
+       "id": "B.V.b.k700",
+       "value": 3.3423e-08,
+       "unit": "1",
+       "tol_rel": 0.003
+      },
+      {
+       "id": "B.V.b.kratio",
+       "value": 224.9,
+       "unit": "1",
+       "tol_rel": 0.003
+      },
+      {
+       "id": "B.V.b.aratio",
+       "value": 133.3,
+       "unit": "1",
+       "tol_rel": 0.003
+      }
+     ],
+     "group": "V",
+     "qtype": "T3"
+    },
+    {
+     "n": "V.c",
+     "points": 3,
+     "question": "(c) Slide 26 (Morel et al., 2007) reports, for the clearest South-Pacific waters, a flat minimum of the total absorption of about 0.007 m⁻¹ around 410–420 nm, \"about twice that of pure water\", with particulate absorption about 15 % of the total in the 305–420 nm domain. Assuming a pure-water absorption of 0.0045 m⁻¹, what is left for CDOM at the minimum, and is the \"twice\" statement consistent with slide 25?",
+     "answer_key": "The particulate absorption is\n\n$$0.15 \\times 0.007 = 0.00105\\ \\mathrm{m^{-1}}$$\n\nand what is left for CDOM is\n\n$$a_{\\mathrm{CDOM}} = 0.007 - 0.0045 - 0.00105 = 0.00145\\ \\mathrm{m^{-1}}$$\n\nwhich is about 21 % of the total absorption. \"Twice pure water\" implies a pure-water absorption of about 0.0035, somewhat below the 0.0045 read on slide 25, consistent within the accuracy of the graph readings (about 25 %). The small CDOM residual shows how sensitive the result is to the chosen pure-water absorption: the same issue as in (a).",
+     "tier": 1,
+     "src": "Slides 26 and 27 (Marine Optics)",
+     "slides": [
+      "MO26",
+      "MO27"
+     ],
+     "textbook_pages": [],
+     "topic": "B",
+     "level": "B",
+     "marking": [
+      [
+       "particulate and CDOM parts",
+       2
+      ],
+      [
+       "consistency discussion",
+       1
+      ]
+     ],
+     "numeric": [
+      {
+       "id": "B.V.c.cdom",
+       "value": 0.00145,
+       "unit": "m-1",
+       "tol_rel": 0.003
+      },
+      {
+       "id": "B.V.c.aw_twice",
+       "value": 0.0035,
+       "unit": "m-1",
+       "tol_rel": 0.001
+      }
+     ],
+     "group": "V",
+     "qtype": "T5"
+    },
+    {
+     "n": "V.d",
+     "points": 3,
+     "question": "(d) You must choose a pure-water absorption spectrum for an ocean-colour algorithm that works in the clearest waters. Which choice would you make, what residual uncertainty would you still report, and what field measurement (platform and sensors) would you propose to reduce it?",
+     "answer_key": "A reasoned choice: the Pope and Fry (1997) data in the visible (lowest values, confirmed by the lowest in-situ absorption of slide 26), with the caution that the UV is still uncertain (the text of slide 26: \"it is never finished\"; in situ values at 310 nm may be half the accepted values). Residual uncertainty: tens of percent near the minimum and larger in the UV; it propagates directly to the reflectance,\n\n$$R \\propto \\frac{b_b}{a}$$\n\nMeasurement: hyperspectral downwelling irradiance and upwelling radiance profiles (diffuse attenuation coefficient and reflectance, as in slide 26) in the most oligotrophic gyres with a ship or a float carrying radiometers, combined with particulate absorption and CDOM measured on filtered samples and HPLC Chl to subtract the non-water part. Any coherent, justified answer earns the marks.",
+     "tier": 3,
+     "src": "Self-generated (design/critique question based on slides 25 and 26)",
+     "slides": [
+      "MO25",
+      "MO26"
+     ],
+     "textbook_pages": [],
+     "topic": "B",
+     "level": "C",
+     "marking": [
+      [
+       "justified choice",
+       1
+      ],
+      [
+       "residual uncertainty",
+       1
+      ],
+      [
+       "measurement proposal",
+       1
+      ]
+     ],
+     "group": "V",
+     "qtype": "T8"
+    }
+   ],
+   "points": 15
+  }
+ ],
+ "disclaimer": "Our own practice paper for the course \"Ocean Optics\" (USTH, lecturer H. Loisel, LOG). There is no official exam from the lecturer: this paper does NOT predict the real exam. Source tiers: 1 = derived from the lecturers' slides (Marine Optics deck of 120 slides, IOP-AOP, remote-sensing and bio-optical decks); 2 = derived from the textbook pages of oceanopticsbook.info (CC BY 2.0) stored in textbook/text; 3 = self-generated.",
+ "instructions": [
+  "Duration 90 minutes, 100 points. Calculator allowed; no notes.",
+  "Constants: refractive index of sea water 1.34 unless stated; natural logarithm of ten:\n\n$$\\ln 10 = 2.3026$$",
+  "Values read from figures are approximate: state them with a hedge (about, +/- 10-20 %). Units are required for all numerical answers.",
+  "Formulas are as printed on the slides; the angular term of the Morel formula is read as\n\n$$\\cos^2\\theta$$"
+ ]
+}

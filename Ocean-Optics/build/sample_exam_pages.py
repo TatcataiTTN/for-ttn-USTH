@@ -3,7 +3,34 @@
 import json, os, re, html
 from lib import *
 import walk as WK
-_J = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sample_exams.json')))
+from walk_lib import fmt as _fmt
+import re as _re, html as _html
+_OPS = _re.compile(r'=|\\approx|\\frac|\\int|\\sum|<|>|\\propto|\\to\b|\\le|\\ge|\\longrightarrow')
+
+
+def fmt(text):
+    """walk_lib.fmt, but a $$ block that holds no relation or operator (only a value with units, a symbol or a range) is set inline inside its sentence, not as a display block."""
+    keep = []
+
+    def sub(m):
+        b = m.group(1)
+        if _OPS.search(b):
+            return '\n\n$$' + b + '$$\n\n'
+        keep.append(b); return ' \x01%d\x01 ' % (len(keep) - 1)
+    t = _re.sub(r'\s*\$\$(.+?)\$\$\s*', sub, text, flags=_re.S)
+    t = _re.sub(r'[ \t]*\n\n(?=\x01)|(?<=\x01)\n\n', ' ', t)
+    h = _fmt(t)
+    h = _re.sub(r'\s*\x01(\d+)\x01\s*', lambda m: ' <span class="kx inl" data-tex="%s"></span> ' % _html.escape(keep[int(m.group(1))].strip(), quote=True), h)
+    return h.replace(' </p>', '</p>').replace(' ,', ',').replace(' .', '.')
+_H = os.path.dirname(os.path.abspath(__file__))
+_J = json.load(open(os.path.join(_H, 'sample_exams.json')))
+for _i, _e in enumerate(_J['exams']):          # display-equation versions (LaTeX in $$ blocks) replace the plain-text ones when present
+    _f = os.path.join(_H, 'sample_exam_%s.tex.json' % _e['id'])
+    if os.path.exists(_f):
+        _J['exams'][_i] = json.load(open(_f))
+_f = os.path.join(_H, 'sample_exam_types.tex.json')
+if os.path.exists(_f):
+    _J['types'] = json.load(open(_f))
 TIERNAME = {1: 'Priority 1 · slides', 2: 'Priority 2 · textbook', 3: 'Priority 3 · generated'}
 
 
@@ -25,22 +52,23 @@ def tb_links(pages):
 
 
 def para(t):
-    return ''.join('<p>%s</p>' % esc(x) for x in t.split('\n') if x.strip())
+    return fmt(t)
 
 
 def part_html(p, stems):
     tier = int(p['tier'])
     meta = ('<span class="tag tier%d">P%d</span><span class="tag">%s</span><span class="tag">topic %s</span><span class="tag">level %s</span>' % (tier, tier, esc(p['points'] and '%g pts' % p['points']), esc(p['topic']), esc(p['level'])))
-    src = '<div class="muted" style="font-size:.8rem">Source: %s%s</div>' % (slide_links(p.get('slides', [])), (' · textbook: ' + tb_links(p['textbook_pages'])) if p.get('textbook_pages') else '')
+    srcs = ([slide_links(p['slides'])] if p.get('slides') else []) + (['textbook: ' + tb_links(p['textbook_pages'])] if p.get('textbook_pages') else [])
+    src = '<div class="muted" style="font-size:.8rem">Source: %s</div>' % ' · '.join(srcs)
     stem = ''
     g = p.get('group')
     if p.get('stem') and g not in stems:
         stems.add(g); stem = '<div class="callout"><b class="t">Problem %s</b>%s</div>' % (esc(g), para(p['stem']))
-    q = '<b>%s</b> %s' % (esc(p['n']), esc(p['question']))
+    q = '<b>%s</b>%s' % (esc(p['n']), fmt(p['question']))
     body = ''
     if p.get('options'):
         opts = ''.join('<button type="button" class="opt" data-i="%d">%s. %s</button>' % (i, 'ABCD'[i], esc(o)) for i, o in enumerate(p['options']))
-        ex = ''.join('<li>%s. %s</li>' % ('ABCD'[i], esc(x)) for i, x in enumerate(p.get('explanations', [])))
+        ex = ''.join('<li><b>%s.</b> %s</li>' % ('ABCD'[i], fmt(x)) for i, x in enumerate(p.get('explanations', [])))
         body = '<div class="smcq" data-correct="%d">%s<div class="smfb" hidden><ul class="plain">%s</ul></div></div>' % (p['correct'], opts, ex)
     key = para(p['answer_key'])
     if p.get('marking'):
@@ -59,17 +87,17 @@ def exam_html(e):
     tp = {1: 0, 2: 0, 3: 0}
     for s in e['sections']:
         for p in s['parts']: tp[int(p['tier'])] += p['points']
-    ins = ''.join('<li>%s</li>' % esc(i) for i in e['instructions'])
+    ins = ''.join('<li>%s</li>' % fmt(i) for i in e['instructions'])
     return ('<section class="paper" id="exam-%s" data-seconds="%d" data-key="sample:%s"><h2>%s</h2><div class="callout warn"><b class="t">Read first</b>%s</div>'
             '<div class="callout"><b class="t">Instructions · %d minutes, %g points</b><ul>%s</ul><p>Points by source: priority 1 (slides) <b>%g</b>, priority 2 (textbook) <b>%g</b>, priority 3 (generated) <b>%g</b>.</p></div>'
             '<div class="sim"><div class="simh">Clock</div><span class="quiz-score mk_timer">Time: %d:00</span> <button class="btn mk_start">Start</button> <button class="btn alt mk_stop">Stop</button> <button class="btn alt mk_reset">Reset</button> <span class="quiz-score mk_total" data-max="%g" style="margin-left:14px">Total: 0/%g</span></div>%s</section>' % (
-                e['id'].lower(), e['minutes'] * 60, e['id'].lower(), esc(e['title']), esc(e['disclaimer']), e['minutes'], e['total_points'], ins, tp[1], tp[2], tp[3], e['minutes'], e['total_points'], e['total_points'], secs))
+                e['id'].lower(), e['minutes'] * 60, e['id'].lower(), esc(e['title']), fmt(e['disclaimer']), e['minutes'], e['total_points'], ins, tp[1], tp[2], tp[3], e['minutes'], e['total_points'], e['total_points'], secs))
 
 
 def types_html():
     rows = ''
     for t in _J['types']:
-        rows += '<tr><td><b>%s</b></td><td>%s</td><td>%s</td><td>%s</td></tr>' % (esc(t['name']), esc(t['tests']), esc('; '.join(t['typical_wording'][:2])), esc(t.get('example', '')[:220]))
+        rows += '<tr><td><b>%s</b></td><td>%s</td><td>%s</td><td>%s</td></tr>' % (esc(t['name']), fmt(t['tests']), fmt('; '.join(t['typical_wording'][:2])), fmt(t.get('example', '')))
     return '<h2 id="types">Question types</h2><p>The types below are our reading of what a course with figure-heavy slides can ask. <b>It is a judgement, not knowledge of the real exam.</b></p><div class="tblwrap"><table><tr><th>Type</th><th>What it tests</th><th>Typical wording</th><th>Example</th></tr>%s</table></div>' % rows
 
 
@@ -80,4 +108,4 @@ def build():
             '<p class="lead">Two 90-minute papers of 100 points with the same structure: 10 multiple-choice, 4 short answers, 3 numerical problems, 1 graph reading and 1 synthesis question. '
             '<b>There is no exam from the lecturer:</b> these are our own practice papers and do not predict the real exam. Each part shows its source priority: <span class="tag tier1">P1</span> from the slides, <span class="tag tier2">P2</span> from the textbook, <span class="tag tier3">P3</span> generated.</p>'
             '<div class="paperhd">%s</div>%s%s' % (chips, ''.join(exam_html(e) for e in ex), types_html()))
-    write('sample-exams.html', page('Sample exams', body, 0, desc='Two sample exam papers with answer keys and the catalogue of question types', scripts=['theme.js', 'mock.js', 'sexam.js']))
+    write('sample-exams.html', page('Sample exams', body, 0, desc='Two sample exam papers with answer keys and the catalogue of question types', scripts=['theme.js', 'mock.js', 'sexam.js'], extra_head='<link rel="stylesheet" href="_shared/walk.css">'))

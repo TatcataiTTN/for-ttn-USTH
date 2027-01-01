@@ -81,3 +81,5 @@ html[data-lang="both"][data-split="side"] details:has(>.sc.en):has(>.sc.vi)::det
 .wcard b{color:var(--accent)}
 .wcard span{font-size:.88rem;color:var(--muted)}
 .wcard .wmeta{font-weight:700;color:var(--text)}
+.qitem .kx.wk,.keyans .kx.wk,.callout .kx.wk{font-size:1.5em;text-align:center;overflow-x:auto;overflow-y:hidden;padding:4px 2px;margin:.3em 0}
+.qitem p,.keyans p{margin:.5em 0}
