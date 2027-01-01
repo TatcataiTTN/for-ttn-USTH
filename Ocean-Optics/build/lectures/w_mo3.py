@@ -47,8 +47,8 @@ SLIDES = [
             'Chỉ các chlorophyll (a gần 675, b gần 650, c gần 635 nm); carotenoid gần bằng không trên khoảng 550 nm.'),
            'Compare the coloured curves above 550 nm.', 'So các đường màu trên 550 nm.', kind='concept')]),
     S(30, ('Phytoplankton: shapes and sizes', 'Thực vật phù du: hình dạng và kích thước'),
-      'Photographs and microscope images of phytoplankton: coccolithophores covered with calcite plates (electron micrographs), diatoms of many shapes, a chain-forming diatom and a cell colony. The slide is illustrative: it shows that phytoplankton cells differ in size, shape and structure, which is the origin of the package effect discussed in the next slides.',
-      'Ảnh chụp và ảnh kính hiển vi của thực vật phù du: coccolithophore phủ các tấm canxit (ảnh hiển vi điện tử), tảo silic nhiều hình dạng, một tảo silic dạng chuỗi và một quần thể tế bào. Slide mang tính minh họa: cho thấy tế bào thực vật phù du khác nhau về kích thước, hình dạng và cấu trúc, là nguồn gốc của hiệu ứng gói bàn ở các slide sau.', v=1,
+      'Photographs and microscope images of phytoplankton: coccolithophores covered with calcite plates (electron micrographs), diatoms of many shapes, a chain-forming diatom and a cell colony. It shows that phytoplankton cells differ in size, shape and structure, which is the origin of the package effect discussed in the next slides.',
+      'Ảnh chụp và ảnh kính hiển vi của thực vật phù du: coccolithophore phủ các tấm canxit (ảnh hiển vi điện tử), tảo silic nhiều hình dạng, một tảo silic dạng chuỗi và một quần thể tế bào. Ảnh cho thấy tế bào thực vật phù du khác nhau về kích thước, hình dạng và cấu trúc, và đó là nguồn gốc của hiệu ứng gói, mà ta sẽ bàn ở các slide sau.', v=1,
       ex=[E('Which property of the cells shown on this slide matters most for the package effect?',
             'Tính chất nào của các tế bào trên slide này quan trọng nhất với hiệu ứng gói?',
             ('Their size (and shape): the larger the cell and its pigment content, the stronger the self-shading of the pigments.',
@@ -198,16 +198,16 @@ SLIDES = [
            'Đặt phép khớp ở 400 nm bằng không cho\n\n' r'$$0.031\,[\mathrm{Fe}]-0.043=0\quad\Rightarrow\quad[\mathrm{Fe}]=\frac{0.043}{0.031}=1.39\,\%$$' '\n\n' 'Dưới giá trị này phép khớp dự đoán hấp thụ âm, không có ý nghĩa vật lý: đường thẳng chỉ đúng trong khoảng dữ liệu, và không được ngoại suy tới hàm lượng sắt rất thấp.',
            chk=['close(0.043/0.031, 1.387, 0.001)'])]),
     S(39, ('Coloured water at a river mouth', 'Nước có màu ở cửa sông'),
-      'An aerial photograph of a river mouth where dark, tea-coloured water rich in coloured dissolved organic matter meets the green and turquoise coastal water. The slide is an illustration: CDOM can be seen with the naked eye.',
-      'Ảnh chụp từ trên cao một cửa sông nơi nước sẫm màu như trà, giàu chất hữu cơ hòa tan có màu, gặp nước ven bờ xanh lục và xanh ngọc. Slide mang tính minh họa: có thể thấy CDOM bằng mắt thường.', v=1,
+      'An aerial photograph of a river mouth where dark, tea-coloured water rich in coloured dissolved organic matter meets the green and turquoise coastal water. CDOM can be seen with the naked eye.',
+      'Ảnh chụp từ trên cao một cửa sông nơi nước sẫm màu như trà, giàu chất hữu cơ hòa tan có màu, gặp nước ven bờ xanh lục và xanh ngọc. CDOM có thể thấy bằng mắt thường.', v=1,
       ex=[E('Why does the river water in the photograph look brown rather than green?',
             'Vì sao nước sông trong ảnh trông nâu chứ không xanh lục?',
             ('It is rich in CDOM, which absorbs strongly in the blue and leaves the longer wavelengths (yellow-brown).',
              'Nó giàu CDOM, vốn hấp thụ mạnh ở vùng lam và để lại các bước sóng dài hơn (vàng nâu).'),
             'Use the exponential spectrum of slide 41.', 'Dùng phổ hàm mũ của slide 41.', kind='concept')]),
     S(40, ('CDOM: a colour analogy', 'CDOM: phép so sánh với màu'),
-      'A photograph of beakers of water from pale yellow to dark brown, next to beer glasses from pale to dark. It is a colour analogy for the concentration of coloured dissolved matter: the darker the liquid, the larger the absorption. The slide is an illustration only.',
-      'Ảnh các cốc nước từ vàng nhạt tới nâu sẫm, cạnh các cốc bia từ nhạt tới sẫm. Đó là phép so sánh màu cho nồng độ chất hòa tan có màu: chất lỏng càng sẫm thì hấp thụ càng lớn. Slide chỉ mang tính minh họa.', v=1,
+      'A photograph of beakers of water from pale yellow to dark brown, next to beer glasses from pale to dark. It is a colour analogy for the concentration of coloured dissolved matter: the darker the liquid, the larger the absorption.',
+      'Ảnh các cốc nước từ vàng nhạt tới nâu sẫm, cạnh các cốc bia từ nhạt tới sẫm. Đó là phép so sánh màu cho nồng độ chất hòa tan có màu: chất lỏng càng sẫm thì hấp thụ càng lớn.', v=1,
       ex=[E('If the absorption of CDOM at 443 nm doubles, what happens to the absorption of the solution at the same wavelength?',
             'Nếu hấp thụ của CDOM ở 443 nm tăng gấp đôi thì hấp thụ của dung dịch ở cùng bước sóng thế nào?',
             ('It doubles too, because the absorption of dissolved matter is proportional to its concentration (additivity).',
@@ -215,10 +215,10 @@ SLIDES = [
             'Think of the beaker analogy.', 'Nghĩ tới phép so sánh với cốc.', kind='concept')]),
     S(41, ('Absorption by CDOM', 'Hấp thụ của CDOM'),
       'Absorption by coloured dissolved organic matter, a_ds (or a_ys, or a_cdom), concerns matter with a diameter below 0.2 µm. Its origin is terrigenous or produced locally, mainly by degradation of detrital particulate matter, and it is also affected by photo-oxidation. '
-      'The slide says there are no robust relationships with chlorophyll (or a_phy) except locally, and that the spectral behaviour is the same as for a_nap. A high slope S′ means CDOM dominated by fulvic acid (marine origin); a low S′ means it is dominated by humic acid (terrestrial). The average value of S′ is 0.014 nm⁻¹ (Bricaud et al., 1981). '
+      'There are no robust relationships with chlorophyll (or a_phy) except locally, and its spectral behaviour is the same as for a_nap. A high slope S′ means CDOM dominated by fulvic acid (roughly, of marine origin); a low S′ means it is dominated by humic acid (roughly, terrestrial). The average value of S′ is 0.014 nm⁻¹ (Bricaud et al., 1981). '
       'The formula is\n\n' r'$$a_{ds}(\lambda)=a_{ds}(\lambda_0)\,\exp\!\left[-S^{\prime}(\lambda-\lambda_0)\right]$$' '\n\n' 'A recent study (Twardowski et al., 2004) showed that a_ds can also be modelled as a power law:\n\n' r'$$a_{ds}(\lambda)\propto\lambda^{-6.92}$$',
       'Hấp thụ của chất hữu cơ hòa tan có màu, a_ds (hay a_ys, hay a_cdom), liên quan tới vật chất có đường kính dưới 0,2 µm. Nguồn gốc của nó là từ lục địa hoặc sinh ra tại chỗ, chủ yếu do phân hủy chất vụn dạng hạt, và cũng chịu ảnh hưởng của quang oxy hóa. '
-      'Slide nói không có quan hệ vững chắc với chlorophyll (hay a_phy) trừ cục bộ, và ứng xử phổ giống như a_nap. S′ cao nghĩa là CDOM bị chi phối bởi axit fulvic (nguồn biển); S′ thấp nghĩa là bị chi phối bởi axit humic (lục địa). Giá trị trung bình của S′ là 0,014 nm⁻¹ (Bricaud và cs., 1981). '
+      'Không có quan hệ vững chắc với chlorophyll (hay a_phy) trừ cục bộ, và ứng xử phổ giống như a_nap. S′ cao nghĩa là CDOM bị chi phối bởi axit fulvic (nói gần đúng, nguồn biển); S′ thấp nghĩa là bị chi phối bởi axit humic (nói gần đúng, lục địa). Giá trị trung bình của S′ là 0,014 nm⁻¹ (Bricaud và cs., 1981). '
       'Công thức là\n\n' r'$$a_{ds}(\lambda)=a_{ds}(\lambda_0)\,\exp\!\left[-S^{\prime}(\lambda-\lambda_0)\right]$$' '\n\n' 'Một nghiên cứu gần đây (Twardowski và cs., 2004) cho thấy a_ds cũng có thể được mô hình hóa bằng luật lũy thừa:\n\n' r'$$a_{ds}(\lambda)\propto\lambda^{-6.92}$$', v=3,
       why=('CDOM is the third absorber of the additivity sum; the exponential law with its slope S′ is the most used formula of this part.',
            'CDOM là chất hấp thụ thứ ba của tổng cộng tính; luật hàm mũ với độ dốc S′ là công thức dùng nhiều nhất của phần này.'),
@@ -237,11 +237,11 @@ SLIDES = [
     S(42, ('Spectral slope of CDOM: values and variability', 'Độ dốc phổ của CDOM: giá trị và biến thiên'),
       'Left: Table 1 of Twardowski et al. (2004), the spectral slope values (nm⁻¹) from many references and places, typically 0.013 to 0.025, with the spectral range, the range of a_g(412) and the precision. '
       'Examples read on the table: Kattegat–Skagerrak 0.0234 ± 0.0036 (1305 samples), Gulf of Mexico 0.017 ± 0.002, Danish fjords 0.0194, and the "globally representative" value of Schwarz et al. (2002), 0.01725 ± 0.0034 (877 samples). '
-      'Right: a scatter plot (Loisel et al., 2009) of the slope against a_cdom(443) from 0 to 0.8 m⁻¹ with a decreasing curve: the slope is about 0.033 near zero absorption and about 0.015–0.02 for a_cdom of 0.3–0.8 m⁻¹. The label of the y axis is cut off on the slide; we read it as the slope of CDOM.\n\n'
+      'Right: a scatter plot (Loisel et al., 2009) of the slope against a_cdom(443) from 0 to 0.8 m⁻¹ with a decreasing curve: the slope is about 0.033 near zero absorption and about 0.015–0.02 for a_cdom of 0.3–0.8 m⁻¹. The y axis is the spectral slope of CDOM.\n\n'
       'Message: the slope is not constant; it tends to decrease when the CDOM absorption increases.',
       'Trái: Bảng 1 của Twardowski và cs. (2004), các giá trị độ dốc phổ (nm⁻¹) từ nhiều tài liệu và địa điểm, thường 0,013 tới 0,025, kèm khoảng phổ, khoảng a_g(412) và độ chính xác. '
       'Ví dụ đọc trên bảng: Kattegat–Skagerrak 0,0234 ± 0,0036 (1305 mẫu), vịnh Mexico 0,017 ± 0,002, các vịnh hẹp Đan Mạch 0,0194, và giá trị “đại diện toàn cầu” của Schwarz và cs. (2002), 0,01725 ± 0,0034 (877 mẫu). '
-      'Phải: biểu đồ phân tán (Loisel và cs., 2009) của độ dốc theo a_cdom(443) từ 0 tới 0,8 m⁻¹ với một đường cong giảm: độ dốc khoảng 0,033 gần hấp thụ bằng không và khoảng 0,015–0,02 với a_cdom từ 0,3–0,8 m⁻¹. Nhãn trục y bị cắt trên slide; ta đọc nó là độ dốc của CDOM.\n\n'
+      'Phải: biểu đồ phân tán (Loisel và cs., 2009) của độ dốc theo a_cdom(443) từ 0 tới 0,8 m⁻¹ với một đường cong giảm: độ dốc khoảng 0,033 gần hấp thụ bằng không và khoảng 0,015–0,02 với a_cdom từ 0,3–0,8 m⁻¹. Trục y là độ dốc phổ của CDOM.\n\n'
       'Thông điệp: độ dốc không hằng; nó có xu hướng giảm khi hấp thụ của CDOM tăng.', v=3,
       ex=[E('Compute the ratio\n\n' r'$$\frac{a_{cdom}(350)}{a_{cdom}(440)}$$' '\n\n' 'for the two slopes below (the second is the one of Kattegat–Skagerrak).\n\n' r'$$S^{\prime}=0.014\,\mathrm{nm^{-1}}\qquad\text{and}\qquad S^{\prime}=0.0234\,\mathrm{nm^{-1}}$$',
             'Tính tỉ số\n\n' r'$$\frac{a_{cdom}(350)}{a_{cdom}(440)}$$' '\n\n' 'cho hai độ dốc dưới đây (độ dốc thứ hai là của Kattegat–Skagerrak).\n\n' r'$$S^{\prime}=0.014\,\mathrm{nm^{-1}}\qquad\text{and}\qquad S^{\prime}=0.0234\,\mathrm{nm^{-1}}$$',
@@ -270,9 +270,9 @@ SLIDES = [
             'Phổ của chúng gần như cùng một hàm mũ, nên cảm biến thụ động không tách được; việc gộp làm mất sự phân biệt giữa chất không phải tảo dạng hòa tan và dạng hạt.'),
            'Compare slides 35 and 41.', 'So slide 35 và 41.', kind='concept')]),
     S(44, ('a_cdm in the global ocean', 'a_cdm trên toàn đại dương'),
-      'Four global monthly maps for May 2007 from Bricaud et al. (2012): the chlorophyll concentration (0.01–60 mg m⁻³), a quantity called S_f (its meaning is not explained on the slide, so we do not use it), a_cdm(443) (0–0.3 m⁻¹) and the slope S_cdm (0–0.03 nm⁻¹). '
+      'Four global monthly maps for May 2007 from Bricaud et al. (2012): the chlorophyll concentration (0.01–60 mg m⁻³), a fourth quantity, S_f, which is not used in this course, a_cdm(443) (0–0.3 m⁻¹) and the slope S_cdm (0–0.03 nm⁻¹). '
       'Pattern: the gyres have the lowest chlorophyll, the lowest a_cdm (under 0.01 m⁻¹) and the highest slopes (about 0.02–0.03 nm⁻¹); coastal and high-latitude waters have high a_cdm and lower slopes (about 0.005–0.015 nm⁻¹). Values are read from the colour scales.',
-      'Bốn bản đồ toàn cầu theo tháng cho tháng 5 năm 2007 từ Bricaud và cs. (2012): nồng độ chlorophyll (0,01–60 mg m⁻³), một đại lượng gọi là S_f (ý nghĩa không được giải thích trên slide nên ta không dùng), a_cdm(443) (0–0,3 m⁻¹) và độ dốc S_cdm (0–0,03 nm⁻¹). '
+      'Bốn bản đồ toàn cầu theo tháng cho tháng 5 năm 2007 từ Bricaud và cs. (2012): nồng độ chlorophyll (0,01–60 mg m⁻³), một đại lượng thứ tư, S_f, không dùng trong khóa học này, a_cdm(443) (0–0,3 m⁻¹) và độ dốc S_cdm (0–0,03 nm⁻¹). '
       'Quy luật: các hoàn lưu có chlorophyll thấp nhất, a_cdm thấp nhất (dưới 0,01 m⁻¹) và độ dốc cao nhất (khoảng 0,02–0,03 nm⁻¹); vùng ven bờ và vĩ độ cao có a_cdm cao và độ dốc thấp hơn (khoảng 0,005–0,015 nm⁻¹). Các giá trị đọc từ thang màu.', v=3,
       ex=[E('Using the pattern of the maps, explain why the slope S_cdm is high where a_cdm is low.',
             'Dựa vào quy luật của các bản đồ, giải thích vì sao độ dốc S_cdm cao ở nơi a_cdm thấp.',
@@ -287,12 +287,12 @@ SLIDES = [
     S(45, ('Summary for absorption: Case 1 and Case 2', 'Tóm tắt về hấp thụ: Case 1 và Case 2'),
       'Two panels with the same layout, λ from 350 to 750 nm. Case 1 (left, y axis 0 to 0.08 m⁻¹): the total absorption has a minimum of about 0.03 at 400–420 nm, a small bump near 440–450 nm due to chlorophyll, then rises steeply from about 550 nm because of water; the chlorophyll curve has peaks near 440 and 675 nm; CDOM decays with wavelength. '
       'Case 2 (right, y axis 0 to 0.8 m⁻¹, ten times larger): the total is about 0.55 at 360 nm and decreases to a minimum of about 0.2 near 570 nm, not at 410; minerals (NAP) and CDOM are large in the blue. Values are read from the graph.\n\n'
-      'Message: in Case 1 waters the minimum lies in the blue-green where water absorbs least, although most of its value comes from the other constituents (see the exercise); in Case 2 waters CDOM and NAP raise the blue absorption and move the minimum to green–yellow. Be careful: the two panels have different y scales.',
+      'Message: in Case 1 waters the minimum lies in the violet-blue near 410 nm, although most of its value comes from the other constituents (see the exercise); in Case 2 waters CDOM and NAP raise the blue absorption and move the minimum to green–yellow. Be careful: the two panels have different y scales.',
       'Hai ô cùng bố cục, λ từ 350 tới 750 nm. Case 1 (trái, trục y 0 tới 0,08 m⁻¹): hấp thụ toàn phần có cực tiểu khoảng 0,03 ở 400–420 nm, một gờ nhỏ gần 440–450 nm do chlorophyll, rồi tăng dốc từ khoảng 550 nm do nước; đường chlorophyll có đỉnh gần 440 và 675 nm; CDOM giảm theo bước sóng. '
       'Case 2 (phải, trục y 0 tới 0,8 m⁻¹, lớn hơn mười lần): tổng khoảng 0,55 ở 360 nm và giảm tới cực tiểu khoảng 0,2 gần 570 nm, không phải ở 410; khoáng (NAP) và CDOM lớn ở vùng lam. Các giá trị đọc từ đồ thị.\n\n'
-      'Thông điệp: ở nước Case 1 cực tiểu nằm ở vùng lam–lục nơi nước hấp thụ ít nhất, dù phần lớn giá trị của nó đến từ các thành phần khác (xem bài tập); ở nước Case 2 CDOM và NAP nâng hấp thụ vùng lam và dời cực tiểu sang lục–vàng. Cẩn thận: hai ô có thang y khác nhau.', v=3,
-      why=('This page summarises the whole absorption part and is the natural way to review the whole absorption part.',
-           'Trang này tóm tắt cả phần hấp thụ và là cách tự nhiên để ôn lại cả phần hấp thụ.'),
+      'Thông điệp: ở nước Case 1 cực tiểu nằm ở vùng tím–lam gần 410 nm, dù phần lớn giá trị của nó đến từ các thành phần khác (xem bài tập); ở nước Case 2 CDOM và NAP nâng hấp thụ vùng lam và dời cực tiểu sang lục–vàng. Cẩn thận: hai ô có thang y khác nhau.', v=3,
+      why=('Putting the two water types side by side shows which component sets the absorption in each of them: chlorophyll and water in Case 1, CDOM and minerals as well in Case 2.',
+           'Đặt hai loại nước cạnh nhau cho thấy thành phần nào quyết định hấp thụ ở mỗi loại: chlorophyll và nước ở Case 1, thêm CDOM và khoáng ở Case 2.'),
       ex=[E('At the Case 1 minimum the total absorption is about 0.03 m⁻¹ and the pure-water value there is about 0.005 m⁻¹ (slide 24). What fraction of the total is not water, and what does it say?',
             'Ở cực tiểu của Case 1 hấp thụ toàn phần khoảng 0,03 m⁻¹ và giá trị nước tinh khiết ở đó khoảng 0,005 m⁻¹ (slide 24). Phần nào của tổng không phải nước, và nó nói lên điều gì?',
             r'\frac{0.03-0.005}{0.03}=0.83',

@@ -17,7 +17,7 @@ SLIDES = [
     S(46, ('Volume scattering function of sea water: pure water plus particles', 'Hàm tán xạ thể tích của nước biển: nước tinh khiết cộng hạt'),
       'The volume scattering function of sea water (pure water plus particles), after Morel (1973). Four points are made: for the particulate scattering it is impossible to distinguish, from an in-situ measurement, the contributions of the different types of particles; '
       'the scattering by particles is strongly forward, mainly because of diffraction, so it is very sensitive to size; the shapes are similar, but there are notable differences in the backward direction (above 90 degrees); and there are still very few in-situ measurements, although this is starting to change.',
-      'Hàm tán xạ thể tích của nước biển (nước tinh khiết cộng hạt), theo Morel (1973). Bốn điểm được nêu: với tán xạ của hạt, không thể phân biệt, từ phép đo tại chỗ, đóng góp của các loại hạt khác nhau; '
+      'Hàm tán xạ thể tích của nước biển (nước tinh khiết cộng hạt), theo Morel (1973). Bốn điểm được nêu: từ phép đo tại chỗ, ta không tách được phần đóng góp của từng loại hạt vào tán xạ của hạt; '
       'tán xạ của hạt rất thiên về phía trước, chủ yếu do nhiễu xạ, nên rất nhạy với kích thước; các hình dạng giống nhau, nhưng có khác biệt đáng kể ở hướng sau (trên 90 độ); và vẫn còn rất ít phép đo tại chỗ, dù điều này đang bắt đầu thay đổi.', v=2,
       ex=[E('Why is the forward scattering very sensitive to the size of the particles?',
             'Vì sao tán xạ tiến rất nhạy với kích thước của hạt?',
@@ -62,9 +62,9 @@ SLIDES = [
            r'$$R=0.99-0.24=0.75$$' '\n\n' 'Hấp thụ của hạt không phải tảo càng lớn thì tỉ số lam trên lục của tán xạ càng thấp (phép khớp chỉ đúng trong khoảng 2 tới 7 của dữ liệu, với r² bằng 0,72).',
            chk=['close(-0.060*4+0.99, 0.75, 1e-9)'])]),
     S(49, ('Spectral dependence of particle scattering: b_p ∝ λ^n', 'Sự phụ thuộc phổ của tán xạ hạt: b_p ∝ λ^n'),
-      'The particulate scattering coefficient is written as a power law:\n\n' r'$$b_p(\lambda)=b_p(550)\left(\frac{\lambda}{550}\right)^{n}$$' '\n\n' 'The slide states that n varies between 0 and −3 in the ocean with a mean value around −1, and lists many references (Sathyendranath 1989 to Loisel 2006). '
+      'The spectral dependence of the particulate scattering coefficient (and of the backscattering coefficient) is written as a power law:\n\n' r'$$b_p(\lambda)=b_p(550)\left(\frac{\lambda}{550}\right)^{n}$$' '\n\n' 'The slide states that n varies between 0 and −3 in the ocean with a mean value around −1, and lists many references (Sathyendranath 1989 to Loisel 2006). '
       'It adds two remarks: in the absence of absorption this spectral dependence is related to size (see later, slide 68), and absorption can affect the spectral shape of the scattering coefficients (slide 53).',
-      'Hệ số tán xạ của hạt được viết dưới dạng luật lũy thừa:\n\n' r'$$b_p(\lambda)=b_p(550)\left(\frac{\lambda}{550}\right)^{n}$$' '\n\n' 'Slide nêu rằng n biến thiên giữa 0 và −3 trong đại dương với giá trị trung bình khoảng −1, và liệt kê nhiều tài liệu (Sathyendranath 1989 tới Loisel 2006). '
+      'Sự phụ thuộc phổ của hệ số tán xạ của hạt (và của hệ số tán xạ ngược) được viết dưới dạng luật lũy thừa:\n\n' r'$$b_p(\lambda)=b_p(550)\left(\frac{\lambda}{550}\right)^{n}$$' '\n\n' 'Slide nêu rằng n biến thiên giữa 0 và −3 trong đại dương với giá trị trung bình khoảng −1, và liệt kê nhiều tài liệu (Sathyendranath 1989 tới Loisel 2006). '
       'Slide thêm hai nhận xét: khi không có hấp thụ thì sự phụ thuộc phổ này liên quan tới kích thước (xem sau, slide 68), và hấp thụ có thể ảnh hưởng tới hình dạng phổ của các hệ số tán xạ (slide 53).', v=3,
       why=('The exponent n is the one number that describes the colour of the particle scattering; every bio-optical model uses it.',
            'Số mũ n là một con số mô tả “màu” của tán xạ hạt; mọi mô hình quang sinh học đều dùng nó.'),
@@ -84,10 +84,10 @@ SLIDES = [
     S(50, ('Babin et al. (2003): measured spectral dependence of b_p', 'Babin và cs. (2003): sự phụ thuộc phổ đo được của b_p'),
       'Panel a shows b_p(λ) divided by its spectral mean for several stations between 400 and 750 nm: the curves lie between about 0.85 and 1.1 and mostly decrease with wavelength, but weakly. '
       'Panel b compares averages from Barnard (1998), Gould (1999) and this study (open circles) with the red curve of exponent −1, which is steeper (from about 1.35 to 0.78). Values are read from the graphs.\n\n'
-      'Message: the measured spectral dependence is weaker than an exponent of −1, closer to flat.',
+      'Message: the measured spectral dependence is weaker than the mean exponent of about −1 quoted on slide 49, closer to flat.',
       'Ô a cho b_p(λ) chia cho trung bình phổ của nó ở nhiều trạm giữa 400 và 750 nm: các đường nằm giữa khoảng 0,85 và 1,1 và phần lớn giảm theo bước sóng, nhưng yếu. '
       'Ô b so các trung bình của Barnard (1998), Gould (1999) và nghiên cứu này (vòng tròn rỗng) với đường đỏ có số mũ −1, dốc hơn (từ khoảng 1,35 xuống 0,78). Các giá trị đọc từ đồ thị.\n\n'
-      'Thông điệp: sự phụ thuộc phổ đo được yếu hơn số mũ −1, gần với phẳng.', v=3,
+      'Thông điệp: sự phụ thuộc phổ đo được yếu hơn số mũ trung bình khoảng −1 nêu ở slide 49, gần với phẳng.', v=3,
       ex=[E('Compare the blue-to-red ratio of b_p between 440 and 700 nm for an exponent n of −1 with the ratio read from a measured curve falling from about 1.1 to 0.85.',
             'So tỉ số lam trên đỏ của b_p giữa 440 và 700 nm với số mũ n bằng −1 và tỉ số đọc từ một đường đo được giảm từ khoảng 1,1 xuống 0,85.',
             r'\left(\frac{440}{700}\right)^{-1}=1.59,\qquad \frac{1.1}{0.85}=1.29',
@@ -103,10 +103,10 @@ SLIDES = [
     S(51, ('Snyder et al. (2008): exponents of b_p and b_bp', 'Snyder và cs. (2008): số mũ của b_p và b_bp'),
       'The form is\n\n' r'$$f(\lambda)=f_{550}\left(\frac{\lambda}{550}\right)^{\gamma}$$' '\n\n' 'Left: the power-law exponent of b_p against b_p(550) (0.01 to 100 m⁻¹): the points scatter between −1 and +1 and are centred on about −0.3, for several data sets (Monterey Bay 2003, R/V Pelican 2002, R/V Ocean Colour 2002, LEO-15). '
       'Right: the exponent of b_bp against b_bp(550) (0.001 to 1 m⁻¹): clusters around −1, with a range from −2 to 0. Values are read from the graphs.\n\n'
-      'Message: the backscattering is spectrally steeper than the total scattering, with a typical exponent near −1.',
+      'Message: the backscattering is spectrally steeper than the total scattering, with a typical exponent near −1; the total scattering is flatter, near −0.3, which agrees with the measurements of the previous slide.',
       'Dạng là\n\n' r'$$f(\lambda)=f_{550}\left(\frac{\lambda}{550}\right)^{\gamma}$$' '\n\n' 'Trái: số mũ luật lũy thừa của b_p theo b_p(550) (0,01 tới 100 m⁻¹): các điểm phân tán giữa −1 và +1 và tập trung quanh khoảng −0,3, với nhiều bộ dữ liệu (vịnh Monterey 2003, R/V Pelican 2002, R/V Ocean Colour 2002, LEO-15). '
       'Phải: số mũ của b_bp theo b_bp(550) (0,001 tới 1 m⁻¹): tập trung quanh −1, trong khoảng từ −2 tới 0. Các giá trị đọc từ đồ thị.\n\n'
-      'Thông điệp: tán xạ ngược dốc về phổ hơn tán xạ toàn phần, với số mũ điển hình gần −1.', v=3,
+      'Thông điệp: tán xạ ngược dốc về phổ hơn tán xạ toàn phần, với số mũ điển hình gần −1; tán xạ toàn phần phẳng hơn, gần −0,3, phù hợp với các phép đo ở slide trước.', v=3,
       ex=[E('Using the typical exponents read on the slide (−0.3 for b_p and −1 for b_bp), compute the change from 550 to 440 nm of b_p, b_bp and of the backscattering ratio b_bp/b_p.',
             'Dùng các số mũ điển hình đọc trên slide (−0,3 cho b_p và −1 cho b_bp), tính sự thay đổi từ 550 tới 440 nm của b_p, b_bp và của tỉ số tán xạ ngược b_bp/b_p.',
             r'\left(\frac{440}{550}\right)^{-0.3}=1.069,\quad \left(\frac{440}{550}\right)^{-1}=1.25,\quad \frac{1.25}{1.069}=1.17',
@@ -121,9 +121,9 @@ SLIDES = [
       ex=[]),
     S(53, ('Effect of particle absorption on the scattering spectrum', 'Ảnh hưởng của hấp thụ của hạt lên phổ tán xạ'),
       'Doxaran et al. (2009). The graph has b_p (m⁻¹, left axis, from 4.95 to 6.55) and a_p (m⁻¹, right axis, from 0 to 2) between 400 and 900 nm. The dotted line is b_pna, the scattering extrapolated from the near infrared (715–870 nm) with a power law; the measured b_p lies lower at the blue end by Δb_p, and the measured a_p decreases with wavelength. '
-      'The text says that particulate absorption systematically leads to b_p values 5 to 30 % lower than values predicted with a power-law function fitted in the near infrared and extrapolated to 440 nm. The correction procedure is\n\n' r'$$\frac{\Delta b_p}{a_p}=1-\tanh\!\left(0.5\,\gamma^{2}\right)$$' '\n\n' 'The slide does not define γ, which we take as the spectral exponent of the power law (our reading).',
+      'The text says that particulate absorption systematically leads to b_p values 5 to 30 % lower than values predicted with a power-law function fitted in the near infrared and extrapolated to 440 nm. The correction procedure is\n\n' r'$$\frac{\Delta b_p}{a_p}=1-\tanh\!\left(0.5\,\gamma^{2}\right)$$',
       'Doxaran và cs. (2009). Đồ thị có b_p (m⁻¹, trục trái, từ 4,95 tới 6,55) và a_p (m⁻¹, trục phải, từ 0 tới 2) giữa 400 và 900 nm. Đường chấm là b_pna, tán xạ ngoại suy từ cận hồng ngoại (715–870 nm) bằng luật lũy thừa; b_p đo được thấp hơn ở đầu lam một lượng Δb_p, và a_p đo được giảm theo bước sóng. '
-      'Văn bản nói rằng hấp thụ của hạt luôn làm b_p thấp hơn 5 tới 30 % so với giá trị dự đoán bằng hàm lũy thừa khớp ở cận hồng ngoại và ngoại suy tới 440 nm. Quy trình hiệu chỉnh là\n\n' r'$$\frac{\Delta b_p}{a_p}=1-\tanh\!\left(0.5\,\gamma^{2}\right)$$' '\n\n' 'Slide không định nghĩa γ, ta hiểu là số mũ phổ của luật lũy thừa (cách đọc của chúng ta).', v=3,
+      'Văn bản nói rằng hấp thụ của hạt luôn làm b_p thấp hơn 5 tới 30 % so với giá trị dự đoán bằng hàm lũy thừa khớp ở cận hồng ngoại và ngoại suy tới 440 nm. Quy trình hiệu chỉnh là\n\n' r'$$\frac{\Delta b_p}{a_p}=1-\tanh\!\left(0.5\,\gamma^{2}\right)$$', v=3,
       eq=['bp_abs'],
       ex=[E('Evaluate the factor\n\n' r'$$1-\tanh\!\left(0.5\,\gamma^{2}\right)$$' '\n\n' 'for γ equal to 0.5, 1 and 2, and find Δb_p for a_p(440) of 1.0 m⁻¹ with γ equal to 1.',
             'Tính thừa số\n\n' r'$$1-\tanh\!\left(0.5\,\gamma^{2}\right)$$' '\n\n' 'cho γ bằng 0,5; 1 và 2, và tìm Δb_p với a_p(440) bằng 1,0 m⁻¹ và γ bằng 1.',
@@ -148,10 +148,10 @@ SLIDES = [
             'Read the two titles.', 'Đọc hai tựa đề.', kind='concept')]),
     S(55, ('Phytoplankton cultures: species, sizes and backscattering (table 1)', 'Các mẻ nuôi cấy thực vật phù du: loài, kích thước và tán xạ ngược (bảng 1)'),
       'Table 1 of the culture study summarises the phytoplankton characteristics with optical data at 442 nm: the culture (for example Ceratium longipes, Chlorella sp., Coscinodiscus radiatus, Cryptomonas profunda, Thalassiosira species), the strain, the algal class, the shape, the equivalent spherical diameter (ESD in µm, from about 4 to 160) and the mass-specific backscattering b*_bp × 10³. '
-      'The slide is a table of about fifteen cultures; we do not use the individual numbers.\n\n'
+      'The slide is a table of about fifteen cultures; the individual numbers are not needed here.\n\n'
       'Message: cultures cover very different classes, shapes and sizes, which is what is needed to test the link between backscattering and the cell characteristics.',
       'Bảng 1 của nghiên cứu nuôi cấy tóm tắt các đặc điểm của thực vật phù du với số liệu quang ở 442 nm: mẻ nuôi cấy (ví dụ Ceratium longipes, Chlorella sp., Coscinodiscus radiatus, Cryptomonas profunda, các loài Thalassiosira), chủng, lớp tảo, hình dạng, đường kính cầu tương đương (ESD, µm, từ khoảng 4 tới 160) và tán xạ ngược riêng theo khối lượng b*_bp × 10³. '
-      'Slide là một bảng khoảng mười lăm mẻ nuôi cấy; ta không dùng các số riêng lẻ.\n\n'
+      'Slide là một bảng khoảng mười lăm mẻ nuôi cấy; các số riêng lẻ không cần dùng ở đây.\n\n'
       'Thông điệp: các mẻ nuôi cấy bao phủ các lớp, hình dạng và kích thước rất khác nhau, đúng là điều cần để kiểm tra mối liên hệ giữa tán xạ ngược và đặc điểm tế bào.', v=1,
       ex=[E('Why does a study of the backscattering of cultures need cells of very different sizes and classes?',
             'Vì sao một nghiên cứu về tán xạ ngược của các mẻ nuôi cấy cần tế bào có kích thước và lớp rất khác nhau?',
@@ -176,8 +176,8 @@ SLIDES = [
       'Đóng góp của thực vật phù du vào b_bp cao hơn nhiều so với dự đoán bằng lý thuyết Mie (chỉ vài phần trăm). Dựa trên các thí nghiệm phân đoạn, các hạt lớn hơn 3 µm đóng góp trung vị 50 % của b_bp (Dall’Olmo và cs., 2009). '
       'Hình 7 có bốn ô trên 350 tới 750 nm với trục y logarit: A tiết diện hấp thụ trên mỗi tế bào σ_a, B tiết diện tán xạ σ_b, C tiết diện tán xạ ngược σ_bb và D tỉ số tán xạ ngược b_bp/b_p. Các đường đỏ là các mẻ nuôi cấy của nghiên cứu, đường đen là Stramski và cs. (2001). '
       'Ở ô C và D giá trị đỏ cao hơn 10 tới 100 lần giá trị mô hình đen; tỉ số b_bp/b_p của các mẻ gần 10⁻² trong khi mô hình cho 10⁻⁴ tới 10⁻³ (đọc từ đồ thị).', v=3,
-      why=('It overturns the simple view that only small mineral or detrital particles backscatter; the result feeds the later discussion of b_bp/b_p (slides 71 and 84).',
-           'Nó lật ngược quan niệm đơn giản rằng chỉ hạt khoáng hoặc mảnh vụn nhỏ mới tán xạ ngược; kết quả này nuôi dưỡng phần bàn về b_bp/b_p sau đó (slide 71 và 84).'),
+      why=('It corrects the simple view that only small mineral or detrital particles backscatter; the result feeds the later discussion of b_bp/b_p (slides 71 and 84).',
+           'Nó điều chỉnh quan niệm đơn giản rằng chỉ hạt khoáng hoặc mảnh vụn nhỏ mới tán xạ ngược; kết quả này nuôi dưỡng phần bàn về b_bp/b_p sau đó (slide 71 và 84).'),
       ex=[E('Mie theory for such cells predicts a backscattering ratio of 10⁻³ while the cultures give about 10⁻². For b_p of 0.30 m⁻¹, what are the two predicted values of b_bp?',
            'Lý thuyết Mie cho các tế bào như vậy dự đoán tỉ số tán xạ ngược 10⁻³ trong khi các mẻ cho khoảng 10⁻². Với b_p bằng 0,30 m⁻¹, hai giá trị b_bp dự đoán là bao nhiêu?',
            r'\begin{aligned}10^{-3}\times0.30&=3\times10^{-4}\,\mathrm{m^{-1}}\\ 10^{-2}\times0.30&=3\times10^{-3}\,\mathrm{m^{-1}}\end{aligned}',

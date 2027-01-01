@@ -18,12 +18,12 @@ SLIDES = [
       'Kattawar’s quotation says that the effects of polarisation on our perception have been known for at least a thousand years; the pair of photographs is meant to show how polarisation changes the look of the same scene. '
       'Yet polarisation has been used in remote sensing only very recently. The point of the page: a sensor that records only the intensity discards two more pieces of information, the polarisation and the angular pattern.',
       'Câu trích của Kattawar nói rằng tác động của phân cực lên cảm nhận của ta đã được biết ít nhất một nghìn năm; cặp ảnh chụp nhằm cho thấy phân cực làm đổi diện mạo của cùng một cảnh. '
-      'Vậy mà phân cực chỉ mới được dùng trong viễn thám gần đây. Ý của trang: cảm biến chỉ ghi cường độ đã bỏ đi thêm hai thông tin, phân cực và dạng phân bố theo góc.', v=2),
+      'Vậy mà phân cực chỉ mới được dùng trong viễn thám gần đây. Ý của trang: cảm biến chỉ ghi cường độ đã bỏ sót thêm hai thông tin, phân cực và dạng phân bố theo góc.', v=2),
     S(34, ('The POLDER sensors', 'Các cảm biến POLDER'),
-      'POLDER stands for polarisation and directionality of the Earth’s reflectances. It measures polarised reflectances at three polarisation angles and observes the same target from up to 14 viewing directions in a single pass. '
-      'POLDER-1 flew on ADEOS in 1996 to 1997, POLDER-2 on ADEOS-2 in 2003, and each stopped after the failure of the solar panel, after 8 and 7 months. Parasol was a CNES microsatellite flying in formation with the Aqua train from March 2005.',
-      'POLDER là viết tắt của phân cực và tính định hướng của phản xạ Trái Đất. Nó đo phản xạ phân cực ở ba góc phân cực và quan sát cùng một mục tiêu từ tới 14 hướng nhìn trong một lần bay qua. '
-      'POLDER-1 bay trên ADEOS năm 1996 đến 1997, POLDER-2 trên ADEOS-2 năm 2003, và mỗi thiết bị ngừng sau khi tấm pin mặt trời hỏng, sau 8 và 7 tháng. Parasol là vi vệ tinh của CNES bay theo đội hình cùng đoàn Aqua từ tháng 3 năm 2005.', v=2,
+      'POLDER stands for polarisation and directionality of the Earth’s reflectances. It measures polarised reflectances at three polarisation angles and observes the same target in up to 14 viewing directions in a single pass. '
+      'POLDER-1 flew on ADEOS in 1996 to 1997, POLDER-2 on ADEOS-2 in 2003, and each stopped after the failure of the solar panel, after 8 and 7 months. Parasol was a CNES microsatellite flying in formation with the Aqua train (the A-Train) from March 2005.',
+      'POLDER là viết tắt của phân cực và tính định hướng của phản xạ Trái Đất. Nó đo phản xạ phân cực ở ba góc phân cực và quan sát cùng một mục tiêu theo tới 14 hướng nhìn trong một lần bay qua. '
+      'POLDER-1 bay trên ADEOS năm 1996 đến 1997, POLDER-2 trên ADEOS-2 năm 2003, và mỗi thiết bị ngừng sau khi tấm pin mặt trời hỏng, sau 8 và 7 tháng. Parasol là vi vệ tinh của CNES bay từ tháng 3 năm 2005 cùng đoàn vệ tinh A-Train, gần Aqua.', v=2,
       ex=[E('What are the two unique features of POLDER, and which part of the satellite failure story is common to POLDER-1 and POLDER-2?',
             'POLDER có hai đặc điểm riêng nào, và điểm chung của câu chuyện hỏng hóc của POLDER-1 và POLDER-2 là gì?',
             ('Polarised reflectance at three polarisation angles, and up to 14 viewing directions in one pass; both ended because of a solar panel failure of their platforms.',
@@ -35,7 +35,7 @@ SLIDES = [
       'The polarised filter is turned to three positions and the three measurements give the total and the polarised reflectance by Malus’s law:\n\n'
       r'$$I=I_0\cos^{2}\theta$$' '\n\n'
       'The transmitted intensity follows the square of the cosine of the angle θ between the polarisation and the filter axis.',
-      'Một camera với detector hai chiều nhìn qua một bánh xe quay chứa các kính lọc: kính lọc phổ ở 443, 490, 565, 670, 763, 765, 865 và 910 nm và kính lọc phân cực ở 443, 670 và 865 nm. '
+      'Một camera có detector dạng ma trận nhìn qua một bánh xe quay chứa các kính lọc: kính lọc phổ ở 443, 490, 565, 670, 763, 765, 865 và 910 nm và kính lọc phân cực ở 443, 670 và 865 nm. '
       'Kính lọc phân cực được xoay tới ba vị trí và ba phép đo cho hệ số phản xạ toàn phần và phân cực theo định luật Malus:\n\n'
       r'$$I=I_0\cos^{2}\theta$$' '\n\n'
       'Cường độ truyền qua tỉ lệ với bình phương cosin của góc θ giữa phân cực và trục của kính lọc.', v=3,
@@ -80,20 +80,20 @@ SLIDES = [
       'Hai trường hợp về hệ số phản xạ toàn phần và phân cực theo góc tán xạ, ở hai bước sóng. Cặp trên: aerosol lớn; tín hiệu theo phổ nhỏ và một gờ gần 150 độ (“cung”) xuất hiện trong phản xạ phân cực. '
       'Cặp dưới: aerosol nhỏ; phản xạ phụ thuộc phổ mạnh và không có cung. Cách đọc: độ dốc phổ của phản xạ toàn phần cho biết kích thước hạt, cung cho biết chúng hình cầu.', v=2),
     S(39, ('Aerosols over the ocean: spherical or not', 'Aerosol trên đại dương: cầu hay không cầu'),
-      'The same reading with two more cases. A 150-degree arc shows large spherical particles, for example sea salt or sulphate droplets (the examples are ours, not on the slide). '
-      'A small spectral effect with no arc shows non-spherical particles, for example desert dust (again our example). Spherical particles can be modelled with Mie theory; non-spherical ones need other models.',
-      'Cách đọc tương tự với hai trường hợp nữa. Cung 150 độ cho thấy hạt cầu lớn, ví dụ muối biển hoặc giọt sulphate (ví dụ này của chúng tôi, không có trên slide). '
-      'Hiệu ứng phổ nhỏ mà không có cung cho thấy hạt không cầu, ví dụ bụi sa mạc (cũng là ví dụ của chúng tôi). Hạt cầu mô hình hóa được bằng lý thuyết Mie; hạt không cầu cần mô hình khác.', v=2,
+      'The same reading with two more cases. A 150-degree arc shows large spherical particles, for example sea salt or sulphate droplets (a typical example, not written on the slide). '
+      'A small spectral effect with no arc points to non-spherical particles, for example desert dust (also a typical example). Spherical particles can be modelled with Mie theory; non-spherical ones need other models.',
+      'Cách đọc tương tự với hai trường hợp nữa. Cung 150 độ cho thấy hạt cầu lớn, ví dụ muối biển hoặc giọt sulphate (ví dụ điển hình, không ghi trên slide). '
+      'Hiệu ứng phổ nhỏ mà không có cung gợi ý hạt không cầu, ví dụ bụi sa mạc (cũng là ví dụ điển hình). Hạt cầu mô hình hóa được bằng lý thuyết Mie; hạt không cầu cần mô hình khác.', v=2,
       ex=[E('Complete: an arc near 150 degrees in the polarised reflectance means ... ; a small spectral effect and no arc means ...',
             'Điền vào chỗ trống: cung gần 150 độ trong phản xạ phân cực nghĩa là ... ; hiệu ứng phổ nhỏ và không có cung nghĩa là ...',
             ('Large spherical particles; non-spherical particles.', 'Hạt cầu lớn; hạt không cầu.'),
             'These are the two comments written on the slides 38 and 39.',
             'Đây là hai nhận xét viết trên các slide 38 và 39.')]),
     S(40, ('Polarisation of the light from the sea', 'Phân cực của ánh sáng từ biển'),
-      'Three curves of the degree of polarisation P as a function of the scattering angle for three values of the index j (the slide does not define it; it indexes the size distribution), with two refractive indices, 1.05 (typical of organic particles) and 1.26 (typical of mineral particles). '
+      'Three curves of the degree of polarisation P as a function of the scattering angle for three size classes of particles (labelled j equal to 5, 4 and 3 on the slide), with two refractive indices, 1.05 (typical of organic particles) and 1.26 (typical of mineral particles). '
       'Three statements to retain: P is usually largest around 90 degrees and decreases toward smaller and larger angles; P usually decreases from autotrophic to mineral particles; and P decreases when the proportion of small particles relative to large ones decreases.\n\n'
       'The conclusion: the degree of polarisation depends on size and refractive index, so it carries information on the type of particle that colour alone does not give.',
-      'Ba đường cong về độ phân cực P theo góc tán xạ cho ba giá trị của chỉ số j (slide không định nghĩa; nó đánh số phân bố kích thước), với hai chiết suất, 1,05 (điển hình của hạt hữu cơ) và 1,26 (điển hình của hạt khoáng). '
+      'Ba đường cong về độ phân cực P theo góc tán xạ cho ba lớp kích thước hạt (ghi là j bằng 5, 4 và 3 trên slide), với hai chiết suất, 1,05 (điển hình của hạt hữu cơ) và 1,26 (điển hình của hạt khoáng). '
       'Ba nhận định cần nhớ: P thường lớn nhất quanh 90 độ và giảm về phía góc nhỏ hơn và lớn hơn; P thường giảm từ hạt tự dưỡng sang hạt khoáng; và P giảm khi tỉ lệ hạt nhỏ so với hạt lớn giảm.\n\n'
       'Kết luận: độ phân cực phụ thuộc kích thước và chiết suất, nên mang thông tin về loại hạt mà chỉ màu không cho biết.', v=3,
       ex=[E('At which scattering angle is the degree of polarisation of marine particles usually largest?',
@@ -118,11 +118,11 @@ SLIDES = [
       'Hãy so sánh ba hàng: phản xạ phân cực và P không đơn giản sao chép hình dạng của hệ số phản xạ toàn phần, nên phân cực mang thông tin mà chỉ màu không có. Trang sau cho mặt cắt dọc cửa sông.', v=2),
     S(43, ('Profile along the estuary', 'Mặt cắt dọc cửa sông'),
       'Top: the three quantities along the red transect, as a function of the pixel number: the reflectance, the polarised reflectance and P rescaled. '
-      'Bottom: the reflectance as a function of P compared with simulations for refractive indices of 1.15 and 1.20 and different Junge slopes, with the POLDER-2 data in black. '
+      'Bottom: the reflectance as a function of P compared with simulations for refractive indices of 1.15 and 1.20 and different slopes of the size distribution (Junge slopes), with the POLDER-2 data in black. '
       'The data fall in the range covered by the simulations, and the reflectance falls as P rises; the comparison with the model is how a refractive index and a size distribution that fit are found.',
       'Phía trên: ba đại lượng dọc theo đường cắt đỏ, theo số thứ tự điểm ảnh: hệ số phản xạ, phản xạ phân cực và P đã đổi tỉ lệ. '
-      'Phía dưới: hệ số phản xạ theo P so với mô phỏng cho chiết suất 1,15 và 1,20 và các độ dốc Junge khác nhau, dữ liệu POLDER-2 màu đen. '
-      'Dữ liệu nằm trong khoảng mà mô phỏng phủ được, và hệ số phản xạ giảm khi P tăng; so sánh với mô hình là cách tìm chiết suất và phân bố kích thước phù hợp.', v=2),
+      'Phía dưới: hệ số phản xạ theo P so với mô phỏng cho chiết suất 1,15 và 1,20 và các độ dốc khác nhau của phân bố kích thước (độ dốc Junge), dữ liệu POLDER-2 màu đen. '
+      'Dữ liệu nằm trong khoảng mà mô phỏng phủ được, và hệ số phản xạ giảm khi P tăng; so sánh với mô hình là cách suy ra chiết suất và phân bố kích thước phù hợp.', v=2),
     S(44, ('The sea surface height: objective and problems', 'Độ cao mặt biển: mục tiêu và vấn đề'),
       'Objective: map the variation of the sea surface height caused by geostrophic currents, tides and other phenomena. Method: a radar altimeter sends short microwave pulses vertically to the ocean surface and times the return. '
       'Two main problems: the exact position of the satellite on its orbit, and the surface of reference, the geoid. The picture shows the satellite, the ellipsoid, the geoid, the sea surface height and the range.',
@@ -148,9 +148,9 @@ SLIDES = [
            r'$$\begin{aligned}c\,t&=2.998\times10^{8}\times0.0089=2.668\times10^{6}\,\mathrm{m}\\ R&=\frac{c\,t}{2}=1.334\times10^{6}\,\mathrm{m}=1334\,\mathrm{km}\end{aligned}$$',
            chk='close(C_LIGHT*8.9e-3/2/1e3, 1334, 1)')]),
     S(45, ('Choice of orbit and frequency', 'Chọn quỹ đạo và tần số'),
-      'The orbit is not sun-synchronous, to avoid aliasing the 24-hour tides into a spurious mean displacement, and it is high to reduce the atmospheric drag. '
+      'The orbit is not sun-synchronous, to avoid aliasing the daily tides (the slide says "24h or diurnal") into a spurious mean displacement, and it is high to reduce the atmospheric drag. '
       'The frequency: the Ku band at 13.6 GHz, wavelength about 2 cm, is the most used (Topex/Poseidon, Jason-1, Envisat, ERS). The C band at 5.3 GHz, wavelength about 6 cm, is more sensitive to the ionosphere and less sensitive to liquid water in the atmosphere, so it is used with Ku to correct the ionospheric delay: the advantage of a dual-frequency altimeter.',
-      'Quỹ đạo không đồng bộ Mặt Trời, để tránh hiện tượng răng cưa của thủy triều chu kỳ 24 giờ thành một độ dịch trung bình giả, và cao để giảm lực cản khí quyển. '
+      'Quỹ đạo không đồng bộ Mặt Trời, để tránh hiện tượng răng cưa của thủy triều ngày (slide ghi “24 giờ hoặc nhật triều”) thành một độ dịch trung bình giả, và cao để giảm lực cản khí quyển. '
       'Tần số: băng Ku ở 13,6 GHz, bước sóng khoảng 2 cm, được dùng nhiều nhất (Topex/Poseidon, Jason-1, Envisat, ERS). Băng C ở 5,3 GHz, bước sóng khoảng 6 cm, nhạy với tầng điện ly hơn và ít nhạy với nước lỏng trong khí quyển, nên dùng cùng Ku để hiệu chỉnh trễ do tầng điện ly: ưu điểm của máy đo cao hai tần số.', v=3,
       eq=['radar_wl'],
       ex=[E('Why is the orbit of an altimeter not sun-synchronous?',
@@ -174,10 +174,10 @@ SLIDES = [
     S(46, ('Position of the satellite on its orbit', 'Vị trí của vệ tinh trên quỹ đạo'),
       'The orbit must be known to a few centimetres. On Topex/Poseidon three systems are combined: a laser retroreflector array for laser tracking from the ground, an on-board GPS that locates the satellite by triangulation, '
       'and the DORIS system that measures the Doppler shift of two ultra-stable frequencies sent by a network of about 50 beacons on the ground. '
-      'Accurate orbit models are also needed, including knowledge of the satellite and of the forces on it: manoeuvres, fuel use, solar panel orientation, traction and atmospheric drag.',
+      'Accurate orbit models are also needed, including knowledge of the satellite and of the forces on it: manoeuvres, fuel use, solar panel orientation, attraction and atmospheric drag.',
       'Quỹ đạo phải biết với độ chính xác vài centimet. Trên Topex/Poseidon, ba hệ thống được kết hợp: một dãy gương phản xạ laser để theo dõi bằng laser từ mặt đất, một GPS trên tàu định vị vệ tinh bằng phép tam giác, '
       'và hệ DORIS đo độ dịch Doppler của hai tần số siêu ổn định do một mạng khoảng 50 đài trên mặt đất phát. '
-      'Cũng cần các mô hình quỹ đạo chính xác, gồm hiểu biết về vệ tinh và các lực tác dụng lên nó: cơ động, tiêu hao nhiên liệu, hướng tấm pin, lực kéo và lực cản khí quyển.', v=2,
+      'Cũng cần các mô hình quỹ đạo chính xác, gồm hiểu biết về vệ tinh và các lực tác dụng lên nó: cơ động, tiêu hao nhiên liệu, hướng tấm pin, lực hút và lực cản khí quyển.', v=2,
       ex=[E('Name the three systems that give the position of Topex/Poseidon and say what each uses.',
             'Nêu ba hệ thống cho vị trí của Topex/Poseidon và cho biết mỗi hệ dùng gì.',
             ('Laser retroreflector array (laser ranging from the ground); GPS on board (triangulation); DORIS (Doppler shift of two frequencies from ground beacons).',
@@ -202,12 +202,10 @@ SLIDES = [
             'Do đó phải biết geoid chính xác hơn một phần 2000 biên độ của nó.',
             chk='close(200/0.10, 2000, 1e-6)')]),
     S(48, ('GRACE and a better geoid', 'GRACE và geoid tốt hơn'),
-      'GRACE, the Gravity Recovery and Climate Experiment, detects changes of the gravity field by monitoring the distance between two satellites that follow each other around the Earth. '
-      'Its data give a uniform error over land and ocean, with a maximum of about 2 cm (Tapley et al., 2004), compared with 6 to 10 cm of EGM96 over the ocean. The map shows the geoid difference between a GRACE model and EGM96.\n\n'
-      'Note on the file: "2002–present" refers to the date of writing of the slide.',
-      'GRACE, thí nghiệm khôi phục trọng lực và khí hậu, phát hiện thay đổi của trường trọng lực bằng cách theo dõi khoảng cách giữa hai vệ tinh bay nối đuôi nhau quanh Trái Đất. '
-      'Dữ liệu của nó cho sai số đồng đều trên đất liền và đại dương, tối đa khoảng 2 cm (Tapley và cộng sự, 2004), so với 6 đến 10 cm của EGM96 trên đại dương. Bản đồ cho sự khác nhau về geoid giữa một mô hình GRACE và EGM96.\n\n'
-      'Ghi chú về file: “2002–nay” là thời điểm viết slide.', v=2,
+      'GRACE, the Gravity Recovery and Climate Experiment, flying since 2002, detects changes of the gravity field by monitoring the distance between two satellites that follow each other around the Earth. '
+      'Its data give a uniform error over land and ocean, with a maximum of about 2 cm (Tapley et al., 2004), compared with 6 to 10 cm of EGM96 over the ocean. The map shows the geoid difference between a GRACE model and EGM96.',
+      'GRACE, thí nghiệm khôi phục trọng lực và khí hậu, bay từ năm 2002, phát hiện thay đổi của trường trọng lực bằng cách theo dõi khoảng cách giữa hai vệ tinh bay nối đuôi nhau quanh Trái Đất. '
+      'Dữ liệu của nó cho sai số đồng đều trên đất liền và đại dương, tối đa khoảng 2 cm (Tapley và cộng sự, 2004), so với 6 đến 10 cm của EGM96 trên đại dương. Bản đồ cho sự khác nhau về geoid giữa một mô hình GRACE và EGM96.', v=2,
       ex=[E('By what factor does GRACE reduce the error of the geoid over the ocean, taking 8 cm as the middle of the range of EGM96?',
             'GRACE giảm sai số geoid trên đại dương bao nhiêu lần, lấy 8 cm làm giá trị giữa của khoảng sai số EGM96?',
             r'\frac{8\,\mathrm{cm}}{2\,\mathrm{cm}}=4',
@@ -239,12 +237,12 @@ SLIDES = [
             'Khoảng 12 cm mỗi giây.',
             chk=['close(2*7.292e-5*sin(radians(35)), 8.37e-5, 0.01e-5)', 'close(9.81/(2*7.292e-5*sin(radians(35)))*1e-6, 0.117, 0.001)'])]),
     S(50, ('Concluding remarks', 'Nhận xét kết luận'),
-      'Four closing messages (parts of the lines are cut off in the file). Many parameters can now be obtained from remote sensing, for example salinity with SMOS from the microwave emission near the L band at 1.4 GHz. '
+      'Four closing messages. Many parameters can now be obtained from remote sensing, for example salinity with SMOS from the microwave emission near the L band at 1.4 GHz. '
       'Always remember that remote sensing involves complex procedures that convert the radiometric data at the top of the atmosphere into the final product, with an error budget made of algorithms, calibration and validation. '
-      'Satellite data give a unique space and time coverage, but they only cover a limited dynamic range, so they show tendencies between parameters. And do not forget to use the products together.',
-      'Bốn thông điệp kết thúc (một phần dòng chữ bị cắt trong file). Nhiều thông số nay có thể lấy từ viễn thám, ví dụ độ mặn bằng SMOS từ phát xạ vi sóng gần băng L ở 1,4 GHz. '
+      'Satellite data give a unique space and time coverage, and they cover a large dynamic range, which brings out tendencies between parameters. And do not forget to use the products together.',
+      'Bốn thông điệp kết thúc. Nhiều thông số nay có thể lấy từ viễn thám, ví dụ độ mặn bằng SMOS từ phát xạ vi sóng gần băng L ở 1,4 GHz. '
       'Luôn nhớ rằng viễn thám gồm các quy trình phức tạp biến dữ liệu bức xạ ở đỉnh khí quyển thành sản phẩm cuối, với ngân sách sai số gồm thuật toán, hiệu chuẩn và kiểm định. '
-      'Dữ liệu vệ tinh cho độ phủ không gian và thời gian độc đáo, nhưng chỉ phủ một dải động lực hạn chế, nên chúng cho thấy các xu hướng giữa các thông số. Và đừng quên dùng các sản phẩm cùng nhau.', v=2,
+      'Dữ liệu vệ tinh cho độ phủ không gian và thời gian độc đáo, và phủ một dải động lực rộng, nhờ đó làm nổi lên các xu hướng giữa các thông số. Và đừng quên dùng các sản phẩm cùng nhau.', v=2,
       ex=[E('List the three components of the error budget named on the last page.',
             'Liệt kê ba thành phần của ngân sách sai số được nêu ở trang cuối.',
             ('Algorithms, calibration and validation.', 'Thuật toán, hiệu chuẩn và kiểm định.'),

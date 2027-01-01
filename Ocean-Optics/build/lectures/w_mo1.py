@@ -29,10 +29,10 @@ SLIDES = [
     S(2, ('Scales of ocean processes and platforms', 'Thang của các quá trình đại dương và các nền tảng quan trắc'),
       'The title says that the study of open and coastal waters requires strategies adapted to the space and time scales involved. The diagram has the horizontal scale on the x axis, from one millimetre to ten thousand kilometres, and the time scale on the y axis, from one second to one hundred years. '
       'The grey ovals are processes, from molecular processes and surface waves up to phytoplankton blooms, fronts and eddies, the seasonal cycle, ENSO and climate. The coloured rectangles show which platform covers which range: satellites, drifters and floats, AUVs and gliders, and the HOE-DYLAN programme, with photographs of a satellite, a glider and a buoy.\n\n'
-      'Message: no single platform covers all scales, which is the motivation for part 4 of the lecture (new platforms).',
+      'So no single platform covers all scales, and that is the motivation for part 4 of the lecture (new platforms).',
       'Tiêu đề nói rằng nghiên cứu vùng nước khơi và ven bờ cần các chiến lược phù hợp với thang không gian và thời gian liên quan. Sơ đồ có thang ngang trên trục x, từ một milimét tới mười nghìn kilômét, và thang thời gian trên trục y, từ một giây tới một trăm năm. '
       'Các hình bầu dục xám là các quá trình, từ các quá trình phân tử và sóng mặt nước tới nở hoa thực vật phù du, front và xoáy, chu kỳ mùa, ENSO và khí hậu. Các hình chữ nhật màu cho biết nền tảng nào phủ khoảng nào: vệ tinh, phao trôi và phao float, AUV và glider, và chương trình HOE-DYLAN, kèm ảnh một vệ tinh, một glider và một phao.\n\n'
-      'Thông điệp: không có nền tảng nào phủ mọi thang, đó là lý do của phần 4 của bài (nền tảng mới).', v=2,
+      'Vậy không có nền tảng nào phủ mọi thang, và đó là lý do của phần 4 của bài (nền tảng mới).', v=2,
       ex=[E('Why does the slide argue that several platforms are needed?',
             'Vì sao slide lập luận rằng cần nhiều nền tảng?',
             ('Each platform (satellite, float, glider, buoy) covers only a limited range of space and time scales, while the processes span from millimetres and seconds to the whole ocean and a century.',
@@ -58,11 +58,11 @@ SLIDES = [
       'A compilation of field data on water transparency (Secchi depth) and chlorophyll concentration gave roughly half a million data points for the global ocean over a hundred years (Boyce et al., Nature, 2010). '
       'The top chart shows the number of observations per year and the two maps show where they are: large gaps and the bias of "pin-pricks". '
       'In contrast, a sensor such as SeaWiFS collects roughly half a million independent observations about every 30 seconds.\n\n'
-      'The comparison of the two half-millions is the point of the slide: the satellite does in half a minute what ships did in a century.',
+      'The comparison of the two half-millions is the point of the slide: in number of observations, the satellite does in half a minute what ships did in a century.',
       'Một tổng hợp dữ liệu thực địa về độ trong của nước (độ sâu Secchi) và nồng độ chlorophyll cho khoảng nửa triệu điểm dữ liệu trên toàn đại dương trong một trăm năm (Boyce và cs., Nature, 2010). '
       'Biểu đồ phía trên cho số quan trắc mỗi năm và hai bản đồ cho thấy chúng ở đâu: các khoảng trống lớn và sự thiên lệch kiểu “vết kim châm”. '
       'Ngược lại, một cảm biến như SeaWiFS thu khoảng nửa triệu quan trắc độc lập cứ khoảng 30 giây.\n\n'
-      'Việc so sánh hai nửa triệu là điểm chính của slide: vệ tinh làm trong nửa phút điều mà tàu làm trong một thế kỷ.', v=3,
+      'Việc so sánh hai nửa triệu là điểm chính của slide: về số quan trắc, vệ tinh làm trong nửa phút điều mà tàu làm trong một thế kỷ.', v=3,
       why=('It is the quantitative argument for satellites and later for autonomous platforms: the ocean is undersampled by ships.',
            'Đây là lập luận định lượng cho vệ tinh và sau đó cho các nền tảng tự hành: đại dương bị tàu lấy mẫu thiếu.'),
       ex=[E('Give two limits of the field compilation shown by the maps.',
@@ -74,22 +74,22 @@ SLIDES = [
     S(5, ('The radiative transfer equation', 'Phương trình truyền bức xạ'),
       'The radiative transfer equation is the theoretical frame to understand the interaction of light and matter in the water body. '
       'The sketch shows a thin slab of thickness dr crossed by a radiance L in direction (θ, φ). Three processes change the beam: loss by absorption (a), loss by scattering out of the beam (b), and gain by scattering from another direction (θ′, φ′) into the beam (also b). '
-      'The brace on the right gives the bookkeeping rule:\n\n'
+      'The brace on the right gives the sum rule:\n\n'
 r'$$b+a=c$$' '\n\n'
 'The equation as printed is\n\n'
 r'$$\frac{dL}{dr}=-c\,L+2\pi\int\beta\,L\,\mathrm{d}\omega^{\prime}+S$$' '\n\n'
 'where S is an internal source such as fluorescence.\n\n'
-      'Two remarks for the file. The title contains a typo ("is the water body" for "in the water body"). And the textbook writes the in-scattering integral without the factor 2π; we keep the slide form here and flag the difference.',
+      'Note that the textbook writes the in-scattering integral without the factor 2π; the form printed on the slide is kept here.',
       'Phương trình truyền bức xạ là khung lý thuyết để hiểu sự tương tác giữa ánh sáng và vật chất trong khối nước. '
       'Hình phác cho một lớp mỏng dày dr bị xuyên qua bởi độ chói L theo hướng (θ, φ). Ba quá trình làm thay đổi chùm sáng: mất do hấp thụ (a), mất do tán xạ ra khỏi chùm (b), và thu do tán xạ từ hướng khác (θ′, φ′) vào chùm (cũng là b). '
-      'Dấu ngoặc nhọn bên phải cho quy tắc kế toán:\n\n'
+      'Dấu ngoặc nhọn bên phải cho quy tắc cộng:\n\n'
 r'$$b+a=c$$' '\n\n'
 'Phương trình như in là\n\n'
 r'$$\frac{dL}{dr}=-c\,L+2\pi\int\beta\,L\,\mathrm{d}\omega^{\prime}+S$$' '\n\n'
 'trong đó S là nguồn nội tại như huỳnh quang.\n\n'
-      'Hai lưu ý cho file. Tiêu đề có lỗi chính tả (“is the water body” thay cho “in the water body”). Và sách giáo khoa viết tích phân tán xạ vào mà không có thừa số 2π; ở đây ta giữ dạng của slide và ghi nhận sự khác biệt.', v=3,
-      why=('Every later slide of the course is a piece of this equation: a, b, β, and the light field L that the equation links.',
-           'Mọi slide sau của môn học là một mảnh của phương trình này: a, b, β, và trường ánh sáng L mà phương trình nối lại.'),
+      'Lưu ý rằng sách giáo khoa viết tích phân tán xạ vào mà không có thừa số 2π; ở đây giữ dạng in trên slide.', v=3,
+      why=('The later slides of the course develop the terms of this equation: a, b, β, and the light field L that the equation links.',
+           'Các slide sau của môn học lần lượt triển khai các số hạng của phương trình này: a, b, β, và trường ánh sáng L mà phương trình nối lại.'),
       eq=['rte'],
       ex=[E('Ignore the gain by scattering and the source. A collimated beam crosses 10 m of water with an attenuation coefficient of 0.15 m⁻¹. What fraction of the power is left?',
             'Bỏ qua phần thu do tán xạ và nguồn. Một chùm song song đi qua 10 m nước có hệ số suy giảm 0,15 m⁻¹. Còn lại bao nhiêu phần công suất?',
@@ -154,9 +154,9 @@ r'$$\frac{L(r)}{L(0)}=e^{-c\,r}=e^{-1.5}=0.2231$$' '\n\n'
             'Đi theo hai mũi tên của slide.', kind='concept')]),
     S(9, ('Outline of the lecture', 'Dàn ý của bài giảng'),
       'The outline has four parts: 1 the inherent optical properties (IOPs); 2 the link between IOPs and biogeochemical parameters; 3 the link between IOPs and the light field; 4 towards new platforms. The two web addresses are the IOCCG site and the Ocean Optics Web Book, the textbook of reference.\n\n'
-      'Important for the file: part 3 is announced but has no slides in this 120-slide file; on this site the content of part 3 comes from the textbook and the IOP–AOP slides, and is labelled as such.',
+      'Part 3 is announced but has no slides in this lecture; on this site its content comes from the textbook and the IOP–AOP lecture, and is labelled as such.',
       'Dàn ý có bốn phần: 1 các tính chất quang học nội tại (IOP); 2 mối liên hệ giữa IOP và các tham số sinh địa hóa; 3 mối liên hệ giữa IOP và trường ánh sáng; 4 hướng tới các nền tảng mới. Hai địa chỉ web là trang IOCCG và Ocean Optics Web Book, sách giáo khoa tham chiếu.\n\n'
-      'Quan trọng cho file: phần 3 được báo trước nhưng không có slide nào trong file 120 slide này; trên site này nội dung phần 3 lấy từ sách giáo khoa và bộ slide IOP–AOP, và được gán nhãn rõ.', v=2,
+      'Phần 3 được báo trước nhưng không có slide nào trong bài này; trên site này nội dung của nó lấy từ sách giáo khoa và bài IOP–AOP, và được gán nhãn rõ.', v=2,
       ex=[E('In which slides of the file do parts 1, 2 and 4 of the outline begin?',
             'Các phần 1, 2 và 4 của dàn ý bắt đầu ở những slide nào của file?',
             ('Part 1 (IOPs) from slide 11, part 2 (IOPs and biogeochemistry) from slide 63, part 4 (new platforms) from slide 85; part 3 has no slide in this file.',
@@ -201,7 +201,7 @@ r'$$\frac{L(r)}{L(0)}=e^{-c\,r}=e^{-1.5}=0.2231$$' '\n\n'
     S(13, ('The biological pump', 'Bơm sinh học'),
       'A schematic of the biological pump (credit: United States Joint Global Ocean Flux Study). Phytoplankton take up CO₂ at the surface; the carbon goes through grazing, aggregate formation, respiration and excretion, zooplankton migration, bacterial decomposition of dissolved organic carbon, and the sinking of particles with a carbon flux at 100 m. Physical mixing exchanges water with the deep.\n\n'
       'The slide sets the biogeochemical stage: the optically significant components of slide 12 are the players of this cycle, so measuring them optically is a way to follow the carbon cycle.',
-      'Sơ đồ bơm sinh học (nguồn: United States Joint Global Ocean Flux Study). Thực vật phù du hấp thu CO₂ ở bề mặt; carbon đi qua quá trình bị ăn, tạo hạt kết tụ, hô hấp và bài tiết, di cư của động vật phù du, vi khuẩn phân hủy carbon hữu cơ hòa tan, và sự chìm của các hạt với thông lượng carbon ở 100 m. Xáo trộn vật lý trao đổi nước với tầng sâu.\n\n'
+      'Sơ đồ bơm sinh học (nguồn: United States Joint Global Ocean Flux Study). Thực vật phù du hấp thụ CO₂ ở bề mặt; carbon đi qua quá trình bị ăn, tạo hạt kết tụ, hô hấp và bài tiết, di cư của động vật phù du, vi khuẩn phân hủy carbon hữu cơ hòa tan, và sự chìm của các hạt với thông lượng carbon ở 100 m. Xáo trộn vật lý trao đổi nước với tầng sâu.\n\n'
       'Slide dựng bối cảnh sinh địa hóa: các thành phần có ý nghĩa quang học của slide 12 là các nhân vật của chu trình này, nên đo chúng bằng quang học là cách theo dõi chu trình carbon.', v=2,
       ex=[E('In which two ways does the slide show carbon leaving the surface layer towards depth?',
             'Slide cho thấy carbon rời lớp mặt xuống sâu theo hai cách nào?',
@@ -212,12 +212,12 @@ r'$$\frac{L(r)}{L(0)}=e^{-c\,r}=e^{-1.5}=0.2231$$' '\n\n'
     S(14, ('Case 1 and Case 2 waters', 'Nước Case 1 và Case 2'),
       'The basic concept of optical Case 1 and Case 2 waters of Morel and Prieur (1977), with the credit IOCCG 2000. The ternary diagram has three corners: P for phytoplankton (top), Y for yellow substances, that is CDOM (bottom left), and S for suspended material (bottom right). '
       'The top band is Case 1; the rest of the triangle is Case 2. The right triangle shows how to read the diagram with 20 % grid lines and a point x.\n\n'
-      'Message: in Case 1 waters the optical properties covary with phytoplankton (P corner); in Case 2 waters the yellow substances and the suspended material vary independently of the phytoplankton.',
+      'In short: in Case 1 waters the optical properties covary with phytoplankton (P corner); in Case 2 waters the yellow substances and the suspended material vary independently of the phytoplankton.',
       'Khái niệm cơ bản về nước quang học Case 1 và Case 2 của Morel và Prieur (1977), nguồn IOCCG 2000. Giản đồ tam giác có ba đỉnh: P cho thực vật phù du (trên), Y cho chất vàng, tức CDOM (dưới trái), và S cho vật chất lơ lửng (dưới phải). '
       'Dải trên cùng là Case 1; phần còn lại của tam giác là Case 2. Tam giác bên phải chỉ cách đọc giản đồ với các đường lưới 20 % và một điểm x.\n\n'
-      'Thông điệp: ở nước Case 1 các tính chất quang học biến thiên cùng với thực vật phù du (đỉnh P); ở nước Case 2 chất vàng và vật chất lơ lửng biến thiên độc lập với thực vật phù du.', v=3,
-      why=('Case 1 and Case 2 is the hypothesis behind every standard ocean colour product.',
-           'Case 1 và Case 2 là giả thuyết đứng sau mọi sản phẩm màu đại dương chuẩn; đó là một khái niệm nền của môn học.'),
+      'Tóm lại: ở nước Case 1 các tính chất quang học biến thiên cùng với thực vật phù du (đỉnh P); ở nước Case 2 chất vàng và vật chất lơ lửng biến thiên độc lập với thực vật phù du.', v=3,
+      why=('Case 1 and Case 2 is the hypothesis behind the standard chlorophyll algorithms.',
+           'Case 1 và Case 2 là giả thuyết đứng sau các thuật toán chlorophyll chuẩn; đó là một khái niệm nền của môn học.'),
       ex=[E('A water sample has the composition\n\n'
 r'$$P=90\,\%,\qquad Y=5\,\%,\qquad S=5\,\%$$' '\n\n'
 'on the ternary diagram. Which case is it, using the position of the top band of the slide?',
@@ -237,20 +237,20 @@ r'$$P=90\,\%,\qquad Y=5\,\%,\qquad S=5\,\%$$' '\n\n'
     S(15, ('Where are Case 1 and Case 2 waters?', 'Nước Case 1 và Case 2 nằm ở đâu?'),
       'Four global maps (spring 2003, summer 2003, autumn 2003 and winter 2004) from Matsushita et al. (2012) classify the ocean into Case 1 waters (blue) and Case 2 waters (green); land is pale grey. '
       'The printed percentage of Case 1 waters is 83 % in spring, 81 % in summer and 87 % in both autumn and winter. The green Case 2 areas are mostly along the coasts and at high latitudes.\n\n'
-      'Message: most of the ocean is Case 1, but the Case 2 zones are where people live and fish, and where the standard algorithms are least reliable.',
+      'So most of the ocean is Case 1, but the Case 2 zones are where people live and fish, and where the standard algorithms are least reliable.',
       'Bốn bản đồ toàn cầu (xuân 2003, hè 2003, thu 2003 và đông 2004) của Matsushita và cs. (2012) phân loại đại dương thành nước Case 1 (xanh lam) và nước Case 2 (xanh lục); đất liền màu xám nhạt. '
       'Tỉ lệ nước Case 1 được ghi là 83 % vào mùa xuân, 81 % vào mùa hè và 87 % cả mùa thu lẫn mùa đông. Các vùng Case 2 màu xanh lục chủ yếu dọc bờ biển và ở vĩ độ cao.\n\n'
-      'Thông điệp: phần lớn đại dương là Case 1, nhưng các vùng Case 2 là nơi con người sống và đánh cá, và là nơi các thuật toán chuẩn kém tin cậy nhất.', v=2,
+      'Vậy phần lớn đại dương là Case 1, nhưng các vùng Case 2 là nơi con người sống và đánh cá, và là nơi các thuật toán chuẩn kém tin cậy nhất.', v=2,
       ex=[E('Where are the Case 2 waters found on the maps?', 'Các vùng nước Case 2 nằm ở đâu trên bản đồ?',
            ('Mostly along the coasts and at high latitudes.', 'Chủ yếu dọc bờ biển và ở vĩ độ cao.'),
            'The green areas.', 'Các vùng màu xanh lục.', kind='concept')]),
     S(16, ('Optical water classes', 'Các lớp nước quang học'),
       'The Optical Water Class framework is more suitable to account for the optical variability and complexity of natural waters (Loisel et al., 2023). The global map uses three-lobe projection and colours from 1 to 17; the colour bar goes from black and red (1 and 2) through brown, then green and yellow-green (3 to 8), then blue to violet and magenta (9 to 17).\n\n'
       'Reading of the map (qualitative): the violet and magenta classes fill the subtropical gyres, the blue classes the open ocean at mid latitudes, the green classes the coastal zones and upwellings, and the red classes the polar and most turbid areas. '
-      'The numerical meaning of each class (for example its chlorophyll range) is not on the slide, so we do not quote one.',
+      'The numerical meaning of each class (for example its chlorophyll range) is not on the slide, so none is quoted.',
       'Khung Lớp nước Quang học phù hợp hơn để tính đến sự biến thiên và phức tạp quang học của nước tự nhiên (Loisel và cs., 2023). Bản đồ toàn cầu dùng phép chiếu ba thùy và các màu từ 1 đến 17; thanh màu đi từ đen và đỏ (1 và 2) qua nâu, rồi xanh lục và lục vàng (3 đến 8), rồi xanh lam tới tím và đỏ tươi (9 đến 17).\n\n'
       'Cách đọc bản đồ (định tính): các lớp tím và đỏ tươi phủ các hoàn lưu cận nhiệt đới, các lớp xanh lam là đại dương khơi ở vĩ độ trung bình, các lớp xanh lục là vùng ven bờ và vùng nước trồi, các lớp đỏ là vùng cực và vùng đục nhất. '
-      'Ý nghĩa số của từng lớp (ví dụ khoảng chlorophyll) không có trên slide nên ta không trích dẫn.', v=3,
+      'Ý nghĩa số của từng lớp (ví dụ khoảng chlorophyll) không có trên slide nên không trích dẫn giá trị nào.', v=3,
       ex=[E('Why does the slide propose 17 classes instead of the two cases of Morel and Prieur?',
             'Vì sao slide đề xuất 17 lớp thay vì hai trường hợp của Morel và Prieur?',
             ('Because two cases do not describe the optical variability and complexity of natural waters well; a continuum of classes follows the variability better.',
@@ -262,7 +262,7 @@ r'$$P=90\,\%,\qquad Y=5\,\%,\qquad S=5\,\%$$' '\n\n'
       'The definitions are limits for an infinitely thin slab. Imagine a small volume ΔV of thickness Δr with an incident flux Φi. The absorbed flux Φa is the part lost inside; a is the absorbed fraction per unit path. '
       'The VSF β(ψ, λ) is the flux Φs scattered at angle ψ into a small solid angle ΔΩ, divided by the incident flux, the thickness and the solid angle.',
       'Hai IOP chính là hệ số hấp thụ a, đơn vị m⁻¹, và hàm tán xạ thể tích (VSF) β, đơn vị m⁻¹ sr⁻¹, tức phân bố góc của công suất tán xạ. '
-      'Các định nghĩa là giới hạn cho một lớp mỏng vô hạn. Hãy hình dung một thể tích nhỏ ΔV dày Δr với thông lượng tới Φi. Thông lượng hấp thụ Φa là phần mất bên trong; a là phần hấp thụ trên một đơn vị đường đi. '
+      'Các định nghĩa là giới hạn cho một lớp mỏng vô cùng. Hãy hình dung một thể tích nhỏ ΔV dày Δr với thông lượng tới Φi. Thông lượng hấp thụ Φa là phần mất bên trong; a là phần hấp thụ trên một đơn vị đường đi. '
       'VSF β(ψ, λ) là thông lượng Φs tán xạ ở góc ψ vào một góc khối nhỏ ΔΩ, chia cho thông lượng tới, bề dày và góc khối.', v=3,
       eq=['iop_def'],
       ex=[E('A slab 0.10 m thick absorbs 2 % of the incident flux. Find a.',

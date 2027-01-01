@@ -16,16 +16,16 @@ LECTURE = dict(
 SLIDES = [
     S(1, ('Title: linking IOPs to the light field', 'Tiêu đề: nối IOP với trường ánh sáng'),
       'The title slide asks the question of the lecture: how can we easily link the inherent optical properties to the light field, with the concept of apparent optical properties? '
-      'The photograph shows two waters side by side, a brown turbid water meeting a dark one, and a clear blue water with sun rays: the same sunlight, two different colours, because the IOPs are different.',
+      'The photograph shows two waters side by side, a brown turbid water meeting a dark one, and a clear blue-green water with sun rays: the same sunlight, two different colours, because the IOPs are different.',
       'Slide tiêu đề đặt ra câu hỏi của bài: làm sao nối dễ dàng các tính chất quang học nội tại với trường ánh sáng, bằng khái niệm tính chất quang học biểu kiến? '
-      'Ảnh cho thấy hai loại nước cạnh nhau, nước nâu đục gặp nước sẫm, và nước trong xanh có tia nắng: cùng ánh sáng mặt trời, hai màu khác nhau, vì IOP khác nhau.', v=1),
+      'Ảnh cho thấy hai loại nước cạnh nhau, nước nâu đục gặp nước sẫm, và nước trong xanh lam lục có tia nắng: cùng ánh sáng mặt trời, hai màu khác nhau, vì IOP khác nhau.', v=1),
     S(2, ('Light interacting with the water constituents', 'Ánh sáng tương tác với các thành phần của nước'),
       'The sketch shows sunlight reaching the sea: part is reflected at the surface, the rest enters and meets phytoplankton and particles that scatter and absorb it. '
       'The graph gives the absorption coefficient from 400 to 700 nm of the constituents: pure water, phytoplankton, detritus and dissolved colour, and their total. '
-      'The message: the solar spectrum is strongly modified as it penetrates; pure water removes the longer visible wavelengths first, and the other constituents change the spectrum at other wavelengths.',
+      'In short: the solar spectrum is strongly modified as it penetrates; pure water removes the longer visible wavelengths first, and the other constituents change the spectrum at other wavelengths.',
       'Hình phác cho thấy ánh sáng mặt trời tới biển: một phần phản xạ ở mặt nước, phần còn lại đi vào và gặp thực vật phù du và các hạt tán xạ và hấp thụ nó. '
       'Đồ thị cho hệ số hấp thụ từ 400 đến 700 nm của các thành phần: nước tinh khiết, thực vật phù du, mảnh vụn và chất hòa tan có màu, và tổng của chúng. '
-      'Thông điệp: phổ mặt trời bị biến đổi mạnh khi đi sâu vào nước; nước tinh khiết lấy đi các bước sóng khả kiến dài trước, và các thành phần khác làm đổi phổ ở các bước sóng khác.', v=3,
+      'Tóm lại: phổ mặt trời bị biến đổi mạnh khi đi sâu vào nước; nước tinh khiết lấy đi các bước sóng khả kiến dài trước, và các thành phần khác làm đổi phổ ở các bước sóng khác.', v=3,
       ex=[E('Which constituent dominates the absorption in the red (650 to 700 nm), and which in the blue near 440 nm, according to the graph?',
             'Theo đồ thị, thành phần nào chi phối hấp thụ ở vùng đỏ (650 đến 700 nm), và thành phần nào ở vùng lam gần 440 nm?',
             ('Red: pure water. Blue near 440 nm: phytoplankton, detritus and dissolved colour together, which far exceed the absorption of pure water at that wavelength.',
@@ -46,10 +46,10 @@ SLIDES = [
             r'$$\begin{aligned}\text{UVB}&:\ \frac{20}{1}=20\\ \text{UVA}&:\ \frac{80}{7}=11.4\end{aligned}$$',
             chk=['close(20/1, 20)', 'close(80/7, 11.43, 0.01)'])]),
     S(4, ('The surface colour is regulated by the optical properties', 'Màu mặt biển do các tính chất quang học quyết định'),
-      'The same slide as page 2 with one more sentence: the surface ocean colour is regulated by the optical properties of the pure water and by those of the particulate and dissolved matter in the surface layer. '
-      'Say it slowly: colour is not a property of the water alone; it is the result of what is dissolved and suspended in it.',
-      'Cùng slide như trang 2 với thêm một câu: màu của mặt đại dương do các tính chất quang học của nước tinh khiết và của vật chất dạng hạt và hòa tan trong lớp mặt quyết định. '
-      'Nói chậm câu này: màu không chỉ là tính chất của nước; nó là kết quả của những gì hòa tan và lơ lửng trong nước.', v=2),
+      'The same slide as slide 2 with one more sentence: the surface ocean colour is regulated by the optical properties of the pure water and by those of the particulate and dissolved matter in the surface layer. '
+      'The sentence to keep: colour is not a property of the water alone; it is the result of what is dissolved and suspended in it.',
+      'Cùng slide như slide 2 với thêm một câu: màu của mặt đại dương do các tính chất quang học của nước tinh khiết và của vật chất dạng hạt và hòa tan trong lớp mặt quyết định. '
+      'Câu cần giữ lại: màu không chỉ là tính chất của nước; nó là kết quả của những gì hòa tan và lơ lửng trong nước.', v=2),
     S(5, ('Blue, green and brown waters', 'Nước xanh lam, xanh lục và nâu'),
       'Three statements. The clearest sea water absorbs red and transmits and scatters the shortest wavelengths, so it is blue. Phytoplankton contains chlorophyll and accessory pigments that absorb at other wavelengths and contribute to the green colour of the ocean. '
       'In coastal waters the inorganic suspended matter backscatters light and contributes the green, yellow and brown. The image is a satellite view of a river delta with sediment plumes.',
@@ -73,11 +73,11 @@ SLIDES = [
             'Ocean colour is the light that went in, interacted with the constituents and came out: the water-leaving signal.',
             'Màu đại dương là ánh sáng đã đi vào, tương tác với các thành phần và đi ra: tín hiệu rời mặt nước.')]),
     S(7, ('A photon detected from space', 'Một photon được phát hiện từ vũ trụ'),
-      'For a photon from the sea to be detected by a satellite it must first be scattered and then make it back out of the water. '
-      'Absorption therefore decreases the signal, scattering increases it. This one sentence is the physics behind the formula for the reflectance, proportional to scattering and inversely proportional to absorption:\n\n'
+      'For a photon from the sea to be detected by a satellite it must first be scattered, and in fact scattered backward, and then make it back out of the water. '
+      'Absorption therefore decreases the signal and backscattering increases it. This one sentence is the physics behind the formula for the reflectance, proportional to backscattering and inversely proportional to absorption:\n\n'
       r'$$R_{rs}\propto\frac{b_b}{a}$$',
-      'Để một photon từ biển được vệ tinh phát hiện, trước hết nó phải bị tán xạ rồi thoát ra khỏi nước. '
-      'Vì vậy hấp thụ làm giảm tín hiệu, tán xạ làm tăng. Câu này là vật lý đằng sau công thức của hệ số phản xạ, tỉ lệ thuận với tán xạ và tỉ lệ nghịch với hấp thụ:\n\n'
+      'Để một photon từ biển được vệ tinh phát hiện, trước hết nó phải bị tán xạ, thực ra là tán xạ ngược, rồi thoát ra khỏi nước. '
+      'Vì vậy hấp thụ làm giảm tín hiệu, tán xạ ngược làm tăng. Câu này là vật lý đằng sau công thức của hệ số phản xạ, tỉ lệ thuận với tán xạ ngược và tỉ lệ nghịch với hấp thụ:\n\n'
       r'$$R_{rs}\propto\frac{b_b}{a}$$', v=3,
       ex=[E('The reflectance is proportional to the backscattering divided by the absorption. If the backscattering stays the same and the absorption goes from 0.05 to 0.10 m⁻¹, by what factor does the reflectance change?',
             'Hệ số phản xạ tỉ lệ với tán xạ ngược chia cho hấp thụ. Nếu tán xạ ngược giữ nguyên và hấp thụ tăng từ 0,05 lên 0,10 m⁻¹ thì hệ số phản xạ đổi bao nhiêu lần?',
@@ -90,9 +90,9 @@ SLIDES = [
             'Hấp thụ tăng gấp đôi thì hệ số phản xạ giảm một nửa.',
             chk='close(0.05/0.10, 0.5, 1e-9)')]),
     S(8, ('Elements of radiometry', 'Các đại lượng bức xạ'),
-      'This page repeats radiance, emittance and the downwelling irradiance of the remote-sensing lecture, with the same formulas. The sketches show a cone of directions for the radiance, arrows leaving a surface for the emittance and arrows arriving on it for the irradiance. '
+      'This slide repeats radiance, emittance and the downwelling irradiance of the remote-sensing lecture, with the same formulas. The sketches show a cone of directions for the radiance, arrows leaving a surface for the emittance and arrows arriving on it for the irradiance. '
       'The integral for the irradiance is over the upper hemisphere of directions; the cosine accounts for the oblique incidence.',
-      'Trang này nhắc lại độ chói, độ phát xạ và độ rọi hướng xuống của bài viễn thám, với cùng công thức. Các hình phác cho thấy một nón hướng cho độ chói, các mũi tên rời bề mặt cho độ phát xạ và các mũi tên tới bề mặt cho độ rọi. '
+      'Slide này nhắc lại độ chói, độ xuất xạ (emittance) và độ rọi hướng xuống của bài viễn thám, với cùng công thức. Các hình phác cho thấy một nón hướng cho độ chói, các mũi tên rời bề mặt cho độ xuất xạ và các mũi tên tới bề mặt cho độ rọi. '
       'Tích phân của độ rọi lấy trên nửa cầu hướng phía trên; cosin tính đến việc tới xiên.', v=2,
       eq=['rad_def'],
       ex=[E('The Sun produces a normal-incidence irradiance of 1.50 W m⁻² nm⁻¹ at some wavelength. What downwelling irradiance does a horizontal surface receive when the Sun is at a zenith angle of 60 degrees?',
@@ -122,9 +122,9 @@ SLIDES = [
             r'$$\begin{aligned}E_o&=4\pi L=12.57\,\mathrm{W\,m^{-2}\,nm^{-1}}\\ E_d&=E_u=\pi L=3.14\,\mathrm{W\,m^{-2}\,nm^{-1}}\end{aligned}$$',
             chk=['close(4*pi*1, 12.566, 0.001)', 'close(pi*1, 3.1416, 0.0001)'])]),
     S(10, ('The radiative transfer equation', 'Phương trình truyền bức xạ'),
-      'The same equation as page 5 of the remote-sensing lecture: the change of the radiance along the path is minus the attenuation of the beam, plus the radiance scattered in from all directions, plus any source. '
+      'The same equation as slide 5 of the remote-sensing lecture and of the Marine Optics lecture: the change of the radiance along the path is minus the attenuation of the beam, plus the radiance scattered in from all directions, plus any source. '
       'The figure repeats the loss by scattering and by absorption and the gain by scattering. Here the equation is used to introduce the idea that the radiance in the water depends on the IOPs and on the boundary conditions.',
-      'Cùng phương trình như trang 5 của bài viễn thám: biến thiên của độ chói dọc đường đi bằng trừ đi sự suy giảm của chùm, cộng độ chói tán xạ tới từ mọi hướng, cộng nguồn nếu có. '
+      'Cùng phương trình như slide 5 của bài viễn thám và của bài quang học biển: biến thiên của độ chói dọc đường đi bằng trừ đi sự suy giảm của chùm, cộng độ chói tán xạ tới từ mọi hướng, cộng nguồn nếu có. '
       'Hình lặp lại phần mất do tán xạ và hấp thụ và phần thêm do tán xạ. Ở đây phương trình được dùng để đưa ra ý rằng độ chói trong nước phụ thuộc IOP và các điều kiện biên.', v=3,
       eq=['rte'],
       ex=[E('The absorption coefficient is 0.10 m⁻¹ and the scattering coefficient is 0.40 m⁻¹. Find the beam attenuation coefficient and the single-scattering albedo.',
@@ -140,11 +140,11 @@ SLIDES = [
             r'$$\omega_0=\frac{b}{c}=\frac{0.40}{0.50}=0.80$$',
             chk=['close(0.10+0.40, 0.50, 1e-9)', 'close(0.40/0.50, 0.80, 1e-9)'])]),
     S(11, ('The grand scheme', 'Sơ đồ tổng thể'),
-      'This one picture organises the course. Blue box: the inherent optical properties, which define the absorption and scattering of the water. Orange box: the boundary conditions at the sea surface and the bottom, needed to solve the equation. '
+      'This one picture organises the lecture. Blue box: the inherent optical properties, which define the absorption and scattering of the water. Orange box: the boundary conditions at the sea surface and the bottom, needed to solve the equation. '
       'Pink box: the radiative transfer equation, which relates the IOPs to the radiometric variables. Red box: the radiometric variables, the radiance and the irradiances, which describe the light. '
       'Green box: the apparent optical properties, which depend both on the IOPs and on the radiance distribution.\n\n'
       'The text at the left reads the same way: IOPs define the water; boundary conditions are needed to solve; the equation relates IOPs to light; the radiometric variables describe the light; the AOPs depend on both.',
-      'Một hình này sắp xếp cả môn học. Ô xanh lam: các tính chất quang học nội tại, định nghĩa hấp thụ và tán xạ của nước. Ô cam: điều kiện biên ở mặt biển và đáy, cần để giải phương trình. '
+      'Một hình này sắp xếp cả bài. Ô xanh lam: các tính chất quang học nội tại, định nghĩa hấp thụ và tán xạ của nước. Ô cam: điều kiện biên ở mặt biển và đáy, cần để giải phương trình. '
       'Ô hồng: phương trình truyền bức xạ, liên hệ IOP với các biến bức xạ. Ô đỏ: các biến bức xạ, độ chói và độ rọi, mô tả ánh sáng. '
       'Ô xanh lục: các tính chất quang học biểu kiến, phụ thuộc cả IOP và phân bố độ chói.\n\n'
       'Chữ bên trái đọc theo cùng thứ tự: IOP định nghĩa nước; cần điều kiện biên để giải; phương trình liên hệ IOP với ánh sáng; biến bức xạ mô tả ánh sáng; AOP phụ thuộc cả hai.', v=3,
@@ -164,9 +164,9 @@ SLIDES = [
            'IOP chỉ thuộc về nước; AOP còn phụ thuộc phân bố độ chói, như ô xanh lục nói.')]),
     S(12, ('Definition of apparent optical properties', 'Định nghĩa tính chất quang học biểu kiến'),
       'The definition has two conditions: an AOP depends both on the medium and on the directional structure of the radiance distribution, and it shows enough regular features and stability to be a useful descriptor of a water body. '
-      'The diagram groups the AOPs: reflectances (the irradiance reflectance as the ratio of upward to downward irradiance, the remote-sensing reflectance, the normalised reflectance), the average cosines, and the vertical attenuation coefficients Kd, Ku, K of the radiance and of the PAR.',
+      'The diagram groups the AOPs: reflectances (the irradiance reflectance as the upward irradiance divided by the downward irradiance, the remote-sensing reflectance, the normalised reflectance), the average cosines (how directional the light is: 1 for a vertical parallel beam), and the vertical attenuation coefficients Kd, Ku, K of the radiance and of the PAR.',
       'Định nghĩa có hai điều kiện: AOP phụ thuộc cả môi trường lẫn cấu trúc hướng của phân bố độ chói, và nó có đủ nét đều đặn và ổn định để làm đại lượng mô tả hữu ích cho một khối nước. '
-      'Sơ đồ nhóm các AOP: các hệ số phản xạ (hệ số phản xạ độ rọi là tỉ số độ rọi hướng lên trên hướng xuống, hệ số phản xạ viễn thám, hệ số phản xạ chuẩn hóa), các cosin trung bình, và các hệ số suy giảm theo phương thẳng đứng Kd, Ku, K của độ chói và của PAR.', v=3,
+      'Sơ đồ nhóm các AOP: các hệ số phản xạ (hệ số phản xạ độ rọi là độ rọi hướng lên chia cho độ rọi hướng xuống, hệ số phản xạ viễn thám, hệ số phản xạ chuẩn hóa), các cosin trung bình (cho biết ánh sáng có hướng rõ đến đâu: 1 với chùm song song thẳng đứng), và các hệ số suy giảm theo phương thẳng đứng Kd, Ku, K của độ chói và của PAR.', v=3,
       eq=['avgcos'],
       ex=[E('Just below the surface the downward irradiance is 1.00 and the upward irradiance is 0.04 (same units). Find the irradiance reflectance R.',
             'Ngay dưới mặt nước, độ rọi hướng xuống là 1,00 và độ rọi hướng lên là 0,04 (cùng đơn vị). Tìm hệ số phản xạ độ rọi R.',
@@ -194,10 +194,10 @@ SLIDES = [
            chk='close(pi/(2*pi), 0.5, 1e-9)')]),
     S(13, ('AOPs vary with depth', 'AOP thay đổi theo độ sâu'),
       'The title says it all: apparent optical properties vary with depth even when the profile of the IOPs is constant. The figure from Morel and Loisel (1998) has eight contour panels: the average cosines of the downwelling and upwelling light, the ratio Kd over a, and the reflectance, '
-      'drawn for two optical depths, near the surface and at one optical length, against the scattering over absorption ratio b/a (vertical axis) and η in percent (horizontal axis, as we read it).\n\n'
+      'drawn for two optical depths, near the surface and at one optical length, against the scattering over absorption ratio b/a (vertical axis) and a second parameter η in percent (horizontal axis).\n\n'
       'The lesson: always say at which depth, and with which Sun angle, an AOP was measured.',
       'Tiêu đề nói hết: các tính chất quang học biểu kiến thay đổi theo độ sâu ngay cả khi mặt cắt IOP không đổi. Hình của Morel và Loisel (1998) có tám ô đường đồng mức: cosin trung bình của ánh sáng hướng xuống và hướng lên, tỉ số Kd trên a, và hệ số phản xạ, '
-      'vẽ cho hai độ sâu quang học, gần mặt nước và ở một độ dài quang học, theo tỉ số tán xạ trên hấp thụ b/a (trục đứng) và η tính bằng phần trăm (trục ngang, theo cách chúng tôi đọc).\n\n'
+      'vẽ cho hai độ sâu quang học, gần mặt nước và ở một độ dài quang học, theo tỉ số tán xạ trên hấp thụ b/a (trục đứng) và một thông số thứ hai η tính bằng phần trăm (trục ngang).\n\n'
       'Bài học: luôn nói AOP được đo ở độ sâu nào và với góc Mặt Trời nào.', v=2,
       ex=[E('Why can an AOP change with depth in a perfectly homogeneous water?',
             'Vì sao một AOP có thể đổi theo độ sâu trong nước hoàn toàn đồng nhất?',
@@ -206,22 +206,22 @@ SLIDES = [
             'The IOPs are constant, the light field is not; this is the difference between IOPs and AOPs.',
             'IOP không đổi, trường ánh sáng thì đổi; đó là điểm khác nhau giữa IOP và AOP.')]),
     S(14, ('The diffuse attenuation coefficient Kd', 'Hệ số suy giảm khuếch tán Kd'),
-      'Kd is the diffuse attenuation of the downwelling irradiance: minus the relative rate of decrease of the irradiance with depth:\n\n'
+      'Kd is the diffuse attenuation coefficient of the downwelling irradiance: minus the relative rate of decrease of the irradiance with depth:\n\n'
       r'$$K_d=-\frac{1}{E_d}\frac{dE_d}{dz}$$' '\n\n'
       'It is a fundamental parameter for the light available to photosynthesis, for the classification of water types, '
       'for heat transfer in the upper layer and for visibility. Two models are shown: the simplified model of Sathyendranath and Platt, where Kd is the sum of absorption and backscattering divided by an average cosine:\n\n'
       r'$$K_d=\frac{a+b_b}{\mu_d}$$' '\n\n'
       'and the semi-analytical model of Lee et al. (2005), which adds a term for the Sun angle and one for the backscattering:\n\n'
       r'$$K_d=(1+0.005\,\theta_s)\,a+4.18\left(1-0.52\,e^{-10.8\,a}\right)b_b$$' '\n\n'
-      'Correction for the file: the definition is printed without the minus sign; with the minus sign Kd is positive, since the irradiance decreases with depth.',
-      'Kd là sự suy giảm khuếch tán của độ rọi hướng xuống: trừ đi tốc độ giảm tương đối của độ rọi theo độ sâu:\n\n'
+      'Note: the definition is printed on the slide without the minus sign; with the minus sign Kd is positive, since the irradiance decreases with depth.',
+      'Kd là hệ số suy giảm khuếch tán của độ rọi hướng xuống: trừ đi tốc độ giảm tương đối của độ rọi theo độ sâu:\n\n'
       r'$$K_d=-\frac{1}{E_d}\frac{dE_d}{dz}$$' '\n\n'
       'Đây là thông số cơ bản cho ánh sáng sẵn có cho quang hợp, cho phân loại loại nước, '
       'cho truyền nhiệt ở lớp trên và cho tầm nhìn. Hai mô hình được nêu: mô hình đơn giản của Sathyendranath và Platt, trong đó Kd là tổng hấp thụ và tán xạ ngược chia cho một cosin trung bình:\n\n'
       r'$$K_d=\frac{a+b_b}{\mu_d}$$' '\n\n'
       'và mô hình bán giải tích của Lee và cộng sự (2005), thêm một số hạng cho góc Mặt Trời và một số hạng cho tán xạ ngược:\n\n'
       r'$$K_d=(1+0.005\,\theta_s)\,a+4.18\left(1-0.52\,e^{-10.8\,a}\right)b_b$$' '\n\n'
-      'Sửa cho file: định nghĩa bị in thiếu dấu trừ; có dấu trừ thì Kd dương, vì độ rọi giảm theo độ sâu.', v=3,
+      'Lưu ý: định nghĩa in trên slide thiếu dấu trừ; có dấu trừ thì Kd dương, vì độ rọi giảm theo độ sâu.', v=3,
       why=('Kd decides how deep light goes: the euphotic depth, the Secchi depth and the heating of the surface layer follow from it.',
            'Kd quyết định ánh sáng xuống sâu tới đâu: độ sâu quang hợp, độ sâu đĩa Secchi và sự đốt nóng lớp mặt đều suy ra từ nó.'),
       eq=['kd_def', 'kd_sp', 'kd_lee'],
@@ -265,9 +265,9 @@ SLIDES = [
            chk='close((1+0.005*30)*0.05+4.18*(1-0.52*exp(-10.8*0.05))*0.002, 0.0633, 0.0001)')]),
     S(15, ('How the light passes through the water column', 'Ánh sáng đi qua cột nước thế nào'),
       'The IOCCG figure shows the downwelling irradiance entering the sea. In each layer part of it is absorbed by substances and particles, and part is scattered in all directions, forward and backward. '
-      'The backward scattering is the origin of the upwelling radiance that leaves the water and that the satellite sees. Use the figure to close the first half of the lecture: absorption lowers the signal, backscattering creates it.',
+      'The backward scattering is the origin of the upwelling radiance that leaves the water and that the satellite sees. This figure closes the first half of the lecture: absorption lowers the signal, backscattering creates it.',
       'Hình của IOCCG cho thấy độ rọi hướng xuống đi vào biển. Trong mỗi lớp, một phần bị hấp thụ bởi các chất và hạt, một phần bị tán xạ theo mọi hướng, tới trước và ra sau. '
-      'Tán xạ ra sau là nguồn gốc của độ chói hướng lên rời khỏi nước và được vệ tinh nhìn thấy. Dùng hình để kết thúc nửa đầu bài: hấp thụ làm giảm tín hiệu, tán xạ ngược tạo ra tín hiệu.', v=2,
+      'Tán xạ ra sau là nguồn gốc của độ chói hướng lên rời khỏi nước và được vệ tinh nhìn thấy. Hình này kết thúc nửa đầu bài: hấp thụ làm giảm tín hiệu, tán xạ ngược tạo ra tín hiệu.', v=2,
       ex=[E('Which of the two, forward or backward scattering, creates the water-leaving radiance, and why?',
             'Tán xạ tới trước hay tán xạ ra sau tạo nên độ chói rời mặt nước, và vì sao?',
             ('Backward scattering: it turns the downward light into upward light that can leave the sea; forward scattering keeps it going down.',

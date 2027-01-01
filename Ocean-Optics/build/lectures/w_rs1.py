@@ -8,7 +8,7 @@ LECTURE = dict(
            'the radiometric quantities (radiance, emittance, irradiance, reflectance), the radiative transfer equation, the three spectral processes, '
            'black-body radiation and the effect of the atmosphere. Plan: pages 1–2 in 5 minutes, pages 3–5 (the core, 25 minutes), pages 6–10 in 15 minutes.',
            'Bài này gồm mười trang đầu của bài giảng viễn thám: phần nào của phổ trả lời câu hỏi nào về đại dương, ba góc quan sát, '
-           'các đại lượng bức xạ (độ chói, độ phát xạ, độ rọi, hệ số phản xạ), phương trình truyền bức xạ, ba quá trình phổ, '
+           'các đại lượng bức xạ (độ chói, độ xuất xạ, độ rọi, hệ số phản xạ), phương trình truyền bức xạ, ba quá trình phổ, '
            'bức xạ vật đen và ảnh hưởng của khí quyển. Kế hoạch dạy: trang 1–2 trong 5 phút, trang 3–5 (trọng tâm, 25 phút), trang 6–10 trong 15 phút.'),
     books='Ocean Optics Web Book (Mobley et al.), chapters on radiometry; Sabins, Remote Sensing: Principles and Interpretation',
 )
@@ -18,11 +18,11 @@ SLIDES = [
       'Each remote-sensing question is asked in its own part of the electromagnetic spectrum. Ocean colour radiometry uses 400 to 865 nm, atmospheric applications 700 to 3500 nm, '
       'sea surface temperature the thermal infrared from 3.5 to 20 micrometres, and sea surface height microwaves: the Ku band at 13.6 GHz and the C band at 5.3 GHz.\n\n'
       'The rule behind the table: visible light and the near infrared give reflected sunlight, the thermal infrared gives the heat that the surface itself emits, and microwaves give a radar echo. '
-      'Point to the colour bar: the visible range is only a narrow slice, 400 to 700 nm.',
+      'The colour bar shows that the visible range is only a narrow slice, 400 to 700 nm.',
       'Mỗi câu hỏi của viễn thám được đặt ra ở một vùng riêng của phổ điện từ. Đo màu đại dương dùng 400 đến 865 nm, các ứng dụng khí quyển dùng 700 đến 3500 nm, '
-      'nhiệt độ mặt biển dùng hồng ngoại nhiệt từ 3,5 đến 20 micromet, còn độ cao mặt biển dùng vi sóng: băng Ku ở 13,6 GHz và băng C ở 5,3 GHz.\n\n'
+      'nhiệt độ mặt biển dùng hồng ngoại nhiệt từ 3,5 đến 20 micrômét, còn độ cao mặt biển dùng vi sóng: băng Ku ở 13,6 GHz và băng C ở 5,3 GHz.\n\n'
       'Quy tắc đằng sau bảng này: ánh sáng khả kiến và cận hồng ngoại cho ta ánh sáng mặt trời phản xạ, hồng ngoại nhiệt cho ta nhiệt mà chính bề mặt phát ra, và vi sóng cho ta tiếng vọng của radar. '
-      'Chỉ vào thanh màu: vùng khả kiến chỉ là một dải hẹp từ 400 đến 700 nm.', v=2,
+      'Thanh màu cho thấy vùng khả kiến chỉ là một dải hẹp từ 400 đến 700 nm.', v=2,
       why=('It links each application to its spectral range and to what is measured there (reflected, emitted or echo).',
            'Nó nối mỗi ứng dụng với dải phổ và với đại lượng đo được ở đó: phản xạ, phát xạ hay tiếng vọng.'),
       ex=[E('Convert the two altimeter frequencies of the slide into wavelengths: the Ku band at 13.6 GHz and the C band at 5.3 GHz. Use the speed of light\n\n' r'$$c=2.998\times10^{8}\,\mathrm{m\,s^{-1}}$$',
@@ -45,7 +45,7 @@ SLIDES = [
       'Nothing in the water changes, yet radiance changes with all three angles and with wavelength. This is why later pages talk about a bidirectional reflectance.',
       'Ba góc xác định hình học của mọi phép quan sát. Góc thiên đỉnh của nguồn đo từ phương thẳng đứng tới Mặt Trời, từ 0 đến 90 độ. '
       'Góc thiên đỉnh quan sát đo từ phương thẳng đứng tới hướng của cảm biến, cũng từ 0 đến 90 độ. Hiệu phương vị là góc giữa hai mặt phẳng thẳng đứng và chạy trọn vòng, từ 0 đến 360 độ.\n\n'
-      'Nước không đổi, nhưng độ chói đổi theo cả ba góc và theo bước sóng. Vì vậy các trang sau nói đến hệ số phản xạ hai chiều.', v=3,
+      'Nước không đổi, nhưng độ chói đổi theo cả ba góc và theo bước sóng. Vì vậy các trang sau nói đến hệ số phản xạ hai hướng.', v=3,
       ex=[E('Why do the two zenith angles stop at 90 degrees while the azimuth difference goes to 360 degrees?',
             'Vì sao hai góc thiên đỉnh chỉ tới 90 độ còn hiệu phương vị đi tới 360 độ?',
             ('A zenith angle above 90 degrees would point below the horizon, where the Sun is not visible and the sensor looks into the sea; the azimuth is a rotation around the vertical and can be any value.',
@@ -53,14 +53,14 @@ SLIDES = [
             'Zenith angles are measured from the vertical in the upper half space, so 0 to 90 degrees covers everything above the horizon. The azimuth difference is a rotation about the vertical axis; a full turn is 360 degrees.',
             'Góc thiên đỉnh đo từ phương thẳng đứng trong nửa không gian phía trên nên 0 đến 90 độ phủ hết phần trên đường chân trời. Hiệu phương vị là phép quay quanh trục thẳng đứng; một vòng đầy là 360 độ.')]),
     S(3, ('Elements of radiometry', 'Các đại lượng bức xạ'),
-      'Four quantities carry the whole course. Radiance is power per unit area, per unit solid angle, in one direction, in watts per square metre per steradian. '
-      'Emittance is the integral of radiance times the cosine of the angle over the half space, in watts per square metre. '
+      'Four quantities appear in almost every formula of the course. Radiance is power per unit area, per unit solid angle, in one direction, in watts per square metre per steradian. '
+      'Emittance (radiant exitance) is the integral of radiance times the cosine of the angle over the half space, in watts per square metre. '
       'The downwelling irradiance Ed has the same form, but for light arriving from the Sun and sky. The remote-sensing reflectance is the ratio of the water-leaving radiance to the downwelling irradiance, in inverse steradians.\n\n'
-      'Teach the cosine: a beam at a slant spreads over a larger area, so the weight is the cosine of the angle. The last line of this page is cut off in the file; the full definition is given on page 16 of the IOP–AOP slides.',
-      'Bốn đại lượng mang cả môn học. Độ chói là công suất trên một đơn vị diện tích, trên một đơn vị góc khối, theo một hướng, đơn vị oát trên mét vuông trên steradian. '
-      'Độ phát xạ là tích phân của độ chói nhân với cosin của góc trên nửa không gian, đơn vị oát trên mét vuông. '
+      'The cosine is there because a beam at a slant spreads over a larger area, so the weight is the cosine of the angle. The last line of this page is cut off on the slide; the full definition is given on page 16 of the IOP–AOP slides.',
+      'Bốn đại lượng có mặt trong hầu hết công thức của môn học. Độ chói là công suất trên một đơn vị diện tích, trên một đơn vị góc khối, theo một hướng, đơn vị oát trên mét vuông trên steradian. '
+      'Độ xuất xạ (emittance, một số giáo trình gọi là độ phát xạ) là tích phân của độ chói nhân với cosin của góc trên nửa không gian, đơn vị oát trên mét vuông. '
       'Độ rọi hướng xuống Ed có cùng dạng nhưng cho ánh sáng tới từ Mặt Trời và bầu trời. Hệ số phản xạ viễn thám là tỉ số giữa độ chói rời mặt nước và độ rọi hướng xuống, đơn vị nghịch đảo steradian.\n\n'
-      'Hãy giải thích cosin: chùm xiên trải ra trên diện tích lớn hơn nên trọng số là cosin của góc. Dòng cuối của trang này bị cắt trong file; định nghĩa đầy đủ nằm ở trang 16 của slide IOP–AOP.', v=3,
+      'Có cosin vì chùm xiên trải ra trên diện tích lớn hơn nên trọng số là cosin của góc. Dòng cuối của trang này bị cắt trên slide; định nghĩa đầy đủ nằm ở trang 16 của slide IOP–AOP.', v=3,
       why=('Radiance, irradiance and the reflectance are used in every later formula; mixing up their units is the most common error.',
            'Độ chói, độ rọi và hệ số phản xạ có mặt trong mọi công thức sau này; nhầm đơn vị của chúng là lỗi phổ biến nhất.'),
       eq=['rad_def', 'rrs_def'],
@@ -86,11 +86,11 @@ SLIDES = [
            r'$$R_{rs}=\frac{0.012}{1.50}=0.0080\,\mathrm{sr^{-1}}$$' '\n\n'
            'Đơn vị là sr⁻¹ vì độ chói mang một nghịch đảo steradian còn độ rọi thì không.',
            chk='close(0.012/1.50, 0.0080, 1e-6)')]),
-    S(4, ('The bidirectional reflectance distribution function', 'Hàm phân bố phản xạ hai chiều (BRDF)'),
+    S(4, ('The bidirectional reflectance distribution function', 'Hàm phân bố phản xạ hai hướng (BRDF)'),
       'The BRDF is the ratio of radiance to irradiance, and it describes how the same surface looks different from different directions. '
       'The polar diagrams show the upward radiance divided by the upward irradiance just under the surface, for a Sun overhead and a Sun at 60 degrees. '
       'With only two scattering events on average the pattern is irregular and depends strongly on the Sun; after 121 events it becomes smooth. The grey sector is the Snell cone: only light inside it can leave the water.\n\n'
-      'Message for the student: one reflectance number is meaningless without the geometry that goes with it.',
+      'Remember: one reflectance number is meaningless without the geometry that goes with it.',
       'BRDF là tỉ số giữa độ chói và độ rọi, và nó mô tả việc cùng một bề mặt trông khác nhau khi nhìn từ các hướng khác nhau. '
       'Các giản đồ cực cho thấy độ chói hướng lên chia cho độ rọi hướng lên ngay dưới mặt nước, với Mặt Trời ở thiên đỉnh và với Mặt Trời ở 60 độ. '
       'Khi trung bình chỉ có hai lần tán xạ, hình dạng không đều và phụ thuộc mạnh vào Mặt Trời; sau 121 lần nó trở nên trơn. Vùng xám là nón Snell: chỉ ánh sáng nằm trong nón mới thoát khỏi nước.\n\n'
@@ -102,14 +102,14 @@ SLIDES = [
             'Each scattering event randomises the direction a little. After many events the radiance distribution is close to the same whatever the Sun position, so the BRDF correction is smaller.',
             'Mỗi lần tán xạ làm hướng đi ngẫu nhiên hơn một chút. Sau nhiều lần, phân bố độ chói gần như như nhau dù Mặt Trời ở đâu, nên hiệu chỉnh BRDF nhỏ hơn.')]),
     S(5, ('The radiative transfer equation', 'Phương trình truyền bức xạ'),
-      'This is the master equation of the course. A beam of radiance L travels a small distance dr in the water. It loses light by scattering out of the beam, which is b, and by absorption, which is a. '
+      'This is the equation behind the whole course. A beam of radiance L travels a small distance dr in the water. It loses light by scattering out of the beam, which is b, and by absorption, which is a. '
       'The two losses add up to the beam attenuation coefficient c. It also gains light that other beams scatter into its direction, written as the integral of the volume scattering function, plus a source term S for light created in the water.\n\n'
-      'Read the figure with the class: black arrow L enters, the thin arrows show the two losses, the lower arrow the gain. Warn that the slide prints a factor 2π in front of the integral while the textbook writes the integral over the whole sphere without it; the two conventions differ in how β is defined.',
-      'Đây là phương trình chủ của môn học. Một chùm có độ chói L đi một đoạn nhỏ dr trong nước. Nó mất ánh sáng do tán xạ ra khỏi chùm, ký hiệu b, và do hấp thụ, ký hiệu a. '
+      'In the figure, the black arrow L enters, the thin arrows show the two losses, the lower arrow the gain. Note that the slide prints a factor 2π in front of the integral while the textbook writes the integral over the whole sphere without it; the two conventions differ in how β is defined.',
+      'Đây là phương trình nền tảng của cả môn học. Một chùm có độ chói L đi một đoạn nhỏ dr trong nước. Nó mất ánh sáng do tán xạ ra khỏi chùm, ký hiệu b, và do hấp thụ, ký hiệu a. '
       'Hai phần mất cộng lại thành hệ số suy giảm chùm c. Nó cũng nhận thêm ánh sáng do các chùm khác tán xạ vào hướng của nó, viết thành tích phân của hàm tán xạ thể tích, cộng với số hạng nguồn S cho ánh sáng sinh ra trong nước.\n\n'
-      'Hãy đọc hình cùng lớp: mũi tên đen L đi vào, các mũi tên mảnh là hai phần mất, mũi tên phía dưới là phần được thêm. Lưu ý slide in thừa số 2π trước tích phân còn giáo trình viết tích phân trên cả mặt cầu mà không có thừa số đó; hai quy ước khác nhau ở cách định nghĩa β.', v=3,
-      why=('Every optical property of the course is a term of this equation; a, b and c are defined by it.',
-           'Mọi tính chất quang học trong môn học là một số hạng của phương trình này; a, b và c được định nghĩa từ nó.'),
+      'Trên hình, mũi tên đen L đi vào, các mũi tên mảnh là hai phần mất, mũi tên phía dưới là phần được thêm. Lưu ý slide in thừa số 2π trước tích phân còn giáo trình viết tích phân trên cả mặt cầu mà không có thừa số đó; hai quy ước khác nhau ở cách định nghĩa β.', v=3,
+      why=('The coefficients a, b and c, the basic optical properties of the course, are defined by this equation.',
+           'Các hệ số a, b và c, những tính chất quang học cơ bản của môn học, được định nghĩa từ phương trình này.'),
       eq=['rte', 'beer'],
       ex=[E('The absorption coefficient is 0.05 m⁻¹ and the scattering coefficient is 0.30 m⁻¹. Find c, and the fraction of a collimated beam that is still unscattered and unabsorbed after 10 m.',
             'Hệ số hấp thụ là 0,05 m⁻¹ và hệ số tán xạ là 0,30 m⁻¹. Tính c và phần của một chùm song song vẫn chưa bị tán xạ hay hấp thụ sau 10 m.',
@@ -131,10 +131,10 @@ SLIDES = [
            'Chỉ những mũi tên đi ra khỏi chùm được tính vào c. Mũi tên đi vào chùm từ hướng khác là số hạng thêm vào trong tích phân.')]),
     S(6, ('The three main spectral processes', 'Ba quá trình phổ chính'),
       'Light meets matter in three ways. Scattering changes its direction and covers reflection, refraction and diffraction. Absorption removes the photon, and most of its energy becomes heat. '
-      'Emission can follow absorption at a longer wavelength, for example fluorescence of chlorophyll. Draw the three small diagrams for the reflection at a surface between two media, the bending of the ray when it enters the second medium, and the spreading behind an edge.\n\n'
+      'Emission can follow absorption at a longer wavelength, for example fluorescence of chlorophyll. The three small diagrams show the reflection at a surface between two media, the bending of the ray when it enters the second medium, and the spreading behind an edge.\n\n'
       'Precision: the slide says that absorption "is followed by" emission; in reality only a small part of the absorbed energy comes back as light.',
       'Ánh sáng gặp vật chất theo ba cách. Tán xạ đổi hướng của nó, gồm phản xạ, khúc xạ và nhiễu xạ. Hấp thụ lấy mất photon và phần lớn năng lượng của nó thành nhiệt. '
-      'Phát xạ có thể xảy ra sau hấp thụ ở bước sóng dài hơn, ví dụ huỳnh quang của chlorophyll. Hãy vẽ ba sơ đồ nhỏ: phản xạ ở mặt phân cách hai môi trường, tia bị gãy khi vào môi trường thứ hai, và sự loe ra sau một mép chắn.\n\n'
+      'Phát xạ có thể xảy ra sau hấp thụ ở bước sóng dài hơn, ví dụ huỳnh quang của chlorophyll. Ba sơ đồ nhỏ cho thấy phản xạ ở mặt phân cách hai môi trường, tia bị gãy khi vào môi trường thứ hai, và sự loe ra sau một mép chắn.\n\n'
       'Lưu ý độ chính xác: slide nói hấp thụ “được theo sau bởi” phát xạ; thực tế chỉ một phần nhỏ năng lượng hấp thụ quay lại thành ánh sáng.', v=2,
       ex=[E('A photon of wavelength 440 nm is absorbed and a photon of longer wavelength is re-emitted. Compute the energy of the absorbed photon and explain why the emitted wavelength cannot be shorter.',
             'Một photon bước sóng 440 nm bị hấp thụ và một photon bước sóng dài hơn được phát lại. Tính năng lượng photon bị hấp thụ và giải thích vì sao bước sóng phát ra không thể ngắn hơn.',
@@ -149,11 +149,11 @@ SLIDES = [
     S(7, ('Black-body radiation: Planck, Stefan and Wien', 'Bức xạ vật đen: Planck, Stefan và Wien'),
       'Planck’s law gives the spectral radiance of a black body, and it depends on the temperature only. Integrating it over all wavelengths gives the Stefan–Boltzmann law: the emittance grows with the fourth power of the temperature. '
       'Differentiating it gives Wien’s law: the wavelength of the maximum is 2898 micrometre kelvin divided by the temperature.\n\n'
-      'Use the plot with curves at 200, 250, 300 and 350 K: warmer curves are higher and peak further to the left. Two corrections for the file: the name is Stefan, not "Stephan", and the exponent of Planck’s law is typeset ambiguously; the correct exponent is\n\n'
+      'On the plot, the curves at 200, 250, 300 and 350 K get higher as they warm and peak further to the left. The slide spells Stefan as “Stephan” and typesets the exponent of Planck’s law ambiguously; the correct exponent is\n\n'
       r'$$\frac{hc}{\lambda kT}$$',
-      'Định luật Planck cho độ chói phổ của vật đen, và nó chỉ phụ thuộc nhiệt độ. Lấy tích phân theo mọi bước sóng ta được định luật Stefan–Boltzmann: độ phát xạ tăng theo lũy thừa bốn của nhiệt độ. '
-      'Lấy đạo hàm ta được định luật Wien: bước sóng cực đại bằng 2898 micromet kelvin chia cho nhiệt độ.\n\n'
-      'Dùng đồ thị có các đường 200, 250, 300 và 350 K: đường nóng hơn thì cao hơn và đỉnh lệch sang trái. Hai chỗ sửa cho file: tên đúng là Stefan chứ không phải “Stephan”, và số mũ của định luật Planck được dàn chữ mơ hồ; số mũ đúng là\n\n'
+      'Định luật Planck cho độ chói phổ của vật đen, và nó chỉ phụ thuộc nhiệt độ. Lấy tích phân theo mọi bước sóng ta được định luật Stefan–Boltzmann: độ xuất xạ tăng theo lũy thừa bốn của nhiệt độ. '
+      'Lấy đạo hàm ta được định luật Wien: bước sóng cực đại bằng 2898 micrômét kelvin chia cho nhiệt độ.\n\n'
+      'Trên đồ thị, các đường 200, 250, 300 và 350 K cao dần khi nóng lên và đỉnh lệch sang trái. Slide viết tên Stefan thành “Stephan” và dàn chữ số mũ của định luật Planck mơ hồ; số mũ đúng là\n\n'
       r'$$\frac{hc}{\lambda kT}$$', v=3,
       why=('Wien and Stefan–Boltzmann explain why the Sun is seen by reflection in the visible and the Earth is seen by its own emission in the thermal infrared.',
            'Wien và Stefan–Boltzmann giải thích vì sao Mặt Trời được nhìn qua phản xạ ở vùng khả kiến còn Trái Đất được nhìn qua phát xạ riêng ở hồng ngoại nhiệt.'),
@@ -205,7 +205,7 @@ SLIDES = [
       'The lower figure shows the percentage of light transmitted across the whole spectrum. Where the transmission is high we have a window: the visible, parts of the near infrared, the thermal infrared between about 8 and 12 micrometres, and the microwaves.\n\n'
       'Sensors are designed to look through the windows. This is why the bands of ocean-colour sensors are placed between the absorption features.',
       'Hình trên cho thấy phổ Mặt Trời ngoài khí quyển và ở mực nước biển; các chỗ lõm là hấp thụ của ozone, oxy, hơi nước và carbon dioxide. '
-      'Hình dưới cho thấy phần trăm ánh sáng truyền qua trên toàn phổ. Nơi độ truyền qua cao là một cửa sổ: vùng khả kiến, một số đoạn cận hồng ngoại, hồng ngoại nhiệt khoảng từ 8 đến 12 micromet, và vi sóng.\n\n'
+      'Hình dưới cho thấy phần trăm ánh sáng truyền qua trên toàn phổ. Nơi độ truyền qua cao là một cửa sổ: vùng khả kiến, một số đoạn cận hồng ngoại, hồng ngoại nhiệt khoảng từ 8 đến 12 micrômét, và vi sóng.\n\n'
       'Cảm biến được thiết kế để nhìn qua các cửa sổ. Vì thế các băng của cảm biến màu đại dương nằm giữa các vạch hấp thụ.', v=2,
       ex=[E('Why does a sea-surface-temperature sensor use the window between 8 and 12 micrometres rather than the visible?',
             'Vì sao cảm biến nhiệt độ mặt biển dùng cửa sổ từ 8 đến 12 micromet mà không dùng vùng khả kiến?',
@@ -228,7 +228,7 @@ SLIDES = [
             'Chính trang này nói kích thước, hình dạng, tính không đồng nhất và cấu trúc thẳng đứng đều quan trọng. Chất khí có phổ hấp thụ cố định, còn tập hợp aerosol thì không.')]),
     S(10, ('Aerosols and cloud crystals', 'Aerosol và tinh thể mây'),
       'Electron-microscope images show how varied the particles are: mineral grains, soot clusters, sea-salt crystals, and the star-shaped ice crystals of cirrus clouds below. '
-      'Nothing to compute here; the message is that a single spherical particle is a poor model for most of them, which will matter again for the polarisation of pages 38 and 39.',
+      'There is nothing to compute here; the point is that a single spherical particle is a poor model for most of them, which will matter again for the polarisation of pages 38 and 39.',
       'Ảnh kính hiển vi điện tử cho thấy các hạt đa dạng thế nào: hạt khoáng, cụm bồ hóng, tinh thể muối biển, và các tinh thể băng hình sao của mây ti ở phía dưới. '
-      'Không có gì để tính ở đây; thông điệp là một hạt cầu đơn lẻ là mô hình nghèo nàn cho phần lớn chúng, điều này sẽ quay lại ở phần phân cực ở trang 38 và 39.', v=1),
+      'Không có gì để tính ở đây; điều cần nhớ là một hạt cầu đơn lẻ là mô hình nghèo nàn cho phần lớn chúng, điều này sẽ quay lại ở phần phân cực ở trang 38 và 39.', v=1),
 ]

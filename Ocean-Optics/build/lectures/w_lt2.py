@@ -21,14 +21,14 @@ SLIDES = [
       r'$$T_r=\frac{1-\rho}{n_w^{2}}\approx0.54$$' '\n\n'
       'The last line gives the reflectance rho, equal to pi times Rrs:\n\n'
       r'$$\rho=\pi R_{rs}$$' '\n\n'
-      'Caution for the file: the letter rho is used for two things on this page, the Fresnel reflection coefficient inside Tr and the reflectance rho of the last line. Say which one you mean.',
+      'Note that the letter rho is used for two different things here: the Fresnel reflection coefficient inside Tr and the reflectance rho of the last line. Keep them apart.',
       'Các tỉ số phản xạ (hướng lên trên hướng xuống) được vẽ bên trái cùng các thiết bị đo chúng. Hệ số phản xạ viễn thám là độ chói rời mặt nước chia cho độ rọi hướng xuống, cả hai ngay trên mặt nước, đơn vị nghịch đảo steradian:\n\n'
       r'$$R_{rs}=\frac{L_w}{E_d}$$' '\n\n'
       'Để đi từ độ chói ngay dưới mặt nước tới độ chói ngay trên mặt nước, nhân với độ truyền qua Tr của mặt phân cách, bằng một trừ hệ số phản xạ Fresnel chia cho bình phương chiết suất của nước:\n\n'
       r'$$T_r=\frac{1-\rho}{n_w^{2}}\approx0.54$$' '\n\n'
       'Dòng cuối cho hệ số phản xạ rho, bằng pi nhân Rrs:\n\n'
       r'$$\rho=\pi R_{rs}$$' '\n\n'
-      'Lưu ý cho file: chữ rho dùng cho hai việc trên trang này, hệ số phản xạ Fresnel trong Tr và hệ số phản xạ rho ở dòng cuối. Hãy nói rõ bạn dùng cái nào.', v=3,
+      'Lưu ý rằng chữ rho được dùng cho hai việc khác nhau ở đây: hệ số phản xạ Fresnel trong Tr và hệ số phản xạ rho ở dòng cuối. Đừng nhầm hai cái này.', v=3,
       eq=['rrs_def', 'rrs_surf'],
       ex=[E('For a flat sea surface at normal incidence, the Fresnel reflection is 0.0211 and the refractive index of water is 1.34. Find the transmittance Tr of the interface.',
             'Với mặt biển phẳng ở tới vuông góc, phản xạ Fresnel là 0,0211 và chiết suất của nước là 1,34. Tìm độ truyền qua Tr của mặt phân cách.',
@@ -68,13 +68,13 @@ SLIDES = [
       r'$$R_{rs}=G\,\frac{b_b}{a},\qquad G=0.54\,\frac{f}{Q}$$' '\n\n'
       'where f/Q depends on the illumination. The plot gives six Rrs spectra, labelled a to f, with a, b, c and e from Case 2 waters and d and f from Case 1 waters. '
       'The red frame ends with the key sentence: the marine reflectance is the input parameter for ocean colour remote sensing.\n\n'
-      'Warn the class: the compact form with bb over a is only a first approximation; page 19 uses bb over the sum of a and bb:\n\n'
+      'The compact form with bb over a is only a first approximation; slide 19 uses bb over the sum of a and bb:\n\n'
       r'$$\frac{b_b}{a+b_b}$$',
       'Hệ số phản xạ bề mặt phụ thuộc tán xạ ngược và hấp thụ của các hợp chất hoạt động quang học. Ở dạng gọn, hệ số phản xạ bằng thừa số G nhân với tỉ số tán xạ ngược trên hấp thụ:\n\n'
       r'$$R_{rs}=G\,\frac{b_b}{a},\qquad G=0.54\,\frac{f}{Q}$$' '\n\n'
       'trong đó f/Q phụ thuộc chiếu sáng. Đồ thị cho sáu phổ Rrs, ký hiệu a đến f, với a, b, c và e là nước Case 2 và d và f là nước Case 1. '
       'Khung đỏ kết thúc bằng câu then chốt: hệ số phản xạ biển là thông số đầu vào của viễn thám màu đại dương.\n\n'
-      'Cảnh báo lớp: dạng gọn với bb trên a chỉ là xấp xỉ bậc nhất; trang 19 dùng bb trên tổng của a và bb:\n\n'
+      'Dạng gọn với bb trên a chỉ là xấp xỉ bậc nhất; slide 19 dùng bb trên tổng của a và bb:\n\n'
       r'$$\frac{b_b}{a+b_b}$$', v=3,
       eq=['rrs_g'],
       ex=[E('Take\n\n'
@@ -117,11 +117,11 @@ SLIDES = [
       'The reflectance is a factor f prime over Q, between 0.085 and 0.1, times the sum of the backscattering of water and particles, divided by the sum of the same backscattering plus the absorption of water, phytoplankton, non-algal particles and dissolved matter:\n\n'
       r'$$R_{rs}=\frac{f^{\prime}}{Q}\,\frac{b_{b,w}+b_{b,p}}{\left(b_{b,w}+b_{b,p}\right)+\left(a_w+a_{ph}+a_{np}+a_{ds}\right)}$$' '\n\n'
       'The braces tell which terms belong to scattering and which to absorption. At left, the spectra a to f give the typical shapes; the right plot shows the absorption spectra of water, phytoplankton, non-algal particles and CDOM.\n\n'
-      'Note for the file: other parts of the course use other constants (0.54 f/Q on page 18; a different product in the practical workbook); they are different conventions, so do not mix them.',
+      'The constant here is not the 0.54 f/Q of slide 18: they belong to different conventions, so do not mix them.',
       'Hệ số phản xạ bằng thừa số f phẩy trên Q, từ 0,085 đến 0,1, nhân với tổng tán xạ ngược của nước và hạt, chia cho tổng cùng tán xạ ngược đó cộng hấp thụ của nước, thực vật phù du, hạt phi tảo và chất hòa tan:\n\n'
       r'$$R_{rs}=\frac{f^{\prime}}{Q}\,\frac{b_{b,w}+b_{b,p}}{\left(b_{b,w}+b_{b,p}\right)+\left(a_w+a_{ph}+a_{np}+a_{ds}\right)}$$' '\n\n'
       'Các ngoặc cho biết số hạng nào thuộc tán xạ và số hạng nào thuộc hấp thụ. Bên trái, các phổ a đến f cho biết các dạng điển hình; đồ thị bên phải là phổ hấp thụ của nước, thực vật phù du, hạt phi tảo và CDOM.\n\n'
-      'Ghi chú cho file: các phần khác của môn học dùng hằng số khác (0,54 f/Q ở trang 18; một tích khác trong bảng tính thực hành); đó là các quy ước khác nhau, đừng trộn chúng.', v=3,
+      'Hằng số ở đây không phải 0,54 f/Q của slide 18: đó là các quy ước khác nhau, đừng trộn chúng.', v=3,
       why=('This formula is the starting point of every semi-analytical algorithm of the next lecture.',
            'Công thức này là điểm xuất phát của mọi thuật toán bán giải tích ở bài sau.'),
       eq=['rrs_full'],
@@ -173,7 +173,7 @@ SLIDES = [
       'The satellite gives the reflectance; everything else has to be obtained by inversion.',
       'Một tam giác có ba đỉnh: các thành phần trong nước (thực vật phù du, mảnh vụn, CDOM, trầm tích), các tính chất quang học nội tại (hấp thụ và tán xạ ngược) và các tính chất quang học biểu kiến, tức màu đại dương, hệ số phản xạ. '
       'Mô hình thuận đi từ các thành phần tới IOP và từ IOP tới hệ số phản xạ; mô hình nghịch đi theo chiều ngược lại, từ hệ số phản xạ về IOP và các thành phần. '
-      'Vệ tinh cho hệ số phản xạ; mọi thứ khác phải lấy bằng phép nghịch.', v=3,
+      'Vệ tinh cho hệ số phản xạ; mọi thứ khác phải suy ra bằng phép nghịch đảo (inversion).', v=3,
       ex=[E('Which direction of the triangle is used to simulate a spectrum, and which to retrieve chlorophyll from a satellite image?',
             'Chiều nào của tam giác dùng để mô phỏng một phổ, chiều nào dùng để tìm chlorophyll từ ảnh vệ tinh?',
             ('Simulation: forward (constituents to IOPs to reflectance). Retrieval: inverse (reflectance to IOPs to constituents).',
@@ -182,10 +182,10 @@ SLIDES = [
             'Chiều thuận theo vật lý của sơ đồ tổng thể; chiều nghịch là bài toán ước lượng và có thể có nhiều nghiệm.')]),
     S(21, ('A synthetic optical database', 'Cơ sở dữ liệu quang học tổng hợp'),
       'The slide cites the synthetic optical database of Loisel, Jorge, Reynolds and Stramski, published in Earth System Science Data in 2023, and the data set that goes with it. '
-      'On the left three panels (a, b, c) show the downwelling irradiance as a function of wavelength and depth for three water types, with a black line that marks a characteristic depth (we read it as the euphotic depth). '
+      'On the left three panels (a, b, c) show the downwelling irradiance as a function of wavelength and depth for three water types, with a black line that marks a characteristic depth (probably the euphotic depth). '
       'On the right is the table of the symbols, variables and units of the database; among them the euphotic depth, where the photosynthetically available radiation falls to 1 percent, and the first optical depth, where the irradiance falls to 36.8 percent of its surface value.',
       'Slide dẫn cơ sở dữ liệu quang học tổng hợp của Loisel, Jorge, Reynolds và Stramski, công bố trên Earth System Science Data năm 2023, và bộ dữ liệu đi kèm. '
-      'Bên trái ba ô (a, b, c) cho thấy độ rọi hướng xuống theo bước sóng và độ sâu cho ba loại nước, với một đường đen đánh dấu một độ sâu đặc trưng (chúng tôi đọc nó là độ sâu quang hợp). '
+      'Bên trái ba ô (a, b, c) cho thấy độ rọi hướng xuống theo bước sóng và độ sâu cho ba loại nước, với một đường đen đánh dấu một độ sâu đặc trưng (nhiều khả năng là độ sâu quang hợp). '
       'Bên phải là bảng ký hiệu, biến và đơn vị của cơ sở dữ liệu; trong đó có độ sâu quang hợp, nơi bức xạ hữu dụng cho quang hợp giảm còn 1 phần trăm, và độ sâu quang học thứ nhất, nơi độ rọi giảm còn 36,8 phần trăm giá trị mặt nước.', v=2,
       ex=[E('For a diffuse attenuation coefficient of the PAR of 0.060 m⁻¹, find the euphotic depth (1 percent) and the first optical depth (36.8 percent).',
             'Với hệ số suy giảm khuếch tán của PAR là 0,060 m⁻¹, tìm độ sâu quang hợp (1 phần trăm) và độ sâu quang học thứ nhất (36,8 phần trăm).',
@@ -222,10 +222,10 @@ SLIDES = [
     S(23, ('Introduction of the practical session', 'Giới thiệu buổi thực hành'),
       'The practical session uses an Excel model named MORS-OCMODEL, made by Kevin Ruddick of the MUMM institute within the HYPERTEACH project. The screenshot shows the input sliders for the constituents, the absorption and backscattering plots, '
       'and the reflectance plot where the curves of four samples can be saved and compared. The model puts into practice the formulas of this lecture: constituents to IOPs to reflectance.\n\n'
-      'The solutions of the practical are not published on this site; use this page only to see how the formulas of slides 16 to 19 are used.',
+      'This page shows how the formulas of slides 16 to 19 are used in the workbook; the solutions of the practical are not published on this site.',
       'Buổi thực hành dùng một mô hình Excel tên MORS-OCMODEL, do Kevin Ruddick của viện MUMM làm trong dự án HYPERTEACH. Ảnh chụp cho thấy các thanh trượt đầu vào cho các thành phần, đồ thị hấp thụ và tán xạ ngược, '
       'và đồ thị hệ số phản xạ nơi đường cong của bốn mẫu có thể được lưu và so sánh. Mô hình đưa vào thực hành các công thức của bài này: thành phần tới IOP tới hệ số phản xạ.\n\n'
-      'Lời giải của buổi thực hành không đăng trên trang này; chỉ dùng trang này để thấy các công thức ở slide 16 đến 19 được dùng thế nào.', v=2),
+      'Trang này cho thấy các công thức ở slide 16 đến 19 được dùng thế nào trong bảng tính; lời giải của buổi thực hành không được đăng trên trang web này.', v=2),
     S(24, ('Questions of the practical session', 'Các câu hỏi của buổi thực hành'),
       'Four questions: how increasing non-algal particles (to 1, 10 and 100 g m⁻³) changes absorption, backscattering and reflectance; for low NAP and CDOM how an increase of chlorophyll moves the wavelength of the maximum reflectance and how a human eye would see it; '
       'which combination of chlorophyll, NAP and CDOM reproduces a low-reflectance blue curve; and which reproduces a medium-reflectance green curve.\n\n'

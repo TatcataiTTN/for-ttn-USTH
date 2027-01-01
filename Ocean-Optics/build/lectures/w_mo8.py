@@ -18,11 +18,11 @@ SLIDES = [
       'The title is "Obtaining POC from beam-c (660)". The SOLO float, the "carbon explorer", carries a transmissometer (a POC sensor, as the drawing says). The results are from Bishop et al. (2002): two phytoplankton blooms in the North Pacific following a dust deposition event (the slide asks whether it is iron fertilisation); '
       'the SeaWiFS chlorophyll and the POC co-vary; and the co-variation of the blooms and the stratification, with high Chl/C ratios, is noted (the slide asks whether it is a vernal bloom). '
       'The panels give the TOMS aerosol index (A), the PAR and the water column (B), temperature and salinity (C), and POC with chlorophyll (D) against the days of the year 2001.\n\n'
-      'Message: the beam attenuation at 660 nm is converted into POC (slide 66), so a float can follow the carbon of a bloom.',
+      'The beam attenuation at 660 nm is converted into POC (slide 66), so a float can follow the carbon of a bloom.',
       'Tiêu đề là “Lấy POC từ beam-c (660)”. Float SOLO, “carbon explorer”, mang một máy đo độ truyền qua (cảm biến POC, như hình vẽ ghi). Kết quả từ Bishop và cs. (2002): hai đợt nở hoa thực vật phù du ở Bắc Thái Bình Dương sau một sự kiện lắng đọng bụi (slide hỏi có phải bón sắt hay không); '
       'chlorophyll SeaWiFS và POC biến thiên cùng nhau; và ghi nhận sự biến thiên cùng nhau của các đợt nở hoa và sự phân tầng, với tỉ số Chl/C cao (slide hỏi có phải nở hoa mùa xuân hay không). '
       'Các ô cho chỉ số aerosol TOMS (A), PAR và cột nước (B), nhiệt độ và độ mặn (C), và POC với chlorophyll (D) theo ngày trong năm 2001.\n\n'
-      'Thông điệp: suy giảm chùm ở 660 nm được đổi thành POC (slide 66), nên một float có thể theo dõi carbon của một đợt nở hoa.', v=3,
+      'Điều cần nhớ: suy giảm chùm ở 660 nm được đổi thành POC (slide 66), nên một float có thể theo dõi carbon của một đợt nở hoa.', v=3,
       ex=[E('A float measures a POC of 50 mg C m⁻³ and a SeaWiFS chlorophyll of 0.5 mg m⁻³ in the same bloom (our numbers). Compute the ratio Chl/C and its inverse C/Chl.',
             'Một float đo POC bằng 50 mg C m⁻³ và chlorophyll SeaWiFS 0,5 mg m⁻³ trong cùng đợt nở hoa (số của chúng ta). Tính tỉ số Chl/C và nghịch đảo C/Chl.',
             r'\frac{\text{Chl}}{C}=\frac{0.5}{50}=0.010\,\mathrm{g\,g^{-1}},\qquad \frac{C}{\text{Chl}}=100',
@@ -81,10 +81,10 @@ SLIDES = [
     S(109, ('Glider sections across the front', 'Các mặt cắt glider qua front'),
       'The glider sections between the marginal zone (MF) and the frontal/central zone (FC), 0 to 250 m: (a) the ADCP currents in cm s⁻¹ (colour scale 0 to 60), (b) the density anomaly δ in kg m⁻³ (28.4 to 29), (c) the salinity (38.2 to 38.5), (f) the chlorophyll a in mg m⁻³ (0.1 to 0.7) and (g) the CDOM in relative units (3.2 to 4). '
       'The vertical lines mark MF and FC. The isopycnals slope across the front, the current is a jet at the front and the chlorophyll and CDOM structures follow the same front.\n\n'
-      'Message: a single glider gives, along the same track, physics (currents, density, salinity) and bio-optics (chlorophyll, CDOM) with a vertical resolution that no satellite can give.',
+      'A single glider gives, along the same track, physics (currents, density, salinity) and bio-optics (chlorophyll, CDOM) with a vertical resolution that no satellite can give.',
       'Các mặt cắt glider giữa vùng biên (MF) và vùng front/trung tâm (FC), 0 tới 250 m: (a) dòng ADCP đơn vị cm s⁻¹ (thang màu 0 tới 60), (b) dị thường mật độ δ đơn vị kg m⁻³ (28,4 tới 29), (c) độ mặn (38,2 tới 38,5), (f) chlorophyll a đơn vị mg m⁻³ (0,1 tới 0,7) và (g) CDOM theo đơn vị tương đối (3,2 tới 4). '
       'Các đường thẳng đứng đánh dấu MF và FC. Các mặt đẳng mật độ nghiêng qua front, dòng chảy là một tia ở front và các cấu trúc chlorophyll và CDOM đi theo cùng front.\n\n'
-      'Thông điệp: một glider cho, dọc cùng một quỹ đạo, vật lý (dòng, mật độ, độ mặn) và quang sinh học (chlorophyll, CDOM) với độ phân giải thẳng đứng mà không vệ tinh nào cho được.', v=3,
+      'Điều cần nhớ: một glider cho, dọc cùng một quỹ đạo, vật lý (dòng, mật độ, độ mặn) và quang sinh học (chlorophyll, CDOM) với độ phân giải thẳng đứng mà không vệ tinh nào cho được.', v=3,
       ex=[E('Why is the glider section more informative than the satellite map of slide 108 for the question of what happens below the surface?',
            'Vì sao mặt cắt glider cho nhiều thông tin hơn bản đồ vệ tinh ở slide 108 với câu hỏi điều gì xảy ra dưới mặt nước?',
            ('The satellite sees only the first optical depth; the glider gives the vertical structure of currents, density, salinity, chlorophyll and CDOM down to 250 m along the track.',
@@ -102,10 +102,10 @@ SLIDES = [
     S(111, ('Quenching visible in the near-surface glider data', 'Dập tắt thấy trong dữ liệu glider gần mặt nước'),
       'Figure 2 of the article. (a) Median values of uncorrected fluorescence in the near-surface layer (0–5 m) from the April 2002 deployment. (b) The depth section of chlorophyll-a fluorescence and (c) of the optical backscattering b_bp(700), with a pink line for the depth of the mixed layer, for year days 112 to 118. '
       'Arrows point to the regions of reduced near-surface fluorescence resulting from daytime quenching; dashed lines are at midnight for temporal reference. The fluorescence in panel (a) drops every day while the backscattering in (c) does not follow it.\n\n'
-      'Message: the comparison with the backscattering, which is not affected by quenching, helps to identify the fluorescence drop as quenching and not as a loss of phytoplankton.',
+      'The comparison with the backscattering, which is not affected by quenching, helps to identify the fluorescence drop as quenching and not as a loss of phytoplankton.',
       'Hình 2 của bài báo. (a) Các giá trị trung vị của huỳnh quang chưa hiệu chỉnh ở lớp gần mặt (0–5 m) của đợt triển khai tháng 4 năm 2002. (b) Mặt cắt độ sâu của huỳnh quang chlorophyll-a và (c) của tán xạ ngược quang học b_bp(700), với đường hồng cho độ sâu lớp xáo trộn, cho các ngày trong năm 112 tới 118. '
       'Các mũi tên chỉ các vùng có huỳnh quang gần mặt giảm do dập tắt ban ngày; các đường đứt ở nửa đêm làm mốc thời gian. Huỳnh quang ở ô (a) giảm mỗi ngày trong khi tán xạ ngược ở (c) không theo nó.\n\n'
-      'Thông điệp: so sánh với tán xạ ngược, không bị dập tắt ảnh hưởng, giúp xác định sự giảm huỳnh quang là dập tắt chứ không phải mất thực vật phù du.', v=3,
+      'Điều cần nhớ: so sánh với tán xạ ngược, không bị dập tắt ảnh hưởng, giúp xác định sự giảm huỳnh quang là dập tắt chứ không phải mất thực vật phù du.', v=3,
       ex=[E('Why is the backscattering a useful reference to interpret a fluorescence drop?',
            'Vì sao tán xạ ngược là tham chiếu hữu ích để diễn giải sự giảm huỳnh quang?',
            ('It follows the particle load and does not depend on the photoprotective response: if the fluorescence falls while b_bp does not, the fall is quenching and not a loss of cells.',
@@ -113,9 +113,9 @@ SLIDES = [
            'Use slides 66 and 80.', 'Dùng slide 66 và 80.', kind='concept')]),
     S(112, ('Backscattering sections along a glider transect', 'Các mặt cắt tán xạ ngược dọc mặt cắt glider'),
       'Two glider sections of the particulate backscattering b_bp(715) (colour scale 0 to 0.9 × 10⁻³ m⁻¹) against distance over about 60 km and depth from 0 to 500 m. The vertical stripes are the zig-zag (sawtooth) sampling: the glider goes down and up, so each stripe is one dive or climb. '
-      'The values are highest near the surface and along a sloping layer in the top panel, and low in the deep waters. Values are read from the colour scale.',
+      'The values are highest near the surface and along a sloping layer in the top panel, and low in the deep waters.',
       'Hai mặt cắt glider của tán xạ ngược của hạt b_bp(715) (thang màu 0 tới 0,9 × 10⁻³ m⁻¹) theo khoảng cách khoảng 60 km và độ sâu từ 0 tới 500 m. Các sọc thẳng đứng là kiểu lấy mẫu zig-zag (răng cưa): glider đi xuống và đi lên, nên mỗi sọc là một lần lặn hay nổi. '
-      'Giá trị cao nhất gần mặt nước và dọc một lớp nghiêng ở ô trên, và thấp ở nước sâu. Các giá trị đọc từ thang màu.', v=2,
+      'Giá trị cao nhất gần mặt nước và dọc một lớp nghiêng ở ô trên, và thấp ở nước sâu.', v=2,
       ex=[E('Pure sea water also backscatters at 715 nm. Using the Morel formula with\n\n'
             r'$$S=37,\qquad \delta=0.09$$' '\n\n'
             'compute\n\n'
@@ -133,9 +133,9 @@ SLIDES = [
             'Đỉnh của thang bằng 2,9 lần giá trị của nước: tín hiệu hạt không lớn áp đảo nước ở đại dương sâu, vì thế đóng góp của nước phải được loại chính xác (slide 62). Cực đại của thang là số đọc từ thanh màu.',
             chk=['close(2.882e-3*(715/500)**-4.32, 6.15e-4, 0.03e-4)', 'close(2.882e-3*(715/500)**-4.32/2, 3.07e-4, 0.02e-4)', 'close(0.9e-3/(2.882e-3*(715/500)**-4.32/2), 2.93, 0.05)'])]),
     S(113, ('The Argo floats', 'Các float Argo'),
-      'A world map of the Argo floats with the title "The Argo floats": 4153 floats on 30 June 2025, as printed in red on the map, each point a float, spread over the open oceans from 60°S to 60°N. '
+      'A world map of the Argo floats with the title "The Argo floats": 4153 floats on 30 June 2025, as printed in red on the map, each point a float, spread over the open oceans from the tropics to high latitudes. '
       'The density is nearly uniform, which is the point of the design: a regular array of profilers covering the global ocean.',
-      'Bản đồ thế giới của các float Argo với tiêu đề “The Argo floats”: 4153 float vào ngày 30 tháng 6 năm 2025, như in màu đỏ trên bản đồ, mỗi điểm là một float, trải trên các đại dương khơi từ 60°N tới 60°S. '
+      'Bản đồ thế giới của các float Argo với tiêu đề “The Argo floats”: 4153 float vào ngày 30 tháng 6 năm 2025, như in màu đỏ trên bản đồ, mỗi điểm là một float, trải trên các đại dương khơi từ vùng nhiệt đới tới các vĩ độ cao. '
       'Mật độ gần đồng đều, đó là điểm chính của thiết kế: một mảng đều các máy đo mặt cắt phủ toàn đại dương.', v=3,
       ex=[E('The ice-free ocean area is about 3.6 × 10⁸ km² (our assumption). With 4153 floats, what is the area per float and the mean spacing?',
             'Diện tích đại dương không băng khoảng 3,6 × 10⁸ km² (giả định của chúng ta). Với 4153 float, diện tích trên mỗi float và khoảng cách trung bình là bao nhiêu?',
@@ -157,11 +157,11 @@ SLIDES = [
             'Compare the top and bottom maps.', 'So bản đồ trên và dưới.', kind='concept')]),
     S(115, ('BGC-Argo: the biogeochemical floats', 'BGC-Argo: các float sinh địa hóa'),
       'A map of the biogeochemical Argo floats for May 2025 (generated by ocean-ops.org on 2025-06-17, projection Plate Carrée). The legend gives the latest location of the operational floats: operational floats 788; suspended particles 551; downwelling irradiance 166; pH 451; nitrate 447; chlorophyll a 551; oxygen 782; and full BGC floats 77. '
-      'The symbols carry the list of the sensors of each float, and the blue circles mark the full BGC floats. The numbers are read directly from the legend at 250 dpi.',
+      'The symbols carry the list of the sensors of each float, and the blue circles mark the full BGC floats. The numbers are those printed in the legend.',
       'Bản đồ các float Argo sinh địa hóa cho tháng 5 năm 2025 (do ocean-ops.org tạo ngày 2025-06-17, phép chiếu Plate Carrée). Chú giải cho vị trí mới nhất của các float đang hoạt động: float hoạt động 788; hạt lơ lửng 551; độ rọi hướng xuống 166; pH 451; nitrat 447; chlorophyll a 551; oxy 782; và float BGC đầy đủ 77. '
-      'Các ký hiệu mang danh sách cảm biến của mỗi float, và các vòng tròn xanh lam đánh dấu các float BGC đầy đủ. Các số đọc trực tiếp từ chú giải ở 250 dpi.', v=3,
-      why=('This page lists the variables of BGC-Argo (oxygen, nitrate, pH, Chl, particles, irradiance); a quick question is "which sensors are on the float, and why".',
-           'Trang này liệt kê các biến của BGC-Argo (oxy, nitrat, pH, Chl, hạt, độ rọi); một câu hỏi nhanh là “float có những cảm biến nào, và vì sao”.'),
+      'Các ký hiệu mang danh sách cảm biến của mỗi float, và các vòng tròn xanh lam đánh dấu các float BGC đầy đủ. Các số là những số in trong chú giải.', v=3,
+      why=('BGC-Argo adds to the temperature and salinity of Argo the variables of the bio-optical float of slide 97, plus oxygen, nitrate and pH.',
+           'BGC-Argo thêm vào nhiệt độ và độ mặn của Argo các biến của float quang sinh học ở slide 97, cùng oxy, nitrat và pH.'),
       ex=[E('From the legend, what fraction of the 788 operational BGC floats carry an oxygen sensor, a chlorophyll sensor, an irradiance sensor, and all sensors (full BGC)?',
             'Từ chú giải, phần nào trong 788 float BGC hoạt động mang cảm biến oxy, cảm biến chlorophyll, cảm biến độ rọi, và đầy đủ cảm biến (BGC đầy đủ)?',
             r'\frac{782}{788}=99.2\ \%,\quad \frac{551}{788}=69.9\ \%,\quad \frac{166}{788}=21.1\ \%,\quad \frac{77}{788}=9.8\ \%',
@@ -185,9 +185,9 @@ SLIDES = [
       'Dữ liệu của các float là công khai và có thể xem như vậy.', v=1),
     S(117, ('A profile from a BGC-Argo float', 'Một mặt cắt từ một float BGC-Argo'),
       'The viewer with a pop-up window "Cycle 131, date 2019/03/17" showing the data from one profile: potential temperature, salinity, potential density anomaly, chlorophyll a, CDOM, b_bp at 700 nm, dissolved oxygen, and the downwelling irradiance. On the map on the right, the green track is the drift of the float. '
-      'Each ascent gives all the variables of slide 97 in the same profile, which is the strength of the biogeochemical floats.',
+      'Each ascent gives the same kinds of variables as slide 97 in one profile (the beam attenuation panel says "no data or no sensor"), which is the strength of the biogeochemical floats.',
       'Bộ xem với một cửa sổ bật lên “Cycle 131, ngày 2019/03/17” cho dữ liệu của một mặt cắt: nhiệt độ thế, độ mặn, dị thường mật độ thế, chlorophyll a, CDOM, b_bp ở 700 nm, oxy hòa tan, và độ rọi hướng xuống. Trên bản đồ bên phải, đường màu xanh lục là quỹ đạo trôi của float. '
-      'Mỗi lần nổi cho mọi biến của slide 97 trong cùng một mặt cắt, đó là sức mạnh của các float sinh địa hóa.', v=2,
+      'Mỗi lần nổi cho những loại biến giống slide 97 trong cùng một mặt cắt (ô suy giảm chùm ghi “no data or no sensor”), đó là sức mạnh của các float sinh địa hóa.', v=2,
       ex=[E('Name six variables of the profile on the pop-up window of the slide.',
             'Kể sáu biến của mặt cắt trên cửa sổ bật lên của slide.',
             ('Potential temperature, salinity, potential density anomaly, chlorophyll a, CDOM, b_bp(700), dissolved oxygen, downwelling irradiance (any six).',
@@ -195,9 +195,9 @@ SLIDES = [
             'Read the panel titles.', 'Đọc các tiêu đề ô.', kind='concept')]),
     S(118, ('Sections of the variables along the life of a float', 'Các mặt cắt của các biến theo đời của một float'),
       'Example section plots from one float, against time (columns are cycles) and depth: potential temperature, salinity, potential density anomaly, chlorophyll a, CDOM, b_bp at 700 nm, dissolved oxygen, and the downwelling irradiance at 380, 412 and 490 nm and PAR, with a note "no data or no sensor" for nitrate. '
-      'The panels are too small to read numbers, so we do not use any; the lesson is the richness of the data set: physical and bio-optical variables in the same coordinates from the surface to 2000 m (irradiance to 300 m).',
+      'The panels are too small to read numbers; the lesson is the richness of the data set: physical and bio-optical variables in the same coordinates from the surface to 2000 m (irradiance to 300 m).',
       'Các ô mặt cắt ví dụ của một float, theo thời gian (các cột là các chu kỳ) và độ sâu: nhiệt độ thế, độ mặn, dị thường mật độ thế, chlorophyll a, CDOM, b_bp ở 700 nm, oxy hòa tan, và độ rọi hướng xuống ở 380, 412 và 490 nm và PAR, với ghi chú “no data or no sensor” cho nitrat. '
-      'Các ô quá nhỏ để đọc số nên ta không dùng số nào; bài học là sự phong phú của tập dữ liệu: các biến vật lý và quang sinh học trong cùng tọa độ từ mặt nước tới 2000 m (độ rọi tới 300 m).', v=2,
+      'Các ô quá nhỏ để đọc số; bài học là sự phong phú của tập dữ liệu: các biến vật lý và quang sinh học trong cùng tọa độ từ mặt nước tới 2000 m (độ rọi tới 300 m).', v=2,
       ex=[E('Why is the irradiance plotted only to 300 m while the other variables go to 2000 m?',
             'Vì sao độ rọi chỉ được vẽ tới 300 m trong khi các biến khác đi tới 2000 m?',
             ('Light is absorbed in the upper ocean, so the irradiance is measurable only in the euphotic and upper layers (slide 101, and the IOP–AOP lecture); below that it is below the detection limit.',
@@ -210,10 +210,10 @@ SLIDES = [
       'Ý tưởng là dùng động vật biển có vú làm nền tảng đi tới nơi tàu và float không tới được.', v=1,
       ex=[]),
     S(120, ('Seal-borne profiles of temperature and chlorophyll', 'Các mặt cắt nhiệt độ và chlorophyll do hải cẩu mang'),
-      'Left: a seal with a tag, and two globes showing the tracks of the animals around the Antarctic and the Southern Ocean. Right: two time–depth sections over about 100 days: the temperature from −2 to 12 °C down to about 1500 m, and the chlorophyll a from 0 to 3 mg m⁻³ in the upper 250 m. Values are read from the colour bars.\n\n'
-      'Message: animals sample the polar regions that are inaccessible to floats and ships, and give a long time series of the structure of the water column.',
-      'Trái: một con hải cẩu gắn thẻ, và hai quả cầu cho các vệt di chuyển của động vật quanh Nam Cực và Nam Đại Dương. Phải: hai mặt cắt thời gian–độ sâu trong khoảng 100 ngày: nhiệt độ từ −2 tới 12 °C tới khoảng 1500 m, và chlorophyll a từ 0 tới 3 mg m⁻³ ở 250 m trên cùng. Các giá trị đọc từ thanh màu.\n\n'
-      'Thông điệp: động vật lấy mẫu các vùng cực mà float và tàu không tới được, và cho chuỗi thời gian dài về cấu trúc cột nước.', v=2,
+      'Left: a seal with a tag, and two globes showing the tracks of the animals around Antarctica and around the Arctic. Right: two time–depth sections over about 100 days: the temperature from −2 to 12 °C down to about 1500 m, and the chlorophyll a from 0 to 3 mg m⁻³ in the upper 250 m (colour bars).\n\n'
+      'Animals sample the polar regions that are inaccessible to floats and ships, and give a long time series of the structure of the water column.',
+      'Trái: một con hải cẩu gắn thẻ, và hai quả cầu cho các vệt di chuyển của động vật quanh Nam Cực và quanh Bắc Cực. Phải: hai mặt cắt thời gian–độ sâu trong khoảng 100 ngày: nhiệt độ từ −2 tới 12 °C tới khoảng 1500 m, và chlorophyll a từ 0 tới 3 mg m⁻³ ở 250 m trên cùng (thanh màu).\n\n'
+      'Điều cần nhớ: động vật lấy mẫu các vùng cực mà float và tàu không tới được, và cho chuỗi thời gian dài về cấu trúc cột nước.', v=2,
       ex=[E('Why can a seal sample places that a float cannot?',
            'Vì sao hải cẩu lấy mẫu được những nơi float không làm được?',
            ('It moves actively, including under the sea ice and to the polar areas inaccessible to floats and ships; a float only drifts with the currents and cannot communicate when under ice.',

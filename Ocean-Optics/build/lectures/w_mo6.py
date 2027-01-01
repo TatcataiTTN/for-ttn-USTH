@@ -32,19 +32,19 @@ SLIDES = [
            ('Predicting a(440) from Chl alone is uncertain by a factor of 2 up or down for most samples.',
             'Dự đoán a(440) chỉ từ Chl có bất định gấp 2 lên hoặc xuống với phần lớn mẫu.'),
            'Read the legend of the dashed lines.', 'Đọc chú giải của các đường nét đứt.', kind='concept')]),
-    S(73, ('Non-algal to total particulate absorption versus chlorophyll', 'Hấp thụ của hạt không phải tảo trên tổng hấp thụ của hạt theo chlorophyll'),
+    S(73, ('Non-algal to total particulate absorption versus chlorophyll', 'Hấp thụ của hạt phi tảo trên tổng hấp thụ của hạt theo chlorophyll'),
       'A log–log scatter plot of the ratio of the non-algal absorption a_nap(440) to the particulate absorption a_p(440) on a vertical axis from 0.01 to 1 against <Chl> (mg m⁻³) from 0.01 to about 10. The cloud of points is wide: for most samples the ratio is between about 0.1 and 0.5, with a few samples down to 0.01 at low chlorophyll. '
-      'There is no credit or caption on the page. We therefore only read the general message: the share of the non-algal particles in the particulate absorption varies a lot and is not controlled by chlorophyll alone.',
-      'Biểu đồ phân tán log–log của tỉ số giữa hấp thụ không phải tảo a_nap(440) và hấp thụ của hạt a_p(440) trên trục đứng từ 0,01 tới 1 theo <Chl> (mg m⁻³) từ 0,01 tới khoảng 10. Đám điểm rộng: với phần lớn mẫu tỉ số nằm giữa khoảng 0,1 và 0,5, một số ít mẫu xuống tới 0,01 ở chlorophyll thấp. '
-      'Trang không có nguồn hay chú thích. Vì vậy ta chỉ đọc thông điệp chung: phần của hạt không phải tảo trong hấp thụ của hạt biến thiên nhiều và không chỉ do chlorophyll điều khiển.', v=2,
+      'The general message: the share of the non-algal particles in the particulate absorption varies a lot and is not controlled by chlorophyll alone.',
+      'Biểu đồ phân tán log–log của tỉ số giữa hấp thụ của hạt phi tảo a_nap(440) và hấp thụ của hạt a_p(440) trên trục đứng từ 0,01 tới 1 theo <Chl> (mg m⁻³) từ 0,01 tới khoảng 10. Đám điểm rộng: với phần lớn mẫu tỉ số nằm giữa khoảng 0,1 và 0,5, một số ít mẫu xuống tới 0,01 ở chlorophyll thấp. '
+      'Thông điệp chung: phần của hạt phi tảo trong hấp thụ của hạt biến thiên nhiều và không chỉ do chlorophyll điều khiển.', v=2,
       ex=[]),
     S(74, ('The red-to-green particulate absorption ratio as an index of organic content', 'Tỉ số hấp thụ đỏ trên lục của hạt như chỉ số hàm lượng hữu cơ'),
       'Wozniak et al. (2010), Figure 10: the organic fraction of the suspended matter (particulate organic carbon over suspended particulate matter, 0.01 to 0.5, log axis) against the spectral ratio of the particulate absorption at 675 nm to that at 570 nm (0 to 3) for the Imperial Beach samples. The regression is\n\n' r'$$\frac{\mathrm{POC}}{\mathrm{SPM}}=0.0133\,\exp\!\left\{1.27\,\frac{a_p(675)}{a_p(570)}\right\}$$' '\n\nwith r² of 0.81 for the log-transformed variable and 44 samples. '
       'Filled, grey and open symbols are three classes of samples, with more organic samples at the higher ratios.\n\n'
-      'Message: chlorophyll absorbs at 675 nm and the other particles absorb at 570 nm; the ratio of the two is an optical index of how organic (phytoplankton-rich) the particle assemblage is.',
+      'In short: chlorophyll absorbs at 675 nm and the other particles absorb at 570 nm; the ratio of the two is an optical index of how organic (phytoplankton-rich) the particle assemblage is.',
       'Wozniak và cs. (2010), Hình 10: phần hữu cơ của vật chất lơ lửng (carbon hữu cơ dạng hạt trên vật chất hạt lơ lửng, 0,01 tới 0,5, trục log) theo tỉ số phổ của hấp thụ của hạt ở 675 nm trên hấp thụ ở 570 nm (0 tới 3) cho các mẫu Imperial Beach. Hồi quy là\n\n' r'$$\frac{\mathrm{POC}}{\mathrm{SPM}}=0.0133\,\exp\!\left\{1.27\,\frac{a_p(675)}{a_p(570)}\right\}$$' '\n\nvới r² là 0,81 cho biến đã lấy log và 44 mẫu. '
       'Các ký hiệu đặc, xám và rỗng là ba lớp mẫu, với các mẫu hữu cơ hơn ở tỉ số cao hơn.\n\n'
-      'Thông điệp: chlorophyll hấp thụ ở 675 nm còn các hạt khác hấp thụ ở 570 nm; tỉ số giữa hai là chỉ số quang học cho thấy tập hợp hạt hữu cơ (giàu thực vật phù du) đến mức nào.', v=3,
+      'Tóm lại: chlorophyll hấp thụ ở 675 nm còn các hạt khác hấp thụ ở 570 nm; tỉ số giữa hai là chỉ số quang học cho thấy tập hợp hạt hữu cơ (giàu thực vật phù du) đến mức nào.', v=3,
       eq=['poc_spm'],
       ex=[E('Compute the organic fraction POC/SPM of the regression for absorption ratios (675 nm over 570 nm) of 0.5, 1 and 2.',
             'Tính phần hữu cơ POC/SPM của hồi quy cho các tỉ số hấp thụ (675 nm trên 570 nm) là 0,5; 1 và 2.',
@@ -112,9 +112,9 @@ SLIDES = [
             'Đường thẳng là trộn bảo toàn của hai đầu mút; đường lõm nghĩa là có thêm sự loại bỏ (hoặc bổ sung) CDOM trong khi trộn, tức ứng xử không bảo toàn.'),
            'Slide text: some systems are concave.', 'Văn bản slide: một số hệ lõm.', kind='concept')]),
     S(78, ('The three factors that influence fluorescence', 'Ba yếu tố ảnh hưởng tới huỳnh quang'),
-      'A text slide: the three main factors influencing fluorescence are the chlorophyll a concentration, the pigment packaging and the photoprotective response (quenching). '
+      'A text box and four profile panels: the three main factors influencing fluorescence are the chlorophyll a concentration, the pigment packaging and the photoprotective response (quenching). The profiles on the right show fluorescence and attenuation at 660 nm against depth at four stations; they do not follow each other in detail. '
       'So the fluorescence measured by a sensor on a float or a glider is not simply proportional to chlorophyll; it must be interpreted through these three factors (next slides).',
-      'Slide chữ: ba yếu tố chính ảnh hưởng tới huỳnh quang là nồng độ chlorophyll a, sự đóng gói sắc tố và đáp ứng bảo vệ quang (dập tắt). '
+      'Một khung chữ và bốn ô mặt cắt: ba yếu tố chính ảnh hưởng tới huỳnh quang là nồng độ chlorophyll a, sự đóng gói sắc tố và đáp ứng bảo vệ quang (dập tắt). Các mặt cắt bên phải cho huỳnh quang và suy giảm ở 660 nm theo độ sâu tại bốn trạm; hai đại lượng không đi theo nhau chi tiết. '
       'Vì vậy huỳnh quang đo bởi cảm biến trên float hay glider không đơn giản tỉ lệ với chlorophyll; phải diễn giải qua ba yếu tố này (các slide sau).', v=3,
       ex=[E('Which of the three factors is the one that changes between the morning and noon of the same day?',
             'Yếu tố nào trong ba yếu tố thay đổi giữa buổi sáng và buổi trưa của cùng một ngày?',
@@ -124,10 +124,10 @@ SLIDES = [
     S(79, ('Photoadaptation seen in c_p versus chlorophyll (Loisel and Morel, 1998)', 'Thích nghi ánh sáng thấy trong c_p theo chlorophyll (Loisel và Morel, 1998)'),
       'Four log–log panels of the particle attenuation c_p(660) against chlorophyll, under the heading "photo-adaptation process". C: OLIPAC station P1, c_p against HPLC chlorophyll, with a hook shape. D: c_p against fluorescence chlorophyll with lines of constant chlorophyll-specific attenuation c_p* at the values 1, 0.5, 0.2 and 0.1. '
       'E: OLIPAC station P2, with a surface plateau and the deep chlorophyll maximum (DCM) and, below it, a curve that follows the line of c_p* of about 0.1. F: EUMELI 4, surface against deep layer, with the line of constant c_p* at 0.5. '
-      'Message: in the surface layer c_p stays high while chlorophyll decreases (photoadaptation lowers the chlorophyll per cell), and below the DCM chlorophyll rises again with c_p; the link between chlorophyll and c_p is therefore not unique across depth.',
+      'In short: in the surface layer c_p stays high while chlorophyll decreases (photoadaptation lowers the chlorophyll per cell), and below the DCM chlorophyll rises again with c_p; the link between chlorophyll and c_p is therefore not unique across depth.',
       'Bốn ô log–log của suy giảm của hạt c_p(660) theo chlorophyll, dưới tiêu đề “quá trình thích nghi ánh sáng”. C: trạm OLIPAC P1, c_p theo chlorophyll HPLC, có hình móc. D: c_p theo chlorophyll huỳnh quang với các đường suy giảm riêng theo chlorophyll không đổi c_p* có các giá trị 1; 0,5; 0,2 và 0,1. '
       'E: trạm OLIPAC P2, có một cao nguyên ở bề mặt và cực đại chlorophyll sâu (DCM) và, dưới nó, một đường cong theo đường c_p* khoảng 0,1. F: EUMELI 4, lớp mặt so với lớp sâu, với đường c_p* không đổi bằng 0,5. '
-      'Thông điệp: ở lớp mặt c_p vẫn cao trong khi chlorophyll giảm (thích nghi ánh sáng làm giảm chlorophyll trên mỗi tế bào), và dưới DCM chlorophyll lại tăng cùng c_p; vì vậy mối liên hệ giữa chlorophyll và c_p không duy nhất theo độ sâu.', v=3,
+      'Tóm lại: ở lớp mặt c_p vẫn cao trong khi chlorophyll giảm (thích nghi ánh sáng làm giảm chlorophyll trên mỗi tế bào), và dưới DCM chlorophyll lại tăng cùng c_p; vì vậy mối liên hệ giữa chlorophyll và c_p không duy nhất theo độ sâu.', v=3,
       ex=[E('At the surface c_p(660) is 0.05 m⁻¹ with a chlorophyll of 0.10 mg m⁻³, and near the DCM c_p(660) is 0.05 m⁻¹ with a chlorophyll of 0.50 mg m⁻³ (our illustration). Compute the chlorophyll-specific attenuation\n\n' r'$$c_p^{*}=\frac{c_p}{\text{Chl}}$$' '\n\nin both layers.',
             'Ở bề mặt c_p(660) là 0,05 m⁻¹ với chlorophyll 0,10 mg m⁻³, và gần DCM c_p(660) là 0,05 m⁻¹ với chlorophyll 0,50 mg m⁻³ (minh họa của chúng ta). Tính suy giảm riêng theo chlorophyll\n\n' r'$$c_p^{*}=\frac{c_p}{\text{Chl}}$$' '\n\nở cả hai lớp.',
             r'\begin{aligned}c_p^{*}&=\frac{0.05}{0.10}=0.5\,\mathrm{m^{2}\,mg^{-1}}\ \text{(surface)}\\ c_p^{*}&=\frac{0.05}{0.50}=0.1\,\mathrm{m^{2}\,mg^{-1}}\ \text{(DCM)}\end{aligned}',
@@ -144,11 +144,11 @@ SLIDES = [
       'Title: the quenching effect, a photoprotective response aimed at preventing high-light damage (non-photochemical quenching; Kiefer 1973b and Loftus and Seliger 1975). '
       'Left: 16 March 2008. The solar PAR (µmol m⁻² s⁻¹) peaks at about 1150 around midday; below it the chlorophyll fluorescence (small black dots, relative units) falls from about 0.7 at dawn to about 0.4 at midday, while the chlorophyll a measured by HPLC (green squares) stays near 0.75–0.9 and does not drop; the fluorescence recovers to about 0.95 at night (red arrows mark the drop). '
       'Right: chlorophyll profiles at station 7 at midday and station 4 at midnight, 0 to 150 m: at midday the fluorescence in the upper 20 m or so is far below the HPLC concentration; at night they agree. Values are read from the graphs.\n\n'
-      'Message: fluorescence is a proxy of chlorophyll only if non-photochemical quenching is corrected.',
+      'In short: fluorescence is a proxy of chlorophyll only if non-photochemical quenching is corrected.',
       'Tiêu đề: hiệu ứng dập tắt, một đáp ứng bảo vệ quang nhằm ngăn tổn thương do ánh sáng mạnh (dập tắt không quang hóa; Kiefer 1973b và Loftus và Seliger 1975). '
       'Trái: 16 tháng 3 năm 2008. PAR Mặt Trời (µmol m⁻² s⁻¹) đạt đỉnh khoảng 1150 quanh giữa trưa; bên dưới, huỳnh quang chlorophyll (chấm đen nhỏ, đơn vị tương đối) giảm từ khoảng 0,7 lúc bình minh xuống khoảng 0,4 lúc giữa trưa, trong khi chlorophyll a đo bằng HPLC (ô vuông xanh lục) vẫn gần 0,75–0,9 và không giảm; huỳnh quang phục hồi tới khoảng 0,95 ban đêm (mũi tên đỏ đánh dấu chỗ giảm). '
       'Phải: các mặt cắt chlorophyll ở trạm 7 giữa trưa và trạm 4 giữa đêm, 0 tới 150 m: giữa trưa huỳnh quang trong khoảng 20 m trên cùng thấp hơn nhiều so với nồng độ HPLC; ban đêm hai giá trị khớp nhau. Các giá trị đọc từ đồ thị.\n\n'
-      'Thông điệp: huỳnh quang chỉ là chỉ thị đại diện của chlorophyll nếu dập tắt không quang hóa được hiệu chỉnh.', v=3,
+      'Tóm lại: huỳnh quang chỉ là chỉ thị đại diện của chlorophyll nếu dập tắt không quang hóa được hiệu chỉnh.', v=3,
       why=('Every fluorescence time series from floats and gliders (slides 110–111) has to be corrected for this effect; it is a standard correction in bio-optics.',
            'Mọi chuỗi thời gian huỳnh quang từ float và glider (slide 110–111) phải được hiệu chỉnh hiệu ứng này; đó là một hiệu chỉnh chuẩn trong quang sinh học.'),
       ex=[E('Using the values read from the graph (fluorescence 0.7 at dawn and 0.4 at midday, with chlorophyll by HPLC constant), by what fraction does the fluorescence drop, and by what factor would chlorophyll be underestimated if the dawn calibration were applied at midday?',
@@ -162,13 +162,13 @@ SLIDES = [
            ('The two profiles are at different stations, so the difference could be geographic; the time series at one site shows that the same water has lower fluorescence at midday at constant HPLC chlorophyll.',
             'Hai mặt cắt ở hai trạm khác nhau nên sự khác biệt có thể do địa lý; chuỗi thời gian tại một điểm cho thấy cùng một khối nước có huỳnh quang thấp hơn vào giữa trưa khi chlorophyll HPLC không đổi.'),
            'Compare the left and right panels.', 'So ô trái và ô phải.', kind='concept')]),
-    S(81, ('Diurnal cycles of attenuation and fluorescence', 'Chu kỳ ngày đêm của suy giảm và huỳnh quang'),
-      'Diurnal cycles over five days (25–29 November) from 0 to 250 m with a day–night bar on top. Top left: the fluorescence shows a deep chlorophyll maximum at about 130–150 m without a day–night cycle. Top right: the attenuation (contours 0.015 to 0.055 m⁻¹) has a surface or subsurface maximum between 50 and 100 m that grows during the day and decays at night, and a deep maximum at 130–150 m. '
+    S(81, ('Diel cycles of attenuation and fluorescence', 'Chu kỳ ngày đêm của suy giảm và huỳnh quang'),
+      'Diel (day–night) cycles over five days (25–29 November) from 0 to 250 m with a day–night bar on top. Top left: the fluorescence shows a deep chlorophyll maximum at about 130–150 m without a day–night cycle (at this depth the light is too weak for quenching, unlike the surface layer of slide 80). Top right: the attenuation (contours 0.015 to 0.055 m⁻¹) has a surface or subsurface maximum between 50 and 100 m that grows during the day and decays at night, and a deep maximum at 130–150 m. '
       'Bottom panels: the same data in density coordinates (density excess 23 to 25 kg m⁻³): the deep chlorophyll maximum stays at a density near 24.5, while the daytime attenuation maxima occupy 23.4 to 24.0.\n\n'
-      'Message: the particle attenuation shows a diel cycle (growth by day, loss by night) that the fluorescence does not show.',
-      'Các chu kỳ ngày đêm trong năm ngày (25–29 tháng 11) từ 0 tới 250 m với thanh ngày–đêm phía trên. Trên trái: huỳnh quang cho thấy cực đại chlorophyll sâu ở khoảng 130–150 m không có chu kỳ ngày đêm. Trên phải: suy giảm (đường đồng mức 0,015 tới 0,055 m⁻¹) có cực đại ở mặt hoặc dưới mặt giữa 50 và 100 m tăng trong ngày và giảm ban đêm, và một cực đại sâu ở 130–150 m. '
+      'In short: the particle attenuation shows a diel cycle (growth by day, loss by night) that the fluorescence does not show.',
+      'Các chu kỳ ngày đêm trong năm ngày (25–29 tháng 11) từ 0 tới 250 m với thanh ngày–đêm phía trên. Trên trái: huỳnh quang cho thấy cực đại chlorophyll sâu ở khoảng 130–150 m không có chu kỳ ngày đêm (ở độ sâu này ánh sáng quá yếu để có dập tắt, khác với lớp mặt ở slide 80). Trên phải: suy giảm (đường đồng mức 0,015 tới 0,055 m⁻¹) có cực đại ở mặt hoặc dưới mặt giữa 50 và 100 m tăng trong ngày và giảm ban đêm, và một cực đại sâu ở 130–150 m. '
       'Các ô dưới: cùng dữ liệu theo tọa độ mật độ (mật độ dư 23 tới 25 kg m⁻³): cực đại chlorophyll sâu ở mật độ gần 24,5, còn các cực đại suy giảm ban ngày chiếm 23,4 tới 24,0.\n\n'
-      'Thông điệp: suy giảm của hạt có chu kỳ ngày đêm (lớn lên ban ngày, mất đi ban đêm) mà huỳnh quang không có.', v=3,
+      'Tóm lại: suy giảm của hạt có chu kỳ ngày đêm (lớn lên ban ngày, mất đi ban đêm) mà huỳnh quang không có.', v=3,
       ex=[E('The attenuation at 75 m goes from 0.030 m⁻¹ at dawn to 0.045 m⁻¹ at dusk (illustrative numbers read in the range of the contours). What is the relative daytime increase and the corresponding e-folding growth rate if the increase took 12 h?',
             'Suy giảm ở 75 m đi từ 0,030 m⁻¹ lúc bình minh tới 0,045 m⁻¹ lúc hoàng hôn (số minh họa trong khoảng các đường đồng mức). Mức tăng tương đối ban ngày là bao nhiêu và tốc độ tăng theo e tương ứng nếu sự tăng xảy ra trong 12 giờ?',
             r'\begin{aligned}\frac{0.045}{0.030}&=1.5\ (+50\,\%)\\ \frac{\ln1.5}{0.5\,\mathrm{d}}&=0.81\,\mathrm{d^{-1}}\end{aligned}',
@@ -193,19 +193,19 @@ SLIDES = [
             'Combine the two explanations of the slide.', 'Kết hợp hai lời giải thích của slide.', kind='concept')]),
     S(83, ('Diel cycle of b_bp and c_p, and the POC relation', 'Chu kỳ ngày đêm của b_bp và c_p, và quan hệ với POC'),
       'Figure 12: time series over about three days at stations A and B of the vertically integrated (0 to 1.5 Z_eu) b_bp (red circles) and c_p (blue squares) with the surface irradiance (grey): both oscillate daily. '
-      'A formula is printed:\n\n' r'$$\int_{0}^{1.5\,Z_{eu}}\mathrm{POC}(z)\,dz=286\int_{0}^{1.5\,Z_{eu}}c_p(z)\,dz+3163$$' '\n\nwith a coefficient of determination R² of 0.42 for 34 samples; the units are not legible on the slide, so we do not use the coefficients numerically.\n\n'
-      'Message: the backscattering and attenuation of particles vary with the time of day and are related to POC, though with a weak R².',
+      'A formula is printed:\n\n' r'$$\int_{0}^{1.5\,Z_{eu}}\mathrm{POC}(z)\,dz=286\int_{0}^{1.5\,Z_{eu}}c_p(z)\,dz+3163$$' '\n\nwith a coefficient of determination R² of 0.42 for 34 samples; the slide gives no units for the integrals, so the coefficients are not used numerically here.\n\n'
+      'In short: the backscattering and attenuation of particles vary with the time of day and are related to POC, though with a weak R².',
       'Hình 12: chuỗi thời gian khoảng ba ngày tại các trạm A và B của b_bp (vòng tròn đỏ) và c_p (ô vuông xanh) tích phân theo chiều thẳng đứng (0 tới 1,5 Z_eu) cùng độ rọi bề mặt (xám): cả hai dao động theo ngày. '
-      'Một công thức được in:\n\n' r'$$\int_{0}^{1.5\,Z_{eu}}\mathrm{POC}(z)\,dz=286\int_{0}^{1.5\,Z_{eu}}c_p(z)\,dz+3163$$' '\n\nvới hệ số xác định R² là 0,42 cho 34 mẫu; đơn vị không đọc được trên slide nên ta không dùng các hệ số bằng số.\n\n'
-      'Thông điệp: tán xạ ngược và suy giảm của hạt đổi theo giờ trong ngày và liên quan tới POC, dù R² yếu.', v=2,
+      'Một công thức được in:\n\n' r'$$\int_{0}^{1.5\,Z_{eu}}\mathrm{POC}(z)\,dz=286\int_{0}^{1.5\,Z_{eu}}c_p(z)\,dz+3163$$' '\n\nvới hệ số xác định R² là 0,42 cho 34 mẫu; slide không ghi đơn vị cho các tích phân nên ở đây không dùng các hệ số bằng số.\n\n'
+      'Tóm lại: tán xạ ngược và suy giảm của hạt đổi theo giờ trong ngày và liên quan tới POC, dù R² yếu.', v=2,
       ex=[]),
     S(84, ('A bloom, a front and a nepheloid layer (Boss et al., 2004)', 'Một đợt nở hoa, một front và một lớp nepheloid (Boss và cs., 2004)'),
       'A section of 27 July 2000 along the bottom over 0 to 18 km, depth 0 to 20 m, with five panels: (a) c_p(440) from 1 to 3.3 m⁻¹, (b) chlorophyll (0 to 8), (c) b_bp(440) (5 to 15, in units of 10⁻³ m⁻¹ not shown on the page), (d) b_bp/b_p(440) (0.005 to 0.018) and (e) σ_T (20 to 24). '
       'Annotations: "Bloom" at the surface between 10 and 18 km, where c_p, chlorophyll and b_bp are all high and b_bp/b_p is low (about 0.006); "Frontal zone" at about 5–10 km; and "No frontal zone – Nepheloid layer" near the bottom over 5 to 10 m, where b_bp/b_p is high (0.012 to 0.018) because of resuspended inorganic particles, with a higher density. Values are read from the graphs.\n\n'
-      'Message: b_bp/b_p separates phytoplankton-dominated water from sediment-dominated water.',
+      'In short: b_bp/b_p separates phytoplankton-dominated water from sediment-dominated water.',
       'Một mặt cắt ngày 27 tháng 7 năm 2000 dọc đáy trên 0 tới 18 km, độ sâu 0 tới 20 m, với năm ô: (a) c_p(440) từ 1 tới 3,3 m⁻¹, (b) chlorophyll (0 tới 8), (c) b_bp(440) (5 tới 15, đơn vị 10⁻³ m⁻¹ không hiện trên trang), (d) b_bp/b_p(440) (0,005 tới 0,018) và (e) σ_T (20 tới 24). '
       'Chú thích: “Bloom” ở bề mặt giữa 10 và 18 km, nơi c_p, chlorophyll và b_bp đều cao còn b_bp/b_p thấp (khoảng 0,006); “Frontal zone” ở khoảng 5–10 km; và “No frontal zone – Nepheloid layer” gần đáy trong 5 tới 10 m, nơi b_bp/b_p cao (0,012 tới 0,018) do các hạt vô cơ tái lơ lửng, với mật độ cao hơn. Các giá trị đọc từ đồ thị.\n\n'
-      'Thông điệp: b_bp/b_p phân biệt nước do thực vật phù du chi phối với nước do trầm tích chi phối.', v=3,
+      'Tóm lại: b_bp/b_p phân biệt nước do thực vật phù du chi phối với nước do trầm tích chi phối.', v=3,
       why=('It puts slides 57 and 71 to work: the ratio b_bp/b_p is an index of the nature of the particles, and it maps blooms and resuspension.',
            'Nó đưa slide 57 và 71 vào việc: tỉ số b_bp/b_p là chỉ số bản chất của hạt, và nó vẽ bản đồ đợt nở hoa và tái lơ lửng.'),
       ex=[E('The backscattering ratio is about 0.006 in the bloom and 0.015 in the nepheloid layer (mid-values read). For the same b_p of 2.0 m⁻¹, what are the two backscattering coefficients and their ratio?',

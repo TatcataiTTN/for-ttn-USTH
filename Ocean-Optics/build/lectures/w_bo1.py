@@ -29,10 +29,10 @@ SLIDES = [
             'Không có hệ số phản xạ của nước thì thuật toán không có gì để nghịch.')]),
     S(2, ('The ocean-colour products and why they multiplied', 'Các sản phẩm màu đại dương và vì sao chúng nhiều lên'),
       'The time line shows the products at global scale: chlorophyll since 1979, then the IOPs, the particulate organic carbon and the coloured dissolved matter around 2002, species and size classes (pico, nano, micro) in 2005, a product labelled with the Greek letter gamma in 2006 '
-      '(the slide does not explain it) and dissolved organic carbon in 2008. Four reasons for the multiplication: better knowledge of how the reflectance behaves with the bio-optical components, inverse methods that retrieve the absorption and the backscattering, '
+      'and dissolved organic carbon in 2008. Four reasons for the multiplication: better knowledge of how the reflectance behaves with the bio-optical components, inverse methods that retrieve the absorption and the backscattering, '
       'the large availability of ocean colour data, and the need for global data to evaluate biogeochemical models.',
       'Dòng thời gian cho thấy các sản phẩm ở thang toàn cầu: chlorophyll từ 1979, rồi IOP, carbon hữu cơ dạng hạt và chất hòa tan có màu quanh 2002, loài và lớp kích thước (pico, nano, micro) năm 2005, một sản phẩm ký hiệu bằng chữ Hy Lạp gamma năm 2006 '
-      '(slide không giải thích) và carbon hữu cơ hòa tan năm 2008. Bốn lý do của sự gia tăng: hiểu biết tốt hơn về cách hệ số phản xạ biến đổi theo các thành phần quang sinh học, các phương pháp nghịch tìm hấp thụ và tán xạ ngược, '
+      'và carbon hữu cơ hòa tan năm 2008. Bốn lý do của sự gia tăng: hiểu biết tốt hơn về cách hệ số phản xạ biến đổi theo các thành phần quang sinh học, các phương pháp nghịch để ước lượng hấp thụ và tán xạ ngược, '
       'dữ liệu màu đại dương sẵn có nhiều, và nhu cầu dữ liệu toàn cầu để đánh giá mô hình sinh địa hóa.', v=2,
       ex=[E('Put these products in chronological order according to the slide: dissolved organic carbon, chlorophyll, particulate organic carbon, species classes.',
             'Sắp các sản phẩm theo thứ tự thời gian theo slide: carbon hữu cơ hòa tan, chlorophyll, carbon hữu cơ dạng hạt, các lớp loài.',
@@ -44,11 +44,11 @@ SLIDES = [
       'An algorithm assesses the inherent optical properties (absorption and backscattering), the biogeochemical products (chlorophyll, particulate organic carbon, coloured dissolved matter), the presence of species and size proxies of the particles. '
       'Approaches: analytical (not yet), empirical (statistical relation between reflectance and parameter), semi-analytical. The formula is the one of the previous lecture, with\n\n'
       r'$$0.085\le\frac{f^{\prime}}{Q}\le0.1$$' '\n\n'
-      'The braces mark the backscattering of water and particles in the numerator and the absorption of water, algae, non-algal particles and dissolved matter in the denominator.',
+      'The braces mark the backscattering of water and particles, which appears in the numerator and in the denominator, and the absorption of water, algae, non-algal particles and dissolved matter in the denominator.',
       'Thuật toán đánh giá các tính chất quang học nội tại (hấp thụ và tán xạ ngược), các sản phẩm sinh địa hóa (chlorophyll, carbon hữu cơ dạng hạt, chất hòa tan có màu), sự có mặt của các loài và các chỉ số kích thước của hạt. '
       'Các cách tiếp cận: giải tích (chưa), kinh nghiệm (quan hệ thống kê giữa hệ số phản xạ và thông số), bán giải tích. Công thức là công thức của bài trước, với\n\n'
       r'$$0.085\le\frac{f^{\prime}}{Q}\le0.1$$' '\n\n'
-      'Các ngoặc đánh dấu tán xạ ngược của nước và hạt ở tử số và hấp thụ của nước, tảo, hạt phi tảo và chất hòa tan ở mẫu số.', v=3,
+      'Các ngoặc đánh dấu tán xạ ngược của nước và hạt, có mặt ở cả tử số lẫn mẫu số, và hấp thụ của nước, tảo, hạt phi tảo và chất hòa tan ở mẫu số.', v=3,
       eq=['rrs_full'],
       ex=[E('Name the product families an algorithm can deliver, as listed on the slide.',
             'Nêu các họ sản phẩm mà một thuật toán có thể cho, như slide liệt kê.',
@@ -83,10 +83,10 @@ SLIDES = [
            'Otherwise the quoted error is too optimistic.',
            'Nếu không, sai số nêu ra quá lạc quan.')]),
     S(6, ('Empirical estimation of Kd', 'Ước lượng Kd bằng phương pháp kinh nghiệm'),
-      'Two empirical approaches to Kd. On the left, simple regressions: a table of operational algorithms for Kd(490) for CZCS, SeaWiFS, MODIS and GLI, each a power law of a band ratio, with a scatter plot from the NOMAD data (Zhang and Fell, 2007). '
+      'Two empirical approaches to Kd. On the left, simple regressions: a table of operational algorithms for Kd(490) for CZCS, SeaWiFS, MODIS and GLI, three of them power laws of a band ratio and the fourth a polynomial in its logarithm, with a scatter plot from the NOMAD data (Zhang and Fell, 2007). '
       'On the right, a neural network with the reflectance at six wavelengths as inputs and Kd as output, with scatter plots comparing the estimated and the measured Kd. '
       'The same ratio idea as for chlorophyll: the blue-to-green ratio carries the information.',
-      'Hai cách kinh nghiệm cho Kd. Bên trái, hồi quy đơn giản: bảng các thuật toán vận hành cho Kd(490) của CZCS, SeaWiFS, MODIS và GLI, mỗi thuật toán là một hàm lũy thừa của tỉ số băng, với biểu đồ phân tán từ dữ liệu NOMAD (Zhang và Fell, 2007). '
+      'Hai cách kinh nghiệm cho Kd. Bên trái, hồi quy đơn giản: bảng các thuật toán vận hành cho Kd(490) của CZCS, SeaWiFS, MODIS và GLI, ba thuật toán là hàm lũy thừa của tỉ số băng và thuật toán thứ tư là đa thức của logarit tỉ số đó, với biểu đồ phân tán từ dữ liệu NOMAD (Zhang và Fell, 2007). '
       'Bên phải, một mạng nơ-ron có hệ số phản xạ ở sáu bước sóng làm đầu vào và Kd làm đầu ra, với biểu đồ phân tán so sánh Kd ước lượng và đo được. '
       'Cùng ý tưởng tỉ số như với chlorophyll: tỉ số lam trên lục mang thông tin.', v=2,
       eq=['kd490'],
@@ -108,11 +108,11 @@ SLIDES = [
       'The left panel shows the principle, spectral matching of the reflectance and the IOPs: the normalised absorption spectra of phytoplankton, detritus, dissolved matter and water, and the proportionality of the reflectance:\n\n'
       r'$$R_{rs}\propto\frac{b_b}{a+b_b}$$' '\n\n'
       'The flow charts are the algorithms: QAA of Lee et al. (2002) is an algebraic chain from the reflectance at a few bands to the absorption and backscattering; GIOP of Werdell et al. (2009) fits the spectrum with a Levenberg–Marquardt optimisation with fixed shapes of the spectra.\n\n'
-      'Caution for the file: the combined slope of detrital and dissolved absorption is 0.015 in the QAA drawing and 0.024 in the GIOP drawing; the two models use different values.',
+      'Note: the combined slope of detrital and dissolved absorption is 0.015 in the QAA drawing and 0.024 in the GIOP drawing; the two models use different values.',
       'Ô bên trái cho thấy nguyên lý, khớp phổ giữa hệ số phản xạ và IOP: các phổ hấp thụ chuẩn hóa của thực vật phù du, mảnh vụn, chất hòa tan và nước, và tính tỉ lệ của hệ số phản xạ:\n\n'
       r'$$R_{rs}\propto\frac{b_b}{a+b_b}$$' '\n\n'
       'Các lưu đồ là thuật toán: QAA của Lee và cộng sự (2002) là một chuỗi đại số từ hệ số phản xạ ở vài băng tới hấp thụ và tán xạ ngược; GIOP của Werdell và cộng sự (2009) khớp phổ bằng tối ưu Levenberg–Marquardt với các dạng phổ cố định.\n\n'
-      'Lưu ý cho file: độ dốc kết hợp của hấp thụ mảnh vụn và chất hòa tan là 0,015 trong hình QAA và 0,024 trong hình GIOP; hai mô hình dùng giá trị khác nhau.', v=3,
+      'Lưu ý: độ dốc kết hợp của hấp thụ mảnh vụn và chất hòa tan là 0,015 trong hình QAA và 0,024 trong hình GIOP; hai mô hình dùng giá trị khác nhau.', v=3,
       eq=['giop'],
       ex=[E('The combined detrital and dissolved absorption at 443 nm is 0.020 m⁻¹. With an exponential spectrum, find it at 412 nm with a slope of 0.024 nm⁻¹ (GIOP drawing) and with 0.015 nm⁻¹ (QAA drawing).',
             'Hấp thụ kết hợp của mảnh vụn và chất hòa tan ở 443 nm là 0,020 m⁻¹. Với phổ mũ, tìm nó ở 412 nm với độ dốc 0,024 nm⁻¹ (hình GIOP) và 0,015 nm⁻¹ (hình QAA).',
@@ -146,18 +146,18 @@ SLIDES = [
       'The same two-step method as in the remote-sensing lecture. First the particulate backscattering is retrieved from the reflectance (Loisel and Stramski, 2000). '
       'The red box warns that there are not enough data for a robust relation between backscattering and carbon at global scale, so the second step goes through the particulate scattering (Twardowski et al., 2001) and then to carbon (Loisel and Stramski, 2002; Stramska et al., 2005). '
       'The graph at the right shows the linear relations between carbon and the beam attenuation of particles at 660 nm.',
-      'Cùng phương pháp hai bước như trong bài viễn thám. Trước hết tán xạ ngược của hạt được tìm từ hệ số phản xạ (Loisel và Stramski, 2000). '
+      'Cùng phương pháp hai bước như trong bài viễn thám. Trước hết tán xạ ngược của hạt được suy ra từ hệ số phản xạ (Loisel và Stramski, 2000). '
       'Khung đỏ cảnh báo rằng chưa đủ dữ liệu để có quan hệ vững giữa tán xạ ngược và carbon ở thang toàn cầu, nên bước hai đi qua tán xạ của hạt (Twardowski và cộng sự, 2001) rồi tới carbon (Loisel và Stramski, 2002; Stramska và cộng sự, 2005). '
       'Đồ thị bên phải cho các quan hệ tuyến tính giữa carbon và hệ số suy giảm chùm của hạt ở 660 nm.', v=2),
     S(9, ('Chlorophyll: the historical product', 'Chlorophyll: sản phẩm lịch sử'),
       'A global map of SeaWiFS chlorophyll: low in the subtropical gyres (blue), high at high latitudes, along the coasts and in the equatorial upwellings (green to red). '
-      'Use it to remind the class that this is the product that started ocean colour and the one most users still need.',
+      'It is the product that started ocean colour and the one that most users still need.',
       'Bản đồ chlorophyll toàn cầu của SeaWiFS: thấp ở các vòng hoàn lưu cận nhiệt đới (xanh lam), cao ở vĩ độ cao, dọc bờ biển và ở các vùng nước trồi xích đạo (xanh lục đến đỏ). '
-      'Dùng nó để nhắc lớp rằng đây là sản phẩm đã khai sinh ra màu đại dương và là sản phẩm nhiều người dùng vẫn cần nhất.', v=2),
+      'Đây là sản phẩm đã khai sinh ra màu đại dương và là sản phẩm nhiều người dùng vẫn cần nhất.', v=2),
     S(10, ('Reflectance spectra for different chlorophyll', 'Phổ hệ số phản xạ với các nồng độ chlorophyll khác nhau'),
-      'The graph gives the reflectance on a logarithmic axis between 400 and 700 nm for chlorophyll concentrations from about 0.07 to 8.7 mg m⁻³ (the labels on the curves). The question mark invites the class to describe what changes. '
+      'The graph gives the reflectance on a logarithmic axis between 400 and 700 nm for chlorophyll concentrations from about 0.07 to 8.7 mg m⁻³ (the labels on the curves). The question mark on the slide asks what changes. '
       'The answer: the blue part falls as chlorophyll increases, the green part rises slightly, and there is a wavelength near which the curves cross; the next slide names it.',
-      'Đồ thị cho hệ số phản xạ trên trục logarit từ 400 đến 700 nm với nồng độ chlorophyll từ khoảng 0,07 đến 8,7 mg m⁻³ (các nhãn trên đường cong). Dấu chấm hỏi mời lớp mô tả điều gì thay đổi. '
+      'Đồ thị cho hệ số phản xạ trên trục logarit từ 400 đến 700 nm với nồng độ chlorophyll từ khoảng 0,07 đến 8,7 mg m⁻³ (các nhãn trên đường cong). Dấu chấm hỏi trên slide hỏi điều gì thay đổi. '
       'Đáp án: phần lam giảm khi chlorophyll tăng, phần lục tăng nhẹ, và có một bước sóng gần đó các đường cong cắt nhau; slide sau đặt tên cho nó.', v=2,
       ex=[E('Describe how the reflectance spectrum changes between the lowest and the highest chlorophyll of the figure.',
             'Mô tả phổ hệ số phản xạ thay đổi thế nào giữa chlorophyll thấp nhất và cao nhất của hình.',
@@ -166,12 +166,12 @@ SLIDES = [
             'Chlorophyll absorbs blue light, so less blue comes back.',
             'Chlorophyll hấp thụ ánh sáng lam nên ít ánh sáng lam quay lại hơn.')]),
     S(11, ('The hinge point and the OC4 algorithm', 'Điểm bản lề và thuật toán OC4'),
-      'Left: reflectance spectra in which the curves pivot around a hinge point (between about 500 and 560 nm; the figure does not give the exact value); the red arrows show the blue going down and the green going up with chlorophyll (JGR 88 dashed, present model solid). '
+      'Left: reflectance spectra in which the curves pivot around a hinge point (between about 500 and 560 nm; the figure does not give the exact value); the red arrows show the blue going down and the longer wavelengths going up with chlorophyll (JGR 88 dashed, present model solid). '
       'Right: the OC4 version 4 relation between chlorophyll and the maximum band ratio, the maximum of the three blue reflectances divided by the green one:\n\n'
       r'$$R=\frac{\max\left[R_{rs}(443),R_{rs}(490),R_{rs}(510)\right]}{R_{rs}(555)}$$' '\n\n'
       'The ratio is large (toward 10) in clear water and small (near 1) in productive water, and the colour scale gives the relative frequency of the 2804 points.\n\n'
       'Since the 555 nm band lies close to the hinge, dividing by it cancels common errors and leaves the change due to chlorophyll.',
-      'Trái: các phổ hệ số phản xạ trong đó các đường cong xoay quanh một điểm bản lề (khoảng giữa 500 và 560 nm; hình không cho giá trị chính xác); các mũi tên đỏ cho thấy vùng lam đi xuống và vùng lục đi lên theo chlorophyll (JGR 88 nét đứt, mô hình hiện tại nét liền). '
+      'Trái: các phổ hệ số phản xạ trong đó các đường cong xoay quanh một điểm bản lề (khoảng giữa 500 và 560 nm; hình không cho giá trị chính xác); các mũi tên đỏ cho thấy vùng lam đi xuống và các bước sóng dài hơn đi lên theo chlorophyll (JGR 88 nét đứt, mô hình hiện tại nét liền). '
       'Phải: quan hệ OC4 phiên bản 4 giữa chlorophyll và tỉ số băng cực đại, cực đại của ba hệ số phản xạ vùng lam chia cho hệ số phản xạ vùng lục:\n\n'
       r'$$R=\frac{\max\left[R_{rs}(443),R_{rs}(490),R_{rs}(510)\right]}{R_{rs}(555)}$$' '\n\n'
       'Tỉ số lớn (về phía 10) ở nước trong và nhỏ (gần 1) ở nước giàu sinh khối, và thang màu cho tần suất tương đối của 2804 điểm.\n\n'
@@ -215,12 +215,12 @@ SLIDES = [
       'Three ways to estimate chlorophyll are drawn as block diagrams. 1: OC3, with the band-ratio variable\n\n'
       r'$$X=\log_{10}\frac{\max\left[R_{rs}(443),R_{rs}(488)\right]}{R_{rs}(547)}$$' '\n\n'
       'followed by a fourth-order polynomial in X. '
-      '2: a neural network that takes the reflectance spectrum and returns chlorophyll. 3: a neural network that takes the reflectance together with the IOPs (backscattering of particles at 443 nm, absorption of phytoplankton, of dissolved matter) and returns chlorophyll. '
+      '2: a neural network that takes the reflectance spectrum and returns chlorophyll. 3: a neural network that takes the reflectance together with the IOPs (backscattering of particles at 443 nm, absorption of phytoplankton, of dissolved matter and of detrital matter) and returns chlorophyll. '
       'Both networks are trained on the NOMAD data set (Ioannou et al., 2011, 2013).',
       'Ba cách ước lượng chlorophyll được vẽ thành sơ đồ khối. 1: OC3, với biến tỉ số băng\n\n'
       r'$$X=\log_{10}\frac{\max\left[R_{rs}(443),R_{rs}(488)\right]}{R_{rs}(547)}$$' '\n\n'
       'rồi đa thức bậc bốn theo X. '
-      '2: một mạng nơ-ron nhận phổ hệ số phản xạ và cho chlorophyll. 3: một mạng nơ-ron nhận hệ số phản xạ cùng với các IOP (tán xạ ngược của hạt ở 443 nm, hấp thụ của thực vật phù du, của chất hòa tan) và cho chlorophyll. '
+      '2: một mạng nơ-ron nhận phổ hệ số phản xạ và cho chlorophyll. 3: một mạng nơ-ron nhận hệ số phản xạ cùng với các IOP (tán xạ ngược của hạt ở 443 nm, hấp thụ của thực vật phù du, của chất hòa tan và của mảnh vụn) và cho chlorophyll. '
       'Cả hai mạng được huấn luyện trên bộ dữ liệu NOMAD (Ioannou và cộng sự, 2011, 2013).', v=2,
       ex=[E('Give the inputs of the three algorithms of the slide.',
             'Nêu đầu vào của ba thuật toán trong slide.',

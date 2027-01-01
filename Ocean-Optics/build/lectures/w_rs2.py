@@ -16,13 +16,13 @@ SLIDES = [
       'Satellite orbits are chosen to match the instrument. Kepler described them in the seventeenth century for planets. Law 1: the orbit is an ellipse with the central body at one focus, and for Earth-observing satellites it is nearly a circle. '
       'Law 2: the line joining the satellite and the Earth sweeps equal areas in equal times, so the satellite is fastest when it is closest to the Earth. '
       'Law 3: the square of the period is proportional to the cube of the semi-major axis.\n\n'
-      'Correction for the file: law 3 is written with H, but it holds for the semi-major axis, which is the Earth’s radius plus the altitude for a circle. The last remark of the slide follows: period and altitude are not independent.',
+      'Note that law 3 is written with H on the slide, but it holds for the semi-major axis, which is the Earth’s radius plus the altitude for a circle. The last remark of the slide follows: period and altitude are not independent.',
       'Quỹ đạo vệ tinh được chọn cho khớp với thiết bị. Kepler mô tả chúng vào thế kỷ mười bảy cho các hành tinh. Định luật 1: quỹ đạo là một elip với vật trung tâm ở một tiêu điểm, và với vệ tinh quan sát Trái Đất nó gần như tròn. '
       'Định luật 2: đường nối vệ tinh với Trái Đất quét những diện tích bằng nhau trong những khoảng thời gian bằng nhau, nên vệ tinh nhanh nhất khi gần Trái Đất nhất. '
       'Định luật 3: bình phương chu kỳ tỉ lệ với lập phương bán trục lớn.\n\n'
-      'Sửa cho file: định luật 3 được viết với H, nhưng nó đúng cho bán trục lớn, tức bán kính Trái Đất cộng độ cao khi quỹ đạo tròn. Nhận xét cuối slide: chu kỳ và độ cao không độc lập.', v=3,
-      why=('The period of a sun-synchronous satellite (about 100 minutes) and the 36 000 km of a geostationary one both follow from this single law.',
-           'Chu kỳ của vệ tinh đồng bộ mặt trời (khoảng 100 phút) và độ cao 36 000 km của vệ tinh địa tĩnh đều suy ra từ một định luật này.'),
+      'Lưu ý: slide viết định luật 3 với H, nhưng nó đúng cho bán trục lớn, tức bán kính Trái Đất cộng độ cao khi quỹ đạo tròn. Nhận xét cuối slide: chu kỳ và độ cao không độc lập.', v=3,
+      why=('The period of a sun-synchronous satellite (about 100 minutes) and the altitude of a geostationary one, about 36 000 km (35 786 km exactly), both follow from this single law.',
+           'Chu kỳ của vệ tinh đồng bộ mặt trời (khoảng 100 phút) và độ cao của vệ tinh địa tĩnh, khoảng 36 000 km (chính xác là 35 786 km), đều suy ra từ một định luật này.'),
       eq=['kepler3'],
       ex=[E('Find the period of a satellite on a circular orbit 800 km above the Earth, with Earth radius 6371 km and gravitational parameter\n\n'
             r'$$\mu=3.986\times10^{14}\,\mathrm{m^{3}\,s^{-2}}$$',
@@ -65,10 +65,10 @@ SLIDES = [
     S(12, ('The six orbital elements', 'Sáu yếu tố quỹ đạo'),
       'Six numbers describe an orbit in space, plus the repeat period. The semi-major axis a fixes the size and the eccentricity e the shape. '
       'The inclination i is the tilt of the orbital plane to the equator; the longitude of the ascending node places the plane in space; the argument of periapsis says where the closest point lies in that plane; and the mean anomaly at epoch says where the satellite is at a reference time.\n\n'
-      'Correction for the file: the Greek letter Ω is printed for both the ascending node and the argument of periapsis; the second one is normally written with a small omega.',
+      'Note: the slide prints the Greek letter Ω for both the ascending node and the argument of periapsis; the second one is normally written with a small omega.',
       'Sáu con số mô tả một quỹ đạo trong không gian, cộng với chu kỳ lặp lại. Bán trục lớn a quyết định kích thước và độ lệch tâm e quyết định hình dạng. '
       'Độ nghiêng i là góc nghiêng của mặt phẳng quỹ đạo so với xích đạo; kinh độ điểm nút lên đặt mặt phẳng trong không gian; đối số cận điểm cho biết điểm gần nhất nằm ở đâu trong mặt phẳng đó; và dị thường trung bình tại thời điểm gốc cho biết vệ tinh ở đâu vào lúc tham chiếu.\n\n'
-      'Sửa cho file: chữ Hy Lạp Ω được in cho cả điểm nút lên và đối số cận điểm; chữ thứ hai thường được viết bằng omega nhỏ.', v=2,
+      'Lưu ý: slide in chữ Hy Lạp Ω cho cả điểm nút lên và đối số cận điểm; chữ thứ hai thường được viết bằng omega nhỏ.', v=2,
       ex=[E('Which elements describe the size and the shape of the orbit, and which one describes its tilt with respect to the equator?',
             'Yếu tố nào mô tả kích thước và hình dạng quỹ đạo, yếu tố nào mô tả độ nghiêng so với xích đạo?',
             ('Size: semi-major axis a. Shape: eccentricity e. Tilt: inclination i.', 'Kích thước: bán trục lớn a. Hình dạng: độ lệch tâm e. Độ nghiêng: góc nghiêng i.'),
@@ -77,10 +77,10 @@ SLIDES = [
     S(13, ('Names of satellite orbits', 'Tên các quỹ đạo vệ tinh'),
       'The table on the left classifies orbits by shape (circular, elliptic), by inclination (equatorial, slant, polar), by period (Earth-synchronous, sun-synchronous) and by recurrence. '
       'The three families of Earth-observation orbits are geosynchronous, sun-synchronous and near-equatorial low-inclination. '
-      'A geostationary satellite stays above one point of the equator at about 35 800 km. A sun-synchronous orbit is near polar and crosses the equator at the same local solar time every day, so the illumination is similar from one pass to the next; the swath is the strip seen on each pass.',
+      'A geostationary satellite stays above one point of the equator at about 36 000 km (35 786 km exactly; the slide rounds it to 35 800 km). A sun-synchronous orbit is near polar and crosses the equator at the same local solar time every day, so the illumination is similar from one pass to the next; the swath is the strip seen on each pass.',
       'Bảng bên trái phân loại quỹ đạo theo hình dạng (tròn, elip), theo độ nghiêng (xích đạo, xiên, cực), theo chu kỳ (đồng bộ Trái Đất, đồng bộ Mặt Trời) và theo tính lặp lại. '
       'Ba họ quỹ đạo quan sát Trái Đất là địa đồng bộ, đồng bộ Mặt Trời và quỹ đạo gần xích đạo nghiêng thấp. '
-      'Vệ tinh địa tĩnh đứng yên trên một điểm của xích đạo ở độ cao khoảng 35 800 km. Quỹ đạo đồng bộ Mặt Trời gần như đi qua hai cực và cắt xích đạo vào cùng một giờ mặt trời địa phương mỗi ngày, nên ánh sáng giống nhau giữa các lần bay qua; dải quét là dải mặt đất thấy được trong mỗi lần bay qua.', v=3,
+      'Vệ tinh địa tĩnh đứng yên trên một điểm của xích đạo ở độ cao khoảng 36 000 km (chính xác là 35 786 km; slide làm tròn thành 35 800 km). Quỹ đạo đồng bộ Mặt Trời gần như đi qua hai cực và cắt xích đạo vào cùng một giờ mặt trời địa phương mỗi ngày, nên ánh sáng giống nhau giữa các lần bay qua; dải quét là dải mặt đất thấy được trong mỗi lần bay qua.', v=3,
       ex=[E('A geostationary satellite has a period of one sidereal day, 86 164 s. Find its semi-major axis and its altitude above the equator (equatorial radius 6378 km).',
             'Vệ tinh địa tĩnh có chu kỳ một ngày thiên văn, 86 164 s. Tìm bán trục lớn và độ cao trên xích đạo của nó (bán kính xích đạo 6378 km).',
             r'\begin{aligned}a&=\left(\frac{\mu T^{2}}{4\pi^{2}}\right)^{1/3}=42\,164\,\mathrm{km}\\ h&=a-R=35\,786\,\mathrm{km}\end{aligned}',
@@ -112,10 +112,10 @@ SLIDES = [
     S(14, ('Classification of sensors', 'Phân loại cảm biến'),
       'The tree sorts instruments by three questions: does it carry its own source (passive or active), does it scan, and does it form an image. '
       'Passive imaging scanners such as the optical mechanical scanner give ocean-colour images; active non-imaging instruments such as the microwave altimeter give profiles of height; active imaging instruments such as radars with synthetic aperture give images of the sea state.\n\n'
-      'Teach the tree by walking one path with the class, for example Sensor, Passive, Scanning, Imaging, Object plane scanning, Optical mechanical scanner.',
+      'Follow one path through the tree, for example Sensor, Passive, Scanning, Imaging, Object plane scanning, Optical mechanical scanner.',
       'Cây phân loại sắp xếp thiết bị theo ba câu hỏi: nó có nguồn riêng không (thụ động hay chủ động), nó có quét không, và nó có tạo ảnh không. '
       'Máy quét ảnh thụ động như máy quét cơ quang cho ảnh màu đại dương; thiết bị chủ động không tạo ảnh như máy đo cao vi sóng cho mặt cắt độ cao; thiết bị chủ động tạo ảnh như radar khẩu độ tổng hợp cho ảnh trạng thái mặt biển.\n\n'
-      'Dạy bằng cách đi theo một nhánh cùng lớp, ví dụ Sensor, Passive, Scanning, Imaging, Object plane scanning, Optical mechanical scanner.', v=2,
+      'Thử đi theo một nhánh của cây, ví dụ Sensor, Passive, Scanning, Imaging, Object plane scanning, Optical mechanical scanner.', v=2,
       ex=[E('Place a radar altimeter, an ocean-colour scanner and a camera on the classification tree.',
             'Đặt máy đo cao radar, máy quét màu đại dương và máy ảnh vào cây phân loại.',
             ('Radar altimeter: active, non-scanning, non-imaging. Ocean-colour scanner: passive, scanning, imaging. Camera: passive, non-scanning, imaging.',
@@ -125,10 +125,10 @@ SLIDES = [
     S(15, ('Passive and active sensors', 'Cảm biến thụ động và chủ động'),
       'A passive sensor measures energy that is naturally emitted, reflected or transmitted by the target; the Sun is generally the source. An active sensor sends its own energy, as radar, lidar and scatterometers do, so it can work at night and through clouds. '
       'A sensor that records only reflected sunlight can image only the sunlit side of the Earth.\n\n'
-      'Correction for the file: the slide says that some passive sensors work at night "in the near infrared". At night there is no reflected sunlight in the near infrared; what a passive sensor can use at night is the thermal infrared and microwave radiation that the Earth itself emits.',
+      'Note: the slide says that some passive sensors work at night "in the near infrared". At night there is no reflected sunlight in the near infrared; what a passive sensor can use at night is the thermal infrared and microwave radiation that the Earth itself emits.',
       'Cảm biến thụ động đo năng lượng do mục tiêu tự phát, phản xạ hoặc truyền qua; nguồn thường là Mặt Trời. Cảm biến chủ động tự phát năng lượng, như radar, lidar và máy đo tán xạ, nên làm việc được ban đêm và xuyên mây. '
       'Cảm biến chỉ ghi ánh sáng mặt trời phản xạ thì chỉ chụp được phía Trái Đất đang có nắng.\n\n'
-      'Sửa cho file: slide nói một số cảm biến thụ động làm việc ban đêm “ở cận hồng ngoại”. Ban đêm không có ánh sáng mặt trời phản xạ ở cận hồng ngoại; thứ cảm biến thụ động dùng được ban đêm là hồng ngoại nhiệt và vi sóng do chính Trái Đất phát ra.', v=3,
+      'Lưu ý: slide nói một số cảm biến thụ động làm việc ban đêm “ở cận hồng ngoại”. Ban đêm không có ánh sáng mặt trời phản xạ ở cận hồng ngoại; thứ cảm biến thụ động dùng được ban đêm là hồng ngoại nhiệt và vi sóng do chính Trái Đất phát ra.', v=3,
       ex=[E('Which kind of sensor can observe the sea at night under clouds, and which can not?',
             'Loại cảm biến nào quan sát được mặt biển ban đêm dưới mây và loại nào không?',
             ('A radar (active, microwave) can; a visible or near-infrared scanner can not, because there is no sunlight and clouds block those wavelengths.',
@@ -157,10 +157,10 @@ SLIDES = [
     S(17, ('Spatial, temporal, spectral and radiometric resolution', 'Độ phân giải không gian, thời gian, phổ và bức xạ'),
       'Four resolutions describe a sensor. Spatial resolution is the pixel size on the ground, the instantaneous field of view times the altitude. Temporal resolution is how often the same place is observed again. '
       'Spectral resolution is the width of the channels. Radiometric resolution is the number of levels into which the signal is divided, set by the number of bits.\n\n'
-      'The slide cuts the page margin; read the missing words aloud: "temporal resolution: repetitive coverage of the ground by the platform".',
+      'The right margin of the slide is cut; the temporal resolution line reads in full: "repetitive coverage of the ground by the platform".',
       'Bốn loại độ phân giải mô tả một cảm biến. Độ phân giải không gian là kích thước điểm ảnh trên mặt đất, bằng góc nhìn tức thời nhân với độ cao. Độ phân giải thời gian là tần suất quan sát lại cùng một nơi. '
       'Độ phân giải phổ là độ rộng của các kênh. Độ phân giải bức xạ là số mức mà tín hiệu được chia, do số bit quyết định.\n\n'
-      'Slide bị cắt lề; hãy đọc to phần thiếu: “độ phân giải thời gian: việc nền tảng lặp lại phủ cùng một vùng mặt đất”.', v=3,
+      'Lề phải của slide bị cắt; dòng độ phân giải thời gian đầy đủ là: “việc nền tảng lặp lại phủ cùng một vùng mặt đất”.', v=3,
       eq=['gsd'],
       ex=[E('A sensor at 705 km altitude has an instantaneous field of view of 42.5 microradians. What is its ground resolution?',
             'Một cảm biến ở độ cao 705 km có góc nhìn tức thời 42,5 microradian. Độ phân giải mặt đất của nó là bao nhiêu?',

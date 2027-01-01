@@ -16,9 +16,9 @@ LECTURE = dict(
 SLIDES = [
     S(14, ('End-to-end validation', 'Kiểm định đầu cuối'),
       'End-to-end validation compares the satellite retrievals with coincident field data in a matchup exercise. The map shows the global distribution of the SeaWiFS and in-situ matchup points; the scatter plot compares the in-situ chlorophyll with the SeaWiFS chlorophyll on logarithmic axes. '
-      'The error is written in red: the root-mean-square error in log units is 0.31 (Gregg and Casey, 2004). Two warnings from the slide: such comparisons will never be perfect, they compare apples and oranges, because a point measurement is compared with a pixel of a kilometre; and it is more complex in coastal waters.',
-      'Kiểm định đầu cuối so sánh các kết quả tìm từ vệ tinh với dữ liệu thực địa trùng thời điểm trong một bài tập matchup. Bản đồ cho thấy phân bố toàn cầu của các điểm matchup SeaWiFS và tại chỗ; biểu đồ phân tán so sánh chlorophyll tại chỗ với chlorophyll SeaWiFS trên các trục logarit. '
-      'Sai số được viết màu đỏ: sai số căn quân phương theo đơn vị logarit là 0,31 (Gregg và Casey, 2004). Hai cảnh báo của slide: các so sánh như vậy không bao giờ hoàn hảo, vì so sánh táo với cam, một phép đo điểm với một điểm ảnh một kilômét; và ở vùng ven bờ phức tạp hơn.', v=3,
+      'The error is written in red: the root-mean-square error in log units is 0.31 (Gregg and Casey, 2004). Two warnings from the slide: such comparisons will never be perfect, they compare two different kinds of measurement, because a point measurement is compared with a pixel of a kilometre; and it is more complex in coastal waters.',
+      'Kiểm định đầu cuối so sánh các kết quả suy ra từ vệ tinh với dữ liệu thực địa trùng thời điểm trong một bài tập matchup. Bản đồ cho thấy phân bố toàn cầu của các điểm matchup SeaWiFS và tại chỗ; biểu đồ phân tán so sánh chlorophyll tại chỗ với chlorophyll SeaWiFS trên các trục logarit. '
+      'Sai số được viết màu đỏ: sai số căn quân phương theo đơn vị logarit là 0,31 (Gregg và Casey, 2004). Hai cảnh báo của slide: các so sánh như vậy không bao giờ hoàn hảo, vì phải so sánh hai thứ không cùng loại, một phép đo điểm với một điểm ảnh một kilômét; và ở vùng ven bờ phức tạp hơn.', v=3,
       eq=['rmslog'],
       ex=[E('Interpret an RMS log error of 0.31 as a factor.',
             'Diễn giải sai số RMS logarit 0,31 thành một hệ số.',
@@ -55,10 +55,10 @@ SLIDES = [
     S(15, ('General strategy of model development', 'Chiến lược chung phát triển mô hình'),
       'The plot shows reflectance spectra from 400 to 800 nm with the spectral bands of the sensors drawn as coloured bars: MERIS, MODIS and VIIRS, SeaWiFS and CZCS. At the top, in black, the products that each part of the spectrum helps to retrieve: '
       'coloured dissolved matter and chlorophyll in the blue, pigments and turbidity, total suspended matter, chlorophyll with red-edge fluorescence, and the atmospheric correction in the near infrared.\n\n'
-      'Message: a model is built for a given sensor, so the choice of bands decides which products are possible. A sensor with more bands, such as MERIS, can resolve more.',
+      'So a model is built for a given sensor, so the choice of bands decides which products are possible. A sensor with more bands, such as MERIS, can resolve more.',
       'Đồ thị cho các phổ hệ số phản xạ từ 400 đến 800 nm với các băng phổ của cảm biến vẽ thành các thanh màu: MERIS, MODIS và VIIRS, SeaWiFS và CZCS. Phía trên, chữ đen, là các sản phẩm mà mỗi đoạn phổ giúp tìm: '
       'chất hòa tan có màu và chlorophyll ở vùng lam, sắc tố và độ đục, tổng chất lơ lửng, chlorophyll với huỳnh quang gờ đỏ, và hiệu chỉnh khí quyển ở cận hồng ngoại.\n\n'
-      'Thông điệp: mô hình được xây cho một cảm biến nhất định, nên việc chọn băng quyết định sản phẩm nào khả thi. Cảm biến có nhiều băng hơn, như MERIS, phân giải được nhiều hơn.', v=3,
+      'Vì vậy mô hình được xây cho một cảm biến nhất định, nên việc chọn băng quyết định sản phẩm nào khả thi. Cảm biến có nhiều băng hơn, như MERIS, phân giải được nhiều hơn.', v=3,
       ex=[E('Why does a sensor with more bands in the red and near infrared allow more products, and which products does the slide mention in that range?',
             'Vì sao cảm biến có nhiều băng hơn ở vùng đỏ và cận hồng ngoại cho phép nhiều sản phẩm hơn, và slide nêu những sản phẩm nào ở vùng đó?',
             ('The extra bands resolve narrow features (the red-edge fluorescence, the sediment signal) and help the atmospheric correction; the slide mentions chlorophyll with red-edge fluorescence, total suspended matter and the atmospheric correction.',
@@ -67,9 +67,9 @@ SLIDES = [
             'Đọc các nhãn đen phía trên các phổ.')]),
     S(16, ('In-situ measurements are essential', 'Đo tại chỗ là thiết yếu'),
       'A collage of the means of in-situ observation: laboratory work, instruments deployed from a pier and from a boat, a ship, a glider and a sampling rosette. '
-      'Without field data there is nothing to develop an algorithm on and nothing to validate it against; the slide says it with two exclamation marks.',
+      'Without field data there is nothing to develop an algorithm on and nothing to validate it against; the slide stresses it.',
       'Một ảnh ghép các phương tiện quan trắc tại chỗ: làm việc trong phòng thí nghiệm, thiết bị thả từ cầu tàu và từ thuyền, một con tàu, một glider và giàn lấy mẫu. '
-      'Không có dữ liệu thực địa thì không có gì để phát triển thuật toán và không có gì để kiểm định; slide nói điều đó bằng hai dấu chấm than.', v=2,
+      'Không có dữ liệu thực địa thì không có gì để phát triển thuật toán và không có gì để kiểm định; slide nhấn mạnh điều đó.', v=2,
       ex=[E('Give two roles of the in-situ measurements in the life of an algorithm.',
             'Nêu hai vai trò của các phép đo tại chỗ trong vòng đời của một thuật toán.',
             ('They provide the data to develop the model (the 70 percent) and the independent data to validate it and to build the matchups (the 30 percent and the matchups).',
@@ -78,15 +78,15 @@ SLIDES = [
             'Tham chiếu slide 5.')]),
     S(17, ('SeaBASS: searching for matchups', 'SeaBASS: tìm matchup'),
       'The screenshot is the satellite validation search of the NASA SeaBASS database (Bailey and Werdell, 2006). The three red circles are the three groups of settings: the sensor selection (here Aqua), the exclusion criteria and the products. '
-      'The values we read in the form, as shown: at least 50 percent of valid pixels in the box, Sun zenith angle at most 75 degrees, satellite zenith angle at most 60 degrees, time difference at most 3 hours, coefficient of variation at most 0.15, '
+      'The settings in the form are: at least 50 percent of valid pixels in the box, Sun zenith angle at most 75 degrees, satellite zenith angle at most 60 degrees, time difference at most 3 hours, coefficient of variation at most 0.15, '
       'difference between measured and modelled irradiance at most 20 percent, wind speed at most 35 m/s. '
       'The table at the top right lists the flags: LAND, HIGLINT, HILT, STRAYLIGHT, CLDICE, ATMFAIL, LOWLW, NAVFAIL and NAVWARN, each of which says why a pixel is not reliable.',
       'Ảnh chụp là phần tìm kiếm kiểm định vệ tinh của cơ sở dữ liệu SeaBASS của NASA (Bailey và Werdell, 2006). Ba vòng tròn đỏ là ba nhóm thiết lập: chọn cảm biến (ở đây là Aqua), tiêu chí loại trừ và các sản phẩm. '
-      'Các giá trị chúng tôi đọc trong biểu mẫu, như hiển thị: ít nhất 50 phần trăm điểm ảnh hợp lệ trong ô, góc thiên đỉnh Mặt Trời tối đa 75 độ, góc thiên đỉnh vệ tinh tối đa 60 độ, chênh lệch thời gian tối đa 3 giờ, hệ số biến thiên tối đa 0,15, '
+      'Các thiết lập trong biểu mẫu là: ít nhất 50 phần trăm điểm ảnh hợp lệ trong ô, góc thiên đỉnh Mặt Trời tối đa 75 độ, góc thiên đỉnh vệ tinh tối đa 60 độ, chênh lệch thời gian tối đa 3 giờ, hệ số biến thiên tối đa 0,15, '
       'chênh lệch giữa độ rọi đo và độ rọi mô hình tối đa 20 phần trăm, tốc độ gió tối đa 35 m/s. '
       'Bảng ở trên bên phải liệt kê các cờ: LAND, HIGLINT, HILT, STRAYLIGHT, CLDICE, ATMFAIL, LOWLW, NAVFAIL và NAVWARN, mỗi cờ cho biết vì sao một điểm ảnh không đáng tin.', v=3,
-      why=('Quoting the matchup limits and explaining five flags shows that you know how a satellite product is validated.',
-           'Nêu các giới hạn matchup và giải thích năm cờ cho thấy bạn biết một sản phẩm vệ tinh được kiểm định thế nào.'),
+      why=('These limits make a matchup trustworthy: the satellite pixel and the ship must see the same water, at nearly the same time, under acceptable viewing conditions.',
+           'Các giới hạn này làm cho một cặp matchup đáng tin: điểm ảnh vệ tinh và tàu phải thấy cùng một khối nước, gần cùng thời điểm, trong điều kiện quan sát chấp nhận được.'),
       ex=[E('A ship measured chlorophyll at 10:15. Which satellite overpasses are acceptable if the time difference must not exceed 3 hours?',
             'Một tàu đo chlorophyll lúc 10:15. Những lượt vệ tinh bay qua nào chấp nhận được nếu chênh lệch thời gian không được vượt quá 3 giờ?',
             r'07{:}15\ \text{to}\ 13{:}15',
@@ -123,7 +123,7 @@ SLIDES = [
       'MNDWI của Xu (2006) dùng băng hồng ngoại sóng ngắn B6 thay cho B5:\n\n'
       r'$$\mathrm{MNDWI}=\frac{B_3-B_6}{B_3+B_6}$$' '\n\n'
       'Chỉ số này bền hơn với khu xây dựng và trầm tích lơ lửng. '
-      'Phép thử còn đơn giản hơn là đặt ngưỡng cho hệ số phản xạ cận hồng ngoại hoặc SWIR, vì nước hấp thụ mạnh ở đó: ở nước trong, phản xạ NIR gần bằng không; ở nước đục ven bờ, NIR không còn nhỏ và MNDWI hoặc ngưỡng SWIR hiệu quả hơn.', v=2,
+      'Phép thử còn đơn giản hơn là đặt ngưỡng cho hệ số phản xạ cận hồng ngoại hoặc hồng ngoại sóng ngắn, vì nước hấp thụ mạnh ở đó: ở nước trong, phản xạ cận hồng ngoại gần bằng không; ở nước đục ven bờ, cận hồng ngoại không còn nhỏ và MNDWI hoặc ngưỡng hồng ngoại sóng ngắn hiệu quả hơn.', v=2,
       eq=['ndwi'],
       ex=[E('A pixel has reflectances of 0.10 (B3, green), 0.03 (B5, near infrared) and 0.02 (B6, SWIR1). Compute NDWI and MNDWI.',
             'Một điểm ảnh có hệ số phản xạ 0,10 (B3, lục), 0,03 (B5, cận hồng ngoại) và 0,02 (B6, SWIR1). Tính NDWI và MNDWI.',

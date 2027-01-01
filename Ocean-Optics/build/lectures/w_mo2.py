@@ -20,19 +20,19 @@ r'$$\begin{aligned}\beta_w(\theta,\lambda,S,T=20\,{}^{\circ}\mathrm{C})&=1.38\le
 'with S the salinity, T the temperature and δ the depolarisation factor, whose value is\n\n'
 r'$$\delta=0.09$$' '\n\n'
       'Boxes on the slide say that the constant 1.38 and the exponent −4.32 come from a fit using theoretical calculations, and that the salinity factor is fixed from laboratory experiments. The theory behind it is that of Einstein and Smoluchowski: scattering comes from the fluctuation of the density of the medium, accentuated by the fluctuation of the ionic concentration. The slide notes an impact of salinity of 30 %.\n\n'
-      'Reading note: the slide prints "cos2θ"; the standard form of Morel is cos squared θ, which we use.',
+      'On the slide the angular term is printed as "cos2θ"; the standard form of Morel is the squared cosine of θ, which is the form used here.',
       'VSF của nước biển tinh khiết theo Morel (1974) là\n\n'
 r'$$\begin{aligned}\beta_w(\theta,\lambda,S,T=20\,{}^{\circ}\mathrm{C})&=1.38\left(\frac{\lambda}{500\,\mathrm{nm}}\right)^{-4.32}\left(1+\frac{0.3\,S}{37}\right)\times10^{-4}\\ &\quad\times\left[1+\cos^{2}\theta\,\frac{1-\delta}{1+\delta}\right]\ \mathrm{m^{-1}\,sr^{-1}}\end{aligned}$$' '\n\n'
 'với S là độ mặn, T là nhiệt độ và δ là hệ số khử cực, có giá trị\n\n'
 r'$$\delta=0.09$$' '\n\n'
       'Các hộp trên slide nói rằng hằng số 1,38 và số mũ −4,32 đến từ một phép khớp dùng tính toán lý thuyết, còn thừa số muối được cố định từ thí nghiệm trong phòng. Lý thuyết đứng sau là của Einstein và Smoluchowski: tán xạ đến từ thăng giáng mật độ của môi trường, được tăng thêm bởi thăng giáng nồng độ ion. Slide ghi ảnh hưởng của độ mặn là 30 %.\n\n'
-      'Lưu ý khi đọc: slide in “cos2θ”; dạng chuẩn của Morel là cos bình phương θ, ta dùng dạng này.', v=3,
+      'Trên slide, số hạng góc được in là “cos2θ”; dạng chuẩn của Morel là cos bình phương θ, và đó là dạng dùng ở đây.', v=3,
       why=('This is the reference scattering of the ocean and the source of the law\n\n'
 r'$$\beta_w\propto\lambda^{-4.32}$$' '\n\n'
-'Expect a numerical question on it.',
+'Short wavelengths are scattered much more strongly than long ones.',
            'Đây là tán xạ tham chiếu của đại dương và là nguồn gốc của định luật\n\n'
 r'$$\beta_w\propto\lambda^{-4.32}$$' '\n\n'
-'Hãy chờ một câu hỏi số về nó.'),
+'Bước sóng ngắn tán xạ mạnh hơn nhiều so với bước sóng dài.'),
       eq=['vsf_morel'],
       ex=[E('Compute β_w at 90° and 500 nm for a salinity of 37 with the Morel formula (depolarisation factor 0.09).',
             'Tính β_w ở 90° và 500 nm với độ mặn 37 theo công thức Morel (hệ số khử cực 0,09).',
@@ -87,13 +87,13 @@ r'$$\frac{1}{1.3}=0.769$$' '\n\n'
       'The caption (in French on the slide) says: Figure 6, scattering phase function of pure sea water for different wavelengths (in Loisel, 1999).\n\n'
       'Reading from the graph, with about 10 % accuracy: at 90 degrees the plotted values at 350, 450 and 550 nm are\n\n'
 r'$$10^{4}\,\beta_w(90^\circ)\approx6.5,\quad2.2,\quad0.95$$' '\n\n'
-      'The shape of the curves is the squared-cosine term of the formula: the forward and backward lobes have the same height, and the minimum at 90 degrees is smaller than the lobes by the factor\n\n'
+      'The shape of the curves is the squared-cosine term of the formula: the forward and backward lobes have the same height, and they stand above the minimum at 90 degrees by the factor\n\n'
 r'$$1+k,\qquad k=\frac{1-\delta}{1+\delta}$$',
       'Đồ thị cho VSF β_w(ψ, λ) nhân với 10⁴, đơn vị m⁻¹ sr⁻¹, trên trục logarit theo góc tán xạ ψ từ 0 tới 180 độ. Ba đường hình chữ U gần song song được vẽ cho 350, 450 và 550 nm: mỗi đường cao nhất ở 0 và 180 độ, thấp nhất ở 90 độ, và bước sóng càng ngắn thì đường càng cao. '
       'Chú thích (tiếng Pháp trên slide) nói: Hình 6, hàm pha tán xạ của nước biển tinh khiết cho các bước sóng khác nhau (trong Loisel, 1999).\n\n'
       'Đọc từ đồ thị, độ chính xác khoảng 10 %: ở 90 độ các giá trị vẽ ra ở 350, 450 và 550 nm là\n\n'
 r'$$10^{4}\,\beta_w(90^\circ)\approx6.5,\quad2.2,\quad0.95$$' '\n\n'
-      'Hình dạng các đường là số hạng cos bình phương của công thức: thùy trước và thùy sau cao bằng nhau, và cực tiểu ở 90 độ nhỏ hơn thùy theo thừa số\n\n'
+      'Hình dạng các đường là số hạng cos bình phương của công thức: thùy trước và thùy sau cao bằng nhau, và chúng cao hơn cực tiểu ở 90 độ theo thừa số\n\n'
 r'$$1+k,\qquad k=\frac{1-\delta}{1+\delta}$$', v=3,
       ex=[E('With the depolarisation factor\n\n'
 r'$$\delta=0.09$$' '\n\n'
@@ -127,8 +127,8 @@ r'$$\delta=0.051$$' '\n\n'
       'A box explains that the spectral dependence changes from −4.32 to −4.14 because of the reformulation of the refractive index and because it now accounts for the isothermal compressibility of water. '
       'The question written on the slide, "How much for air molecules?", is answered by the Rayleigh scattering of air, whose wavelength dependence is\n\n'
 r'$$\beta_{\text{air}}\propto\lambda^{-4}$$' '\n\n'
-'This is not written on the slide.\n\n'
-      'Reading note: as on slide 20 the slide prints "cos2θ", read as a squared cosine.',
+'The exponent for air is not given on the slide; it is the standard Rayleigh value, close to that of water.\n\n'
+      'As on slide 20, the angular term is printed as "cos2θ" and read as a squared cosine.',
       'Tiêu đề là “20 năm sau”. Công thức giữ nguyên dạng nhưng các số đổi:\n\n'
 r'$$\begin{aligned}\beta_w&=1.29\left(\frac{\lambda}{500\,\mathrm{nm}}\right)^{-4.14}\left(1+\frac{0.3\,S}{37}\right)\times10^{-4}\\ &\quad\times\left[1+\cos^{2}\theta\,\frac{1-\delta}{1+\delta}\right]\ \mathrm{m^{-1}\,sr^{-1}}\end{aligned}$$' '\n\n'
 'Đây là các hằng số của Buiteveld và cs. (1994), với hệ số khử cực\n\n'
@@ -136,8 +136,8 @@ r'$$\delta=0.051$$' '\n\n'
       'Một hộp giải thích rằng sự phụ thuộc phổ đổi từ −4,32 thành −4,14 do công thức lại chiết suất và vì nay có tính đến độ nén đẳng nhiệt của nước. '
       'Câu hỏi viết trên slide, “Còn phân tử không khí thì bao nhiêu?”, được trả lời bằng tán xạ Rayleigh của không khí, có sự phụ thuộc bước sóng là\n\n'
 r'$$\beta_{\text{air}}\propto\lambda^{-4}$$' '\n\n'
-'Điều này không viết trên slide.\n\n'
-      'Lưu ý khi đọc: như slide 20, slide in “cos2θ”, đọc là cos bình phương.', v=3,
+'Số mũ cho không khí không ghi trên slide; đó là giá trị Rayleigh chuẩn, gần với số mũ của nước.\n\n'
+      'Như slide 20, số hạng góc được in là “cos2θ” và đọc là cos bình phương.', v=3,
       eq=['vsf_buit'],
       ex=[E('Compute β_w at 90° and 500 nm for a salinity of 37 with the Buiteveld constants and compare with the Morel value of slide 20.',
             'Tính β_w ở 90° và 500 nm với độ mặn 37 bằng các hằng số của Buiteveld và so với giá trị Morel ở slide 20.',
@@ -180,12 +180,12 @@ r'$$1-\frac{2.295}{2.380}=0.036=3.6\,\%$$' '\n\n'
       'The scattering b_w falls smoothly from about 0.007 m⁻¹ at 400 nm to about 0.0007 m⁻¹ at 700 nm, a nearly straight line on this log plot. The two curves cross near 430–440 nm, where\n\n'
 r'$$a_w\approx b_w\approx0.005\,\mathrm{m^{-1}}$$' '\n\n'
       'The caption gives the sources: a_w from Pope and Fry (1997), b_w from Morel (1974). The values are read from the figure, with about 10 % accuracy.\n\n'
-      'Message: blue light is removed mostly by scattering and red light by absorption; water is transparent in blue-green.',
+      'In the violet and blue, pure water loses about as much light by scattering as by absorption; from the green onward absorption takes over, and water is most transparent in the blue-green.',
       'Đồ thị cho a_w và b_w đơn vị m⁻¹ trên trục log (10⁻³ tới 10⁰) cho 400 tới 700 nm. Hấp thụ a_w có cực tiểu khoảng 0,005 m⁻¹ gần 415 nm và tăng tới khoảng 0,6 m⁻¹ ở 700 nm, với các vai gần 520–530, 575–600 và 610 nm. '
       'Tán xạ b_w giảm đều từ khoảng 0,007 m⁻¹ ở 400 nm xuống khoảng 0,0007 m⁻¹ ở 700 nm, gần như là đường thẳng trên đồ thị log này. Hai đường cắt nhau gần 430–440 nm, nơi\n\n'
 r'$$a_w\approx b_w\approx0.005\,\mathrm{m^{-1}}$$' '\n\n'
       'Chú thích cho nguồn: a_w của Pope và Fry (1997), b_w của Morel (1974). Các giá trị đọc từ hình, độ chính xác khoảng 10 %.\n\n'
-      'Thông điệp: ánh sáng lam bị lấy đi chủ yếu do tán xạ và ánh sáng đỏ do hấp thụ; nước trong suốt ở vùng lam–lục.', v=3,
+      'Ở vùng tím và lam, nước tinh khiết mất ánh sáng do tán xạ gần bằng do hấp thụ; từ vùng lục trở đi hấp thụ lấn át, và nước trong suốt nhất ở vùng lam–lục.', v=3,
       eq=['bw_closed'],
       ex=[E('Compute b_w at 400, 435 and 700 nm from the Morel formula for a salinity of 37 (total scattering, depolarisation factor 0.09) and check the values read on the graph (about 0.007, 0.005 and 0.0007).',
             'Tính b_w ở 400, 435 và 700 nm từ công thức Morel với độ mặn 37 (tán xạ toàn phần, hệ số khử cực 0,09) và kiểm tra các giá trị đọc trên đồ thị (khoảng 0,007; 0,005 và 0,0007).',
@@ -226,10 +226,10 @@ r'$$\frac{700}{400}=1.75$$' '\n\n'
     S(25, ('New changes in 1994: the absorption of pure water', 'Thay đổi mới năm 1994: hấp thụ của nước tinh khiết'),
       'Title: "New changes in 1994!!". The graph gives the absorption of pure water from 250 to 600 nm on a log axis (0.001 to 0.1 m⁻¹) with five data sets: Zheng and Fry, Pope and Fry, Smith and Baker (dashed), Quickenden and Irvin (noisy in the UV) and Boivin et al. (points). An arrow marks the "new UV data". '
       'The Pope and Fry minimum is about 0.004–0.005 m⁻¹ near 415–420 nm, whereas Smith and Baker is systematically higher (about 0.015 at 430 nm) and about three times higher at the minimum. All data sets converge above about 520 nm. Values are read from the graph.\n\n'
-      'Message: the blue values of a_w, which matter for clear waters, depended on the data set chosen.',
+      'So the blue values of a_w, which matter for clear waters, depended on the data set chosen.',
       'Tiêu đề: “Thay đổi mới năm 1994!!”. Đồ thị cho hấp thụ của nước tinh khiết từ 250 tới 600 nm trên trục log (0,001 tới 0,1 m⁻¹) với năm bộ dữ liệu: Zheng và Fry, Pope và Fry, Smith và Baker (nét đứt), Quickenden và Irvin (nhiễu ở UV) và Boivin và cs. (điểm). Một mũi tên chỉ “dữ liệu UV mới”. '
       'Cực tiểu của Pope và Fry khoảng 0,004–0,005 m⁻¹ gần 415–420 nm, trong khi Smith và Baker cao hơn có hệ thống (khoảng 0,015 ở 430 nm) và cao gấp khoảng ba lần ở cực tiểu. Mọi bộ dữ liệu hội tụ trên khoảng 520 nm. Các giá trị đọc từ đồ thị.\n\n'
-      'Thông điệp: các giá trị a_w ở vùng lam, quan trọng với nước trong, phụ thuộc vào bộ dữ liệu được chọn.', v=3,
+      'Vậy các giá trị a_w ở vùng lam, quan trọng với nước trong, phụ thuộc vào bộ dữ liệu được chọn.', v=3,
       ex=[E('Using the values read from the graph (Smith and Baker about 0.015 m⁻¹, Pope and Fry about 0.005 m⁻¹ near 430 nm), compute the ratio of the two data sets and the error it would make on the reflectance of a clear water, for which\n\n'
 r'$$a\approx a_w$$',
             'Dùng các giá trị đọc từ đồ thị (Smith và Baker khoảng 0,015 m⁻¹, Pope và Fry khoảng 0,005 m⁻¹ gần 430 nm), tính tỉ số hai bộ dữ liệu và sai số nó gây ra cho hệ số phản xạ của nước trong, trong đó\n\n'
@@ -250,11 +250,11 @@ r'$$R\propto\frac{b_b}{a}$$' '\n\n'
       'Title: "It is never finished!! New absorption values in 2007". The slide shows the first page of Morel, Gentili, Claustre, Babin, Bricaud, Ras and Tièche, "Optical properties of the clearest natural waters" (Limnology and Oceanography, 2007), with a map inset of the South Pacific gyre (BIOSOPE cruise, between the Marquesas, Tahiti and Easter Island) and a chlorophyll colour scale. '
       'The red-boxed text of the abstract says that the total absorption has a flat minimum, about 0.007 m⁻¹, around 410–420 nm, about twice the value of pure water; and that at 310 nm the total absorption may be as low as 0.045 m⁻¹, half the value generally accepted for pure water. '
       'Particulate absorption is about 15 % of the total at 305–420 nm, and the backscattering in the UV is totally dominated by water molecules.\n\n'
-      'Message: pure-water absorption in the UV and blue is still revised by measurements in the clearest waters.',
+      'So pure-water absorption in the UV and blue is still revised by measurements in the clearest waters.',
       'Tiêu đề: “Chưa bao giờ kết thúc!! Giá trị hấp thụ mới năm 2007”. Slide cho thấy trang đầu của bài Morel, Gentili, Claustre, Babin, Bricaud, Ras và Tièche, “Optical properties of the clearest natural waters” (Limnology and Oceanography, 2007), với hình nhỏ bản đồ hoàn lưu Nam Thái Bình Dương (chuyến BIOSOPE, giữa Marquesas, Tahiti và đảo Phục Sinh) và thang màu chlorophyll. '
       'Đoạn chữ khung đỏ của phần tóm tắt nói rằng hấp thụ toàn phần có cực tiểu phẳng, khoảng 0,007 m⁻¹, quanh 410–420 nm, khoảng gấp đôi giá trị nước tinh khiết; và ở 310 nm hấp thụ toàn phần có thể thấp tới 0,045 m⁻¹, bằng một nửa giá trị thường được chấp nhận cho nước tinh khiết. '
       'Hấp thụ của hạt khoảng 15 % tổng ở 305–420 nm, và tán xạ ngược ở UV hoàn toàn bị chi phối bởi phân tử nước.\n\n'
-      'Thông điệp: hấp thụ của nước tinh khiết ở UV và vùng lam vẫn được sửa bằng các phép đo ở vùng nước trong nhất.', v=3,
+      'Vậy hấp thụ của nước tinh khiết ở UV và vùng lam vẫn được sửa bằng các phép đo ở vùng nước trong nhất.', v=3,
       ex=[E('The abstract says that a_tot at 310 nm may be as low as 0.045 m⁻¹, half the generally accepted pure-water value. What value was accepted before?',
             'Phần tóm tắt nói a_tot ở 310 nm có thể thấp tới 0,045 m⁻¹, bằng một nửa giá trị nước tinh khiết thường được chấp nhận. Giá trị được chấp nhận trước đó là bao nhiêu?',
             r'0.045\times2=0.090\,\mathrm{m^{-1}}',
@@ -275,9 +275,9 @@ r'$$\frac{0.007}{2}=0.0035\,\mathrm{m^{-1}}$$' '\n\n'
            chk=['close(0.007/2, 0.0035, 1e-9)'])]),
     S(27, ('The clearest waters on Earth', 'Vùng nước trong nhất trên Trái Đất'),
       'A collage of illustrations for the previous slide: reflectance spectra R (irradiance reflectance, logarithmic axis from 10⁻⁴ to 0.1, 300 to 700 nm) measured at stations of the clear South Pacific gyre (labels STB7/8 and GYR4/5, chlorophyll about 0.02 mg m⁻³) and compared with Crater Lake (dotted); a CTD rosette photographed at the surface; a whale; and a SeaWiFS chlorophyll map thumbnail. '
-      'The message is that the clearest waters on Earth have a reflectance reaching about 0.1 near 400 nm, and such spectra constrain the pure-water absorption in the UV. Exact numbers were not read from this slide.',
+      'The clearest waters on Earth have a reflectance reaching about 0.1 near 400 nm, and such spectra constrain the pure-water absorption in the UV.',
       'Một ảnh ghép minh họa cho slide trước: các phổ hệ số phản xạ R (phản xạ độ rọi, trục logarit từ 10⁻⁴ tới 0,1, 300 tới 700 nm) đo tại các trạm của hoàn lưu Nam Thái Bình Dương trong suốt (nhãn STB7/8 và GYR4/5, chlorophyll khoảng 0,02 mg m⁻³) và so với hồ Crater (nét chấm); một giàn CTD chụp ở mặt nước; một con cá voi; và ảnh thu nhỏ bản đồ chlorophyll SeaWiFS. '
-      'Thông điệp là vùng nước trong nhất trên Trái Đất có hệ số phản xạ đạt khoảng 0,1 gần 400 nm, và các phổ như vậy ràng buộc hấp thụ của nước tinh khiết ở UV. Không đọc số chính xác từ slide này.', v=2,
+      'Vùng nước trong nhất trên Trái Đất có hệ số phản xạ đạt khoảng 0,1 gần 400 nm, và các phổ như vậy ràng buộc hấp thụ của nước tinh khiết ở UV.', v=2,
       ex=[E('Why are the clear-gyre spectra used to constrain the absorption of pure water in the ultraviolet?',
             'Vì sao các phổ của hoàn lưu trong suốt được dùng để ràng buộc hấp thụ của nước tinh khiết ở tử ngoại?',
             ('In such waters the particles and dissolved matter contribute little (about 15 % of the absorption at 305–420 nm according to slide 26), so the measured reflectance is controlled mostly by water.',

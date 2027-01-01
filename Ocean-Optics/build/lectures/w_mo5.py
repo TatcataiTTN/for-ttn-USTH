@@ -5,11 +5,11 @@ from walk_lib import S, E
 LECTURE = dict(
     title=('Measuring the IOPs, and IOPs versus biogeochemistry (1)', 'Đo IOP, và IOP với sinh địa hóa (1)'),
     intro=('Slides 59 to 62 show how the attenuation, absorption and backscattering coefficients are measured (transmissometer, the two-tube absorption and attenuation meter, the 117-degree backscattering sensor). '
-           'Slides 63 to 71 open part II of the lecture: the link between the IOPs and biogeochemical parameters, with the master equation\n\n' r'$$\mathrm{IOP}=\sum\frac{N}{V}\,Q\,S$$' '\n\n' 'the roles of diffraction and refraction, the relationships between scattering and chlorophyll, particle load, particle number and size distribution, '
+           'Slides 63 to 71 open part II of the lecture: the link between the IOPs and biogeochemical parameters, with the central relation\n\n' r'$$\mathrm{IOP}=\sum\frac{N}{V}\,Q\,S$$' '\n\n' 'the roles of diffraction and refraction, the relationships between scattering and chlorophyll, particle load, particle number and size distribution, '
            'and the dependence of the backscattering ratio on refractive index and size. '
            'Plan: slides 59–62 in 25 minutes, slides 63–66 in 25 minutes, slides 67–71 in 25 minutes.',
            'Các slide 59 đến 62 cho thấy cách đo các hệ số suy giảm, hấp thụ và tán xạ ngược (máy đo độ truyền qua, máy đo hấp thụ và suy giảm hai ống, cảm biến tán xạ ngược 117 độ). '
-           'Các slide 63 đến 71 mở phần II của bài: mối liên hệ giữa IOP và các tham số sinh địa hóa, với phương trình chủ\n\n' r'$$\mathrm{IOP}=\sum\frac{N}{V}\,Q\,S$$' '\n\n' 'vai trò của nhiễu xạ và khúc xạ, các quan hệ giữa tán xạ và chlorophyll, lượng hạt, số hạt và phân bố kích thước, '
+           'Các slide 63 đến 71 mở phần II của bài: mối liên hệ giữa IOP và các tham số sinh địa hóa, với phương trình trung tâm\n\n' r'$$\mathrm{IOP}=\sum\frac{N}{V}\,Q\,S$$' '\n\n' 'vai trò của nhiễu xạ và khúc xạ, các quan hệ giữa tán xạ và chlorophyll, lượng hạt, số hạt và phân bố kích thước, '
            'và sự phụ thuộc của tỉ số tán xạ ngược vào chiết suất và kích thước. '
            'Kế hoạch dạy: slide 59–62 trong 25 phút, slide 63–66 trong 25 phút, slide 67–71 trong 25 phút.'),
     books='Boss and Pegau (2001); Loisel and Morel (1998); Loisel et al. (2006, 2007); Boss et al. (2001); Gardner et al. (2001); Balch et al. (1996); Ocean Optics Web Book: measurements',
@@ -19,10 +19,10 @@ SLIDES = [
     S(59, ('The attenuation coefficient: definition and Beer–Lambert law', 'Hệ số suy giảm: định nghĩa và định luật Beer–Lambert'),
       'The slide defines how the attenuation is measured. A collimated beam of incident radiant power Φ₀ crosses a thin layer dℓ where light is lost by absorption a and scattering b and a power Φℓ is transmitted, with the attenuation coefficient defined as\n\n' r'$$c=a+b$$' '\n\n'
       'The differential equation is\n\n' r'$$c\,\Phi=-\frac{d\Phi}{d\ell}$$' '\n\n' 'with the solution\n\n' r'$$\Phi_{\ell}=\Phi_0\exp\!\left(-\int c\,d\ell\right)$$' '\n\n' 'After integration for a homogeneous medium:\n\n' r'$$\Phi_{\ell}=\Phi_0\,e^{-c\ell}$$' '\n\n'
-      'This is the Beer–Lambert law that we have met as the equation of the radiative transfer with no gain (slide 5).',
+      'This is the Beer–Lambert law that we have met as the equation of the radiative transfer with no gain (slide 5 of the first Marine Optics lecture).',
       'Slide định nghĩa cách đo suy giảm. Một chùm song song có công suất bức xạ tới Φ₀ đi qua một lớp mỏng dℓ nơi ánh sáng bị mất do hấp thụ a và tán xạ b và công suất Φℓ được truyền qua, với hệ số suy giảm được định nghĩa là\n\n' r'$$c=a+b$$' '\n\n'
       'Phương trình vi phân là\n\n' r'$$c\,\Phi=-\frac{d\Phi}{d\ell}$$' '\n\n' 'nghiệm là\n\n' r'$$\Phi_{\ell}=\Phi_0\exp\!\left(-\int c\,d\ell\right)$$' '\n\n' 'Sau khi tích phân cho môi trường đồng nhất:\n\n' r'$$\Phi_{\ell}=\Phi_0\,e^{-c\ell}$$' '\n\n'
-      'Đây là định luật Beer–Lambert mà ta đã gặp như phương trình truyền bức xạ không có phần thu (slide 5).', v=3,
+      'Đây là định luật Beer–Lambert mà ta đã gặp như phương trình truyền bức xạ không có phần thu (slide 5 của bài Marine Optics đầu tiên).', v=3,
       eq=['beer'],
       ex=[E('A transmissometer with a 25 cm path measures in water with c of 0.50 m⁻¹. What fraction of the light reaches the detector?',
             'Một máy đo độ truyền qua đường quang 25 cm đo trong nước có c bằng 0,50 m⁻¹. Bao nhiêu phần ánh sáng tới được đầu dò?',
@@ -38,9 +38,9 @@ SLIDES = [
            chk=['close(-log(0.75)/0.25, 1.151, 0.001)'])]),
     S(60, ('A transmissometer and the acceptance angle problem', 'Máy đo độ truyền qua và vấn đề góc nhận'),
       'A cut-away drawing of a transmissometer (the C-star of WET Labs): the transmitter housing with the LED, aperture, beam splitter and lens; the receiver housing with lens and detector; the electronics, a pressure window and a bulkhead connector; a pink beam crosses the open water path. A photograph shows two units. '
-      'The problem stated on the slide: some scattered light also reaches the detector; the theoretically ideal attenuation meter would have an acceptance angle of 0 degrees, but 0 degrees means no light (the smiley is on the slide).',
+      'The problem stated on the slide: some scattered light also reaches the detector; the theoretically ideal attenuation meter would have an acceptance angle of 0 degrees, but 0 degrees means no light. Because the real acceptance angle is small but not zero, a little forward-scattered light reaches the detector and the attenuation is slightly underestimated.',
       'Hình cắt của một máy đo độ truyền qua (C-star của WET Labs): vỏ phát với LED, khẩu độ, bộ chia chùm và thấu kính; vỏ thu với thấu kính và đầu dò; mạch điện tử, cửa sổ chịu áp và đầu nối; một chùm màu hồng đi qua đường nước hở. Một ảnh cho thấy hai thiết bị. '
-      'Vấn đề nêu trên slide: một phần ánh sáng tán xạ cũng tới được đầu dò; máy đo suy giảm lý tưởng về lý thuyết sẽ có góc nhận 0 độ, nhưng 0 độ nghĩa là không có ánh sáng (hình mặt cười có trên slide).', v=3,
+      'Vấn đề nêu trên slide: một phần ánh sáng tán xạ cũng tới được đầu dò; máy đo suy giảm lý tưởng về lý thuyết sẽ có góc nhận 0 độ, nhưng 0 độ nghĩa là không có ánh sáng. Vì góc nhận thực tế nhỏ nhưng không bằng 0, một ít ánh sáng tán xạ về phía trước tới được đầu dò và suy giảm bị đánh giá thấp một chút.', v=3,
       ex=[E('Illustration (our numbers): an absorption of 0.10 m⁻¹, a scattering of 0.40 m⁻¹ and 10 % of the scattered light reaches the detector because of the finite acceptance angle. What attenuation does the instrument report, and what is the relative error?',
             'Minh họa (số của chúng ta): hấp thụ 0,10 m⁻¹, tán xạ 0,40 m⁻¹ và 10 % ánh sáng tán xạ tới được đầu dò do góc nhận hữu hạn. Thiết bị báo cáo suy giảm bao nhiêu, và sai số tương đối là bao nhiêu?',
             r'\begin{aligned}c_\mathrm{meas}&=a+b\,(1-0.10)=0.46\,\mathrm{m^{-1}}\\ \frac{0.50-0.46}{0.50}&=8\,\%\end{aligned}',
@@ -55,12 +55,12 @@ SLIDES = [
     S(61, ('Measuring absorption and attenuation with two tubes', 'Đo hấp thụ và suy giảm bằng hai ống'),
       'A photograph of two black cylinders (the absorption and attenuation instrument, with the arrows "in" and "out" for the water). One tube has absorbing walls: every scattered photon is absorbed, so it measures the attenuation c. '
       'The other tube has reflecting walls: all the scattered photons are transmitted to the detector, so it measures the absorption a. The slide adds that if a 0.2 µm filter is put at the entrance to remove the particles, the instrument only measures the CDOM absorption. '
-      'The instrument name (ac-9) is not written on this page.',
+      'This type of instrument is commonly called an ac-9.',
       'Ảnh hai ống trụ đen (thiết bị đo hấp thụ và suy giảm, với các mũi tên “in” và “out” cho nước). Một ống có thành hấp thụ: mọi photon tán xạ đều bị hấp thụ nên nó đo suy giảm c. '
       'Ống kia có thành phản xạ: mọi photon tán xạ được truyền tới đầu dò nên nó đo hấp thụ a. Slide nói thêm rằng nếu đặt bộ lọc 0,2 µm ở cửa vào để loại hạt thì thiết bị chỉ đo hấp thụ của CDOM. '
-      'Tên thiết bị (ac-9) không ghi trên trang này.', v=3,
-      why=('Measuring both a and c gives the scattering b for free:\n\n' r'$$b=c-a$$' '\n\n' 'This is the standard way to obtain IOPs in the field.',
-           'Đo cả a và c cho ta tán xạ b miễn phí:\n\n' r'$$b=c-a$$' '\n\n' 'Đó là cách chuẩn để lấy IOP ngoài thực địa.'),
+      'Loại thiết bị này thường được gọi là ac-9.', v=3,
+      why=('Measuring both a and c gives the scattering b as a difference, once the absorption reading has been corrected for the scattered light the reflecting tube misses:\n\n' r'$$b=c-a$$' '\n\n' 'This is a standard way to obtain IOPs in the field.',
+           'Đo cả a và c cho ta tán xạ b bằng một phép trừ, sau khi đã hiệu chỉnh số đo hấp thụ cho phần ánh sáng tán xạ mà ống phản xạ bỏ sót:\n\n' r'$$b=c-a$$' '\n\n' 'Đó là một cách chuẩn để lấy IOP ngoài thực địa.'),
       ex=[E('The instrument gives an attenuation c of 0.45 m⁻¹ and an absorption a of 0.12 m⁻¹ at 555 nm. Find the scattering b and the single-scattering albedo, the ratio of b to c.',
             'Thiết bị cho suy giảm c bằng 0,45 m⁻¹ và hấp thụ a bằng 0,12 m⁻¹ ở 555 nm. Tìm tán xạ b và albedo tán xạ đơn, tỉ số của b trên c.',
             r'\begin{aligned}b&=c-a=0.33\,\mathrm{m^{-1}}\\ \frac{b}{c}&=0.73\end{aligned}',
@@ -74,10 +74,10 @@ SLIDES = [
            'Nước đã lọc chỉ chứa chất hòa tan (và nước): 0,04 m⁻¹ là hấp thụ của CDOM. Hấp thụ của hạt là hiệu giữa chưa lọc và đã lọc: 0,08 m⁻¹. Các số là của chúng ta.',
            chk=['close(0.12-0.04, 0.08, 1e-12)'])]),
     S(62, ('Measuring the backscattering: the 117° sensor of Boss and Pegau', 'Đo tán xạ ngược: cảm biến 117° của Boss và Pegau'),
-      'The backscattering sensor of Boss and Pegau (2001): an LED and a detector with filters whose beams cross at the sampled volume, with a centroid angle of 117 degrees. The formulas printed on the slide are: the attenuation correction\n\n' r'$$\beta_\mathrm{corr}(117^\circ,a=0)=\beta_\mathrm{meas}(117^\circ,a)\,\exp(0.039\ldots)$$' '\n\n' '(the right-hand end of the line is cut off), '
+      'The backscattering sensor of Boss and Pegau (2001): an LED and a detector with filters whose beams cross at the sampled volume, with a centroid angle of 117 degrees. The formulas printed on the slide are: the attenuation correction\n\n' r'$$\beta_\mathrm{corr}(117^\circ,a=0)=\beta_\mathrm{meas}(117^\circ,a)\,\exp(0.039\ldots)$$' '\n\n' '. '
       'the particulate part\n\n' r'$$\beta_p(117^\circ,\lambda)=\beta(117^\circ,\lambda)-\beta_w(117^\circ,\lambda)$$' '\n\n' 'and the particulate backscattering\n\n' r'$$b_{bp}=2\pi\,\chi\,\beta_p(117^\circ)$$' '\n\n' 'where the letter X of the slide is the conversion factor χ. An inset plots χ(θ) between 90 and 170 degrees for a family of Petzold curves against water; χ(117°) is about 1.0–1.1, read from the graph to 10 %.\n\n'
       'Idea: the VSF at a single angle near 117 degrees is nearly proportional to the whole backward integral, so one angle is enough to get b_bp.',
-      'Cảm biến tán xạ ngược của Boss và Pegau (2001): một LED và một đầu dò có bộ lọc mà các chùm cắt nhau tại thể tích lấy mẫu, với góc trọng tâm 117 độ. Các công thức in trên slide là: hiệu chỉnh suy giảm\n\n' r'$$\beta_\mathrm{corr}(117^\circ,a=0)=\beta_\mathrm{meas}(117^\circ,a)\,\exp(0.039\ldots)$$' '\n\n' '(phần cuối bên phải của dòng bị cắt), '
+      'Cảm biến tán xạ ngược của Boss và Pegau (2001): một LED và một đầu dò có bộ lọc mà các chùm cắt nhau tại thể tích lấy mẫu, với góc trọng tâm 117 độ. Các công thức in trên slide là: hiệu chỉnh suy giảm\n\n' r'$$\beta_\mathrm{corr}(117^\circ,a=0)=\beta_\mathrm{meas}(117^\circ,a)\,\exp(0.039\ldots)$$' '\n\n' '. '
       'phần hạt\n\n' r'$$\beta_p(117^\circ,\lambda)=\beta(117^\circ,\lambda)-\beta_w(117^\circ,\lambda)$$' '\n\n' 'và tán xạ ngược của hạt\n\n' r'$$b_{bp}=2\pi\,\chi\,\beta_p(117^\circ)$$' '\n\n' 'trong đó chữ X của slide là hệ số chuyển đổi χ. Hình nhỏ vẽ χ(θ) giữa 90 và 170 độ cho một họ đường Petzold so với nước; χ(117°) khoảng 1,0–1,1, đọc từ đồ thị với sai số 10 %.\n\n'
       'Ý tưởng: VSF tại một góc gần 117 độ gần như tỉ lệ với toàn bộ tích phân phía sau, nên một góc là đủ để có b_bp.', v=3,
       eq=['bb117'],
@@ -93,12 +93,12 @@ SLIDES = [
             'Vì cảm biến thấy cả nước và hạt, trong khi mục tiêu là tán xạ ngược của hạt b_bp; phần nước đã biết từ lý thuyết và phải được loại trước.'),
            'Compare with the additivity of slide 19.', 'So với tính cộng ở slide 19.', kind='concept')]),
     S(63, ('Part II: from particles to IOPs: IOP = Σ (N/V) Q S', 'Phần II: từ hạt tới IOP: IOP = Σ (N/V) Q S'),
-      'Title of part II: link between IOPs and biogeochemical parameters. The master equation is\n\n' r'$$\mathrm{IOP}(\lambda)=\sum_i\frac{N_i}{V}\,\sigma_{\mathrm{IOP},i}(\lambda)=\sum_i\frac{N_i}{V}\,Q_{\mathrm{IOP},i}(\lambda)\,S_i$$' '\n\n' 'Each symbol is in a box: σ is the IOP cross-section (m²); N/V is the number of particles per m³; Q is the IOP efficiency factor (no unit) and S is the geometrical area (m²). '
+      'Title of part II: link between IOPs and biogeochemical parameters. The central relation is\n\n' r'$$\mathrm{IOP}(\lambda)=\sum_i\frac{N_i}{V}\,\sigma_{\mathrm{IOP},i}(\lambda)=\sum_i\frac{N_i}{V}\,Q_{\mathrm{IOP},i}(\lambda)\,S_i$$' '\n\n' 'Each symbol is in a box: σ is the IOP cross-section (m²); N/V is the number of particles per m³; Q is the IOP efficiency factor (no unit) and S is the geometrical area (m²). '
       'The efficiency factor Q is the ratio of the radiant flux absorbed or scattered by a particle to the radiant flux incident on the geometrical cross-section of the particle.',
-      'Tiêu đề phần II: mối liên hệ giữa IOP và các tham số sinh địa hóa. Phương trình chủ là\n\n' r'$$\mathrm{IOP}(\lambda)=\sum_i\frac{N_i}{V}\,\sigma_{\mathrm{IOP},i}(\lambda)=\sum_i\frac{N_i}{V}\,Q_{\mathrm{IOP},i}(\lambda)\,S_i$$' '\n\n' 'Mỗi ký hiệu nằm trong một hộp: σ là tiết diện IOP (m²); N/V là số hạt trên m³; Q là hệ số hiệu suất IOP (không đơn vị) và S là diện tích hình học (m²). '
+      'Tiêu đề phần II: mối liên hệ giữa IOP và các tham số sinh địa hóa. Phương trình trung tâm là\n\n' r'$$\mathrm{IOP}(\lambda)=\sum_i\frac{N_i}{V}\,\sigma_{\mathrm{IOP},i}(\lambda)=\sum_i\frac{N_i}{V}\,Q_{\mathrm{IOP},i}(\lambda)\,S_i$$' '\n\n' 'Mỗi ký hiệu nằm trong một hộp: σ là tiết diện IOP (m²); N/V là số hạt trên m³; Q là hệ số hiệu suất IOP (không đơn vị) và S là diện tích hình học (m²). '
       'Hệ số hiệu suất Q là tỉ số giữa thông lượng bức xạ bị một hạt hấp thụ hoặc tán xạ và thông lượng bức xạ tới trên tiết diện hình học của hạt.', v=3,
-      why=('It links the optical world (a, b) to the biological one (how many particles, how big, what they are made of); it is the master equation of part II.',
-           'Nó nối thế giới quang học (a, b) với thế giới sinh học (bao nhiêu hạt, lớn thế nào, làm từ gì); đó là phương trình chủ của phần II.'),
+      why=('It links the optical world (a, b) to the biological one (how many particles, how big, what they are made of); it is the central relation of part II.',
+           'Nó nối thế giới quang học (a, b) với thế giới sinh học (bao nhiêu hạt, lớn thế nào, làm từ gì); đó là phương trình trung tâm của phần II.'),
       eq=['iop_sum'],
       ex=[E('A water contains 1.0 × 10⁹ spherical cells per m³ of diameter 2 µm, with a scattering efficiency Q_b of 2 (our illustration). Find their contribution to b.',
             'Một khối nước chứa 1,0 × 10⁹ tế bào cầu mỗi m³ đường kính 2 µm, với hiệu suất tán xạ Q_b bằng 2 (minh họa của chúng ta). Tìm đóng góp của chúng vào b.',
@@ -120,10 +120,10 @@ SLIDES = [
     S(64, ('Large and small particles: diffraction, refraction, Rayleigh', 'Hạt lớn và nhỏ: nhiễu xạ, khúc xạ, Rayleigh'),
       'A sketch of a polygonal particle with three coloured rays: refraction in red, reflection in green and diffraction in blue. '
       'Large particles: scattering is dominated by diffraction, since light going through the particle is likely to be absorbed; this is geometric optics, and the response is proportional to the cross-sectional area of the particle (sensitive to shape). '
-      'Small particles: scattering is dominated by refraction and reflection (Rayleigh scattering), and the response is proportional to the volume of the particle (insensitive to shape). In between, for a sphere, it is Mie scattering, and analytical solutions exist for spheroids too.',
+      'Small particles: scattering is dominated by refraction and reflection (Rayleigh scattering), and the response is proportional to the volume of the particle (insensitive to shape). This is a simplification made by the slide: strictly, Rayleigh scattering by a very small particle grows even faster, with the square of the volume, and it is not the same thing as refraction and reflection. In between, for a sphere, it is Mie scattering, and analytical solutions exist for spheroids too.',
       'Hình phác một hạt đa giác với ba tia màu: khúc xạ màu đỏ, phản xạ màu lục và nhiễu xạ màu lam. '
       'Hạt lớn: tán xạ bị nhiễu xạ chi phối, vì ánh sáng đi xuyên qua hạt nhiều khả năng bị hấp thụ; đây là quang hình học, và đáp ứng tỉ lệ với diện tích tiết diện của hạt (nhạy với hình dạng). '
-      'Hạt nhỏ: tán xạ bị khúc xạ và phản xạ chi phối (tán xạ Rayleigh), và đáp ứng tỉ lệ với thể tích của hạt (không nhạy với hình dạng). Ở giữa, với quả cầu, là tán xạ Mie, và cũng có nghiệm giải tích cho spheroid.', v=3,
+      'Hạt nhỏ: tán xạ bị khúc xạ và phản xạ chi phối (tán xạ Rayleigh), và đáp ứng tỉ lệ với thể tích của hạt (không nhạy với hình dạng). Đó là cách nói giản lược của slide: chặt chẽ hơn, tán xạ Rayleigh của một hạt rất nhỏ còn tăng nhanh hơn, theo bình phương thể tích, và nó không đồng nghĩa với khúc xạ và phản xạ. Ở giữa, với quả cầu, là tán xạ Mie, và cũng có nghiệm giải tích cho spheroid.', v=3,
       why=('"Large: proportional to the area; small: proportional to the volume" is the sentence to remember: it explains why b_p follows the particle surface and POC follows the volume.',
            '“Lớn: tỉ lệ với diện tích; nhỏ: tỉ lệ với thể tích” là câu cần nhớ: nó giải thích vì sao b_p theo bề mặt hạt còn POC theo thể tích.'),
       ex=[E('The diameter of a particle doubles. Using the two statements of the slide, by what factor does its scattering change if it is a large particle, and if it is a small one?',
@@ -168,11 +168,11 @@ SLIDES = [
       'A collage of field relationships. Top left: c_p(660) or b_p(660) against particulate organic carbon (POC) for the HOTS and BOFS data (log–log, between two parallel lines), Loisel and Morel (1998). Bottom left: c_p against POC on the New England shelf, with a steeper slope in the bottom layer (Gardner et al., 2001). '
       'Top middle: b(546) against suspended calcite (0–400 mg C m⁻³) during an Emiliania huxleyi bloom (Balch et al., 1996), a straight line. Top right: c(555) of the ac-9 against the particle surface concentration (0.001 to 1 m⁻¹):\n\n' r'$$y=5.38\,x^{0.90},\qquad R^{2}=0.94$$' '\n\n' '(PROSOPE data). '
       'Bottom right: b_p(555) against suspended particulate matter SPM (0.01 to 100 g m⁻³), roughly linear on log–log for the Atlantic, Mediterranean, Baltic, English Channel and North Sea.\n\n'
-      'Message: scattering and attenuation follow the particle load, with a spread of a factor of about 2 to 3.',
+      'In short: scattering and attenuation follow the particle load, with a spread of a factor of about 2 to 3.',
       'Một ảnh ghép các quan hệ thực địa. Trên trái: c_p(660) hoặc b_p(660) theo carbon hữu cơ dạng hạt (POC) cho dữ liệu HOTS và BOFS (log–log, giữa hai đường song song), Loisel và Morel (1998). Dưới trái: c_p theo POC trên thềm New England, với độ dốc lớn hơn ở lớp đáy (Gardner và cs., 2001). '
       'Trên giữa: b(546) theo canxit lơ lửng (0–400 mg C m⁻³) trong đợt nở hoa Emiliania huxleyi (Balch và cs., 1996), một đường thẳng. Trên phải: c(555) của ac-9 theo nồng độ diện tích hạt (0,001 tới 1 m⁻¹):\n\n' r'$$y=5.38\,x^{0.90},\qquad R^{2}=0.94$$' '\n\n' '(dữ liệu PROSOPE). '
       'Dưới phải: b_p(555) theo vật chất hạt lơ lửng SPM (0,01 tới 100 g m⁻³), gần tuyến tính trên log–log cho Đại Tây Dương, Địa Trung Hải, Baltic, eo biển Manche và Biển Bắc.\n\n'
-      'Thông điệp: tán xạ và suy giảm theo lượng hạt, với độ phân tán khoảng 2 tới 3 lần.', v=3,
+      'Tóm lại: tán xạ và suy giảm theo lượng hạt, với độ phân tán khoảng 2 tới 3 lần.', v=3,
       ex=[E('With the fit\n\n' r'$$c=5.38\,x^{0.90}$$' '\n\n' 'where x is the particle surface concentration in m⁻¹, compute c(555) for x of 0.01 and 0.1 m⁻¹, and the ratio c/x.',
             'Với phép khớp\n\n' r'$$c=5.38\,x^{0.90}$$' '\n\n' 'trong đó x là nồng độ diện tích hạt tính bằng m⁻¹, tính c(555) cho x bằng 0,01 và 0,1 m⁻¹, và tỉ số c/x.',
             r'\begin{aligned}c(0.01)&=0.0853\,\mathrm{m^{-1}},\quad c(0.1)=0.677\,\mathrm{m^{-1}}\\ \frac{c}{x}&=8.5\ \text{and}\ 6.8\end{aligned}',
@@ -188,10 +188,10 @@ SLIDES = [
     S(67, ('Particle attenuation tracks particle number', 'Suy giảm của hạt theo số hạt'),
       'Figure 3 (station MIO, Ionian Sea, five days, depths 0 to 150 m, contour plots with a day–night bar on top): (A) the particle attenuation c_p(555) from an ac-9 and (B) the particle number concentration from a HIAC particle counter, in cm⁻³ which is the same as number per ml. '
       'Both show a subsurface maximum at about 40–50 m (c_p about 0.10–0.11 m⁻¹ and about 1000 particles per ml), stronger at the boundaries of the night and decreasing to about 0.05 m⁻¹ below 100 m. Values are read from the contours.\n\n'
-      'Message: c_p follows the particle number.',
+      'In short: c_p follows the particle number.',
       'Hình 3 (trạm MIO, biển Ionian, năm ngày, độ sâu 0 tới 150 m, đồ thị đường đồng mức với thanh ngày–đêm phía trên): (A) suy giảm của hạt c_p(555) từ ac-9 và (B) nồng độ số hạt từ máy đếm hạt HIAC, đơn vị cm⁻³ tức là số trên mililit. '
       'Cả hai cho một cực đại dưới mặt ở khoảng 40–50 m (c_p khoảng 0,10–0,11 m⁻¹ và khoảng 1000 hạt trên ml), mạnh hơn ở ranh giới của đêm và giảm xuống khoảng 0,05 m⁻¹ dưới 100 m. Các giá trị đọc từ đường đồng mức.\n\n'
-      'Thông điệp: c_p theo số hạt.', v=2,
+      'Tóm lại: c_p theo số hạt.', v=2,
       ex=[E('Take c_p of 0.10 m⁻¹ for 1000 particles per ml. What is the mean attenuation cross-section per counted particle, in µm²?',
             'Lấy c_p bằng 0,10 m⁻¹ cho 1000 hạt trên ml. Tiết diện suy giảm trung bình trên mỗi hạt được đếm là bao nhiêu, tính bằng µm²?',
             r'\sigma_c=\frac{c_p}{N}=\frac{0.10}{10^{9}\,\mathrm{m^{-3}}}=10^{-10}\,\mathrm{m^{2}}=100\,\mu\mathrm{m^{2}}',
@@ -201,11 +201,11 @@ SLIDES = [
          ]),
     S(68, ('Particle size distribution: Junge law and the attenuation slope', 'Phân bố kích thước hạt: luật Junge và độ dốc suy giảm'),
       '"What about size?" The particle size distribution is a power law\n\n' r'$$N(D)=N_0\left(\frac{D}{D_0}\right)^{-\xi}$$' '\n\n' 'and the attenuation spectrum is\n\n' r'$$c_p(\lambda)=A\,\lambda^{-\gamma}$$' '\n\n' 'Left, bottom (Loisel et al., 2006): (b) measured density in µm⁻¹ ml⁻¹ against diameter from 0.1 to 100 µm, with the fits\n\n' r'$$y=6542\,x^{-3.14},\quad R^{2}=0.98$$' '\n\n' 'and\n\n' r'$$y=4482\,x^{-6.33},\quad R^{2}=0.99$$' '\n\n' '(c) a histogram of the size slope for 0.6–1.0 µm (mode 5–7) and 1.0–17 µm (mode 3). '
-      'Right (Boss et al., 2001): the size slope ξ against the attenuation spectral slope γ (0 to 2), with curves for relative refractive indices of 1.02 and 1.2 almost on the line\n\n' r'$$\xi=\gamma+3$$' '\n\n' 'the better fit for small γ is\n\n' r'$$\xi=\gamma+3-0.5\,\exp(-6\gamma)$$' '\n\n' 'The printed formulas (checked at 300 dpi) are these two, the first one labelled "Mie scattering theory".\n\n'
-      'Convention warning: in the lecture N(D) is the number per diameter class; in the textbook the Junge exponent is often written for the number per logarithmic interval, and the exponent shifts by one. Always state which one you use.',
+      'Right (Boss et al., 2001): the size slope ξ against the attenuation spectral slope γ (0 to 2), with curves for relative refractive indices of 1.02 and 1.2 almost on the line\n\n' r'$$\xi=\gamma+3$$' '\n\n' 'the better fit for small γ is\n\n' r'$$\xi=\gamma+3-0.5\,\exp(-6\gamma)$$' '\n\n' 'The two printed formulas are these, the first one labelled "Mie scattering theory".\n\n'
+      'Convention warning: in the lecture N(D) is the number per diameter class; in the textbook the Junge exponent is often written for the number per logarithmic interval, and the exponent shifts by one. It is important to state which one is used.',
       '“Còn kích thước thì sao?” Phân bố kích thước hạt là luật lũy thừa\n\n' r'$$N(D)=N_0\left(\frac{D}{D_0}\right)^{-\xi}$$' '\n\n' 'và phổ suy giảm là\n\n' r'$$c_p(\lambda)=A\,\lambda^{-\gamma}$$' '\n\n' 'Trái, dưới (Loisel và cs., 2006): (b) mật độ đo được đơn vị µm⁻¹ ml⁻¹ theo đường kính từ 0,1 tới 100 µm, với các phép khớp\n\n' r'$$y=6542\,x^{-3.14},\quad R^{2}=0.98$$' '\n\n' 'và\n\n' r'$$y=4482\,x^{-6.33},\quad R^{2}=0.99$$' '\n\n' '(c) biểu đồ cột độ dốc kích thước cho 0,6–1,0 µm (mode 5–7) và 1,0–17 µm (mode 3). '
-      'Phải (Boss và cs., 2001): độ dốc kích thước ξ theo độ dốc phổ suy giảm γ (0 tới 2), với các đường cho chiết suất tương đối 1,02 và 1,2 gần như nằm trên đường\n\n' r'$$\xi=\gamma+3$$' '\n\n' 'phép khớp tốt hơn cho γ nhỏ là\n\n' r'$$\xi=\gamma+3-0.5\,\exp(-6\gamma)$$' '\n\n' 'Các công thức in (kiểm ở 300 dpi) là hai công thức này, công thức đầu có nhãn “Lý thuyết tán xạ Mie”.\n\n'
-      'Cảnh báo quy ước: trong bài giảng N(D) là số hạt trên mỗi lớp đường kính; trong sách giáo khoa số mũ Junge thường viết cho số hạt trên mỗi khoảng logarit, và số mũ lệch đi một. Luôn nói rõ bạn dùng quy ước nào.', v=3,
+      'Phải (Boss và cs., 2001): độ dốc kích thước ξ theo độ dốc phổ suy giảm γ (0 tới 2), với các đường cho chiết suất tương đối 1,02 và 1,2 gần như nằm trên đường\n\n' r'$$\xi=\gamma+3$$' '\n\n' 'phép khớp tốt hơn cho γ nhỏ là\n\n' r'$$\xi=\gamma+3-0.5\,\exp(-6\gamma)$$' '\n\n' 'Hai công thức in trên slide là hai công thức này, công thức đầu có nhãn “Lý thuyết tán xạ Mie”.\n\n'
+      'Cảnh báo quy ước: trong bài giảng N(D) là số hạt trên mỗi lớp đường kính; trong sách giáo khoa số mũ Junge thường viết cho số hạt trên mỗi khoảng logarit, và số mũ lệch đi một. Cần nói rõ đang dùng quy ước nào.', v=3,
       why=('The relation\n\n' r'$$\xi=\gamma+3$$' '\n\n' 'lets a simple spectral measurement (γ from an ac-9 or a transmissometer at several wavelengths) give the slope of the size distribution.',
            'Quan hệ\n\n' r'$$\xi=\gamma+3$$' '\n\n' 'cho phép một phép đo phổ đơn giản (γ từ ac-9 hoặc máy đo độ truyền qua ở vài bước sóng) cho độ dốc của phân bố kích thước.'),
       eq=['psd', 'junge_tb'],
@@ -229,29 +229,29 @@ SLIDES = [
            chk=['close(6542/(6542*10**-3.14), 1380.4, 0.5)'])]),
     S(69, ('Spectral exponent versus median particle size', 'Số mũ phổ theo kích thước trung vị của hạt'),
       'Wozniak et al. (2010): the spectral exponent η, from about −1.1 to +0.4, against the median volume diameter D_V50 from 1 to 100 µm, with two linear trends: the larger the median size, the less negative η. '
-      'The slide does not say to which coefficient η refers, so we do not use it quantitatively.\n\n'
-      'Message: the spectral slope of a scattering-type coefficient is an index of the size of the particles.',
+      'The slide does not say to which coefficient η refers, so it is read here only as a trend.\n\n'
+      'In short: the spectral slope of a scattering-type coefficient is an index of the size of the particles.',
       'Wozniak và cs. (2010): số mũ phổ η, từ khoảng −1,1 tới +0,4, theo đường kính thể tích trung vị D_V50 từ 1 tới 100 µm, với hai xu hướng tuyến tính: kích thước trung vị càng lớn thì η càng ít âm. '
-      'Slide không nói η thuộc hệ số nào nên ta không dùng định lượng.\n\n'
-      'Thông điệp: độ dốc phổ của một hệ số kiểu tán xạ là chỉ số về kích thước của hạt.', v=3,
+      'Slide không nói η thuộc hệ số nào nên ở đây chỉ đọc như một xu hướng.\n\n'
+      'Tóm lại: độ dốc phổ của một hệ số kiểu tán xạ là chỉ số về kích thước của hạt.', v=3,
       ex=[]),
     S(70, ('IOPs versus size: profiles of γ, mean diameter and Junge exponent', 'IOP theo kích thước: mặt cắt của γ, đường kính trung bình và số mũ Junge'),
-      'The title in French is "Tailles" (sizes). Vertical profiles from 0 to 200 m at three sites (UPW, DYF and MIO) of the attenuation spectral slope γ (reversed axis, 0 to 3), the mean particle diameter d_mean (3.0 to 4.5 µm) and the Junge exponent j (3 to 6), measured with an ac-9 and a HIAC counter. '
+      'The title in French is "Tailles" (sizes). Vertical profiles at three sites (UPW, DYF and MIO). The attenuation spectral slope γ (reversed axis; about 0.2 to 0.8 at UPW and 0 to 3 at DYF and MIO) is shown at all three sites, measured with an ac-9; the mean particle diameter d_mean (3.0 to 4.5 µm) is shown at UPW only, and the Junge exponent j (3 to 6, reversed axis) at DYF and MIO only, both from a HIAC counter. With depth γ increases, d_mean decreases and j increases. '
       'The caption says that the standard deviations of the hyperbolic-model adjustments, of the form\n\n' r'$$c_p(\lambda)=\alpha\,\lambda^{-\gamma}$$' '\n\n' 'are given each 10 m for UPW and each 25 m for DYF and MIO. Values are read from the graphs.',
-      'Tiêu đề bằng tiếng Pháp là “Tailles” (kích thước). Các mặt cắt thẳng đứng từ 0 tới 200 m tại ba địa điểm (UPW, DYF và MIO) của độ dốc phổ suy giảm γ (trục đảo, 0 tới 3), đường kính hạt trung bình d_mean (3,0 tới 4,5 µm) và số mũ Junge j (3 tới 6), đo bằng ac-9 và máy đếm HIAC. '
+      'Tiêu đề bằng tiếng Pháp là “Tailles” (kích thước). Các mặt cắt thẳng đứng tại ba địa điểm (UPW, DYF và MIO). Độ dốc phổ suy giảm γ (trục đảo; khoảng 0,2 tới 0,8 ở UPW và 0 tới 3 ở DYF và MIO) được vẽ ở cả ba nơi, đo bằng ac-9; đường kính hạt trung bình d_mean (3,0 tới 4,5 µm) chỉ ở UPW, còn số mũ Junge j (3 tới 6, trục đảo) chỉ ở DYF và MIO, cả hai từ máy đếm HIAC. Theo độ sâu γ tăng, d_mean giảm và j tăng. '
       'Chú thích nói rằng độ lệch chuẩn của các phép khớp mô hình hypebol, có dạng\n\n' r'$$c_p(\lambda)=\alpha\,\lambda^{-\gamma}$$' '\n\n' 'được cho mỗi 10 m với UPW và mỗi 25 m với DYF và MIO. Các giá trị đọc từ đồ thị.', v=2,
       ex=[]),
     S(71, ('The backscattering ratio depends on refractive index first and size second', 'Tỉ số tán xạ ngược phụ thuộc chiết suất trước, kích thước sau'),
       'Loisel et al. (2007). Right: b_bp/b_p (0 to 0.05) against ξ (2.5 to 4.5), the slope of the Junge size distribution, with contour lines of the relative refractive index n from 1.02 to 1.20; triangles are samples with high POC/Chl and dots with low POC/Chl. '
       'For a given ξ the ratio increases with n; the high POC/Chl samples sit at higher ratios (0.015–0.035) than the low POC/Chl ones (about 0.005–0.015). '
-      'Left: three panels of b_bp/b_p(650) against Chl, Chl/c_p(650) and POC/Chl, with the printed regressions (r² of 0.26 to 0.4) that are almost certainly in logarithmic form, so we do not use them quantitatively. Values are read from the graphs.\n\n'
-      'Message: the backscattering ratio is mostly controlled by the composition of the particles (the refractive index), and only secondarily by their size.',
+      'Left: three panels of b_bp/b_p(650) against Chl, Chl/c_p(650) and POC/Chl, with the printed regressions (r² of 0.26 to 0.4) that are almost certainly in logarithmic form, so they are not used quantitatively. Values are read from the graphs.\n\n'
+      'In short: the backscattering ratio is mostly controlled by the composition of the particles (the refractive index), and only secondarily by their size.',
       'Loisel và cs. (2007). Phải: b_bp/b_p (0 tới 0,05) theo ξ (2,5 tới 4,5), độ dốc của phân bố kích thước Junge, với các đường đồng mức của chiết suất tương đối n từ 1,02 tới 1,20; tam giác là mẫu có POC/Chl cao và chấm là POC/Chl thấp. '
       'Với một ξ cho trước tỉ số tăng theo n; các mẫu POC/Chl cao nằm ở tỉ số cao hơn (0,015–0,035) so với mẫu POC/Chl thấp (khoảng 0,005–0,015). '
-      'Trái: ba ô của b_bp/b_p(650) theo Chl, Chl/c_p(650) và POC/Chl, với các hồi quy in (r² từ 0,26 tới 0,4) gần như chắc chắn ở dạng logarit, nên ta không dùng định lượng. Các giá trị đọc từ đồ thị.\n\n'
-      'Thông điệp: tỉ số tán xạ ngược chủ yếu do thành phần của hạt (chiết suất) quyết định, và chỉ thứ yếu do kích thước.', v=3,
-      why=('This is the link that lets b_bp/b_p be used as an index of the nature of the particles: organic (low n) or mineral (high n).',
-           'Đây là mối liên hệ cho phép dùng b_bp/b_p như chỉ số bản chất của hạt: hữu cơ (n thấp) hay khoáng (n cao).'),
+      'Trái: ba ô của b_bp/b_p(650) theo Chl, Chl/c_p(650) và POC/Chl, với các hồi quy in (r² từ 0,26 tới 0,4) gần như chắc chắn ở dạng logarit, nên không dùng định lượng. Các giá trị đọc từ đồ thị.\n\n'
+      'Tóm lại: tỉ số tán xạ ngược chủ yếu do thành phần của hạt (chiết suất) quyết định, và chỉ thứ yếu do kích thước.', v=3,
+      why=('This is the link that lets b_bp/b_p be used as an index of the nature of the particles: living phytoplankton (low n) or mineral and detrital material (higher n).',
+           'Đây là mối liên hệ cho phép dùng b_bp/b_p như chỉ số bản chất của hạt: thực vật phù du còn sống (n thấp) hay vật liệu khoáng và mảnh vụn (n cao hơn).'),
       ex=[E('Using slide 57 (phytoplankton backscatter more than Mie predicts) and slide 71 together, what do you expect for b_bp/b_p during a bloom compared with a sediment-resuspension event?',
            'Kết hợp slide 57 (thực vật phù du tán xạ ngược nhiều hơn Mie dự đoán) và slide 71, bạn kỳ vọng b_bp/b_p trong một đợt nở hoa so với một sự kiện tái lơ lửng trầm tích thế nào?',
            ('Lower for the bloom (organic, low refractive index, slide 71) and higher for resuspended minerals (high index); this matches slide 84, where the ratio is low in the bloom and high in the nepheloid layer.',
