@@ -29,6 +29,9 @@ WHOHBC = "https://www.who.int/news/item/17-06-2021-who-releases-new-global-lists
 WHOTX25 = "https://www.who.int/news/item/15-04-2025-who-announces-landmark-changes-in-treatment-of-drug-resistant-tuberculosis"
 WHOMOD4 = "https://www.ncbi.nlm.nih.gov/books/NBK613101/"
 CDC = "https://www.cdc.gov/tb/hcp/clinical-overview/index.html"
+MISEQ = "https://www.illumina.com/content/dam/illumina/gcs/assembled-assets/marketing-literature/miseq-system-data-sheet-m-gl-00006/miseq-data-sheet-m-gl-00006.pdf"
+MISEQ_OLD = "https://verogen.com/wp-content/uploads/2018/08/datasheet_miseq.pdf"
+DELTYBA = "https://www.ema.europa.eu/en/medicines/human/EPAR/deltyba"
 
 # ---------------------------------------------------------------- basics
 S(1, "Lecture opening", "Mở đầu bài giảng", "v1",
@@ -47,12 +50,12 @@ S(3, "Lecture roadmap", "Lộ trình bài giảng", "v1",
 S(4, "What is tuberculosis?", "Bệnh lao là gì?", "v2",
   "<p>TB is an infectious disease caused by <i>M. tuberculosis</i> (MTB). It mostly affects the lungs but can involve other organs. The bacterium is a slender rod with a lipid-rich, waxy cell wall. Because of that wall it holds certain dyes even after an acid wash, so microbiologists call it an <b>acid-fast bacillus</b> (AFB), a term you will meet again with sputum smear microscopy on slide 17.</p>",
   "<p>Lao là bệnh truyền nhiễm do <i>M. tuberculosis</i> (MTB) gây ra, thường gặp nhất ở phổi nhưng có thể tổn thương cơ quan khác. Vi khuẩn này là một trực khuẩn mảnh, thành tế bào giàu lipid, dạng sáp. Nhờ lớp thành này, vi khuẩn giữ được một số thuốc nhuộm ngay cả sau khi tẩy bằng axit, nên được gọi là <b>trực khuẩn kháng cồn kháng axit</b> (AFB). Bạn sẽ gặp lại thuật ngữ này ở phần soi đờm (slide 17).</p>",
-  refs=[WHOFS, PM(27784885)])
+  refs=[WHOFS, PM(27784885), PM(17360388)])
 
 S(5, "MTB, the TB bacillus", "MTB, trực khuẩn gây lao", "v2",
   "<p>Bacteria may be harmless, useful or harmful, and MTB belongs to the harmful group. The point to keep is the <b>thick waxy envelope</b>. It acts as a permeability barrier against many antibiotics, which is one reason TB needs several drugs for months. MTB also grows very slowly, so culture and culture-based susceptibility testing take weeks.</p><p>⚠️ CHƯA XÁC MINH: the slide says the germ survives for days outside the body. What the source checked here states is narrower: airborne infectious particles can stay suspended for several hours, depending on the environment.</p>",
   "<p>Vi khuẩn có thể vô hại, có lợi hoặc gây hại, và MTB thuộc nhóm gây hại. Điều cần nhớ là <b>lớp vỏ sáp dày</b>: nó là hàng rào thấm đối với nhiều kháng sinh, một trong các lý do điều trị lao cần phối hợp nhiều thuốc trong nhiều tháng. MTB còn phát triển rất chậm, nên nuôi cấy và thử kháng sinh đồ dựa trên nuôi cấy mất nhiều tuần.</p><p>⚠️ CHƯA XÁC MINH: slide nói vi khuẩn sống nhiều ngày ngoài cơ thể. Nguồn đã kiểm tra ở đây chỉ khẳng định hẹp hơn: các hạt lây nhiễm trong không khí có thể lơ lửng vài giờ, tùy môi trường.</p>",
-  refs=[CDC, PM(27784885)])
+  refs=[CDC, PM(27784885), PM(7988876), PM(9634230)])
 
 S(6, "How TB is transmitted", "Đường lây truyền của bệnh lao", "v3",
   "<p>TB is an <b>airborne</b> disease. A person with active pulmonary or laryngeal TB coughs, speaks or sings and releases <b>droplet nuclei</b> of about 1 to 5 micrometres. These are small enough to stay in the air and to reach the alveoli, where infection starts. Surfaces, shared utensils, food and blood contact are not the usual route.</p><p>The slide needs two refinements. The first is that the source must have <i>active disease</i>, because a person who is only infected (latent) does not transmit. The second is that what matters are the tiny airborne nuclei rather than large saliva droplets, and the phrase <i>thousands of bacilli</i> per droplet is ⚠️ CHƯA XÁC MINH.</p>",
@@ -79,7 +82,7 @@ S(7, "Factors affecting transmission", "Các yếu tố ảnh hưởng lây truy
 S(8, "Immune response to TB", "Đáp ứng miễn dịch với lao", "v2",
   "<p>Macrophages and dendritic cells take up the bacilli and carry antigen to the lymph nodes, where they prime <b>CD4 helper T cells</b>. CD4 T cells with the cytokines IL-12, interferon gamma and TNF are critical for control: they activate infected macrophages, and immune cells wall the bacilli off in <b>granulomas</b>.</p><p>The slide's picture is a general textbook scheme. For TB, cell-mediated immunity is the main line of defence, and the role of antibodies in killing infected cells is far less established than the wording suggests. This explains why HIV, which depletes CD4 cells, raises the risk of TB so sharply.</p>",
   "<p>Đại thực bào và tế bào tua bắt giữ vi khuẩn, đưa kháng nguyên tới hạch bạch huyết và hoạt hóa <b>tế bào T hỗ trợ CD4</b>. Tế bào T CD4 cùng các cytokine IL-12, interferon gamma và TNF đóng vai trò then chốt: chúng hoạt hóa đại thực bào đã nhiễm, và các tế bào miễn dịch bao vây vi khuẩn trong <b>u hạt</b>.</p><p>Hình trên slide là sơ đồ miễn dịch tổng quát. Với lao, miễn dịch qua trung gian tế bào là tuyến phòng thủ chính, còn vai trò của kháng thể trong việc tiêu diệt tế bào nhiễm chưa được xác lập chắc chắn như cách diễn đạt của slide. Điều này giải thích vì sao HIV, làm suy giảm tế bào CD4, lại làm nguy cơ lao tăng mạnh.</p>",
-  refs=[PM(23516984), PM(27784885)])
+  refs=[PM(23516984), PM(27784885), WHOFS])
 
 S(9, "Latent infection versus active disease", "Nhiễm lao tiềm ẩn và bệnh lao hoạt động", "v3",
   "<p>In <b>latent TB infection</b>, the person carries the bacilli but feels well and does not transmit them. In <b>active TB disease</b>, the bacilli multiply and damage tissue, patients with pulmonary disease can transmit, and untreated disease can kill. About a quarter of the world's population is estimated to be infected, and only about 5 to 10% of infected people ever develop disease, with higher risk in infants, people with HIV, diabetes or undernutrition.</p><p>The two boxes are the ends of a spectrum. WHO notes that some people with TB disease have no symptoms yet can still transmit, so <i>no symptoms</i> does not always mean <i>latent</i>.</p>",
@@ -116,7 +119,7 @@ S(12, "TB treatment regimens", "Phác đồ điều trị lao", "v2",
         "Giải mã 2HRZE/4HR và cho biết tổng thời gian.",
         "The patient takes isoniazid (H), rifampicin (R), pyrazinamide (Z) and ethambutol (E) for two months, and then takes isoniazid and rifampicin for four more months, so the total is 6 months. Rifampicin is given throughout, which means that rifampicin resistance undermines the whole regimen.",
         "Người bệnh uống isoniazid (H), rifampicin (R), pyrazinamide (Z) và ethambutol (E) trong hai tháng, sau đó uống isoniazid và rifampicin thêm bốn tháng, nên tổng thời gian là 6 tháng. Rifampicin có mặt suốt liệu trình, vì vậy kháng rifampicin sẽ làm hỏng cả phác đồ.")],
-  refs=[WHOMOD4, WHOTX25, WHOFS])
+  refs=[WHOMOD4, WHOTX25, WHOFS, PM(33951360)])
 
 # ---------------------------------------------------------------- epidemiology
 S(13, "Global estimates of TB (2019 data)", "Ước tính toàn cầu về lao (số liệu 2019)", "v3",
@@ -128,12 +131,12 @@ S(13, "Global estimates of TB (2019 data)", "Ước tính toàn cầu về lao (
         "Theo số liệu 2019, tử vong do lao gồm 1,2 triệu người HIV âm tính và 208.000 người HIV dương tính. Tính tổng và trung bình mỗi ngày. Làm tương tự với 1,13 triệu ca năm 2025.",
         "For 2019 the total is 1,200,000 + 208,000 = 1,408,000, and dividing by 365 gives about 3,860 deaths per day. For 2025, 1,130,000 / 365 gives about 3,100 deaths per day. The 2025 figure already includes deaths with HIV, so do not add them again.",
         "Với năm 2019, tổng số là 1.200.000 + 208.000 = 1.408.000, chia cho 365 được khoảng 3.860 ca mỗi ngày. Với năm 2025, 1.130.000 / 365 cho khoảng 3.100 ca mỗi ngày. Con số 2025 đã gồm người nhiễm HIV, không cộng thêm.")],
-  refs=[WHO20, WHO26, WHO26T])
+  refs=[WHO20, WHO26, WHO26T, PM(33716195)])
 
 S(14, "Countries with most TB cases, 2019", "Các nước có nhiều ca lao nhất, 2019", "v2",
   "<p>Circle area shows estimated incident cases in 2019, not the incidence rate. Eight countries held about two thirds of all cases: India, Indonesia, China, the Philippines, Pakistan, Nigeria, Bangladesh and South Africa. India alone accounted for about a quarter of the global total.</p><p>In the 2025 data, the top eight are India, Indonesia, the Philippines, China, Pakistan, Nigeria, the Democratic Republic of the Congo and Bangladesh. The DR Congo has replaced South Africa in the list.</p>",
   "<p>Diện tích hình tròn biểu thị số ca mắc mới ước tính năm 2019, không phải tỷ suất mắc. Tám nước chiếm khoảng hai phần ba số ca: Ấn Độ, Indonesia, Trung Quốc, Philippines, Pakistan, Nigeria, Bangladesh và Nam Phi. Riêng Ấn Độ chiếm khoảng một phần tư.</p><p>Theo số liệu năm 2025, tám nước dẫn đầu là Ấn Độ, Indonesia, Philippines, Trung Quốc, Pakistan, Nigeria, Cộng hòa Dân chủ Congo và Bangladesh. CHDC Congo đã thay Nam Phi trong danh sách.</p>",
-  refs=[WHO20, WHO26T])
+  refs=[WHO20, WHO26T, PM(33716195)])
 
 S(15, "Notification gaps, 2019", "Khoảng cách phát hiện, 2019", "v2",
   "<p>On this map the circles show the <b>gap</b>, which is the estimated incidence minus the number of cases notified as newly diagnosed. This gap reflects both under-diagnosis and under-reporting. In 2019 about 10.0 million fell ill but 7.1 million were notified. Viet Nam appears among the ten largest gaps.</p><p>In 2025, 8.4 million were newly diagnosed out of 10.6 million, so about 2.2 million were still missed. Undiagnosed people keep transmitting and are invisible to any genotyping study, which breaks transmission chains in the data.</p>",
@@ -155,7 +158,7 @@ S(17, "Diagnosing active TB", "Chẩn đoán lao hoạt động", "v3",
         "Mẫu đờm soi âm tính nhưng bệnh nhân ho và ra mồ hôi đêm nhiều tuần. Hãy cho biết kết quả này có loại trừ được lao không và bạn sẽ làm gì tiếp theo.",
         "A negative smear does not exclude TB, because microscopy misses disease with few bacilli. The next step is to order a rapid molecular test (Xpert or Ultra) and culture, and review the chest X-ray and HIV status. Culture also provides an isolate for drug susceptibility testing.",
         "Kết quả soi âm tính không loại trừ được lao, vì soi đờm bỏ sót những trường hợp ít vi khuẩn. Bước tiếp theo là làm xét nghiệm phân tử nhanh (Xpert hoặc Ultra) và nuôi cấy, đồng thời xem X-quang và tình trạng HIV. Nuôi cấy còn cho chủng để thử kháng sinh đồ.")],
-  refs=[WHOFS, PM(20825313)])
+  refs=[WHOFS, PM(20825313), PM(16931408)])
 
 S(18, "The diagnostic gap", "Khoảng trống chẩn đoán", "v2",
   "<p>The message of this slide is that many patients are never diagnosed, and many of the diagnosed are never tested for resistance. The slide's figures (case detection below 70%, only 25% of MDR-TB diagnosed) and its chart ending in 2015 describe the mid-2010s.</p><p>In 2025, diagnoses reached 79% of estimated incidence, and 59% of them were first tested with a rapid test. For rifampicin-resistant TB, only 42% of the estimated 370,000 started treatment. The gap has narrowed for TB but remains large for drug-resistant TB.</p>",
@@ -187,7 +190,7 @@ S(20, "IS6110 RFLP: principle", "IS6110 RFLP: nguyên lý", "v3",
         "Sau cắt PvuII, một chủng có hàng nghìn đoạn trên gel nhưng chỉ ba băng sau lai. Hãy giải thích ý nghĩa của ba băng đó.",
         "The three bands mean that three fragments carry the probe target, so the isolate most likely has three IS6110 copies. Their sizes depend on where each copy sits relative to the next PvuII site, giving a position fingerprint.",
         "Ba băng cho biết có ba đoạn mang đích của mẫu dò, nên nhiều khả năng chủng có ba bản sao IS6110. Kích thước phụ thuộc vị trí mỗi bản sao so với điểm cắt PvuII kế tiếp, tạo nên dấu vân tay theo vị trí.")],
-  refs=[PM(8381814), PM(13679530)])
+  refs=[PM(8381814), PM(13679530), PM(7908227)])
 
 S(21, "Reading IS6110 fingerprints", "Đọc dấu vân tay IS6110", "v2",
   "<p>Each lane is one isolate, each dark band one IS6110-containing fragment. When you compare the lanes, identical patterns are grouped as a <b>cluster</b>, while different patterns are treated as unrelated strains. Panel A mixes several identical groups with many distinct lanes. In panel B large sets of lanes share nearly the same pattern, which suggests clonal spread.</p><p>A shared pattern is evidence for, not proof of, direct transmission, so epidemiological links must support it. The slide gives no source for this gel.</p>",
@@ -197,7 +200,7 @@ S(21, "Reading IS6110 fingerprints", "Đọc dấu vân tay IS6110", "v2",
 S(22, "Three targets on one chromosome", "Ba đích định típ trên một nhiễm sắc thể", "v2",
   "<p>Although titled Spoligotyping, this figure from Barnes and Cave compares all the targets. The <b>purple boxes</b> are IS6110 copies, which are typed by RFLP, as the top right panel shows for BCG, H37Rv and strain X. The <b>orange blocks A to D</b> are MIRU loci, which are typed by PCR, and the band size in the lower panel tells you the repeat number. The <b>hatched region</b> is the DR locus used for spoligotyping, and its result appears as the dot strip of 43 spacers at the foot of the slide.</p><p>The slide cites the article as 2004, whereas PubMed lists it as N Engl J Med 2003;349:1149.</p>",
   "<p>Dù đề tên Spoligotyping, hình của Barnes và Cave so sánh cả ba đích. Các <b>ô tím</b> là bản sao IS6110 và được định típ bằng RFLP, như hình góc trên phải minh họa với BCG, H37Rv và chủng X. Các <b>khối cam từ A đến D</b> là locus MIRU và được định típ bằng PCR, trong đó kích thước băng ở hình phía dưới cho biết số lần lặp. <b>Vùng gạch sọc</b> là locus DR dùng cho spoligotyping, và kết quả của nó là dải chấm 43 spacer ở đáy slide.</p><p>Slide ghi bài báo năm 2004, còn PubMed ghi N Engl J Med 2003;349:1149.</p>",
-  refs=[PM(13679530), PM(9157152)])
+  refs=[PM(13679530), PM(9157152), PM(11283094)])
 
 S(23, "Spoligotyping", "Spoligotyping", "v3",
   "<p>The <b>direct repeat (DR) locus</b> holds identical short repeats separated by unique <b>spacers</b>. Strains differ in which spacers are present, largely because blocks have been deleted during evolution. PCR with primers in the repeats amplifies all spacers present, and the products hybridise to a membrane carrying 43 spacer probes. Each spacer gives a dot (1) or a blank (0), so an isolate becomes a 43-digit binary code that can be searched in databases such as SITVITWEB.</p><p>The method is fast and works on little DNA, even directly from specimens, and it identifies lineages well. Because it reads one small locus, it over-clusters, so it is paired with MIRU-VNTR.</p>",
@@ -208,7 +211,7 @@ S(23, "Spoligotyping", "Spoligotyping", "v3",
         "Một chủng chỉ lai với spacer 35 đến 43, còn spacer 1 đến 34 trống. Mã 43 chữ số có bao nhiêu vị trí bằng 1, và họ nào nổi tiếng với mẫu này?",
         "Spacers 35 to 43 cover 43 − 35 + 1 = 9 positions, so nine digits are 1 and the other 34 are 0. This deletion of spacers 1 to 34 is the classical signature of the Beijing family (lineage 2).",
         "Các spacer từ 35 đến 43 gồm 43 − 35 + 1 = 9 vị trí, vậy chín chữ số bằng 1 và 34 chữ số còn lại bằng 0. Mất spacer 1 đến 34 là dấu hiệu kinh điển của họ Beijing (dòng 2).")],
-  refs=[PM(9157152), PM(23029091)])
+  refs=[PM(9157152), PM(23029091), PM(11283094)])
 
 S(24, "MIRU-VNTR typing", "Định típ MIRU-VNTR", "v3",
   "<p><b>MIRU-VNTR</b> counts tandem repeats at several separate loci. PCR amplifies each locus, and the product length gives the repeat number. The numbers are written in a fixed order, giving a code of 12, 15 or 24 characters. The 15-locus set is the proposed routine standard and the 24-locus set gives higher resolution.</p><p>In the table, rows with identical codes form clusters. Cluster 1 and cluster 2 differ at only two positions, so they are close relatives but not the same genotype. Dashes are loci without a result, so they should not be read as a difference without repeating the PCR.</p>",
@@ -226,15 +229,15 @@ S(24, "MIRU-VNTR typing", "Định típ MIRU-VNTR", "v3",
   refs=[PM(17005759), PM(23029091)])
 
 S(25, "Whole-genome sequencing", "Giải trình tự toàn bộ gen", "v3",
-  "<p>WGS compares isolates across the 4.4 million bp genome, mainly by <b>single nucleotide polymorphisms</b> (SNPs). Two human-adapted MTB strains differ on average by about 1,200 SNPs, yet recently linked cases differ by very few: one study found a rate of about 0.5 SNP per genome per year, and most household or same-patient pairs differed by 5 SNPs or fewer. That contrast is what makes WGS so sharp for outbreaks.</p><p>The figure shows sequencing by synthesis: fluorescent, reversibly terminated nucleotides are added one cycle at a time and imaged. Paired-end reads come from both ends of each fragment. The laser wording (530 and 660 nm, two cameras) appears to describe another Illumina instrument, because MiSeq documentation describes LED excitation.</p>",
-  "<p>WGS so sánh các chủng trên toàn bộ 4,4 triệu cặp base, chủ yếu qua <b>đa hình đơn nucleotide</b> (SNP). Hai chủng MTB ở người trung bình khác nhau khoảng 1.200 SNP, nhưng các ca mới liên quan khác nhau rất ít: một nghiên cứu ước tính tốc độ khoảng 0,5 SNP mỗi bộ gen mỗi năm, và đa số cặp mẫu cùng bệnh nhân hoặc cùng hộ khác nhau không quá 5 SNP. Chính sự tương phản đó khiến WGS rất sắc bén khi điều tra ổ dịch.</p><p>Hình minh họa giải trình tự bằng tổng hợp: nucleotide gắn huỳnh quang, kết thúc thuận nghịch, được thêm từng chu kỳ rồi chụp ảnh. Đọc hai đầu (paired-end) nghĩa là đọc từ cả hai phía của mỗi đoạn. Mô tả laser (530 và 660 nm, hai camera) có vẻ thuộc một máy Illumina khác, vì tài liệu MiSeq mô tả nguồn kích thích bằng LED.</p>",
+  "<p>WGS compares isolates across the 4.4 million bp genome, mainly by <b>single nucleotide polymorphisms</b> (SNPs). Two human-adapted MTB strains differ on average by about 1,200 SNPs, yet recently linked cases differ by very few: one study found a rate of about 0.5 SNP per genome per year, and most household or same-patient pairs differed by 5 SNPs or fewer. That contrast is what makes WGS so sharp for outbreaks.</p><p>The figure shows sequencing by synthesis: fluorescent, reversibly terminated nucleotides are added one cycle at a time and imaged. Paired-end reads come from both ends of each fragment. The slide says detection uses a two-diode laser (530 and 660 nm). Illumina MiSeq data sheets list these light sources as LEDs, not lasers, at 530 nm (older sheet) or 520 nm (current sheet) and 660 nm.</p>",
+  "<p>WGS so sánh các chủng trên toàn bộ 4,4 triệu cặp base, chủ yếu qua <b>đa hình đơn nucleotide</b> (SNP). Hai chủng MTB ở người trung bình khác nhau khoảng 1.200 SNP, nhưng các ca mới liên quan khác nhau rất ít: một nghiên cứu ước tính tốc độ khoảng 0,5 SNP mỗi bộ gen mỗi năm, và đa số cặp mẫu cùng bệnh nhân hoặc cùng hộ khác nhau không quá 5 SNP. Chính sự tương phản đó khiến WGS rất sắc bén khi điều tra ổ dịch.</p><p>Hình minh họa giải trình tự bằng tổng hợp: nucleotide gắn huỳnh quang, kết thúc thuận nghịch, được thêm từng chu kỳ rồi chụp ảnh. Đọc hai đầu (paired-end) nghĩa là đọc từ cả hai phía của mỗi đoạn. Slide ghi phát hiện bằng laser hai diode (530 và 660 nm). Tờ thông số MiSeq của Illumina ghi nguồn sáng là LED chứ không phải laser, ở bước sóng 530 nm (tờ cũ) hoặc 520 nm (tờ hiện hành) và 660 nm.</p>",
   why=("One data set answers transmission, lineage and many resistance questions at once.",
        "Một bộ dữ liệu trả lời cùng lúc câu hỏi về lây truyền, dòng và nhiều câu hỏi kháng thuốc."),
   ex=[E("Two strains differ by 1,200 SNPs, and you should calculate what fraction of a 4.4 million bp genome that is. Can they belong to the same recent transmission chain?",
         "Hai chủng khác nhau 1.200 SNP, hãy tính tỷ lệ này trên bộ gen 4,4 triệu bp. Chúng có thể cùng một chuỗi lây gần đây không?",
         "The fraction is 1,200 / 4,400,000 = 0.027%. These two strains cannot belong to the same recent chain, because at a rate of about 0.5 SNP per genome per year, recently linked cases differ by only a handful of SNPs.",
         "Tỷ lệ là 1.200 / 4.400.000 = 0,027%. Hai chủng này không thể thuộc cùng một chuỗi lây gần đây, vì với tốc độ khoảng 0,5 SNP mỗi bộ gen mỗi năm, các ca mới liên quan chỉ khác nhau vài SNP.")],
-  refs=[PM(25453224), PM(23158499), "https://knowledge.illumina.com/instrumentation/miseq/instrumentation-miseq-reference_material-list/000003757"])
+  refs=[PM(25453224), PM(23158499), MISEQ, MISEQ_OLD])
 
 S(26, "Reading a WGS variant table", "Đọc bảng biến thể WGS", "v3",
   "<p>Each row is a variant position in H37Rv coordinates, with its gene, the reference and alternative alleles, the effect (synonymous, non-synonymous, intergenic) and the base found in clusters I, II, IIIA, IIIB and IIIC. The grey cells are those that carry the alternative allele. When you read down the columns, you can see that some variants are shared by I and II, many are private to I or to II, and a block at the bottom is shared by the three III subgroups.</p><p>Synonymous SNPs keep the amino acid, so they are useful neutral markers, whereas non-synonymous ones may change function. The slide does not name the study behind this table.</p>",
@@ -267,7 +270,7 @@ S(28, "Global lineages of M. tuberculosis", "Các dòng M. tuberculosis trên th
         "Hãy ghép mỗi họ Beijing, EAI, CAS và LAM với số dòng tương ứng.",
         "Beijing belongs to lineage 2, EAI to lineage 1, CAS to lineage 3 and LAM to lineage 4.",
         "Beijing thuộc dòng 2, EAI thuộc dòng 1, CAS thuộc dòng 3 và LAM thuộc dòng 4.")],
-  refs=[PM(25453224), PM(32518235), PM(33555243)])
+  refs=[PM(25453224), PM(32518235), PM(33555243), PM(25176035)])
 
 S(29, "Spoligotypes in northern Vietnam", "Spoligotype ở miền Bắc Việt Nam", "v2",
   "<p>This comes from Nguyen VA and colleagues, PLoS One 2012, on 221 isolates from the northern delta. Beijing and EAI each made up 38.5%. Spoligotyping gave 53 patterns, and 15 of them, covering 21 isolates, were absent from SITVITWEB and named nvn1 to nvn15. The network shows EAI (blue) and Beijing (red) as two large, separate groups.</p><p>The study associated the local EAI4-VNM sub-lineage with older patients, and Beijing with younger urban patients and high clustering, which the authors read as Beijing gradually replacing the local lineage. That is an inference from a cross-sectional sample.</p>",
@@ -291,7 +294,7 @@ S(31, "A history of anti-TB drugs and regimens", "Lịch sử thuốc và phác 
         "Vì sao đơn trị liệu chọn lọc ra kháng thuốc còn phối hợp bốn thuốc thường thì không?",
         "The reason is that a large bacillary population already contains rare mutants resistant to any one drug, so a single drug kills the rest and lets them grow. Resistance to several drugs at once needs several independent mutations in the same cell, and the chance is roughly the product of the individual rates, so it is far rarer. Irregular drug intake has the same effect as monotherapy.",
         "Lý do là quần thể vi khuẩn lớn đã có sẵn các đột biến hiếm kháng một thuốc bất kỳ, nên dùng một thuốc sẽ diệt phần còn lại và để chúng phát triển. Kháng đồng thời nhiều thuốc cần nhiều đột biến độc lập trong cùng một tế bào, xác suất xấp xỉ tích các tần số riêng nên rất hiếm. Uống thuốc không đều thực chất tái tạo đơn trị liệu.")],
-  refs=[PM(24962424), PM(20488518), WHOMOD4])
+  refs=[PM(20488518), PM(28292983), PM(27142291), PM(24923253), DELTYBA, PM(31583606), WHOMOD4, PM(33951360), WHOTX25])
 
 S(32, "Phenotypic drug susceptibility testing", "Kháng sinh đồ kiểu hình", "v3",
   "<p><b>Phenotypic DST</b> asks directly whether the bacteria grow with the drug. Sputum is cultured, the MTB isolate is then exposed to the drug in medium at a set <b>critical concentration</b>: growth means resistant, inhibition means susceptible. Because it measures behaviour, it can detect resistance whatever the mechanism. Its drawbacks are that it needs two rounds of culture, weeks of time and a biosafety laboratory, and results for some drugs are variable.</p>",
@@ -302,7 +305,7 @@ S(32, "Phenotypic drug susceptibility testing", "Kháng sinh đồ kiểu hình"
         "Xét nghiệm phân tử không thấy đột biến kháng nhưng chủng vẫn mọc trên môi trường có thuốc, hãy nêu hai cách giải thích.",
         "The first explanation is that the resistance is caused by a mutation or mechanism that the test does not cover. The second is that the sample is mixed or contains a small resistant subpopulation below the detection level of the test. You should also repeat the tests to exclude a laboratory error.",
         "Cách giải thích thứ nhất là kháng thuốc do một đột biến hoặc cơ chế mà xét nghiệm không bao phủ. Cách thứ hai là mẫu có nhiều quần thể lẫn nhau, trong đó phân quần thể kháng quá nhỏ nên nằm dưới ngưỡng phát hiện. Ngoài ra cần làm lại xét nghiệm để loại trừ sai sót của phòng xét nghiệm.")],
-  refs=[PM(24962424), PM(35373160)])
+  refs=[PM(15738303), PM(35373160)])
 
 S(33, "Molecular detection of resistance", "Phát hiện kháng thuốc bằng phân tử", "v3",
   "<p><b>Genotypic DST</b> looks for the mutations instead of waiting for growth. The circle maps resistance-associated genes on the chromosome. You should know the core pairs of drug and gene. Rifampicin resistance involves <i>rpoB</i>, isoniazid resistance involves <i>katG</i> and the <i>inhA</i> promoter, and fluoroquinolone resistance involves <i>gyrA/gyrB</i>. Aminoglycosides are linked to <i>rrs</i>, pyrazinamide to <i>pncA</i>, ethambutol to <i>embB</i>, streptomycin to <i>rpsL</i>, and bedaquiline to <i>Rv0678</i> and <i>atpE</i>.</p><p>Three technologies are used to read these mutations: molecular beacons (fluorescent hairpin probes), line probe assays (hybridisation strips) and sequencing. WHO publishes a catalogue that grades which mutations really predict resistance, because not every variant in these genes matters.</p>",
@@ -313,7 +316,7 @@ S(33, "Molecular detection of resistance", "Phát hiện kháng thuốc bằng p
         "Nêu gen cần kiểm tra trước tiên đối với kháng rifampicin, isoniazid, moxifloxacin, amikacin và pyrazinamide.",
         "For rifampicin you inspect rpoB first. For isoniazid you inspect katG and then the inhA promoter. For moxifloxacin you inspect gyrA (and gyrB), for amikacin you inspect rrs, and for pyrazinamide you inspect pncA.",
         "Với rifampicin, bạn kiểm tra rpoB trước tiên. Với isoniazid, bạn kiểm tra katG rồi đến vùng khởi động inhA. Với moxifloxacin, bạn kiểm tra gyrA (và gyrB), với amikacin là rrs, còn với pyrazinamide là pncA.")],
-  refs=[PM(35373160), PM(24962424)])
+  refs=[PM(35373160), PM(24962424), PM(10645439), PM(31138569)])
 
 S(34, "GeneXpert MTB/RIF", "GeneXpert MTB/RIF", "v3",
   "<p>Xpert is a cartridge that does sample processing, semi-nested real-time PCR of <i>rpoB</i> and detection in a closed system. <b>Molecular beacons</b> are hairpin probes. When a beacon is folded, the quencher silences the fluorophore, and when it binds its exact target it opens and glows. Any mutation in the probed region disturbs binding, which signals rifampicin resistance.</p><p>In the pivotal 2010 study, one test detected 98.2% of smear-positive and 72.5% of smear-negative culture-positive TB, with 99.2% specificity, in under two hours. Those figures sit at the top of the slide's ranges. Remember that Xpert says nothing about isoniazid or other drugs.</p>",
@@ -327,8 +330,8 @@ S(34, "GeneXpert MTB/RIF", "GeneXpert MTB/RIF", "v3",
   refs=[PM(20825313), PM(26418737)])
 
 S(35, "Xpert MTB/RIF Ultra: what changed", "Xpert MTB/RIF Ultra: điểm mới", "v3",
-  "<p>Three changes raise sensitivity and reliability: the first is the extra <b>multi-copy targets</b> IS6110 and IS1081, which give more template per bacterium, the second is a larger reaction volume of 50 instead of 25 microlitres, and the third is rifampicin resistance read by <b>melting-curve analysis</b>. The limit of detection for H37Rv fell to 15.6 CFU/ml from 112.6 with Xpert in the development study, while the slide quotes 20 versus 130.</p><p>Fewer bacteria are needed for a positive result, which helps smear-negative and HIV-positive patients. ⚠️ CHƯA XÁC MINH: the example <i>rpoB 533 C to G</i>. However, the well-known codon 533 variant, Leu533Pro, is a T to C change (CTG to CCG), so check the notation with the lecturer.</p>",
-  "<p>Ba thay đổi làm tăng độ nhạy và độ tin cậy: thay đổi thứ nhất là thêm <b>đích nhiều bản sao</b> IS6110 và IS1081 để mỗi vi khuẩn cho nhiều khuôn hơn, thay đổi thứ hai là tăng thể tích phản ứng lên 50 thay vì 25 microlit, và thay đổi thứ ba là đọc kháng rifampicin bằng <b>phân tích đường nóng chảy</b>. Trong nghiên cứu phát triển, giới hạn phát hiện với H37Rv giảm còn 15,6 CFU/ml so với 112,6 của Xpert, trong khi slide nêu 20 so với 130.</p><p>Cần ít vi khuẩn hơn để cho kết quả dương, có lợi cho bệnh nhân soi âm và nhiễm HIV. ⚠️ CHƯA XÁC MINH: ví dụ <i>rpoB 533 C sang G</i>. Tuy nhiên, biến thể nổi tiếng ở codon 533 là Leu533Pro, là thay đổi T sang C (CTG thành CCG), nên hỏi lại giảng viên về ký hiệu này.</p>",
+  "<p>Three changes raise sensitivity and reliability: the first is the extra <b>multi-copy targets</b> IS6110 and IS1081, which give more template per bacterium, the second is a larger reaction volume of 50 instead of 25 microlitres, and the third is rifampicin resistance read by <b>melting-curve analysis</b>. The limit of detection for H37Rv fell to 15.6 CFU/ml from 112.6 with Xpert in the development study, while the slide quotes 20 versus 130.</p><p>Fewer bacteria are needed for a positive result, which helps smear-negative and HIV-positive patients. ⚠️ CHƯA XÁC MINH: the example <i>rpoB 533 C to G</i>. However, the well-known codon 533 variant, Leu533Pro, is a T to C change (CTG to CCG), so check the notation with the lecturer. The Ultra development paper also writes <i>rpoB C533G</i> for a variant that the original Xpert may detect poorly, without defining the notation.</p>",
+  "<p>Ba thay đổi làm tăng độ nhạy và độ tin cậy: thay đổi thứ nhất là thêm <b>đích nhiều bản sao</b> IS6110 và IS1081 để mỗi vi khuẩn cho nhiều khuôn hơn, thay đổi thứ hai là tăng thể tích phản ứng lên 50 thay vì 25 microlit, và thay đổi thứ ba là đọc kháng rifampicin bằng <b>phân tích đường nóng chảy</b>. Trong nghiên cứu phát triển, giới hạn phát hiện với H37Rv giảm còn 15,6 CFU/ml so với 112,6 của Xpert, trong khi slide nêu 20 so với 130.</p><p>Cần ít vi khuẩn hơn để cho kết quả dương, có lợi cho bệnh nhân soi âm và nhiễm HIV. ⚠️ CHƯA XÁC MINH: ví dụ <i>rpoB 533 C sang G</i>. Tuy nhiên, biến thể nổi tiếng ở codon 533 là Leu533Pro, là thay đổi T sang C (CTG thành CCG), nên hỏi lại giảng viên về ký hiệu này. Bài báo phát triển Ultra cũng viết <i>rpoB C533G</i> cho một biến thể mà Xpert bản đầu có thể phát hiện kém, nhưng không định nghĩa cách ký hiệu.</p>",
   why=("It shows how assay design (target copy number, volume, readout) sets the detection limit.",
        "Cho thấy thiết kế xét nghiệm (số bản sao đích, thể tích, cách đọc) quyết định giới hạn phát hiện."),
   ex=[E("Why does targeting IS6110 improve detection, and why can it not be used to call rifampicin resistance?",
@@ -410,7 +413,7 @@ S(42, "A long MDR outbreak in Argentina", "Ổ dịch MDR kéo dài ở Argentin
         "Chủng này đã là MDR từ năm 1973, vậy những đột biến nào làm nó thành MDR?",
         "The strain became MDR because it combined katG S315T (isoniazid resistance, acquired earlier) with rpoB S450L (rifampicin resistance). The gidB, embB, pncA and rrs changes add other resistances but are not part of the MDR definition.",
         "Chủng trở thành MDR vì mang đồng thời katG S315T (kháng isoniazid, có từ trước) và rpoB S450L (kháng rifampicin). Các thay đổi ở gidB, embB, pncA và rrs thêm kháng thuốc khác nhưng không thuộc định nghĩa MDR.")],
-  refs=[PM(25960343), PM(31628738), PM(32337252)])
+  refs=[PM(25960343), PM(31628738), PM(32337252), PM(25176035)])
 
 S(43, "Mutation patterns in lineage 2 and lineage 4", "Kiểu đột biến ở dòng 2 và dòng 4", "v3",
   "<p>In this figure the columns are resistance genes and RNA polymerase genes, the rows are isolates and the coloured cells are mutations. The tree is blue for lineage 2 (Beijing) and red for lineage 4. The layout and the Clade A and Clade B labels correspond to Casali and colleagues (2014), 1,000 isolates from Samara, Russia, although the slide gives no citation.</p><p>Lineage 2 carries far more coloured cells, concentrated in two large clades where almost every member shares the same mutations, the signature of <b>clonal expansion</b>. In that study, MDR was found in 87% of the two major clades. Clade B often has <i>rpoA/rpoC</i> compensation, whereas clade A rarely does and instead carries an <i>rpoB</i> E761D change proposed to compensate.</p>",

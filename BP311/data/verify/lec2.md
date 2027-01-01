@@ -16,7 +16,7 @@ Checked December 2026. Slides are kept as the lecturer wrote them; problems are 
 | pre-XDR / XDR definitions (2021) | WHO news 27 Jan 2021 |
 | Regimens | WHO Module 4 (NBK613101); WHO news 15 Apr 2025; WHO fact sheet |
 | High-burden lists replaced in 2021 | WHO news 17 Jun 2021 |
-| Drug approval years (bedaquiline 2012, delamanid 2014, pretomanid 2019) | search results (reviews, CDC, CIDRAP); not opened page by page |
+| Drug approval years (bedaquiline 2012, delamanid 2014, pretomanid 2019) | PMID 27142291, 24923253, 31583606; EMA Deltyba EPAR. Link-by-link audit: citations_L2.md |
 | IS6110, spoligotyping, MIRU-VNTR, H37Rv | PMID 8381814, 9157152, 17005759, 9634230 |
 | SNP distances and rates | PMID 25453224, 23158499 |
 | Clustering and recent transmission | PMID 7910661, 13679530 |
@@ -44,7 +44,7 @@ Most papers were checked through abstracts; full text (NCBI/Europe PMC open acce
 | 16 | 2016 to 2020 lists superseded | high |
 | 22 | titled Spoligotyping but mostly shows IS6110 and MIRU; article is 2003, not 2004 | high |
 | 23, 24 | typo "ampilfies" | high |
-| 25 | two-laser, two-camera hardware text does not match MiSeq (LED) | medium |
+| 25 | slide says "two-diode laser"; MiSeq data sheets list LEDs (520 or 530 nm, and 660 nm) | high |
 | 27 | "Endogenous strains" drawn under clustered isolates looks reversed; "Hoursehold" | high |
 | 28 | "M. origys", "M. canetti"; more than 7 lineages now | high |
 | 35 | LOD 20 vs 130 (paper: 15.6 vs 112.6); "533 C to G" doubtful | LOD high; codon unverified |
