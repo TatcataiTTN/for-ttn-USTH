@@ -64,7 +64,7 @@ X = {
          'Slide 99: two photographs of yellow gliders with a tail fin, one at the surface and one seen from below.'),
         (100, 'Gliders', 1, 'Slide 100 shows a track drawn on a colour map of the sea, together with photographs. Which platform made such a track?',
          'A glider', ['A geostationary satellite', 'A moored buoy', 'A profiling float drifting at 1000 m'],
-         'Slide 100: a glider being handled from a small boat, a track on a colour map (read here as the Mediterranean) and gliders with fish around them.'),
+         'Slide 100: a glider being handled from a small boat, a long white track across the North Atlantic on a colour map of the sea, and gliders with fish around them.'),
         (116, 'BGC-Argo', 1, 'What web address is written at the top of slide 116 for the BGC-Argo viewer?',
          'https://biogeochemical-argo.org/', ['https://www.ioccg.org/', 'https://oceancolor.gsfc.nasa.gov/', 'https://www.oceanopticsbook.info/'],
          'Slide 116: the address of the biogeochemical Argo site and a screenshot of its web viewer with a list of floats and a map.'),

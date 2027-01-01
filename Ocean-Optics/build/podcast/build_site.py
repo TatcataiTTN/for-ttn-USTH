@@ -81,6 +81,7 @@ def build():
     body = ('<p class="crumbs"><a href="../index.html">Home</a> › <a href="../lecture-slides.html">Lectures</a> › Podcast</p><h1>Podcast</h1>'
             '<p class="lead">Listen to the course: %d lectures, %d slides, %.1f hours in English and %.1f hours in Vietnamese. The picture follows the voice slide by slide; after each session of about four slides you can answer the questions of the question banks that cite those slides (%d multiple-choice, %d written in all). '
             'The equations are not read aloud: the equation of a slide is on the slide and on its walkthrough page.</p>'
+            '<details class="howto"><summary>About the voices and the questions</summary><p>The voices are synthetic: English by the Microsoft neural voice Andrew, Vietnamese by the macOS voice Linh. They can mispronounce some technical terms. The checkpoint questions are in English.</p></details>'
             '<div id="pod" data-ready="0"></div><noscript>The podcast needs JavaScript.</noscript>' % (len(parts), sum(len(slides_of[l]) for l in ready), hours['en'], hours['vi'], nq, ne))
     head = '<link rel="stylesheet" href="../_shared/walk.css"><link rel="stylesheet" href="../_shared/podcast.css">'
     write('podcast/index.html', page('Podcast', body, 1, desc='Ocean Optics course as a podcast with synchronised slides and question checkpoints', scripts=['podcast.js'], extra_head=head))
