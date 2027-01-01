@@ -27,6 +27,7 @@ MEASLES = "https://doi.org/10.1371/journal.pone.0143081"
 MGH = "https://www.ncbi.nlm.nih.gov/nuccore/CP000647.1"
 TENOVER2 = "https://doi.org/10.3390/antibiotics12101551"
 BEDA = pm(15591164)
+OLIVE, BOOL = pm(10325304), pm(30886350)
 RMPD, HOLT, MUPI = pm(32963003), pm(26100894), pm(30551435)
 
 
@@ -148,7 +149,7 @@ ex=[(("Laboratory A and laboratory B run RAPD on the same isolate and see differ
       "Phòng xét nghiệm A và B chạy RAPD trên cùng một isolate và thấy kiểu băng khác nhau. Điều đó có nghĩa là nhầm mẫu không?"),
      ("It does not necessarily mean a mix-up, because poor inter-laboratory reproducibility is a known property of RAPD. You should rerun both with one protocol and controls, or use a sequence-based method whose result is portable.",
       "Điều đó chưa chắc là nhầm mẫu, vì độ lặp lại kém giữa các phòng xét nghiệm là đặc tính đã biết của RAPD. Hãy chạy lại cả hai theo một quy trình kèm chứng, hoặc dùng phương pháp dựa trên trình tự có kết quả so sánh được giữa các nơi."))],
-refs=[RAPD, VANB]),
+refs=[RAPD, VANB, OLIVE]),
 
 S(13, ("ERIC elements", "Các yếu tố ERIC"), "v2",
 "<p>ERIC stands for Enterobacterial Repetitive Intergenic Consensus. These are 126 bp, highly conserved repeats first described in <i>Escherichia coli</i>, <i>Salmonella</i> and other enterobacteria (Hulton and colleagues, 1991). They sit in transcribed intergenic or untranslated regions, in several copies.</p><p>The useful property for typing is that the <b>sequence is conserved but the chromosomal positions differ</b>. One primer pair can target the repeats, while the distances between neighbouring copies vary from strain to strain.</p>",
@@ -170,13 +171,13 @@ ex=[(("On the slide's gel, what would you report about lanes 3 to 5, and what wo
 refs=[VERSA, GILL]),
 
 S(15, ("ERIC-PCR: strengths, limits and use", "ERIC-PCR: ưu điểm, hạn chế và ứng dụng"), "v2",
-"<p>Longer, sequence-specific primers make ERIC-PCR generally more reproducible than RAPD, with no genome sequence needed and at low cost. It still depends on laboratory conditions, its patterns are hard to exchange between laboratories, and it suits mainly Gram-negative enteric bacteria where ERIC elements occur.</p><p>Its place in the workflow is early: group hospital isolates quickly, then send representatives of each group to MLST or WGS.</p>",
-"<p>Nhờ mồi dài hơn và đặc hiệu trình tự, ERIC-PCR thường lặp lại tốt hơn RAPD, không cần trình tự hệ gen và chi phí thấp. Nó vẫn phụ thuộc điều kiện phòng xét nghiệm, kiểu băng khó trao đổi giữa các nơi, và chủ yếu hợp với vi khuẩn đường ruột Gram âm, nơi có yếu tố ERIC.</p><p>Vị trí của nó trong quy trình là ở đầu: gom nhanh các isolate bệnh viện thành nhóm, rồi gửi đại diện mỗi nhóm đi MLST hoặc WGS.</p>",
+"<p>Longer, sequence-specific primers make ERIC-PCR generally more reproducible than RAPD (⚠️ CHƯA XÁC MINH: we found no direct head-to-head comparison), with no genome sequence needed and at low cost. It still depends on laboratory conditions, its patterns are hard to exchange between laboratories, and it suits mainly Gram-negative enteric bacteria where ERIC elements occur.</p><p>Its place in the workflow is early: group hospital isolates quickly, then send representatives of each group to MLST or WGS.</p>",
+"<p>Nhờ mồi dài hơn và đặc hiệu trình tự, ERIC-PCR thường lặp lại tốt hơn RAPD (⚠️ CHƯA XÁC MINH: chưa tìm thấy nghiên cứu so sánh trực tiếp), không cần trình tự hệ gen và chi phí thấp. Nó vẫn phụ thuộc điều kiện phòng xét nghiệm, kiểu băng khó trao đổi giữa các nơi, và chủ yếu hợp với vi khuẩn đường ruột Gram âm, nơi có yếu tố ERIC.</p><p>Vị trí của nó trong quy trình là ở đầu: gom nhanh các isolate bệnh viện thành nhóm, rồi gửi đại diện mỗi nhóm đi MLST hoặc WGS.</p>",
 ex=[(("You have 60 clinical isolates and a budget for only a few genomes (hypothetical). How can ERIC-PCR help?",
       "Bạn có 60 isolate lâm sàng nhưng kinh phí chỉ đủ giải trình tự vài hệ gen (tình huống giả định). ERIC-PCR giúp được gì?"),
      ("Screen all 60 by ERIC-PCR on a consistent protocol, cluster the patterns, then sequence one or two isolates per cluster plus any outliers. Remember that isolates in one cluster may still differ at genome level.",
       "Sàng lọc cả 60 bằng ERIC-PCR theo cùng một quy trình, phân cụm kiểu băng, rồi giải trình tự một đến hai isolate mỗi cụm cùng các chủng lạc lõng. Nhớ rằng các isolate cùng cụm vẫn có thể khác nhau ở mức hệ gen."))],
-refs=[VERSA, SABAT]),
+refs=[VERSA, SABAT, OLIVE]),
 
 S(16, ("Rep-PCR: repetitive elements", "Rep-PCR: các yếu tố lặp"), "v3",
 "<p>Rep-PCR is the family name for fingerprinting from repeats scattered in bacterial genomes. Three targets are standard. <b>REP</b> (repetitive extragenic palindromic) units are short, about 35 to 40 bp. <b>ERIC</b> units are 126 bp. <b>BOX</b> elements, first described in <i>Streptococcus pneumoniae</i>, a Gram-positive organism, are built from boxA, boxB and boxC subunits.</p><p>The figure shows the three steps: conserved repeats around the chromosome, amplification of the regions between them, and electrophoresis that turns those lengths into a pattern. ERIC-PCR, from slides 13 to 15, is one member of this family.</p>",
@@ -365,7 +366,7 @@ ex=[(("WGS finds no known resistance gene, yet the isolate is resistant in the s
       "WGS không thấy gen kháng đã biết nào, nhưng kháng sinh đồ cho thấy isolate kháng thuốc (tình huống giả định). Kết quả nào hướng dẫn điều trị và làm gì tiếp?"),
      ("Treatment follows the phenotypic result. Then check for mutations in target, porin and efflux regulator genes, copy-number changes, and possible new mechanisms; repeat testing to exclude error.",
       "Điều trị theo kết quả kiểu hình. Sau đó tìm đột biến ở gen đích, porin, gen điều hòa bơm đẩy, thay đổi số bản sao và cơ chế mới có thể có; làm lại xét nghiệm để loại trừ sai sót."))],
-refs=[SCHURCH, BLAIR, GARDY]),
+refs=[SCHURCH, BLAIR, GARDY, BOOL]),
 
 S(36, ("WGS: applications", "WGS: ứng dụng"), "v2",
 "<p>The figure places one genome at the centre with four outputs: <b>(a)</b> surveillance across the world, <b>(b)</b> strain and subspecies typing on a tree, <b>(c)</b> predicted drug susceptibility and <b>(d)</b> clustering to find outbreaks. The drug table lists RIF (rifampicin), INH (isoniazid), ETH (ethionamide) and PZA (pyrazinamide), which are tuberculosis drugs, so the example is <i>Mycobacterium tuberculosis</i>, the subject of Lecture 2.</p><p>The three applications in the text are hospital and community outbreaks, national and global surveillance, and tracking of multidrug-resistant and hypervirulent clones.</p>",
@@ -374,7 +375,7 @@ ex=[(("In panel (c), RIF and INH are resistant. What is this combination called 
       "Trong ô (c), RIF và INH bị kháng. Tổ hợp này trong bệnh lao gọi là gì?"),
      ("It is called multidrug-resistant tuberculosis (MDR-TB), which means resistance to at least isoniazid and rifampicin.",
       "Tổ hợp này được gọi là lao đa kháng thuốc (MDR-TB), nghĩa là kháng ít nhất isoniazid và rifampicin."))],
-refs=[MEEHAN, WHO_AMR]),
+refs=[MEEHAN, KLEBOR]),
 ]
 
 # ---------------- slides 37-44: antibiotics and resistance ----------------
@@ -399,7 +400,7 @@ ex=[(("Using 11.3 and 15.7 DDD per 1,000 per day, verify the reported 39% rise."
       "Dùng 11,3 và 15,7 DDD trên 1.000 dân mỗi ngày, kiểm tra mức tăng 39% được công bố."),
      ("The relative rise is (15.7 - 11.3) / 11.3 = 4.4 / 11.3 = 0.389, which matches the reported value of about 39%.",
       "Mức tăng tương đối là (15,7 - 11,3) / 11,3 = 4,4 / 11,3 = 0,389, khớp với giá trị công bố khoảng 39%."))],
-refs=[KLEIN, WHO_AMR]),
+refs=[KLEIN]),
 
 S(40, ("AMR: global burden", "Kháng thuốc: gánh nặng toàn cầu"), "v3",
 "<p>The map comes from the UK <b>Review on Antimicrobial Resistance</b> (O'Neill). It is a <b>scenario projection</b> made in 2014: if nothing changes, 10 million deaths <b>per year</b> by 2050 (the box's \"10m deaths by 2050\" means annually) and a cumulative loss of economic output of up to about 100 trillion US dollars (£66 trillion on the slide). Asia (4,730,000) and Africa (4,150,000) carry most of the projected deaths. The projection gives 390,000 for Europe, 392,000 for Latin America, 317,000 for North America and 22,000 for Oceania. The figure covers more than bacteria alone.</p><p>Newer, data-based estimates for <b>bacteria</b> are different in kind. For 2019: 1.27 million deaths attributable to resistance and 4.95 million associated with it. For 2021: 1.14 million attributable and 4.71 million associated (GBD study). \"Attributable\" counts deaths that would not occur if the infection were drug-susceptible; \"associated\" counts deaths that would not occur without the infection. Do not mix the 2014 projection with these estimates.</p>",
