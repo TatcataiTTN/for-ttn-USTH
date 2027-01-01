@@ -1,0 +1,216 @@
+# CDOM Fluorescence
+
+This page tailors the general ﬂuorescence theory seen on the Theory of
+Fluorescence and Phosphorescence page to the case of ﬂuorescence by colored
+dissolved organic matter (CDOM). The goal is to develop the quantities
+needed for prediction of CDOM ﬂuorescence contributions to oceanic light
+ﬁelds using a radiative transfer model like HydroLight . For convenience of
+reference, it is recalled from the theory page that the quantities needed
+are
+the CDOM ﬂuorescence scattering coeﬃcient ⟦b_{Y} ( z , λ^{′} )⟧ ,
+with units of ⟦m^{− 1}⟧ ,
+the CDOM ﬂuorescence wavelength redistribution function ⟦f_{Y} ( λ^{′} , λ )⟧ ,
+with units of ⟦n m^{− 1}⟧ ,
+and
+the CDOM ﬂuorescence scattering phase function ⟦β^{̃}_{Y} ( ψ )⟧ ,
+with units of ⟦s r^{− 1}⟧ .
+These quantities are then combined to create the volume inelastic scattering function
+for CDOM ﬂuorescence
+⟦β_{Y} ( z , ψ , λ^{′} , λ ) = b_{Y} ( z , λ^{′} ) f_{Y} ( λ^{′} , λ ) β^{̃}_{Y} ( ψ ) [ m^{− 1} s r^{− 1} n m^{− 1} ] .⟧ (1)
+The subscript Y indicates yellow matter, i.e. CDOM.
+The CDOM Fluorescence Scattering Coeﬃcient
+For CDOM ﬂuorescence, the inelastic “scattering” coeﬃcient in the
+formalism of treating ﬂuorescence as inelastic scattering is just the
+absorption coeﬃcient for CDOM. In other words, what matters is
+how much energy is absorbed by CDOM at the excitation wavelength
+⟦λ^{′}⟧ ,
+which is then available for possible re-emission at a longer wavelength
+⟦λ⟧ . Note
+that it is only energy absorbed by CDOM molecules that matters for CDOM
+ﬂuorescence. Energy absorbed by chlorophyll in phytoplankton or pollutants such
+as oil may (or may not) ﬂuoresce, but that is not CDOM ﬂuorescence. Thus the
+needed CDOM ﬂuorescence scattering coeﬃcient is commonly modeled as
+⟦b_{Y} ( z , λ^{′} ) = a_{Y} ( z , λ_{ref} ) exp nolimits [ − S_{Y} ( λ^{′} − λ_{ref} ) ] [ m^{− 1} ] ,⟧ (2)
+where ⟦a_{Y} ( z , λ_{ref} )⟧
+is the absorption by CDOM at a reference wavelength
+⟦λ_{ref}⟧ ,
+which is usually taken to be 400 or 440 nm, and
+⟦S_{Y}⟧ is a spectral slope
+parameter. ⟦S_{Y}⟧ is usually in
+the range of 0.016 to ⟦0 . 0 1 8 n m^{− 1}⟧ ,
+but can vary from 0.007 to 0.026. See Fig. 1 of the IOP models page for further
+discussion. (As noted on the CDOM page, the elastic scattering coeﬃcient for
+CDOM is usually assumed to be zero.)
+The CDOM Fluorescence Wavelength Redistribution Function
+Figure 1 shows a measured spectral ﬂuorescence quantum eﬃciency function for
+CDOM, ⟦η_{Y} ( λ^{′} , λ )⟧ ,
+as measured by Hawes (1992) on a sample of water from the Gulf of Mexico on
+the West Florida Shelf (his station FA7). Other measurements in the Gulf of
+Mexico, Peru upwelling, and North Atlantic showed similar shapes, although with
+diﬀerent magnitudes and some variability in the details.
+[IMG /packages/iws_l2h/conversion/files/Hawes-FA7-meas.png]
+Figure 1: Measured spectral ﬂuorescence quantum eﬃciency function
+⟦η_{Y} ( λ^{′} , λ )⟧
+for a sample of water from the Gulf of Mexico (Station FA7 of Hawes (1992) ).
+Hawes was able to ﬁt his measurements to a function of the form (his Eq. 10)
+⟦η_{Y} ( λ^{′} , λ ) = A_{0} ( λ^{′} ) exp nolimits − ((1)/(λ) − (A_{1})/(λ^{′}) − B_{1})/(0 . 6 ( (A_{2})/(λ^{′}) + B_{2} ))^{2} .⟧ (3)
+Here ⟦A_{0} ( λ^{′} )⟧ has
+units of ⟦n m^{− 1}⟧ ,
+⟦A_{1}⟧ and
+⟦A_{2}⟧ are dimensionless,
+and ⟦B_{1}⟧ and
+⟦B_{2}⟧ have
+units of ⟦n m^{− 1}⟧ .
+The values of these model parameters are determined by a best ﬁt of the model to
+the measured data. For the data of Fig. 1 , the best-ﬁt values are shown in Table
+1 .
+⟦λ^{′}⟧ ⟦A_{0}⟧
+310 ⟦5 . 8 1 × 1 0^{− 5}⟧
+330 6.34 350 8.00
+370 9.89 390 9.39
+410 10.48 430 12.59
+450 13.48
+470 13.61
+490 ⟦9 . 2 4 × 1 0^{− 5}⟧
+⟦A_{1}⟧ 0.470
+⟦B_{1}⟧ ⟦8 . 0 7 7 × 1 0^{− 4}⟧
+⟦A_{2}⟧ ⟦0 . 4 0 7⟧
+⟦B_{2}⟧ ⟦− 4 . 5 7 × 1 0^{− 4}⟧
+Table 1: Best-ﬁt parameter values of Eq.
+( 3 ) for the data of Fig. 1 . All values of
+⟦A_{0}⟧
+are times ⟦1 0^{− 5}⟧ .
+The ⟦r^{2}⟧
+value is 0.987. Data from Table 3 of Hawes (1992) .
+The left panel of Fig. 2 shows the best-ﬁt
+⟦A_{0} ( λ^{′} )⟧ values of
+Table 1 as solid dots. The open dots are values extended to other wavelengths for use
+in the HydroLight radiative transfer software. The corresponding quantum eﬃciencies
+⟦Φ_{Y} ( λ^{′} )⟧ are obtained by
+integration of ⟦η_{Y} ( λ^{′} , λ )⟧
+over ⟦λ⟧ :
+⟦Φ_{Y} ( λ^{′} ) = ∫ nolimits_{λ^{′}}^{∞} η_{Y} ( λ^{′} , λ ) d λ .⟧ (4)
+The right panel of Fig. 2 shows the dependence of
+⟦Φ_{Y}⟧ on the excitation
+wavelength ⟦λ^{′}⟧
+for the parameter values of Table 1 as extended and used in Eq. ( 3 ). Unlike the
+quantum eﬃciency for chlorophyll ﬂuorescence, the quantum eﬃciency for CDOM
+ﬂuorescence depends on the excitation wavelength.
+[IMG /packages/iws_l2h/conversion/files/A-Phi-HawesFA7.png]
+Figure 2: Left panel: Values of the ﬁtting parameter
+⟦A_{0} ( λ^{′} )⟧
+as determined for the measured data of Fig. 1 (solid dots) and
+as extended to other excitation wavelengths for use in HydroLight
+(open circles). Right panel: the corresponding CDOM quantum eﬃciency
+⟦Φ_{Y} ( λ^{′} )⟧
+as obtained from Eqs. ( 3 ) and ( 4 ).
+Figure 3 shows ⟦η_{Y} ( λ^{′} , λ )⟧
+as computed by Eq. ( 3 ) for the parameter values of 1 as extended.
+[IMG /packages/iws_l2h/conversion/files/CDOM-exem-HawesFA7.png]
+Figure 3: The spectral ﬂuorescence quantum eﬃciency function
+⟦η_{Y} ( λ^{′} , λ )⟧
+as computed by Eq. ( 3 ) using the parameter values of Table 1 (as extended for
+⟦A_{0}⟧ ).
+As seen in Fig. 1 of the CDOM page and as modeled by Eq. ( 2 ), absorption by
+CDOM continues to rise rapidly in the ultraviolet (UV). As seen in Fig. 1 , CDOM
+ﬂuorescence is excited by UV wavelengths even below 300 nm, and CDOM
+emission occurs at wavelengths from the excitation wavelength into the blue and
+green. Thus CDOM is optically important both because of its strong absorption
+at blue and UV wavelenghts, and because it can ﬂuoresce at UV to blue and green
+wavelengths.
+As noted on the theory page, the CDOM ﬂuorescence wavelength redistribution
+function ⟦f_{Y} ( λ^{′} , λ )⟧ is
+obtained from ⟦η_{Y} ( λ^{′} , λ )⟧
+via
+⟦f_{Y} ( λ^{′} , λ ) = η_{Y} ( λ^{′} , λ ) (λ^{′})/(λ) [ n m^{− 1} ] .⟧ (5)
+The excellent Master’s Thesis by Hawes remains, three decades later, the
+one and only publication I can ﬁnd that presents measurements and a
+model for calibrated spectral ﬂuorescence quantum eﬃciency functions
+⟦η_{Y} ( λ^{′} , λ )⟧ for
+CDOM (or for any other substance). His functional form ( 3 ) is used in
+HydroLight to model CDOM ﬂuorescence. The parameter values seen above are
+the defaults in HydroLight. Although the results of his thesis research were
+presented at the Ocean Optics XI conference ( Hawes et al. (1992) ), they
+were never published in the refereed literature. The thesis itself cannot
+be found online, but a photocopy can be downloaded on the references
+page.
+The CDOM ﬂuorescence phase function
+As previously noted, ﬂuorescence emission is isotropic. Therefore the phase
+function is simply
+⟦β^{̃}_{Y} ( ψ ) = (1)/(4 π) [ s r^{− 1} ] . endlabel⟧
+The models seen above give everything needed to construct the
+volume inelastic scattering function of Eq. ( 1 ) for CDOM ﬂuoresecence,
+⟦β_{Y} ( z , ψ , λ^{′} , λ )⟧ ,
+which is then ready for use in the radiative transfer equation as seen in Eq. (2) of
+the theory page.
+Examples of CDOM Fluorescence Eﬀects
+The HydroLight radiative transfer model has options to include or omit the
+inelastic scattering processes of Raman scatter by water and ﬂuorescence by
+chlorophyll and CDOM.
+To see the eﬀect of the CDOM ﬂuorescence on the remote sensing reﬂectance
+⟦R_{rs}⟧ , a
+series of HydroLight runs was done with the following inputs:
+A chlorophyll concentration of ⟦C h l = 0 . 5 m g C h l m^{− 3}⟧
+for Case 1 water (using the new Case 1 IOP model in HydroLight); the
+water was homogeneous and inﬁnitely deep
+Low and high values of CDOM absorption was included as either
+CDOM absorption at 440 nm was 20% of the chlorophyll absorption
+at 440 nm, i.e. ⟦a_{Y} ( 4 4 0 ) = 0 . 2 a_{C} ( 4 4 0 )⟧ .
+This is a common model for Case 1 water.
+CDOM absorption at 440 nm was 5 times the chlorophyll absorption
+at 440 nm, i.e. ⟦a_{Y} ( 4 4 0 ) = 5 . 0 a_{C} ( 4 4 0 )⟧ .
+This represents a very a high concentration of extra CDOM as
+could result from river input into coastal water or by the decay of
+benthos such as sea grass, which gives Case II water.
+CDOM ﬂuorescence was modeled using the parameter values shown above
+for the Hawes Station FA7
+Sun at a zenith angle of 30 deg in a clear sky, wind speed of
+⟦5 m s^{− 1}⟧
+The run was from 300 to 750 nm by 5 nm
+Four sets of inelastic eﬀects were simulated: (1) no inelastic eﬀects at all, (2)
+Raman scatter only, (3) CDOM ﬂuorescence only, and (4) Raman scatter
+plus CDOM and chlorophyll ﬂuorescence.
+Figure 4 shows the results of these simulations. The top panel is for the Case 1 water
+with ⟦a_{Y} ( 4 4 0 ) = 0 . 2 a_{C} ( 4 4 0 )⟧ .
+The bottom panel is for the high-CDOM Case 2 water with
+⟦a_{Y} ( 4 4 0 ) = 5 . 0 a_{C} ( 4 4 0 )⟧ . For
+the low-CDOM, Case 1 water, the simulation with CDOM ﬂuorescence increases
+⟦R_{rs}⟧ by
+less than 2% over the elastic-only case. Raman scatter gives up to an 8% increase
+over elastic only. For the high-CDOM Case 2 water, Raman gives up to
+a 7% increase, but CDOM ﬂuorescence gives up to a 27% increase in
+⟦R_{rs}⟧ .
+Thus, it is possible for CDOM ﬂuorescence to have a signiﬁcant eﬀect on
+⟦R_{rs}⟧ , but it takes
+a very high CDOM concentration to do so. In low-to-medium CDOM waters, typical of
+the open ocean where CDOM covaries with chlorophyll, CDOM ﬂuorescence aﬀects
+⟦R_{rs}⟧ by at most a few
+percent. If these ⟦R_{rs}⟧
+spectra are used in band-ratio algorithms for retrieval of environmental variables
+such as the chlorophyll concentration, the CDOM-ﬂuorescence enhancement to
+⟦R_{rs}⟧
+should have even less aﬀect on the retrieved values. This conclusion is
+consistent with the ﬁndings in Hawes et al. 1992) . Note also that CDOM
+ﬂuorescence has a minimal eﬀect in the chlorophyll-ﬂuorescence band near 685
+nm.
+[IMG /packages/iws_l2h/conversion/files/CDOM-Rrs2.png]
+Figure 4: Eﬀects of CDOM ﬂuorescence on the remote-sensing reﬂectance
+⟦R_{rs}⟧ .
+Top panel: low-CDOM water; bottom panel: high-CDOM water. See text
+for discussion.
+Figure 5 shows excitation-emission functions as commonly seen in the literature.
+Such measurements are used to identify the presence (or absence) of various types
+of ﬂuorescing compounds in the water. The original ﬁgure does not comment on
+the measurement units, which are often counts per second or something similar. In
+any case, these excitation-emission plots display relative values and are not the
+equivalent of the calibrated spectral ﬂuorescence quantum eﬃciency functions
+⟦η_{Y} ( λ^{′} , λ )⟧
+discussed above and seen in Figs. 1 and 3 .
+[IMG /packages/iws_l2h/conversion/files/Fluorescence-exem-600.png]
+Figure 5: Two ﬂuorescence excitation-emission functions from diﬀerent
+source materials. Left, a peat soil leachate. Peaks A and C are the highest
+intensity, and represent high concentrations of humic acid, a primary organic
+component of soil. Right, a fresh plant leachate. Peaks T and B are the highest
+and represent high concentrations of fresh DOM compounds like proteins and
+lignins that ﬂuoresce in this region (Credit: Angela Hansen, U.S. Geological
+Survey. Public domain image from USGS .)

@@ -1,0 +1,174 @@
+# Blackbody Radiation
+
+The birth date of modern physics can be regarded as December 14, 1900, when
+Max Planck presented his derivation of the spectral distribution of radiant energy
+in thermodynamic equilibrium with matter at a given temperature. The
+derivation of this distribution is both conceptually and mathematically subtle,
+and Max well deserved his subsequent Nobel Prize. Planck’s function is commonly
+called the blackbody radiation spectrum .
+As derived in most physics books (e.g., Liboﬀ (1980) , Chapter 2; or Eisberg
+and Resnick (1985) , Chapter 1), Planck’s function is expressed as a spectral
+energy density:
+⟦U_{E} ( ν ) = (8 π h ν^{3})/(c^{3}) (1)/(e^{h ν ∕ k T} − 1) ,⟧ (1)
+where ⟦ν⟧ is
+frequency in ⟦s^{− 1}⟧ ,
+⟦h = 6 . 6 2 6 0 7 0 1 5 ⋅ 1 0^{− 3 4} J s⟧ is Planck’s constant,
+⟦c = 2 . 9 9 7 9 2 4 5 8 ⋅ 1 0^{8} m s^{− 1}⟧ is the speed of light in
+vacuo, ⟦k = 1 . 3 8 0 6 4 9 ⋅ 1 0^{− 2 3} J K^{− 1}⟧ is Boltzmann’s
+constant, and ⟦T⟧ is the
+temperature in Kelvin. ⟦U_{E} ( ν )⟧
+thus has units of ⟦J ∕ ( m^{3} s^{− 1} ) = J ∕ ( m^{3} H z )⟧ ,
+or energy per unit volume per unit frequency interval (with frequency measured in
+Hertz = cycles per second).
+For ease of comparison with the Sun’s irradiance, or with the irradiance measured
+at the entrance of a blackbody cavity, Eq. ( 1 ) can be converted to spectral plane
+irradiance as a function of wavelength. The energy contained in a unit frequency
+interval ⟦d ν⟧
+must equal the energy contained in the corresponding wavelength interval
+⟦d λ⟧ ,
+i.e.,
+⟦U_{E} ( ν ) | d ν | = U_{E} ( λ ) | d λ | .⟧
+Recalling that ⟦ν = c ∕ λ⟧
+gives ⟦d ν = − ( c ∕ λ^{2} ) d λ⟧ ,
+and Eq. ( 1 ) becomes
+⟦U_{E} ( λ ) = U_{E} ( ν ) (d ν)/(d λ) = (8 π h c)/(λ^{5}) (1)/(e^{h c ∕ λ k T} − 1) ,⟧ (2)
+which has units of has units of ⟦J ∕ ( m^{3} m )⟧ ,
+or energy per unit volume per unit wavelength interval (with wavelength
+measured in meters).
+The scalar irradiance ⟦E_{o}⟧ is
+related to the energy density by ⟦E_{o} = U c⟧ .
+One way to see this is to think of the many photons making up the energy density. How
+many photons “hit” a small spherical detector per unit time, there to be recorded as
+scalar irradiance, equals how many photons there are times how fast they are moving,
+i.e. ⟦E_{o} = U c⟧ .
+Radiation in thermodynamic equilibrium is isotropic and unpolarized. For isotropic
+radiance, ⟦E_{o} = 4 E_{d}⟧ ,
+where ⟦E_{d}⟧ is
+the plane irradiance. Thus Eq. ( 2 ) can be converted to spectral plane irradiance by a
+factor of ⟦c ∕ 4⟧ :
+⟦E_{d} ( λ ) = (c)/(4) U_{E} ( λ ) = (2 π h c^{2})/(λ^{5}) (1)/(e^{h c ∕ λ k T} − 1) .⟧ (3)
+This is the form of Planck’s law seen, for example, in Leighton (1959) , page
+65.
+Two ﬁnal transformations of Eq. ( 3 ) are needed for comparison with the Sun’s
+solar irradiance as measured at the top of the earth’s atmosphere, as seen in Figs.
+(1) and (2) of the next page on light from the Sun. First, in accordance with the
+⟦r^{2}⟧
+law for irradiance, the irradiance emitted at the Sun’s surface (presumed
+to be a blackbody in the present discussion) is reduced by a factor of
+⟦( R_{Sun} ∕ R_{Earth} )^{2}⟧
+to obtain the irradiance at the mean distance of the earth’s orbit. Here
+⟦R_{Earth} = 1 . 4 9 6 ⋅ 1 0^{8} k m⟧ is the radius of the Earth’s
+orbit, and ⟦R_{Sun} = 6 . 9 5 ⋅ 1 0^{5} k m⟧ is the Sun’s
+radius. Finally, a factor of ⟦1 0^{− 9}⟧
+is applied to Eq. ( 3 ) to convert the wavelength spectral interval from meters to
+nanometers. The resulting equation is
+⟦E_{d} ( λ ) = (R_{Sun})/(R_{Earth})^{2} (2 π h c^{2})/(λ^{5}) (1)/(e^{h c ∕ λ k T} − 1) 1 0^{− 9} ,⟧ (4)
+where ⟦E_{d} ( λ )⟧
+is now in ⟦W m^{− 2} n m^{− 1}⟧ ,
+although the wavelength is still measured in meters on the
+right-hand side of the equation for consistency with the SI units for
+⟦h , c⟧ and
+⟦k⟧ .
+Integrating Eq. ( 3 ) over all wavelengths gives the total plane irradiance
+emitted by a black body:
+⟦E_{d} = σ T^{4} ,⟧ (5)
+where ⟦σ = ( 2 π^{5} k^{4} ) ∕ ( 1 5 h^{3} c^{2} ) = 5 . 6 7 0 3 ⋅ 1 0^{− 8} W m^{− 2} K^{− 4}⟧
+is the Stefan-Boltzmann constant. The Sun’s total (over all wavelengths)
+irradiance as measured at the top of the atmosphere is approximately
+⟦1 3 6 8 W m^{− 2}⟧ .
+Carrying this value back to the Sun’s surface via a factor of
+⟦( R_{Earth} ∕ R_{Sun} )^{2}⟧ and
+inserting the result into Eq. ( 5 ) gives a corresponding black body temperature of
+⟦T = 5 , 7 8 2 K⟧ . That
+is, a black body at this temperature emits the same total irradiance as does the
+Sun. This temperature is then used in Eq. ( 4 ) to generate the blackbody spectra
+seen in the ﬁgures of the Light from the Sun page.
+Other forms of the blackbody spectrum are sometimes useful. As
+already noted, blackbody radiation is isotropic. For isotropic radiance
+⟦L_{o}⟧ ,
+⟦E_{d} = π L_{o}⟧ , where
+⟦π⟧ has units of
+steradian. Thus formula ( 3 ) for plane irradiance can be converted to a formula for blackbody
+radiance ⟦L_{B B}⟧ by
+dividing by ⟦π⟧ :
+⟦L_{B B} ( λ ) = (2 h c^{2})/(λ^{5}) (1)/(e^{h c ∕ λ k T} − 1) .⟧ (6)
+For some applications it is useful to know the photon density or photon irradiance. The
+photon density ⟦U_{Q}⟧
+is obtained from the energy density by dividing the energy density
+⟦U_{E}⟧ by the
+energy ⟦h ν⟧
+of a single photon. Thus Eq. ( 1 ) gives
+⟦U_{Q} ( ν ) = (8 π ν^{2})/(c^{3}) (1)/(e^{h ν ∕ k T} − 1) ,⟧ (7)
+where ⟦U_{Q}⟧
+has units of ⟦p h o t o n s ∕ ( m^{3} H z )⟧ .
+Similarly, Eq. ( 3 ) can be divided by the energy per photon in wavelength units,
+⟦h c ∕ λ⟧ , to
+obtain the photon plane irradiance
+⟦Q_{d} ( λ ) = (2 π c)/(λ^{4}) (1)/(e^{h c ∕ λ k T} − 1) ,⟧ (8)
+where ⟦Q_{d}⟧
+has units of ⟦p h o t o n s ∕ ( s m^{2} m )⟧ .
+Integrating this equation over all wavelengths gives the total number of photons
+emitted per second per unit area by a blackbody:
+⟦Q_{d} = σ_{Q} T^{3} ,⟧ (9)
+where ⟦σ_{Q} = ( 4 . 8 0 8 π k^{3} ) ∕ ( h^{3} c^{2} ) = 1 . 5 2 0 ⋅ 1 0^{1 5} p h o t o n s s^{− 1} m^{− 2} K^{− 3}⟧
+is the photon equivalent of the Stefan-Boltzmann constant. Thus
+the total energy emitted by a blackbody is proportional to
+⟦T^{4}⟧ ,
+but the total number of photons emitted is proportional to
+⟦T^{3}⟧ . As
+the temperature increases, the blackbody spectrum shifts toward the blue, and
+relatively fewer more-energetic short-wavelength photons are needed to keep up
+with the increasing energy output.
+It is also common to use wavenumber
+⟦ν^{̃} = 1 ∕ λ⟧
+as the spectral variable. A change of variables based on
+⟦U_{E} ( ν ) | d ν^{̃} | = U_{E} ( λ ) | d λ |⟧ and
+⟦d λ ∕ d ν^{̃} = − λ^{2}⟧ then
+gives
+⟦U_{E} ( ν^{̃} ) = U_{E} ( λ ) (d λ)/(d ν^{̃}) = 8 π h c ν^{̃}^{3} (1)/(e^{h c ν^{̃} ∕ k T} − 1) , endlabel⟧
+which has units of ⟦J ∕ ( m^{3} m^{− 1} )⟧ ,
+or energy per unit volume per unit wavenumber interval (with wavenumber
+measured in 1/meters). Other formulas in terms of wavenumber are obtained as
+before.
+Table 1 summarizes various formulas for blackbody radiation. These cover
+everything needed for optical oceanography. However, the Spectral Calculations
+website has much additional information about blackbody radiation, including
+such esoterica as how the spectrum shifts if the blackbody source is moving at
+relativistic speeds.
+Figure 1 shows the energy and photon densities, and energy and photon irradiances, for a
+temperature of ⟦T = 5 7 8 2 K⟧ ,
+corresponding approximately to the Sun’s surface temperature. These curves were
+computed using the ﬁrst four formulas in Table 1 . It should be noted that the
+energy spectra have their maxima at about 500 nm for this temperature,
+whereas the photon spectra have their maxima at about 635 nm. That
+is, where the Sun’s output is a maximum depends on what measure of
+the output is used, as well as on which variable is used for the spectral
+density. This important matter is discussed further on the page A Common
+Misconception .
+Quantity Spectral Variable Units Formula
+Energy density wavelength ⟦(J)/(m^{3} m)⟧ ⟦U_{E} ( λ ) = (8 π h c)/(λ^{5}) (1)/(e^{h c ∕ λ k T} − 1)⟧
+Photon density wavelength ⟦(p h o t o n s)/(m^{3} m)⟧ ⟦U_{Q} ( λ ) = (8 π)/(λ^{4}) (1)/(e^{h c ∕ λ k T} − 1)⟧
+Energy irradiance wavelength ⟦(W)/(m^{2} m)⟧ ⟦E_{d} ( λ ) = (2 π h c^{2})/(λ^{5}) (1)/(e^{h c ∕ λ k T} − 1)⟧
+Photon irradiance wavelength ⟦(p h o t o n s)/(s m^{2} m)⟧ ⟦Q_{d} ( λ ) = (2 π c)/(λ^{4}) (1)/(e^{h c ∕ λ k T} − 1)⟧
+Energy density frequency ⟦(J)/(m^{3} H z)⟧ ⟦U_{E} ( ν ) = (8 π h ν^{3})/(c^{3}) (1)/(e^{h ν ∕ k T} − 1)⟧
+Photon density frequency ⟦(p h o t o n s)/(m^{3} H z)⟧ ⟦U_{Q} ( ν ) = (8 π ν^{2})/(c^{3}) (1)/(e^{h ν ∕ k T} − 1)⟧
+Energy irradiance frequency ⟦(W)/(m^{2} H z)⟧ ⟦E_{d} ( ν ) = (2 π h ν^{3})/(c^{2}) (1)/(e^{h ν ∕ k T} − 1)⟧
+Photon irradiance frequency ⟦(p h o t o n s)/(s m^{2} H z)⟧ ⟦Q_{d} ( ν ) = (2 π ν^{2})/(c^{2}) (1)/(e^{h ν ∕ k T} − 1)⟧
+Energy density wavenumber ⟦(J)/(m^{3} m^{− 1})⟧ ⟦U_{E} ( ν^{̃} ) = 8 π h c ν^{̃}^{3} (1)/(e^{h c ν^{̃} ∕ k T} − 1)⟧
+Photon density wavenumber ⟦(p h o t o n s)/(m^{3} m^{− 1})⟧ ⟦U_{Q} ( ν^{̃} ) = 8 π ν^{2} (1)/(e^{h c ν^{̃} ∕ k T} − 1)⟧
+Energy irradiance wavenumber ⟦(W)/(m^{2} m^{− 1})⟧ ⟦E_{d} ( ν^{̃} ) = 2 π h c^{2} ν^{̃}^{3} (1)/(e^{h c ν^{̃} ∕ k T} − 1)⟧
+Photon irradiance wavenumber ⟦(p h o t o n s)/(s m^{2} m^{− 1})⟧ ⟦Q_{d} ( ν^{̃} ) = 2 π c ν^{̃}^{2} (1)/(e^{h c ν^{̃} ∕ k T} − 1)⟧
+Table 1: 1. Blackbody radiation formulas for energy and photon density
+and for energy and photon plane irradiance, in spectral units of wavelength
+⟦λ⟧ ,
+frequency ⟦ν⟧ ,
+and wavenumber ⟦ν^{̃}⟧ .
+Formulas require wavelength in meters and wavenumber in 1/meters. Divide
+the ⟦E_{d}⟧
+and ⟦Q_{d}⟧
+formulas by ⟦π⟧
+to obtain formulas for blackbody radiances.
+[IMG /packages/iws_l2h/conversion/files/blackbody-wave-600.png]
+Figure 1: 1. Blackbody spectra for energy and photon densities, and for
+energy and photon irradiances, for a temperature of 5782 K. The inset values
+give the totals over all wavelengths.

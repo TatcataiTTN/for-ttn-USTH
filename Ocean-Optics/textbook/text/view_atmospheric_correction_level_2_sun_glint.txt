@@ -1,0 +1,85 @@
+# Sun Glint
+
+Both direct Sun glint and background sky reﬂectance are included in the
+radiative transfer calculations. However, the Sun glint contribution is
+removed from the look-up-tables (LUTs) so as to allow the historical
+approach of Gordon and Wang (1994a) to be used. The current Rayleigh
+LUTs are wind-speed dependent, but the aerosol LUTs assume a ﬂat
+ocean. Thus the LUTs include diﬀuse sky reﬂectance but not specular
+reﬂection. There is thus an explicit correction for Sun glint, but not for
+diﬀuse sky reﬂectance, which is accounted for as part of the Rayleigh
+correction.
+Even for sensors (such as SeaWiFS) that are designed with tilt capabilities
+allowing them to be oriented so that they do not look at the Sun’s glitter pattern,
+there can still be signiﬁcant residual glint radiance reaching the sensor,
+especially near the edges of the obvious glint area. This is corrected as
+follows.
+Recall Eq. (3) of the Problem Formulation page:
+⟦L_{t} = L_{R} + [ L_{a} + L_{R a} ] + T L_{g} + t L_{w c} + t L_{w} ,⟧
+where ⟦L_{g}⟧ is the direct
+Sun glint radiance. ⟦L_{g}⟧
+is computed using the analytical Cox-Munk wind speed-wave slope distribution and the
+Sun and viewing geometry. ( Wang and Bailey(2001) (Eq. 2) write the Sun glint radiance
+⟦L_{g}⟧ in terms of a
+normalized Sun glint ⟦L_{G N}⟧ ,
+which is deﬁned by
+⟦L_{g} ( λ ) ≡ F_{o} ( λ ) T ( 𝜃_{s} , λ ) L_{G N} .⟧
+⟦L_{G N}⟧
+is computed using an azimuthally symmetric analytical form of the
+Cox-Munk wind speed–wave slope distribution for the given Sun
+and viewing directions, and an incident irradiance of magnitude
+⟦F_{o} ( λ ) = 1 W m^{− 2} n m^{− 1}⟧ .
+⟦L_{G N}⟧ thus has
+the angular distribution of the surface-reﬂected radiance, but its units are 1/steradian.
+Note that ⟦L_{G N}⟧
+is independent of wavelength.
+During image processing, pixels with a value of
+⟦L_{G N} > 0 . 0 0 5 s r^{− 1}⟧
+are masked out as having too much glint to be useful. Pixels with
+⟦L_{G N} ≤ 0 . 0 0 5 s r^{− 1}⟧ have
+a glint correction applied before use.
+For the glint correction, atmospheric attenuation occurs ﬁrst along
+the path of the Sun’s direct solar beam as the Sun’s beam travels
+from the TOA to the sea surface; the associated transmittance is
+⟦T ( 𝜃_{s} , λ )⟧ . Attenuation
+then occurs along the viewing direction from the sea surface back to the TOA; this
+transmittance is ⟦T ( 𝜃_{v} , λ )⟧ .
+These are both direct beam transmittances because only one particular path
+connects the Sun with a point on the sea surface that reﬂects the direct
+beam into the sensor (recall the left panel of Fig. 1 of the Atmospheric
+Transmittances page). The total “two-path” transmittance is the product of the
+transmittances. The glint radiance correction, which is subtracted from
+⟦L_{t}⟧ , is
+then ( Wang and Bailey(2001) , Eqs. 4 and 5)
+⟦T ( 𝜃_{v} , λ ) L_{g} ( 𝜃_{v} , λ ) = F_{o} ( λ ) T ( 𝜃_{s} , λ ) T ( 𝜃_{v} , λ ) L_{G N} ,⟧
+where
+⟦T ( 𝜃_{s} , λ ) T ( 𝜃_{v} , λ ) = exp nolimits − [ τ_{R} ( λ ) + τ_{a} ( λ ) ] (1)/(cos nolimits 𝜃_{s}) + (1)/(cos nolimits 𝜃_{v}) ,⟧ (1)
+and where ⟦τ_{R} ( λ )⟧
+and ⟦τ_{a} ( λ )⟧
+are the Rayleigh and aerosol optical thicknesses, respectively.
+Wang and Bailey(2001) comment (page 4792, left column) that the eﬀects of ozone
+absorption have already been accounted for before this state of processing. This is now
+also true for ⟦N O_{2}⟧
+absorption.
+Note that the glint correction cannot be computed unless the aerosol optical thickness
+(AOT) ⟦τ_{a}⟧
+is known. The AOT is obtained in a two-step process. First, the measured
+⟦L_{t} ( λ )⟧ and the wind speed
+⟦W⟧ are used to get
+a ﬁrst estimate ⟦τ_{a}^{( 1 )} ( λ )⟧
+of the AOT. This estimate is obtained using the algorithms described on the
+Aerosols page. This estimate is then used in Eq. ( 1 ), and the glint-corrected TOA
+radiance is then computed as
+⟦L_{t}^{^{′}} ( λ ) = L_{t} ( λ ) − F_{o} ( λ ) T ( 𝜃_{s} , λ ) T ( 𝜃_{v} , λ ) L_{G N} .⟧ (2)
+This gives the initial estimate ⟦L_{t}^{( 1 )^{′}} ( λ )⟧
+of ⟦L_{t}^{^{′}} ( λ )⟧ .
+This value is then used again in the AOT algorithm to obtain the second estimate
+⟦τ_{a}^{( 2 )} ( λ )⟧ for the AOT.
+The second AOT estimate is then used again in Eqs. ( 1 ) and ( 2 ) to obtain an improved
+estimate ⟦L_{t}^{( 2 )^{′}} ( λ )⟧ .
+In practice, only two iterations give a satisfactory ﬁnal estimate for the AOT,
+⟦τ_{a} ( λ ) = τ_{a}^{( 2 )} ( λ )⟧ ,
+and thus for the glint-corrected TOA radiance. This ﬁnal
+⟦τ_{a} ( λ )⟧ is
+then used to compute the aerosol contribution to the TOA radiance, as described
+on the aerosol page.

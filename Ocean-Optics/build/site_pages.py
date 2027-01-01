@@ -75,7 +75,7 @@ def exam_page(all_items):
     papers = ''.join(_paper_html(pp) for pp in PP.PAPERS)
     body = f'''<p class="crumbs"><a href="index.html">Home</a> › Mock exams</p><h1>Mock exams</h1>
 <p class="lead">{len(PP.PAPERS)} written papers ({len(PP.PAPERS)*4} questions, {st["n"]} parts) and twelve multiple-choice practice exams (15 questions, 30 minutes). <b>No exam from the lecturer was available</b>: everything here was written for this site from the course slides, the film and the textbook. Papers 1–5 cover the inherent optical properties; papers 6 and 7 cover remote sensing, the light field and the algorithms.</p>
-<div class="paperhd">{chips}</div>
+<div class="callout good"><b class="t">New: sample exams A and B</b>Two full 90-minute papers (10 multiple-choice, 4 short answers, 3 numerical problems, a graph-reading and a synthesis question) with answer keys, each part tagged by source priority: slides first, textbook second, generated last. <a class="btn" href="sample-exams.html">Open the sample exams</a></div><div class="paperhd">{chips}</div>
 <div class="callout"><b class="t">How good is the Big 12 as a shortcut? (honest numbers)</b><p>Across the {st["n"]} parts of the five papers: <b>{st["A"]}</b> answerable from the Big 12 alone, <b>{st["B"]}</b> need the Big 12 plus module facts, <b>{st["C"]}</b> are module-specific. The Big 12 gives the frame of <b>{st["skeleton"]*100:.0f}%</b> of the parts. This is my own assessment of my own papers; it says nothing certain about the real exam.</p></div>
 {papers}
 <h2 id="mcq">Multiple-choice practice (15 questions, 30 minutes)</h2>

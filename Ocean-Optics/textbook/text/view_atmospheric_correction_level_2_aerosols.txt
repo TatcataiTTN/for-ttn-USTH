@@ -1,0 +1,458 @@
+# Aerosols
+
+Aerosol Properties
+Aerosols are solid or liquid particles that are much larger than gas
+molecules but small enough to remain suspended in the atmosphere
+for periods of hours to days or longer. Typical sizes are 0.1 to
+⟦1 0 μ m⟧ . An
+aerosol’s optical properties are determined by its composition, usually
+parameterized via its complex index of refraction, and its particle size distribution
+(PSD).
+For the purposes of atmospheric correction, aerosol particle size
+distributions are modeled as a sum of “ﬁne” (small; radii less than roughly
+⟦1 μ m⟧ )
+and “coarse” (large; radii greater than roughly
+⟦1 μ m⟧ )
+particles, with a log-normal distribution for each. (The log-normal distribution is
+discussed on the Particle Size Distributions page and is reviewed in Campbell
+(1995) . That page also discusses the relations between particle number, area, and
+volume size distributions.) The cumulative volume distribution is then ( Ahmad et
+al. (2010) )
+⟦(d V ( r ))/(d ln nolimits r) = ∑_{i = 1}^{2} (V_{o i})/(sqrt(2 π) σ_{i}) exp nolimits − (ln nolimits r − ln nolimits r_{v o i})/(sqrt(2) σ_{i})^{2} .⟧
+Here ⟦V ( r )⟧
+is the volume of particles per volume of space with size less than or equal to
+⟦r⟧ ;
+⟦V ( r )⟧ is typically
+speciﬁed as ⟦μ m^{3} c m^{− 3}⟧ .
+⟦r_{v o i}⟧
+is the volume geometric mean radius, and
+⟦σ_{i}⟧ is geometric standard
+deviation for class ⟦i⟧ .
+The integral of ⟦d V ( r ) ∕ d ln nolimits r⟧
+over all sizes ⟦r = 0⟧
+to ⟦∞⟧ (i.e.,
+⟦ln nolimits r⟧ from
+⟦− ∞⟧ to
+⟦∞⟧ ) gives
+⟦V ( ∞ ) = V_{o i}⟧ . Thus
+⟦V_{o i}⟧ is the total volume
+of particles of class ⟦i⟧
+per volume of space.
+A similar equation holds for the cumulative number distribution
+⟦d N ( r ) ∕ d ln nolimits r⟧ , where
+⟦N ( r )⟧ is the
+number of particles per volume of space with size less than or equal to
+⟦r⟧ . The corresponding
+parameters ⟦r_{n o i}⟧
+and ⟦N_{o i}⟧ can be
+obtained from ⟦r_{v o i}⟧
+and ⟦V_{o i}⟧ ;
+see the equations in Ahmad et al. (2010) . The particle size distribution (PSD) is
+given by
+⟦n ( r ) = (d N ( r ))/(d r) = (1)/(r) (d N ( r ))/(d ln nolimits r) ,⟧
+where ⟦n ( r ) d r⟧
+is the number of particles per unit volume in size range
+⟦r⟧ to
+⟦r + d r⟧ . The units for
+⟦n ( r )⟧ are usually
+expressed as ⟦p a r t i c l e s m^{− 3} μ m^{− 1}⟧ .
+Figure 1 illustrates shapes of the volume
+⟦V ( r )⟧ , number
+⟦N ( r )⟧ , and
+particle size ⟦n ( r )⟧
+distributions for an open ocean aerosol, computed using the parameter values of
+Table 2 of Ahmad et al. (2010) . The distributions of the ﬁne aerosols are given by
+the green lines. The blue lines are the coarse aerosols, and the red lines are the
+sums. The two roughly comparable distributions of left panel of the ﬁgure show
+that the ﬁne and coarse aerosols each contribute a signiﬁcant amount of the total
+particle volume. In the present example the ﬁnes are 25.7% of the total volume
+and the coarse particles are 74.3% of the total volume. The middle panel shows
+that the ﬁnes dominate the number of particles; in the present case there are
+477 times as many ﬁne particles as coarse. The right panel shows the
+PSD. The black dashed line shows the -4 slope of a Junge distribution for
+comparison.
+[IMG /packages/iws_l2h/conversion/files/aero-PSD.png]
+Figure 1: Illustration of aerosol volume, number, and particle size
+distributions. The parameter values are for an open-ocean aerosol. The green
+curve is ﬁne particles; blue is coarse particles; red is the sum of ﬁne and
+coarse particles. Each total curve is normalized to 1 at its maximum value.
+The radius parameter ⟦r_{v o i}⟧
+and index of refraction both depend on the aerosol type (dust, sea salt, soot, etc.) and on the
+relative humidity ⟦R h⟧ .
+The index of refraction generally depends on wavelength. Figure 2 shows the eﬀect
+of relative humidity on cumulative volume and particle size distributions for an
+open-ocean aerosol (parameter values from Table 4 of Ahmad et al. (2010) ). Note
+that as ⟦R h⟧
+increases, the particles absorb more water and increase in size, so the
+distributions shift to the right. The shape of the distribution also changes with
+⟦R h⟧ .
+[IMG /packages/iws_l2h/conversion/files/aero-PSD-Rh.png]
+Figure 2: Eﬀect of relative humidity
+⟦R h⟧
+on the cumulative volume and particle size distributions for a typical
+open-ocean aerosol. The curves in each panel are normalized to 1 at the
+maximum value of the three curves.
+As modeled in Ahmad et al. (2010) , the ﬁne particles are generally of
+”continental” origin and include both dust and soot. The ﬁne particles are
+sometimes absorbing. The coarse particles are of ”oceanic” origin and are assumed
+to be non-absorbing sea salts. The tables in Ahmad et al. (2010) give the PSD
+parameters and indices of refraction for diﬀerent aerosol types (dust, sea
+salt, soot, etc.) and relative humidities. (Note that Table 1 of Ahmad
+et al. (2010) has errors. The corrected table is given in Ahmad et al.
+(2010b) .)
+An aerosol’s physical properties determine its optical properties,
+namely its mass-, number-, or volume-speciﬁc absorption
+⟦a^{∗} ( λ )⟧ and scattering
+⟦b^{∗} ( λ )⟧ coeﬃcients and
+scattering phase function ⟦β^{̃} ( ψ , λ )⟧ ,
+where ⟦ψ⟧ is
+the scattering angle. If the particles are homogeneous spheres, Mie theory can
+be used to compute the optical properties from the physical properties.
+This is often done, although the assumption of homogeneous spherical
+particles may or may not be valid in a given situation. In any case, once the
+⟦a^{∗} ( λ )⟧ and
+scattering ⟦b^{∗} ( λ )⟧
+coeﬃcients are known, then given the concentration proﬁle
+⟦C o n c ( z )⟧ as a function of
+altitude ⟦z⟧ , the
+extinction coeﬃcient ⟦c ( z , λ ) = C o n c ( z ) [ a^{∗} ( λ ) + b^{∗} ( λ ) ]⟧
+can be computed. The aerosol optical thickness or aerosol optical depth is then
+given by
+⟦τ_{a} ( λ ) = ∫ nolimits_{z_{0}}^{T O A} c ( z , λ ) d z ,⟧
+where ⟦z_{0}⟧ is the surface
+elevation. (Generally ⟦z_{0} = 0⟧
+for mean sea level, but may also be the elevation of a lake.)
+For all else held ﬁxed, the aerosol optical thickness at wavelength
+⟦λ⟧
+is approximately related to the value at a reference wavelength
+⟦λ_{o}⟧ by
+⟦(τ_{a} ( λ ))/(τ_{a} ( λ_{o} )) = (λ_{o})/(λ)^{α}⟧ (1)
+The parameter ⟦α⟧
+is known as the Ångström exponent or Ångström coeﬃcient. Smaller (larger)
+particles generally have a larger (smaller) Ångström exponent.
+The single scattering albedo ⟦ω_{o}⟧
+deﬁned by
+⟦ω_{o} ( λ ) = (b^{∗} ( λ ))/(c^{∗} ( λ ))⟧
+is also of use in modeling the optical eﬀects of aerosols on the radiance
+distribution.
+Ahmad et al. (2010) constructed look-up-tables (LUTs) for 10 aerosol types
+and 8 relative humidities, for a total of 80 aerosol tables. The ﬁne fraction was a
+mixture of 99.5% dustlike and 0.5% soot particles (not modeled by Shettle and
+Fenn) for all 10 aerosol types, which gives good agreement on average with
+AERONET measurements of aerosol optical properties. The ten aerosol models
+have diﬀerent weights of ﬁne and coarse particles, but the eﬀective radius
+⟦r_{e ﬀ}⟧
+( ⟦r_{e ﬀ} = ∫ nolimits r^{3} n ( r ) d r ∕ ∫ nolimits r^{2} n ( r ) d r⟧ ) and mean
+radius ⟦μ_{o}⟧
+( ⟦μ_{o} = ∫ nolimits r n ( r ) d r ∕ ∫ nolimits n ( r ) d r⟧ ) are
+the same. The aerosol types were then deﬁned by letting the ﬁne-to-coarse
+fraction vary from 0 to 1. For each aerosol type, relative humidities of
+⟦R h⟧ = 30,
+50, 70, 75, 80, 85, 90, and 95% were used. The actual aerosol LUTs contain the
+components of the model from which to derive single-scattering aerosol reﬂectance
+ratios in each band (relative to any reference band), plus a set of quadratic
+coeﬃcients relating single to multiple scattering (as in Gordon and Wang (1994a) ),
+plus a separate table of Rayleigh-aerosol diﬀuse transmittance coeﬃcients of the
+form ⟦t = A exp nolimits ( − B τ_{a} )⟧
+(recall Eq. (6) of the Atmospheric Transmittances page). Mie is theory used
+to compute the aerosol phase functions for use in the radiative transfer
+model.
+Black-pixel Calculations
+The algorithm developed by Gordon and Wang (1994a) is used, although the
+original aerosol models and LUTs have been updated as described in Ahmad et
+al. (2010) , and model selection is now partitioned by relative humidity
+( ⟦R h⟧ ).
+(Gordon and Wang ignored the glint term since they were considering SeaWiFS,
+whose viewing direction was chosen to avoid direct Sun glint.)
+Beginning with Eq. (13) of the Normalized Reﬂectances page,
+⟦ρ_{t} = ρ_{R} + [ ρ_{a} + ρ_{R a} ] + T ρ_{g} + t ρ_{w c} + t ρ_{w} ,⟧ (2)
+The basic theory in Gordon and Wang (1994a) is developed using single-scattering theory,
+in which case the ⟦ρ_{R a}⟧
+term is zero because there is no multiple scattering. Multiple-scattering eﬀects are
+then added via numerical models using the guidance of the single-scattering
+theory.
+Assume that the corrections for Rayleigh, whitecaps,
+⟦O_{3}⟧ ,
+⟦N O_{2}⟧ , and
+Sun glint have all been made. Then the left hand side of
+⟦ρ_{t} − ρ_{R} − T ρ_{g} − t ρ_{w c} = [ ρ_{a} + ρ_{R a} ] + t ρ_{w}⟧ (3)
+or
+⟦ρ_{A w} ≡ ρ_{A} + t ρ_{w}⟧
+is known. Here ⟦ρ_{A w}⟧
+is just convenient shorthand for the measured TOA reﬂectance
+⟦ρ_{t}⟧ with
+the Rayleigh and other eﬀects removed. The next task is to compute
+⟦ρ_{A}⟧ , the combined
+aerosol and aerosol-Rayleigh reﬂectance, and move it to the left hand side, after which
+the desired ⟦ρ_{w}⟧
+will be known.
+Low-chlorophyll, Case 1 waters have negligible water-leaving radiance at near-infrared
+(NIR) wavelengths, i.e. beyond roughly 700 nm. For such waters, it can be assumed
+that ⟦ρ_{w} ( λ > 7 0 0 n m ) = 0⟧ ,
+which is known as the ”black-pixel” assumption. Let
+⟦λ_{1}⟧ and
+⟦λ_{2}⟧ be two NIR
+wavelengths, with ⟦λ_{1} < λ_{2}⟧ .
+At these two wavelengths, the TOA normalized reﬂectance (corrected
+as shown in Eq. ( 3 )) is due entirely to atmospheric path radiance:
+⟦ρ_{A w} ( λ_{i} ) = ρ_{A} ( λ_{i} ) , i = 1 , 2⟧ . Table 1
+shows the ⟦λ_{1}⟧
+and ⟦λ_{2}⟧
+bands for several sensors.
+Table 1: NIR bands used for aerosol correction.
+Band Label Wavelengths [nm] Nominal Wavelength [nm]
+SeaWiFS 7 745-785 ⟦λ_{1} = 7 6 5⟧ 8 845-855 ⟦λ_{2} = 8 6 5⟧ MODIS
+15 743-753 ⟦λ_{1} = 7 4 8⟧
+16 862-877 ⟦λ_{2} = 8 6 9⟧
+VIIRS
+M6 739-754 ⟦λ_{1} = 7 4 5⟧
+M7 846-885 ⟦λ_{2} = 8 6 2⟧
+Now consider the ratio
+⟦𝜖 ( λ_{1} , λ_{2} ) ≡ (ρ_{A} ( λ_{1} ))/(ρ_{A} ( λ_{2} )) =_{Black Pixel} (ρ_{A w} ( λ_{1} ))/(ρ_{A w} ( λ_{2} ))⟧ (4)
+The quantity ⟦𝜖 ( λ_{1} , λ_{2} )⟧ , and more
+generally the quantity ⟦𝜖 ( λ , λ_{2} )⟧
+for any ⟦λ < λ_{2}⟧ ,
+depends on the aerosol type, which is determined by the particle
+type, PSD, and relative humidity. Figure 3 shows the dependence of
+⟦𝜖 ( λ , λ_{2} = 8 6 5 )⟧ for
+the ten aerosol models, for one particular set of solar zenith angle, viewing
+direction, and relative humidity.
+[IMG /packages/iws_l2h/conversion/files/epsilon-aerosol.png]
+Figure 3: Dependence of ⟦𝜖 ( λ , λ_{2} = 8 6 5 )⟧
+on aerosol model. The aerosol model is determined
+by the value of the Ångström exponent
+⟦α⟧
+and the eﬀective particle size ⟦r_{e ﬀ}⟧ .
+All curves are for a particular sun zenith angle
+⟦𝜃_{s}⟧ ,
+viewing direction ⟦𝜃_{v} , ϕ_{v}⟧ ,
+and relative humidity ⟦R h⟧ ,
+as shown.
+For the given image pixel being corrected, the process is as follows:
+The relative humidity ⟦R h⟧
+is taken from NCEP.
+For each bounding ⟦R h⟧
+value in the family of 8 ⟦R h⟧
+values in the database, the corresponding family of 10 aerosol types
+in the database is then searched to ﬁnd the two aerosols types whose
+precomputed values of ⟦𝜖 ( λ_{1} , λ_{2} )⟧ ,
+call them ⟦𝜖_{l o w}⟧
+and ⟦𝜖_{h i g h}⟧ ,
+bracket the measured value of ⟦𝜖 ( λ_{1} , λ_{2} )⟧
+for the given Sun and viewing geometry.
+This selects two of the curves like those of Fig. 3 , for which the corresponding
+⟦𝜖 ( λ , λ_{2} )⟧
+and ⟦τ_{a}⟧
+values have been precomputed and stored in the aerosol LUT.
+It is assumed that the diﬀerence in the precomputed
+⟦𝜖 ( λ , λ_{2} )⟧
+is at all wavelengths in the same proportion as the measured
+⟦𝜖 ( λ_{1} , λ_{2} )⟧
+is to the bracketing values at the NIR reference wavelengths. Thus let
+⟦Δ = (𝜖 ( λ_{1} , λ_{2} ) − 𝜖_{l o w} ( λ_{1} , λ_{2} ))/(𝜖_{h i g h} ( λ_{1} , λ_{2} ) − 𝜖_{l o w} ( λ_{1} , λ_{2} ))⟧ (5)
+The aerosol reﬂectance at all wavelengths is then computed from the measured
+⟦ρ_{A w} ( λ_{2} )⟧ and the
+tabulated ⟦𝜖_{l o w}⟧
+and ⟦𝜖_{h i g h}⟧
+values using
+⟦ρ_{A} ( λ ) = ( 1 − Δ ) 𝜖_{l o w} ( λ , λ_{2} ) + Δ 𝜖_{h i g h} ( λ , λ_{2} ) ρ_{A w} ( λ_{2} )⟧ (6)
+Now that ⟦ρ_{A} ( λ )⟧
+is known, Eq. ( 3 ) gives
+⟦t ρ_{w} = ρ_{A w} − ρ_{A} = ρ_{t} − ρ_{R} − T ρ_{g} − t ρ_{w c} − [ ρ_{a} + ρ_{R a} ]⟧ (7)
+Recall that ⟦t⟧
+is the diﬀuse transmission in the viewing direction, and that
+⟦t ρ_{w}⟧ is the
+contribution of water-leaving radiance (in reﬂectance form) at the TOA. The desired
+⟦ρ_{w}⟧ at
+the sea surface is thus obtained from
+⟦ρ_{w} = (ρ_{A w} − ρ_{A})/(t) .⟧ (8)
+The aerosol optical depth is computed at all wavelengths using the values of
+⟦τ ( λ_{2} )⟧ and
+the Ångström exponent in Eq. ( 1 ).
+This technique rests on two main assumptions:
+The water-leaving radiance is negligible at the NIR reference wavelengths.
+This is valid only for optically deep, Case 1 waters, with a chlorophyll
+concentration of ⟦0 . 3 m g m^{− 3}⟧
+or less. Waters containing higher chlorophyll concentrations or mineral
+particles will violate this assumption. Figure 4 shows an example of
+very turbid water for which the remote-sensing reﬂectances at NIR
+wavelengths is not negligible.
+The aerosols are not strongly absorbing. Some mineral aerosols absorb
+strongly at blue wavelengths but not in the NIR. Their ⟦𝜖 ( λ , λ_{2} )⟧
+functions look like the black curve in Fig. 5 . Thus their presence cannot
+be detected from the NIR TOA radiances.
+Note that these are unrelated assumptions: the water can have non-zero NIR
+reﬂectance and the atmosphere can have non-absorbing aerosols, or there can be zero
+NIR reﬂecance but absorbing aerosols. If the water-leaving radiance is not zero at the
+⟦λ_{2}⟧ reference
+wavelength, then the ⟦ρ_{w}⟧
+contribution to ⟦ρ_{A w}⟧
+will be interpreted as a larger aerosol concentration. This leads
+to over-correction for the aerosol, i.e, subtracting too much
+⟦ρ_{A}⟧ from
+⟦ρ_{T O A}⟧ . The
+resulting ⟦ρ_{w}⟧
+is then too small, and can even be negative at blue wavelengths. Likewise, if the
+aerosol is blue-absorbing, over-correction occurs at blue wavelengths and, again,
+⟦ρ_{w}⟧ is too
+small or even negative at blue wavelengths.
+[IMG /packages/iws_l2h/conversion/files/Rrs-case1-2.png]
+Figure 4: Examples of Rrs for Case 1 and Case 2 waters. Rrs is not zero in
+the NIR for the Mississippi River Delta water.
+[IMG /packages/iws_l2h/conversion/files/epsilon-aerosol-absorp.png]
+Figure 5: Qualitative behavior of
+⟦𝜖 ( λ , λ_{2} = 8 6 5 )⟧
+for a blue-absorbing aerosol (black curve).
+Non-black-pixel Calculations
+Many ways to treat non-black pixels have been developed; the method currently
+implemented by the OBPG is described in Bailey et al. (2010) . This algorithm
+works as follows.
+It is necessary to estimate ⟦R_{r s} ( λ )⟧
+(or equivalently ⟦ρ_{w} ( λ )⟧ )
+at the NIR reference wavelengths so that the non-zero water-leaving radiance can be
+removed from the TOA signal, leaving only the aerosol reﬂectance as the contribution to
+⟦ρ_{A w}⟧ , from which the aerosol
+type (i.e., ⟦𝜖 ( λ , λ_{2} )⟧ ) can be
+determined. However, ⟦R_{r s} ( N I R )⟧
+can’t be estimated until the aerosol contribution is removed.
+Thus an iterative solution must be used to obtain both
+⟦R_{r s} ( N I R )⟧ and
+the aerosol type.
+The remote-sensing reﬂectance can be written
+⟦R_{r s} ( λ ) = (f ( λ ))/(Q ( λ )) (b_{b} ( λ ))/(a ( λ ) + b_{b} ( λ )) .⟧ (9)
+As discussed in detail on the Normalized Reﬂectances page, the
+⟦f ∕ Q⟧
+factor describes the angular distribution of the water-leaving radiance,
+i.e., the BRDF of the ocean. This factor depends on the Sun and
+sky radiance distribution (parameterized by the solar zenith angle
+⟦𝜃_{s}⟧ and
+AOT ⟦τ_{a}⟧ ),
+water-column IOPs (parameterized by the chlorophyll concentration
+⟦C h l⟧ in Case 1 waters), sea
+state (wind speed ⟦W⟧ ),
+viewing direction ( ⟦𝜃_{v} , ϕ_{v}⟧ ),
+and wavelength. It has been extensively studied and numerically modeled
+by Morel et al. (2002) , who present tabulated values as functions of
+⟦𝜃_{s} , τ_{a} , 𝜃_{v} , ϕ_{v} , C h l , W⟧ , and
+⟦λ⟧ . Although the
+Morel et al. (2002) ⟦f ∕ Q⟧
+table was generated for Case 1 waters, analysis shows ( Bailey et
+al. (2010) ) that it is often adequate for Case 2 waters as well. The
+⟦f ∕ Q⟧ factor
+is thus considered known for the present calculations.
+The iterative correction for waters where the black-pixel assumption cannot be
+made has the following steps:
+1. Assume that ⟦R_{r s} ( 7 6 5 )⟧
+and ⟦R_{r s} ( 8 6 5 )⟧
+are both 0, i.e. make the black-pixel assumption for both NIR reference
+bands.
+2. Complete the atmospheric correction process as described for black
+pixels. This gives the initial estimate of ⟦ρ_{w} ( λ )⟧ ,
+or equivalently ⟦R_{r s} ( λ )⟧ .
+3. Use ⟦R_{r s} ( 4 4 3 )⟧ and
+⟦R_{r s} ( 5 5 5 )⟧ from the initial
+estimate of ⟦R_{r s} ( λ )⟧
+to get ⟦η⟧
+by the empirical relationship ( Lee et al. (2010b) , Eq. 8; Bailey et al. (2010) ,
+Eq. 3)
+⟦η = 2 1 − 1 . 2 exp nolimits 0 . 9 (R_{r s} ( 4 4 3 ))/(R_{r s} ( 5 5 5 )) .⟧ (10)
+4. Use the initial ⟦R_{r s} ( λ )⟧
+to get an initial estimate of the chlorophyll concentration
+⟦C h l⟧ .
+The particular algorithm used to obtain
+⟦C h l⟧ from
+⟦R_{r s} ( λ )⟧
+depends on the sensor.
+5. Use this ⟦C h l⟧
+to obtain ⟦a ( 6 7 0 )⟧
+via the empirical relationship ( Bailey et al. (2010) , Eq. 4)
+⟦a ( 6 7 0 ) = exp nolimits [ 0 . 9 3 8 9 ln nolimits ( C h l ) − 3 . 7 5 8 9 ] + a_{w} ( 6 7 0 ) .⟧ (11)
+where the ⟦a_{w} ( 6 7 0 ) = 0 . 4 3 9 m^{− 1}⟧
+is the absorption by pure water.
+6. Use ⟦a ( 6 7 0 )⟧ and
+⟦R_{r s} ( 6 7 0 )⟧ in Eq. ( 9 )
+to solve for ⟦b_{b} ( 6 7 0 ) = b_{b w} ( 6 7 0 ) + b_{b p} ( 6 7 0 )⟧ ,
+where ⟦b_{b w} ( 6 7 0 ) = 4 . 2 6 × 1 0^{− 4} m^{− 1}⟧
+is the backscatter coeﬃcient for pure sea water.
+7. Use ⟦η⟧
+from Eq. ( 10 ) and Bailey et al. (2010) , Eqs. (2b) and (3) to compute
+⟦b_{b} ( 7 6 5 )⟧ :
+⟦b_{b} ( 7 6 5 ) = b_{b w} ( 7 6 5 ) + b_{p b} ( 6 7 0 ) (6 7 0)/(7 6 5)^{η}⟧ (12)
+where ⟦b_{b w} ( 7 6 5 ) = 2 . 3 8 × 1 0^{− 4} m^{− 1}⟧ .
+⟦b_{b} ( 8 6 5 )⟧ is computed in the
+same manner using ⟦b_{b w} ( 8 6 5 ) = 1 . 4 1 × 1 0^{− 4} m^{− 1}⟧ .
+8. Use this ⟦b_{b} ( 7 6 5 )⟧
+and ⟦a ( 7 6 5 ) = a_{w} ( 7 6 5 ) = 2 . 8 5 m^{− 1}⟧ to get
+⟦R_{r s} ( 7 6 5 )⟧ from Eq. ( 9 ).
+Similarly, compute ⟦R_{r s} ( 8 6 5 )⟧
+using ⟦b_{b} ( 8 6 5 )⟧
+and ⟦a_{w} ( 8 6 5 ) = 4 . 6 1 m^{− 1}⟧ .
+9. Use the new, non-zero value of ⟦R_{r s} ( 7 6 5 )⟧
+(i.e. ⟦ρ_{w} ( 7 6 5 )⟧ ) to remove
+the non-zero ⟦ρ_{w} ( 7 6 5 )⟧
+contribution to ⟦ρ_{t} ( 7 6 5 )⟧ .
+Do the same calculation for 865 nm.
+10. Return to Step 2 and repeat the atmospheric correction using the
+black-pixel algorithm. This will give a new (hopefully better) estimate of
+⟦R_{r s} ( λ )⟧ ,
+thus an new estimate of the other parameters, and ﬁnally new estimates of
+⟦R_{r s} ( 7 6 5 )⟧ and
+⟦R_{r s} ( 8 6 5 )⟧
+at Step 8 . After using the new values of
+⟦ρ_{w} ( 7 6 5 )⟧ and
+⟦ρ_{w} ( 8 6 5 )⟧
+to correct for the non-zero water contribution to
+⟦ρ_{t} ( 7 6 5 )⟧ and
+⟦ρ_{t} ( 8 6 5 )⟧ ,
+return to Step 2 for a new iteration. Continue iterating until the change in
+⟦R_{r s} ( 7 6 5 )⟧
+from one iteration to the next is less than 2%, which typically takes 2-4
+iterations, or when 10 iterations have been made.
+If this iteration process fails to converge within 10 cycles, then re-initialze with
+⟦ρ_{a} ( N I R ) = 0⟧ , i.e., set
+the NIR aerosol contribution to zero. This implies that all of the NIR reﬂectance is due
+to the water (after correction for Rayleigh and Sun glint). Repeat the iteration until
+convergence is reached. If convergence is still not reached, do one more calculation
+with ⟦ρ_{a} ( N I R ) = 0⟧
+and ﬂag the pixel as ”atmospheric correction warning.” However, even in this
+case, the retrieval may still be useful.
+The above iteration is not done if the initial
+⟦C h l⟧ estimate is less that
+⟦0 . 3 m g m^{− 3}⟧ , and it is always done
+if the initial ⟦C h l⟧ estimate
+is greater that ⟦0 . 7 m g m^{− 3}⟧ .
+To prevent discontinuities in the ﬁnal results, the
+⟦R_{r s} ( 7 6 5 )⟧ estimate is linearly
+weighted from 0 to 1 for ⟦0 . 3 ≤ C h l ≤ 0 . 7⟧ .
+Figure 6 shows the regions of the ocean where the non-black-pixel algorithm is
+likely to be applied.
+[IMG /packages/iws_l2h/conversion/files/Bailey2010-blackpixel.png]
+Figure 6: Regions of the ocean where the non-black-pixel correction is
+likely to be applied, based on SeaWiFS climatology. Land is black, gray is
+⟦C h l < 0 . 3 m g m^{− 3}⟧
+(where the correction is not applied), and white is
+⟦C h l > 0 . 3 m g m^{− 3}⟧
+(where the correction is applied). [Fig. 3 of Bailey et al. (2010) , used by
+permission]
+Finally, rather than the exact NIR reference wavelengths of
+⟦λ_{1} = 7 6 5⟧ and
+⟦λ_{2} = 8 6 5⟧ shown
+above, in practice band-averaged IOP values are used for the particular sensor. Thus for
+VIIRS-NPP, the reference bands are centered at 745 and 862 nm, with the band-averaged
+⟦a_{w} ( 7 4 5 ) = 2 . 8 0 6 m^{− 1}⟧ , and
+so on. Band averaged IOPs for diﬀerent sensors are given at NASA ocean color
+documents .
+Strongly Absorbing Aerosols
+The aerosol models of Ahmad et al. (2010) discussed in Section include a small
+fraction of absorbing soot for the ﬁne part of the aerosol size distribution. These
+aerosol models are used for routine correction for aerosols. These models, however,
+cannot account for the presence of strongly absorbing aerosols, which
+frequently occur in coastal regions downwind from continents, and even in
+mid-ocean regions because winds can transport ﬁne dust particles long
+distances.
+Strongly absorbing aerosols (especially at blue wavelengths) have been a topic
+of much research over the years, e.g., Gordon et al. (1997b) . However, as was
+illustrated in Fig. 5 , there is no reliable way to detect the presence of absorbing
+aerosols from the NIR bands of Table 1 during the atmospheric correction process.
+Therefore, all pixels are processed using the algorithms for non- or weakly
+absorbing aerosols as described in the previous sections.

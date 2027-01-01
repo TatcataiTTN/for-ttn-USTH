@@ -1,0 +1,135 @@
+# Surface Reflectance Factors
+
+This page links to the extensive data ﬁles of the surface reﬂectance factors
+⟦ρ ( 𝜃_{s u n} , 𝜃_{v} , ϕ_{v} , U )⟧
+described in Mobley (1999) and Mobley (2015) . The ﬁrst paper discusses
+the problems inherent in estimating the remote-sensing reﬂectance
+⟦R_{r s}⟧ from
+measurements of the sky and ocean radiance made from just above the sea surface.
+That paper used Cox-Munk sea surfaces and unpolarized ray tracing to compute
+⟦ρ⟧
+factors, which are given as the original table below. The second paper used sea
+surfaces generated from wave variance spectra and Fourier transforms,
+and polarized ray tracing, to re-evaluate the numerical values of the
+⟦ρ⟧ factors to
+account for the eﬀects of polarization and sea surface elevation (wave shadowing). The
+recomputed ⟦ρ⟧
+values are given in the revised table. The comments below assume familiarity with
+these papers.
+The original 1999 table gives ⟦ρ⟧
+values as a function of wind speed ⟦U⟧
+(0 to 14 m/s), sun zenith angle ⟦𝜃_{s u n}⟧
+(0 to 80 deg), and viewing direction (10 deg in nadir angle
+⟦𝜃_{v}⟧ and 15 deg in
+azimuthal angle ⟦ϕ_{v}⟧ )
+for clear sky conditions at 550 nm. The revised 2015 table is similar. The
+⟦r h o⟧
+values of the revised table are based on better sea surface simulations and account
+for polarization eﬀects, but only for a single-scattering Rayleigh sky. Such a sky is
+at best an approximation to an extremely clear sky.
+Download the original rho table of the 1999 paper.
+Download the revised rho table of the 2015 paper.
+The key to converting the radiance measurements to
+⟦R_{r s}⟧ is having a
+good value for ⟦ρ⟧ ,
+the proportionality factor that relates the radiance measured when the detector views
+the sky to the reﬂected sky radiance measured when the detector views the sea surface.
+That is, ⟦ρ⟧
+= (surface-reﬂected radiance)/(sky radiance) for the particular viewing geometry
+and environmental conditions. See Fig. 1 and Eq. (4) of the 1999 paper for the
+details.
+It must be remembered that ⟦ρ⟧
+values vary—sometimes very little, but sometimes a lot—with wavelength. ( HydroLight users
+can ﬁnd the ⟦ρ⟧
+values in the last column of the printout labeled “Radiances Just Above the
+Water Surface.”) A few percent variation over visible wavelengths is expected
+from the wavelength dependence of the water real index of refraction. However,
+⟦ρ⟧
+still varies even in a HydroLight run using a constant index
+of refraction (e.g., 1.34). The question thus arises, “How can
+⟦ρ⟧
+vary with wavelength if the real index of refraction is constant, since
+⟦ρ⟧
+describes how the sea surface reﬂects radiance, and the surface
+reﬂectance properties (i.e., the Fresnel reﬂectance) are determined
+by the index of refraction?” The answer lies in the observation that
+⟦ρ⟧ is not
+an inherent optical property of the sea surface.
+The sky radiance distribution changes as a function of wavelength. In
+particular, the ratio of background sky to direct solar irradiance changes in the
+RADTRAN model that is used within HydroLight, even if the angular
+pattern stays the same. This means that there are diﬀerent amounts of sun
+glitter being seen by the sensor at diﬀerent wavelengths, all else (viewing
+geometry, wind speed, etc.) being the same. That in turn means that
+⟦ρ⟧ will
+have some wavelength dependence because the sky radiance changes even though
+the surface reﬂectance properties are the same at each wavelength.
+This can be veriﬁed with a couple of HydroLight runs. Figure 1 shows
+⟦ρ⟧ as a
+function of wavelength for two viewing geometries. The wind speed was
+⟦6 m s^{− 1}⟧ , the Sun
+was at 30 deg in a clear sky, and the water was Case 1 with a chlorophyll concentration
+of ⟦1 m g m^{− 3}⟧ . For
+this high sun angle and a nadir viewing direction (looking straight down), there is
+a signiﬁcant amount of sun glitter within the instrument ﬁeld of view. The amount of
+sun glitter depends on wavelength because the sky conditions depend on wavelength;
+⟦ρ⟧
+thus varies by a factor of two between 350 and 800 nm. For the optimum
+viewing geometry, there is almost no sun glitter seen by the instrument, and
+⟦ρ⟧ is
+essentially independent of wavelength.
+[IMG /packages/iws_l2h/conversion/files/CM_rholambda600.png]
+Figure 1: Example ⟦ρ⟧
+values as a function of wavelength. The sun is at a
+zenith angle of 30 deg in a clear sky; the wind speed is
+⟦6 m s^{− 1}⟧ .
+The blue points are for nadir viewing; the green
+points are for the optimum viewing geometry of
+( ⟦𝜃_{v}⟧
+= 40 deg, ⟦ϕ_{v}⟧
+= 135 deg).
+As commented in the last paragraph of section 5 of the 1999 paper,
+⟦ρ⟧ “...
+is strongly dependent on sky conditions, viewing geometry, sea state,
+and sometimes wavelength.” As seen above, if you hold the ocean and
+instrument conditions ﬁxed but change the sky conditions, you change
+⟦ρ⟧ .
+If you are viewing sun glitter, not only is the value of
+⟦ρ⟧
+large, but it is also wavelength dependent. The table of
+⟦ρ⟧
+values was generated for 550 nm. Its use at other wavelengths
+assumes that the sky conditions and viewing geometry are such that
+⟦ρ⟧ is
+nearly independent of wavelength.
+The main purpose in writing the 1999 Applied Optics paper was to point out
+that ⟦ρ⟧
+is not an inherent optical property of the sea surface (as is the Fresnel
+reﬂectance), and that it’s really hard (actually impossible) to know what
+⟦ρ⟧ value
+to use in a particular situation. All you can do is make an educated guess and
+hope for the best. Fortunately, educated guesses often work pretty well if
+you’re careful to avoid sun glitter and cloud reﬂectance in partly cloudy
+skies.
+Anyone using ⟦ρ⟧
+to remove surface glint to estimate the remote-sensing reﬂectance
+⟦R_{r s}⟧
+should read the paper by Lee et al. (2010) , which discusses wavelength
+dependence.
+The 2015 paper was written to study the eﬀects of more realistic sea surface simulations
+and polarization on sea surface optical properties. The last section of that paper
+re-evaluates ⟦ρ⟧
+and compares values computed with better sea surfaces and polarized ray
+tracing with the original values computed using Cox-Munk surfaces and
+unpolarized ray tracing. Sea surface reﬂectance properties depend on
+the polarization state of in incident radiance, and the polarization of
+the incident sky radiance varies greatly with direction relative to the
+sun, and with atmospheric properties. Not surprisingly, it was found that
+⟦ρ⟧
+depends on the sky polarization. Although the qualitative dependence of
+⟦r h o⟧ on sun zenith
+angle, viewing direction, and wind speed are similar for the polarized vs. unpolarized
+calculations, ⟦ρ⟧
+values computed with polarized ray tracing show greater variability with sun
+zenith angle and viewing direction for a given wind speed than do the values
+computed without accounting for sky polarization.

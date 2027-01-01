@@ -1,0 +1,66 @@
+# Whitecaps
+
+The contribution of white caps and foam to the TOA radiance depends on two
+factors: the reﬂectance of whitecaps per se and the fraction of the sea surface that
+is covered by whitecaps.
+Following Gordon and Wang (1994b) , the contribution of whitecaps and foam
+at the TOA is
+⟦t ( 𝜃_{v} , λ ) ρ_{w c} ( λ ) = [ ρ_{w c} ( λ ) ]_{N} t ( 𝜃_{s} , λ ) t ( 𝜃_{v} , λ ) ,⟧
+where ⟦t ( 𝜃_{v} , λ )⟧
+is the diﬀuse atmospheric transmission in the viewing direction,
+⟦t ( 𝜃_{s} , λ )⟧
+is the diﬀuse transmission in the Sun’s direction, and
+⟦[ ρ_{w c} ( λ ) ]_{N}⟧
+is the non-dimensional normalized whitecap reﬂectance.
+⟦[ ρ_{w c} ( λ ) ]_{N}⟧ is
+deﬁned in the same manner as was the normalized water-leaving reﬂectance
+⟦[ ρ_{w} ( λ ) ]_{N}⟧ in
+Eq. (3.3) of the Normalized Reﬂectances page, namely
+⟦[ ρ_{w c} ]_{N} ≡ (π)/(F_{o}) [ L_{w c} ]_{N} = π ((R)/(R_{o})^{2} L_{w c} ( 𝜃_{s} ))/(F_{o} cos nolimits 𝜃_{s} t ( 𝜃_{s} )) ,⟧ (1)
+where ⟦L_{w c}⟧ is
+the whitecap radiance. It is assumed that the whitecaps are Lambertian reﬂectors, so that
+(unlike for ⟦L_{w}⟧ )
+⟦L_{w c}⟧ does not depend
+on direction ⟦𝜃_{v} , ϕ⟧ .
+This gives the interpretation ( Gordon and Wang (1994b) , page 7754) that
+” ⟦ρ⟧ is
+the reﬂectance–the reﬂected irradiance divided by the incident irradiance–that a
+Lambertian target held horizontally at the TOA would have to have to produce the
+radiance ⟦L⟧ .”
+⟦[ ρ_{w c} ]_{N}⟧ can
+be interpreted as the average reﬂectance of the sea surface that results from
+whitecaps in the absence of atmospheric attenuation.
+The eﬀective whitecap irradiance reﬂectance is taken from Koepke (1984) to be 0.22
+(albeit with ⟦± 5 0 %⟧
+error bars). This reﬂectance is independent of wavelength. This gives
+⟦[ ρ_{w c} ]_{N} = 0 . 2 2 F_{w c}⟧ , where
+⟦F_{w c}⟧ is the
+fraction of the sea surface that is covered by whitecaps. The fractional coverage is
+taken from Stramska and Petelski (2003) , who give two models for for
+⟦F_{w c}⟧ :
+⟦F_{w c} = 5 . 0 × 1 0^{− 5} ( U_{1 0} − 4 . 4 7 )^{3} f o r d e v e l o p e d s e a s endlabel (2) F_{w c} = 8 . 7 5 × 1 0^{− 5} ( U_{1 0} − 6 . 3 3 )^{3} f o r u n d e v e l o p e d s e a s endlabel (3)⟧
+where ⟦W⟧ is the
+wind speed in ⟦m s^{− 1}⟧
+at 10 m. Formula ( 3 ) for undeveloped seas is used on the assumption
+that if the seas are well developed it is probably stormy, hence cloudy, so
+that remote sensing is not possible. The blue curve in Fig. ( 4 ) shows
+⟦F_{w c}⟧ for
+undeveloped seas.
+The ﬁnal model for ⟦[ ρ_{w c} ]_{N}⟧
+is then taken to be
+⟦[ ρ_{w c} ]_{N} ( λ ) = a_{w c} ( λ ) × 0 . 2 2 × F_{w c} = a_{w c} ( λ ) × 1 . 9 2 5 × 1 0^{− 5} ( U_{1 0} − 6 . 3 3 )^{3} . endlabel (4)⟧
+A whitecap correction is applied for wind speeds in the range
+⟦6 . 3 3 ≤ U_{1 0} ≤ 1 2 m s^{− 1}⟧ . The
+factor ⟦a_{w c} ( λ )⟧
+is a normalized whitecap reﬂectance that describes the decrease in reﬂectance at
+red and NIR wavelengths. This factor is taken from Figs. 3 and 4 of Frouin et al.
+(1996) ; the values are
+⟦λ⟧ = 412 443 490 510 555 670 765 865
+⟦a_{w c}⟧ = 1.0 1.0 1.0 1.0 1.0 0.889 0.760 0.645
+Linear interpolation is used as needed between these values.
+Figure 1 shows the whitecap reﬂectance as given by Eq. ( 4 ) when
+⟦a_{w c} = 1⟧ .
+[IMG /packages/iws_l2h/conversion/files/rho-wc.png]
+Figure 1: Whitecap normalized reﬂectance as given by Eq. ( 4 ) with
+⟦a_{w c} = 1⟧ ,
+and the fraction of sea surface whitecap coverage as given by Eq. ( 3 ).

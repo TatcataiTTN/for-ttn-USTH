@@ -1,0 +1,292 @@
+# Problem Formulation
+
+The introduction to atmospheric correction on the previous page illustrated the
+nature of the problem. It is now time to deﬁne the problem quantitatively.
+The total radiance ⟦L_{t}⟧
+measured by a satellite-borne sensor at the top of the atmosphere
+(TOA) comes from contributions by atmospheric scattering,
+⟦L_{a t m}⟧ ; Sun
+and sky radiance reﬂected back upward by the sea-surface and reaching the TOA,
+⟦L_{s u r f}^{T O A}⟧ ;
+and water-leaving radiance that reaches the TOA,
+⟦L_{w}^{T O A}⟧ :
+⟦L_{t} = L_{a t m} + L_{s u r f}^{T O A} + L_{w}^{T O A} .⟧ (1)
+For brevity, the viewing direction ⟦( 𝜃_{v} , ϕ_{v} )⟧
+and wavelength ⟦λ⟧
+are not shown. Expanding this equation into further levels of detail
+requires the deﬁnition of many diﬀerent radiances, and precise notation
+is needed to minimize confusion. The atmospheric contribution
+⟦L_{a t m}⟧ is
+always considered to be at the TOA. However, the surface-reﬂected radiance and
+water-leaving radiance can be formulated either at the sea surface or at the TOA.
+For these radiances, a superscript TOA will be used to specify the TOA value.
+Thus ⟦L_{w}⟧
+will denote the water-leaving radiance just above the sea surface, and
+⟦L_{w}^{T O A}⟧ will denote
+how much of ⟦L_{w}⟧
+reaches the TOA. Table 1 summarizes the various radiances introduced in this
+chapter and used throughout this report.
+Table 1: Radiance notation. The notation here
+corresponds to that seen in Fig. 1 . Spectral radiance
+⟦L⟧
+has SI units of ⟦W m^{− 2} n m^{− 1} s r^{− 1}⟧ ;
+in practice ⟦m W c m^{− 2} μ m^{− 1} s r^{− 1}⟧
+is often used.
+Symbol Deﬁnition
+⟦L_{t}⟧ total
+upwelling
+radiance
+at
+the
+top
+of
+the
+atmosphere
+⟦L_{a t m}⟧ total
+contribution
+of
+atmospheric
+scattering
+to
+the
+TOA
+radiance
+⟦L_{s u r f}^{T O A}⟧ total
+contribution
+of
+surface-reﬂected
+radiance
+to
+the
+TOA
+radiance
+⟦L_{R}⟧ total
+Rayleigh
+radiance
+at
+the
+TOA
+⟦L_{r}⟧ ”standardardized”
+Rayleigh
+radiance
+at
+the
+TOA
+⟦L_{a}⟧ TOA
+radiance
+due
+to
+scattering
+by
+aerosols
+only
+⟦L_{a R}⟧ TOA
+radiance
+due
+to
+aerosol-molecule
+scattering
+⟦L_{A}⟧ ⟦L_{a} + L_{a R}⟧ ;
+total
+aerosol
+radiance
+at
+the
+TOA
+⟦L_{w}⟧ water-leaving
+radiance
+just
+above
+the
+sea
+surface
+⟦L_{w}^{T O A}⟧ the
+part
+of
+the
+water-leaving
+radiance
+⟦L_{w}⟧
+that
+reaches
+the
+TOA
+⟦L_{g}⟧ direct
+Sun
+glint
+radiance
+just
+above
+the
+sea
+surface
+⟦L_{g}^{T O A}⟧ the
+part
+of
+the
+direct
+Sun
+glint
+radiance
+⟦L_{g}⟧
+that
+reaches
+the
+TOA
+⟦L_{s k y}⟧ surface-reﬂected
+background
+sky
+radiance
+at
+the
+sea
+surface
+⟦L_{s k y}^{T O A}⟧ the
+part
+of
+the
+surface-reﬂected
+background
+sky
+radiance
+⟦L_{s k y}⟧
+that
+reaches
+the
+TOA
+⟦L_{w c}⟧ radiance
+due
+to
+whitecaps
+and
+foam
+just
+above
+the
+sea
+surface
+⟦L_{w c}^{T O A}⟧ the
+part
+of
+the
+whitecap
+radiance
+⟦L_{w c}⟧
+that
+reaches
+the
+TOA
+⟦L_{u}⟧ upwelling
+underwater
+radiance
+just
+beneath
+the
+sea
+surface
+The atmospheric contribution in Eq. ( 1 ), usually called atmospheric path
+radiance, comes from scattering by atmospheric gases and aerosols, including
+multiple scattering between gases and aerosols. The path radiance that comes solely
+from scattering by atmospheric gas molecules is usually called the Rayleigh radiance,
+⟦L_{R}⟧ ,
+because scattering by molecules is well described by the Rayleigh
+mathematical model of scattering by particles that are much smaller
+than the wavelength of light. In the absence of any aerosols, the
+atmospheric path radiance would equal the Rayleigh radiance. Let
+⟦L_{a}⟧
+denote the aerosol contribution, which is the path radiance that
+would occur if the atmosphere consisted only of aerosol particles. Let
+⟦L_{a R}⟧
+denote the contribution resulting from multiple scattering between
+aerosols and gases. The total surface reﬂectance can be separated
+into a contribution due to direct Sun glint from the water surface,
+⟦L_{g}^{T O A}⟧ ;
+by background sky radiance reﬂected by the water surface,
+⟦L_{s k y}^{T O A}⟧ ;
+and by Sun and sky radiance reﬂected by whitecaps and foam,
+⟦L_{w c}^{T O A}⟧ . Thus
+Eq. ( 1 ) can be further partitioned into
+⟦L_{t} = L_{R} + [ L_{a} + L_{a R} ] + L_{g}^{T O A} + L_{s k y}^{T O A} + L_{w c}^{T O A} + L_{w}^{T O A} .⟧ (2)
+In practice, the aerosol and aerosol-gas contributions are usually
+grouped together and treated as one contribution, sometimes denoted
+⟦L_{A} = L_{a} + L_{a R}⟧
+and often called just the aerosol contribution. The sky reﬂectance term
+is accounted for as part of the Rayleigh correction, which incorporates
+reﬂectance by the sea surface. For some sensors that were speciﬁcally
+optimized for ocean color (e.g., CZCS and SeaWiFS), the strongest part
+of the Sun glint (the Sun’s glitter pattern) is avoided by pointing the
+sensor in a direction away from the Sun so that almost no direct glint
+is present in the image. However, there is still a correction for residual
+amounts of Sun glint. Figure 1 illustrates these contributions to the TOA
+radiance.
+[IMG /packages/iws_l2h/conversion/files/LTOA-contributions700.png]
+Figure 1: Qualitative illustrations of the various processes
+contributing to the total TOA radiance. The notation corresponds
+to Table 1 , and the colors correspond to the spectra of Fig.
+5 of the previous page. The blue N-N represents a nitrogen
+( ⟦N_{2}⟧ )
+molecule, or any other atmospheric gas molecule; the brown blob represents
+an aerosol particle. The red glint terms are discussed on the next page.
+Most papers (e.g., Wang and Bailey (2001) , Wang (2002) ) rewrite Eq. ( 2 ) as
+⟦L_{t} = L_{R} + [ L_{a} + L_{R a} ] + T L_{g} + t L_{w c} + t L_{w} ,⟧ (3)
+or something very similar. Now, however,
+⟦L_{g}⟧ ,
+⟦L_{w c}⟧ , and
+⟦L_{w}⟧ are all measured
+at sea level. ⟦T⟧
+is the direct transmittance between the sea surface and the TOA along the viewing
+direction, and ⟦t⟧
+is diﬀuse transmittance in the viewing direction. These transmittances are
+discussed on the Atmospheric Transmittances page.
+Yet a third formulation can be found in the literature (e.g., Franz et al. (2007) ,
+Eq. 1):
+⟦L_{t} = L_{r} + [ L_{a} + L_{r a} ] + t_{d v} L_{w c} + t_{d v} L_{w} t_{g v} t_{g s} f_{p} .⟧ (4)
+Here ⟦t_{d v}⟧
+is the diﬀuse transmittance along the viewing path of the sensor.
+⟦t_{g v}⟧ is
+the transmittance by atmospheric gases in the viewing direction, and
+⟦t_{g s}⟧
+is the transmittance by atmospheric gases in the Sun’s direction;
+these transmittances are usually called gaseous transmittances.
+⟦f_{p}⟧ is a
+known instrument polarization-correction factor. Comparison of Eqs. ( 3 ) and ( 4 )
+shows, for example, that
+⟦L_{R} = L_{r} t_{g v} t_{g s} f_{p} .⟧
+Thus the total TOA Rayleigh contribution
+⟦L_{R}⟧ has
+been factored into a product of terms involving a Rayleigh term times gaseous
+transmittances and a polarization-correction factor. The diﬀerence between Eqs.
+( 3 ) and ( 4 ) is primarily a matter of simpliﬁcation for presentation purposes. The
+⟦f_{p}⟧
+term came into the nomenclature because MODIS has large polarization
+sensitivity and this requires correction. Earlier papers by Gordon and Wang
+often ignored the gaseous transmission terms because they were only
+considering ozone, which could be “taken oﬀ the top,” so to speak, with the
+remaining problem being eﬀectively formulated below the ozone layer. The
+⟦L_{r}⟧ term
+is computed using a standard atmosphere and only non-absorbing gases
+⟦N_{2}⟧ and
+⟦O_{2}⟧ . This allows ”standard”
+Rayleigh radiances ⟦L_{r}⟧
+to be computed as a function of Sun and viewing geometry. The
+gaseous transmittances are computed by use of absorption coeﬃcients,
+computed path lengths, and gas concentrations for the various gases. The
+⟦f_{p}⟧ term
+is computed for each image pixel as a function of atmosphere and surface
+polarization states (modeled Rayleigh and glint Stokes vectors) and the
+sensor-speciﬁc polarization sensitivity with viewing direction.
+All of Eqs. ( 2 ), ( 3 ), and ( 4 ) can be found in the literature. They all give the same TOA
+total radiance ⟦L_{t}⟧ .
+Which form is used in a particular instance is determined by convenience. Forms
+( 2 ), ( 3 ) are often convenient for discussions of theory, whereas form ( 4 ) is
+convenient for operational atmospheric correction algorithms.
+The goal of atmospheric correction is to convert a measured top-of-the-atmosphere
+radiance ⟦L_{t}⟧
+into the corresponding sea-level water-leaving radiance
+⟦L_{w}⟧ . Since
+only ⟦L_{t}⟧
+is measured, this requires estimation of the various atmospheric and
+surface-reﬂectance terms seen in Eqs. ( 3 ) or ( 4 ) so that they can be subtracted from
+⟦L_{t}⟧ in order
+to arrive at ⟦L_{w}⟧ .
+How this is done is discussed in Level 2 of this Chapter.

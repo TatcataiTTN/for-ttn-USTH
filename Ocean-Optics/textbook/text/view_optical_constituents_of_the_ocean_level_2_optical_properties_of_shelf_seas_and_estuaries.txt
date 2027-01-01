@@ -1,0 +1,455 @@
+# Optical Properties of Shelf Seas and Estuaries
+
+The majority of the literature on ocean optics has concentrated, understandably,
+on the majority of the ocean. For most people, however, their nearest stretch of
+salt water is a shelf sea : water lying on a continental shelf and less than 200
+metres deep. Shelf seas occupy 6-8% (depending on deﬁnition) of the surface area
+of the world ocean but contain about 16% of the world’s phytoplankton biomass.
+These seas are also rich in mineral particles stirred up from the sea bed by
+tides and waves and dissolved organic matter brought in by rivers. The
+waters are coloured green or blue-green by the mixture of pigments in
+phytoplankton, coloured dissolved organic matter (CDOM) and minerals. The
+optical properties of phytoplankton and their pigments are dealt with in
+other sections of this document and in several excellent textbooks on
+marine optics (e.g. Kirk (1994) ) but CDOM and mineral particles have
+their own special features in shelf seas and deserve an account of their
+own.
+[IMG /packages/iws_l2h/conversion/files/DB_bluegreen_Fig1.png]
+Figure 1: Shelf Sea waters often appear green to the eye. The picture at the
+left was taken from a research ship in clear, deep, shelf sea waters and the
+one at the right in more energetic, tidally stirred waters in which sediment
+is stirred up from the bed to the sea surface. The eﬀect of the suspended
+particles in colouring the water green and also making it opaque can be
+sensed in these pictures. Photos: D.G. Bowers
+Shelf seas are considered to be optically complex because the CDOM and
+mineral particles can make a signiﬁcant (or even the dominant) contribution to
+water colour and brightness. Both CDOM and mineral particles absorb light
+most strongly in the blue part of the spectrum and so, when added to
+water (which absorbs mostly red light), they produce a green colour which
+is easily confused with the eﬀect of phytoplankton pigments. For this
+reason, satellite remote sensing algorithms for chlorophyll regularly fail in
+shelf seas in the sense that they over-estimate the chlorophyll content. In
+remote sensing terms, these waters are classiﬁed as Case 2 ( Morel and
+Prieur (1977) ) as distinct from Case 1 open ocean waters. The mineral
+particles suspended near the sea surface are also excellent scatterers of light.
+Because of this, shelf seas appear bright (highly reﬂective) when viewed from
+space.
+CDOM in Shelf Seas
+Coloured dissolved organic matter (CDOM, also called yellow substance or
+gelbstoﬀ) is produced when organic material decays. In the open ocean, the main
+source of CDOM is from the decay of phytoplankton and there is sometimes a
+correlation between the concentration of chlorophyll and the concentration of
+CDOM which is helpful in remote sensing chlorophyll in these waters. Shelf seas
+in temperate latitudes, however, receive signiﬁcant fresh water input from the
+land and this brings with it CDOM produced by the decay of terrestrial
+plants. This can be the main source of CDOM in shelf seas, particularly
+near the coast, dominating the marine production of CDOM. In these
+circumstances it is not reasonable to expect there to be a correlation
+between CDOM and chlorophyll concentrations in shelf seas. As the fresh
+water runoﬀ mixes with sea water, the land-produced CDOM is diluted.
+This leads to a negative correlation between CDOM and salinity of the
+form
+⟦g = g_{s} ( 1 − (S)/(S_{0}) )⟧ (1)
+where ⟦g⟧
+is the CDOM concentration at a point where the salinity is
+⟦S⟧ ,
+⟦g_{s}⟧ is
+the concentration in the source water (where the salinity is zero) and
+⟦g_{s} ∕ S_{0}⟧ is the gradient
+of a plot of ⟦g⟧
+against ⟦S⟧ .
+Since CDOM is often measured optically, the ’concentration’ of CDOM,
+⟦g⟧ and
+⟦g_{s}⟧
+may be expressed as its absorption coeﬃcient of a ﬁltered water sample
+at a chosen wavelength ( Kirk (1994) ). An example of the relationship
+between CDOM absorption and salinity in an estuary is shown in Fig.
+2 .
+[IMG /packages/iws_l2h/conversion/files/DB-CDOM-S-Fig2-500.png]
+Figure 2: Typical variation of CDOM (or yellow substance)
+concentration with salinity in an estuary. CDOM concentration is
+expressed as the absorption coeﬃcient of ﬁltered seawater at a chosen
+wavelength. The concentration of CDOM in the source river water is
+⟦g_{0}⟧ .
+Eﬀect of variations in source concentration
+A linear relationship between CDOM and salinity (obeying Eq. ( 1 )) is observed
+surprisingly often (although not always) in shelf seas and estuaries. This is taken
+to indicate ’conservative mixing’, that is the CDOM mixes passively with water in
+the same way as salt. This is surprising, since it is known that CDOM is
+consumed in water (by bacteria; it is also destroyed by sunlight) and it is
+produced by the decay of organic matter at sea. The observation of a linear
+relationship is also surprising because the concentration in the source
+water can be expected to change with time. The intercept of a plot of
+CDOM against salinity at zero salinity is not ﬁxed but moves up and down
+in response to seasonal and other changes in CDOM production at the
+source.
+Bowers and Brett (2008) have analysed the eﬀect of variations in source
+concentration on the CDOM-salinity relationship in shelf seas and estuaries using
+a simple box model. They found that in a water body with a short ﬂushing time
+compared to the timescale of the source variation (for example, a small body of
+water such as an estuary), the concentration of CDOM can ’keep up’ with the
+ﬂuctuations in the source and so the linear relationship between salinity and
+CDOM is maintained, although the slope changes with time (as illustrated in Fig.
+2 ). In larger water bodies, such as a bay or a gulf, the slow response time of the
+water body buﬀers it against rapid changes in the source concentration, so again
+there is a linear relationship between salinity and CDOM, this time with a
+ﬁxed slope set by the long term mean concentration of CDOM in the
+source.
+Using CDOM to trace water masses in shelf waters
+A useful technique in classical physical oceanography is water mass analysis,
+which uses temperature-salinity diagrams to identify the source of water in the
+ocean and mixing between diﬀerent sources. This technique does not work in shelf
+seas (nor in the surface waters of the ocean) because temperature is aﬀected too
+much by the heat ﬂux through the sea surface. Instead, Stedmon et al. (2010)
+have proposed using CDOM instead of temperature to trace water masses in shelf
+seas. Water samples are placed on an x-y plot which has CDOM concentration
+(i.e. absorption at a chosen wavelength) on one axis and salinity on the other, that
+is a diagram like Fig. 2 . If sources can be identiﬁed by their characteristic
+salinity-CDOM value (and for a large water body, the long term mean
+values can be used - see above), then the proportion of water in a given
+sample from either two or three sources can be established. Stedmon and
+co-workers, applied their technique to the Baltic-North Sea transition
+zone. The three end-member water masses where the German Bight, the
+Baltic outﬂow and the central North Sea. The method gave believable
+results for the distribution of these 3 water masses in the study area.
+The method assumes that CDOM behaves conservatively. Stedmon et
+al. (2010) tested this assumption by using a third variable: the spectral
+slope of CDOM absorption, and concluded that the CDOM was behaving
+conservatively.
+Remote sensing of CDOM and salinity
+CDOM in coastal waters acts as a dye (see Fig. 3 ) producing a colouration which
+can be seen from space. In water in which CDOM is the principal optical
+component this means that it is possible to measure CDOM concentration using
+ocean colour and, because of the relationship between CDOM and salinity,
+this technique can also be used to map salinity in coastal water bodies.
+A number of empirical relationships between water colour and CDOM
+have been proposed ( Kutser et al. (2005) ; Del Castillo and Miller (2008) )
+but it is possible to arrive at a theoretically sound relationship using the
+fact that CDOM is a strong absorber in the blue and a weak one in the
+red.
+[IMG /packages/iws_l2h/conversion/files/DB_flasks_Fig3.png]
+Figure 3: A ﬂask of clear water (left) and one containing CDOM
+(right). Flask on the right was prepared by ﬁltering coastal water through
+⟦0 . 2 μ m⟧
+ﬁlters to remove particles. The coloration produced by CDOM in shelf seas
+and estuaries is suﬃcient to remotely sense its concentration using satellite
+ocean colour data. Photo: B. D. Moate
+The reﬂection coeﬃcient at a given wavelength just below the water surface is
+proportional to the ratio of the backscattering to absorption coeﬃcient at that
+wavelength ( Morel and Prieur (1977) ). Assuming that (i) absorption in the red is
+dominated by water, (ii) absorption in the blue is due to CDOM and
+water and (iii) the ratio of backscattering coeﬃcients in the red and the
+blue is constant, it is possible to write an expected relationship between
+CDOM absorption in the blue and a ratio of reﬂection coeﬃcients of the
+form:
+⟦g_{4 4 0} = k_{1} (R_{R})/(R_{X}) + k_{2}⟧ (2)
+Where ⟦g_{4 4 0}⟧
+is the absorption coeﬃcient of CDOM at 440nm (a proxy for its concentration),
+⟦R_{R}⟧ is the reﬂection
+coeﬃcient in the red and ⟦R_{X}⟧
+the reﬂection coeﬃcient at another (shorter) wavelength.
+⟦k_{1}⟧ and
+⟦k_{2}⟧ are
+constants provided CDOM is the predominant inﬂuence on water colour. Binding and
+Bowers (2003) found a good (R2=0.94) ﬁt for this expression against observations
+for ⟦R_{X} = R ( 4 9 0 )⟧ ,
+⟦R_{R} = R ( 6 6 5 )⟧ ,
+⟦k_{1} = 0 . 6 3 5⟧ ,
+⟦k_{2} = 0 . 1 0 3⟧ . They
+used this expression to map surface CDOM concentrations in the Clyde Sea in
+Scotland and to derive salinity using the known relationship between CDOM and
+salinity in the Clyde.
+The application of water colour to derive CDOM concentration and salinity
+remotely is most appropriate in estuaries where the strongest signal is to be
+found. Unfortunately, the colour of the water in an estuary is also likely to be
+inﬂuenced by suspended particles (including mineral particles), although it may
+be possible to correct for this if the optical properties of the particles are
+known.
+Suspended Mineral Particles in Shelf Seas
+The combination of shallow water and high energy input (through waves and
+tides) in shelf seas means that mineral particles are lifted oﬀ the sea bed
+and mixed throughout the water column. The particles collide and stick
+together to form ﬂocs . This process is particularly important during and
+after the spring bloom when there is plenty of organic material in the
+water to help the ﬂocculation process (the organic material acts as a
+’glue’ to hold the ﬂocs together). Since ﬂocs tend to have a higher settling
+speed than the constituent particles this ﬂocculation process after the
+spring bloom is important in making surface waters in shelf seas becoming
+clearer.
+[IMG /packages/iws_l2h/conversion/files/DB_particles_Fig4.png]
+Figure 4: Particles in a drop of shelf sea water photographed through a
+microscope. The largest particle on view (a phytoplankton cell) is about
+⟦1 0 0 μ m⟧
+long. Individual pieces of mineral material can be seen as well as ﬂocs of
+mineral material joined together with organic ’glue’. Photo: P.S.D. Smith.
+Flocs are considered to be fairly delicate objects, easily broken up in the
+turbulent shear involved in collecting a water sample for instance. For this
+reason, the most reliable measurements of ﬂoc properties are made in situ
+using instruments which do not disturb the ﬂocs. Because ﬂocs cannot
+withstand turbulence it has been suggested that the largest ﬂocs will
+have the same size as the smallest turbulent eddies, a size known as the
+Kolmogorov microscale . It is implied that other properties of the particle size
+distribution, such as the mean particle size, will change as the turbulent
+microscale changes and the largest ﬂocs adjust to follow this. The Kolmogorov
+microscale depends on the rate of dissipation of turbulent kinetic energy.
+In a tidal sea this will ﬂuctuate with the tide, being largest at times of
+slack water. There is growing evidence that the particle size in shelf seas
+responds to these changes and that the mean particle size at slack water
+can be several times greater than that at maximum tidal ﬂow. This will
+have interesting implications for the optical properties of shelf seas and
+estuaries.
+How exactly is it best to imagine the passage of light through a ﬂoc? Is it
+best to think of the ﬂoc as a single particle with uniform properties (an
+average of the particles composing the ﬂoc), or is the ﬂoc better described
+as a number of separate mineral pieces (with relatively high refractive
+index) embedded in a matrix of low refractive index organic material?
+Boss et al. (2009c) have described experimental and theoretical results
+that suggest that an optical model allowing for the complexity of the ﬂoc
+performs better than one that assumes that ﬂocs are solid homogenous
+spheres, but the exact nature of the best model to use remains an open
+question.
+Measuring the mass concentration of mineral particles
+The concentration of mineral particles is measured by ﬁltering a known volume of
+sea water through pre-weighed and pre-combusted GF/F ﬁlters (nominal pore size
+⟦0 . 7 μ m⟧ ). The ﬁlters are then
+combusted in an oven at ⟦5 0 0 d e g C⟧
+for 3 hours to remove organic material, cooled and weighed again.
+[IMG /packages/iws_l2h/conversion/files/DB_filters_Fig5.png]
+Figure 5: GF/F ﬁlters after ﬁltration of water samples on Sofala bank,
+Mozambique. The ﬁlters have been laid on a chart to show their sampling
+location. Photo: D.G. Bowers.
+Light absorption by mineral particles
+The absorption coeﬃcient of mineral particles suspended in seawater can
+be measured directly using ﬁlters such as those shown in Fig. 5 . The
+ﬁlters are placed, while wet, on a microscope slide and the slide is placed
+over the exit port of a spectrophotometer (the ﬁlter pad method). The
+optical density (OD) of the ﬁlter plus particles is recorded as a function of
+wavelength and the OD of a blank wet ﬁlter is subtracted. In calculating the
+absorption coeﬃcient of the particles, allowance is made for the increase in the
+pathlength of the light through the particles and the ﬁlter produced by
+deviation of the light as it passes through the particles. The absorption
+coeﬃcient of particles can also be measured in situ by measuring total
+absorption and subtracting the component due to water, organic material and
+CDOM.
+The general shape of the absorption spectrum of mineral particles is
+one of exponential decay with increasing wavelength, often with a small
+’bump’ at 500 nm. It appears that the absorption coeﬃcient may not
+necessarily tend to zero in the near infra-red. The speciﬁc absorption
+spectrum of mineral ﬂocs can therefore be represented by the following
+equation which includes the possibility of a non-zero absorption c1 at long
+wavelength:
+⟦a_{M}^{∗} = c_{1} + c_{2} exp nolimits ( − S ( λ − λ_{r e f} ) )⟧ (3)
+Here, ⟦a_{M}^{∗}⟧
+is the concentration-speciﬁc absorption coeﬃcient of mineral
+particles (i.e. absorption per unit mass concentration, units
+⟦m^{2} g^{− 1}⟧ ),
+⟦λ⟧ is wavelength
+and ⟦λ_{r e f}⟧
+is a reference wavelength. Bowers and Binding (2006) suggested mean values of
+⟦c_{1} = 0 . 0 2 0 m^{− 1}⟧ ,
+⟦c_{2} = 0 . 0 4 2 m^{− 1}⟧ (for a reference
+wavelength of 443 nm) and ⟦S = 0 . 0 1 2 n m^{− 1}⟧
+based on their own measurements and those in the literature. There is no reason to
+suppose that the absorption spectrum of mineral particles should be the same from
+place to place and indeed variations in these coeﬃcients are observed, but the slope
+parameter ⟦S⟧ ,
+in particular appears to be fairly tightly constrained.
+Light scattering by mineral particles
+There is no equivalent to the ﬁlter pad method for measuring light scattering by
+mineral particles. Scattering coeﬃcients are instead measured at sea using
+instruments speciﬁcally designed for this purpose. Scattering coeﬃcients measured
+in this way generally increase with the concentration of mineral particles, the rate
+of increase is the concentration-speciﬁc scattering coeﬃcient for mineral particles
+⟦b_{M}^{∗}⟧ . Speciﬁc scattering
+coeﬃcients (units ⟦m^{2} g^{− 1}⟧ )
+are observed to be rather ﬂat spectrally and to vary over at least an order of magnitude in
+the range: ⟦0 . 1 < b_{M}^{∗} < 1⟧ .
+There is some evidence that ⟦b_{M}^{∗}⟧
+increases as the water becomes more oceanic and less coastal. Babin et
+al. (2003a) have suggested this is because of changes in particle density.
+Inshore particles tend to be more mineral in content and of higher density.
+They therefore can be expected to have a smaller cross sectional area per
+unit mass. A full appreciation of the variation of the speciﬁc scattering
+coeﬃcient includes consideration of particle size as well as density and we
+turn to this in the next section. Even at the lower end of the range of
+⟦b_{M}^{∗}⟧ ,
+mineral particles are more likely to scatter light than absorb it. A typical value of
+⟦a_{M}^{∗}⟧ at 555
+nm is ⟦0 . 0 3 m^{2} g^{− 1}⟧ ,
+therefore photons of this wavelength will be scattered at least 3 (and up to
+30) times by mineral particles before they are absorbed by a mineral
+particle.
+Theoretical Ideas About the Optical Properties of Mineral Particles
+The probability that a photon will interact with a particle in suspension is
+proportional to the cross sectional area of the particle. For a suspension
+of identical particles, the absorption (or scattering) per unit cross
+sectional area is known as the absorption (or scattering) eﬃciency. For
+a suspension of spherical particles with a range of diameters (from
+⟦D_{1}⟧ to
+⟦D_{2}⟧ ) we
+can calculate the scattering (or absorption) coeﬃcient by integrating the product
+of scattering (or absorption) eﬃciency and particle area over the range of sizes.
+For example, in the case of scattering by spherical particles with a range of sizes,
+the scattering coeﬃcient can be written:
+⟦b = (π)/(4) ∫ nolimits_{D_{1}}^{D_{2}} Q_{b} ( D ) N ( D ) D^{2} d D⟧ (4)
+and there is an equivalent expression for the absorption coeﬃcient. Here
+⟦N ( D ) d D⟧
+is the number of particles per unit volume in the size range
+⟦D⟧ to
+⟦D + d D⟧ and
+⟦Q_{b} ( D )⟧ is the
+scattering eﬃciency. Values of the scattering eﬃciency for spherical particles of
+given size and refractive index (both real and imaginary) are available from Mie
+theory or the simpler anomalous diﬀraction theory of van de Hulst (1957) . It is
+often assumed that the size distribution of particles obeys a power law (or Junge)
+distribution, of the form:
+⟦N ( D ) = K D^{− J}⟧ (5)
+where ⟦K⟧
+and ⟦J⟧
+are constants for a particular size distribution. A feature of equation 5 is that
+the number of particles rises rapidly as the size decreases. As a result,
+calculations based on equations 4 and 5 lead to the conclusion that optical
+properties are dominated by the large number of very small particles. For
+example, in the case of the scattering coeﬃcient, it has been estimated that
+⟦5 0 %⟧
+of light scattering by minerals is produced by particles smaller than
+⟦1 μ m⟧
+( Babin et al. (2003a) ). If this is the case, it would mean that much of the signal
+seen in visible band satellite images of shelf seas is produced by very small
+particles with low settling speeds. This would be an important conclusion for the
+interpretation of these images. However, there is no direct evidence that
+sub-micron sized particle exist in the numbers predicted by equation 5. Currently,
+measurements of particle numbers are limited to particles greater than a few
+microns in size. Furthermore, the ﬂocculation process will tend to remove small
+particles and incorporate them in larger ﬂocs ( Flory et al. (2004) ; Boss et al.
+(2009c) ).
+Relationship Between Scattering and Mean Particle Size and Density
+For any size distribution and shape of particle, equation 4 can be written
+as
+⟦b = Q_{b}^{′} A⟧ (6)
+where ⟦A⟧
+is the cross sectional area of particles in suspension in unit volume of water (units
+⟦m^{− 1}⟧ ) and
+⟦Q_{b}^{′}⟧ is an
+eﬀective scattering eﬃciency deﬁned by
+⟦Q_{b}^{′} ≡ (∫ nolimits_{D_{1}}^{D_{2}} Q_{b} N D^{2} d D)/(∫ nolimits_{D_{1}}^{D_{2}} N D^{2} d D) .⟧ (7)
+Equation 10 can then be written in terms of the bulk, measurable, properties
+of the particles as
+⟦b = Q_{b}^{′} (C)/(ρ D_{A})⟧ (8)
+where ⟦C⟧
+is the mass concentration of particles (dry mass per unit volume of water),
+⟦ρ⟧ is the
+particle density (dry mass of particle per unit volume of particle in situ) and
+⟦D_{A}⟧ is the
+Sauter diameter (volume of particles in situ per unit cross sectional area of
+particle in situ). It is possible to measure the volume of particles of diﬀerent sizes
+in situ using laser diﬀraction (LISST) instruments and from these measurements,
+the Sauter diameter can be calculated. Combining these observations with the
+mass concentration of particles weighed on ﬁlter gives the particle density and
+therefore the validity of equation 8 can be tested. Bowers et al. (2010) found
+that 86 % of the variance in the scattering coeﬃcient at stations along
+the west coast of Britain was explained by equation 8 with a constant
+⟦Q_{b}^{′} = 1 . 9 6⟧ .
+Since the concentration speciﬁc scattering coeﬃcient of mineral particles
+⟦b ∗_{M} = b ∕ C⟧ this means that most
+of the variation in ⟦b ∗_{M}⟧
+is explained by changes in both particle size and density. In fact, for the
+ﬂocculated particles in the study by Bowers et al. (2010) , the Sauter diameter
+changed by a factor of 3 and the density by a factor of 13, so it is mostly changes
+in particle density that are responsible for the variation in the speciﬁc scattering
+coeﬃcient of mineral particles.
+Relationship Between Absorption and Mean Particle Size and Density
+We can write a similar equation to (8) for the absorption coeﬃcient:
+⟦a = Q_{a}^{′} (C)/(ρ D_{A})⟧ (9)
+Where ⟦Q_{a}^{′}⟧ is
+an eﬀective absorption eﬃciency and the other terms are as before. Unlike the scattering
+eﬃciency, ⟦Q_{a}^{′}⟧
+for semi-transparent particles can be expected to vary with the particle
+size, since it is harder for photons to pass through large particles than
+small ones. A simple analysis of this problem proceeds as follows. The
+proportion of photons that pass through the centre of a particle of diameter
+⟦D⟧
+composed of material with uniform absorption coeﬃcient
+⟦a_{M}⟧ is
+⟦exp nolimits ( − a_{M} D )⟧ . The
+proportion of photons that is absorbed within the particle is therefore
+⟦( 1 − exp nolimits ( − a_{M} D ) )⟧ . For
+small ⟦D⟧ ,
+⟦( 1 − exp nolimits ( − a_{M} D ) ) ≈ a_{M} D⟧ and
+the proportion of photons absorbed within the particle increases linearly with the
+size of the particle.
+For a suspension of particles of diﬀerent sizes, Bowers et al. (2010) found that the
+eﬀective absorption eﬃciency of particles in north-west European seas does increase
+with a measure of the mean size of the suspension—namely the Sauter diameter,
+⟦D_{A}⟧ . That
+is it is possible to write
+⟦Q_{a}^{′} = k_{1} + k_{2} D_{A} ,⟧ (10)
+where ⟦k_{1}⟧
+and ⟦k_{2}⟧
+are constants. At 555 nm a reasonable ﬁt to the data at stations where
+⟦C > 5 m g l^{− 1} ( N = 2 8 , R^{2} = 0 . 7 5 )⟧ was
+given by the expression
+⟦Q_{a}^{′} = 0 . 0 2 + 0 . 0 0 3 9 D_{A}⟧ (11)
+in which ⟦D_{A}⟧
+is expressed in microns. In the case of light absorption by mineral ﬂocs, therefore,
+the absorption coeﬃcient depends on the cross sectional area of particles in
+suspension (which depends on their size and density) and, in addition, the
+absorption eﬃciency depends on the size of the particles.
+Remote Sensing of Mineral Particles in Shelf Seas
+Mineral particles suspended near the sea surface colour the water and increase the
+reﬂection coeﬃcient. Figure 6 shows a false colour SeaWiFS image of the
+north-west European shelf. The regions of bright, coloured water in the Irish Sea,
+the English Channel and the southern North Sea are mostly caused by mineral
+suspended sediments near the sea surface.
+[IMG /packages/iws_l2h/conversion/files/DB-image-Fig6-600.png]
+Figure 6: SeaWiFS false colour image of the shelf seas of north west Europe.
+Image courtesy NERC NEODAAS.
+Quantitative interpretation of images such as ﬁgure 6 are based on the
+scattering and absorption properties of the mineral particles and of water itself.
+The most successful algorithms for predicting the concentration of mineral
+suspended sediments use the reﬂection coeﬃcients in the red ( Binding et al.
+(2005) ) or, in the most turbid water, near infra-red parts of the spectrum
+( Doxaran et al. (2009) ). Analysis of the vertical ﬂux of photons in an
+absorbing ocean allows us to write the sub surface reﬂection coeﬃcient
+as
+⟦R = f (b_{b})/(a)⟧ (12)
+( Morel and Prieur (1977) , where ⟦f⟧
+is a factor that depends on solar elevation and sky conditions,
+⟦b_{b}⟧ is the
+backscattering coeﬃcient and a the absorption coeﬃcient. In water where the
+reﬂectance is mostly produced by mineral particles, equation 16 can be expanded
+as:
+⟦R = f (γ b^{∗} C)/(a_{W} + a^{∗} C + a_{X})⟧ (13)
+Where ⟦γ⟧ is the
+backscattering ratio ⟦( b_{b} ∕ b )⟧ ,
+⟦C⟧ is the concentration
+of mineral particles, ⟦b^{∗}⟧
+and ⟦a^{∗}⟧
+are the concentration-speciﬁc scattering and absorption coeﬃcients, respectively,
+⟦a_{W}⟧ is absorption
+by water and ⟦a_{X}⟧
+absorption by materials other than water and mineral particles. In the red and
+infra-red parts of the spectrum, the spectrum, absorption by water tends
+to dominate the denominator of equation 13 and, for low to moderate
+concentrations of mineral particles, the reﬂectance increases in proportion to
+⟦C⟧ , with a slope
+of ⟦f γ b^{∗} ∕ a_{W}⟧ . At higher
+values of ⟦C⟧ ,
+absorption by mineral particles becomes more important in the
+denominator and the reﬂectance tends towards an asymptotic value of
+⟦f γ b^{∗} ∕ a^{∗}⟧ .
+Choosing a wavelength at the red end of the spectrum where absorption by water
+is high extends the region where reﬂectance is proportional to concentration.
+Equation 17 forms the basis of most general quantitative algorithms for
+suspended sediments in shelf seas ( Stumpf and Pennock (1989) ; Nechad et al.
+(2010) .
+In fact, as we have seen, ⟦a^{∗}⟧
+and ⟦b^{∗}⟧
+depend on the density and size of particles in suspension and changes in these
+properties, as well as of concentration, will produce changes in reﬂectance. What
+we are really seeing in images such as ﬁgure 6 is the cross sectional area of the
+particles in suspension. In order that remote sensing can be used to test and
+verify models of suspended particles (which predict mass concentration)
+we therefore need a better understanding of the relationship between
+particle mass and cross sectional area and that is a challenge for the near
+future.

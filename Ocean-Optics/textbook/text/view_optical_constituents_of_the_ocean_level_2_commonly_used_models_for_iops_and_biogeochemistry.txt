@@ -1,0 +1,179 @@
+# Commonly Used Models for IOPs and Biogeochemistry
+
+This page presents a number of commonly used models relating inherent optical
+properties (IOPs) and underlying biogeochemistry. Models for IOPs and AOPs are
+analytical expressions relating these optical variables to bio-geochemical
+parameters (e.g. chlorophyll, suspended matter) and/or describing their spectrum
+(relating their value at one wavelength with their value at another wavelength).
+Below is a “laundry list” of such models we assembled from the literature (see also
+Sosik (2008) for a recent compilation). This list is not exhaustive and we invite
+the readers to point our to us useful models they have developed or know of
+that we have not included. The users of such models are cautioned that
+they were developed from speciﬁc data sets and designed with speciﬁc
+applications in mind, which may or not be applicable to the conditions
+the user is applying them to. Also, it is important to note that the ﬁt
+parameters will vary depending on the way a model is ﬁt to the data (e.g. how
+uncertainties are assumed to behave) and the spectral range that is ﬁt (e.g.
+Twardowski et al. (2004) . Note that some of the observed variability in
+relationships is likely due to methodology in biogeochemical determinations (e.g.
+ﬁltration), may be due to instrumental issues (e.g. spectral ﬁlters used
+(narrow vs. wide) and acceptance angle (e.g. Boss et al. (2009a) . In addition,
+empirical relationships are likely to be biased to time and location of
+data used to derive them, and their generalization should be done with
+caution.
+Colored dissolved organic material, CDOM
+The CDOM absorption spectrum in the visible is most often described by an
+exponentially decreasing function:
+⟦a_{g} ( λ ) = a_{g} ( λ_{o} ) exp nolimits^{− S_{C D O M} ( λ − λ_{0} )} [ m^{− 1} ] ,⟧ (1)
+where ⟦S_{C D O M}⟧ is referred to
+as the spectral slope and ⟦λ_{o}⟧
+is a reference wavelength. A theoretical explanation for this shape has been hypothesized
+by Shifrin (1988) as arising from a superposition of resonances of diﬀerent molecular
+⟦π⟧ -bonds in
+the long organic molecules comprising CDOM. Single bonds, which are most
+abundant, will absorb short wavelength radiation while resonance of multiple
+bond, less abundant, absorb longer wavelength radiation. This explanation is
+consistent with the observation that small values of the spectral slope of CDOM,
+⟦S_{C D O M}⟧ , are
+associated with higher molecular weight materials (e.g. Carder et al. (1989) ,
+Yacobi et al. (2003) ). For visible wavelengths the most commonly used values of
+⟦S_{C D O M}⟧ are near
+0.014 ⟦n m^{− 1}⟧ ,
+based on measurements by Bricaud et al. (1981) and others. However, the value of
+⟦S_{C D O M}⟧ varies in the visible
+from 0.007 to 0.026 ⟦n m^{− 1}⟧
+(e.g. Table 1 in Twardowski et al. (2004) . Figure 1 shows the distribution of
+⟦S_{C D O M}⟧
+values observed by Babin et al. (2003b) . Their data show a mean of
+⟦S_{C D O M} = 0 . 0 1 7 6 n m^{− 1}⟧ with
+a standard deviation of 0.0020.
+[IMG /packages/iws_l2h/conversion/files/Babin-2003-SCDOM-400.png]
+Figure 1: Distribution of
+⟦S_{C D O M}⟧
+measured on 346 samples in European waters. Figure 4(a) of Babin et al.
+(2003b) , reproduced by permission of the American Geophysical Union.
+While Eq. ( 1 ) is the most frequent model of CDOM absorption, other models
+have been suggested, which may provide better ﬁts to data (even when taking into
+account that ﬁts improve as more free parameters are available in the ﬁt, e.g.
+Twardowski et al. (2004) . In particular, a constant is often added to the
+exponential ﬁt:
+⟦a_{g} ( λ ) = a_{g} ( λ_{o} ) exp nolimits^{− S_{C D O M} ( λ − λ_{o} )} + C o n s t a n t [ m^{− 1} ] .⟧ (2)
+What this constant represents is not clear. In some cases it is supposed to
+account for scattering by the dissolved component, however there is no
+reason to believe such scattering would be spectrally ﬂat (see Bricaud et
+al. (1981) for in-depth discussion). It may account for bubbles in the
+sample.
+Another model that has been found to work even better than the
+exponential model is the power-law model (e.g. Twardowski et al. (2004) .
+⟦a_{g} ( λ ) = a_{g} ( λ_{o} ) (λ)/(λ_{o})^{− s} [ m^{− 1} ] .⟧ (3)
+Models linking CDOM absorption to biogeochemical parameters
+In estuaries and coastal waters, CDOM and ﬂuorescence by dissolved organic
+matter (DOM) vary in correlation with DOM (e.g. Blough and Green (1995) .
+Relationships are of the type:
+⟦a_{g} ( 4 5 0 ) = ( 0 . 0 0 7 − 1 . 7 6 ) D O C [ m^{− 1} ]⟧ (4)
+for a variety of environmental samples as well as extracted
+fulvic and humic materials and where DOC has units of
+⟦m g o r g a n i c C L^{− 1}⟧ .
+When restricted to whole environmental samples (and including data from
+Vodacek et al. (1997)
+⟦a_{g} ( 4 5 0 ) = ( 0 . 3 3 − 1 . 2 3 ) D O C [ m^{− 1} ] .⟧ (5)
+Such relationships are not observed in open waters ( Nelson and Seigel
+(2002) ). However, the values of DOC observed in the open ocean (e.g. 48-68
+⟦μ m o l L^{− 1}⟧ ,
+Nelson and Seigel (2002) ), are of the similar magnitude as the intercept of
+⟦a_{g}⟧ – ⟦D O C⟧
+regressions ( ⟦∼ 7 0 μ m o l L^{− 1}⟧
+Vodacek et al. (1997) ) and hence represent, to a large extent, the surface pool
+of uncolored DOC. These relationships arise from end-member mixing
+between terrestrial and oceanic water masses and do not hold in coastal
+areas not strongly aﬀected by river inputs and where CDOM sinks (e.g.
+photo-oxydation) aﬀect CDOM concentrations signiﬁcantly Blough and DelVeccio
+(2002) ).
+Between rivers and estuaries ⟦a^{∗} ( 4 5 0 ) = a_{g} ( 4 5 0 ) ∕ D O C⟧
+increases with increases in aromatic content and thus with lower CDOM spectral
+slopes ( Blough and DelVeccio (2002) ).
+Prieur and Sathyendranath (1981) suggest the following model
+⟦a_{g} ( 4 4 0 ) = 0 . 2 a_{w} ( 4 4 0 ) + 0 . 0 6 C h l^{0 . 6 5}⟧ (6)
+Babin et al. (2003b) has also found a linear relationship between CDOM and
+Chl for European waters.
+Non-algal particles
+Similar to CDOM, the absorption of non-algal particles (NAP)
+⟦a_{N A P} ( λ )⟧ is
+usually modeled with a decreasing exponential function (Yentsch (1962);
+Kirk (1980); Roesler et al. (1989) , htmladdnormallinkBricaud et al.
+(1998)/view/references/publications/bricaud-et-al-1998):
+⟦a_{N A P} ( λ ) = a_{N A P} ( λ_{o} ) exp nolimits^{− S_{N A P} ( λ − λ_{o} )} [ m^{− 1} ] ,⟧ (7)
+where ⟦λ_{o}⟧ is a reference
+wavelength and ⟦S_{N A P}⟧ the spectral
+slope (independent of ⟦λ_{o}⟧ ).
+The mean slope ( ⟦S_{N A P}⟧ )
+generally used to model is ⟦0 . 0 1 1 n m^{− 1}⟧
+(e.g., Roesler et al. (1989) , htmladdnormallinkBricaud et al.
+(1998)/view/references/publications/bricaud-et-al-1998). However,
+as always with data-derived parameters, there is variability in
+⟦S_{N A P}⟧ . Figure 2 shows
+the distribution of ⟦S_{N A P}⟧
+values observed by Babin et al. (2003b) . Their data show a mean of
+⟦S_{N A P} = 0 . 0 1 2 3 n m^{− 1}⟧ with
+a standard deviation of 0.0013.
+[IMG /packages/iws_l2h/conversion/files/Babin-2003-SNAP-400.png]
+Figure 2: Distribution of
+⟦S_{N A P}⟧
+measured on 348 samples in European waters. Figure 14(a) of Babin et al.
+(2003b) , reproduced by permission of the American Geophysical Union.
+It should be noted that the exponential function is only an approximation and
+that realistic NAP spectra may be non monotonic and often exhibit a “hump” in
+the blue (e.g. Itturiaga and Siegel (1989) ).
+Both CDOM and NAP display similar exponential absorption spectra,
+although with somewhat diﬀerent spectral slopes. In modeling their absorption
+eﬀects, CDOM and NAP are often combined and described by an exponential.
+Note however, that CDOM and NAP have much diﬀerent scattering properties.
+CDOM is assumed to be non-scattering, but NAP are highly scattering.
+For non-algal particles collected both in coastal and riverine waters and from
+mineral samples, Babin et al. (2003b) and Babin and Stramski (2004) found (see
+Fig. 10 of Babin and Stramski (2004))
+⟦a_{p} ( 4 4 3 ) = ( 0 . 0 3 − 1 . 0 ) P M⟧ (8)
+where ⟦P M⟧
+is the concentration of particulate matter in
+⟦g m^{− 3}⟧ ,
+with the high values being associated with high iron-oxide content in
+the “natural assemblages of mineral particles.” Relationships with iron
+concentrations are considerably tighter (Babin and Stramski (2004)):
+⟦a_{p} ( 4 4 3 ) = ( 1 − 4 ) F e ,⟧ (9)
+where the concentration of iron is given in
+⟦g F e m^{− 3}⟧ .
+Phytoplankton and/or Chlorophyll
+Particulate organic carbon (POC)
+⟦c_{p} ( 6 6 6 ) = ( 0 . 0 6 − 0 . 3 ) , P O C [ m^{− 1} ] .⟧ (10)
+where ⟦P O C⟧ is
+in ⟦m o l m^{− 3}⟧ .
+Particulate Matter or Total suspended matter
+⟦b_{p} ( 5 5 5 ) = ( 0 . 2 − 1 ) P M [ m^{− 1} ] .⟧ (11)
+where PM is in ⟦g m^{− 3}⟧ .
+Global particulate scattering
+In open ocean environments (Morel, 2008) found
+⟦b_{p} ( 5 5 0 ) = ( 0 . 1 5 − 0 . 4 5 ) C h l^{0 . 6 2} [ m^{− 1} ] ,⟧ (12)
+while in more turbid waters the leading coeﬃcient exceeds 0.45; Chl is in
+⟦m g m^{− 3}⟧ . For
+the upper layer, and based on more recent measurements, Loisel and Morel (1998)
+found
+⟦b_{p} ( 5 5 0 ) = 0 . 4 C h l^{0 . 7 6} [ m^{− 1} ] .⟧ (13)
+Babin et al., 2003b found that
+⟦b_{p} ( 5 5 5 ) = ( 0 . 5 − 1 ) P M [ m^{− 1} ] .⟧ (14)
+where ⟦P M⟧ is the particulate
+matter concentration in ⟦g m^{− 3}⟧ .
+The lower values come from turbid coastal areas while the open water
+values are higher. This relatively tight relationship was explained
+as arising from the relative insensitivity to particle composition
+( ⟦P M⟧ is
+the dried mass) using theoretical calculations. Boss et al. (2009b) showed that the
+relative insensitivity of this relationship to variability in size composition may be
+due to aggregation.
+Global particulate absorption
+In open ocean environments (Morel, 2008):
+⟦a_{p} ( 4 4 0 ) = 0 . 0 5 2 C h l^{0 . 6 4} , endlabel (15) a_{p} ( 6 7 5 ) = 0 . 0 2 C h l^{0 . 8 2} endlabel (16) a_{p} ( 5 5 0 , 6 2 0 ) < 0 . 0 1 C h l^{0 . 8 5} [ m^{− 1} ] . endlabel (17)⟧
+Phytoplankton absorption ⟦a_{ϕ} ( λ )⟧
+is always smaller than particle absorption
+⟦a_{p} ( λ )⟧ by
+about 30% in absorbing bands and by more than 100% in weakly absorbing bands
+such as in the green part of the spectrum.

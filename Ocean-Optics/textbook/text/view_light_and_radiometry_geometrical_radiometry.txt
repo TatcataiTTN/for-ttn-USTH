@@ -1,0 +1,503 @@
+# Geometrical Radiometry
+
+Curtis Mobley and Kenneth Voss contributed to this page.
+By housing one or more radiant energy detectors in watertight assemblies and
+by appropriately channeling the direction of the radiant energy arriving at the
+detector, we can measure the ﬂow of radiant energy as a function of direction at
+any location within a water body. By adding appropriate ﬁlters to the
+instrument, we can also measure the wavelength dependence and state of
+polarization of the light ﬁeld. From such measurements we can develop precise
+descriptions of radiative transfer in natural waters. Thus we are led to the
+science of geometrical radiometry , the union of Euclidean geometry and
+radiometry.
+We ﬁrst deﬁne radiance , the fundamental quantity that describes light in
+radiometric terms. We then deﬁne various irradiances and other quantities that
+are derivable from the radiance, and which are often easier to measure and of
+more relevance to a particular problem.
+Radiance
+Figure  1 shows the design of a Gershun tube radiometer . A circular hole at
+one end of the housing or collecting tube and a system of internal light
+baﬄes allows the detection of light that enters the hole only at angles of
+⟦α⟧
+or less (measured from the axis of the tube). Angle
+⟦α⟧
+is the ﬁeld of view (FOV) half angle . The blue arrow
+⟦ξ^{̂}⟧
+in the ﬁgure represents light entering the tube within the
+ﬁeld of view. Light entering the tube at angles larger than
+⟦α⟧ , represented by
+the red arrow ⟦ξ^{̂}^{′}⟧
+in the ﬁgure, is blocked by the baﬄes or absorbed by the inner
+walls of the tube and is not detected. In most instruments,
+⟦α⟧ is
+around 5 deg (at most 10 deg). The solid angle seen by the detector is
+⟦Δ Ω = 2 π ( 1 − cos nolimits α )⟧ .
+If the state of polarization is of interest, a polarizing ﬁlter is placed in the tube
+so that the light passes ﬁrst through the polarizer. This ﬁlter will be chosen
+to measure the desired component of the polarization, e.g, horizontal
+or vertical plane polarization, or left or right circular polarization. In
+practice, a sequence of measurements must be made to determine the four
+components of the Stokes vector; see the page on Polarization for further
+discussion.
+A wavelength ﬁlter is normally used to select a narrow band of wavelengths. In modern
+instruments this is usually an interference ﬁlter that passes light of some bandwidth
+⟦Δ λ⟧ centered at the
+nominal wavelength ⟦λ⟧ .
+In the early days of optical oceanography, the ﬁlter was often a gelatine ﬁlter than
+passed certain wavelengths and absorbed others. In most instruments
+⟦Δ λ⟧ is
+around 10 nm (at most, 20 nm), but can be only a few nanometers for
+hyperspectral instruments.
+Finally, the light, which is still well collimated after passing through the polarizer
+and wavelength ﬁlter, passes through a translucent diﬀuser of collection area
+⟦Δ A⟧ . The
+diﬀuser makes the light ﬁeld spatially homogeneous in the region near the detector,
+so that it is necessary to sample only a part of the internal light ﬁeld in order to
+measure the total energy entering the instrument. To the accuracy with which
+⟦cos nolimits α = 1⟧ , the solid
+angle ⟦Δ Ω⟧
+of the hole as seen by any point on the diﬀuser surface is the same.
+In order to measure an entire spectrum, an instrument may have a rotating
+wheel holding many diﬀerent wavelength ﬁlters, or it may use a prism to spread
+the diﬀerent wavelengths out along a CCD array. Similarly, an instrument may
+have a rotating wheel holding diﬀerent polarization ﬁlters, so as to obtain all
+components of the Stokes vector by a sequence of measurements as the
+wheel rotates. These engineering details do not concern us in the present
+discussion, but they are of great importance in the construction of actual
+instruments.
+[IMG /packages/iws_l2h/conversion/files/Gershun-tube-schematic-500.png]
+Figure 1: Conceptual design of a Gershun tube radiometer.
+The instrument design of Fig. 1 traces back to the Russian physicist and
+pioneer of optical oceanography A. A. Gershun in the 1930s. Instruments
+implementing variants of his design are still in production. Figure 2 shows a more
+modern design that uses lenses and a pinhole in a diaphragm to select the
+directions of light propagation that can be detected. As shown, an objective lens
+focuses the incoming light onto an opaque diaphragm, which contains a small hole
+on the optical axis. Light propagating in a narrow range of directions (the FOV)
+will pass through the pinhole and be detected. This is illustrated by the blue
+arrow ⟦ξ^{̂}⟧
+and the bluish shading in the ﬁgure. Light propagating in directions outside the
+FOV will not pass through the pinhole. This light is illustrated by the red arrow
+⟦ξ^{̂}^{′}⟧ and
+the reddish shading. The light that does pass through the pinhole is then
+collimated by a relay lens and directed towards a detector with detecting area
+⟦Δ A⟧ .
+Again, polarizers or wavelength ﬁlters can be part of the design. As drawn, the
+polarizer is placed after the two lenses. This layout is acceptable for glass lenses,
+which do not signiﬁcantly aﬀect the state of polarization. If the lenses are made of
+plastic or another material that alters the state of polarization, then the polarizer
+needs to be in front of the objective lens. The FOV and corresponding
+solid angle seen by the detector are determined by the lens and pinhole
+geometry.
+The designs of both Figs. 1 and 2 are termed “well collimated radiometers”
+because they detect light propagating in only a narrow set of nearly collimated
+directions.
+[IMG /packages/iws_l2h/conversion/files/WCR-schematic-600.png]
+Figure 2: Modern design of a well collimated radiometer.
+If the instrument is pointing in the
+⟦− ξ^{̂}⟧
+direction, it collects light traveling in a set of directions of solid angle
+⟦Δ Ω⟧ centered on
+direction ⟦ξ^{̂}⟧ .
+We assume that the instrument is small compared to the scale of spatial (positional)
+changes in the light ﬁeld, so that we can think of the instrument as being located at a
+point ⟦x^{→} = ( x_{1} , x_{2} , x_{3} ) = x_{1} î_{1} + x_{2} î_{2} + x_{3} î_{3}⟧
+within a water body. Suitable calibration of the current or
+voltage output of the detector gives the amount of radiant energy
+⟦Δ Q⟧ entering the instrument
+during a time interval ⟦Δ t⟧
+centered on the time ⟦t⟧ .
+For simplicity, consider the total radiance without regard for the state of
+polarization (that is, remove the polarizer in either of the instrument designs);
+this is the ﬁrst component of the Stokes vector and is commonly called the
+radiance. An operational deﬁnition of the unpolarized spectral radiance is
+then
+⟦L ( x^{→} , t , ξ^{̂} , λ ) ≡ (Δ Q)/(Δ t Δ A Δ Ω Δ λ) ( J s^{− 1} m^{− 2} s r^{− 1} n m^{− 1} ) .⟧ (1)
+In practice the intervals ⟦Δ t⟧ ,
+⟦Δ A⟧ ,
+⟦Δ Ω⟧ , and
+⟦Δ λ⟧
+are taken small enough to get a useful resolution of
+⟦L⟧ over
+the various parameter domains, but not so small as to encounter diﬀraction eﬀects
+or ﬂuctuations from photon shot noise at low light levels. Typical values are
+⟦Δ t ≈ 1 0^{− 2}⟧ to
+⟦1 0^{2} s⟧ (depending on
+whether one wishes an “instantaneous” measurement or wishes to average out sea surface
+wave eﬀects), ⟦Δ A ≈ 1 0^{− 4} m^{2}⟧ ,
+⟦Δ Ω ≈ 0 . 0 1⟧ to 0.1
+sr, and ⟦Δ λ ≈⟧
+1 to 10 nm. In radiative transfer theory, the direction
+⟦ξ^{̂}⟧
+always denotes the direction of propagation of the light . The viewing
+direction , which is the direction an instrument is pointed to detect
+⟦L ( x^{→} , t , ξ^{̂} , λ )⟧ , is
+then ⟦− ξ^{̂} = ( π − 𝜃 , ϕ + 2 π )⟧ .
+In the conceptual limit of inﬁnitesimal parameter intervals, the spectral
+radiance is given by
+⟦L ( x^{→} , t , ξ^{̂} , λ ) = (∂^{4} Q)/(∂ t ∂ A ∂ Ω ∂ λ) .⟧ (2)
+This deﬁnition of radiance is convenient for the mathematical development of
+radiative transfer theory. The operational deﬁnition is what is used for actual
+measurements.
+Spectral radiance is the fundamental radiometric quantity
+of interest in hydrologic optics . It speciﬁes the spatial
+( ⟦x^{→}⟧ ), temporal
+( ⟦t⟧ ), directional
+( ⟦ξ^{̂}⟧ ), and
+wavelength ( ⟦λ⟧ )
+structure of the light ﬁeld. As we shall see, all other radiometric quantities can be
+derived from L.
+Although radiance is an extremely useful concept and is adequate for
+most needs of optical oceanography, it is an approximation to the exact
+description of light in terms of electric and magnetic ﬁelds. We therefore
+anticipate that there are situations for which radiance fails to give an
+adequate description of the light ﬁeld. When that happens, we must resort
+to Maxwell’s Equations and compute the electric and magnetic ﬁelds
+themselves. Some of the Limitations of Radiance are discussed in Level 2
+of this chapter. Moreover, both because of instrumental diﬃculties and
+because such detailed directional information often is not needed for speciﬁc
+applications, the most commonly measured radiometric quantities are various
+irradiances.
+Plane Irradiance
+If the collecting tube is removed from the instrument of Fig. 1 , then light from
+an entire hemisphere of directions can reach the detector, as illustrated
+in Fig. 3 . Such an instrument, when pointed “straight up” (in the
+⟦− î_{3}⟧
+direction) so as to detect light headed downward (all
+⟦ξ^{̂}⟧ in
+⟦Ξ_{d}⟧ )
+measures the spectral downwelling plane irradiance
+⟦E_{d}⟧ :
+⟦E_{d} ( x^{→} , t , λ ) ≡ (Δ Q)/(Δ t Δ A Δ λ) ( W m^{− 2} n m^{− 1} ) .⟧ (3)
+[IMG /packages/iws_l2h/conversion/files/Ed-schematic-350.png]
+Figure 3: Schematic design of an instrument for measuring spectral plane
+irradiance.
+Implicit in this deﬁnition is the assumption that each point of the collector
+surface is equally sensitive to light incident onto the surface from any angle. If this
+is the case, however, the collector as a whole is not equally sensitive to light
+headed in all downward directions. Imagine a collimated beam of light
+headed straight downward (e.g. from the sun straight overhead). This
+beam, assumed to be larger than the collector surface, sees the full area
+⟦Δ A⟧ of the
+collector surface. However, the same large beam traveling at an angle
+⟦𝜃⟧
+relative to the instrument axis sees a collector surface of eﬀective area
+⟦Δ A | cos nolimits 𝜃 |⟧ (the
+area ⟦Δ A⟧
+as projected onto a plane perpendicular to the beam direction). Otherwise
+identical collimated light beams therefore generate detector responses that are
+proportional to the cosines of the incident directions. Such instruments are called
+cosine collectors.
+The cosine law for irradiance is simply the statement that a collimated beam
+of light intercepting a plane surface produces an irradiance that is proportional to
+the cosine of the angle between the incident directions and the normal to the
+collector surface.
+There are subtleties in the construction of instruments that require a cosine
+response. No real material used for the collector actually obeys the requirement that
+every point of the material surface be equally eﬃcient at collecting energy from
+any direction. In practice, surfaces often look a bit “shiny” near grazing angles
+( ⟦𝜃⟧ near
+90 deg). Thus more of the incident energy is reﬂected by the collector surface at
+large ⟦𝜃⟧
+values. To correct for this less eﬃcient energy collection at large
+⟦𝜃⟧ , the
+collector itself often extends a small distance above the instrument housing, as
+seen in Fig. 3 . The vertical walls of this “button” then receive the light
+at more nearly normal directions to the vertical edge of the collector.
+However, that vertical collector side would collect light propagating at
+⟦𝜃⟧ = 90 deg,
+which should give no response according to the cosine law. To block light incident
+when ⟦𝜃⟧
+is within a few degrees of 90, the rim of the housing has a low “wall” that blocks
+light at very near 90 deg. An actual implementation of this idea is seen in Fig. 4 .
+Modern instruments with similar designs achieve an in-water cosine response to
+within a percent or two.
+[IMG /packages/iws_l2h/conversion/files/TylerSmith-Fig8-700.png]
+Figure 4: Design of the plane irradiance sensor head constructed by J. E.
+Tyler and R. C. Smith at the Scripps Institution of Oceanography in the
+1960s. From Tyler and Smith (1970) .
+Another very important issue with the construction an in-water cosine
+collector is that the reﬂective properties of collector materials such as glass,
+plastic, or Spectralon are much diﬀerent in water than in air. This is because of
+the diﬀerences in the collector-air and collector-water indices of refraction. For
+example, Spectralon, which is often used in optical instruments, has a refractive
+index of 1.35. This is very close to that of water, which is about 1.33 (with
+some wavelength variation in each). Air has a refractive index of almost
+exactly 1. At normal incidence the reﬂectance of an air-Spectralon surface is
+⟦r_{F} = (1 . 3 5 − 1 . 0 0)/(1 . 3 5 + 1 . 0 0)^{2} ≈ 0 . 0 2 2⟧
+For a water-Spectralon surface the corresponding reﬂectance is only 0.00006.
+Thus more light gets “into” the collector made of Spectralon when the instrument
+is in water than when it is in air. Conversely, more of the collected light can
+escape “back out” from the Spectralon collector in water than in air. Therefore
+diﬀerent fractions of the incident energy are collected and reach the detector for
+the same instrument when used in air and in water. This diﬀerence is called the
+immersion eﬀect .
+The consequence of these observations is that if a sensor is to be used in water,
+the design (such as seen in Fig. 4 ) must be such that the sensor has a cosine
+response in water, and the sensor calibration must account for the immersion
+eﬀect. These matters are crucial to the design of irradiance sensors, but the details
+can be left to the optical engineers.
+Since the instrument of Fig. 3 collects light traveling in all downward directions,
+but with detector’s surface area weighted by the cosine of the light’s incident angle
+⟦𝜃⟧ , the instrument is in
+essence integrating ⟦L ( x^{→} , t , ξ^{̂} , λ ) | cos nolimits 𝜃 |⟧
+over all incident directions in the hemisphere seen by the sensor. The spectral
+downwelling plane irradiance is therefore related to the spectral radiance
+by
+⟦E_{d} ( x^{→} , t , λ ) = ∫ nolimits_{ξ^{̂} ∈ Ξ_{d}} L ( x^{→} , t , ξ^{̂} , λ ) | cos nolimits 𝜃 | d Ω ( ξ^{̂} ) = ∫ nolimits_{ϕ = 0}^{2 π} ∫ nolimits_{𝜃 = 0}^{π ∕ 2} L ( x^{→} , t , 𝜃 , ϕ , λ ) | cos nolimits 𝜃 | sin nolimits 𝜃 d 𝜃 d ϕ . endlabel (4)⟧
+If the same instrument is oriented downward , so as to detect light heading
+upward , then the quantity being measured is the spectral upwelling plane irradiance
+⟦E_{u}⟧ :
+⟦E_{u} ( x^{→} , t , λ ) = ∫ nolimits_{ϕ = 0}^{2 π} ∫ nolimits_{𝜃 = π ∕ 2}^{π} L ( x^{→} , t , 𝜃 , ϕ , λ ) | cos nolimits 𝜃 | sin nolimits 𝜃 d 𝜃 d ϕ⟧ (5)
+Note that it is necessary to take the absolute value of
+cos ⟦𝜃⟧
+in Eq. ( 5 ) because, with our choice of coordinates,
+⟦cos nolimits 𝜃 < 0⟧ for
+⟦ξ^{̂}⟧ in
+⟦Ξ_{u}⟧ . The
+absolute value is superﬂuous in Eq. ( 4 ).
+Scalar Irradiance
+Now consider an instrument that is designed to be equally sensitive to all light
+headed in the downward direction. Such an instrument is shown in Fig. 5 . The
+spherical shape of the collector and diﬀuser insures that the instrument is equally
+sensitive to light from any direction. If each point on the diﬀuser surface
+behaves like a cosine collector, then the eﬀective area of the collector is
+⟦Δ A = π r^{2}⟧ , where
+⟦r⟧ is the
+radius of the diﬀuser. In addition, the radiance distribution in the hollow interior
+of the collector is isotropic, so that only a small part of the interior light ﬁeld
+needs to be measured. The large shield blocks upward-traveling light. In
+principle, this shield extends to inﬁnity in all directions, but in reality may be
+only a few centimeters in diameter. The upper surface of the shield is
+assumed to be completely absorbing, so that it cannot reﬂect downward
+traveling light back upward onto the collector. These cases are illustrated
+by the red arrows in the ﬁgure. This instrument, when oriented upward
+as shown in Fig. 5 , measures the spectral downwelling scalar irradiance
+⟦E_{o d}⟧ ,
+which is related to the spectral radiance by
+⟦E_{o d} ( x^{→} , t , λ ) = ∫ nolimits_{ξ^{̂} ∈ Ξ_{d}} L ( x^{→} , t , ξ^{̂} , λ ) d Ω ( ξ^{̂} ) = ∫ nolimits_{ϕ = 0}^{2 π} ∫ nolimits_{𝜃 = 0}^{π ∕ 2} L ( x^{→} , t , 𝜃 , ϕ , λ ) sin nolimits 𝜃 d 𝜃 d ϕ endlabel (6)⟧
+[IMG /packages/iws_l2h/conversion/files/Eod-schematic-500.png]
+Figure 5: Schematic design of an instrument for measuring spectral
+hemispherical scalar irradiance.
+If the instrument of Fig. 5 is inverted, so as to collect only upward
+traveling light, then it measures the spectral upwelling scalar irradiance
+⟦E_{o u}⟧ . If
+this shield is removed, light traveling in all directions is collected.
+The quantity then measured is the spectral total scalar irradiance
+⟦E_{o}⟧ ,
+which is related to the radiance by
+⟦E_{o} ( x^{→} , t , λ ) = ∫ nolimits_{ξ^{̂} ∈ Ξ} L ( x^{→} , t , ξ^{̂} , λ ) d Ω ( ξ^{̂} ) = E_{o d} ( x^{→} , t , λ ) + E_{o u} ( x^{→} , t , λ ) . endlabel (7)⟧
+Other possible instrument designs are discussed in Hojerslev (1975) . However,
+the three basic types shown above are suﬃcient for most of the needs of
+hydrologic optics. Such instruments are commercially available.
+Vector Irradiance
+The spectral vector irradiance ⟦E^{→}⟧
+is deﬁned as
+⟦E^{→} ( x^{→} , t , λ ) = ∫ nolimits_{ξ^{̂} ∈ Ξ} L ( x^{→} , t , ξ^{̂} , λ ) ξ^{̂} d Ω ( ξ^{̂} ) .⟧ (8)
+Recalling that the vertical component of
+⟦ξ^{̂}⟧ is
+just ⟦î_{3} ⋅ ξ^{̂} = cos nolimits 𝜃⟧ ,
+we can write the vertical component of the vector irradiance as
+⟦( E^{→} )_{3} = î_{3} ⋅ E^{→} = ∫ nolimits_{Ξ} L ( x^{→} , t , ξ^{̂} , λ ) cos nolimits 𝜃 d Ω ( ξ^{̂} ) = E_{d} − E_{u} endlabel (9)⟧
+In developing Eq. ( 9 ), we have noted that
+⟦cos nolimits 𝜃 > 0⟧ in
+⟦Ξ_{d}⟧ and
+⟦cos nolimits 𝜃 < 0⟧ in
+⟦Ξ_{u}⟧ . The
+quantity ⟦E_{d} − E_{u}⟧
+is called the net downward irradiance . This net downward irradiance often is often
+called the “vector” irradiance, although strictly speaking it is only the vertical
+component of the vector irradiance. If the radiance distribution is horizontally
+homogeneous, the horizontal components of the vector irradiance are zero.
+Example: Irradiances of an isotropic radiance
+distribution
+Consider an isotropic , or directionally uniform, radiance distribution:
+⟦L ( x^{→} , t , ξ^{̂} , λ ) = L_{o} ( x^{→} , t , λ )⟧ for
+all ⟦ξ^{̂}⟧ in
+⟦Ξ⟧ .
+Then by Eq. ( 4 ), the downward plane irradiance is
+⟦E_{d} ( x^{→} , t , λ ) = ∫ nolimits_{ϕ = 0}^{2 π} ∫ nolimits_{𝜃 = 0}^{π ∕ 2} L_{o} ( x^{→} , t , λ ) | cos nolimits 𝜃 | sin nolimits 𝜃 d 𝜃 d ϕ = π L_{o} ( x^{→} , t , λ ) .⟧
+In the last equation, ⟦π⟧
+carries units of steradian from the integration over solid angle; thus
+⟦E_{d}⟧ has units of irradiance
+when ⟦L_{o}⟧ has units of
+radiance. Likewise, ⟦E_{u} = π L_{o}⟧ ,
+so that the net downward irradiance is zero. The scalar irradiance
+⟦E_{o d}⟧ is
+given by Eq. 6
+⟦E_{o d} ( x^{→} , t , λ ) = ∫ nolimits_{ϕ = 0}^{2 π} ∫ nolimits_{𝜃 = 0}^{π ∕ 2} L_{o} ( x^{→} , t , λ ) sin nolimits 𝜃 d 𝜃 d ϕ = 2 π L_{o} ( x^{→} , t , λ )⟧
+In the same manner we ﬁnd ⟦E_{o u} = 2 π L_{o}⟧ , so
+that the total scalar irradiance ⟦E_{o} = 4 π L_{o}⟧ .
+Photosynthetically Available Radiation
+Photosynthesis is a quantum process. That is to say, it is the number of photons
+absorbed rather than their total energy that is relevant to the chemical
+transformations. This is because a photon of, say, wavelength 400 nm, if absorbed
+by a cholorphyll molecule, induces the same chemical change as does a less
+energetic photon of wavelength 500 nm. (However, photons of diﬀerent
+wavelengths are not equally likely to be absorbed.) Only a part of the photon’s
+energy goes into photosynthesis; the excess appears as heat or is re-radiated.
+Moreover, chlorophyll is equally able to absorb light regardless of the light’s
+direction of travel.
+Now recall that the spectral total scalar irradiance
+⟦E_{o} ( x^{→} , λ )⟧
+is the total radiant power per square meter at wavelength
+⟦λ⟧ coursing
+through point ⟦x^{→}⟧
+owing to light traveling in all directions. The number of photons generating
+⟦E_{o} ( x^{→} , λ )⟧ is
+⟦E_{o} ( x^{→} , λ ) λ ∕ h c⟧ .
+Therefore, in studies of phytoplankton biology, a useful measure of the
+underwater light ﬁeld is the photosynthetically available radiation , PAR or
+⟦E_{P A R}⟧ ,
+which is deﬁned by
+⟦P A R ( x^{→} ) ≡ ∫ nolimits_{4 0 0 n m}^{7 0 0 n m} E_{o} ( x^{→} , λ ) (λ)/(h c) d λ ( q u a n t a s^{− 1} m^{− 2} ) .⟧ (10)
+Note that PAR is by deﬁnition a broadband quantity.
+Bio-optical literature often states PAR values in units of
+⟦m o l q u a n t a s^{− 1} m^{− 2}⟧ or
+⟦e i n s t s^{− 1} m^{− 2}⟧ .
+Recall from the table of derived units that one einstein is one mole of photons
+( ⟦6 . 0 2 3 × 1 0^{2 3} p h o t o n s⟧ ).
+Morel and Smith (1974) found that over a wide variety of water types from
+very clear to turbid, the conversion factor for energy to photons varies by only
+⟦± 1 0 %⟧ about
+the value
+⟦2 . 5 × 1 0^{1 8} q u a n t a s^{− 1} W^{− 1} = 4 . 2 μ e i n s t s^{− 1} W^{− 1} .⟧
+PAR is usually estimated using only the visible wavelengths, 400-700
+nm, although some investigators include near-ultraviolet wavelengths
+in the integral of Eq. ( 10 ). PAR is also sometimes estimated using
+⟦E_{d}⟧ rather
+than ⟦E_{o}⟧ .
+This usually underestimates PAR by 30% or more because
+⟦E_{d}⟧ is always
+less than ⟦E_{o}⟧ .
+Instruments for the direct measurement of PAR , often called quanta meters ,
+can be constructed along the lines of Fig. 5 by the incorporation of broadband
+wavelength ﬁlters. Such instruments are commercially available. Engineering
+details can be found in Jerlov and Nygård (1969) and in Kirk (1994) , which also
+discusses PAR and photosynthesis in great detail.
+Although PAR has a venerable history as a simple parameterization of
+available light in phytoplankton growth models, it should be noted that PAR is
+an imperfect measure of how light contributes to photosynthesis. This
+is because diﬀerent species of phytoplankton, or even the same species
+under diﬀerent environmental conditions, have diﬀerent suites of pigments.
+Phytoplankton with diﬀerent pigments absorb light diﬀerently as a function of
+wavelength. Thus phytoplankton with diﬀerent pigments use the same
+⟦E_{o} ( λ )⟧ with
+diﬀerent eﬃciencies, thus giving one an advantage over the other. Recent
+ecosystem models therefore replace PAR by spectral scalar irradiance
+⟦E_{o} ( λ )⟧
+and also account for diﬀerent pigments in diﬀerent functional classes of
+phytoplankton. Such models can better simulate how light is utilized by
+diﬀerent components of the ecosystem (e.g., Bissett et al. (1999) ; Fujii et al.
+(2007) .
+Intensity
+Another family of radiometric quantities can be deﬁned from the measurements
+employed in the operational deﬁnition of radiance. The spectral intensity I is
+deﬁned as
+⟦I ( x^{→} , t , ξ^{̂} , λ ) = (Δ Q)/(Δ t Δ Ω Δ λ) ( W s r^{− 1} n m^{− 1} ) ,⟧ (11)
+or
+⟦I ( x^{→} , t , ξ^{̂} , λ ) = ∫ nolimits_{Δ A} L ( x^{→} , t , ξ^{̂} , λ ) d A .⟧
+In Eq. ( 12 ), ⟦Δ A⟧
+is the surface of the collector that sees the solid angle
+⟦Δ Ω⟧ , and
+⟦d A⟧ is an
+element of area. The concept of intensity is useful in the radiometry of point light
+sources. We will use it in Chapter 3 in the deﬁnition of the volume scattering
+function.
+Terminology and Notation
+The adjective “spectral,” as in spectral radiance, as commonly used can
+mean either “as a function of wavelength” or “per unit wavelength
+interval.” Committees on international standards recommend an argument
+⟦λ⟧ , e.g.
+⟦L ( λ )⟧ , for the ﬁrst meaning
+and a subscript ⟦λ⟧ ,
+e.g. ⟦L_{λ}⟧ ,
+for the second meaning ( Meyer-Arendt (1968) ). However, this subscript
+convention is seldom used in optical oceanography, perhaps because the
+symbols already are cluttered with subscripts. Most authors seem to write
+⟦L ( λ )⟧
+and consider it to mean radiance per unit wavelength interval, as
+a function of wavelength. The adjective spectral and argument
+⟦λ⟧ are
+often omitted for brevity, although strictly speaking, a term without the adjective
+“spectral” refers to a quantity integrated or measured over a ﬁnite band of
+wavelengths, as in the computation of PAR in Eq. ( 10 ). Most radiative transfer
+theory assumes the energy to be monochromatic, i.e., radiance per unit
+wavelength interval at a particular wavelength. However, most measurements are
+made over a wavelength band of 1 to 20 nm, which complicates the comparison of
+theory and observation.
+Spectral quantities are sometimes expressed in terms of a unit frequency interval rather
+than a unit wavelength interval. To establish the conversion, consider the radiant energy
+⟦Q ( λ ) d λ⟧ contained in a
+wavelength interval ⟦d λ⟧ .
+The same amount of energy is contained in a corresponding frequency interval
+⟦Q ( ν ) d ν⟧ . Since an increase in
+wavelength ( ⟦d λ > 0⟧ ) implies a
+decrease in frequency ( ⟦d ν < 0⟧ ),
+and vice versa, we can write
+⟦Q ( λ ) d λ = − Q ( ν ) d ν .⟧
+Using ⟦λ = c ∕ ν⟧
+we then get
+⟦Q ( ν ) = − Q ( λ ) (d λ)/(d ν) = (c)/(ν^{2}) Q ( λ ) = (λ^{2})/(c) Q ( λ ) ,⟧
+which is the desired connection between
+⟦Q ( λ )⟧ and
+⟦Q ( ν )⟧ ,
+or between any other radiometric quantities. A wavelength interval
+⟦d λ⟧ therefore corresponds
+to a frequency interval ⟦d ν⟧
+of size
+⟦d ν = (c)/(λ^{2}) d λ .⟧
+The wavenumber ⟦κ = 1 ∕ λ⟧
+is also sometimes used (the value usually given in inverse centimeters,
+⟦c m^{− 1}⟧ ). An
+analysis parallel to that just given yields
+⟦d κ = (1)/(λ^{2}) d λ .⟧
+Since sampling times ⟦Δ t⟧
+are generally long compared to the time
+( ⟦≈ 1 0^{− 6} s⟧ )
+required for the light ﬁeld in a water body to reach steady state after a change in the
+environment, time-independent radiative transfer theory is usually suﬃcient for
+hydrologic optics studies. In this case, the time is implicitly understood and the
+argument ⟦t⟧
+can be omitted. A notable exception to the use of time-independent radiative
+transfer theory occurs with the use of pulsed lasers to determine water depth or to
+detect underwater objects. In this application, the laser pulses last only for
+nanoseconds and time-dependent theory must be used.
+Finally, time-averaged (over seconds to minutes) horizontal variations (on a
+scale of meters to kilometers) in the environment and in the optical properties of
+natural water bodies illuminated by the sun are usually much less than vertical
+variations. In that case, underwater light ﬁelds depend spatially only on the depth
+⟦x_{3} = z⟧ to a
+good approximation. Thus, for example, we often can refer to just “the radiance
+⟦L ( z , 𝜃 , ϕ , λ )⟧ ”
+without generating confusion. An important exception of this situation occurs
+with artiﬁcial light sources, such as an underwater light or a laser being used for
+bathymetric mapping. In these cases the horizontal variations in the radiance can
+be large, and the three-dimensional spatial variations of the light ﬁeld must be
+considered.
+Although this web site uses the terminology and notation commonly seen in
+the current optical oceanographic literature, much published work uses a
+diﬀerent nomenclature. Prior to the late 1970’s, diﬀerent symbols were
+often employed for the radiometric concepts just deﬁned. This historical
+notation is seen, for example, in the monumental treatise ( Hydrologic
+Optics by Preisendorfer (1976) . There is a Level 2 discussion of historical
+notation and of further subdivisions of radiometric concepts into ﬁeld
+(energy falling onto a surface) vs. surface (energy emitted by a surface)
+quantities.
+Much of the radiative transfer work in atmospheric, astrophysical, and biomedical
+optics, and in neutron transport theory, is relevant to hydrologic optics. However,
+to a considerable extent, these ﬁelds have developed independently and each has
+its own nomenclature. For example, in atmospheric and astrophysical optics,
+radiance is often called “intensity” or “speciﬁc intensity” and is given the symbol
+⟦I⟧ ; this
+use of “intensity” is not be confused with intensity as deﬁned above. The classic
+text by van de Hulst (1957) uses “intensity” for irradiance. The letter
+“ ⟦I⟧ ”
+often is used as the symbol for irradiance. The word “ﬂux” is sometimes used to
+mean irradiance and is sometimes used to mean power. Those who use “ﬂux” for
+power generally use “ﬂux density” for irradiance. The ambiguity associated
+with “ﬂux” can be avoided simply by using “power” or “irradiance,” as is
+appropriate. Matters are further complicated by the occasional misuse of
+photometric terms such as “brightness” and “luminance” for radiometric
+quantities; these matters are discussed in the Chapter on Photometry and
+Visibility .

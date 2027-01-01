@@ -17,7 +17,7 @@ function render(){
   var top=el('div','sim');top.innerHTML='<div class="simh">Controls</div>';
   var row=el('div','row');
   function sel(lbl,opts,val,cb){var l=el('label');l.appendChild(document.createTextNode(lbl+' '));var s=el('select');opts.forEach(function(o){var op=el('option',null,o[1]);op.value=o[0];if(o[0]===val)op.selected=true;s.appendChild(op)});s.onchange=function(){cb(s.value)};l.appendChild(s);row.appendChild(l)}
-  var TN={1:'Priority 1 · from the slides',2:'Priority 2 · from the textbook',3:'Priority 3 · generated'};
+  var TN={1:'Priority 1 · from the lecturers’ material (slides, film)',2:'Priority 2 · from the textbook',3:'Priority 3 · generated'};
   sel('Priority:',[['all','All']].concat([1,2,3].map(function(k){return [String(k),TN[k]+' ('+D.items.filter(function(i){return i.tier===k}).length+')']})),state.tier,function(v){state.tier=v;state.page=0;render()});
   sel('Source:',[['all','All'],['goc','Original, from the study guide ('+D.items.filter(function(i){return i.origin==='goc'}).length+')'],['bo_sung','Added ('+D.items.filter(function(i){return i.origin!=='goc'}).length+')']],state.origin,function(v){state.origin=v;state.page=0;render()});
   sel('Level:',[['all','All'],['1','Basic (1)'],['2','Medium (2)'],['3','Hard (3)']],state.level,function(v){state.level=v;state.page=0;render()});
