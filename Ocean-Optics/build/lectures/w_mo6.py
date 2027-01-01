@@ -37,12 +37,7 @@ SLIDES = [
       'There is no credit or caption on the page. We therefore only read the general message: the share of the non-algal particles in the particulate absorption varies a lot and is not controlled by chlorophyll alone.',
       'Biểu đồ phân tán log–log của tỉ số giữa hấp thụ không phải tảo a_nap(440) và hấp thụ của hạt a_p(440) trên trục đứng từ 0,01 tới 1 theo <Chl> (mg m⁻³) từ 0,01 tới khoảng 10. Đám điểm rộng: với phần lớn mẫu tỉ số nằm giữa khoảng 0,1 và 0,5, một số ít mẫu xuống tới 0,01 ở chlorophyll thấp. '
       'Trang không có nguồn hay chú thích. Vì vậy ta chỉ đọc thông điệp chung: phần của hạt không phải tảo trong hấp thụ của hạt biến thiên nhiều và không chỉ do chlorophyll điều khiển.', v=2,
-      ex=[E('For a sample with a_p(440) of 0.050 m⁻¹, of which the fraction 0.25 is non-algal, find a_nap(440) and a_ph(440), assuming the additivity\n\n' r'$$a_p=a_{ph}+a_{nap}$$' '\n\n',
-            'Với mẫu có a_p(440) là 0,050 m⁻¹, trong đó phần 0,25 là không phải tảo, tìm a_nap(440) và a_ph(440), giả sử tính cộng\n\n' r'$$a_p=a_{ph}+a_{nap}$$' '\n\n',
-            r'\begin{aligned}a_{nap}&=0.25\times0.050=0.0125\,\mathrm{m^{-1}}\\ a_{ph}&=0.0375\,\mathrm{m^{-1}}\end{aligned}',
-            'The non-algal part and the phytoplankton part (the rest) are\n\n' r'$$\begin{aligned}a_{nap}&=0.25\times0.050=0.0125\,\mathrm{m^{-1}}\\ a_{ph}&=0.050-0.0125=0.0375\,\mathrm{m^{-1}}\end{aligned}$$' '\n\nthat is 75 % for the phytoplankton. The numbers are ours.',
-            'Phần không phải tảo và phần thực vật phù du (phần còn lại) là\n\n' r'$$\begin{aligned}a_{nap}&=0.25\times0.050=0.0125\,\mathrm{m^{-1}}\\ a_{ph}&=0.050-0.0125=0.0375\,\mathrm{m^{-1}}\end{aligned}$$' '\n\ntức 75 % cho thực vật phù du. Các số là của chúng ta.',
-            chk=['close(0.25*0.050, 0.0125, 1e-12)', 'close(0.050-0.0125, 0.0375, 1e-12)'])]),
+      ex=[]),
     S(74, ('The red-to-green particulate absorption ratio as an index of organic content', 'Tỉ số hấp thụ đỏ trên lục của hạt như chỉ số hàm lượng hữu cơ'),
       'Wozniak et al. (2010), Figure 10: the organic fraction of the suspended matter (particulate organic carbon over suspended particulate matter, 0.01 to 0.5, log axis) against the spectral ratio of the particulate absorption at 675 nm to that at 570 nm (0 to 3) for the Imperial Beach samples. The regression is\n\n' r'$$\frac{\mathrm{POC}}{\mathrm{SPM}}=0.0133\,\exp\!\left\{1.27\,\frac{a_p(675)}{a_p(570)}\right\}$$' '\n\nwith r² of 0.81 for the log-transformed variable and 44 samples. '
       'Filled, grey and open symbols are three classes of samples, with more organic samples at the higher ratios.\n\n'
@@ -203,12 +198,7 @@ SLIDES = [
       'Hình 12: chuỗi thời gian khoảng ba ngày tại các trạm A và B của b_bp (vòng tròn đỏ) và c_p (ô vuông xanh) tích phân theo chiều thẳng đứng (0 tới 1,5 Z_eu) cùng độ rọi bề mặt (xám): cả hai dao động theo ngày. '
       'Một công thức được in:\n\n' r'$$\int_{0}^{1.5\,Z_{eu}}\mathrm{POC}(z)\,dz=286\int_{0}^{1.5\,Z_{eu}}c_p(z)\,dz+3163$$' '\n\nvới hệ số xác định R² là 0,42 cho 34 mẫu; đơn vị không đọc được trên slide nên ta không dùng các hệ số bằng số.\n\n'
       'Thông điệp: tán xạ ngược và suy giảm của hạt đổi theo giờ trong ngày và liên quan tới POC, dù R² yếu.', v=2,
-      ex=[E('The POC–c_p relation has a coefficient of determination R² of 0.42. What share of the variance is explained and what share is not?',
-            'Quan hệ POC–c_p có hệ số xác định R² là 0,42. Bao nhiêu phần phương sai được giải thích và bao nhiêu phần không?',
-            r'\begin{aligned}R^{2}&=0.42\ \to\ 42\,\%\ \text{explained}\\ 1-R^{2}&=1-0.42=0.58\ \to\ 58\,\%\ \text{not explained}\end{aligned}',
-            'R² is the fraction of the variance explained by the regression, 0.42. The remainder is\n\n' r'$$1-R^{2}=1-0.42=0.58$$' '\n\nand is due to other factors (for example the physiological variation of the specific attenuation of slide 82).',
-            'R² là phần phương sai được hồi quy giải thích, 0,42. Phần còn lại là\n\n' r'$$1-R^{2}=1-0.42=0.58$$' '\n\nvà do các yếu tố khác (ví dụ biến thiên sinh lý của suy giảm riêng ở slide 82).',
-            chk=['close(1-0.42, 0.58, 1e-12)'])]),
+      ex=[]),
     S(84, ('A bloom, a front and a nepheloid layer (Boss et al., 2004)', 'Một đợt nở hoa, một front và một lớp nepheloid (Boss và cs., 2004)'),
       'A section of 27 July 2000 along the bottom over 0 to 18 km, depth 0 to 20 m, with five panels: (a) c_p(440) from 1 to 3.3 m⁻¹, (b) chlorophyll (0 to 8), (c) b_bp(440) (5 to 15, in units of 10⁻³ m⁻¹ not shown on the page), (d) b_bp/b_p(440) (0.005 to 0.018) and (e) σ_T (20 to 24). '
       'Annotations: "Bloom" at the surface between 10 and 18 km, where c_p, chlorophyll and b_bp are all high and b_bp/b_p is low (about 0.006); "Frontal zone" at about 5–10 km; and "No frontal zone – Nepheloid layer" near the bottom over 5 to 10 m, where b_bp/b_p is high (0.012 to 0.018) because of resuspended inorganic particles, with a higher density. Values are read from the graphs.\n\n'

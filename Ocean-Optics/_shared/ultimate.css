@@ -110,3 +110,5 @@ html.ult .sc.vi{opacity:1}
 .exmap .qitem{margin:.6rem 0}
 .exmap .qitem ol{margin:.3em 0 .3em 1.4em}
 .utb .grp.g3 button.on{background:var(--usth-navy);color:#fff}
+
+.utb.min .g6{display:none}

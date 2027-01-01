@@ -30,10 +30,10 @@
   },
   "mo1": {
    "slides": 19,
-   "exercises": 28,
+   "exercises": 27,
    "equations": 4,
    "eq_blocks": 4,
-   "checked": 8
+   "checked": 7
   },
   "mo2": {
    "slides": 8,
@@ -44,45 +44,45 @@
   },
   "mo3": {
    "slides": 18,
-   "exercises": 33,
+   "exercises": 34,
    "equations": 4,
    "eq_blocks": 5,
-   "checked": 15
+   "checked": 16
   },
   "mo4": {
    "slides": 13,
-   "exercises": 20,
+   "exercises": 18,
    "equations": 3,
    "eq_blocks": 3,
-   "checked": 16
+   "checked": 13
   },
   "mo5": {
    "slides": 13,
-   "exercises": 27,
+   "exercises": 23,
    "equations": 6,
    "eq_blocks": 6,
-   "checked": 21
+   "checked": 19
   },
   "mo6": {
    "slides": 13,
-   "exercises": 22,
+   "exercises": 20,
    "equations": 2,
    "eq_blocks": 2,
-   "checked": 13
+   "checked": 11
   },
   "mo7": {
    "slides": 20,
-   "exercises": 19,
+   "exercises": 14,
    "equations": 0,
    "eq_blocks": 0,
-   "checked": 7
+   "checked": 2
   },
   "mo8": {
    "slides": 16,
-   "exercises": 21,
+   "exercises": 16,
    "equations": 0,
    "eq_blocks": 0,
-   "checked": 11
+   "checked": 6
   },
   "lt1": {
    "slides": 15,
@@ -100,10 +100,10 @@
   },
   "bo1": {
    "slides": 13,
-   "exercises": 14,
+   "exercises": 12,
    "equations": 4,
    "eq_blocks": 4,
-   "checked": 5
+   "checked": 3
   },
   "bo2": {
    "slides": 5,
@@ -113,7 +113,7 @@
    "checked": 5
   }
  },
- "exercises": 294,
- "checked": 156,
+ "exercises": 274,
+ "checked": 137,
  "public": true
 }

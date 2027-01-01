@@ -231,4 +231,4 @@ def hub_html():
     s = STATS
     return ('<h2>Lecture walkthrough</h2><p class="lead">Go through the lecturers’ slides one by one with what to say (English and Vietnamese), the equations and exercises. '
             '%d lectures, %d slides, %d exercises (%d answers computed and checked by the build), %d interactive equations.</p>'
-            '<p><a class="btn" href="walk/ultimate.html">Ultimate deck: every lecture in one page</a> <a class="btn" href="walk/exercises.html">All exercises</a> <a class="btn" href="walk/formulas.html">All formulas</a></p>%s' % (s['lectures'], s['slides'], s['exercises'], s['checked'], s['equations'], out))
+            '<p><a class="btn" href="walk/ultimate.html">Ultimate deck: every lecture in one page</a> <a class="btn" href="podcast/index.html">Podcast: listen to the course</a> <a class="btn" href="walk/exercises.html">All exercises</a> <a class="btn" href="walk/formulas.html">All formulas</a></p>%s' % (s['lectures'], s['slides'], s['exercises'], s['checked'], s['equations'], out))

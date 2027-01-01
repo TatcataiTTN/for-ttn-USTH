@@ -10,6 +10,7 @@ stats, all_items, report = [], [], {}
 for mid in mods:
     m = importlib.import_module(mid)
     mod, slides, B = m.build()
+    import q_extra; q_extra.extend(mid, B)
     if mid != 'p0': slides.insert(0, cover(mod['title'], mod['en'], '<b>Ocean Optics</b> · USTH<br>' + (SRCLAB.get(mid) or 'Lecture: Marine Optics (H. Loisel)') + ' · textbook: oceanopticsbook.info'))
     rb = rebalance(B.items); pw = pad_wrong_en(B.items)
     balance_positions(B.items, seed=(sum(map(ord, mid))) * 17 + 3)
@@ -30,6 +31,7 @@ else:
 import walk as WK; WKS = WK.build(); print('walkthrough', WKS['lectures'], 'lectures', WKS['slides'], 'slides', WKS['exercises'], 'exercises', WKS['checked'], 'checked')
 import sample_exam_pages as SEP; SEP.build()
 import ultimate as ULT; print('ultimate', ULT.build())
+import importlib as _il; print('podcast', _il.import_module('podcast.build_site').build())
 SP.lecture_gallery_page(); SP.calculators_page(); SP.exam_page(all_items); SP.reference_page(); SP.resources_page(); SP.index_page(stats)
 json.dump(report, open(os.path.join(ROOT, 'data', 'build_report.json'), 'w'), ensure_ascii=False, indent=1)
 print('TOTAL slides', sum(s['slides'] for s in stats), 'mcq', sum(s['mcq'] for s in stats), 'essays', sum(s['ess'] for s in stats))

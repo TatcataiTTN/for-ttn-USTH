@@ -29,12 +29,7 @@ SLIDES = [
       'The slide is illustrative: the ship and the rosette give precise and complete measurements at a point.',
       'Ảnh ghép: một tàu nghiên cứu, một giàn lấy mẫu với các chai trong nước xanh và một cảnh trên boong một chiếc thuyền nhỏ với phòng thí nghiệm trên tàu. Ảnh lớn cho thấy giàn chai ngay dưới mặt nước, với một dòng bọt khí. '
       'Slide mang tính minh họa: tàu và giàn chai cho các phép đo chính xác và đầy đủ tại một điểm.', v=1,
-      ex=[E('A research ship steams at 10 knots (1 knot is 1.852 km/h). How long does it need to cross 1000 km, and how far does it go in one day? (Illustration of ship sampling; the numbers are not on the slide.)',
-            'Một tàu nghiên cứu chạy 10 hải lý/giờ (1 hải lý/giờ bằng 1,852 km/h). Tàu cần bao lâu để đi 1000 km và đi được bao xa trong một ngày? (Minh họa việc lấy mẫu bằng tàu; các số không có trên slide.)',
-            r'\begin{aligned}t&=\frac{1000}{18.52}=54\,\mathrm{h}\\ d&=18.52\times24=444\,\mathrm{km}\ \text{per day}\end{aligned}',
-            '10 knots is 18.52 km/h, so, without stopping for stations, the time needed for 1000 km and the distance covered in one day are\n\n' r'$$\begin{aligned}t&=\frac{1000}{18.52}=54.0\,\mathrm{h}=2.25\,\mathrm{days}\\ d&=18.52\times24=444\,\mathrm{km}\end{aligned}$$' '\n\nA satellite swath of 1000 km is imaged in a fraction of a second.',
-            '10 hải lý/giờ là 18,52 km/h nên, chưa kể dừng ở các trạm, thời gian cần cho 1000 km và quãng đường đi được trong một ngày là\n\n' r'$$\begin{aligned}t&=\frac{1000}{18.52}=54.0\,\mathrm{h}=2.25\,\mathrm{days}\\ d&=18.52\times24=444\,\mathrm{km}\end{aligned}$$' '\n\nMột dải quét vệ tinh 1000 km được chụp trong một phần giây.',
-            chk=['close(1000/18.52, 54.0, 0.05)', 'close(18.52*24, 444.5, 0.1)'])]),
+      ex=[]),
     S(87, ('Lowering instruments from the ship', 'Thả thiết bị từ tàu'),
       'A large photograph of three people handling a frame of instruments at the side of a ship, with a small inset of the CTD rosette coming out of the water and under the water surface; the caption says CTD means conductivity, temperature, depth. '
       'The slide shows the practical side of ship work: heavy instruments are lowered by crane, station after station.',
@@ -63,12 +58,7 @@ SLIDES = [
       'It is a special platform: stable, because most of its length is under water, so instruments can be kept at fixed depths for long periods.',
       'Hai ảnh của R/P FLIP của Viện Hải dương học Scripps. Chú thích nói FLIP là một bệ nghiên cứu dài 355 foot không có động cơ đẩy dùng để hỗ trợ nhiều dự án nghiên cứu hải dương học; ảnh thứ hai cho thấy nó đang lật từ nằm ngang sang thẳng đứng. '
       'Đó là một bệ đặc biệt: ổn định vì phần lớn chiều dài chìm dưới nước, nên thiết bị có thể giữ ở các độ sâu cố định trong thời gian dài.', v=1,
-      ex=[E('Convert the length of FLIP, 355 feet, to metres (1 ft is 0.3048 m).',
-            'Đổi chiều dài của FLIP, 355 foot, sang mét (1 ft bằng 0,3048 m).',
-            r'355\,\mathrm{ft}\times0.3048\,\mathrm{m\,ft^{-1}}=108.2\,\mathrm{m}',
-            'In metres,\n\n' r'$$355\times0.3048=108.2\,\mathrm{m}$$' '\n\nThe "355-foot" of the caption is therefore a platform as long as a big ship.',
-            'Tính ra mét,\n\n' r'$$355\times0.3048=108.2\,\mathrm{m}$$' '\n\n“355 foot” trong chú thích là một bệ dài như một con tàu lớn.',
-            chk=['close(355*0.3048, 108.2, 0.05)'])]),
+      ex=[]),
     S(92, ('A coastal observatory: the COOL system', 'Một đài quan sát ven bờ: hệ COOL'),
       'A schematic of the Rutgers coastal observatory (http://marine.rutgers.edu/cool): satellites (SeaWiFS, NOAA polar orbiters and others), aircraft, a helicopter, ships, moorings, AUV gliders under water, a field station and a control centre, with an inset map of New Jersey and the LEO-15 site. '
       'The message is that a coastal observatory combines many platforms, each covering different scales (compare the diagram of slide 2).',
@@ -96,13 +86,7 @@ SLIDES = [
       'Hình vẽ cho thấy chu kỳ của một phao profiling. Ở mặt nước nó truyền dữ liệu lên vệ tinh; rồi chìm xuống 2000 m (các lớp được đánh dấu ở 1000 m và 2000 m), trôi, và nổi lên mặt nước trong khi đo nhiệt độ và độ mặn. '
       'Một ảnh cho thấy một người cầm một chiếc float, cao cỡ một người (nguồn: Commonwealth of Australia 2004).\n\n'
       'Float là một máy đo mặt cắt thẳng đứng: cho các mặt cắt theo độ sâu tại vị trí mà dòng chảy đưa nó tới.', v=3,
-      ex=[E('A float rises from 2000 m to the surface at 0.10 m s⁻¹ (our assumption, typical order of magnitude). How long does the ascent last?',
-            'Một float nổi từ 2000 m lên mặt nước với 0,10 m s⁻¹ (giả định của chúng ta, bậc độ lớn điển hình). Lần nổi kéo dài bao lâu?',
-            r't=\frac{2000\,\mathrm{m}}{0.10\,\mathrm{m\,s^{-1}}}=20\,000\,\mathrm{s}=5.6\,\mathrm{h}',
-            'The duration of the ascent is\n\n' r'$$t=\frac{2000}{0.10}=20\,000\,\mathrm{s}=5.56\,\mathrm{h}$$' '\n\nSuch a profile takes about six hours: the float measures slowly but for a long time, with no ship.',
-            'Thời gian nổi là\n\n' r'$$t=\frac{2000}{0.10}=20\,000\,\mathrm{s}=5.56\,\mathrm{h}$$' '\n\nMột mặt cắt như vậy mất khoảng sáu giờ: float đo chậm nhưng lâu dài, không cần tàu.',
-            chk=['close(2000/0.10/3600, 5.556, 0.001)']),
-         E('Why does the float need to come to the surface at every cycle?',
+      ex=[E('Why does the float need to come to the surface at every cycle?',
            'Vì sao float cần nổi lên mặt nước ở mỗi chu kỳ?',
            ('To transmit its data by satellite to the shore and to be localised (the drawing shows the data transmission at the surface).',
             'Để truyền dữ liệu qua vệ tinh về bờ và để được định vị (hình vẽ cho thấy việc truyền dữ liệu ở mặt nước).'),
@@ -180,12 +164,7 @@ SLIDES = [
             ('Ocean colour sensors cannot see through clouds and the area is highly cloudy in spring; the float measures in the water and does not depend on the sky.',
              'Cảm biến màu đại dương không nhìn xuyên mây và vùng này rất nhiều mây vào mùa xuân; float đo trong nước và không phụ thuộc bầu trời.'),
             'Read the caption of the figure.', 'Đọc chú thích của hình.', kind='concept'),
-         E('A satellite gives one cloud-free image every 10 days over the area (our assumption), and a bloom lasts 6 days. What is the chance that a single image falls within the bloom, if its date is random?',
-           'Một vệ tinh cho một ảnh không mây mỗi 10 ngày trên vùng này (giả định của chúng ta), và một đợt nở hoa kéo dài 6 ngày. Xác suất một ảnh rơi vào trong đợt nở hoa là bao nhiêu, nếu ngày của nó là ngẫu nhiên?',
-           r'P=\frac{6\,\text{days}}{10\,\text{days}}=0.6',
-           'With images 10 days apart and a 6-day bloom, the fraction of the possible image dates that falls inside the bloom is the chance for one image; if clouds leave only one image per 30 days the chance falls:\n\n' r'$$\begin{aligned}P&=\frac{6}{10}=0.6\\ P&=\frac{6}{30}=0.2\end{aligned}$$' '\n\nthat is 60 % and 20 %. This is a toy model, not from the slide.',
-           'Với các ảnh cách nhau 10 ngày và đợt nở hoa 6 ngày, phần các ngày ảnh có thể rơi vào trong đợt nở hoa là xác suất cho một ảnh; nếu mây chỉ để lại một ảnh mỗi 30 ngày thì xác suất giảm:\n\n' r'$$\begin{aligned}P&=\frac{6}{10}=0.6\\ P&=\frac{6}{30}=0.2\end{aligned}$$' '\n\ntức 60 % và 20 %. Đây là mô hình đồ chơi, không có trên slide.',
-           chk=['close(6/10, 0.6, 1e-12)', 'close(6/30, 0.2, 1e-12)'])]),
+         ]),
     S(103, ('The winter bloom of the South Pacific gyre (Claustre et al., 2011)', 'Đợt nở hoa mùa đông của hoàn lưu Nam Thái Bình Dương (Claustre và cs., 2011)'),
       'Figure 1 of Claustre et al. (2011): the mixed-layer thickness Z_m (red, in m, 0 to 200) and the SeaWiFS surface chlorophyll a (green, in mg m⁻³, 0 to 0.08) from October 2004 to October 2007 at the centre of the South Pacific Gyre. '
       'The caption says that in the most oligotrophic waters of the open ocean a seasonality in the surface chlorophyll is observed: the winter values exceed the summer values (0.02 mg m⁻³) by a factor of about 3 to 4. '
@@ -218,10 +197,5 @@ SLIDES = [
             ('Item 7, the identification of pattern processes in the ocean interior missed by ocean colour (and item 1, the extension of the satellite signal to the interior).',
              'Mục 7, nhận diện các quá trình theo mẫu bên trong đại dương mà màu đại dương bỏ sót (và mục 1, mở rộng tín hiệu vệ tinh vào bên trong).'),
             'Compare the quoted sentence with the list of slide 101.', 'So câu được trích với danh sách ở slide 101.', kind='concept'),
-         E('The log₁₀ colour scale of b_bp runs from −3.5 to −2. What are the corresponding b_bp values?',
-           'Thang màu log₁₀ của b_bp chạy từ −3,5 tới −2. Các giá trị b_bp tương ứng là bao nhiêu?',
-           r'\begin{aligned}10^{-3.5}&=3.2\times10^{-4}\,\mathrm{m^{-1}}\\ 10^{-2}&=1.0\times10^{-2}\,\mathrm{m^{-1}}\end{aligned}',
-           'The two limits are\n\n' r'$$10^{-3.5}=3.16\times10^{-4}\,\mathrm{m^{-1}},\qquad 10^{-2}=1.0\times10^{-2}\,\mathrm{m^{-1}}$$' '\n\nso the colour scale spans a factor of about 32, which is why a logarithmic scale is used.',
-           'Hai giới hạn là\n\n' r'$$10^{-3.5}=3.16\times10^{-4}\,\mathrm{m^{-1}},\qquad 10^{-2}=1.0\times10^{-2}\,\mathrm{m^{-1}}$$' '\n\nnên thang màu trải khoảng 32 lần, vì thế dùng thang logarit.',
-           chk=['close(10**-3.5, 3.162e-4, 1e-7)', 'close(10**-2/10**-3.5, 31.62, 0.01)'])]),
+         ]),
 ]

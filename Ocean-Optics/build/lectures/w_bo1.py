@@ -76,15 +76,7 @@ SLIDES = [
       'Quy trình theo ví dụ chlorophyll. Bắt đầu với bộ dữ liệu tại chỗ gồm hệ số phản xạ và chlorophyll đo đồng thời, chọn các băng phù hợp cho cảm biến, rồi chia bộ dữ liệu: 70 phần trăm để phát triển mô hình (kinh nghiệm hoặc bán giải tích, cả hai có thể mang tính vùng) và 30 phần trăm để kiểm định. '
       'Các biểu đồ phân tán cho thấy kiểm định của hai thuật toán, mạng nơ-ron (NN) và OC4. Bộ thứ ba, bộ matchup gồm hệ số phản xạ vệ tinh và chlorophyll tại chỗ, có thể chiếm 5 đến 10 phần trăm dữ liệu và cho độ bất định cuối cùng.\n\n'
       'Câu hỏi ở dưới là then chốt: kiểm định có đúng cho các vùng và loại nước khác không, và so với các mô hình hiện có thế nào?', v=3,
-      ex=[E('A data set has 2000 coupled reflectance and chlorophyll measurements. How many go to development and how many to validation with the 70/30 split? How many matchups are expected if they are 5 to 10 percent of the set?',
-            'Một bộ dữ liệu có 2000 phép đo hệ số phản xạ và chlorophyll đồng thời. Bao nhiêu phép đo vào phát triển và bao nhiêu vào kiểm định với tỉ lệ 70/30? Mong đợi bao nhiêu matchup nếu chúng chiếm 5 đến 10 phần trăm bộ dữ liệu?',
-            r'0.70\times2000=1400,\quad0.30\times2000=600,\quad \text{matchups: }100\ \text{to}\ 200',
-            'Apply the fractions to the 2000 measurements:\n\n'
-            r'$$\begin{aligned}\text{development}&:\ 0.70\times2000=1400\\ \text{validation}&:\ 0.30\times2000=600\\ \text{matchups}&:\ 0.05\times2000=100\ \text{to}\ 0.10\times2000=200\end{aligned}$$',
-            'Áp dụng các tỉ lệ cho 2000 phép đo:\n\n'
-            r'$$\begin{aligned}\text{development}&:\ 0.70\times2000=1400\\ \text{validation}&:\ 0.30\times2000=600\\ \text{matchups}&:\ 0.05\times2000=100\ \text{to}\ 0.10\times2000=200\end{aligned}$$',
-            chk=['close(0.70*2000, 1400, 1e-9)', 'close(0.30*2000, 600, 1e-9)', 'close(0.05*2000, 100, 1e-9) and close(0.10*2000, 200, 1e-9)']),
-         E('Why must the validation data set be independent of the development data set?',
+      ex=[E('Why must the validation data set be independent of the development data set?',
            'Vì sao bộ dữ liệu kiểm định phải độc lập với bộ dữ liệu phát triển?',
            ('A model always fits the data it was built on; only independent data show how it will behave on new situations.',
             'Mô hình luôn khớp tốt với dữ liệu dùng để xây nó; chỉ dữ liệu độc lập mới cho thấy nó hoạt động ra sao trong tình huống mới.'),
@@ -218,18 +210,7 @@ SLIDES = [
       'Bốn biểu đồ phân tán của chlorophyll theo tỉ số, trên các trục logarit, với đường OC4 phiên bản 6 và 7959 điểm ở ô (a). Các ô còn lại tô màu tập con mà cực đại là băng 443 nm (b, 3060 điểm), '
       'băng 490 nm (c, 1951 điểm) hoặc băng 510 nm (d, 2948 điểm). Cực đại là băng 443 nm ở nước trong (tỉ số lớn, chlorophyll thấp, đầu bên phải của trục, nơi slide trước ghi “Clear water”), '
       'và là băng 510 nm ở nước giàu sinh khối hơn (tỉ số gần 1). Tên OC4 đến từ bốn băng: ba băng lam và một băng lục.', v=3,
-      ex=[E('Check that the three subsets of panels (b), (c) and (d) add up to the 7959 points of panel (a), and find the share of each.',
-            'Kiểm tra ba tập con ở các ô (b), (c) và (d) cộng lại bằng 7959 điểm của ô (a), và tìm tỉ lệ của mỗi tập.',
-            r'\begin{aligned}3060+1951+2948&=7959\\ \text{shares}&=38.4\%,\ 24.5\%,\ 37.0\%\end{aligned}',
-            'Add the three subsets:\n\n'
-            r'$$\begin{aligned}3060+1951&=5011\\ 5011+2948&=7959\end{aligned}$$' '\n\n'
-            'This equals N of panel (a). The shares are\n\n'
-            r'$$\frac{3060}{7959}=0.3845,\qquad \frac{1951}{7959}=0.2451,\qquad \frac{2948}{7959}=0.3704$$',
-            'Cộng ba tập con:\n\n'
-            r'$$\begin{aligned}3060+1951&=5011\\ 5011+2948&=7959\end{aligned}$$' '\n\n'
-            'Bằng N của ô (a). Các tỉ lệ là\n\n'
-            r'$$\frac{3060}{7959}=0.3845,\qquad \frac{1951}{7959}=0.2451,\qquad \frac{2948}{7959}=0.3704$$',
-            chk=['3060+1951+2948 == 7959', 'close(3060/7959, 0.3845, 0.0001) and close(1951/7959, 0.2451, 0.0001) and close(2948/7959, 0.3704, 0.0001)'])]),
+      ex=[]),
     S(13, ('Alternative algorithms with neural networks', 'Các thuật toán thay thế bằng mạng nơ-ron'),
       'Three ways to estimate chlorophyll are drawn as block diagrams. 1: OC3, with the band-ratio variable\n\n'
       r'$$X=\log_{10}\frac{\max\left[R_{rs}(443),R_{rs}(488)\right]}{R_{rs}(547)}$$' '\n\n'

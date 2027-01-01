@@ -100,6 +100,8 @@ def build():
                '<div class="grp g3"><span class="gl">LANGUAGE</span><button type="button" data-lang-set="en">EN</button><button type="button" data-lang-set="both">EN + VI</button>'
                '<button type="button" id="splitbtn" title="Side by side / one above the other">EN ‖ VI</button><button type="button" data-lang-set="vi">VI</button><button type="button" id="orderbtn" title="Vietnamese first / English first">⇄</button></div>'
                '<div class="grp g4"><button type="button" id="usolall" title="Open or close every answer">All answers</button></div>'
+               '<div class="grp g6"><span class="gl">LOOK</span><button type="button" data-set-theme="light">Light</button><button type="button" data-set-theme="dark">Dark</button><button type="button" data-set-theme="sepia">Sepia</button>'
+               '<button type="button" data-set-font="14px" title="Small text">A−</button><button type="button" data-set-font="16px" title="Medium text">A</button><button type="button" data-set-font="19px" title="Large text">A+</button></div>'
                '<div class="grp g5"><span id="shown" aria-live="polite"></span></div></div>' % depth)
     howto = ('<details class="howto"><summary>How to use this page</summary><ul>'
              '<li>The <b>Depth</b> buttons filter the slides: ★★★ Core keeps %d slides, ★★ Important keeps %d, ★ Everything shows all %d.</li>'

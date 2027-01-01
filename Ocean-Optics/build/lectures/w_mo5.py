@@ -157,7 +157,13 @@ SLIDES = [
            r'0.30\pm0.15=0.15\ \text{to}\ 0.45\,\mathrm{m^{-1}}',
            'At Chl of 1 the power factor is 1, so the range is 0.15 to 0.45 m⁻¹, a factor of 3 between the extremes: the relationship gives only an order of magnitude, as the scatter of the data shows.',
            'Ở Chl bằng 1 thừa số lũy thừa bằng 1, nên khoảng là 0,15 tới 0,45 m⁻¹, gấp 3 lần giữa hai cực: quan hệ chỉ cho bậc độ lớn, như độ phân tán của dữ liệu cho thấy.',
-           chk=['close(0.30-0.15, 0.15, 1e-12)', 'close((0.30+0.15)/(0.30-0.15), 3, 1e-9)'])]),
+           chk=['close(0.30-0.15, 0.15, 1e-12)', 'close((0.30+0.15)/(0.30-0.15), 3, 1e-9)']),
+         E('Combine slides 65, 51 and 71. A Case 1 water has a chlorophyll concentration of 0.5 mg m⁻³. (a) Find the particulate scattering at 550 nm with the regression of slide 65. (b) Bring it to 440 nm with the typical exponent of b_p read on slide 51 (−0.3). (c) Find the particulate backscattering at 440 nm for a backscattering ratio of 0.01 (our value, inside the range read on slide 71 for low POC/Chl).',
+           'Kết hợp slide 65, 51 và 71. Một vùng nước Case 1 có nồng độ chlorophyll 0,5 mg m⁻³. (a) Tìm tán xạ của hạt ở 550 nm bằng hồi quy của slide 65. (b) Đưa nó về 440 nm bằng số mũ điển hình của b_p đọc ở slide 51 (−0,3). (c) Tìm tán xạ ngược của hạt ở 440 nm với tỉ số tán xạ ngược 0,01 (giá trị của chúng ta, nằm trong khoảng đọc ở slide 71 cho POC/Chl thấp).',
+           r'\begin{aligned}b_p(550)&=0.185\ \mathrm{m^{-1}}\\ b_p(440)&=0.197\ \mathrm{m^{-1}}\\ b_{bp}(440)&=1.97\times10^{-3}\ \mathrm{m^{-1}}\end{aligned}',
+           'Three steps chained from three slides:\n\n' r'$$b_p(550)=0.30\times0.5^{0.7}=0.30\times0.6156=0.185\ \mathrm{m^{-1}}$$' '\n\n' r'$$b_p(440)=0.185\times\left(\frac{440}{550}\right)^{-0.3}=0.185\times1.069=0.197\ \mathrm{m^{-1}}$$' '\n\n' r'$$b_{bp}(440)=0.01\times0.197=1.97\times10^{-3}\ \mathrm{m^{-1}}$$' '\n\nThe regression of slide 65 carries an uncertainty of about a factor 2 on the coefficient, so the chain is good to that order only.',
+           'Ba bước nối từ ba slide:\n\n' r'$$b_p(550)=0.30\times0.5^{0.7}=0.30\times0.6156=0.185\ \mathrm{m^{-1}}$$' '\n\n' r'$$b_p(440)=0.185\times\left(\frac{440}{550}\right)^{-0.3}=0.185\times1.069=0.197\ \mathrm{m^{-1}}$$' '\n\n' r'$$b_{bp}(440)=0.01\times0.197=1.97\times10^{-3}\ \mathrm{m^{-1}}$$' '\n\nHồi quy của slide 65 có bất định khoảng hệ số 2 trên hệ số, nên chuỗi tính chỉ đúng tới bậc đó.',
+           chk=['close(0.30*0.5**0.7, 0.1847, 0.0002)', 'close(0.30*0.5**0.7*(440/550)**-0.3, 0.1975, 0.0003)', 'close(0.01*0.30*0.5**0.7*(440/550)**-0.3, 1.975e-3, 3e-6)'])]),
     S(66, ('Scattering versus particle load: POC, calcite, surface area, SPM', 'Tán xạ theo lượng hạt: POC, canxit, diện tích bề mặt, SPM'),
       'A collage of field relationships. Top left: c_p(660) or b_p(660) against particulate organic carbon (POC) for the HOTS and BOFS data (log–log, between two parallel lines), Loisel and Morel (1998). Bottom left: c_p against POC on the New England shelf, with a steeper slope in the bottom layer (Gardner et al., 2001). '
       'Top middle: b(546) against suspended calcite (0–400 mg C m⁻³) during an Emiliania huxleyi bloom (Balch et al., 1996), a straight line. Top right: c(555) of the ac-9 against the particle surface concentration (0.001 to 1 m⁻¹):\n\n' r'$$y=5.38\,x^{0.90},\qquad R^{2}=0.94$$' '\n\n' '(PROSOPE data). '
@@ -192,11 +198,7 @@ SLIDES = [
             'The number concentration of 1000 per ml in SI units and the cross-section are:\n\n' r'$$\begin{aligned}N&=10^{3}\times10^{6}=10^{9}\,\mathrm{m^{-3}}\\ \sigma_c&=\frac{0.10}{10^{9}}=10^{-10}\,\mathrm{m^{2}}=100\,\mu\mathrm{m^{2}}\end{aligned}$$' '\n\n' '(1 µm² is 10⁻¹² m²). With Q_c of about 2 this corresponds to a geometric area of 50 µm², an equivalent diameter of 8 µm. It is larger than the typical counted cell because the attenuation also includes particles that the counter does not see; the value is only an order of magnitude.',
             'Nồng độ số hạt 1000 trên ml trong đơn vị SI và tiết diện là:\n\n' r'$$\begin{aligned}N&=10^{3}\times10^{6}=10^{9}\,\mathrm{m^{-3}}\\ \sigma_c&=\frac{0.10}{10^{9}}=10^{-10}\,\mathrm{m^{2}}=100\,\mu\mathrm{m^{2}}\end{aligned}$$' '\n\n' '(1 µm² là 10⁻¹² m²). Với Q_c khoảng 2 điều này ứng với diện tích hình học 50 µm², đường kính tương đương 8 µm. Giá trị lớn hơn tế bào được đếm điển hình vì suy giảm còn bao gồm các hạt mà máy đếm không thấy; chỉ là bậc độ lớn.',
             chk=['close(0.10/1e9, 1e-10, 1e-15)', 'close(2*sqrt(50/pi), 8.0, 0.05)']),
-         E('Why is the maximum more marked near the day–night boundaries?',
-           'Vì sao cực đại rõ hơn gần ranh giới ngày–đêm?',
-           ('The slide only shows the pattern. The later slides (81–83) interpret such diel cycles as growth of particles by day and loss by night; this explanation is not on slide 67 itself.',
-            'Slide chỉ cho thấy quy luật. Các slide sau (81–83) diễn giải các chu kỳ ngày đêm như vậy là sinh trưởng ban ngày và mất ban đêm; lời giải thích này không có trên chính slide 67.'),
-           'Look ahead at slides 81–83.', 'Xem trước slide 81–83.', kind='concept')]),
+         ]),
     S(68, ('Particle size distribution: Junge law and the attenuation slope', 'Phân bố kích thước hạt: luật Junge và độ dốc suy giảm'),
       '"What about size?" The particle size distribution is a power law\n\n' r'$$N(D)=N_0\left(\frac{D}{D_0}\right)^{-\xi}$$' '\n\n' 'and the attenuation spectrum is\n\n' r'$$c_p(\lambda)=A\,\lambda^{-\gamma}$$' '\n\n' 'Left, bottom (Loisel et al., 2006): (b) measured density in µm⁻¹ ml⁻¹ against diameter from 0.1 to 100 µm, with the fits\n\n' r'$$y=6542\,x^{-3.14},\quad R^{2}=0.98$$' '\n\n' 'and\n\n' r'$$y=4482\,x^{-6.33},\quad R^{2}=0.99$$' '\n\n' '(c) a histogram of the size slope for 0.6–1.0 µm (mode 5–7) and 1.0–17 µm (mode 3). '
       'Right (Boss et al., 2001): the size slope ξ against the attenuation spectral slope γ (0 to 2), with curves for relative refractive indices of 1.02 and 1.2 almost on the line\n\n' r'$$\xi=\gamma+3$$' '\n\n' 'the better fit for small γ is\n\n' r'$$\xi=\gamma+3-0.5\,\exp(-6\gamma)$$' '\n\n' 'The printed formulas (checked at 300 dpi) are these two, the first one labelled "Mie scattering theory".\n\n'
@@ -232,28 +234,13 @@ SLIDES = [
       'Wozniak và cs. (2010): số mũ phổ η, từ khoảng −1,1 tới +0,4, theo đường kính thể tích trung vị D_V50 từ 1 tới 100 µm, với hai xu hướng tuyến tính: kích thước trung vị càng lớn thì η càng ít âm. '
       'Slide không nói η thuộc hệ số nào nên ta không dùng định lượng.\n\n'
       'Thông điệp: độ dốc phổ của một hệ số kiểu tán xạ là chỉ số về kích thước của hạt.', v=3,
-      ex=[E('If η were the exponent of a power law in the ratio of λ to 550 nm for a scattering-type coefficient, compare the 440-to-550 nm change for η of −1.1 (small particles) and η of +0.4 (large particles). (Hypothetical use of the range on the slide.)',
-            'Nếu η là số mũ của luật lũy thừa theo tỉ số λ trên 550 nm của một hệ số kiểu tán xạ, so sánh sự thay đổi từ 550 tới 440 nm cho η bằng −1,1 (hạt nhỏ) và η bằng +0,4 (hạt lớn). (Dùng giả định khoảng giá trị trên slide.)',
-            r'(0.8)^{-1.1}=1.28,\qquad (0.8)^{+0.4}=0.91',
-            'For small particles the coefficient rises by 28 % towards the blue; for large ones it falls by 9 %. A blue-to-green ratio therefore points to the size of the particles.',
-            'Với hạt nhỏ hệ số tăng 28 % về phía lam; với hạt lớn nó giảm 9 %. Tỉ số lam trên lục vì vậy chỉ ra kích thước của hạt.',
-            chk=['close(0.8**-1.1, 1.278, 0.001)', 'close(0.8**0.4, 0.915, 0.001)'])]),
+      ex=[]),
     S(70, ('IOPs versus size: profiles of γ, mean diameter and Junge exponent', 'IOP theo kích thước: mặt cắt của γ, đường kính trung bình và số mũ Junge'),
       'The title in French is "Tailles" (sizes). Vertical profiles from 0 to 200 m at three sites (UPW, DYF and MIO) of the attenuation spectral slope γ (reversed axis, 0 to 3), the mean particle diameter d_mean (3.0 to 4.5 µm) and the Junge exponent j (3 to 6), measured with an ac-9 and a HIAC counter. '
       'The caption says that the standard deviations of the hyperbolic-model adjustments, of the form\n\n' r'$$c_p(\lambda)=\alpha\,\lambda^{-\gamma}$$' '\n\n' 'are given each 10 m for UPW and each 25 m for DYF and MIO. Values are read from the graphs.',
       'Tiêu đề bằng tiếng Pháp là “Tailles” (kích thước). Các mặt cắt thẳng đứng từ 0 tới 200 m tại ba địa điểm (UPW, DYF và MIO) của độ dốc phổ suy giảm γ (trục đảo, 0 tới 3), đường kính hạt trung bình d_mean (3,0 tới 4,5 µm) và số mũ Junge j (3 tới 6), đo bằng ac-9 và máy đếm HIAC. '
       'Chú thích nói rằng độ lệch chuẩn của các phép khớp mô hình hypebol, có dạng\n\n' r'$$c_p(\lambda)=\alpha\,\lambda^{-\gamma}$$' '\n\n' 'được cho mỗi 10 m với UPW và mỗi 25 m với DYF và MIO. Các giá trị đọc từ đồ thị.', v=2,
-      ex=[E('At a depth where the profiles give γ of 0.8, compute the Junge exponent j from the relation\n\n' r'$$\xi=\gamma+3$$' '\n\n' 'and check it lies in the printed range 3 to 6.',
-            'Ở độ sâu mà các mặt cắt cho γ bằng 0,8, tính số mũ Junge j từ quan hệ\n\n' r'$$\xi=\gamma+3$$' '\n\n' 'và kiểm tra nó nằm trong khoảng in 3 tới 6.',
-            r'j=\gamma+3=3.8',
-            r'$$0.8+3=3.8$$' '\n\n' 'This is inside the range 3–6 of the slide (j is the same quantity as ξ here).',
-            r'$$0.8+3=3.8$$' '\n\n' 'Giá trị này nằm trong khoảng 3–6 của slide (j là cùng đại lượng với ξ ở đây).',
-            chk=['close(0.8+3, 3.8, 1e-12)']),
-         E('Why is the axis of γ drawn reversed (0 at the top of the scale)?',
-           'Vì sao trục của γ được vẽ đảo (0 ở đầu thang)?',
-           ('So that a larger γ (more small particles) is plotted the same way as a larger Junge exponent, and the three curves can be compared directly; the slide does not explain it, this is our interpretation.',
-            'Để γ lớn hơn (nhiều hạt nhỏ hơn) được vẽ cùng hướng với số mũ Junge lớn hơn và ba đường cong so sánh trực tiếp được; slide không giải thích, đây là cách hiểu của chúng ta.'),
-           'Only a plausible reading.', 'Chỉ là cách hiểu hợp lý.', kind='concept')]),
+      ex=[]),
     S(71, ('The backscattering ratio depends on refractive index first and size second', 'Tỉ số tán xạ ngược phụ thuộc chiết suất trước, kích thước sau'),
       'Loisel et al. (2007). Right: b_bp/b_p (0 to 0.05) against ξ (2.5 to 4.5), the slope of the Junge size distribution, with contour lines of the relative refractive index n from 1.02 to 1.20; triangles are samples with high POC/Chl and dots with low POC/Chl. '
       'For a given ξ the ratio increases with n; the high POC/Chl samples sit at higher ratios (0.015–0.035) than the low POC/Chl ones (about 0.005–0.015). '
@@ -265,13 +252,7 @@ SLIDES = [
       'Thông điệp: tỉ số tán xạ ngược chủ yếu do thành phần của hạt (chiết suất) quyết định, và chỉ thứ yếu do kích thước.', v=3,
       why=('This is the link that lets b_bp/b_p be used as an index of the nature of the particles: organic (low n) or mineral (high n).',
            'Đây là mối liên hệ cho phép dùng b_bp/b_p như chỉ số bản chất của hạt: hữu cơ (n thấp) hay khoáng (n cao).'),
-      ex=[E('Take a typical ratio of 0.025 for high POC/Chl samples and 0.010 for low POC/Chl samples (mid-values read from the graph). What is the ratio of the two, and what is b_bp for b_p of 0.30 m⁻¹ in each case?',
-            'Lấy tỉ số điển hình 0,025 cho mẫu POC/Chl cao và 0,010 cho mẫu POC/Chl thấp (giá trị giữa đọc từ đồ thị). Tỉ số giữa hai giá trị là bao nhiêu, và b_bp với b_p bằng 0,30 m⁻¹ trong mỗi trường hợp là bao nhiêu?',
-            r'\frac{0.025}{0.010}=2.5;\qquad b_{bp}=0.0075\ \text{and}\ 0.0030\,\mathrm{m^{-1}}',
-            'The ratio is 2.5. With b_p of 0.30 m⁻¹ the backscattering is\n\n' r'$$b_{bp}=0.025\times0.30=0.0075\,\mathrm{m^{-1}},\qquad 0.010\times0.30=0.0030\,\mathrm{m^{-1}}$$' '\n\n' 'The second set of values is the one that fits the oceanic waters where the refractive index is low.',
-            'Tỉ số là 2,5. Với b_p bằng 0,30 m⁻¹ tán xạ ngược là\n\n' r'$$b_{bp}=0.025\times0.30=0.0075\,\mathrm{m^{-1}},\qquad 0.010\times0.30=0.0030\,\mathrm{m^{-1}}$$' '\n\n' 'Bộ giá trị thứ hai là bộ phù hợp với nước đại dương, nơi chiết suất thấp.',
-            chk=['close(0.025/0.010, 2.5, 1e-12)', 'close(0.025*0.30, 0.0075, 1e-12)', 'close(0.010*0.30, 0.0030, 1e-12)']),
-         E('Using slide 57 (phytoplankton backscatter more than Mie predicts) and slide 71 together, what do you expect for b_bp/b_p during a bloom compared with a sediment-resuspension event?',
+      ex=[E('Using slide 57 (phytoplankton backscatter more than Mie predicts) and slide 71 together, what do you expect for b_bp/b_p during a bloom compared with a sediment-resuspension event?',
            'Kết hợp slide 57 (thực vật phù du tán xạ ngược nhiều hơn Mie dự đoán) và slide 71, bạn kỳ vọng b_bp/b_p trong một đợt nở hoa so với một sự kiện tái lơ lửng trầm tích thế nào?',
            ('Lower for the bloom (organic, low refractive index, slide 71) and higher for resuspended minerals (high index); this matches slide 84, where the ratio is low in the bloom and high in the nepheloid layer.',
             'Thấp hơn cho đợt nở hoa (hữu cơ, chiết suất thấp, slide 71) và cao hơn cho khoáng tái lơ lửng (chiết suất cao); điều này khớp với slide 84, nơi tỉ số thấp trong đợt nở hoa và cao trong lớp nepheloid.'),

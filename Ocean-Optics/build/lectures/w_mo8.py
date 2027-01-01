@@ -77,12 +77,7 @@ SLIDES = [
       'Hình 3: ảnh MODIS-Aqua ngày 30 tháng 1 năm 2007 lúc 12:00 cho vùng triển khai glider ngoài khơi Nice; (a) phân bố chlorophyll a (thang màu khoảng 0,1 tới 0,45 mg m⁻³) và (b) nhiệt độ bề mặt biển (khoảng 11,5 tới 15,5 °C). '
       'Quỹ đạo thực của glider là đường đen liền (đứt ở nơi glider ở mặt nước); đường đỏ là hình chiếu của quỹ đạo; đồ thị que là vận tốc ADCP ngang trung bình trên lớp 20–150 m (thang 30 cm s⁻¹), với thanh tỉ lệ 10 km. '
       'Các bản đồ cho thấy một cấu trúc chlorophyll và SST mà glider cắt ngang.', v=2,
-      ex=[E('The SST scale of panel (b) goes from 11.5 to 15.5 °C. What is the range, and what temperature change per kilometre would a front of 2 °C over 10 km (the scale bar) represent?',
-            'Thang SST của ô (b) đi từ 11,5 tới 15,5 °C. Khoảng là bao nhiêu, và một front 2 °C trên 10 km (thanh tỉ lệ) ứng với thay đổi nhiệt độ bao nhiêu trên mỗi km?',
-            r'15.5-11.5=4\,{}^{\circ}\mathrm{C},\qquad \frac{2\,{}^{\circ}\mathrm{C}}{10\,\mathrm{km}}=0.2\,{}^{\circ}\mathrm{C\,km^{-1}}',
-            'The scale covers 4 °C. A front of 2 °C over 10 km is a gradient of 0.2 °C per km, which a satellite pixel of about 1 km can resolve but a ship cannot map in a day. The 2 °C over 10 km is our example, not a reading of the image.',
-            'Thang bao phủ 4 °C. Một front 2 °C trên 10 km là gradient 0,2 °C trên mỗi km, mà một điểm ảnh vệ tinh khoảng 1 km phân giải được nhưng một tàu không vẽ được trong một ngày. 2 °C trên 10 km là ví dụ của chúng ta, không phải số đọc từ ảnh.',
-            chk=['close(15.5-11.5, 4, 1e-12)', 'close(2/10, 0.2, 1e-12)'])]),
+      ex=[]),
     S(109, ('Glider sections across the front', 'Các mặt cắt glider qua front'),
       'The glider sections between the marginal zone (MF) and the frontal/central zone (FC), 0 to 250 m: (a) the ADCP currents in cm s⁻¹ (colour scale 0 to 60), (b) the density anomaly δ in kg m⁻³ (28.4 to 29), (c) the salinity (38.2 to 38.5), (f) the chlorophyll a in mg m⁻³ (0.1 to 0.7) and (g) the CDOM in relative units (3.2 to 4). '
       'The vertical lines mark MF and FC. The isopycnals slope across the front, the current is a jet at the front and the chlorophyll and CDOM structures follow the same front.\n\n'
@@ -90,17 +85,7 @@ SLIDES = [
       'Các mặt cắt glider giữa vùng biên (MF) và vùng front/trung tâm (FC), 0 tới 250 m: (a) dòng ADCP đơn vị cm s⁻¹ (thang màu 0 tới 60), (b) dị thường mật độ δ đơn vị kg m⁻³ (28,4 tới 29), (c) độ mặn (38,2 tới 38,5), (f) chlorophyll a đơn vị mg m⁻³ (0,1 tới 0,7) và (g) CDOM theo đơn vị tương đối (3,2 tới 4). '
       'Các đường thẳng đứng đánh dấu MF và FC. Các mặt đẳng mật độ nghiêng qua front, dòng chảy là một tia ở front và các cấu trúc chlorophyll và CDOM đi theo cùng front.\n\n'
       'Thông điệp: một glider cho, dọc cùng một quỹ đạo, vật lý (dòng, mật độ, độ mặn) và quang sinh học (chlorophyll, CDOM) với độ phân giải thẳng đứng mà không vệ tinh nào cho được.', v=3,
-      ex=[E('The density anomaly scale of panel (b) runs from 28.4 to 29 kg m⁻³ and the salinity scale of panel (c) from 38.2 to 38.5. Give the range of each and the ratio of the two ranges.',
-            'Thang dị thường mật độ của ô (b) chạy từ 28,4 tới 29 kg m⁻³ và thang độ mặn của ô (c) từ 38,2 tới 38,5. Cho khoảng của mỗi thang và tỉ số hai khoảng.',
-            r'\begin{aligned}\text{density anomaly: }&29-28.4=0.6\,\mathrm{kg\,m^{-3}}\\ \text{salinity: }&38.5-38.2=0.3\\ \text{ratio: }&\frac{0.6}{0.3}=2\end{aligned}',
-            'The ranges are\n\n'
-            r'$$29-28.4=0.6\,\mathrm{kg\,m^{-3}},\qquad 38.5-38.2=0.3$$' '\n\n'
-            'Salinity variations of 0.3 are therefore associated with density variations of 0.6 kg m⁻³ in this window; the rest comes from temperature (not plotted in this slide).',
-            'Các khoảng là\n\n'
-            r'$$29-28.4=0.6\,\mathrm{kg\,m^{-3}},\qquad 38.5-38.2=0.3$$' '\n\n'
-            'Vì vậy biến thiên độ mặn 0,3 gắn với biến thiên mật độ 0,6 kg m⁻³ trong cửa sổ này; phần còn lại do nhiệt độ (không vẽ trong slide này).',
-            chk=['close(29-28.4, 0.6, 1e-12)', 'close(38.5-38.2, 0.3, 1e-12)']),
-         E('Why is the glider section more informative than the satellite map of slide 108 for the question of what happens below the surface?',
+      ex=[E('Why is the glider section more informative than the satellite map of slide 108 for the question of what happens below the surface?',
            'Vì sao mặt cắt glider cho nhiều thông tin hơn bản đồ vệ tinh ở slide 108 với câu hỏi điều gì xảy ra dưới mặt nước?',
            ('The satellite sees only the first optical depth; the glider gives the vertical structure of currents, density, salinity, chlorophyll and CDOM down to 250 m along the track.',
             'Vệ tinh chỉ thấy độ sâu quang học đầu tiên; glider cho cấu trúc thẳng đứng của dòng chảy, mật độ, độ mặn, chlorophyll và CDOM tới 250 m dọc quỹ đạo.'),
@@ -121,17 +106,7 @@ SLIDES = [
       'Hình 2 của bài báo. (a) Các giá trị trung vị của huỳnh quang chưa hiệu chỉnh ở lớp gần mặt (0–5 m) của đợt triển khai tháng 4 năm 2002. (b) Mặt cắt độ sâu của huỳnh quang chlorophyll-a và (c) của tán xạ ngược quang học b_bp(700), với đường hồng cho độ sâu lớp xáo trộn, cho các ngày trong năm 112 tới 118. '
       'Các mũi tên chỉ các vùng có huỳnh quang gần mặt giảm do dập tắt ban ngày; các đường đứt ở nửa đêm làm mốc thời gian. Huỳnh quang ở ô (a) giảm mỗi ngày trong khi tán xạ ngược ở (c) không theo nó.\n\n'
       'Thông điệp: so sánh với tán xạ ngược, không bị dập tắt ảnh hưởng, giúp xác định sự giảm huỳnh quang là dập tắt chứ không phải mất thực vật phù du.', v=3,
-      ex=[E('The year days 112 to 118 of 2002 (not a leap year) correspond to which calendar dates?',
-            'Các ngày trong năm 112 tới 118 của năm 2002 (không nhuận) ứng với những ngày lịch nào?',
-            r'\text{day }112=22\ \text{April},\qquad \text{day }118=28\ \text{April}',
-            'January 1 is day 1, so day 112 is January 1 plus\n\n'
-            r'$$112-1=111$$' '\n\n'
-            'days, that is 22 April 2002; day 118 is 28 April. It is the week of the April 2002 deployment named in the caption.',
-            '1 tháng 1 là ngày 1, nên ngày 112 là 1 tháng 1 cộng\n\n'
-            r'$$112-1=111$$' '\n\n'
-            'ngày, tức 22 tháng 4 năm 2002; ngày 118 là 28 tháng 4. Đó là tuần của đợt triển khai tháng 4 năm 2002 nêu trong chú thích.',
-            chk=['(__import__("datetime").date(2002,1,1)+__import__("datetime").timedelta(days=111)).isoformat() == "2002-04-22"', '(__import__("datetime").date(2002,1,1)+__import__("datetime").timedelta(days=117)).isoformat() == "2002-04-28"']),
-         E('Why is the backscattering a useful reference to interpret a fluorescence drop?',
+      ex=[E('Why is the backscattering a useful reference to interpret a fluorescence drop?',
            'Vì sao tán xạ ngược là tham chiếu hữu ích để diễn giải sự giảm huỳnh quang?',
            ('It follows the particle load and does not depend on the photoprotective response: if the fluorescence falls while b_bp does not, the fall is quenching and not a loss of cells.',
             'Nó theo lượng hạt và không phụ thuộc đáp ứng bảo vệ quang: nếu huỳnh quang giảm mà b_bp không giảm thì đó là dập tắt chứ không phải mất tế bào.'),
@@ -233,24 +208,13 @@ SLIDES = [
       'The idea is to use marine mammals as platforms that go where ships and floats cannot.',
       'Tiêu đề “Các nền tảng sinh địa hóa / quang sinh học khác” và ảnh một con hải cẩu voi, với một thẻ nhỏ cạnh đồng xu một euro làm tỉ lệ. Bộ cảm biến đủ nhỏ để dán lên đầu con vật. '
       'Ý tưởng là dùng động vật biển có vú làm nền tảng đi tới nơi tàu và float không tới được.', v=1,
-      ex=[E('The tag is shown next to a 1-euro coin (diameter 23.25 mm, a value we quote from general knowledge, not from the slide). If the tag is about twice the width of the coin, estimate its width.',
-            'Thẻ được chụp cạnh một đồng 1 euro (đường kính 23,25 mm, giá trị ta trích từ kiến thức chung, không phải từ slide). Nếu thẻ rộng khoảng gấp đôi đồng xu, ước lượng bề rộng của nó.',
-            r'2\times23.25=46.5\,\mathrm{mm}',
-            'A width of about 4.7 cm: a few centimetres, which is why it can be carried by an animal. The factor 2 is a visual estimate and only an order of magnitude.',
-            'Bề rộng khoảng 4,7 cm: vài xentimét, đó là lý do một con vật mang được. Hệ số 2 là ước lượng bằng mắt và chỉ là bậc độ lớn.',
-            chk=['close(2*23.25, 46.5, 1e-9)'])]),
+      ex=[]),
     S(120, ('Seal-borne profiles of temperature and chlorophyll', 'Các mặt cắt nhiệt độ và chlorophyll do hải cẩu mang'),
       'Left: a seal with a tag, and two globes showing the tracks of the animals around the Antarctic and the Southern Ocean. Right: two time–depth sections over about 100 days: the temperature from −2 to 12 °C down to about 1500 m, and the chlorophyll a from 0 to 3 mg m⁻³ in the upper 250 m. Values are read from the colour bars.\n\n'
       'Message: animals sample the polar regions that are inaccessible to floats and ships, and give a long time series of the structure of the water column.',
       'Trái: một con hải cẩu gắn thẻ, và hai quả cầu cho các vệt di chuyển của động vật quanh Nam Cực và Nam Đại Dương. Phải: hai mặt cắt thời gian–độ sâu trong khoảng 100 ngày: nhiệt độ từ −2 tới 12 °C tới khoảng 1500 m, và chlorophyll a từ 0 tới 3 mg m⁻³ ở 250 m trên cùng. Các giá trị đọc từ thanh màu.\n\n'
       'Thông điệp: động vật lấy mẫu các vùng cực mà float và tàu không tới được, và cho chuỗi thời gian dài về cấu trúc cột nước.', v=2,
-      ex=[E('Over about 100 days a seal makes about 1000 dives to 500 m or more (our assumption). How many profiles per day is that, and how does it compare with a float cycle of 10 days?',
-            'Trong khoảng 100 ngày một con hải cẩu thực hiện khoảng 1000 lần lặn tới 500 m hoặc hơn (giả định của chúng ta). Đó là bao nhiêu mặt cắt mỗi ngày, và so với chu kỳ float 10 ngày thì thế nào?',
-            r'\begin{aligned}\text{seal: }&\frac{1000}{100}=10\ \text{profiles per day}\\ \text{float: }&\frac{1}{10}=0.1\ \text{profiles per day}\end{aligned}',
-            'Ten per day against one every ten days: a factor of 100 more profiles in the same time, but along the path of the animal and not uniformly in space. The number of dives is an illustration, not a value from the slide.',
-            'Mười mỗi ngày so với một mỗi mười ngày: nhiều gấp 100 lần mặt cắt trong cùng thời gian, nhưng dọc đường đi của con vật và không đều về không gian. Số lần lặn chỉ là minh họa, không phải giá trị từ slide.',
-            chk=['close(1000/100, 10, 1e-12)', 'close(10/(1/10), 100, 1e-9)']),
-         E('Why can a seal sample places that a float cannot?',
+      ex=[E('Why can a seal sample places that a float cannot?',
            'Vì sao hải cẩu lấy mẫu được những nơi float không làm được?',
            ('It moves actively, including under the sea ice and to the polar areas inaccessible to floats and ships; a float only drifts with the currents and cannot communicate when under ice.',
             'Nó di chuyển chủ động, kể cả dưới băng biển và tới các vùng cực mà float và tàu không tới được; float chỉ trôi theo dòng và không truyền thông được khi ở dưới băng.'),

@@ -65,17 +65,7 @@ SLIDES = [
       'Việc so sánh hai nửa triệu là điểm chính của slide: vệ tinh làm trong nửa phút điều mà tàu làm trong một thế kỷ.', v=3,
       why=('It is the quantitative argument for satellites and later for autonomous platforms: the ocean is undersampled by ships.',
            'Đây là lập luận định lượng cho vệ tinh và sau đó cho các nền tảng tự hành: đại dương bị tàu lấy mẫu thiếu.'),
-      ex=[E('Using the two numbers of the slide (about 500 000 observations in 100 years of field data, and about 500 000 every 30 seconds for SeaWiFS), how many seconds of SeaWiFS correspond to the whole century of field data?',
-            'Dùng hai con số của slide (khoảng 500 000 quan trắc trong 100 năm dữ liệu thực địa, và khoảng 500 000 mỗi 30 giây với SeaWiFS), bao nhiêu giây của SeaWiFS tương ứng với cả thế kỷ dữ liệu thực địa?',
-            r'\frac{500\,000}{500\,000}\times30\,\mathrm{s}=30\,\mathrm{s}',
-            'The two sets have the same size, so one SeaWiFS batch of 30 s equals the whole century. In one day there are\n\n'
-r'$$\frac{86\,400}{30}=2\,880$$' '\n\n'
-'such batches, about 1.44 billion observations.',
-            'Hai tập có cùng cỡ, nên một lô 30 giây của SeaWiFS bằng cả thế kỷ. Trong một ngày có\n\n'
-r'$$\frac{86\,400}{30}=2\,880$$' '\n\n'
-'lô như vậy, khoảng 1,44 tỉ quan trắc.',
-            chk=['close(500000/500000*30, 30, 1e-9)', 'close(86400/30, 2880, 1e-9)', 'close(86400/30*500000, 1.44e9, 1e3)']),
-         E('Give two limits of the field compilation shown by the maps.',
+      ex=[E('Give two limits of the field compilation shown by the maps.',
            'Nêu hai hạn chế của bộ dữ liệu thực địa mà các bản đồ cho thấy.',
            ('Large geographical gaps and a strong spatial and temporal bias (the slide says "pin-pricks").',
             'Các khoảng trống địa lý lớn và thiên lệch mạnh về không gian và thời gian (slide nói “vết kim châm”).'),
@@ -251,17 +241,7 @@ r'$$P=90\,\%,\qquad Y=5\,\%,\qquad S=5\,\%$$' '\n\n'
       'Bốn bản đồ toàn cầu (xuân 2003, hè 2003, thu 2003 và đông 2004) của Matsushita và cs. (2012) phân loại đại dương thành nước Case 1 (xanh lam) và nước Case 2 (xanh lục); đất liền màu xám nhạt. '
       'Tỉ lệ nước Case 1 được ghi là 83 % vào mùa xuân, 81 % vào mùa hè và 87 % cả mùa thu lẫn mùa đông. Các vùng Case 2 màu xanh lục chủ yếu dọc bờ biển và ở vĩ độ cao.\n\n'
       'Thông điệp: phần lớn đại dương là Case 1, nhưng các vùng Case 2 là nơi con người sống và đánh cá, và là nơi các thuật toán chuẩn kém tin cậy nhất.', v=2,
-      ex=[E('Average the four printed percentages of Case 1 waters and give the share of Case 2 waters as the complement.',
-            'Lấy trung bình bốn tỉ lệ nước Case 1 được ghi và cho tỉ lệ nước Case 2 là phần bù.',
-            r'\begin{aligned}\frac{83+81+87+87}{4}&=84.5\,\%\\ 100\,\%-84.5\,\%&=15.5\,\%\end{aligned}',
-            'The four percentages add up to 338, and the mean and its complement are\n\n'
-r'$$\begin{aligned}83+81+87+87&=338\\ \frac{338}{4}&=84.5\,\%\\ 100\,\%-84.5\,\%&=15.5\,\%\end{aligned}$$' '\n\n'
-'This is a simple mean of the four seasons, not an area-weighted value.',
-            'Bốn tỉ lệ cộng lại là 338, còn trung bình và phần bù của nó là\n\n'
-r'$$\begin{aligned}83+81+87+87&=338\\ \frac{338}{4}&=84.5\,\%\\ 100\,\%-84.5\,\%&=15.5\,\%\end{aligned}$$' '\n\n'
-'Đây là trung bình đơn giản của bốn mùa, không có trọng số theo diện tích.',
-            chk=['close((83+81+87+87)/4, 84.5, 1e-9)', 'close(100-84.5, 15.5, 1e-9)']),
-         E('Where are the Case 2 waters found on the maps?', 'Các vùng nước Case 2 nằm ở đâu trên bản đồ?',
+      ex=[E('Where are the Case 2 waters found on the maps?', 'Các vùng nước Case 2 nằm ở đâu trên bản đồ?',
            ('Mostly along the coasts and at high latitudes.', 'Chủ yếu dọc bờ biển và ở vĩ độ cao.'),
            'The green areas.', 'Các vùng màu xanh lục.', kind='concept')]),
     S(16, ('Optical water classes', 'Các lớp nước quang học'),
@@ -353,7 +333,13 @@ r'$$\begin{aligned}c&=0.05+0.20=0.25\,\mathrm{m^{-1}}\\ \frac{b}{c}&=\frac{0.20}
            'Suy giảm là tổng còn albedo là tỉ số:\n\n'
 r'$$\begin{aligned}c&=0.05+0.20=0.25\,\mathrm{m^{-1}}\\ \frac{b}{c}&=\frac{0.20}{0.25}=0.80\end{aligned}$$' '\n\n'
 'Tỉ số này nói rằng 80 % tương tác là tán xạ (giá trị thường gặp ở nước đục; số là của chúng ta).',
-           chk=['close(0.05+0.20, 0.25, 1e-12)', 'close(0.20/0.25, 0.80, 1e-12)'])]),
+           chk=['close(0.05+0.20, 0.25, 1e-12)', 'close(0.20/0.25, 0.80, 1e-12)']),
+         E('Show that the backscattering fraction of any volume scattering function that is symmetric about 90 degrees is one half. Check it numerically with β(θ) proportional to 1 + k cos²θ, k = 0.835 (pure sea water), by summing the integrand over the backward half and over the whole sphere.',
+           'Chứng minh rằng tỉ lệ tán xạ ngược của mọi hàm tán xạ thể tích đối xứng quanh 90 độ bằng một nửa. Kiểm tra bằng số với β(θ) tỉ lệ với 1 + k cos²θ, k = 0,835 (nước biển tinh khiết), bằng cách cộng tích phân trên nửa sau và trên toàn bộ.',
+           r'\frac{b_b}{b}=\frac{\int_{\pi/2}^{\pi}\beta\sin\theta\,d\theta}{\int_{0}^{\pi}\beta\sin\theta\,d\theta}=\frac12',
+           'If β(π − θ) = β(θ), the substitution θ → π − θ maps the backward integral onto the forward one:\n\n' r'$$\int_{\pi/2}^{\pi}\beta(\theta)\sin\theta\,d\theta=\int_{0}^{\pi/2}\beta(\theta)\sin\theta\,d\theta$$' '\n\nso each half is half of the total and b_b/b = 1/2. A midpoint sum with 2000 steps of the backward half and 4000 steps of the whole range gives 0.500000 for k = 0.835, the value used in the Morel formula of slide 20. Particles break the symmetry (slide 46), which is why their b_b/b is only a few percent.',
+           'Nếu β(π − θ) = β(θ), phép thế θ → π − θ đưa tích phân nửa sau về tích phân nửa trước:\n\n' r'$$\int_{\pi/2}^{\pi}\beta(\theta)\sin\theta\,d\theta=\int_{0}^{\pi/2}\beta(\theta)\sin\theta\,d\theta$$' '\n\nnên mỗi nửa bằng một nửa tổng và b_b/b = 1/2. Tổng điểm giữa với 2000 bước cho nửa sau và 4000 bước cho cả đoạn cho 0,500000 với k = 0,835, giá trị dùng trong công thức Morel của slide 20. Hạt phá vỡ tính đối xứng (slide 46), vì vậy b_b/b của chúng chỉ vài phần trăm.',
+           chk=['close(sum(sin(t)*(1+0.835*cos(t)**2) for t in [pi/2+(i+0.5)*(pi/2)/2000 for i in range(2000)])/sum(sin(t)*(1+0.835*cos(t)**2) for t in [(i+0.5)*pi/4000 for i in range(4000)]), 0.5, 1e-6)'])]),
     S(19, ('Additivity of the IOPs', 'Tính cộng của các IOP'),
       'Because IOPs are additive, each one is the sum of the contributions of the components: the absorption adds the terms of water, coloured dissolved matter, phytoplankton and non-algal particles, the scattering adds water and particles, and the backscattering likewise:\n\n'
 r'$$\begin{aligned}a&=a_w+a_{\mathrm{CDOM}}+a_{\mathrm{ph}}+a_{\mathrm{NAP}}\\ b&=b_w+b_p\\ b_b&=b_{bw}+b_{bp}\end{aligned}$$' '\n\n'
