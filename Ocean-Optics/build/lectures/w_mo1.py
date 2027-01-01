@@ -67,9 +67,13 @@ SLIDES = [
            'Đây là lập luận định lượng cho vệ tinh và sau đó cho các nền tảng tự hành: đại dương bị tàu lấy mẫu thiếu.'),
       ex=[E('Using the two numbers of the slide (about 500 000 observations in 100 years of field data, and about 500 000 every 30 seconds for SeaWiFS), how many seconds of SeaWiFS correspond to the whole century of field data?',
             'Dùng hai con số của slide (khoảng 500 000 quan trắc trong 100 năm dữ liệu thực địa, và khoảng 500 000 mỗi 30 giây với SeaWiFS), bao nhiêu giây của SeaWiFS tương ứng với cả thế kỷ dữ liệu thực địa?',
-            r'\frac{500\,000}{500\,000}\times 30\ \text{s}=30\ \text{s}',
-            'The two sets have the same size, so one SeaWiFS batch of 30 s equals the whole century. In one day there are 86 400 / 30 = 2 880 such batches, about 1.44 billion observations.',
-            'Hai tập có cùng cỡ, nên một lô 30 giây của SeaWiFS bằng cả thế kỷ. Trong một ngày có 86 400 / 30 = 2 880 lô như vậy, khoảng 1,44 tỉ quan trắc.',
+            r'\frac{500\,000}{500\,000}\times30\,\mathrm{s}=30\,\mathrm{s}',
+            'The two sets have the same size, so one SeaWiFS batch of 30 s equals the whole century. In one day there are\n\n'
+r'$$\frac{86\,400}{30}=2\,880$$' '\n\n'
+'such batches, about 1.44 billion observations.',
+            'Hai tập có cùng cỡ, nên một lô 30 giây của SeaWiFS bằng cả thế kỷ. Trong một ngày có\n\n'
+r'$$\frac{86\,400}{30}=2\,880$$' '\n\n'
+'lô như vậy, khoảng 1,44 tỉ quan trắc.',
             chk=['close(500000/500000*30, 30, 1e-9)', 'close(86400/30, 2880, 1e-9)', 'close(86400/30*500000, 1.44e9, 1e3)']),
          E('Give two limits of the field compilation shown by the maps.',
            'Nêu hai hạn chế của bộ dữ liệu thực địa mà các bản đồ cho thấy.',
@@ -80,20 +84,36 @@ SLIDES = [
     S(5, ('The radiative transfer equation', 'Phương trình truyền bức xạ'),
       'The radiative transfer equation is the theoretical frame to understand the interaction of light and matter in the water body. '
       'The sketch shows a thin slab of thickness dr crossed by a radiance L in direction (θ, φ). Three processes change the beam: loss by absorption (a), loss by scattering out of the beam (b), and gain by scattering from another direction (θ′, φ′) into the beam (also b). '
-      'The brace on the right gives the bookkeeping rule: b + a = c. The equation as printed is dL/dr = −cL + 2π ∫ β L dω′ + S, where S is an internal source such as fluorescence.\n\n'
+      'The brace on the right gives the bookkeeping rule:\n\n'
+r'$$b+a=c$$' '\n\n'
+'The equation as printed is\n\n'
+r'$$\frac{dL}{dr}=-c\,L+2\pi\int\beta\,L\,\mathrm{d}\omega^{\prime}+S$$' '\n\n'
+'where S is an internal source such as fluorescence.\n\n'
       'Two remarks for the file. The title contains a typo ("is the water body" for "in the water body"). And the textbook writes the in-scattering integral without the factor 2π; we keep the slide form here and flag the difference.',
       'Phương trình truyền bức xạ là khung lý thuyết để hiểu sự tương tác giữa ánh sáng và vật chất trong khối nước. '
       'Hình phác cho một lớp mỏng dày dr bị xuyên qua bởi độ chói L theo hướng (θ, φ). Ba quá trình làm thay đổi chùm sáng: mất do hấp thụ (a), mất do tán xạ ra khỏi chùm (b), và thu do tán xạ từ hướng khác (θ′, φ′) vào chùm (cũng là b). '
-      'Dấu ngoặc nhọn bên phải cho quy tắc kế toán: b + a = c. Phương trình như in là dL/dr = −cL + 2π ∫ β L dω′ + S, trong đó S là nguồn nội tại như huỳnh quang.\n\n'
+      'Dấu ngoặc nhọn bên phải cho quy tắc kế toán:\n\n'
+r'$$b+a=c$$' '\n\n'
+'Phương trình như in là\n\n'
+r'$$\frac{dL}{dr}=-c\,L+2\pi\int\beta\,L\,\mathrm{d}\omega^{\prime}+S$$' '\n\n'
+'trong đó S là nguồn nội tại như huỳnh quang.\n\n'
       'Hai lưu ý cho file. Tiêu đề có lỗi chính tả (“is the water body” thay cho “in the water body”). Và sách giáo khoa viết tích phân tán xạ vào mà không có thừa số 2π; ở đây ta giữ dạng của slide và ghi nhận sự khác biệt.', v=3,
       why=('Every later slide of the course is a piece of this equation: a, b, β, and the light field L that the equation links.',
            'Mọi slide sau của môn học là một mảnh của phương trình này: a, b, β, và trường ánh sáng L mà phương trình nối lại.'),
       eq=['rte'],
-      ex=[E('Ignore the gain by scattering and the source. A collimated beam crosses 10 m of water with c = 0.15 m⁻¹. What fraction of the power is left?',
-            'Bỏ qua phần thu do tán xạ và nguồn. Một chùm song song đi qua 10 m nước có c = 0,15 m⁻¹. Còn lại bao nhiêu phần công suất?',
-            r'\frac{L(r)}{L(0)}=e^{-c\,r}=e^{-0.15\times10}=0.223',
-            'Without gain and source the equation becomes dL/dr = −cL, whose solution is an exponential: e^(−1.5) = 0.2231. About 22 % of the beam survives, 78 % is removed by absorption and scattering.',
-            'Khi không có phần thu và nguồn, phương trình thành dL/dr = −cL, nghiệm là hàm mũ: e^(−1,5) = 0,2231. Khoảng 22 % chùm sáng còn lại, 78 % bị lấy đi bởi hấp thụ và tán xạ.',
+      ex=[E('Ignore the gain by scattering and the source. A collimated beam crosses 10 m of water with an attenuation coefficient of 0.15 m⁻¹. What fraction of the power is left?',
+            'Bỏ qua phần thu do tán xạ và nguồn. Một chùm song song đi qua 10 m nước có hệ số suy giảm 0,15 m⁻¹. Còn lại bao nhiêu phần công suất?',
+            r'\frac{L(r)}{L(0)}=e^{-c\,r}=e^{-0.15\times10}\approx0.223',
+            'Without gain and source the equation becomes\n\n'
+r'$$\frac{dL}{dr}=-c\,L$$' '\n\n'
+'whose solution is an exponential:\n\n'
+r'$$\frac{L(r)}{L(0)}=e^{-c\,r}=e^{-1.5}=0.2231$$' '\n\n'
+'About 22 % of the beam survives, 78 % is removed by absorption and scattering.',
+            'Khi không có phần thu và nguồn, phương trình thành\n\n'
+r'$$\frac{dL}{dr}=-c\,L$$' '\n\n'
+'nghiệm là hàm mũ:\n\n'
+r'$$\frac{L(r)}{L(0)}=e^{-c\,r}=e^{-1.5}=0.2231$$' '\n\n'
+'Khoảng 22 % chùm sáng còn lại, 78 % bị lấy đi bởi hấp thụ và tán xạ.',
             chk=['close(exp(-0.15*10), 0.2231, 0.0001)']),
          E('Which three terms of the equation describe a loss, a gain and a source? Name the physical process of each.',
            'Ba số hạng nào của phương trình mô tả một mất mát, một phần thu và một nguồn? Nêu quá trình vật lý của từng số hạng.',
@@ -208,8 +228,12 @@ SLIDES = [
       'Thông điệp: ở nước Case 1 các tính chất quang học biến thiên cùng với thực vật phù du (đỉnh P); ở nước Case 2 chất vàng và vật chất lơ lửng biến thiên độc lập với thực vật phù du.', v=3,
       why=('Case 1 and Case 2 is the hypothesis behind every standard ocean colour product.',
            'Case 1 và Case 2 là giả thuyết đứng sau mọi sản phẩm màu đại dương chuẩn; đó là một khái niệm nền của môn học.'),
-      ex=[E('A water sample has the composition P = 90 %, Y = 5 %, S = 5 % on the ternary diagram. Which case is it, using the position of the top band of the slide?',
-            'Một mẫu nước có thành phần P = 90 %, Y = 5 %, S = 5 % trên giản đồ tam giác. Nó thuộc trường hợp nào, dựa vào vị trí dải trên cùng của slide?',
+      ex=[E('A water sample has the composition\n\n'
+r'$$P=90\,\%,\qquad Y=5\,\%,\qquad S=5\,\%$$' '\n\n'
+'on the ternary diagram. Which case is it, using the position of the top band of the slide?',
+            'Một mẫu nước có thành phần\n\n'
+r'$$P=90\,\%,\qquad Y=5\,\%,\qquad S=5\,\%$$' '\n\n'
+'trên giản đồ tam giác. Nó thuộc trường hợp nào, dựa vào vị trí dải trên cùng của slide?',
             ('Case 1: it lies near the P corner, inside the top band, where the optical properties covary with phytoplankton.',
              'Case 1: nó nằm gần đỉnh P, trong dải trên cùng, nơi các tính chất quang học biến thiên cùng với thực vật phù du.'),
             'The fractions are only an example of ours; the exact boundary of the band is not given in percent on the slide.',
@@ -229,9 +253,13 @@ SLIDES = [
       'Thông điệp: phần lớn đại dương là Case 1, nhưng các vùng Case 2 là nơi con người sống và đánh cá, và là nơi các thuật toán chuẩn kém tin cậy nhất.', v=2,
       ex=[E('Average the four printed percentages of Case 1 waters and give the share of Case 2 waters as the complement.',
             'Lấy trung bình bốn tỉ lệ nước Case 1 được ghi và cho tỉ lệ nước Case 2 là phần bù.',
-            r'\frac{83+81+87+87}{4}=84.5\ \%,\qquad 100-84.5=15.5\ \%',
-            'The sum is 338, divided by 4 it is 84.5 %. The complement is 15.5 %. This is a simple mean of the four seasons, not an area-weighted value.',
-            'Tổng là 338, chia 4 được 84,5 %. Phần bù là 15,5 %. Đây là trung bình đơn giản của bốn mùa, không có trọng số theo diện tích.',
+            r'\begin{aligned}\frac{83+81+87+87}{4}&=84.5\,\%\\ 100\,\%-84.5\,\%&=15.5\,\%\end{aligned}',
+            'The four percentages add up to 338, and the mean and its complement are\n\n'
+r'$$\begin{aligned}83+81+87+87&=338\\ \frac{338}{4}&=84.5\,\%\\ 100\,\%-84.5\,\%&=15.5\,\%\end{aligned}$$' '\n\n'
+'This is a simple mean of the four seasons, not an area-weighted value.',
+            'Bốn tỉ lệ cộng lại là 338, còn trung bình và phần bù của nó là\n\n'
+r'$$\begin{aligned}83+81+87+87&=338\\ \frac{338}{4}&=84.5\,\%\\ 100\,\%-84.5\,\%&=15.5\,\%\end{aligned}$$' '\n\n'
+'Đây là trung bình đơn giản của bốn mùa, không có trọng số theo diện tích.',
             chk=['close((83+81+87+87)/4, 84.5, 1e-9)', 'close(100-84.5, 15.5, 1e-9)']),
          E('Where are the Case 2 waters found on the maps?', 'Các vùng nước Case 2 nằm ở đâu trên bản đồ?',
            ('Mostly along the coasts and at high latitudes.', 'Chủ yếu dọc bờ biển và ở vĩ độ cao.'),
@@ -259,15 +287,23 @@ SLIDES = [
       eq=['iop_def'],
       ex=[E('A slab 0.10 m thick absorbs 2 % of the incident flux. Find a.',
             'Một lớp dày 0,10 m hấp thụ 2 % thông lượng tới. Tìm a.',
-            r'a=\frac{\Phi_a/\Phi_i}{\Delta r}=\frac{0.02}{0.10\ \text{m}}=0.20\ \text{m}^{-1}',
-            'The definition divides the absorbed fraction by the thickness: 0.02 / 0.10 = 0.20 m⁻¹. For a thin slab this is a good approximation; for a thick one use the exponential of slide 59.',
-            'Định nghĩa chia phần hấp thụ cho bề dày: 0,02 / 0,10 = 0,20 m⁻¹. Với lớp mỏng đây là xấp xỉ tốt; với lớp dày dùng hàm mũ của slide 59.',
+            r'a=\frac{\Phi_a/\Phi_i}{\Delta r}=\frac{0.02}{0.10\,\mathrm{m}}=0.20\,\mathrm{m^{-1}}',
+            'The definition divides the absorbed fraction by the thickness:\n\n'
+r'$$a=\frac{0.02}{0.10\,\mathrm{m}}=0.20\,\mathrm{m^{-1}}$$' '\n\n'
+'For a thin slab this is a good approximation; for a thick one use the exponential of slide 59.',
+            'Định nghĩa chia phần hấp thụ cho bề dày:\n\n'
+r'$$a=\frac{0.02}{0.10\,\mathrm{m}}=0.20\,\mathrm{m^{-1}}$$' '\n\n'
+'Với lớp mỏng đây là xấp xỉ tốt; với lớp dày dùng hàm mũ của slide 59.',
             chk='close(0.02/0.10, 0.20, 1e-9)'),
          E('The same slab scatters 0.001 % of the incident flux, 1e-5, into a solid angle of 0.01 sr at angle ψ. Find β(ψ).',
            'Cũng lớp đó tán xạ 0,001 % thông lượng tới, 1e-5, vào một góc khối 0,01 sr ở góc ψ. Tìm β(ψ).',
-           r'\beta=\frac{\Phi_s/\Phi_i}{\Delta r\,\Delta\Omega}=\frac{10^{-5}}{0.10\times0.01}=0.010\ \text{m}^{-1}\,\text{sr}^{-1}',
-           'Divide the scattered fraction by the thickness and by the solid angle: 1e-5 / (0.10 × 0.01) = 0.010 m⁻¹ sr⁻¹. The numbers are ours; they only illustrate the units.',
-           'Chia phần tán xạ cho bề dày và cho góc khối: 1e-5 / (0,10 × 0,01) = 0,010 m⁻¹ sr⁻¹. Các số là của chúng ta; chỉ để minh họa đơn vị.',
+           r'\beta=\frac{\Phi_s/\Phi_i}{\Delta r\,\Delta\Omega}=\frac{10^{-5}}{0.10\times0.01}=0.010\,\mathrm{m^{-1}\,sr^{-1}}',
+           'Divide the scattered fraction by the thickness and by the solid angle:\n\n'
+r'$$\beta=\frac{10^{-5}}{0.10\times0.01}=0.010\,\mathrm{m^{-1}\,sr^{-1}}$$' '\n\n'
+'The numbers are ours; they only illustrate the units.',
+           'Chia phần tán xạ cho bề dày và cho góc khối:\n\n'
+r'$$\beta=\frac{10^{-5}}{0.10\times0.01}=0.010\,\mathrm{m^{-1}\,sr^{-1}}$$' '\n\n'
+'Các số là của chúng ta; chỉ để minh họa đơn vị.',
            chk='close(1e-5/(0.10*0.01), 0.010, 1e-9)'),
          E('Why does a have the unit m⁻¹ while the VSF has m⁻¹ sr⁻¹?',
            'Vì sao a có đơn vị m⁻¹ còn VSF có m⁻¹ sr⁻¹?',
@@ -275,40 +311,74 @@ SLIDES = [
             'VSF còn được chia cho góc khối ΔΩ mà công suất tán xạ vào, tính bằng steradian.'),
            'Compare the two definitions.', 'So sánh hai định nghĩa.', kind='concept')]),
     S(18, ('The other IOPs derived from a and the VSF', 'Các IOP khác suy ra từ a và VSF'),
-      'All the other IOPs derive from a and β. The total scattering coefficient b is the integral of the VSF over all directions. With symmetry of revolution it becomes 2π times the integral of β(θ) sin θ dθ from 0 to π. '
-      'Splitting at 90 degrees gives the forward scattering b_f (0 to π/2) and the backscattering b_b (π/2 to π), with b = b_f + b_b. Finally the attenuation coefficient is the sum: c = a + b.\n\n'
+      'All the other IOPs derive from a and β. The total scattering coefficient b is the integral of the VSF over all directions. With symmetry of revolution it becomes\n\n'
+r'$$b=2\pi\int_0^{\pi}\beta(\theta)\sin\theta\,\mathrm{d}\theta$$' '\n\n'
+      'Splitting at 90 degrees gives the forward scattering b_f and the backscattering b_b, with the total as their sum:\n\n'
+r'$$\begin{aligned}b_f&=2\pi\int_0^{\pi/2}\beta(\theta)\sin\theta\,\mathrm{d}\theta\\ b_b&=2\pi\int_{\pi/2}^{\pi}\beta(\theta)\sin\theta\,\mathrm{d}\theta\\ b&=b_f+b_b\end{aligned}$$' '\n\n'
+'Finally the attenuation coefficient is the sum:\n\n'
+r'$$c=a+b$$' '\n\n'
       'The backscattering coefficient b_b is the one that matters most for ocean colour, because it is the part of the scattered light that can come back toward a sensor.',
-      'Mọi IOP khác đều suy ra từ a và β. Hệ số tán xạ toàn phần b là tích phân của VSF trên mọi hướng. Với đối xứng quay nó thành 2π nhân tích phân của β(θ) sin θ dθ từ 0 đến π. '
-      'Chia ở 90 độ cho tán xạ tiến b_f (0 tới π/2) và tán xạ ngược b_b (π/2 tới π), với b = b_f + b_b. Cuối cùng hệ số suy giảm là tổng: c = a + b.\n\n'
+      'Mọi IOP khác đều suy ra từ a và β. Hệ số tán xạ toàn phần b là tích phân của VSF trên mọi hướng. Với đối xứng quay nó thành\n\n'
+r'$$b=2\pi\int_0^{\pi}\beta(\theta)\sin\theta\,\mathrm{d}\theta$$' '\n\n'
+      'Chia ở 90 độ cho tán xạ tiến b_f và tán xạ ngược b_b, với b bằng tổng của chúng:\n\n'
+r'$$\begin{aligned}b_f&=2\pi\int_0^{\pi/2}\beta(\theta)\sin\theta\,\mathrm{d}\theta\\ b_b&=2\pi\int_{\pi/2}^{\pi}\beta(\theta)\sin\theta\,\mathrm{d}\theta\\ b&=b_f+b_b\end{aligned}$$' '\n\n'
+'Cuối cùng hệ số suy giảm là tổng:\n\n'
+r'$$c=a+b$$' '\n\n'
       'Hệ số tán xạ ngược b_b là hệ số quan trọng nhất cho màu đại dương, vì đó là phần ánh sáng tán xạ có thể quay trở lại về phía cảm biến.', v=3,
       eq=['iop_b'],
-      ex=[E('For an isotropic VSF of β = 0.003 m⁻¹ sr⁻¹ find b, b_b and the backscattering ratio b_b/b.',
-            'Với VSF đẳng hướng β = 0,003 m⁻¹ sr⁻¹ tìm b, b_b và tỉ số tán xạ ngược b_b/b.',
-            r'b=4\pi\beta=0.0377\ \text{m}^{-1},\qquad b_b=2\pi\beta=0.0188\ \text{m}^{-1},\qquad \frac{b_b}{b}=0.5',
-            'An isotropic β does not depend on the angle: b = 2π β ∫ sin θ dθ (0 to π) = 4π β = 0.03770 m⁻¹. The backward half has ∫ sin θ dθ (π/2 to π) = 1, so b_b = 2π β = 0.01885 m⁻¹ and the ratio is exactly one half. Real sea water is strongly forward-peaked, with b_b/b of a few percent.',
-            'β đẳng hướng không phụ thuộc góc: b = 2π β ∫ sin θ dθ (0 tới π) = 4π β = 0,03770 m⁻¹. Nửa sau có ∫ sin θ dθ (π/2 tới π) = 1, nên b_b = 2π β = 0,01885 m⁻¹ và tỉ số đúng bằng một nửa. Nước biển thật thiên mạnh về phía trước, với b_b/b chỉ vài phần trăm.',
+      ex=[E('For an isotropic VSF of 0.003 m⁻¹ sr⁻¹ find b, b_b and the backscattering ratio, that is b_b divided by b.',
+            'Với VSF đẳng hướng bằng 0,003 m⁻¹ sr⁻¹ tìm b, b_b và tỉ số tán xạ ngược, tức b_b chia cho b.',
+            r'\begin{aligned}b&=4\pi\beta=0.0377\,\mathrm{m^{-1}}\\ b_b&=2\pi\beta=0.0188\,\mathrm{m^{-1}}\\ \frac{b_b}{b}&=0.5\end{aligned}',
+            'An isotropic β does not depend on the angle, so it comes out of the integral:\n\n'
+r'$$b=2\pi\beta\int_0^{\pi}\sin\theta\,\mathrm{d}\theta=4\pi\beta=0.03770\,\mathrm{m^{-1}}$$' '\n\n'
+'In the backward half the integral equals 1, which gives\n\n'
+r'$$\int_{\pi/2}^{\pi}\sin\theta\,\mathrm{d}\theta=1\quad\Longrightarrow\quad b_b=2\pi\beta=0.01885\,\mathrm{m^{-1}}$$' '\n\n'
+'and the ratio is exactly one half. Real sea water is strongly forward-peaked, with a backscattering ratio of a few percent.',
+            'β đẳng hướng không phụ thuộc góc nên đứng ra ngoài tích phân:\n\n'
+r'$$b=2\pi\beta\int_0^{\pi}\sin\theta\,\mathrm{d}\theta=4\pi\beta=0.03770\,\mathrm{m^{-1}}$$' '\n\n'
+'Ở nửa sau tích phân bằng 1, nên\n\n'
+r'$$\int_{\pi/2}^{\pi}\sin\theta\,\mathrm{d}\theta=1\quad\Longrightarrow\quad b_b=2\pi\beta=0.01885\,\mathrm{m^{-1}}$$' '\n\n'
+'và tỉ số đúng bằng một nửa. Nước biển thật thiên mạnh về phía trước, với tỉ số tán xạ ngược chỉ vài phần trăm.',
             chk=['close(4*pi*0.003, 0.0377, 0.00005)', 'close(2*pi*0.003, 0.01885, 0.00005)', 'close(2*pi*0.003/(4*pi*0.003), 0.5, 1e-12)']),
-         E('Find c when a = 0.05 m⁻¹ and b = 0.20 m⁻¹, then the single-scattering albedo b/c.',
-           'Tìm c khi a = 0,05 m⁻¹ và b = 0,20 m⁻¹, rồi albedo tán xạ đơn b/c.',
-           r'c=a+b=0.25\ \text{m}^{-1},\qquad \frac{b}{c}=0.80',
-           'c = 0.05 + 0.20 = 0.25 m⁻¹. The ratio b/c = 0.20 / 0.25 = 0.80 says that 80 % of the interactions are scatterings (a typical value for turbid water; the numbers are ours).',
-           'c = 0,05 + 0,20 = 0,25 m⁻¹. Tỉ số b/c = 0,20 / 0,25 = 0,80 nói rằng 80 % tương tác là tán xạ (giá trị thường gặp ở nước đục; số là của chúng ta).',
+         E('Given the values\n\n'
+r'$$a=0.05\,\mathrm{m^{-1}},\qquad b=0.20\,\mathrm{m^{-1}}$$' '\n\n'
+'find c, then the single-scattering albedo, which is b divided by c.',
+           'Cho các giá trị\n\n'
+r'$$a=0.05\,\mathrm{m^{-1}},\qquad b=0.20\,\mathrm{m^{-1}}$$' '\n\n'
+'hãy tìm c, rồi albedo tán xạ đơn, bằng b chia cho c.',
+           r'\begin{aligned}c&=a+b=0.25\,\mathrm{m^{-1}}\\ \frac{b}{c}&=0.80\end{aligned}',
+           'The attenuation is the sum and the albedo is the ratio:\n\n'
+r'$$\begin{aligned}c&=0.05+0.20=0.25\,\mathrm{m^{-1}}\\ \frac{b}{c}&=\frac{0.20}{0.25}=0.80\end{aligned}$$' '\n\n'
+'The ratio says that 80 % of the interactions are scatterings (a typical value for turbid water; the numbers are ours).',
+           'Suy giảm là tổng còn albedo là tỉ số:\n\n'
+r'$$\begin{aligned}c&=0.05+0.20=0.25\,\mathrm{m^{-1}}\\ \frac{b}{c}&=\frac{0.20}{0.25}=0.80\end{aligned}$$' '\n\n'
+'Tỉ số này nói rằng 80 % tương tác là tán xạ (giá trị thường gặp ở nước đục; số là của chúng ta).',
            chk=['close(0.05+0.20, 0.25, 1e-12)', 'close(0.20/0.25, 0.80, 1e-12)'])]),
     S(19, ('Additivity of the IOPs', 'Tính cộng của các IOP'),
-      'Because IOPs are additive, each one is the sum of the contributions of the components: the absorption is a = a_w + a_CDOM + a_ph + a_NAP (water, coloured dissolved matter, phytoplankton and non-algal particles); '
-      'the scattering is b = b_w + b_p (water and particles); the backscattering is b_b = b_bw + b_bp. The slide concludes that this additivity allows the development of separate models for the IOPs of the various constituents of sea water.\n\n'
+      'Because IOPs are additive, each one is the sum of the contributions of the components: the absorption adds the terms of water, coloured dissolved matter, phytoplankton and non-algal particles, the scattering adds water and particles, and the backscattering likewise:\n\n'
+r'$$\begin{aligned}a&=a_w+a_{\mathrm{CDOM}}+a_{\mathrm{ph}}+a_{\mathrm{NAP}}\\ b&=b_w+b_p\\ b_b&=b_{bw}+b_{bp}\end{aligned}$$' '\n\n'
+      'The slide concludes that this additivity allows the development of separate models for the IOPs of the various constituents of sea water.\n\n'
       'This sentence is the plan of the next parts: pure water (slides 20–27), absorption (28–45), particle scattering (46–58).',
-      'Vì IOP có tính cộng, mỗi IOP là tổng đóng góp của các thành phần: hấp thụ a = a_w + a_CDOM + a_ph + a_NAP (nước, chất hòa tan có màu, thực vật phù du và hạt không phải tảo); '
-      'tán xạ b = b_w + b_p (nước và hạt); tán xạ ngược b_b = b_bw + b_bp. Slide kết luận rằng tính cộng này cho phép xây dựng các mô hình riêng cho IOP của từng thành phần của nước biển.\n\n'
+      'Vì IOP có tính cộng, mỗi IOP là tổng đóng góp của các thành phần: hấp thụ cộng các số hạng của nước, chất hòa tan có màu, thực vật phù du và hạt không phải tảo, tán xạ cộng nước và hạt, và tán xạ ngược cũng vậy:\n\n'
+r'$$\begin{aligned}a&=a_w+a_{\mathrm{CDOM}}+a_{\mathrm{ph}}+a_{\mathrm{NAP}}\\ b&=b_w+b_p\\ b_b&=b_{bw}+b_{bp}\end{aligned}$$' '\n\n'
+      'Slide kết luận rằng tính cộng này cho phép xây dựng các mô hình riêng cho IOP của từng thành phần của nước biển.\n\n'
       'Câu này là kế hoạch cho các phần tiếp theo: nước tinh khiết (slide 20–27), hấp thụ (28–45), tán xạ hạt (46–58).', v=3,
       why=('The whole course is organised around this sum; "compute a(λ) from its components" is the basic calculation of the part that follows.',
            'Cả môn học được tổ chức quanh tổng này; “tính a(λ) từ các thành phần” là phép tính cơ bản của phần tiếp theo.'),
       eq=['additivity'],
-      ex=[E('At one wavelength a_w = 0.0145, a_CDOM = 0.020, a_ph = 0.030 and a_NAP = 0.010 m⁻¹ (numbers ours, for practice). Find a and the share of the phytoplankton.',
-            'Ở một bước sóng a_w = 0,0145, a_CDOM = 0,020, a_ph = 0,030 và a_NAP = 0,010 m⁻¹ (số của chúng ta, để luyện tập). Tìm a và tỉ lệ của thực vật phù du.',
-            r'a=0.0145+0.020+0.030+0.010=0.0745\ \text{m}^{-1},\qquad \frac{a_{ph}}{a}=0.40',
-            'The sum is 0.0745 m⁻¹. The phytoplankton share is 0.030 / 0.0745 = 0.4027, about 40 %.',
-            'Tổng là 0,0745 m⁻¹. Tỉ lệ của thực vật phù du là 0,030 / 0,0745 = 0,4027, khoảng 40 %.',
+      ex=[E('At one wavelength the four terms are\n\n'
+r'$$\begin{aligned}a_w&=0.0145\,\mathrm{m^{-1}}, & a_{\mathrm{CDOM}}&=0.020\,\mathrm{m^{-1}},\\ a_{\mathrm{ph}}&=0.030\,\mathrm{m^{-1}}, & a_{\mathrm{NAP}}&=0.010\,\mathrm{m^{-1}}\end{aligned}$$' '\n\n'
+'(numbers ours, for practice). Find a and the share of the phytoplankton.',
+            'Ở một bước sóng bốn số hạng là\n\n'
+r'$$\begin{aligned}a_w&=0.0145\,\mathrm{m^{-1}}, & a_{\mathrm{CDOM}}&=0.020\,\mathrm{m^{-1}},\\ a_{\mathrm{ph}}&=0.030\,\mathrm{m^{-1}}, & a_{\mathrm{NAP}}&=0.010\,\mathrm{m^{-1}}\end{aligned}$$' '\n\n'
+'(số của chúng ta, để luyện tập). Tìm a và tỉ lệ của thực vật phù du.',
+            r'\begin{aligned}a&=0.0145+0.020+0.030+0.010=0.0745\,\mathrm{m^{-1}}\\ \frac{a_{\mathrm{ph}}}{a}&=0.40\end{aligned}',
+            'The sum is 0.0745 m⁻¹. The phytoplankton share is\n\n'
+r'$$\frac{a_{\mathrm{ph}}}{a}=\frac{0.030}{0.0745}=0.4027$$' '\n\n'
+'that is, about 40 %.',
+            'Tổng là 0,0745 m⁻¹. Tỉ lệ của thực vật phù du là\n\n'
+r'$$\frac{a_{\mathrm{ph}}}{a}=\frac{0.030}{0.0745}=0.4027$$' '\n\n'
+'tức khoảng 40 %.',
             chk=['close(0.0145+0.020+0.030+0.010, 0.0745, 1e-9)', 'close(0.030/0.0745, 0.4027, 0.0001)']),
          E('Which IOP is not given as a sum with a CDOM term, and why?',
            'IOP nào không được viết thành tổng có số hạng CDOM, và vì sao?',

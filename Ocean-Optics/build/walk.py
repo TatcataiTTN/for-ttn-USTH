@@ -102,28 +102,31 @@ def eq_block(keys):
     return '<div class="leq"><div class="leqh">%s</div>%s</div>' % (bi('Equations of this slide', 'Công thức của slide này'), ''.join(eqs.E(k) for k in keys))
 
 
-def exercise_html(n, k, e, idp=''):
+def exercise_html(n, k, e, idp='', opened=False):
     ans = bi(html.escape(e['a'][0]), html.escape(e['a'][1])) if isinstance(e['a'], tuple) else kxblock(e['a'])
     mark = '<span class="tag okt">%s</span>' % bi('✓ checked by computer', '✓ đã kiểm tra bằng máy') if e['chk'] is not None else '<span class="tag cpt">%s</span>' % bi('concept', 'khái niệm')
-    return ('<div class="ex" id="%sx%d-%d"><div class="exh">%s %d.%d %s</div>%s<details class="sol"><summary>%s</summary><div class="ans"><b>%s:</b>%s</div>%s</details></div>' % (
-        idp, n, k, bi('Exercise', 'Bài tập'), n, k, mark, scripts(e['q'], e['qv']), bi('Answer and solution', 'Đáp án và lời giải'), bi('Answer', 'Đáp án'), ans, scripts(e['s'], e['sv'])))
+    return ('<div class="ex" id="%sx%d-%d"><div class="exh">%s %d.%d %s</div>%s<details class="sol"%s><summary>%s</summary><div class="ans"><b>%s:</b>%s</div>%s</details></div>' % (
+        idp, n, k, bi('Exercise', 'Bài tập'), n, k, mark, scripts(e['q'], e['qv']), ' open' if opened else '', bi('Answer and solution', 'Đáp án và lời giải'), bi('Answer', 'Đáp án'), ans, scripts(e['s'], e['sv'])))
 
 
-def slide_card(lid, deck, s):
+def slide_card(lid, deck, s, uid=None):
+    """One slide card. uid (e.g. 'mo3-s33') makes it an item of the Ultimate deck: unique ids, level attribute, solutions open."""
     n = s['n']; en, vi = s['t']; src = pic(deck, n)
     if src:
         left = ('<a class="lpic" href="%s" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="%s" alt="%s"><span class="cred">Lecture slide %d · %s · © its authors</span></a>' % (src, src, esc('Slide %d: %s' % (n, en)), n, CREDIT[deck]))
     else:
         left = ('<div class="lpic nopic"><b>%s %d</b><span>%s</span></div>' % (bi('Slide', 'Slide'), n, bi('This picture is not shown on the public site because the slides belong to their authors. Open page %d of the lecturers’ file; the script on the right still follows it.' % n,
                                                                                          'Ảnh này không đăng trên bản công khai vì slide thuộc về tác giả. Hãy mở trang %d trong file của giảng viên; lời giảng bên phải vẫn đi theo slide đó.' % n)))
-    out = ['<section class="lslide" id="s%d"><div class="lhead"><span class="num">%s %d</span><h3>%s</h3><span class="lvl v%d">%s %s</span></div>' % (n, 'Slide', n, bi(esc(en), esc(vi)), s['v'], '★' * s['v'], bi(*LEVELS[s['v']]))]
+    sid = uid or 's%d' % n
+    out = ['<section class="%s" id="%s"%s><div class="lhead"><span class="num">%s %d</span><h3>%s</h3><span class="lvl v%d">%s %s</span>%s</div>' % ('lslide item' if uid else 'lslide', sid, (' data-kind="slide" data-v="%d" data-sec="%s"' % (s['v'], lid)) if uid else '', 'Slide', n, bi(esc(en), esc(vi)), s['v'], '★' * s['v'], bi(*LEVELS[s['v']]),
+                   ('<a class="perma" href="#%s" title="Permalink">#</a><a class="wt" href="%s.html#s%d">Walkthrough ↗</a>' % (sid, lid, n)) if uid else '')]
     out.append('<div class="lgrid">%s<div class="ltext">%s' % (left, scripts(s['en'], s['vi'])))
     if s['why']:
         out.append('<div class="why"><b>%s:</b>%s</div>' % (bi('Why it matters', 'Giá trị'), scripts(*s['why'])))
     out.append('</div></div>')
     out.append(eq_block(s['eq']))
     for k, e in enumerate(s['ex'], 1):
-        out.append(exercise_html(n, k, e))
+        out.append(exercise_html(n, k, e, (lid + '-') if uid else '', opened=True))
     out.append('</section>')
     return ''.join(out)
 
@@ -228,4 +231,4 @@ def hub_html():
     s = STATS
     return ('<h2>Lecture walkthrough</h2><p class="lead">Go through the lecturers’ slides one by one with what to say (English and Vietnamese), the equations and exercises. '
             '%d lectures, %d slides, %d exercises (%d answers computed and checked by the build), %d interactive equations.</p>'
-            '<p><a class="btn" href="walk/exercises.html">All exercises</a> <a class="btn" href="walk/formulas.html">All formulas</a></p>%s' % (s['lectures'], s['slides'], s['exercises'], s['checked'], s['equations'], out))
+            '<p><a class="btn" href="walk/ultimate.html">Ultimate deck: every lecture in one page</a> <a class="btn" href="walk/exercises.html">All exercises</a> <a class="btn" href="walk/formulas.html">All formulas</a></p>%s' % (s['lectures'], s['slides'], s['exercises'], s['checked'], s['equations'], out))

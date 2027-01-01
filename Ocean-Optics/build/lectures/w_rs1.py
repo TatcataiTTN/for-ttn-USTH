@@ -25,12 +25,18 @@ SLIDES = [
       'Chỉ vào thanh màu: vùng khả kiến chỉ là một dải hẹp từ 400 đến 700 nm.', v=2,
       why=('It links each application to its spectral range and to what is measured there (reflected, emitted or echo).',
            'Nó nối mỗi ứng dụng với dải phổ và với đại lượng đo được ở đó: phản xạ, phát xạ hay tiếng vọng.'),
-      ex=[E('Convert the two altimeter frequencies of the slide into wavelengths: the Ku band at 13.6 GHz and the C band at 5.3 GHz. Use c = 2.998 × 10⁸ m/s.',
-            'Đổi hai tần số của máy đo cao trên slide sang bước sóng: băng Ku 13,6 GHz và băng C 5,3 GHz. Dùng c = 2,998 × 10⁸ m/s.',
-            r'\lambda_{Ku}=\frac{c}{f}=2.20\ \text{cm},\qquad \lambda_{C}=5.66\ \text{cm}',
-            'Wavelength is the speed of light divided by the frequency. For the Ku band: 2.998 × 10⁸ / 13.6 × 10⁹ = 0.0220 m. For the C band: 2.998 × 10⁸ / 5.3 × 10⁹ = 0.0566 m. '
+      ex=[E('Convert the two altimeter frequencies of the slide into wavelengths: the Ku band at 13.6 GHz and the C band at 5.3 GHz. Use the speed of light\n\n' r'$$c=2.998\times10^{8}\,\mathrm{m\,s^{-1}}$$',
+            'Đổi hai tần số của máy đo cao trên slide sang bước sóng: băng Ku 13,6 GHz và băng C 5,3 GHz. Dùng tốc độ ánh sáng\n\n' r'$$c=2.998\times10^{8}\,\mathrm{m\,s^{-1}}$$',
+            r'\begin{aligned}\lambda_{\mathrm{Ku}}&=\frac{c}{f}=2.20\,\mathrm{cm}\\ \lambda_{\mathrm{C}}&=5.66\,\mathrm{cm}\end{aligned}',
+            'Wavelength is the speed of light divided by the frequency. For the Ku band:\n\n'
+            r'$$\lambda_{\mathrm{Ku}}=\frac{2.998\times10^{8}}{13.6\times10^{9}}=0.0220\,\mathrm{m}$$' '\n\n'
+            'For the C band:\n\n'
+            r'$$\lambda_{\mathrm{C}}=\frac{2.998\times10^{8}}{5.3\times10^{9}}=0.0566\,\mathrm{m}$$' '\n\n'
             'Page 45 rounds them to 2 cm and 6 cm.',
-            'Bước sóng bằng tốc độ ánh sáng chia cho tần số. Băng Ku: 2,998 × 10⁸ / 13,6 × 10⁹ = 0,0220 m. Băng C: 2,998 × 10⁸ / 5,3 × 10⁹ = 0,0566 m. '
+            'Bước sóng bằng tốc độ ánh sáng chia cho tần số. Băng Ku:\n\n'
+            r'$$\lambda_{\mathrm{Ku}}=\frac{2.998\times10^{8}}{13.6\times10^{9}}=0.0220\,\mathrm{m}$$' '\n\n'
+            'Băng C:\n\n'
+            r'$$\lambda_{\mathrm{C}}=\frac{2.998\times10^{8}}{5.3\times10^{9}}=0.0566\,\mathrm{m}$$' '\n\n'
             'Trang 45 làm tròn thành 2 cm và 6 cm.',
             chk=['close(C_LIGHT/13.6e9*100, 2.20, 0.005)', 'close(C_LIGHT/5.3e9*100, 5.66, 0.005)'])]),
     S(2, ('Geometry of observation', 'Hình học quan sát'),
@@ -58,17 +64,27 @@ SLIDES = [
       why=('Radiance, irradiance and the reflectance are used in every later formula; mixing up their units is the most common error.',
            'Độ chói, độ rọi và hệ số phản xạ có mặt trong mọi công thức sau này; nhầm đơn vị của chúng là lỗi phổ biến nhất.'),
       eq=['rad_def', 'rrs_def'],
-      ex=[E('A surface radiates with the same radiance L = 100 W m⁻² sr⁻¹ in every direction of the upper half space. What is its emittance?',
-            'Một bề mặt bức xạ với cùng độ chói L = 100 W m⁻² sr⁻¹ theo mọi hướng của nửa không gian phía trên. Độ phát xạ của nó là bao nhiêu?',
-            r'M=\pi L=314\ \text{W m}^{-2}',
-            'With L constant, M = L times the integral of cos θ dΩ over the half space. The integral equals π, so M = π × 100 = 314.2 W m⁻².',
-            'Với L không đổi, M = L nhân tích phân của cos θ dΩ trên nửa không gian. Tích phân này bằng π nên M = π × 100 = 314,2 W m⁻².',
+      ex=[E('A surface radiates with the same radiance\n\n' r'$$L=100\,\mathrm{W\,m^{-2}\,sr^{-1}}$$' '\n\n' 'in every direction of the upper half space. What is its emittance?',
+            'Một bề mặt bức xạ với cùng độ chói\n\n' r'$$L=100\,\mathrm{W\,m^{-2}\,sr^{-1}}$$' '\n\n' 'theo mọi hướng của nửa không gian phía trên. Độ phát xạ của nó là bao nhiêu?',
+            r'M=\pi L=314\,\mathrm{W\,m^{-2}}',
+            'With L constant, the emittance is L times the integral of cos θ over the half space:\n\n'
+            r'$$M=L\int_{2\pi}\cos\theta\,d\Omega=\pi L$$' '\n\n'
+            'The integral equals π, so\n\n'
+            r'$$M=\pi\times100=314.2\,\mathrm{W\,m^{-2}}$$',
+            'Với L không đổi, độ phát xạ bằng L nhân tích phân của cos θ trên nửa không gian:\n\n'
+            r'$$M=L\int_{2\pi}\cos\theta\,d\Omega=\pi L$$' '\n\n'
+            'Tích phân này bằng π nên\n\n'
+            r'$$M=\pi\times100=314.2\,\mathrm{W\,m^{-2}}$$',
             chk='close(pi*100, 314.2, 0.05)'),
          E('At one wavelength the downwelling irradiance just above the sea is 1.50 W m⁻² nm⁻¹ and the water-leaving radiance is 0.012 W m⁻² sr⁻¹ nm⁻¹. Find the remote-sensing reflectance.',
            'Ở một bước sóng, độ rọi hướng xuống ngay trên mặt biển là 1,50 W m⁻² nm⁻¹ và độ chói rời mặt nước là 0,012 W m⁻² sr⁻¹ nm⁻¹. Tính hệ số phản xạ viễn thám.',
-           r'R_{rs}=\frac{L_w}{E_d}=0.0080\ \text{sr}^{-1}',
-           'Divide the two numbers: 0.012 / 1.50 = 0.0080. The unit is sr⁻¹ because the radiance carries one inverse steradian and the irradiance none.',
-           'Chia hai số: 0,012 / 1,50 = 0,0080. Đơn vị là sr⁻¹ vì độ chói mang một nghịch đảo steradian còn độ rọi thì không.',
+           r'R_{rs}=\frac{L_w}{E_d}=0.0080\,\mathrm{sr^{-1}}',
+           'Divide the two numbers:\n\n'
+           r'$$R_{rs}=\frac{0.012}{1.50}=0.0080\,\mathrm{sr^{-1}}$$' '\n\n'
+           'The unit is sr⁻¹ because the radiance carries one inverse steradian and the irradiance none.',
+           'Chia hai số:\n\n'
+           r'$$R_{rs}=\frac{0.012}{1.50}=0.0080\,\mathrm{sr^{-1}}$$' '\n\n'
+           'Đơn vị là sr⁻¹ vì độ chói mang một nghịch đảo steradian còn độ rọi thì không.',
            chk='close(0.012/1.50, 0.0080, 1e-6)')]),
     S(4, ('The bidirectional reflectance distribution function', 'Hàm phân bố phản xạ hai chiều (BRDF)'),
       'The BRDF is the ratio of radiance to irradiance, and it describes how the same surface looks different from different directions. '
@@ -97,12 +113,18 @@ SLIDES = [
       eq=['rte', 'beer'],
       ex=[E('The absorption coefficient is 0.05 m⁻¹ and the scattering coefficient is 0.30 m⁻¹. Find c, and the fraction of a collimated beam that is still unscattered and unabsorbed after 10 m.',
             'Hệ số hấp thụ là 0,05 m⁻¹ và hệ số tán xạ là 0,30 m⁻¹. Tính c và phần của một chùm song song vẫn chưa bị tán xạ hay hấp thụ sau 10 m.',
-            r'c=a+b=0.35\ \text{m}^{-1},\qquad \frac{L(10)}{L_0}=e^{-3.5}=0.030',
-            'c = a + b = 0.05 + 0.30 = 0.35 m⁻¹. Without the gain term the beam decays as exp(−c r): exp(−0.35 × 10) = exp(−3.5) = 0.0302, about 3 percent.',
-            'c = a + b = 0,05 + 0,30 = 0,35 m⁻¹. Khi bỏ số hạng thêm vào, chùm giảm theo exp(−c r): exp(−0,35 × 10) = exp(−3,5) = 0,0302, khoảng 3 phần trăm.',
+            r'\begin{aligned}c&=a+b=0.35\,\mathrm{m^{-1}}\\ \frac{L(10)}{L_0}&=e^{-3.5}=0.030\end{aligned}',
+            r'$$c=a+b=0.05+0.30=0.35\,\mathrm{m^{-1}}$$' '\n\n'
+            'Without the gain term the beam decays exponentially with the distance r:\n\n'
+            r'$$\frac{L(r)}{L_0}=e^{-cr}=e^{-0.35\times10}=e^{-3.5}=0.0302$$' '\n\n'
+            'which is about 3 percent.',
+            r'$$c=a+b=0.05+0.30=0.35\,\mathrm{m^{-1}}$$' '\n\n'
+            'Khi bỏ số hạng thêm vào, chùm giảm theo hàm mũ của khoảng cách r:\n\n'
+            r'$$\frac{L(r)}{L_0}=e^{-cr}=e^{-0.35\times10}=e^{-3.5}=0.0302$$' '\n\n'
+            'tức khoảng 3 phần trăm.',
             chk=['close(0.05+0.30, 0.35)', 'close(exp(-0.35*10), 0.0302, 0.0001)']),
-         E('In which sense is "b + a = c" read from the figure of page 5?',
-           'Đẳng thức “b + a = c” đọc từ hình của trang 5 theo nghĩa nào?',
+         E('In which sense is the relation\n\n' r'$$b+a=c$$' '\n\n' 'read from the figure of page 5?',
+           'Đẳng thức\n\n' r'$$b+a=c$$' '\n\n' 'đọc từ hình của trang 5 theo nghĩa nào?',
            ('The two losses of the beam, by scattering (b) and by absorption (a), add to the total loss c; the gain by scattering is not part of c.',
             'Hai phần mất của chùm, do tán xạ (b) và do hấp thụ (a), cộng thành tổng mất c; phần được thêm do tán xạ không nằm trong c.'),
            'Only the arrows that leave the beam count in c. The arrow pointing into the beam from another direction is the gain term inside the integral.',
@@ -116,37 +138,67 @@ SLIDES = [
       'Lưu ý độ chính xác: slide nói hấp thụ “được theo sau bởi” phát xạ; thực tế chỉ một phần nhỏ năng lượng hấp thụ quay lại thành ánh sáng.', v=2,
       ex=[E('A photon of wavelength 440 nm is absorbed and a photon of longer wavelength is re-emitted. Compute the energy of the absorbed photon and explain why the emitted wavelength cannot be shorter.',
             'Một photon bước sóng 440 nm bị hấp thụ và một photon bước sóng dài hơn được phát lại. Tính năng lượng photon bị hấp thụ và giải thích vì sao bước sóng phát ra không thể ngắn hơn.',
-            r'E=\frac{hc}{\lambda}=4.52\times10^{-19}\ \text{J}\;(2.82\ \text{eV})',
-            'E = h c / λ = 6.626 × 10⁻³⁴ × 2.998 × 10⁸ / 440 × 10⁻⁹ = 4.515 × 10⁻¹⁹ J. Part of the energy is lost as heat, so the emitted photon has less energy, hence a longer wavelength.',
-            'E = h c / λ = 6,626 × 10⁻³⁴ × 2,998 × 10⁸ / 440 × 10⁻⁹ = 4,515 × 10⁻¹⁹ J. Một phần năng lượng mất thành nhiệt nên photon phát ra có ít năng lượng hơn, tức bước sóng dài hơn.',
+            r'E=\frac{hc}{\lambda}=4.52\times10^{-19}\,\mathrm{J}\;(2.82\,\mathrm{eV})',
+            'The photon energy is\n\n'
+            r'$$E=\frac{hc}{\lambda}=\frac{6.626\times10^{-34}\times2.998\times10^{8}}{440\times10^{-9}}=4.515\times10^{-19}\,\mathrm{J}$$' '\n\n'
+            'Part of the energy is lost as heat, so the emitted photon has less energy, hence a longer wavelength.',
+            'Năng lượng photon là\n\n'
+            r'$$E=\frac{hc}{\lambda}=\frac{6.626\times10^{-34}\times2.998\times10^{8}}{440\times10^{-9}}=4.515\times10^{-19}\,\mathrm{J}$$' '\n\n'
+            'Một phần năng lượng mất thành nhiệt nên photon phát ra có ít năng lượng hơn, tức bước sóng dài hơn.',
             chk=['close(H_PLANCK*C_LIGHT/440e-9, 4.515e-19, 0.01e-19)', 'close(H_PLANCK*C_LIGHT/440e-9/1.602176634e-19, 2.82, 0.01)'])]),
     S(7, ('Black-body radiation: Planck, Stefan and Wien', 'Bức xạ vật đen: Planck, Stefan và Wien'),
       'Planck’s law gives the spectral radiance of a black body, and it depends on the temperature only. Integrating it over all wavelengths gives the Stefan–Boltzmann law: the emittance grows with the fourth power of the temperature. '
       'Differentiating it gives Wien’s law: the wavelength of the maximum is 2898 micrometre kelvin divided by the temperature.\n\n'
-      'Use the plot with curves at 200, 250, 300 and 350 K: warmer curves are higher and peak further to the left. Two corrections for the file: the name is Stefan, not "Stephan", and the exponent of Planck’s law is typeset ambiguously; the correct exponent is h c over λ k T.',
+      'Use the plot with curves at 200, 250, 300 and 350 K: warmer curves are higher and peak further to the left. Two corrections for the file: the name is Stefan, not "Stephan", and the exponent of Planck’s law is typeset ambiguously; the correct exponent is\n\n'
+      r'$$\frac{hc}{\lambda kT}$$',
       'Định luật Planck cho độ chói phổ của vật đen, và nó chỉ phụ thuộc nhiệt độ. Lấy tích phân theo mọi bước sóng ta được định luật Stefan–Boltzmann: độ phát xạ tăng theo lũy thừa bốn của nhiệt độ. '
       'Lấy đạo hàm ta được định luật Wien: bước sóng cực đại bằng 2898 micromet kelvin chia cho nhiệt độ.\n\n'
-      'Dùng đồ thị có các đường 200, 250, 300 và 350 K: đường nóng hơn thì cao hơn và đỉnh lệch sang trái. Hai chỗ sửa cho file: tên đúng là Stefan chứ không phải “Stephan”, và số mũ của định luật Planck được dàn chữ mơ hồ; số mũ đúng là h c trên λ k T.', v=3,
+      'Dùng đồ thị có các đường 200, 250, 300 và 350 K: đường nóng hơn thì cao hơn và đỉnh lệch sang trái. Hai chỗ sửa cho file: tên đúng là Stefan chứ không phải “Stephan”, và số mũ của định luật Planck được dàn chữ mơ hồ; số mũ đúng là\n\n'
+      r'$$\frac{hc}{\lambda kT}$$', v=3,
       why=('Wien and Stefan–Boltzmann explain why the Sun is seen by reflection in the visible and the Earth is seen by its own emission in the thermal infrared.',
            'Wien và Stefan–Boltzmann giải thích vì sao Mặt Trời được nhìn qua phản xạ ở vùng khả kiến còn Trái Đất được nhìn qua phát xạ riêng ở hồng ngoại nhiệt.'),
       eq=['planck', 'stefan_wien'],
       ex=[E('Find the wavelength of maximum emission of a black body at 300 K (the sea surface) and of a black body at 5778 K (the Sun; the temperature is not in the slides).',
             'Tìm bước sóng phát xạ cực đại của vật đen ở 300 K (mặt biển) và của vật đen ở 5778 K (Mặt Trời; nhiệt độ này không có trong slide).',
-            r'\lambda_{\max}(300\,\text{K})=\frac{2898}{300}=9.66\ \mu\text{m},\qquad \lambda_{\max}(5778\,\text{K})=0.50\ \mu\text{m}',
-            'Wien: λmax = 2898 / T in micrometres. 2898 / 300 = 9.66 µm (thermal infrared); 2898 / 5778 = 0.502 µm (visible green).',
-            'Wien: λmax = 2898 / T theo micromet. 2898 / 300 = 9,66 µm (hồng ngoại nhiệt); 2898 / 5778 = 0,502 µm (lục khả kiến).',
+            r'\begin{aligned}\lambda_{\max}(300\,\mathrm{K})&=\frac{2898}{300}=9.66\,\mu\mathrm{m}\\ \lambda_{\max}(5778\,\mathrm{K})&=0.50\,\mu\mathrm{m}\end{aligned}',
+            'Wien’s law gives the wavelength of the maximum in micrometres when T is in kelvin:\n\n'
+            r'$$\lambda_{\max}=\frac{2898}{T}$$' '\n\n'
+            'For the sea surface (thermal infrared):\n\n'
+            r'$$\lambda_{\max}=\frac{2898}{300}=9.66\,\mu\mathrm{m}$$' '\n\n'
+            'For the Sun (visible green):\n\n'
+            r'$$\lambda_{\max}=\frac{2898}{5778}=0.502\,\mu\mathrm{m}$$',
+            'Định luật Wien cho bước sóng cực đại theo micromet khi T tính bằng kelvin:\n\n'
+            r'$$\lambda_{\max}=\frac{2898}{T}$$' '\n\n'
+            'Với mặt biển (hồng ngoại nhiệt):\n\n'
+            r'$$\lambda_{\max}=\frac{2898}{300}=9.66\,\mu\mathrm{m}$$' '\n\n'
+            'Với Mặt Trời (lục khả kiến):\n\n'
+            r'$$\lambda_{\max}=\frac{2898}{5778}=0.502\,\mu\mathrm{m}$$',
             chk=['close(2898/300, 9.66, 0.005)', 'close(2898/5778, 0.502, 0.0005)']),
          E('Compute the emittance of a black body at 300 K, and by what factor it changes if the temperature doubles.',
            'Tính độ phát xạ của vật đen ở 300 K và hệ số thay đổi của nó khi nhiệt độ tăng gấp đôi.',
-           r'M=\sigma T^{4}=459\ \text{W m}^{-2},\qquad \frac{M(2T)}{M(T)}=2^{4}=16',
-           'σ = 5.670 × 10⁻⁸ W m⁻² K⁻⁴. 300⁴ = 8.1 × 10⁹, so M = 5.670 × 10⁻⁸ × 8.1 × 10⁹ = 459.3 W m⁻². Doubling T multiplies M by 2⁴ = 16.',
-           'σ = 5,670 × 10⁻⁸ W m⁻² K⁻⁴. 300⁴ = 8,1 × 10⁹ nên M = 5,670 × 10⁻⁸ × 8,1 × 10⁹ = 459,3 W m⁻². Nhiệt độ tăng gấp đôi thì M nhân với 2⁴ = 16.',
+           r'\begin{aligned}M&=\sigma T^{4}=459\,\mathrm{W\,m^{-2}}\\ \frac{M(2T)}{M(T)}&=2^{4}=16\end{aligned}',
+           'The Stefan–Boltzmann constant is\n\n'
+           r'$$\sigma=5.670\times10^{-8}\,\mathrm{W\,m^{-2}\,K^{-4}}$$' '\n\n'
+           'and the fourth power of the temperature gives\n\n'
+           r'$$\begin{aligned}300^{4}&=8.1\times10^{9}\\ M=\sigma T^{4}&=5.670\times10^{-8}\times8.1\times10^{9}=459.3\,\mathrm{W\,m^{-2}}\end{aligned}$$' '\n\n'
+           'Doubling T multiplies M by\n\n'
+           r'$$\frac{M(2T)}{M(T)}=2^{4}=16$$',
+           'Hằng số Stefan–Boltzmann là\n\n'
+           r'$$\sigma=5.670\times10^{-8}\,\mathrm{W\,m^{-2}\,K^{-4}}$$' '\n\n'
+           'và lũy thừa bốn của nhiệt độ cho\n\n'
+           r'$$\begin{aligned}300^{4}&=8.1\times10^{9}\\ M=\sigma T^{4}&=5.670\times10^{-8}\times8.1\times10^{9}=459.3\,\mathrm{W\,m^{-2}}\end{aligned}$$' '\n\n'
+           'Nhiệt độ tăng gấp đôi thì M nhân với\n\n'
+           r'$$\frac{M(2T)}{M(T)}=2^{4}=16$$',
            chk=['close(SIGMA*300**4, 459.3, 0.05)', 'close(2**4, 16)']),
          E('At what temperature would the emission peak be at 0.55 µm, the green light to which the eye is most sensitive?',
            'Ở nhiệt độ nào thì đỉnh phát xạ nằm ở 0,55 µm, ánh sáng lục mà mắt nhạy nhất?',
-           r'T=\frac{2898}{0.55}=5270\ \text{K}',
-           'Rearrange Wien’s law: T = 2898 / λmax = 2898 / 0.55 = 5269 K, close to the temperature of the solar surface.',
-           'Đổi vế định luật Wien: T = 2898 / λmax = 2898 / 0,55 = 5269 K, gần nhiệt độ bề mặt Mặt Trời.',
+           r'T=\frac{2898}{0.55}=5270\,\mathrm{K}',
+           'Rearrange Wien’s law:\n\n'
+           r'$$T=\frac{2898}{\lambda_{\max}}=\frac{2898}{0.55}=5269\,\mathrm{K}$$' '\n\n'
+           'close to the temperature of the solar surface.',
+           'Đổi vế định luật Wien:\n\n'
+           r'$$T=\frac{2898}{\lambda_{\max}}=\frac{2898}{0.55}=5269\,\mathrm{K}$$' '\n\n'
+           'gần nhiệt độ bề mặt Mặt Trời.',
            chk='close(2898/0.55, 5269, 1)')]),
     S(8, ('Light through the atmosphere', 'Ánh sáng đi qua khí quyển'),
       'The upper figure shows the solar spectrum outside the atmosphere and at sea level; the dips are absorption by ozone, oxygen, water vapour and carbon dioxide. '

@@ -32,7 +32,7 @@ def kxblock(tex):
     return f'<div class="kx wk" data-tex="{html.escape(t, quote=True)}">{html.escape(t)}</div>'
 
 
-def fmt(text):
+def _fmt_core(text):
     """Blank line = new paragraph; '- ' starts a list item; **bold**, *italic*; $$ ... $$ is a display formula (own block).
     A single $ left over means an inline formula, which this site does not allow."""
     keep = []
@@ -63,6 +63,25 @@ def fmt(text):
     # a display formula sitting in the middle of a sentence is closed out of its paragraph by the browser; keep it as its own block
     h = re.sub(r'\x00(\d+)\x00', lambda m: kxblock(keep[int(m.group(1))]), h)
     return h
+
+
+_OPS = re.compile(r'=|\\approx|\\frac|\\int|\\sum|<|>|\\propto|\\to\b|\\le|\\ge|\\longrightarrow')
+
+
+def fmt(text):
+    """_fmt_core, but a $$ block without any relation or operator (a bare value with its unit, a symbol, a range) is set inline inside its sentence instead of breaking it."""
+    keep = []
+
+    def sub(m):
+        b = m.group(1)
+        if _OPS.search(b) or len(b.strip()) > 30:
+            return '\n\n$$' + b + '$$\n\n'
+        keep.append(b); return ' \x01%d\x01 ' % (len(keep) - 1)
+    s = re.sub(r'\s*\$\$(.+?)\$\$\s*', sub, text, flags=re.S)
+    s = re.sub(r'[ \t]*\n\n(?=\x01)|(?<=\x01)\n\n', ' ', s)
+    h = _fmt_core(s)
+    h = re.sub(r'\s*\x01(\d+)\x01\s*', lambda m: ' <span class="kx inl" data-tex="%s"></span> ' % html.escape(keep[int(m.group(1))].strip(), quote=True), h)
+    return h.replace(' </p>', '</p>').replace(' ,', ',').replace(' .', '.')
 
 
 def words_or_formula(a):

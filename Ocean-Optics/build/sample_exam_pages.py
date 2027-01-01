@@ -3,25 +3,7 @@
 import json, os, re, html
 from lib import *
 import walk as WK
-from walk_lib import fmt as _fmt
-import re as _re, html as _html
-_OPS = _re.compile(r'=|\\approx|\\frac|\\int|\\sum|<|>|\\propto|\\to\b|\\le|\\ge|\\longrightarrow')
-
-
-def fmt(text):
-    """walk_lib.fmt, but a $$ block that holds no relation or operator (only a value with units, a symbol or a range) is set inline inside its sentence, not as a display block."""
-    keep = []
-
-    def sub(m):
-        b = m.group(1)
-        if _OPS.search(b):
-            return '\n\n$$' + b + '$$\n\n'
-        keep.append(b); return ' \x01%d\x01 ' % (len(keep) - 1)
-    t = _re.sub(r'\s*\$\$(.+?)\$\$\s*', sub, text, flags=_re.S)
-    t = _re.sub(r'[ \t]*\n\n(?=\x01)|(?<=\x01)\n\n', ' ', t)
-    h = _fmt(t)
-    h = _re.sub(r'\s*\x01(\d+)\x01\s*', lambda m: ' <span class="kx inl" data-tex="%s"></span> ' % _html.escape(keep[int(m.group(1))].strip(), quote=True), h)
-    return h.replace(' </p>', '</p>').replace(' ,', ',').replace(' .', '.')
+from walk_lib import fmt
 _H = os.path.dirname(os.path.abspath(__file__))
 _J = json.load(open(os.path.join(_H, 'sample_exams.json')))
 for _i, _e in enumerate(_J['exams']):          # display-equation versions (LaTeX in $$ blocks) replace the plain-text ones when present

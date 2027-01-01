@@ -42,11 +42,13 @@ SLIDES = [
             'Đọc dòng thời gian từ trái sang phải.')]),
     S(3, ('The bio-optical algorithms', 'Các thuật toán quang sinh học'),
       'An algorithm assesses the inherent optical properties (absorption and backscattering), the biogeochemical products (chlorophyll, particulate organic carbon, coloured dissolved matter), the presence of species and size proxies of the particles. '
-      'Approaches: analytical (not yet), empirical (statistical relation between reflectance and parameter), semi-analytical. The formula is the one of the previous lecture, with f′/Q between 0.085 and 0.1; '
-      'the braces mark the backscattering of water and particles in the numerator and the absorption of water, algae, non-algal particles and dissolved matter in the denominator.',
+      'Approaches: analytical (not yet), empirical (statistical relation between reflectance and parameter), semi-analytical. The formula is the one of the previous lecture, with\n\n'
+      r'$$0.085\le\frac{f^{\prime}}{Q}\le0.1$$' '\n\n'
+      'The braces mark the backscattering of water and particles in the numerator and the absorption of water, algae, non-algal particles and dissolved matter in the denominator.',
       'Thuật toán đánh giá các tính chất quang học nội tại (hấp thụ và tán xạ ngược), các sản phẩm sinh địa hóa (chlorophyll, carbon hữu cơ dạng hạt, chất hòa tan có màu), sự có mặt của các loài và các chỉ số kích thước của hạt. '
-      'Các cách tiếp cận: giải tích (chưa), kinh nghiệm (quan hệ thống kê giữa hệ số phản xạ và thông số), bán giải tích. Công thức là công thức của bài trước, với f′/Q từ 0,085 đến 0,1; '
-      'các ngoặc đánh dấu tán xạ ngược của nước và hạt ở tử số và hấp thụ của nước, tảo, hạt phi tảo và chất hòa tan ở mẫu số.', v=3,
+      'Các cách tiếp cận: giải tích (chưa), kinh nghiệm (quan hệ thống kê giữa hệ số phản xạ và thông số), bán giải tích. Công thức là công thức của bài trước, với\n\n'
+      r'$$0.085\le\frac{f^{\prime}}{Q}\le0.1$$' '\n\n'
+      'Các ngoặc đánh dấu tán xạ ngược của nước và hạt ở tử số và hấp thụ của nước, tảo, hạt phi tảo và chất hòa tan ở mẫu số.', v=3,
       eq=['rrs_full'],
       ex=[E('Name the product families an algorithm can deliver, as listed on the slide.',
             'Nêu các họ sản phẩm mà một thuật toán có thể cho, như slide liệt kê.',
@@ -77,8 +79,10 @@ SLIDES = [
       ex=[E('A data set has 2000 coupled reflectance and chlorophyll measurements. How many go to development and how many to validation with the 70/30 split? How many matchups are expected if they are 5 to 10 percent of the set?',
             'Một bộ dữ liệu có 2000 phép đo hệ số phản xạ và chlorophyll đồng thời. Bao nhiêu phép đo vào phát triển và bao nhiêu vào kiểm định với tỉ lệ 70/30? Mong đợi bao nhiêu matchup nếu chúng chiếm 5 đến 10 phần trăm bộ dữ liệu?',
             r'0.70\times2000=1400,\quad0.30\times2000=600,\quad \text{matchups: }100\ \text{to}\ 200',
-            '70 percent of 2000 is 1400 for development; 30 percent is 600 for validation. Matchups: 5 percent = 100, 10 percent = 200.',
-            '70 phần trăm của 2000 là 1400 cho phát triển; 30 phần trăm là 600 cho kiểm định. Matchup: 5 phần trăm = 100, 10 phần trăm = 200.',
+            'Apply the fractions to the 2000 measurements:\n\n'
+            r'$$\begin{aligned}\text{development}&:\ 0.70\times2000=1400\\ \text{validation}&:\ 0.30\times2000=600\\ \text{matchups}&:\ 0.05\times2000=100\ \text{to}\ 0.10\times2000=200\end{aligned}$$',
+            'Áp dụng các tỉ lệ cho 2000 phép đo:\n\n'
+            r'$$\begin{aligned}\text{development}&:\ 0.70\times2000=1400\\ \text{validation}&:\ 0.30\times2000=600\\ \text{matchups}&:\ 0.05\times2000=100\ \text{to}\ 0.10\times2000=200\end{aligned}$$',
             chk=['close(0.70*2000, 1400, 1e-9)', 'close(0.30*2000, 600, 1e-9)', 'close(0.05*2000, 100, 1e-9) and close(0.10*2000, 200, 1e-9)']),
          E('Why must the validation data set be independent of the development data set?',
            'Vì sao bộ dữ liệu kiểm định phải độc lập với bộ dữ liệu phát triển?',
@@ -94,25 +98,51 @@ SLIDES = [
       'Bên phải, một mạng nơ-ron có hệ số phản xạ ở sáu bước sóng làm đầu vào và Kd làm đầu ra, với biểu đồ phân tán so sánh Kd ước lượng và đo được. '
       'Cùng ý tưởng tỉ số như với chlorophyll: tỉ số lam trên lục mang thông tin.', v=2,
       eq=['kd490'],
-      ex=[E('Use the SeaWiFS relation Kd(490) = 0.016 + 0.1565 × (ratio)^(−1.540) for a blue-to-green ratio of 3 (clear water).',
-            'Dùng quan hệ SeaWiFS Kd(490) = 0,016 + 0,1565 × (tỉ số)^(−1,540) cho tỉ số lam trên lục bằng 3 (nước trong).',
-            r'K_d(490)=0.016+0.1565\times3^{-1.540}=0.045\ \text{m}^{-1}',
-            '3^(−1.540) = exp(−1.540 × 1.0986) = exp(−1.692) = 0.1842. Times 0.1565 gives 0.0288; plus 0.016 gives 0.0448 m⁻¹, a clear-water value.',
-            '3^(−1,540) = exp(−1,540 × 1,0986) = exp(−1,692) = 0,1842. Nhân 0,1565 được 0,0288; cộng 0,016 được 0,0448 m⁻¹, giá trị của nước trong.',
+      ex=[E('Use the SeaWiFS relation\n\n'
+            r'$$K_d(490)=0.016+0.1565\,\mathrm{ratio}^{-1.540}$$' '\n\n'
+            'for a blue-to-green ratio of 3 (clear water).',
+            'Dùng quan hệ SeaWiFS\n\n'
+            r'$$K_d(490)=0.016+0.1565\,\mathrm{ratio}^{-1.540}$$' '\n\n'
+            'cho tỉ số lam trên lục bằng 3 (nước trong).',
+            r'K_d(490)=0.016+0.1565\times3^{-1.540}=0.045\,\mathrm{m^{-1}}',
+            'Evaluate the power, multiply and add:\n\n'
+            r'$$\begin{aligned}3^{-1.540}&=\exp(-1.540\times1.0986)=\exp(-1.692)=0.1842\\ 0.1565\times0.1842&=0.0288\\ K_d(490)&=0.016+0.0288=0.0448\,\mathrm{m^{-1}}\end{aligned}$$' '\n\n'
+            'This is a clear-water value.',
+            'Tính lũy thừa, nhân rồi cộng:\n\n'
+            r'$$\begin{aligned}3^{-1.540}&=\exp(-1.540\times1.0986)=\exp(-1.692)=0.1842\\ 0.1565\times0.1842&=0.0288\\ K_d(490)&=0.016+0.0288=0.0448\,\mathrm{m^{-1}}\end{aligned}$$' '\n\n'
+            'Đây là giá trị của nước trong.',
             chk='close(0.016+0.1565*3**-1.540, 0.0448, 0.0001)')]),
     S(7, ('Semi-analytical models: QAA and GIOP', 'Mô hình bán giải tích: QAA và GIOP'),
-      'The left panel shows the principle, spectral matching of the reflectance and the IOPs: the normalised absorption spectra of phytoplankton, detritus, dissolved matter and water, and the proportionality of the reflectance to bb over a plus bb. '
+      'The left panel shows the principle, spectral matching of the reflectance and the IOPs: the normalised absorption spectra of phytoplankton, detritus, dissolved matter and water, and the proportionality of the reflectance:\n\n'
+      r'$$R_{rs}\propto\frac{b_b}{a+b_b}$$' '\n\n'
       'The flow charts are the algorithms: QAA of Lee et al. (2002) is an algebraic chain from the reflectance at a few bands to the absorption and backscattering; GIOP of Werdell et al. (2009) fits the spectrum with a Levenberg–Marquardt optimisation with fixed shapes of the spectra.\n\n'
       'Caution for the file: the combined slope of detrital and dissolved absorption is 0.015 in the QAA drawing and 0.024 in the GIOP drawing; the two models use different values.',
-      'Ô bên trái cho thấy nguyên lý, khớp phổ giữa hệ số phản xạ và IOP: các phổ hấp thụ chuẩn hóa của thực vật phù du, mảnh vụn, chất hòa tan và nước, và tính tỉ lệ của hệ số phản xạ với bb trên a cộng bb. '
+      'Ô bên trái cho thấy nguyên lý, khớp phổ giữa hệ số phản xạ và IOP: các phổ hấp thụ chuẩn hóa của thực vật phù du, mảnh vụn, chất hòa tan và nước, và tính tỉ lệ của hệ số phản xạ:\n\n'
+      r'$$R_{rs}\propto\frac{b_b}{a+b_b}$$' '\n\n'
       'Các lưu đồ là thuật toán: QAA của Lee và cộng sự (2002) là một chuỗi đại số từ hệ số phản xạ ở vài băng tới hấp thụ và tán xạ ngược; GIOP của Werdell và cộng sự (2009) khớp phổ bằng tối ưu Levenberg–Marquardt với các dạng phổ cố định.\n\n'
       'Lưu ý cho file: độ dốc kết hợp của hấp thụ mảnh vụn và chất hòa tan là 0,015 trong hình QAA và 0,024 trong hình GIOP; hai mô hình dùng giá trị khác nhau.', v=3,
       eq=['giop'],
       ex=[E('The combined detrital and dissolved absorption at 443 nm is 0.020 m⁻¹. With an exponential spectrum, find it at 412 nm with a slope of 0.024 nm⁻¹ (GIOP drawing) and with 0.015 nm⁻¹ (QAA drawing).',
             'Hấp thụ kết hợp của mảnh vụn và chất hòa tan ở 443 nm là 0,020 m⁻¹. Với phổ mũ, tìm nó ở 412 nm với độ dốc 0,024 nm⁻¹ (hình GIOP) và 0,015 nm⁻¹ (hình QAA).',
-            r'a_{dg}(412)=a_{dg}(443)\,e^{S\times31}=0.0421\ (S=0.024),\qquad0.0318\ (S=0.015)',
-            'The spectrum is a(λ) = a(443) exp(−S (λ − 443)). At 412 nm, λ − 443 = −31 nm, so the exponent is +31 S: exp(0.744) = 2.104 and exp(0.465) = 1.592. Multiply by 0.020: 0.0421 and 0.0318 m⁻¹. The choice of the slope changes the result by 32 percent.',
-            'Phổ là a(λ) = a(443) exp(−S (λ − 443)). Ở 412 nm, λ − 443 = −31 nm, nên số mũ là +31 S: exp(0,744) = 2,104 và exp(0,465) = 1,592. Nhân 0,020: 0,0421 và 0,0318 m⁻¹. Việc chọn độ dốc làm kết quả đổi 32 phần trăm.',
+            r'\begin{aligned}a_{dg}(412)&=a_{dg}(443)\,e^{S\times31}\\ &=0.0421\,\mathrm{m^{-1}}\ (S=0.024),\qquad 0.0318\,\mathrm{m^{-1}}\ (S=0.015)\end{aligned}',
+            'The spectrum is\n\n'
+            r'$$a_{dg}(\lambda)=a_{dg}(443)\,\exp\left[-S(\lambda-443)\right]$$' '\n\n'
+            'At 412 nm the difference is\n\n'
+            r'$$\lambda-443=-31\,\mathrm{nm}$$' '\n\n'
+            'so the exponent is +31 S, and\n\n'
+            r'$$\begin{aligned}\exp(31\times0.024)&=\exp(0.744)=2.104\\ \exp(31\times0.015)&=\exp(0.465)=1.592\end{aligned}$$' '\n\n'
+            'Multiply by 0.020:\n\n'
+            r'$$\begin{aligned}a_{dg}(412)&=0.020\times2.104=0.0421\,\mathrm{m^{-1}}\\ a_{dg}(412)&=0.020\times1.592=0.0318\,\mathrm{m^{-1}}\end{aligned}$$' '\n\n'
+            'The choice of the slope changes the result by 32 percent.',
+            'Phổ là\n\n'
+            r'$$a_{dg}(\lambda)=a_{dg}(443)\,\exp\left[-S(\lambda-443)\right]$$' '\n\n'
+            'Ở 412 nm hiệu là\n\n'
+            r'$$\lambda-443=-31\,\mathrm{nm}$$' '\n\n'
+            'nên số mũ là +31 S, và\n\n'
+            r'$$\begin{aligned}\exp(31\times0.024)&=\exp(0.744)=2.104\\ \exp(31\times0.015)&=\exp(0.465)=1.592\end{aligned}$$' '\n\n'
+            'Nhân 0,020:\n\n'
+            r'$$\begin{aligned}a_{dg}(412)&=0.020\times2.104=0.0421\,\mathrm{m^{-1}}\\ a_{dg}(412)&=0.020\times1.592=0.0318\,\mathrm{m^{-1}}\end{aligned}$$' '\n\n'
+            'Việc chọn độ dốc làm kết quả đổi 32 phần trăm.',
             chk=['close(0.020*exp(0.024*31), 0.0421, 0.0001)', 'close(0.020*exp(0.015*31), 0.0318, 0.0001)', 'close(exp(0.024*31)/exp(0.015*31), 1.32, 0.01)']),
          E('What is the difference in method between QAA and GIOP?',
            'QAA và GIOP khác nhau về phương pháp ở điểm nào?',
@@ -145,21 +175,35 @@ SLIDES = [
             'Chlorophyll hấp thụ ánh sáng lam nên ít ánh sáng lam quay lại hơn.')]),
     S(11, ('The hinge point and the OC4 algorithm', 'Điểm bản lề và thuật toán OC4'),
       'Left: reflectance spectra in which the curves pivot around a hinge point (between about 500 and 560 nm; the figure does not give the exact value); the red arrows show the blue going down and the green going up with chlorophyll (JGR 88 dashed, present model solid). '
-      'Right: the OC4 version 4 relation between chlorophyll and the maximum band ratio, the maximum of the blue reflectances at 443, 490 and 510 nm divided by the reflectance at 555 nm. '
+      'Right: the OC4 version 4 relation between chlorophyll and the maximum band ratio, the maximum of the three blue reflectances divided by the green one:\n\n'
+      r'$$R=\frac{\max\left[R_{rs}(443),R_{rs}(490),R_{rs}(510)\right]}{R_{rs}(555)}$$' '\n\n'
       'The ratio is large (toward 10) in clear water and small (near 1) in productive water, and the colour scale gives the relative frequency of the 2804 points.\n\n'
       'Since the 555 nm band lies close to the hinge, dividing by it cancels common errors and leaves the change due to chlorophyll.',
       'Trái: các phổ hệ số phản xạ trong đó các đường cong xoay quanh một điểm bản lề (khoảng giữa 500 và 560 nm; hình không cho giá trị chính xác); các mũi tên đỏ cho thấy vùng lam đi xuống và vùng lục đi lên theo chlorophyll (JGR 88 nét đứt, mô hình hiện tại nét liền). '
-      'Phải: quan hệ OC4 phiên bản 4 giữa chlorophyll và tỉ số băng cực đại, cực đại của các hệ số phản xạ vùng lam ở 443, 490 và 510 nm chia cho hệ số phản xạ ở 555 nm. '
+      'Phải: quan hệ OC4 phiên bản 4 giữa chlorophyll và tỉ số băng cực đại, cực đại của ba hệ số phản xạ vùng lam chia cho hệ số phản xạ vùng lục:\n\n'
+      r'$$R=\frac{\max\left[R_{rs}(443),R_{rs}(490),R_{rs}(510)\right]}{R_{rs}(555)}$$' '\n\n'
       'Tỉ số lớn (về phía 10) ở nước trong và nhỏ (gần 1) ở nước giàu sinh khối, và thang màu cho tần suất tương đối của 2804 điểm.\n\n'
       'Vì băng 555 nm nằm gần điểm bản lề, chia cho nó triệt tiêu sai số chung và giữ lại thay đổi do chlorophyll.', v=3,
       why=('OC4 is the algorithm used for the standard chlorophyll product of several sensors; it is the reference band-ratio algorithm that the later slides build on.',
            'OC4 là thuật toán dùng cho sản phẩm chlorophyll chuẩn của nhiều cảm biến; đây là thuật toán tỉ số băng tham chiếu mà các slide sau dựa vào.'),
       eq=['oc4'],
-      ex=[E('Use the SeaWiFS OC4 polynomial (a0 = 0.32814, a1 = −3.20725, a2 = 3.22969, a3 = −1.36769, a4 = −0.81739) for a maximum band ratio of 5.',
-            'Dùng đa thức OC4 của SeaWiFS (a0 = 0,32814, a1 = −3,20725, a2 = 3,22969, a3 = −1,36769, a4 = −0,81739) cho tỉ số băng cực đại bằng 5.',
-            r'X=\log_{10}5=0.699,\qquad \mathrm{CHL}=10^{\,a_0+a_1X+a_2X^{2}+a_3X^{3}+a_4X^{4}}=0.10\ \text{mg m}^{-3}',
-            'With X = 0.69897 the terms are 0.32814, −2.24174, +1.57787, −0.46705 and −0.19511, which add to −0.99789. Then 10 raised to −0.99789 is 0.1005 mg m⁻³: very clear water.',
-            'Với X = 0,69897 các số hạng là 0,32814; −2,24174; +1,57787; −0,46705 và −0,19511, cộng lại −0,99789. Khi đó 10 mũ −0,99789 là 0,1005 mg m⁻³: nước rất trong.',
+      ex=[E('Use the SeaWiFS OC4 polynomial with the coefficients\n\n'
+            r'$$\begin{aligned}a_0&=0.32814,& a_1&=-3.20725,& a_2&=3.22969\\ a_3&=-1.36769,& a_4&=-0.81739\end{aligned}$$' '\n\n'
+            'for a maximum band ratio of 5.',
+            'Dùng đa thức OC4 của SeaWiFS với các hệ số\n\n'
+            r'$$\begin{aligned}a_0&=0.32814,& a_1&=-3.20725,& a_2&=3.22969\\ a_3&=-1.36769,& a_4&=-0.81739\end{aligned}$$' '\n\n'
+            'cho tỉ số băng cực đại bằng 5.',
+            r'\begin{aligned}X&=\log_{10}5=0.699\\ \mathrm{CHL}&=10^{\,a_0+a_1X+a_2X^{2}+a_3X^{3}+a_4X^{4}}=0.10\,\mathrm{mg\,m^{-3}}\end{aligned}',
+            'For the value\n\n'
+            r'$$X=0.69897$$' '\n\n'
+            'the five terms of the exponent and the result are\n\n'
+            r'$$\begin{aligned}\text{terms}&=0.32814,\ -2.24174,\ +1.57787,\ -0.46705,\ -0.19511\\ \text{sum}&=-0.99789\\ \mathrm{CHL}&=10^{-0.99789}=0.1005\,\mathrm{mg\,m^{-3}}\end{aligned}$$' '\n\n'
+            'This is very clear water.',
+            'Với giá trị\n\n'
+            r'$$X=0.69897$$' '\n\n'
+            'năm số hạng của số mũ và kết quả là\n\n'
+            r'$$\begin{aligned}\text{terms}&=0.32814,\ -2.24174,\ +1.57787,\ -0.46705,\ -0.19511\\ \text{sum}&=-0.99789\\ \mathrm{CHL}&=10^{-0.99789}=0.1005\,\mathrm{mg\,m^{-3}}\end{aligned}$$' '\n\n'
+            'Đây là nước rất trong.',
             chk='close(10**(0.32814-3.20725*log10(5)+3.22969*log10(5)**2-1.36769*log10(5)**3-0.81739*log10(5)**4), 0.1005, 0.0005)'),
          E('Why is the 555 nm band used in the denominator?',
            'Vì sao băng 555 nm được dùng ở mẫu số?',
@@ -168,23 +212,33 @@ SLIDES = [
            'The slide calls it the hinge point.',
            'Slide gọi nó là điểm bản lề.')]),
     S(12, ('Which band is the maximum in OC4?', 'Băng nào là cực đại trong OC4?'),
-      'Four scatter plots of chlorophyll against the ratio, on logarithmic axes, with the OC4 version 6 curve and N = 7959 points in panel (a). The other panels colour the subset in which the maximum is the 443 nm band (b, 3060 points), '
+      'Four scatter plots of chlorophyll against the ratio, on logarithmic axes, with the OC4 version 6 curve and 7959 points in panel (a). The other panels colour the subset in which the maximum is the 443 nm band (b, 3060 points), '
       'the 490 nm band (c, 1951 points) or the 510 nm band (d, 2948 points). The maximum is the 443 nm band in clear water (large ratio, low chlorophyll, the right end of the axis, where the previous slide writes "Clear water"), '
       'and the 510 nm band in the more productive water (ratio near 1). The OC4 name comes from the four bands: three blues and one green.',
-      'Bốn biểu đồ phân tán của chlorophyll theo tỉ số, trên các trục logarit, với đường OC4 phiên bản 6 và N = 7959 điểm ở ô (a). Các ô còn lại tô màu tập con mà cực đại là băng 443 nm (b, 3060 điểm), '
+      'Bốn biểu đồ phân tán của chlorophyll theo tỉ số, trên các trục logarit, với đường OC4 phiên bản 6 và 7959 điểm ở ô (a). Các ô còn lại tô màu tập con mà cực đại là băng 443 nm (b, 3060 điểm), '
       'băng 490 nm (c, 1951 điểm) hoặc băng 510 nm (d, 2948 điểm). Cực đại là băng 443 nm ở nước trong (tỉ số lớn, chlorophyll thấp, đầu bên phải của trục, nơi slide trước ghi “Clear water”), '
       'và là băng 510 nm ở nước giàu sinh khối hơn (tỉ số gần 1). Tên OC4 đến từ bốn băng: ba băng lam và một băng lục.', v=3,
       ex=[E('Check that the three subsets of panels (b), (c) and (d) add up to the 7959 points of panel (a), and find the share of each.',
             'Kiểm tra ba tập con ở các ô (b), (c) và (d) cộng lại bằng 7959 điểm của ô (a), và tìm tỉ lệ của mỗi tập.',
-            r'3060+1951+2948=7959;\qquad 38.4\%,\ 24.5\%,\ 37.0\%',
-            '3060 + 1951 = 5011; 5011 + 2948 = 7959, equal to N of panel (a). Shares: 3060 / 7959 = 0.3845, 1951 / 7959 = 0.2451 and 2948 / 7959 = 0.3704.',
-            '3060 + 1951 = 5011; 5011 + 2948 = 7959, bằng N của ô (a). Tỉ lệ: 3060 / 7959 = 0,3845, 1951 / 7959 = 0,2451 và 2948 / 7959 = 0,3704.',
+            r'\begin{aligned}3060+1951+2948&=7959\\ \text{shares}&=38.4\%,\ 24.5\%,\ 37.0\%\end{aligned}',
+            'Add the three subsets:\n\n'
+            r'$$\begin{aligned}3060+1951&=5011\\ 5011+2948&=7959\end{aligned}$$' '\n\n'
+            'This equals N of panel (a). The shares are\n\n'
+            r'$$\frac{3060}{7959}=0.3845,\qquad \frac{1951}{7959}=0.2451,\qquad \frac{2948}{7959}=0.3704$$',
+            'Cộng ba tập con:\n\n'
+            r'$$\begin{aligned}3060+1951&=5011\\ 5011+2948&=7959\end{aligned}$$' '\n\n'
+            'Bằng N của ô (a). Các tỉ lệ là\n\n'
+            r'$$\frac{3060}{7959}=0.3845,\qquad \frac{1951}{7959}=0.2451,\qquad \frac{2948}{7959}=0.3704$$',
             chk=['3060+1951+2948 == 7959', 'close(3060/7959, 0.3845, 0.0001) and close(1951/7959, 0.2451, 0.0001) and close(2948/7959, 0.3704, 0.0001)'])]),
     S(13, ('Alternative algorithms with neural networks', 'Các thuật toán thay thế bằng mạng nơ-ron'),
-      'Three ways to estimate chlorophyll are drawn as block diagrams. 1: OC3, the logarithm of the maximum of the 443 and 488 nm reflectances divided by that at 547 nm, followed by a fourth-order polynomial. '
+      'Three ways to estimate chlorophyll are drawn as block diagrams. 1: OC3, with the band-ratio variable\n\n'
+      r'$$X=\log_{10}\frac{\max\left[R_{rs}(443),R_{rs}(488)\right]}{R_{rs}(547)}$$' '\n\n'
+      'followed by a fourth-order polynomial in X. '
       '2: a neural network that takes the reflectance spectrum and returns chlorophyll. 3: a neural network that takes the reflectance together with the IOPs (backscattering of particles at 443 nm, absorption of phytoplankton, of dissolved matter) and returns chlorophyll. '
       'Both networks are trained on the NOMAD data set (Ioannou et al., 2011, 2013).',
-      'Ba cách ước lượng chlorophyll được vẽ thành sơ đồ khối. 1: OC3, logarit của cực đại hệ số phản xạ ở 443 và 488 nm chia cho giá trị ở 547 nm, rồi đa thức bậc bốn. '
+      'Ba cách ước lượng chlorophyll được vẽ thành sơ đồ khối. 1: OC3, với biến tỉ số băng\n\n'
+      r'$$X=\log_{10}\frac{\max\left[R_{rs}(443),R_{rs}(488)\right]}{R_{rs}(547)}$$' '\n\n'
+      'rồi đa thức bậc bốn theo X. '
       '2: một mạng nơ-ron nhận phổ hệ số phản xạ và cho chlorophyll. 3: một mạng nơ-ron nhận hệ số phản xạ cùng với các IOP (tán xạ ngược của hạt ở 443 nm, hấp thụ của thực vật phù du, của chất hòa tan) và cho chlorophyll. '
       'Cả hai mạng được huấn luyện trên bộ dữ liệu NOMAD (Ioannou và cộng sự, 2011, 2013).', v=2,
       ex=[E('Give the inputs of the three algorithms of the slide.',

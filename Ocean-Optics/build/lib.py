@@ -120,6 +120,7 @@ def deck_page(mid, title, slides):
     return head + deck_html(sl) + '<script src="../_shared/deck.js"></script><script src="../_shared/kx.js"></script><script src="../_shared/eq.js"></script></body></html>'
 
 # ---------- ngân hàng câu hỏi ----------
+BANK_DATA = {}
 def write_bank(mid, slug, title, B, status):
     items = []
     for i, it in enumerate(B.items):
@@ -128,6 +129,7 @@ def write_bank(mid, slug, title, B, status):
     essays = [dict(id=f'{mid}-E{i+1:02d}', q=e['q'], sol=e['sol'], level=e['level'], topic=e['topic'], origin=e['origin'], src=e['src'], tier=TR.tier_of(f'{mid}-E{i+1:02d}', e['src']))
               for i, e in enumerate(B.essays)]
     data = dict(module=mid, items=items, essays=essays)
+    BANK_DATA[mid] = data
     body = (f'<p class="crumbs"><a href="../../index.html">Home</a> › <a href="index.html">{esc(title)}</a> › Question bank</p>'
             f'<h1>Question bank — {esc(title)}</h1><p class="lead">{len(items)} multiple-choice + {len(essays)} essay questions. {esc(status)}</p>'
             f'<div id="bank"></div><script id="bank-data" type="application/json">' + json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + '</script>')

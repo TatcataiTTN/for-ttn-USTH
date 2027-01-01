@@ -48,9 +48,21 @@ SLIDES = [
       eq=['atm'],
       ex=[E('The water-leaving reflectance is 10 percent of the total of 0.20 measured at the top of the atmosphere. What accuracy on the atmospheric part is needed to know the water signal to 5 percent?',
             'Hệ số phản xạ rời mặt nước chiếm 10 phần trăm của tổng 0,20 đo ở đỉnh khí quyển. Cần độ chính xác bao nhiêu cho phần khí quyển để biết tín hiệu nước với sai số 5 phần trăm?',
-            r'\Delta\rho_{atm}\le\frac{0.05\times0.02}{0.18}=0.56\%\ \text{of the atmospheric part}',
-            'The water part is 0.10 × 0.20 = 0.020; 5 percent of it is 0.0010. The atmospheric part is 0.18, so its allowed error is 0.0010 / 0.18 = 0.0056, that is 0.56 percent.',
-            'Phần nước là 0,10 × 0,20 = 0,020; 5 phần trăm của nó là 0,0010. Phần khí quyển là 0,18 nên sai số cho phép là 0,0010 / 0,18 = 0,0056, tức 0,56 phần trăm.',
+            r'\frac{\Delta\rho_{\mathrm{atm}}}{\rho_{\mathrm{atm}}}\le\frac{0.05\times0.020}{0.18}=0.0056=0.56\,\%',
+            'The water part of the signal is\n\n'
+            r'$$\rho_{w}=0.10\times0.20=0.020$$' '\n\n'
+            'and 5 percent of it is\n\n'
+            r'$$0.05\times0.020=0.0010$$' '\n\n'
+            'The atmospheric part is 0.18, so its allowed relative error is\n\n'
+            r'$$\frac{0.0010}{0.18}=0.0056$$' '\n\n'
+            'that is 0.56 percent.',
+            'Phần nước của tín hiệu là\n\n'
+            r'$$\rho_{w}=0.10\times0.20=0.020$$' '\n\n'
+            'và 5 phần trăm của nó là\n\n'
+            r'$$0.05\times0.020=0.0010$$' '\n\n'
+            'Phần khí quyển là 0,18 nên sai số tương đối cho phép là\n\n'
+            r'$$\frac{0.0010}{0.18}=0.0056$$' '\n\n'
+            'tức 0,56 phần trăm.',
             chk=['close(0.10*0.20, 0.020, 1e-12)', 'close(0.05*0.020/0.18*100, 0.56, 0.005)'])]),
     S(22, ('The classical atmospheric correction and its limits', 'Hiệu chỉnh khí quyển cổ điển và giới hạn của nó'),
       'The classical approach assumes the black pixel: the water reflectance is zero in the near infrared because pure water absorbs strongly there. '
@@ -110,15 +122,31 @@ SLIDES = [
       eq=['oc4'],
       ex=[E('The uncertainty of the chlorophyll product is 50 percent. A pixel is retrieved at 0.40 mg m⁻³. Between which values does the true chlorophyll lie, if the error is read as a multiplicative factor of 1.5?',
             'Độ bất định của sản phẩm chlorophyll là 50 phần trăm. Một điểm ảnh cho kết quả 0,40 mg m⁻³. Chlorophyll thật nằm giữa những giá trị nào nếu sai số được hiểu là một hệ số nhân 1,5?',
-            r'\frac{0.40}{1.5}=0.27\ \text{to}\ 0.40\times1.5=0.60\ \text{mg m}^{-3}',
-            'On log axes the error is a factor. Divide and multiply by 1.5: 0.40 / 1.5 = 0.267 and 0.40 × 1.5 = 0.60.',
-            'Trên trục logarit, sai số là một hệ số. Chia và nhân với 1,5: 0,40 / 1,5 = 0,267 và 0,40 × 1,5 = 0,60.',
+            r'\begin{aligned}C_{\min}&=\frac{0.40}{1.5}=0.27\,\mathrm{mg\,m^{-3}}\\ C_{\max}&=0.40\times1.5=0.60\,\mathrm{mg\,m^{-3}}\end{aligned}',
+            'On log axes the error is a factor. Divide and multiply by 1.5:\n\n'
+            r'$$\begin{aligned}C_{\min}&=\frac{0.40}{1.5}=0.267\,\mathrm{mg\,m^{-3}}\\ C_{\max}&=0.40\times1.5=0.60\,\mathrm{mg\,m^{-3}}\end{aligned}$$',
+            'Trên trục logarit, sai số là một hệ số. Chia và nhân với 1,5:\n\n'
+            r'$$\begin{aligned}C_{\min}&=\frac{0.40}{1.5}=0.267\,\mathrm{mg\,m^{-3}}\\ C_{\max}&=0.40\times1.5=0.60\,\mathrm{mg\,m^{-3}}\end{aligned}$$',
             chk=['close(0.40/1.5, 0.267, 0.001)', 'close(0.40*1.5, 0.60, 1e-9)']),
-         E('A pixel has Rrs of 0.0060 at 443 nm, 0.0045 at 490 nm, 0.0035 at 510 nm and 0.0030 at 555 nm sr⁻¹. Use the SeaWiFS OC4 polynomial (a0 = 0.32814, a1 = −3.20725, a2 = 3.22969, a3 = −1.36769, a4 = −0.81739) to find the chlorophyll.',
-           'Một điểm ảnh có Rrs là 0,0060 ở 443 nm, 0,0045 ở 490 nm, 0,0035 ở 510 nm và 0,0030 ở 555 nm sr⁻¹. Dùng đa thức OC4 của SeaWiFS (a0 = 0,32814, a1 = −3,20725, a2 = 3,22969, a3 = −1,36769, a4 = −0,81739) để tìm chlorophyll.',
-           r'X=\log_{10}\frac{0.0060}{0.0030}=0.301,\qquad \mathrm{CHL}=10^{\,a_0+a_1X+a_2X^{2}+a_3X^{3}+a_4X^{4}}=0.41\ \text{mg m}^{-3}',
-           'The largest of the three blue values is 0.0060 (443 nm), so the ratio is 2.0 and X = log10(2) = 0.30103. The five terms are 0.32814, −0.96548, +0.29267, −0.03731 and −0.00671; their sum is −0.38869, and 10 to that power is 0.4086, that is 0.41 mg m⁻³.',
-           'Giá trị lớn nhất trong ba giá trị lam là 0,0060 (443 nm) nên tỉ số là 2,0 và X = log10(2) = 0,30103. Năm số hạng là 0,32814; −0,96548; +0,29267; −0,03731 và −0,00671; tổng là −0,38869, và 10 mũ giá trị đó là 0,4086, tức 0,41 mg m⁻³.',
+         E('A pixel has Rrs of 0.0060 at 443 nm, 0.0045 at 490 nm, 0.0035 at 510 nm and 0.0030 at 555 nm sr⁻¹. Use the SeaWiFS OC4 polynomial with the coefficients\n\n'
+           r'$$a_0=0.32814,\quad a_1=-3.20725,\quad a_2=3.22969,\quad a_3=-1.36769,\quad a_4=-0.81739$$' '\n\n'
+           'to find the chlorophyll.',
+           'Một điểm ảnh có Rrs là 0,0060 ở 443 nm, 0,0045 ở 490 nm, 0,0035 ở 510 nm và 0,0030 ở 555 nm sr⁻¹. Dùng đa thức OC4 của SeaWiFS với các hệ số\n\n'
+           r'$$a_0=0.32814,\quad a_1=-3.20725,\quad a_2=3.22969,\quad a_3=-1.36769,\quad a_4=-0.81739$$' '\n\n'
+           'để tìm chlorophyll.',
+           r'\begin{aligned}X&=\log_{10}\frac{0.0060}{0.0030}=0.301\\ \mathrm{CHL}&=10^{\,a_0+a_1X+a_2X^{2}+a_3X^{3}+a_4X^{4}}=0.41\,\mathrm{mg\,m^{-3}}\end{aligned}',
+           'The largest of the three blue values is 0.0060 (443 nm), so the ratio is 2.0 and\n\n'
+           r'$$X=\log_{10}2=0.30103$$' '\n\n'
+           'The five terms of the exponent are 0.32814, −0.96548, +0.29267, −0.03731 and −0.00671, and their sum is\n\n'
+           r'$$0.32814-0.96548+0.29267-0.03731-0.00671=-0.38869$$' '\n\n'
+           'so the chlorophyll is\n\n'
+           r'$$\mathrm{CHL}=10^{-0.38869}=0.4086\approx0.41\,\mathrm{mg\,m^{-3}}$$',
+           'Giá trị lớn nhất trong ba giá trị lam là 0,0060 (443 nm) nên tỉ số là 2,0 và\n\n'
+           r'$$X=\log_{10}2=0.30103$$' '\n\n'
+           'Năm số hạng của số mũ là 0,32814; −0,96548; +0,29267; −0,03731 và −0,00671, và tổng của chúng là\n\n'
+           r'$$0.32814-0.96548+0.29267-0.03731-0.00671=-0.38869$$' '\n\n'
+           'nên chlorophyll là\n\n'
+           r'$$\mathrm{CHL}=10^{-0.38869}=0.4086\approx0.41\,\mathrm{mg\,m^{-3}}$$',
            chk=['close(10**(0.32814-3.20725*log10(2)+3.22969*log10(2)**2-1.36769*log10(2)**3-0.81739*log10(2)**4), 0.41, 0.01)'])]),
     S(26, ('Multiplication of ocean-colour products', 'Sự gia tăng các sản phẩm màu đại dương'),
       'The time line: chlorophyll from 1979, inherent optical properties, particulate carbon and coloured dissolved matter from 2002, species and size classes from 2005, and later products. '
@@ -155,8 +183,10 @@ SLIDES = [
             'Viết chuỗi hai bước của phép tìm POC dưới dạng ba đại lượng.',
             ('Reflectance, then backscattering and chlorophyll, then particulate scattering, then carbon.',
              'Hệ số phản xạ, rồi tán xạ ngược và chlorophyll, rồi tán xạ của hạt, rồi carbon.'),
-            'Rrs gives bbp and Chl; bp = f(bbp, Chl); POC = g(bp).',
-            'Rrs cho bbp và Chl; bp = f(bbp, Chl); POC = g(bp).')]),
+            'The chain of the retrieval is\n\n'
+           r'$$R_{rs}\;\to\;\{b_{bp},\ \mathrm{Chl}\}\;\to\;b_p=f(b_{bp},\mathrm{Chl})\;\to\;\mathrm{POC}=g(b_p)$$',
+            'Chuỗi của phép tìm là\n\n'
+           r'$$R_{rs}\;\to\;\{b_{bp},\ \mathrm{Chl}\}\;\to\;b_p=f(b_{bp},\mathrm{Chl})\;\to\;\mathrm{POC}=g(b_p)$$')]),
     S(29, ('Validation of the POC product', 'Kiểm định sản phẩm POC'),
       'The table compares the satellite carbon with in-situ carbon at three time series stations: the Mediterranean (ratio 1.13 ± 0.24, 9 points), the Atlantic (1.22 ± 0.37, 30 points) and the Pacific (0.94 ± 0.28, 24 points). '
       'A ratio near 1 means no bias; the relative difference is about 40 percent. The time series on the right shows that the satellite follows the seasonal cycle in 1998 and 1999.\n\n'
@@ -168,8 +198,12 @@ SLIDES = [
             'Trạm nào trong ba trạm có độ lệch hệ thống nhỏ nhất và trạm nào có độ tản mạn lớn nhất?',
             ('Smallest bias: the Pacific (0.94, 6 percent below 1). Largest scatter: the Atlantic (standard deviation 0.37).',
              'Độ lệch nhỏ nhất: Thái Bình Dương (0,94, thấp hơn 1 là 6 phần trăm). Độ tản mạn lớn nhất: Đại Tây Dương (độ lệch chuẩn 0,37).'),
-            'Bias = distance of the ratio from 1: 0.13 (Mediterranean), 0.22 (Atlantic), 0.06 (Pacific). Scatter = the number after ±.',
-            'Độ lệch = khoảng cách của tỉ số tới 1: 0,13 (Địa Trung Hải), 0,22 (Đại Tây Dương), 0,06 (Thái Bình Dương). Độ tản mạn = số sau dấu ±.',
+            'The bias is the distance of the ratio from 1:\n\n'
+           r'$$\begin{aligned}|1.13-1|&=0.13\quad\text{(Mediterranean)}\\ |1.22-1|&=0.22\quad\text{(Atlantic)}\\ |0.94-1|&=0.06\quad\text{(Pacific)}\end{aligned}$$' '\n\n'
+           'The scatter is the number after ±.',
+            'Độ lệch là khoảng cách của tỉ số tới 1:\n\n'
+           r'$$\begin{aligned}|1.13-1|&=0.13\quad\text{(Mediterranean)}\\ |1.22-1|&=0.22\quad\text{(Atlantic)}\\ |0.94-1|&=0.06\quad\text{(Pacific)}\end{aligned}$$' '\n\n'
+           'Độ tản mạn là số sau dấu ±.',
             chk=['close(abs(1.13-1), 0.13, 1e-9) and close(abs(1.22-1), 0.22, 1e-9) and close(abs(0.94-1), 0.06, 1e-9)', 'max(0.24, 0.37, 0.28) == 0.37'])]),
     S(30, ('Coloured dissolved and detrital matter', 'Chất hòa tan và mảnh vụn có màu'),
       'The coloured dissolved and detrital absorption is retrieved from the reflectance, but the retrieval needs two assumptions: the spectral slope of the absorption, and the specific absorption of phytoplankton per unit chlorophyll. '

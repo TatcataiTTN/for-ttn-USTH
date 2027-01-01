@@ -39,9 +39,11 @@ SLIDES = [
       'Nước đục ven bờ truyền màu lục và độ xuyên ngắn: UVB trong 1 m và UVA trong 7 m. Ảnh trên có nhãn chiến dịch BIOSOPE (nước trong); ảnh dưới là một bờ biển đục.', v=2,
       ex=[E('By what factors does the penetration depth of UVB and of UVA differ between the clear and the turbid water of the slide?',
             'Độ sâu xuyên của UVB và của UVA khác nhau bao nhiêu lần giữa nước trong và nước đục của slide?',
-            r'\frac{20\ \text{m}}{1\ \text{m}}=20\ (\text{UVB}),\qquad\frac{80\ \text{m}}{7\ \text{m}}=11.4\ (\text{UVA})',
-            'Divide the clear-water depth by the turbid-water depth: UVB 20 / 1 = 20; UVA 80 / 7 = 11.4.',
-            'Chia độ sâu của nước trong cho độ sâu của nước đục: UVB 20 / 1 = 20; UVA 80 / 7 = 11,4.',
+            r'\begin{aligned}\frac{20\,\mathrm{m}}{1\,\mathrm{m}}&=20\ (\text{UVB})\\ \frac{80\,\mathrm{m}}{7\,\mathrm{m}}&=11.4\ (\text{UVA})\end{aligned}',
+            'Divide the clear-water depth by the turbid-water depth:\n\n'
+            r'$$\begin{aligned}\text{UVB}&:\ \frac{20}{1}=20\\ \text{UVA}&:\ \frac{80}{7}=11.4\end{aligned}$$',
+            'Chia độ sâu của nước trong cho độ sâu của nước đục:\n\n'
+            r'$$\begin{aligned}\text{UVB}&:\ \frac{20}{1}=20\\ \text{UVA}&:\ \frac{80}{7}=11.4\end{aligned}$$',
             chk=['close(20/1, 20)', 'close(80/7, 11.43, 0.01)'])]),
     S(4, ('The surface colour is regulated by the optical properties', 'Màu mặt biển do các tính chất quang học quyết định'),
       'The same slide as page 2 with one more sentence: the surface ocean colour is regulated by the optical properties of the pure water and by those of the particulate and dissolved matter in the surface layer. '
@@ -72,14 +74,20 @@ SLIDES = [
             'Màu đại dương là ánh sáng đã đi vào, tương tác với các thành phần và đi ra: tín hiệu rời mặt nước.')]),
     S(7, ('A photon detected from space', 'Một photon được phát hiện từ vũ trụ'),
       'For a photon from the sea to be detected by a satellite it must first be scattered and then make it back out of the water. '
-      'Absorption therefore decreases the signal, scattering increases it. This one sentence is the physics behind the formula for the reflectance: proportional to scattering and inversely proportional to absorption.',
+      'Absorption therefore decreases the signal, scattering increases it. This one sentence is the physics behind the formula for the reflectance, proportional to scattering and inversely proportional to absorption:\n\n'
+      r'$$R_{rs}\propto\frac{b_b}{a}$$',
       'Để một photon từ biển được vệ tinh phát hiện, trước hết nó phải bị tán xạ rồi thoát ra khỏi nước. '
-      'Vì vậy hấp thụ làm giảm tín hiệu, tán xạ làm tăng. Câu này là vật lý đằng sau công thức của hệ số phản xạ: tỉ lệ thuận với tán xạ và tỉ lệ nghịch với hấp thụ.', v=3,
+      'Vì vậy hấp thụ làm giảm tín hiệu, tán xạ làm tăng. Câu này là vật lý đằng sau công thức của hệ số phản xạ, tỉ lệ thuận với tán xạ và tỉ lệ nghịch với hấp thụ:\n\n'
+      r'$$R_{rs}\propto\frac{b_b}{a}$$', v=3,
       ex=[E('The reflectance is proportional to the backscattering divided by the absorption. If the backscattering stays the same and the absorption goes from 0.05 to 0.10 m⁻¹, by what factor does the reflectance change?',
             'Hệ số phản xạ tỉ lệ với tán xạ ngược chia cho hấp thụ. Nếu tán xạ ngược giữ nguyên và hấp thụ tăng từ 0,05 lên 0,10 m⁻¹ thì hệ số phản xạ đổi bao nhiêu lần?',
             r'\frac{R_2}{R_1}=\frac{a_1}{a_2}=\frac{0.05}{0.10}=0.5',
-            'With the same backscattering the reflectance is inversely proportional to the absorption: doubling the absorption halves the reflectance.',
-            'Với cùng tán xạ ngược, hệ số phản xạ tỉ lệ nghịch với hấp thụ: hấp thụ tăng gấp đôi thì hệ số phản xạ giảm một nửa.',
+            'With the same backscattering the reflectance is inversely proportional to the absorption:\n\n'
+            r'$$\frac{R_2}{R_1}=\frac{a_1}{a_2}=\frac{0.05}{0.10}=0.5$$' '\n\n'
+            'Doubling the absorption halves the reflectance.',
+            'Với cùng tán xạ ngược, hệ số phản xạ tỉ lệ nghịch với hấp thụ:\n\n'
+            r'$$\frac{R_2}{R_1}=\frac{a_1}{a_2}=\frac{0.05}{0.10}=0.5$$' '\n\n'
+            'Hấp thụ tăng gấp đôi thì hệ số phản xạ giảm một nửa.',
             chk='close(0.05/0.10, 0.5, 1e-9)')]),
     S(8, ('Elements of radiometry', 'Các đại lượng bức xạ'),
       'This page repeats radiance, emittance and the downwelling irradiance of the remote-sensing lecture, with the same formulas. The sketches show a cone of directions for the radiance, arrows leaving a surface for the emittance and arrows arriving on it for the irradiance. '
@@ -89,9 +97,11 @@ SLIDES = [
       eq=['rad_def'],
       ex=[E('The Sun produces a normal-incidence irradiance of 1.50 W m⁻² nm⁻¹ at some wavelength. What downwelling irradiance does a horizontal surface receive when the Sun is at a zenith angle of 60 degrees?',
             'Mặt Trời tạo độ rọi tới vuông góc 1,50 W m⁻² nm⁻¹ ở một bước sóng. Mặt phẳng ngang nhận độ rọi hướng xuống bao nhiêu khi góc thiên đỉnh Mặt Trời là 60 độ?',
-            r'E_d=E_0\cos\theta_0=1.50\times0.5=0.75\ \text{W m}^{-2}\text{nm}^{-1}',
-            'The beam is spread over a larger area on a horizontal surface; the factor is the cosine of the zenith angle: cos 60° = 0.5.',
-            'Chùm trải ra trên diện tích lớn hơn trên mặt phẳng ngang; hệ số là cosin của góc thiên đỉnh: cos 60° = 0,5.',
+            r'E_d=E_0\cos\theta_0=1.50\times0.5=0.75\,\mathrm{W\,m^{-2}\,nm^{-1}}',
+            'The beam is spread over a larger area on a horizontal surface; the factor is the cosine of the zenith angle:\n\n'
+            r'$$\cos 60^{\circ}=0.5,\qquad E_d=E_0\cos\theta_0=1.50\times0.5=0.75\,\mathrm{W\,m^{-2}\,nm^{-1}}$$',
+            'Chùm trải ra trên diện tích lớn hơn trên mặt phẳng ngang; hệ số là cosin của góc thiên đỉnh:\n\n'
+            r'$$\cos 60^{\circ}=0.5,\qquad E_d=E_0\cos\theta_0=1.50\times0.5=0.75\,\mathrm{W\,m^{-2}\,nm^{-1}}$$',
             chk='close(1.50*cos(radians(60)), 0.75, 1e-9)')]),
     S(9, ('Scalar, downward and upward irradiance', 'Độ rọi vô hướng, hướng xuống và hướng lên'),
       'Three irradiances are defined by integrals of the radiance. The scalar irradiance adds the radiance from all directions with no cosine; it measures the energy available at a point, for example for photosynthesis. '
@@ -99,11 +109,17 @@ SLIDES = [
       'Ba độ rọi được định nghĩa bằng tích phân của độ chói. Độ rọi vô hướng cộng độ chói từ mọi hướng không có cosin; nó đo năng lượng có sẵn tại một điểm, ví dụ cho quang hợp. '
       'Độ rọi phẳng hướng xuống lấy tích phân nửa cầu hướng xuống có cosin; độ rọi phẳng hướng lên làm tương tự cho nửa cầu hướng lên với giá trị tuyệt đối của cosin.', v=3,
       eq=['irr3'],
-      ex=[E('If the radiance is uniform in all directions, L = 1 W m⁻² sr⁻¹ nm⁻¹, find the scalar irradiance, the downward and the upward plane irradiance.',
-            'Nếu độ chói đều theo mọi hướng, L = 1 W m⁻² sr⁻¹ nm⁻¹, tìm độ rọi vô hướng, độ rọi phẳng hướng xuống và hướng lên.',
-            r'E_o=4\pi L=12.57,\qquad E_d=E_u=\pi L=3.14\ \text{W m}^{-2}\text{nm}^{-1}',
-            'The scalar irradiance integrates over the full sphere, 4π steradians. Each plane irradiance integrates over a hemisphere with the cosine, giving π L.',
-            'Độ rọi vô hướng lấy tích phân trên cả mặt cầu, 4π steradian. Mỗi độ rọi phẳng lấy tích phân trên một nửa cầu với cosin, cho π L.',
+      ex=[E('If the radiance is uniform in all directions,\n\n'
+            r'$$L=1\,\mathrm{W\,m^{-2}\,sr^{-1}\,nm^{-1}}$$' '\n\n'
+            'find the scalar irradiance, the downward and the upward plane irradiance.',
+            'Nếu độ chói đều theo mọi hướng,\n\n'
+            r'$$L=1\,\mathrm{W\,m^{-2}\,sr^{-1}\,nm^{-1}}$$' '\n\n'
+            'tìm độ rọi vô hướng, độ rọi phẳng hướng xuống và hướng lên.',
+            r'\begin{aligned}E_o&=4\pi L=12.57\,\mathrm{W\,m^{-2}\,nm^{-1}}\\ E_d&=E_u=\pi L=3.14\,\mathrm{W\,m^{-2}\,nm^{-1}}\end{aligned}',
+            'The scalar irradiance integrates over the full sphere (4π steradians). Each plane irradiance integrates over a hemisphere with the cosine:\n\n'
+            r'$$\begin{aligned}E_o&=4\pi L=12.57\,\mathrm{W\,m^{-2}\,nm^{-1}}\\ E_d&=E_u=\pi L=3.14\,\mathrm{W\,m^{-2}\,nm^{-1}}\end{aligned}$$',
+            'Độ rọi vô hướng lấy tích phân trên cả mặt cầu (4π steradian). Mỗi độ rọi phẳng lấy tích phân trên một nửa cầu với cosin:\n\n'
+            r'$$\begin{aligned}E_o&=4\pi L=12.57\,\mathrm{W\,m^{-2}\,nm^{-1}}\\ E_d&=E_u=\pi L=3.14\,\mathrm{W\,m^{-2}\,nm^{-1}}\end{aligned}$$',
             chk=['close(4*pi*1, 12.566, 0.001)', 'close(pi*1, 3.1416, 0.0001)'])]),
     S(10, ('The radiative transfer equation', 'Phương trình truyền bức xạ'),
       'The same equation as page 5 of the remote-sensing lecture: the change of the radiance along the path is minus the attenuation of the beam, plus the radiance scattered in from all directions, plus any source. '
@@ -113,9 +129,15 @@ SLIDES = [
       eq=['rte'],
       ex=[E('The absorption coefficient is 0.10 m⁻¹ and the scattering coefficient is 0.40 m⁻¹. Find the beam attenuation coefficient and the single-scattering albedo.',
             'Hệ số hấp thụ là 0,10 m⁻¹ và hệ số tán xạ là 0,40 m⁻¹. Tìm hệ số suy giảm chùm và albedo tán xạ đơn.',
-            r'c=a+b=0.50\ \text{m}^{-1},\qquad \omega_0=\frac{b}{c}=0.80',
-            'c = 0.10 + 0.40 = 0.50 m⁻¹. The single-scattering albedo is the share of the attenuation that is scattering: 0.40 / 0.50 = 0.80.',
-            'c = 0,10 + 0,40 = 0,50 m⁻¹. Albedo tán xạ đơn là phần suy giảm do tán xạ: 0,40 / 0,50 = 0,80.',
+            r'\begin{aligned}c&=a+b=0.50\,\mathrm{m^{-1}}\\ \omega_0&=\frac{b}{c}=0.80\end{aligned}',
+            'The attenuation is the sum of absorption and scattering:\n\n'
+            r'$$c=a+b=0.10+0.40=0.50\,\mathrm{m^{-1}}$$' '\n\n'
+            'The single-scattering albedo is the share of the attenuation that is scattering:\n\n'
+            r'$$\omega_0=\frac{b}{c}=\frac{0.40}{0.50}=0.80$$',
+            'Suy giảm là tổng của hấp thụ và tán xạ:\n\n'
+            r'$$c=a+b=0.10+0.40=0.50\,\mathrm{m^{-1}}$$' '\n\n'
+            'Albedo tán xạ đơn là phần suy giảm do tán xạ:\n\n'
+            r'$$\omega_0=\frac{b}{c}=\frac{0.40}{0.50}=0.80$$',
             chk=['close(0.10+0.40, 0.50, 1e-9)', 'close(0.40/0.50, 0.80, 1e-9)'])]),
     S(11, ('The grand scheme', 'Sơ đồ tổng thể'),
       'This one picture organises the course. Blue box: the inherent optical properties, which define the absorption and scattering of the water. Orange box: the boundary conditions at the sea surface and the bottom, needed to solve the equation. '
@@ -149,14 +171,26 @@ SLIDES = [
       ex=[E('Just below the surface the downward irradiance is 1.00 and the upward irradiance is 0.04 (same units). Find the irradiance reflectance R.',
             'Ngay dưới mặt nước, độ rọi hướng xuống là 1,00 và độ rọi hướng lên là 0,04 (cùng đơn vị). Tìm hệ số phản xạ độ rọi R.',
             r'R=\frac{E_u}{E_d}=\frac{0.04}{1.00}=0.04',
-            'The irradiance reflectance is the ratio of the upward to the downward irradiance: 0.04 / 1.00 = 0.04, with no unit.',
-            'Hệ số phản xạ độ rọi là tỉ số độ rọi hướng lên trên độ rọi hướng xuống: 0,04 / 1,00 = 0,04, không có đơn vị.',
+            'The irradiance reflectance is the ratio of the upward to the downward irradiance:\n\n'
+            r'$$R=\frac{E_u}{E_d}=\frac{0.04}{1.00}=0.04$$' '\n\n'
+            'It has no unit.',
+            'Hệ số phản xạ độ rọi là tỉ số độ rọi hướng lên trên độ rọi hướng xuống:\n\n'
+            r'$$R=\frac{E_u}{E_d}=\frac{0.04}{1.00}=0.04$$' '\n\n'
+            'Nó không có đơn vị.',
             chk='close(0.04/1.00, 0.04, 1e-9)'),
          E('For a uniform radiance field, what is the average cosine of the downwelling light?',
            'Với trường độ chói đều, cosin trung bình của ánh sáng hướng xuống là bao nhiêu?',
            r'\bar\mu_d=\frac{E_d}{E_{od}}=\frac{\pi L}{2\pi L}=0.5',
-           'The scalar irradiance of the downward hemisphere is 2πL and the plane irradiance is πL, so the ratio is one half; a collimated vertical beam would give 1.',
-           'Độ rọi vô hướng của nửa cầu hướng xuống là 2πL và độ rọi phẳng là πL, nên tỉ số là một nửa; chùm song song thẳng đứng sẽ cho 1.',
+           'The scalar irradiance and the plane irradiance of the downward hemisphere are\n\n'
+           r'$$E_{od}=2\pi L,\qquad E_d=\pi L$$' '\n\n'
+           'so the ratio is one half:\n\n'
+           r'$$\bar\mu_d=\frac{E_d}{E_{od}}=\frac{\pi L}{2\pi L}=0.5$$' '\n\n'
+           'A collimated vertical beam would give 1.',
+           'Độ rọi vô hướng và độ rọi phẳng của nửa cầu hướng xuống là\n\n'
+           r'$$E_{od}=2\pi L,\qquad E_d=\pi L$$' '\n\n'
+           'nên tỉ số là một nửa:\n\n'
+           r'$$\bar\mu_d=\frac{E_d}{E_{od}}=\frac{\pi L}{2\pi L}=0.5$$' '\n\n'
+           'Chùm song song thẳng đứng sẽ cho 1.',
            chk='close(pi/(2*pi), 0.5, 1e-9)')]),
     S(13, ('AOPs vary with depth', 'AOP thay đổi theo độ sâu'),
       'The title says it all: apparent optical properties vary with depth even when the profile of the IOPs is constant. The figure from Morel and Loisel (1998) has eight contour panels: the average cosines of the downwelling and upwelling light, the ratio Kd over a, and the reflectance, '
@@ -172,34 +206,62 @@ SLIDES = [
             'The IOPs are constant, the light field is not; this is the difference between IOPs and AOPs.',
             'IOP không đổi, trường ánh sáng thì đổi; đó là điểm khác nhau giữa IOP và AOP.')]),
     S(14, ('The diffuse attenuation coefficient Kd', 'Hệ số suy giảm khuếch tán Kd'),
-      'Kd is the diffuse attenuation of the downwelling irradiance: minus the relative rate of decrease of the irradiance with depth. It is a fundamental parameter for the light available to photosynthesis, for the classification of water types, '
-      'for heat transfer in the upper layer and for visibility. Two models are shown: the simplified model of Sathyendranath and Platt, where Kd is the sum of absorption and backscattering divided by an average cosine, '
-      'and the semi-analytical model of Lee et al. (2005), which adds a term for the Sun angle and one for the backscattering.\n\n'
+      'Kd is the diffuse attenuation of the downwelling irradiance: minus the relative rate of decrease of the irradiance with depth:\n\n'
+      r'$$K_d=-\frac{1}{E_d}\frac{dE_d}{dz}$$' '\n\n'
+      'It is a fundamental parameter for the light available to photosynthesis, for the classification of water types, '
+      'for heat transfer in the upper layer and for visibility. Two models are shown: the simplified model of Sathyendranath and Platt, where Kd is the sum of absorption and backscattering divided by an average cosine:\n\n'
+      r'$$K_d=\frac{a+b_b}{\mu_d}$$' '\n\n'
+      'and the semi-analytical model of Lee et al. (2005), which adds a term for the Sun angle and one for the backscattering:\n\n'
+      r'$$K_d=(1+0.005\,\theta_s)\,a+4.18\left(1-0.52\,e^{-10.8\,a}\right)b_b$$' '\n\n'
       'Correction for the file: the definition is printed without the minus sign; with the minus sign Kd is positive, since the irradiance decreases with depth.',
-      'Kd là sự suy giảm khuếch tán của độ rọi hướng xuống: trừ đi tốc độ giảm tương đối của độ rọi theo độ sâu. Đây là thông số cơ bản cho ánh sáng sẵn có cho quang hợp, cho phân loại loại nước, '
-      'cho truyền nhiệt ở lớp trên và cho tầm nhìn. Hai mô hình được nêu: mô hình đơn giản của Sathyendranath và Platt, trong đó Kd là tổng hấp thụ và tán xạ ngược chia cho một cosin trung bình, '
-      'và mô hình bán giải tích của Lee và cộng sự (2005), thêm một số hạng cho góc Mặt Trời và một số hạng cho tán xạ ngược.\n\n'
+      'Kd là sự suy giảm khuếch tán của độ rọi hướng xuống: trừ đi tốc độ giảm tương đối của độ rọi theo độ sâu:\n\n'
+      r'$$K_d=-\frac{1}{E_d}\frac{dE_d}{dz}$$' '\n\n'
+      'Đây là thông số cơ bản cho ánh sáng sẵn có cho quang hợp, cho phân loại loại nước, '
+      'cho truyền nhiệt ở lớp trên và cho tầm nhìn. Hai mô hình được nêu: mô hình đơn giản của Sathyendranath và Platt, trong đó Kd là tổng hấp thụ và tán xạ ngược chia cho một cosin trung bình:\n\n'
+      r'$$K_d=\frac{a+b_b}{\mu_d}$$' '\n\n'
+      'và mô hình bán giải tích của Lee và cộng sự (2005), thêm một số hạng cho góc Mặt Trời và một số hạng cho tán xạ ngược:\n\n'
+      r'$$K_d=(1+0.005\,\theta_s)\,a+4.18\left(1-0.52\,e^{-10.8\,a}\right)b_b$$' '\n\n'
       'Sửa cho file: định nghĩa bị in thiếu dấu trừ; có dấu trừ thì Kd dương, vì độ rọi giảm theo độ sâu.', v=3,
       why=('Kd decides how deep light goes: the euphotic depth, the Secchi depth and the heating of the surface layer follow from it.',
            'Kd quyết định ánh sáng xuống sâu tới đâu: độ sâu quang hợp, độ sâu đĩa Secchi và sự đốt nóng lớp mặt đều suy ra từ nó.'),
       eq=['kd_def', 'kd_sp', 'kd_lee'],
       ex=[E('The downwelling irradiance is 1.00 at the surface and 0.37 at 10 m. Find Kd, assuming it is constant over the layer.',
             'Độ rọi hướng xuống là 1,00 ở mặt nước và 0,37 ở 10 m. Tìm Kd, giả sử nó không đổi trong lớp.',
-            r'K_d=\frac{1}{\Delta z}\ln\frac{E_d(0)}{E_d(z)}=\frac{\ln(1/0.37)}{10}=0.099\ \text{m}^{-1}',
-            'For a constant Kd the irradiance decays as exp(−Kd z). Then Kd = ln(1.00 / 0.37) / 10 = 0.9943 / 10 = 0.0994 m⁻¹.',
-            'Với Kd không đổi, độ rọi giảm theo exp(−Kd z). Khi đó Kd = ln(1,00 / 0,37) / 10 = 0,9943 / 10 = 0,0994 m⁻¹.',
+            r'K_d=\frac{1}{\Delta z}\ln\frac{E_d(0)}{E_d(z)}=\frac{\ln(1/0.37)}{10}=0.099\,\mathrm{m^{-1}}',
+            'For a constant Kd the irradiance decays as\n\n'
+            r'$$E_d(z)=E_d(0)\,e^{-K_d z}$$' '\n\n'
+            'Solving for Kd with the depth of 10 m:\n\n'
+            r'$$K_d=\frac{\ln(1.00/0.37)}{10\,\mathrm{m}}=\frac{0.9943}{10\,\mathrm{m}}=0.0994\,\mathrm{m^{-1}}$$',
+            'Với Kd không đổi, độ rọi giảm theo\n\n'
+            r'$$E_d(z)=E_d(0)\,e^{-K_d z}$$' '\n\n'
+            'Giải tìm Kd với độ sâu 10 m:\n\n'
+            r'$$K_d=\frac{\ln(1.00/0.37)}{10\,\mathrm{m}}=\frac{0.9943}{10\,\mathrm{m}}=0.0994\,\mathrm{m^{-1}}$$',
             chk='close(log(1/0.37)/10, 0.0994, 0.0001)'),
          E('With the Kd of the previous exercise, at which depth is 1 percent of the surface irradiance left, and at which 36.8 percent?',
            'Với Kd của bài trước, ở độ sâu nào còn 1 phần trăm độ rọi mặt nước, và ở độ sâu nào còn 36,8 phần trăm?',
-           r'z_{1\%}=\frac{\ln100}{K_d}=46.3\ \text{m},\qquad z_{36.8\%}=\frac{1}{K_d}=10.1\ \text{m}',
-           'Solve exp(−Kd z) = 0.01: z = ln(100) / 0.0994 = 4.605 / 0.0994 = 46.3 m. For 36.8 percent, exp(−1) = 0.368, so z = 1 / Kd = 10.06 m, the first optical depth.',
-           'Giải exp(−Kd z) = 0,01: z = ln(100) / 0,0994 = 4,605 / 0,0994 = 46,3 m. Với 36,8 phần trăm, exp(−1) = 0,368 nên z = 1 / Kd = 10,06 m, độ sâu quang học thứ nhất.',
+           r'\begin{aligned}z_{1\%}&=\frac{\ln100}{K_d}=46.3\,\mathrm{m}\\ z_{36.8\%}&=\frac{1}{K_d}=10.1\,\mathrm{m}\end{aligned}',
+           'For 1 percent solve\n\n'
+           r'$$e^{-K_d z}=0.01\ \Rightarrow\ z=\frac{\ln 100}{K_d}=\frac{\ln 100}{0.0994\,\mathrm{m^{-1}}}=\frac{4.605}{0.0994\,\mathrm{m^{-1}}}=46.3\,\mathrm{m}$$' '\n\n'
+           'For 36.8 percent the exponent is −1, so\n\n'
+           r'$$e^{-1}=0.368\ \Rightarrow\ z=\frac{1}{K_d}=10.06\,\mathrm{m}$$' '\n\n'
+           'This is the first optical depth.',
+           'Với 1 phần trăm, giải\n\n'
+           r'$$e^{-K_d z}=0.01\ \Rightarrow\ z=\frac{\ln 100}{K_d}=\frac{\ln 100}{0.0994\,\mathrm{m^{-1}}}=\frac{4.605}{0.0994\,\mathrm{m^{-1}}}=46.3\,\mathrm{m}$$' '\n\n'
+           'Với 36,8 phần trăm số mũ là −1, nên\n\n'
+           r'$$e^{-1}=0.368\ \Rightarrow\ z=\frac{1}{K_d}=10.06\,\mathrm{m}$$' '\n\n'
+           'Đây là độ sâu quang học thứ nhất.',
            chk=['close(log(100)/0.0994, 46.33, 0.05)', 'close(1/0.0994, 10.06, 0.01)']),
-         E('Use the model of Lee et al. (2005) for a = 0.05 m⁻¹, bb = 0.002 m⁻¹ and a Sun zenith angle of 30 degrees.',
-           'Dùng mô hình của Lee và cộng sự (2005) với a = 0,05 m⁻¹, bb = 0,002 m⁻¹ và góc thiên đỉnh Mặt Trời 30 độ.',
-           r'K_d=(1+0.005\times30)\,0.05+4.18\left(1-0.52\,e^{-10.8\times0.05}\right)0.002=0.0633\ \text{m}^{-1}',
-           'First term: 1.15 × 0.05 = 0.0575. Second term: exp(−0.54) = 0.5827; 1 − 0.52 × 0.5827 = 0.6970; 4.18 × 0.6970 × 0.002 = 0.00583. The sum is 0.0633 m⁻¹.',
-           'Số hạng đầu: 1,15 × 0,05 = 0,0575. Số hạng thứ hai: exp(−0,54) = 0,5827; 1 − 0,52 × 0,5827 = 0,6970; 4,18 × 0,6970 × 0,002 = 0,00583. Tổng là 0,0633 m⁻¹.',
+         E('Use the model of Lee et al. (2005) for\n\n'
+           r'$$a=0.05\,\mathrm{m^{-1}},\qquad b_b=0.002\,\mathrm{m^{-1}},\qquad \theta_s=30^{\circ}$$' '\n\n'
+           'where the last value is the Sun zenith angle.',
+           'Dùng mô hình của Lee và cộng sự (2005) với\n\n'
+           r'$$a=0.05\,\mathrm{m^{-1}},\qquad b_b=0.002\,\mathrm{m^{-1}},\qquad \theta_s=30^{\circ}$$' '\n\n'
+           'trong đó giá trị cuối là góc thiên đỉnh Mặt Trời.',
+           r'\begin{aligned}K_d&=(1+0.005\times30)\,0.05+4.18\left(1-0.52\,e^{-10.8\times0.05}\right)0.002\\ &=0.0633\,\mathrm{m^{-1}}\end{aligned}',
+           'Compute the two terms and add them:\n\n'
+           r'$$\begin{aligned}\text{first term}&=1.15\times0.05=0.0575\\ e^{-0.54}&=0.5827\\ 1-0.52\times0.5827&=0.6970\\ \text{second term}&=4.18\times0.6970\times0.002=0.00583\\ K_d&=0.0575+0.00583=0.0633\,\mathrm{m^{-1}}\end{aligned}$$',
+           'Tính hai số hạng rồi cộng:\n\n'
+           r'$$\begin{aligned}\text{first term}&=1.15\times0.05=0.0575\\ e^{-0.54}&=0.5827\\ 1-0.52\times0.5827&=0.6970\\ \text{second term}&=4.18\times0.6970\times0.002=0.00583\\ K_d&=0.0575+0.00583=0.0633\,\mathrm{m^{-1}}\end{aligned}$$',
            chk='close((1+0.005*30)*0.05+4.18*(1-0.52*exp(-10.8*0.05))*0.002, 0.0633, 0.0001)')]),
     S(15, ('How the light passes through the water column', 'Ánh sáng đi qua cột nước thế nào'),
       'The IOCCG figure shows the downwelling irradiance entering the sea. In each layer part of it is absorbed by substances and particles, and part is scattered in all directions, forward and backward. '

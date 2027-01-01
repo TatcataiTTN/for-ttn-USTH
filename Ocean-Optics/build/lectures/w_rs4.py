@@ -32,15 +32,23 @@ SLIDES = [
             'Slide: ba góc phân cực khác nhau; tới 14 hướng nhìn khác nhau; hỏng pin mặt trời làm kết thúc cả hai.')]),
     S(35, ('The polarisation measurement principle', 'Nguyên lý đo phân cực'),
       'A camera with a two-dimensional detector sees through a rotating wheel of filters: spectral filters at 443, 490, 565, 670, 763, 765, 865 and 910 nm and polarised filters at 443, 670 and 865 nm. '
-      'The polarised filter is turned to three positions and the three measurements give the total and the polarised reflectance by Malus’s law: the transmitted intensity follows the square of the cosine of the angle between the polarisation and the filter axis.',
+      'The polarised filter is turned to three positions and the three measurements give the total and the polarised reflectance by Malus’s law:\n\n'
+      r'$$I=I_0\cos^{2}\theta$$' '\n\n'
+      'The transmitted intensity follows the square of the cosine of the angle θ between the polarisation and the filter axis.',
       'Một camera với detector hai chiều nhìn qua một bánh xe quay chứa các kính lọc: kính lọc phổ ở 443, 490, 565, 670, 763, 765, 865 và 910 nm và kính lọc phân cực ở 443, 670 và 865 nm. '
-      'Kính lọc phân cực được xoay tới ba vị trí và ba phép đo cho hệ số phản xạ toàn phần và phân cực theo định luật Malus: cường độ truyền qua tỉ lệ với bình phương cosin của góc giữa phân cực và trục của kính lọc.', v=3,
+      'Kính lọc phân cực được xoay tới ba vị trí và ba phép đo cho hệ số phản xạ toàn phần và phân cực theo định luật Malus:\n\n'
+      r'$$I=I_0\cos^{2}\theta$$' '\n\n'
+      'Cường độ truyền qua tỉ lệ với bình phương cosin của góc θ giữa phân cực và trục của kính lọc.', v=3,
       eq=['malus'],
       ex=[E('A polariser is turned by 60 degrees from the polarisation direction of a fully polarised beam. What fraction of the intensity is transmitted?',
             'Một kính phân cực được xoay 60 độ so với phương phân cực của một chùm phân cực hoàn toàn. Phần cường độ truyền qua là bao nhiêu?',
             r'\frac{I}{I_0}=\cos^{2}60^{\circ}=0.25',
-            'cos 60° = 0.5, and its square is 0.25: one quarter of the intensity is transmitted. At 0° everything passes, at 90° nothing.',
-            'cos 60° = 0,5, bình phương là 0,25: một phần tư cường độ truyền qua. Ở 0° tất cả đi qua, ở 90° không gì đi qua.',
+            'The cosine and its square are\n\n'
+            r'$$\cos 60^{\circ}=0.5,\qquad \frac{I}{I_0}=\cos^{2}60^{\circ}=0.25$$' '\n\n'
+            'One quarter of the intensity is transmitted. At 0° everything passes, at 90° nothing.',
+            'Cosin và bình phương của nó là\n\n'
+            r'$$\cos 60^{\circ}=0.5,\qquad \frac{I}{I_0}=\cos^{2}60^{\circ}=0.25$$' '\n\n'
+            'Một phần tư cường độ truyền qua. Ở 0° tất cả đi qua, ở 90° không gì đi qua.',
             chk='close(cos(radians(60))**2, 0.25, 1e-9)')]),
     S(36, ('Multi-angle viewing', 'Quan sát đa góc'),
       'The images of the same band overlap along the track, so a target in the swath is seen several times as the satellite moves; in one pass any target is observed almost at the same time under up to 14 viewing angles. '
@@ -93,8 +101,8 @@ SLIDES = [
             ('Around 90 degrees.', 'Quanh 90 độ.'),
             'Slide: P is usually maximum around 90 degrees and decreases toward smaller and greater angles.',
             'Slide: P thường cực đại quanh 90 độ và giảm về phía góc nhỏ hơn và lớn hơn.'),
-         E('Which type of particle, organic (index 1.05) or mineral (index 1.26), gives the larger polarisation in the figure for the size class j = 4?',
-           'Loại hạt nào, hữu cơ (chiết suất 1,05) hay khoáng (chiết suất 1,26), cho độ phân cực lớn hơn trong hình với lớp kích thước j = 4?',
+         E('Which type of particle, organic (index 1.05) or mineral (index 1.26), gives the larger polarisation in the figure for the size class with j equal to 4?',
+           'Loại hạt nào, hữu cơ (chiết suất 1,05) hay khoáng (chiết suất 1,26), cho độ phân cực lớn hơn trong hình với lớp kích thước có j bằng 4?',
            ('The organic particles (index 1.05, red curve), with a higher maximum.', 'Hạt hữu cơ (chiết suất 1,05, đường đỏ), với cực đại cao hơn.'),
            'The slide says: P usually decreases from autotrophic to mineral particles.',
            'Slide nói: P thường giảm từ hạt tự dưỡng sang hạt khoáng.')]),
@@ -123,15 +131,21 @@ SLIDES = [
       eq=['ssh'],
       ex=[E('A satellite is 1 336 000.00 m above the reference ellipsoid and the radar range to the sea surface is 1 335 380.00 m. What is the sea surface height above the ellipsoid?',
             'Một vệ tinh cao 1 336 000,00 m so với ellipsoid tham chiếu và khoảng cách radar tới mặt biển là 1 335 380,00 m. Độ cao mặt biển so với ellipsoid là bao nhiêu?',
-            r'h_{SSH}=H_{sat}-R=620.00\ \text{m}',
-            'Subtract the range from the satellite altitude: 1 336 000.00 − 1 335 380.00 = 620.00 m. This is the height of the sea surface above the ellipsoid; the part due to the geoid must be removed to get the dynamic height.',
-            'Lấy độ cao vệ tinh trừ khoảng cách đo: 1 336 000,00 − 1 335 380,00 = 620,00 m. Đây là độ cao mặt biển so với ellipsoid; phải trừ phần do geoid để có độ cao động lực.',
+            r'h_{SSH}=H_{sat}-R=620.00\,\mathrm{m}',
+            'Subtract the range from the satellite altitude:\n\n'
+            r'$$h_{SSH}=H_{sat}-R=1\,336\,000.00\,\mathrm{m}-1\,335\,380.00\,\mathrm{m}=620.00\,\mathrm{m}$$' '\n\n'
+            'This is the height of the sea surface above the ellipsoid; the part due to the geoid must be removed to get the dynamic height.',
+            'Lấy độ cao vệ tinh trừ khoảng cách đo:\n\n'
+            r'$$h_{SSH}=H_{sat}-R=1\,336\,000.00\,\mathrm{m}-1\,335\,380.00\,\mathrm{m}=620.00\,\mathrm{m}$$' '\n\n'
+            'Đây là độ cao mặt biển so với ellipsoid; phải trừ phần do geoid để có độ cao động lực.',
             chk='close(1336000.00-1335380.00, 620.00, 1e-6)'),
          E('The range is measured from a pulse that goes down and back in 8.9 ms. Compute the range.',
            'Khoảng cách đo được từ một xung đi xuống và quay lại trong 8,9 ms. Tính khoảng cách.',
-           r'R=\frac{c\,t}{2}=\frac{2.998\times10^{8}\times8.9\times10^{-3}}{2}=1334\ \text{km}',
-           'Round trip distance = c t = 2.998 × 10⁸ × 0.0089 = 2.668 × 10⁶ m; the range is half of it, 1.334 × 10⁶ m = 1334 km.',
-           'Quãng đường đi và về = c t = 2,998 × 10⁸ × 0,0089 = 2,668 × 10⁶ m; khoảng cách bằng một nửa, 1,334 × 10⁶ m = 1334 km.',
+           r'R=\frac{c\,t}{2}=\frac{2.998\times10^{8}\times8.9\times10^{-3}}{2}=1334\,\mathrm{km}',
+           'The round-trip distance is c t; the range is half of it:\n\n'
+           r'$$\begin{aligned}c\,t&=2.998\times10^{8}\times0.0089=2.668\times10^{6}\,\mathrm{m}\\ R&=\frac{c\,t}{2}=1.334\times10^{6}\,\mathrm{m}=1334\,\mathrm{km}\end{aligned}$$',
+           'Quãng đường đi và về là c t; khoảng cách bằng một nửa của nó:\n\n'
+           r'$$\begin{aligned}c\,t&=2.998\times10^{8}\times0.0089=2.668\times10^{6}\,\mathrm{m}\\ R&=\frac{c\,t}{2}=1.334\times10^{6}\,\mathrm{m}=1334\,\mathrm{km}\end{aligned}$$',
            chk='close(C_LIGHT*8.9e-3/2/1e3, 1334, 1)')]),
     S(45, ('Choice of orbit and frequency', 'Chọn quỹ đạo và tần số'),
       'The orbit is not sun-synchronous, to avoid aliasing the 24-hour tides into a spurious mean displacement, and it is high to reduce the atmospheric drag. '
@@ -148,8 +162,14 @@ SLIDES = [
          E('By what factor is the C-band wavelength longer than the Ku-band wavelength?',
            'Bước sóng băng C dài hơn bước sóng băng Ku bao nhiêu lần?',
            r'\frac{\lambda_C}{\lambda_{Ku}}=\frac{13.6}{5.3}=2.57',
-           'Wavelength is inversely proportional to frequency: 13.6 / 5.3 = 2.566. The slide’s rounded values (6 cm and 2 cm) would suggest 3.',
-           'Bước sóng tỉ lệ nghịch với tần số: 13,6 / 5,3 = 2,566. Các giá trị làm tròn của slide (6 cm và 2 cm) cho ra 3.',
+           'Wavelength is inversely proportional to frequency:\n\n'
+           r'$$\frac{\lambda_C}{\lambda_{Ku}}=\frac{f_{Ku}}{f_C}=\frac{13.6}{5.3}=2.566$$' '\n\n'
+           'The slide’s rounded values (6 cm and 2 cm) would suggest\n\n'
+           r'$$\frac{6\,\mathrm{cm}}{2\,\mathrm{cm}}=3$$',
+           'Bước sóng tỉ lệ nghịch với tần số:\n\n'
+           r'$$\frac{\lambda_C}{\lambda_{Ku}}=\frac{f_{Ku}}{f_C}=\frac{13.6}{5.3}=2.566$$' '\n\n'
+           'Các giá trị làm tròn của slide (6 cm và 2 cm) cho ra\n\n'
+           r'$$\frac{6\,\mathrm{cm}}{2\,\mathrm{cm}}=3$$',
            chk='close(13.6/5.3, 2.566, 0.001)')]),
     S(46, ('Position of the satellite on its orbit', 'Vị trí của vệ tinh trên quỹ đạo'),
       'The orbit must be known to a few centimetres. On Topex/Poseidon three systems are combined: a laser retroreflector array for laser tracking from the ground, an on-board GPS that locates the satellite by triangulation, '
@@ -173,9 +193,13 @@ SLIDES = [
       'EGM96 kết hợp trọng lực đo từ máy bay, đo cao vệ tinh (Geosat, ERS-1, Topex/Poseidon) và dữ liệu địa hình mới.', v=2,
       ex=[E('By what factor is the geoid undulation (200 m) larger than a 10 cm accuracy goal on the sea surface height?',
             'Độ nhấp nhô của geoid (200 m) lớn hơn mục tiêu chính xác 10 cm của độ cao mặt biển bao nhiêu lần?',
-            r'\frac{200\ \text{m}}{0.10\ \text{m}}=2000',
-            'Convert 10 cm to 0.10 m and divide: 200 / 0.10 = 2000. The geoid must therefore be known better than one part in 2000 of its own range.',
-            'Đổi 10 cm thành 0,10 m rồi chia: 200 / 0,10 = 2000. Do đó phải biết geoid chính xác hơn một phần 2000 biên độ của nó.',
+            r'\frac{200\,\mathrm{m}}{0.10\,\mathrm{m}}=2000',
+            'Convert 10 cm to 0.10 m and divide:\n\n'
+            r'$$\frac{200\,\mathrm{m}}{0.10\,\mathrm{m}}=2000$$' '\n\n'
+            'The geoid must therefore be known better than one part in 2000 of its own range.',
+            'Đổi 10 cm thành 0,10 m rồi chia:\n\n'
+            r'$$\frac{200\,\mathrm{m}}{0.10\,\mathrm{m}}=2000$$' '\n\n'
+            'Do đó phải biết geoid chính xác hơn một phần 2000 biên độ của nó.',
             chk='close(200/0.10, 2000, 1e-6)')]),
     S(48, ('GRACE and a better geoid', 'GRACE và geoid tốt hơn'),
       'GRACE, the Gravity Recovery and Climate Experiment, detects changes of the gravity field by monitoring the distance between two satellites that follow each other around the Earth. '
@@ -186,9 +210,13 @@ SLIDES = [
       'Ghi chú về file: “2002–nay” là thời điểm viết slide.', v=2,
       ex=[E('By what factor does GRACE reduce the error of the geoid over the ocean, taking 8 cm as the middle of the range of EGM96?',
             'GRACE giảm sai số geoid trên đại dương bao nhiêu lần, lấy 8 cm làm giá trị giữa của khoảng sai số EGM96?',
-            r'\frac{8\ \text{cm}}{2\ \text{cm}}=4',
-            'EGM96 error 6 to 10 cm, middle 8 cm; GRACE at most 2 cm: 8 / 2 = 4, an improvement by a factor of about 4.',
-            'Sai số EGM96 từ 6 đến 10 cm, giá trị giữa 8 cm; GRACE tối đa 2 cm: 8 / 2 = 4, tốt hơn khoảng 4 lần.',
+            r'\frac{8\,\mathrm{cm}}{2\,\mathrm{cm}}=4',
+            'EGM96 error 6 to 10 cm, middle 8 cm; GRACE at most 2 cm:\n\n'
+            r'$$\frac{8\,\mathrm{cm}}{2\,\mathrm{cm}}=4$$' '\n\n'
+            'This is an improvement by a factor of about 4.',
+            'Sai số EGM96 từ 6 đến 10 cm, giá trị giữa 8 cm; GRACE tối đa 2 cm:\n\n'
+            r'$$\frac{8\,\mathrm{cm}}{2\,\mathrm{cm}}=4$$' '\n\n'
+            'Tốt hơn khoảng 4 lần.',
             chk='close((6+10)/2/2, 4, 1e-9)')]),
     S(49, ('Applications of altimetry', 'Ứng dụng của đo cao vệ tinh'),
       'From the sea level anomaly to the geostrophic current: eddies appear as closed contours, and the arrows of the current follow them. '
@@ -198,11 +226,17 @@ SLIDES = [
       'Giản đồ Hovmöller bên phải, kinh độ theo thời gian ở 25 độ nam, cho thấy dấu hiệu của sóng Rossby là các đường nghiêng lan truyền về phía tây. '
       'Máy đo cao radar còn cho chiều cao sóng và tốc độ gió, độ sâu đáy biển và kiến tạo mảng, độ dày băng biển và địa hình sông băng.', v=2,
       eq=['geostro'],
-      ex=[E('A sea level slope of 10 cm over 100 km at 35 degrees latitude. Estimate the geostrophic surface current (g = 9.81 m s⁻², f = 2Ω sin φ with Ω = 7.292 × 10⁻⁵ s⁻¹).',
-            'Độ dốc mực nước biển 10 cm trên 100 km ở vĩ độ 35 độ. Ước lượng dòng mặt địa chuyển (g = 9,81 m s⁻², f = 2Ω sin φ với Ω = 7,292 × 10⁻⁵ s⁻¹).',
-            r'v=\frac{g}{f}\frac{\Delta\eta}{\Delta x}=\frac{9.81}{8.37\times10^{-5}}\times10^{-6}=0.117\ \text{m s}^{-1}',
-            'f = 2 × 7.292 × 10⁻⁵ × sin 35° = 8.37 × 10⁻⁵ s⁻¹. The slope is 0.10 m / 100 000 m = 10⁻⁶. v = 9.81 / 8.37 × 10⁻⁵ × 10⁻⁶ = 0.117 m/s, about 12 cm per second.',
-            'f = 2 × 7,292 × 10⁻⁵ × sin 35° = 8,37 × 10⁻⁵ s⁻¹. Độ dốc là 0,10 m / 100 000 m = 10⁻⁶. v = 9,81 / 8,37 × 10⁻⁵ × 10⁻⁶ = 0,117 m/s, khoảng 12 cm mỗi giây.',
+      ex=[E('A sea level slope of 10 cm over 100 km at 35 degrees latitude. Estimate the geostrophic surface current with\n\n'
+            r'$$g=9.81\,\mathrm{m\,s^{-2}},\qquad f=2\Omega\sin\varphi,\qquad \Omega=7.292\times10^{-5}\,\mathrm{s^{-1}}$$',
+            'Độ dốc mực nước biển 10 cm trên 100 km ở vĩ độ 35 độ. Ước lượng dòng mặt địa chuyển với\n\n'
+            r'$$g=9.81\,\mathrm{m\,s^{-2}},\qquad f=2\Omega\sin\varphi,\qquad \Omega=7.292\times10^{-5}\,\mathrm{s^{-1}}$$',
+            r'v=\frac{g}{f}\frac{\Delta\eta}{\Delta x}=\frac{9.81}{8.37\times10^{-5}}\times10^{-6}=0.117\,\mathrm{m\,s^{-1}}',
+            'Compute the Coriolis parameter, the slope and the current:\n\n'
+            r'$$\begin{aligned}f&=2\times7.292\times10^{-5}\times\sin35^{\circ}=8.37\times10^{-5}\,\mathrm{s^{-1}}\\ \frac{\Delta\eta}{\Delta x}&=\frac{0.10\,\mathrm{m}}{100\,000\,\mathrm{m}}=10^{-6}\\ v&=\frac{9.81}{8.37\times10^{-5}}\times10^{-6}=0.117\,\mathrm{m\,s^{-1}}\end{aligned}$$' '\n\n'
+            'This is about 12 cm per second.',
+            'Tính tham số Coriolis, độ dốc và dòng chảy:\n\n'
+            r'$$\begin{aligned}f&=2\times7.292\times10^{-5}\times\sin35^{\circ}=8.37\times10^{-5}\,\mathrm{s^{-1}}\\ \frac{\Delta\eta}{\Delta x}&=\frac{0.10\,\mathrm{m}}{100\,000\,\mathrm{m}}=10^{-6}\\ v&=\frac{9.81}{8.37\times10^{-5}}\times10^{-6}=0.117\,\mathrm{m\,s^{-1}}\end{aligned}$$' '\n\n'
+            'Khoảng 12 cm mỗi giây.',
             chk=['close(2*7.292e-5*sin(radians(35)), 8.37e-5, 0.01e-5)', 'close(9.81/(2*7.292e-5*sin(radians(35)))*1e-6, 0.117, 0.001)'])]),
     S(50, ('Concluding remarks', 'Nhận xét kết luận'),
       'Four closing messages (parts of the lines are cut off in the file). Many parameters can now be obtained from remote sensing, for example salinity with SMOS from the microwave emission near the L band at 1.4 GHz. '

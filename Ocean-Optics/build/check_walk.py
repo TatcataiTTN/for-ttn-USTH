@@ -6,7 +6,17 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import walk as W
 from walk_lib import fmt
 
-bad_vi_math = re.compile(r'\$\$[^$]*[ạảãàáâậầấẩẫăặằắẳẵẹẻẽèéêệềếểễịỉĩìíọỏõòóôộồốổỗơợờớởỡụủũùúưựừứửữỵỷỹỳý][^$]*\$\$')
+_VI = re.compile(r'[ạảãàáâậầấẩẫăặằắẳẵẹẻẽèéêệềếểễịỉĩìíọỏõòóôộồốổỗơợờớởỡụủũùúưựừứửữỵỷỹỳý]')
+
+
+class _Bad:
+    """search() is true when a single $$...$$ block contains a Vietnamese letter (prose between two blocks is fine)."""
+    @staticmethod
+    def search(txt):
+        return any(_VI.search(m.group(1)) for m in re.finditer(r'\$\$(.+?)\$\$', txt, re.S))
+
+
+bad_vi_math = _Bad()
 
 
 def main(ids):

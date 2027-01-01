@@ -23,14 +23,28 @@ SLIDES = [
       ex=[E('Interpret an RMS log error of 0.31 as a factor.',
             'Diễn giải sai số RMS logarit 0,31 thành một hệ số.',
             r'10^{0.31}=2.04',
-            'The error is in log10 units, so a typical satellite value is a factor 10^0.31 = 2.04 above or below the in-situ value: about a factor of two.',
-            'Sai số tính theo log10 nên giá trị vệ tinh điển hình lệch một hệ số 10^0,31 = 2,04 trên hoặc dưới giá trị tại chỗ: khoảng gấp đôi.',
+            'The error is in log10 units, so a typical satellite value lies above or below the in-situ value by the factor\n\n'
+            r'$$10^{0.31}=2.04$$' '\n\n'
+            'which is about a factor of two.',
+            'Sai số tính theo log10 nên giá trị vệ tinh điển hình lệch trên hoặc dưới giá trị tại chỗ một hệ số\n\n'
+            r'$$10^{0.31}=2.04$$' '\n\n'
+            'tức khoảng gấp đôi.',
             chk='close(10**0.31, 2.04, 0.005)'),
          E('Four matchups give satellite chlorophyll of 0.5, 1.2, 0.3 and 2.0 and in-situ chlorophyll of 0.4, 1.0, 0.5 and 1.5 mg m⁻³. Compute the RMS error in log10 units.',
            'Bốn matchup cho chlorophyll vệ tinh 0,5; 1,2; 0,3 và 2,0 và chlorophyll tại chỗ 0,4; 1,0; 0,5 và 1,5 mg m⁻³. Tính sai số RMS theo đơn vị log10.',
            r'\mathrm{RMSE_{log}}=\sqrt{\frac{1}{4}\sum\left[\log_{10}(\text{sat})-\log_{10}(\text{in situ})\right]^{2}}=0.142',
-           'The four log differences are +0.0969, +0.0792, −0.2218 and +0.1249. Their squares are 0.00939, 0.00627, 0.04920 and 0.01560, with sum 0.08046. Divide by 4 (0.02012) and take the square root: 0.1419. A factor of 10^0.142 = 1.39.',
-           'Bốn hiệu logarit là +0,0969; +0,0792; −0,2218 và +0,1249. Bình phương là 0,00939; 0,00627; 0,04920 và 0,01560, tổng 0,08046. Chia 4 (0,02012) rồi lấy căn: 0,1419. Tức hệ số 10^0,142 = 1,39.',
+           'The four log differences, their squares and the sum are\n\n'
+           r'$$\begin{aligned}d_i&=\log_{10}(\text{sat}_i)-\log_{10}(\text{in situ}_i)=+0.0969,\ +0.0792,\ -0.2218,\ +0.1249\\ d_i^{2}&=0.00939,\ 0.00627,\ 0.04920,\ 0.01560\\ \sum d_i^{2}&=0.08046\end{aligned}$$' '\n\n'
+           'Divide by 4 and take the square root:\n\n'
+           r'$$\mathrm{RMSE_{log}}=\sqrt{\frac{0.08046}{4}}=\sqrt{0.02012}=0.1419$$' '\n\n'
+           'This is a factor of\n\n'
+           r'$$10^{0.142}=1.39$$',
+           'Bốn hiệu logarit, bình phương của chúng và tổng là\n\n'
+           r'$$\begin{aligned}d_i&=\log_{10}(\text{sat}_i)-\log_{10}(\text{in situ}_i)=+0.0969,\ +0.0792,\ -0.2218,\ +0.1249\\ d_i^{2}&=0.00939,\ 0.00627,\ 0.04920,\ 0.01560\\ \sum d_i^{2}&=0.08046\end{aligned}$$' '\n\n'
+           'Chia 4 rồi lấy căn:\n\n'
+           r'$$\mathrm{RMSE_{log}}=\sqrt{\frac{0.08046}{4}}=\sqrt{0.02012}=0.1419$$' '\n\n'
+           'Tức là hệ số\n\n'
+           r'$$10^{0.142}=1.39$$',
            chk=['close(sqrt(sum((log10(s)-log10(i))**2 for s, i in zip([0.5,1.2,0.3,2.0],[0.4,1.0,0.5,1.5]))/4), 0.1419, 0.0001)', 'close(10**0.1419, 1.386, 0.001)']),
          E('Why are the matchup comparisons "apples and oranges"?',
            'Vì sao các so sánh matchup là “táo với cam”?',
@@ -76,8 +90,12 @@ SLIDES = [
       ex=[E('A ship measured chlorophyll at 10:15. Which satellite overpasses are acceptable if the time difference must not exceed 3 hours?',
             'Một tàu đo chlorophyll lúc 10:15. Những lượt vệ tinh bay qua nào chấp nhận được nếu chênh lệch thời gian không được vượt quá 3 giờ?',
             r'07{:}15\ \text{to}\ 13{:}15',
-            'Subtract and add 3 hours to 10:15: 07:15 and 13:15. An overpass at 13:30 would be rejected.',
-            'Trừ và cộng 3 giờ vào 10:15: 07:15 và 13:15. Lượt bay lúc 13:30 sẽ bị loại.',
+            'Subtract and add 3 hours to 10:15:\n\n'
+            r'$$\begin{aligned}10{:}15-3\,\mathrm{h}&=07{:}15\\ 10{:}15+3\,\mathrm{h}&=13{:}15\end{aligned}$$' '\n\n'
+            'An overpass at 13:30 would be rejected.',
+            'Trừ và cộng 3 giờ vào 10:15:\n\n'
+            r'$$\begin{aligned}10{:}15-3\,\mathrm{h}&=07{:}15\\ 10{:}15+3\,\mathrm{h}&=13{:}15\end{aligned}$$' '\n\n'
+            'Lượt bay lúc 13:30 sẽ bị loại.',
             chk=['10*60+15-3*60 == 7*60+15', '10*60+15+3*60 == 13*60+15']),
          E('Match three flags with their meaning: CLDICE, ATMFAIL, LOWLW.',
            'Nối ba cờ với ý nghĩa của chúng: CLDICE, ATMFAIL, LOWLW.',
@@ -92,23 +110,39 @@ SLIDES = [
            'Our reading of the reason; the slide only gives the limits.',
            'Đây là cách chúng tôi lý giải; slide chỉ cho các giới hạn.')]),
     S(18, ('Water indices: NDWI and MNDWI', 'Chỉ số nước: NDWI và MNDWI'),
-      'A practical addition: ratios of Landsat-8 bands that separate water from land. NDWI of McFeeters (1996) is green minus near infrared over green plus near infrared, bands B3 and B5; water is typically above zero, but the threshold depends on the scene. '
-      'MNDWI of Xu (2006) uses the shortwave infrared band B6 instead of B5 and is more robust against built-up areas and suspended sediment. '
+      'A practical addition: ratios of Landsat-8 bands that separate water from land. NDWI of McFeeters (1996) is green minus near infrared over green plus near infrared, bands B3 and B5:\n\n'
+      r'$$\mathrm{NDWI}=\frac{B_3-B_5}{B_3+B_5}$$' '\n\n'
+      'Water is typically above zero, but the threshold depends on the scene. '
+      'MNDWI of Xu (2006) uses the shortwave infrared band B6 instead of B5:\n\n'
+      r'$$\mathrm{MNDWI}=\frac{B_3-B_6}{B_3+B_6}$$' '\n\n'
+      'It is more robust against built-up areas and suspended sediment. '
       'An even simpler test is to threshold the near-infrared or SWIR reflectance, since water absorbs strongly there: in clear water the NIR reflectance is near zero; in turbid coastal water the NIR is no longer negligible and MNDWI or a SWIR threshold works better.',
-      'Một bổ sung thực hành: tỉ số của các băng Landsat-8 tách nước khỏi đất liền. NDWI của McFeeters (1996) là (lục trừ cận hồng ngoại) chia (lục cộng cận hồng ngoại), các băng B3 và B5; nước thường lớn hơn không, nhưng ngưỡng phụ thuộc cảnh. '
-      'MNDWI của Xu (2006) dùng băng hồng ngoại sóng ngắn B6 thay cho B5 và bền hơn với khu xây dựng và trầm tích lơ lửng. '
+      'Một bổ sung thực hành: tỉ số của các băng Landsat-8 tách nước khỏi đất liền. NDWI của McFeeters (1996) là (lục trừ cận hồng ngoại) chia (lục cộng cận hồng ngoại), các băng B3 và B5:\n\n'
+      r'$$\mathrm{NDWI}=\frac{B_3-B_5}{B_3+B_5}$$' '\n\n'
+      'Nước thường lớn hơn không, nhưng ngưỡng phụ thuộc cảnh. '
+      'MNDWI của Xu (2006) dùng băng hồng ngoại sóng ngắn B6 thay cho B5:\n\n'
+      r'$$\mathrm{MNDWI}=\frac{B_3-B_6}{B_3+B_6}$$' '\n\n'
+      'Chỉ số này bền hơn với khu xây dựng và trầm tích lơ lửng. '
       'Phép thử còn đơn giản hơn là đặt ngưỡng cho hệ số phản xạ cận hồng ngoại hoặc SWIR, vì nước hấp thụ mạnh ở đó: ở nước trong, phản xạ NIR gần bằng không; ở nước đục ven bờ, NIR không còn nhỏ và MNDWI hoặc ngưỡng SWIR hiệu quả hơn.', v=2,
       eq=['ndwi'],
       ex=[E('A pixel has reflectances of 0.10 (B3, green), 0.03 (B5, near infrared) and 0.02 (B6, SWIR1). Compute NDWI and MNDWI.',
             'Một điểm ảnh có hệ số phản xạ 0,10 (B3, lục), 0,03 (B5, cận hồng ngoại) và 0,02 (B6, SWIR1). Tính NDWI và MNDWI.',
-            r'\mathrm{NDWI}=\frac{0.10-0.03}{0.10+0.03}=0.54,\qquad \mathrm{MNDWI}=\frac{0.10-0.02}{0.10+0.02}=0.67',
-            'NDWI = 0.07 / 0.13 = 0.538. MNDWI = 0.08 / 0.12 = 0.667. Both are above zero: the pixel is water.',
-            'NDWI = 0,07 / 0,13 = 0,538. MNDWI = 0,08 / 0,12 = 0,667. Cả hai lớn hơn không: điểm ảnh là nước.',
+            r'\begin{aligned}\mathrm{NDWI}&=\frac{0.10-0.03}{0.10+0.03}=0.54\\ \mathrm{MNDWI}&=\frac{0.10-0.02}{0.10+0.02}=0.67\end{aligned}',
+            'Substitute the reflectances:\n\n'
+            r'$$\begin{aligned}\mathrm{NDWI}&=\frac{0.07}{0.13}=0.538\\ \mathrm{MNDWI}&=\frac{0.08}{0.12}=0.667\end{aligned}$$' '\n\n'
+            'Both are above zero: the pixel is water.',
+            'Thay các hệ số phản xạ:\n\n'
+            r'$$\begin{aligned}\mathrm{NDWI}&=\frac{0.07}{0.13}=0.538\\ \mathrm{MNDWI}&=\frac{0.08}{0.12}=0.667\end{aligned}$$' '\n\n'
+            'Cả hai lớn hơn không: điểm ảnh là nước.',
             chk=['close((0.10-0.03)/(0.10+0.03), 0.538, 0.001)', 'close((0.10-0.02)/(0.10+0.02), 0.667, 0.001)']),
          E('In a turbid coastal water the NIR reflectance is 0.08 instead of 0.03 (green and SWIR as before). Recompute both indices and say which still identifies water better.',
            'Ở nước ven bờ đục, hệ số phản xạ NIR là 0,08 thay vì 0,03 (lục và SWIR như trước). Tính lại cả hai chỉ số và cho biết chỉ số nào còn nhận ra nước tốt hơn.',
-           r'\mathrm{NDWI}=\frac{0.10-0.08}{0.18}=0.11,\qquad \mathrm{MNDWI}=0.67',
-           'NDWI = 0.02 / 0.18 = 0.111: it drops close to zero and the pixel could be taken for land with a stricter threshold. MNDWI does not use the NIR and stays at 0.667. In turbid water MNDWI is the more robust index, as the slide says.',
-           'NDWI = 0,02 / 0,18 = 0,111: giảm gần về không và điểm ảnh có thể bị coi là đất với ngưỡng chặt hơn. MNDWI không dùng NIR và giữ 0,667. Ở nước đục MNDWI bền hơn, như slide nói.',
+           r'\begin{aligned}\mathrm{NDWI}&=\frac{0.10-0.08}{0.18}=0.11\\ \mathrm{MNDWI}&=0.67\end{aligned}',
+           'Recompute with the new NIR reflectance:\n\n'
+           r'$$\begin{aligned}\mathrm{NDWI}&=\frac{0.02}{0.18}=0.111\\ \mathrm{MNDWI}&=\frac{0.08}{0.12}=0.667\end{aligned}$$' '\n\n'
+           'NDWI drops close to zero and the pixel could be taken for land with a stricter threshold. MNDWI does not use the NIR and stays at 0.667. In turbid water MNDWI is the more robust index, as the slide says.',
+           'Tính lại với hệ số phản xạ NIR mới:\n\n'
+           r'$$\begin{aligned}\mathrm{NDWI}&=\frac{0.02}{0.18}=0.111\\ \mathrm{MNDWI}&=\frac{0.08}{0.12}=0.667\end{aligned}$$' '\n\n'
+           'NDWI giảm gần về không và điểm ảnh có thể bị coi là đất với ngưỡng chặt hơn. MNDWI không dùng NIR và giữ 0,667. Ở nước đục MNDWI bền hơn, như slide nói.',
            chk=['close((0.10-0.08)/(0.10+0.08), 0.111, 0.001)', 'close((0.10-0.02)/(0.10+0.02), 0.667, 0.001)'])]),
 ]

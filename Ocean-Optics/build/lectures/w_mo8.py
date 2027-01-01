@@ -23,11 +23,13 @@ SLIDES = [
       'chlorophyll SeaWiFS và POC biến thiên cùng nhau; và ghi nhận sự biến thiên cùng nhau của các đợt nở hoa và sự phân tầng, với tỉ số Chl/C cao (slide hỏi có phải nở hoa mùa xuân hay không). '
       'Các ô cho chỉ số aerosol TOMS (A), PAR và cột nước (B), nhiệt độ và độ mặn (C), và POC với chlorophyll (D) theo ngày trong năm 2001.\n\n'
       'Thông điệp: suy giảm chùm ở 660 nm được đổi thành POC (slide 66), nên một float có thể theo dõi carbon của một đợt nở hoa.', v=3,
-      ex=[E('A float measures POC = 50 mg C m⁻³ and a SeaWiFS chlorophyll of 0.5 mg m⁻³ in the same bloom (our numbers). Compute the ratio Chl/C and its inverse C/Chl.',
-            'Một float đo POC = 50 mg C m⁻³ và chlorophyll SeaWiFS 0,5 mg m⁻³ trong cùng đợt nở hoa (số của chúng ta). Tính tỉ số Chl/C và nghịch đảo C/Chl.',
-            r'\frac{\text{Chl}}{C}=\frac{0.5}{50}=0.010\ \text{g g}^{-1};\qquad \frac{C}{\text{Chl}}=100',
-            '0.5 mg Chl over 50 mg C is 0.010 (1 %), so C/Chl = 100. A high Chl/C, as the slide notes during the blooms, means that the cells have more chlorophyll per unit carbon, as under low light or in a vernal bloom. The two quantities can therefore vary independently.',
-            '0,5 mg Chl trên 50 mg C là 0,010 (1 %), nên C/Chl = 100. Chl/C cao, như slide ghi chú trong các đợt nở hoa, nghĩa là tế bào có nhiều chlorophyll hơn trên mỗi đơn vị carbon, như khi ánh sáng yếu hoặc trong nở hoa mùa xuân. Hai đại lượng vì vậy có thể biến thiên độc lập.',
+      ex=[E('A float measures a POC of 50 mg C m⁻³ and a SeaWiFS chlorophyll of 0.5 mg m⁻³ in the same bloom (our numbers). Compute the ratio Chl/C and its inverse C/Chl.',
+            'Một float đo POC bằng 50 mg C m⁻³ và chlorophyll SeaWiFS 0,5 mg m⁻³ trong cùng đợt nở hoa (số của chúng ta). Tính tỉ số Chl/C và nghịch đảo C/Chl.',
+            r'\frac{\text{Chl}}{C}=\frac{0.5}{50}=0.010\,\mathrm{g\,g^{-1}},\qquad \frac{C}{\text{Chl}}=100',
+            r'$$\frac{\text{Chl}}{C}=\frac{0.5\,\mathrm{mg}}{50\,\mathrm{mg}}=0.010\ (1\,\%),\qquad \frac{C}{\text{Chl}}=100$$' '\n\n'
+            'A high Chl/C, as the slide notes during the blooms, means that the cells have more chlorophyll per unit carbon, as under low light or in a vernal bloom. The two quantities can therefore vary independently.',
+            r'$$\frac{\text{Chl}}{C}=\frac{0.5\,\mathrm{mg}}{50\,\mathrm{mg}}=0.010\ (1\,\%),\qquad \frac{C}{\text{Chl}}=100$$' '\n\n'
+            'Chl/C cao, như slide ghi chú trong các đợt nở hoa, nghĩa là tế bào có nhiều chlorophyll hơn trên mỗi đơn vị carbon, như khi ánh sáng yếu hoặc trong nở hoa mùa xuân. Hai đại lượng vì vậy có thể biến thiên độc lập.',
             chk=['close(0.5/50, 0.010, 1e-12)', 'close(50/0.5, 100, 1e-9)']),
          E('Why is POC from beam-c (660) more direct than POC from chlorophyll fluorescence, given slides 79 and 80?',
            'Vì sao POC từ beam-c (660) trực tiếp hơn POC từ huỳnh quang chlorophyll, xét slide 79 và 80?',
@@ -56,9 +58,17 @@ SLIDES = [
       'Các khoảng trống biểu thị thời gian trôi ở mặt nước và các gián đoạn do hậu cần; MF là điểm giữa vùng biên và vùng front và FC là điểm giữa vùng front và vùng trung tâm. Các đường đẳng sâu 500, 1000 và 2000 m được tô bóng, và hình nhỏ cho thấy Địa Trung Hải với vùng triển khai.', v=2,
       ex=[E('Read from the map the coordinates of VF (about 43.68° N, 7.30° E) and DF (about 43.42° N, 7.87° E) and estimate the length of the transect and the mean speed of the glider over 3 days (28 to 31 January). Coordinates are read to ±0.03°.',
             'Đọc trên bản đồ toạ độ của VF (khoảng 43,68° N, 7,30° E) và DF (khoảng 43,42° N, 7,87° E) và ước lượng độ dài mặt cắt và tốc độ trung bình của glider trong 3 ngày (28 đến 31 tháng 1). Toạ độ đọc với sai số ±0,03°.',
-            r'\Delta y=0.26^\circ\times111.2=28.9\ \text{km},\ \ \Delta x=0.57^\circ\times111.2\cos43.55^\circ=46.0\ \text{km};\ \ d\approx54\ \text{km},\ \ v\approx0.21\ \text{m s}^{-1}',
-            'The distance is sqrt(28.9² + 46.0²) = 54.3 km in a straight line (the path is a bit longer). Over 3 days = 259 200 s the mean speed along the line is 54 300 / 259 200 = 0.21 m s⁻¹, about 20 cm/s, consistent with the typical order of magnitude of a glider (our reading; the slide gives no speed).',
-            'Khoảng cách là sqrt(28,9² + 46,0²) = 54,3 km theo đường thẳng (đường đi thực dài hơn một chút). Trong 3 ngày = 259 200 s tốc độ trung bình dọc đường thẳng là 54 300 / 259 200 = 0,21 m s⁻¹, khoảng 20 cm/s, phù hợp bậc độ lớn điển hình của glider (cách đọc của chúng ta; slide không cho tốc độ).',
+            r'\begin{aligned}\Delta y&=0.26^\circ\times111.2=28.9\,\mathrm{km}\\ \Delta x&=0.57^\circ\times111.2\times\cos43.55^\circ=46.0\,\mathrm{km}\\ d&\approx54\,\mathrm{km},\qquad v\approx0.21\,\mathrm{m\,s^{-1}}\end{aligned}',
+            'In a straight line (the path is a bit longer) the distance is\n\n'
+            r'$$d=\sqrt{28.9^{2}+46.0^{2}}=54.3\,\mathrm{km}$$' '\n\n'
+            'Over 3 days, that is 259 200 s, the mean speed along the line is\n\n'
+            r'$$v=\frac{54\,300\,\mathrm{m}}{259\,200\,\mathrm{s}}=0.21\,\mathrm{m\,s^{-1}}$$' '\n\n'
+            'about 20 cm/s, consistent with the typical order of magnitude of a glider (our reading; the slide gives no speed).',
+            'Theo đường thẳng (đường đi thực dài hơn một chút) khoảng cách là\n\n'
+            r'$$d=\sqrt{28.9^{2}+46.0^{2}}=54.3\,\mathrm{km}$$' '\n\n'
+            'Trong 3 ngày, tức 259 200 s, tốc độ trung bình dọc đường thẳng là\n\n'
+            r'$$v=\frac{54\,300\,\mathrm{m}}{259\,200\,\mathrm{s}}=0.21\,\mathrm{m\,s^{-1}}$$' '\n\n'
+            'khoảng 20 cm/s, phù hợp bậc độ lớn điển hình của glider (cách đọc của chúng ta; slide không cho tốc độ).',
             chk=['close(sqrt((0.26*111.2)**2+(0.57*111.2*cos(radians(43.55)))**2), 54.3, 0.2)', 'close(54300/(3*86400), 0.209, 0.002)'])]),
     S(108, ('Satellite chlorophyll and SST around the glider track', 'Chlorophyll và SST vệ tinh quanh quỹ đạo của glider'),
       'Figure 3: a MODIS-Aqua image of 30 January 2007 at 12:00 for the glider deployment zone off Nice; (a) the chlorophyll a distribution (colour scale about 0.1 to 0.45 mg m⁻³) and (b) the sea-surface temperature (about 11.5 to 15.5 °C). '
@@ -69,7 +79,7 @@ SLIDES = [
       'Các bản đồ cho thấy một cấu trúc chlorophyll và SST mà glider cắt ngang.', v=2,
       ex=[E('The SST scale of panel (b) goes from 11.5 to 15.5 °C. What is the range, and what temperature change per kilometre would a front of 2 °C over 10 km (the scale bar) represent?',
             'Thang SST của ô (b) đi từ 11,5 tới 15,5 °C. Khoảng là bao nhiêu, và một front 2 °C trên 10 km (thanh tỉ lệ) ứng với thay đổi nhiệt độ bao nhiêu trên mỗi km?',
-            r'15.5-11.5=4\ ^\circ\text{C};\qquad \frac{2}{10}=0.2\ ^\circ\text{C km}^{-1}',
+            r'15.5-11.5=4\,{}^{\circ}\mathrm{C},\qquad \frac{2\,{}^{\circ}\mathrm{C}}{10\,\mathrm{km}}=0.2\,{}^{\circ}\mathrm{C\,km^{-1}}',
             'The scale covers 4 °C. A front of 2 °C over 10 km is a gradient of 0.2 °C per km, which a satellite pixel of about 1 km can resolve but a ship cannot map in a day. The 2 °C over 10 km is our example, not a reading of the image.',
             'Thang bao phủ 4 °C. Một front 2 °C trên 10 km là gradient 0,2 °C trên mỗi km, mà một điểm ảnh vệ tinh khoảng 1 km phân giải được nhưng một tàu không vẽ được trong một ngày. 2 °C trên 10 km là ví dụ của chúng ta, không phải số đọc từ ảnh.',
             chk=['close(15.5-11.5, 4, 1e-12)', 'close(2/10, 0.2, 1e-12)'])]),
@@ -82,9 +92,13 @@ SLIDES = [
       'Thông điệp: một glider cho, dọc cùng một quỹ đạo, vật lý (dòng, mật độ, độ mặn) và quang sinh học (chlorophyll, CDOM) với độ phân giải thẳng đứng mà không vệ tinh nào cho được.', v=3,
       ex=[E('The density anomaly scale of panel (b) runs from 28.4 to 29 kg m⁻³ and the salinity scale of panel (c) from 38.2 to 38.5. Give the range of each and the ratio of the two ranges.',
             'Thang dị thường mật độ của ô (b) chạy từ 28,4 tới 29 kg m⁻³ và thang độ mặn của ô (c) từ 38,2 tới 38,5. Cho khoảng của mỗi thang và tỉ số hai khoảng.',
-            r'0.6\ \text{kg m}^{-3};\ \ 0.3;\ \ \frac{0.6}{0.3}=2',
-            'The ranges are 29 − 28.4 = 0.6 kg m⁻³ and 38.5 − 38.2 = 0.3. Salinity variations of 0.3 are therefore associated with density variations of 0.6 kg m⁻³ in this window; the rest comes from temperature (not plotted in this slide).',
-            'Các khoảng là 29 − 28,4 = 0,6 kg m⁻³ và 38,5 − 38,2 = 0,3. Vì vậy biến thiên độ mặn 0,3 gắn với biến thiên mật độ 0,6 kg m⁻³ trong cửa sổ này; phần còn lại do nhiệt độ (không vẽ trong slide này).',
+            r'\begin{aligned}\text{density anomaly: }&29-28.4=0.6\,\mathrm{kg\,m^{-3}}\\ \text{salinity: }&38.5-38.2=0.3\\ \text{ratio: }&\frac{0.6}{0.3}=2\end{aligned}',
+            'The ranges are\n\n'
+            r'$$29-28.4=0.6\,\mathrm{kg\,m^{-3}},\qquad 38.5-38.2=0.3$$' '\n\n'
+            'Salinity variations of 0.3 are therefore associated with density variations of 0.6 kg m⁻³ in this window; the rest comes from temperature (not plotted in this slide).',
+            'Các khoảng là\n\n'
+            r'$$29-28.4=0.6\,\mathrm{kg\,m^{-3}},\qquad 38.5-38.2=0.3$$' '\n\n'
+            'Vì vậy biến thiên độ mặn 0,3 gắn với biến thiên mật độ 0,6 kg m⁻³ trong cửa sổ này; phần còn lại do nhiệt độ (không vẽ trong slide này).',
             chk=['close(29-28.4, 0.6, 1e-12)', 'close(38.5-38.2, 0.3, 1e-12)']),
          E('Why is the glider section more informative than the satellite map of slide 108 for the question of what happens below the surface?',
            'Vì sao mặt cắt glider cho nhiều thông tin hơn bản đồ vệ tinh ở slide 108 với câu hỏi điều gì xảy ra dưới mặt nước?',
@@ -110,8 +124,12 @@ SLIDES = [
       ex=[E('The year days 112 to 118 of 2002 (not a leap year) correspond to which calendar dates?',
             'Các ngày trong năm 112 tới 118 của năm 2002 (không nhuận) ứng với những ngày lịch nào?',
             r'\text{day }112=22\ \text{April},\qquad \text{day }118=28\ \text{April}',
-            'January 1 is day 1, so day 112 is January 1 plus 111 days: 22 April 2002; day 118 is 28 April. It is the week of the April 2002 deployment named in the caption.',
-            '1 tháng 1 là ngày 1, nên ngày 112 là 1 tháng 1 cộng 111 ngày: 22 tháng 4 năm 2002; ngày 118 là 28 tháng 4. Đó là tuần của đợt triển khai tháng 4 năm 2002 nêu trong chú thích.',
+            'January 1 is day 1, so day 112 is January 1 plus\n\n'
+            r'$$112-1=111$$' '\n\n'
+            'days, that is 22 April 2002; day 118 is 28 April. It is the week of the April 2002 deployment named in the caption.',
+            '1 tháng 1 là ngày 1, nên ngày 112 là 1 tháng 1 cộng\n\n'
+            r'$$112-1=111$$' '\n\n'
+            'ngày, tức 22 tháng 4 năm 2002; ngày 118 là 28 tháng 4. Đó là tuần của đợt triển khai tháng 4 năm 2002 nêu trong chú thích.',
             chk=['(__import__("datetime").date(2002,1,1)+__import__("datetime").timedelta(days=111)).isoformat() == "2002-04-22"', '(__import__("datetime").date(2002,1,1)+__import__("datetime").timedelta(days=117)).isoformat() == "2002-04-28"']),
          E('Why is the backscattering a useful reference to interpret a fluorescence drop?',
            'Vì sao tán xạ ngược là tham chiếu hữu ích để diễn giải sự giảm huỳnh quang?',
@@ -123,11 +141,21 @@ SLIDES = [
       'The values are highest near the surface and along a sloping layer in the top panel, and low in the deep waters. Values are read from the colour scale.',
       'Hai mặt cắt glider của tán xạ ngược của hạt b_bp(715) (thang màu 0 tới 0,9 × 10⁻³ m⁻¹) theo khoảng cách khoảng 60 km và độ sâu từ 0 tới 500 m. Các sọc thẳng đứng là kiểu lấy mẫu zig-zag (răng cưa): glider đi xuống và đi lên, nên mỗi sọc là một lần lặn hay nổi. '
       'Giá trị cao nhất gần mặt nước và dọc một lớp nghiêng ở ô trên, và thấp ở nước sâu. Các giá trị đọc từ thang màu.', v=2,
-      ex=[E('Pure sea water also backscatters at 715 nm. Using the Morel formula for S = 37, δ = 0.09, compute b_bw(715) = b_w(715)/2 and compare with the maximum of the colour scale, 0.9 × 10⁻³ m⁻¹.',
-            'Nước biển tinh khiết cũng tán xạ ngược ở 715 nm. Dùng công thức Morel với S = 37, δ = 0,09, tính b_bw(715) = b_w(715)/2 và so với cực đại của thang màu, 0,9 × 10⁻³ m⁻¹.',
-            r'b_{bw}(715)=3.1\times10^{-4}\ \text{m}^{-1};\qquad \frac{0.9\times10^{-3}}{3.1\times10^{-4}}=2.9',
-            'b_w(715) = 2.882e-3 × (715/500)^−4.32 = 6.15e-4 m⁻¹ and b_bw = 3.07e-4 m⁻¹. The top of the scale is 2.9 times the water value: the particulate signal is not overwhelmingly larger than water in the deep ocean, which is why the water contribution must be removed exactly (slide 62). The scale maximum is a colour-bar reading.',
-            'b_w(715) = 2,882e-3 × (715/500)^−4,32 = 6,15e-4 m⁻¹ và b_bw = 3,07e-4 m⁻¹. Đỉnh của thang bằng 2,9 lần giá trị của nước: tín hiệu hạt không lớn áp đảo nước ở đại dương sâu, vì thế đóng góp của nước phải được loại chính xác (slide 62). Cực đại của thang là số đọc từ thanh màu.',
+      ex=[E('Pure sea water also backscatters at 715 nm. Using the Morel formula with\n\n'
+            r'$$S=37,\qquad \delta=0.09$$' '\n\n'
+            'compute\n\n'
+            r'$$b_{bw}(715)=\frac{b_w(715)}{2}$$' '\n\n'
+            'and compare with the maximum of the colour scale, 0.9 × 10⁻³ m⁻¹.',
+            'Nước biển tinh khiết cũng tán xạ ngược ở 715 nm. Dùng công thức Morel với\n\n'
+            r'$$S=37,\qquad \delta=0.09$$' '\n\n'
+            'tính\n\n'
+            r'$$b_{bw}(715)=\frac{b_w(715)}{2}$$' '\n\n'
+            'và so với cực đại của thang màu, 0,9 × 10⁻³ m⁻¹.',
+            r'b_{bw}(715)=3.1\times10^{-4}\,\mathrm{m^{-1}},\qquad \frac{0.9\times10^{-3}}{3.1\times10^{-4}}=2.9',
+            r'$$\begin{aligned}b_w(715)&=2.882\times10^{-3}\left(\frac{715}{500}\right)^{-4.32}=6.15\times10^{-4}\,\mathrm{m^{-1}}\\ b_{bw}&=\frac{b_w}{2}=3.07\times10^{-4}\,\mathrm{m^{-1}}\end{aligned}$$' '\n\n'
+            'The top of the scale is 2.9 times the water value: the particulate signal is not overwhelmingly larger than water in the deep ocean, which is why the water contribution must be removed exactly (slide 62). The scale maximum is a colour-bar reading.',
+            r'$$\begin{aligned}b_w(715)&=2.882\times10^{-3}\left(\frac{715}{500}\right)^{-4.32}=6.15\times10^{-4}\,\mathrm{m^{-1}}\\ b_{bw}&=\frac{b_w}{2}=3.07\times10^{-4}\,\mathrm{m^{-1}}\end{aligned}$$' '\n\n'
+            'Đỉnh của thang bằng 2,9 lần giá trị của nước: tín hiệu hạt không lớn áp đảo nước ở đại dương sâu, vì thế đóng góp của nước phải được loại chính xác (slide 62). Cực đại của thang là số đọc từ thanh màu.',
             chk=['close(2.882e-3*(715/500)**-4.32, 6.15e-4, 0.03e-4)', 'close(2.882e-3*(715/500)**-4.32/2, 3.07e-4, 0.02e-4)', 'close(0.9e-3/(2.882e-3*(715/500)**-4.32/2), 2.93, 0.05)'])]),
     S(113, ('The Argo floats', 'Các float Argo'),
       'A world map of the Argo floats with the title "The Argo floats": 4153 floats on 30 June 2025, as printed in red on the map, each point a float, spread over the open oceans from 60°S to 60°N. '
@@ -136,9 +164,13 @@ SLIDES = [
       'Mật độ gần đồng đều, đó là điểm chính của thiết kế: một mảng đều các máy đo mặt cắt phủ toàn đại dương.', v=3,
       ex=[E('The ice-free ocean area is about 3.6 × 10⁸ km² (our assumption). With 4153 floats, what is the area per float and the mean spacing?',
             'Diện tích đại dương không băng khoảng 3,6 × 10⁸ km² (giả định của chúng ta). Với 4153 float, diện tích trên mỗi float và khoảng cách trung bình là bao nhiêu?',
-            r'\frac{3.6\times10^{8}}{4153}=8.7\times10^{4}\ \text{km}^{2};\qquad \sqrt{8.7\times10^{4}}\approx295\ \text{km}',
-            '3.61e8 / 4153 = 86 900 km² per float, i.e. one float in a square of 295 km by 295 km. Each float makes a profile every few days, so the ocean is sampled at the scale of a few hundred km, which is coarse but global.',
-            '3,61e8 / 4153 = 86 900 km² trên mỗi float, tức một float trong hình vuông 295 km × 295 km. Mỗi float cho một mặt cắt sau vài ngày, nên đại dương được lấy mẫu ở thang vài trăm km, thô nhưng toàn cầu.',
+            r'\frac{3.6\times10^{8}}{4153}=8.7\times10^{4}\,\mathrm{km^{2}},\qquad \sqrt{8.7\times10^{4}}\approx295\,\mathrm{km}',
+            'The area per float is\n\n'
+            r'$$\frac{3.61\times10^{8}}{4153}=86\,900\,\mathrm{km^{2}}$$' '\n\n'
+            'that is, one float in a square of 295 km by 295 km. Each float makes a profile every few days, so the ocean is sampled at the scale of a few hundred km, which is coarse but global.',
+            'Diện tích trên mỗi float là\n\n'
+            r'$$\frac{3.61\times10^{8}}{4153}=86\,900\,\mathrm{km^{2}}$$' '\n\n'
+            'tức một float trong hình vuông 295 km × 295 km. Mỗi float cho một mặt cắt sau vài ngày, nên đại dương được lấy mẫu ở thang vài trăm km, thô nhưng toàn cầu.',
             chk=['close(3.61e8/4153, 86925, 5)', 'close(sqrt(3.61e8/4153), 294.8, 0.2)'])]),
     S(114, ('From XBT to Argo', 'Từ XBT tới Argo'),
       'Figure 9: the locations of the XBT (red) and Argo (blue) profiles for the year 2000 (top) and 2007 (bottom) "illustrate the evolution of both networks". In 2000 the red XBT tracks follow the shipping lines and leave whole ocean basins empty; in 2007 the blue Argo points cover the global ocean evenly, including the southern hemisphere.',
@@ -163,9 +195,13 @@ SLIDES = [
             chk=['close(782/788, 0.9924, 0.0001)', 'close(551/788, 0.6992, 0.0001)', 'close(166/788, 0.2107, 0.0001)', 'close(77/788, 0.0977, 0.0001)']),
          E('Compare the 788 BGC floats with the 4153 Argo floats of slide 113 (dates differ by a month, so the result is approximate). What share of the array is biogeochemical?',
            'So 788 float BGC với 4153 float Argo của slide 113 (ngày khác nhau một tháng, nên kết quả chỉ gần đúng). Mảng float có bao nhiêu phần là sinh địa hóa?',
-           r'\frac{788}{4153}=19\ \%',
-           '788/4153 = 0.19: about one float in five is biogeochemical. The slides come from two different dates (30 June and May 2025), so this is an estimate.',
-           '788/4153 = 0,19: khoảng cứ năm float thì có một là sinh địa hóa. Các slide lấy từ hai ngày khác nhau (30 tháng 6 và tháng 5 năm 2025), nên đây chỉ là ước lượng.',
+           r'\frac{788}{4153}=19\,\%',
+           'The ratio\n\n'
+           r'$$\frac{788}{4153}=0.19$$' '\n\n'
+           'means that about one float in five is biogeochemical. The slides come from two different dates (30 June and May 2025), so this is an estimate.',
+           'Tỉ số\n\n'
+           r'$$\frac{788}{4153}=0.19$$' '\n\n'
+           'có nghĩa là khoảng cứ năm float thì có một là sinh địa hóa. Các slide lấy từ hai ngày khác nhau (30 tháng 6 và tháng 5 năm 2025), nên đây chỉ là ước lượng.',
            chk=['close(788/4153, 0.1897, 0.0001)'])]),
     S(116, ('The BGC-Argo web viewer', 'Bộ xem web BGC-Argo'),
       'The address https://biogeochemical-argo.org/ and a screenshot of the web viewer: a list of floats on the left (search, countries, key areas, project, status), a satellite map of the Atlantic and Africa with float positions and tracks on the right. '
@@ -199,7 +235,7 @@ SLIDES = [
       'Ý tưởng là dùng động vật biển có vú làm nền tảng đi tới nơi tàu và float không tới được.', v=1,
       ex=[E('The tag is shown next to a 1-euro coin (diameter 23.25 mm, a value we quote from general knowledge, not from the slide). If the tag is about twice the width of the coin, estimate its width.',
             'Thẻ được chụp cạnh một đồng 1 euro (đường kính 23,25 mm, giá trị ta trích từ kiến thức chung, không phải từ slide). Nếu thẻ rộng khoảng gấp đôi đồng xu, ước lượng bề rộng của nó.',
-            r'2\times23.25=46.5\ \text{mm}',
+            r'2\times23.25=46.5\,\mathrm{mm}',
             'A width of about 4.7 cm: a few centimetres, which is why it can be carried by an animal. The factor 2 is a visual estimate and only an order of magnitude.',
             'Bề rộng khoảng 4,7 cm: vài xentimét, đó là lý do một con vật mang được. Hệ số 2 là ước lượng bằng mắt và chỉ là bậc độ lớn.',
             chk=['close(2*23.25, 46.5, 1e-9)'])]),
@@ -210,7 +246,7 @@ SLIDES = [
       'Thông điệp: động vật lấy mẫu các vùng cực mà float và tàu không tới được, và cho chuỗi thời gian dài về cấu trúc cột nước.', v=2,
       ex=[E('Over about 100 days a seal makes about 1000 dives to 500 m or more (our assumption). How many profiles per day is that, and how does it compare with a float cycle of 10 days?',
             'Trong khoảng 100 ngày một con hải cẩu thực hiện khoảng 1000 lần lặn tới 500 m hoặc hơn (giả định của chúng ta). Đó là bao nhiêu mặt cắt mỗi ngày, và so với chu kỳ float 10 ngày thì thế nào?',
-            r'\frac{1000}{100}=10\ \text{profiles per day}\ \ \text{versus}\ \ \frac{1}{10}=0.1\ \text{per day for a float}',
+            r'\begin{aligned}\text{seal: }&\frac{1000}{100}=10\ \text{profiles per day}\\ \text{float: }&\frac{1}{10}=0.1\ \text{profiles per day}\end{aligned}',
             'Ten per day against one every ten days: a factor of 100 more profiles in the same time, but along the path of the animal and not uniformly in space. The number of dives is an illustration, not a value from the slide.',
             'Mười mỗi ngày so với một mỗi mười ngày: nhiều gấp 100 lần mặt cắt trong cùng thời gian, nhưng dọc đường đi của con vật và không đều về không gian. Số lần lặn chỉ là minh họa, không phải giá trị từ slide.',
             chk=['close(1000/100, 10, 1e-12)', 'close(10/(1/10), 100, 1e-9)']),

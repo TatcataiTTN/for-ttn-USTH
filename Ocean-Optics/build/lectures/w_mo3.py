@@ -36,11 +36,11 @@ SLIDES = [
       'Chlorophyll a có đỉnh gần 440 và 675 nm (khoảng 0,033 ở 675). Chlorophyll c1 và c2 có đỉnh rất cao và hẹp (khoảng 0,076) gần 460 nm và các gờ nhỏ gần 585 và 635 nm. Chlorophyll b có đỉnh gần 470 và 650 nm. '
       'Các carotenoid (fucoxanthin, peridinin, carotene, zeaxanthin, alloxanthin, diadinoxanthin, 19′-BF và 19′-HF) hấp thụ rộng giữa 450 và 520 nm và gần như không gì trên 550 nm. Các giá trị đọc từ đồ thị.\n\n'
       'Hệ quả: mọi sắc tố đều hấp thụ ở vùng lam, nhưng chỉ các chlorophyll hấp thụ ở vùng đỏ.', v=3,
-      ex=[E('A sample contains only chlorophyll a at 0.5 mg m⁻³. With the solvent value a*(675) ≈ 0.033 m² mg⁻¹ read from the slide, estimate its absorption at 675 nm.',
-            'Một mẫu chỉ chứa chlorophyll a với 0,5 mg m⁻³. Với giá trị trong dung môi a*(675) ≈ 0,033 m² mg⁻¹ đọc từ slide, ước lượng hấp thụ của nó ở 675 nm.',
-            r'a_{sol}(675)=C\,a^{*}_{sol}(675)=0.5\times0.033=0.0165\ \text{m}^{-1}',
-            'Pigment absorption is the concentration times the specific absorption: 0.5 × 0.033 = 0.0165 m⁻¹. This is the value in solvent; in living cells the package effect of slides 32–33 lowers it.',
-            'Hấp thụ của sắc tố là nồng độ nhân hấp thụ riêng: 0,5 × 0,033 = 0,0165 m⁻¹. Đây là giá trị trong dung môi; trong tế bào sống hiệu ứng gói của slide 32–33 làm nó giảm.',
+      ex=[E('A sample contains only chlorophyll a at 0.5 mg m⁻³. With the solvent value read from the slide,\n\n' r'$$a^{*}(675)\approx0.033\,\mathrm{m^{2}\,mg^{-1}}$$' '\n\n' 'estimate its absorption at 675 nm.',
+            'Một mẫu chỉ chứa chlorophyll a với 0,5 mg m⁻³. Với giá trị trong dung môi đọc từ slide,\n\n' r'$$a^{*}(675)\approx0.033\,\mathrm{m^{2}\,mg^{-1}}$$' '\n\n' 'ước lượng hấp thụ của nó ở 675 nm.',
+            r'a_{\mathrm{sol}}(675)=C\,a^{*}_{\mathrm{sol}}(675)=0.5\times0.033=0.0165\,\mathrm{m^{-1}}',
+            'Pigment absorption is the concentration times the specific absorption:\n\n' r'$$0.5\times0.033=0.0165\,\mathrm{m^{-1}}$$' '\n\n' 'This is the value in solvent; in living cells the package effect of slides 32–33 lowers it.',
+            'Hấp thụ của sắc tố là nồng độ nhân hấp thụ riêng:\n\n' r'$$0.5\times0.033=0.0165\,\mathrm{m^{-1}}$$' '\n\n' 'Đây là giá trị trong dung môi; trong tế bào sống hiệu ứng gói của slide 32–33 làm nó giảm.',
             chk='close(0.5*0.033, 0.0165, 1e-9)'),
          E('Which pigment classes still absorb above 600 nm?', 'Lớp sắc tố nào còn hấp thụ trên 600 nm?',
            ('Only chlorophylls (a near 675, b near 650, c near 635 nm); the carotenoids are close to zero above about 550 nm.',
@@ -55,15 +55,15 @@ SLIDES = [
              'Kích thước (và hình dạng) của chúng: tế bào và hàm lượng sắc tố càng lớn thì các sắc tố càng tự che khuất.'),
             'Link with slide 33, where the size index grows with chlorophyll.', 'Liên hệ với slide 33, nơi chỉ số kích thước tăng theo chlorophyll.', kind='concept')]),
     S(31, ('Chlorophyll-specific absorption of different taxa', 'Hấp thụ riêng theo chlorophyll của các nhóm khác nhau'),
-      'The slide defines the chlorophyll-specific absorption, a*_ph(λ) = a_ph(λ)/Chl. The plot shows normalised spectra A*(λ) between 0 and 1 from 400 to 700 nm, with French labels translated here: Prochlorococcus, Synechococcus (with an extra peak near 550 nm from phycoerythrin), the mean spectrum of 14 species and diatoms (mean of 3 species). '
+      'The slide defines the chlorophyll-specific absorption:\n\n' r'$$a^{*}_{ph}(\lambda)=\frac{a_{ph}(\lambda)}{\text{Chl}}$$' '\n\n' 'The plot shows normalised spectra A*(λ) between 0 and 1 from 400 to 700 nm, with French labels translated here: Prochlorococcus, Synechococcus (with an extra peak near 550 nm from phycoerythrin), the mean spectrum of 14 species and diatoms (mean of 3 species). '
       'All spectra share the blue peak near 440 nm and the red peak near 675 nm; the shapes differ between 480 and 550 nm, where the accessory pigments absorb.',
-      'Slide định nghĩa hấp thụ riêng theo chlorophyll, a*_ph(λ) = a_ph(λ)/Chl. Đồ thị cho các phổ chuẩn hóa A*(λ) giữa 0 và 1 từ 400 tới 700 nm, với nhãn tiếng Pháp được dịch ở đây: Prochlorococcus, Synechococcus (có thêm đỉnh gần 550 nm do phycoerythrin), phổ trung bình của 14 loài và tảo silic (trung bình 3 loài). '
+      'Slide định nghĩa hấp thụ riêng theo chlorophyll:\n\n' r'$$a^{*}_{ph}(\lambda)=\frac{a_{ph}(\lambda)}{\text{Chl}}$$' '\n\n' 'Đồ thị cho các phổ chuẩn hóa A*(λ) giữa 0 và 1 từ 400 tới 700 nm, với nhãn tiếng Pháp được dịch ở đây: Prochlorococcus, Synechococcus (có thêm đỉnh gần 550 nm do phycoerythrin), phổ trung bình của 14 loài và tảo silic (trung bình 3 loài). '
       'Mọi phổ đều có đỉnh lam gần 440 nm và đỉnh đỏ gần 675 nm; hình dạng khác nhau giữa 480 và 550 nm, nơi các sắc tố phụ hấp thụ.', v=2,
-      ex=[E('A water sample has a_ph(440) = 0.060 m⁻¹ and Chl = 1.5 mg m⁻³. Compute a*_ph(440).',
-            'Một mẫu nước có a_ph(440) = 0,060 m⁻¹ và Chl = 1,5 mg m⁻³. Tính a*_ph(440).',
-            r'a^{*}_{ph}(440)=\frac{a_{ph}(440)}{\text{Chl}}=\frac{0.060}{1.5}=0.040\ \text{m}^{2}\,\text{mg}^{-1}',
-            '0.060 / 1.5 = 0.040 m² mg⁻¹. The units follow from m⁻¹ divided by mg m⁻³. The value is of the order of the ones of slide 32 for intermediate chlorophyll.',
-            '0,060 / 1,5 = 0,040 m² mg⁻¹. Đơn vị đến từ m⁻¹ chia cho mg m⁻³. Giá trị cùng bậc với các giá trị ở slide 32 cho chlorophyll trung bình.',
+      ex=[E('A water sample has the values\n\n' r'$$\begin{aligned}a_{ph}(440)&=0.060\,\mathrm{m^{-1}}\\ \text{Chl}&=1.5\,\mathrm{mg\,m^{-3}}\end{aligned}$$' '\n\n' 'Compute a*_ph(440).',
+            'Một mẫu nước có các giá trị\n\n' r'$$\begin{aligned}a_{ph}(440)&=0.060\,\mathrm{m^{-1}}\\ \text{Chl}&=1.5\,\mathrm{mg\,m^{-3}}\end{aligned}$$' '\n\n' 'Tính a*_ph(440).',
+            r'a^{*}_{ph}(440)=\frac{a_{ph}(440)}{\text{Chl}}=\frac{0.060}{1.5}=0.040\,\mathrm{m^{2}\,mg^{-1}}',
+            '\n\n' r'$$\frac{0.060}{1.5}=0.040\,\mathrm{m^{2}\,mg^{-1}}$$' '\n\n' 'The units follow from m⁻¹ divided by mg m⁻³. The value is of the order of the ones of slide 32 for intermediate chlorophyll.',
+            '\n\n' r'$$\frac{0.060}{1.5}=0.040\,\mathrm{m^{2}\,mg^{-1}}$$' '\n\n' 'Đơn vị đến từ m⁻¹ chia cho mg m⁻³. Giá trị cùng bậc với các giá trị ở slide 32 cho chlorophyll trung bình.',
             chk='close(0.060/1.5, 0.040, 1e-9)'),
          E('Which group shows an extra peak near 550 nm and which pigment explains it?',
            'Nhóm nào có thêm đỉnh gần 550 nm và sắc tố nào giải thích nó?',
@@ -78,45 +78,45 @@ SLIDES = [
       'Ô trên trái (Bricaud và cs., 2004) vẽ a_φ(440) đơn vị m⁻¹ theo tổng chlorophyll a trên trục log–log từ 0,01 tới 30 mg m⁻³: các điểm nằm trên một đường thẳng (nét liền cho nghiên cứu này, nét đứt cho Bricaud 1995), chỉ dữ liệu HPLC. '
       'Ô dưới (Bricaud và cs., 1995) cho a*_ph(412) và a*_ph(443) theo Chl từ 0,01 tới 100 mg m⁻³: hấp thụ riêng cao (0,1 tới 0,15 m² mg⁻¹) ở Chl thấp và giảm xuống khoảng 0,01–0,02 ở Chl 10–20 mg m⁻³. Các giá trị đọc từ đồ thị.\n\n'
       'Thông điệp: hấp thụ riêng không hằng; nó giảm khi chlorophyll tăng.', v=3,
-      ex=[E('From the values read from the bottom panel, a*_ph(443) ≈ 0.15 at low Chl and ≈ 0.015 at Chl ≈ 10–20. By what factor does the specific absorption fall?',
-            'Từ các giá trị đọc ở ô dưới, a*_ph(443) ≈ 0,15 ở Chl thấp và ≈ 0,015 ở Chl ≈ 10–20. Hấp thụ riêng giảm bao nhiêu lần?',
+      ex=[E('From the values read from the bottom panel,\n\n' r'$$a^{*}_{ph}(443)\approx0.15\ \ (\text{low Chl}),\qquad a^{*}_{ph}(443)\approx0.015\ \ (\text{Chl}\approx10\text{--}20)$$' '\n\n' 'By what factor does the specific absorption fall?',
+            'Từ các giá trị đọc ở ô dưới,\n\n' r'$$a^{*}_{ph}(443)\approx0.15\ \ (\text{low Chl}),\qquad a^{*}_{ph}(443)\approx0.015\ \ (\text{Chl}\approx10\text{--}20)$$' '\n\n' 'Hấp thụ riêng giảm bao nhiêu lần?',
             r'\frac{0.15}{0.015}=10',
             'The ratio is 10 across three orders of magnitude of Chl. It is larger than the "factor of 4" of the title, which refers to the scatter at a given Chl, not to the trend with Chl. Both values are read from the graph (about ±30 %).',
             'Tỉ số là 10 trên ba bậc độ lớn của Chl. Nó lớn hơn “gấp 4” của tiêu đề, vốn nói về độ phân tán ở một Chl cho trước chứ không phải xu hướng theo Chl. Cả hai giá trị đều đọc từ đồ thị (khoảng ±30 %).',
             chk='close(0.15/0.015, 10, 1e-9)'),
-         E('If the points of the top-left panel follow a_φ(440) = A × Chl^B on a straight log–log line, what does B < 1 say about a*?',
-           'Nếu các điểm của ô trên trái theo a_φ(440) = A × Chl^B trên đường thẳng log–log, B < 1 nói gì về a*?',
-           ('Since a* = a/Chl = A × Chl^(B−1), an exponent B below 1 means a* decreases when Chl increases.',
-            'Vì a* = a/Chl = A × Chl^(B−1), số mũ B nhỏ hơn 1 nghĩa là a* giảm khi Chl tăng.'),
-           'Divide both sides by Chl.', 'Chia hai vế cho Chl.', kind='concept')]),
+         E('If the points of the top-left panel follow the power law\n\n' r'$$a_{\varphi}(440)=A\times\text{Chl}^{B}$$' '\n\n' 'which is a straight line on log–log axes, what does an exponent B below 1 say about a*?',
+           'Nếu các điểm của ô trên trái theo luật lũy thừa\n\n' r'$$a_{\varphi}(440)=A\times\text{Chl}^{B}$$' '\n\n' 'tức là một đường thẳng trên trục log–log, thì số mũ B nhỏ hơn 1 nói gì về a*?',
+           ('Dividing the power law by Chl gives a power of Chl with the exponent B minus 1; an exponent B below 1 makes it negative, which means a* decreases when Chl increases.',
+            'Chia luật lũy thừa cho Chl được một lũy thừa của Chl với số mũ B trừ 1; số mũ B nhỏ hơn 1 làm nó âm, nghĩa là a* giảm khi Chl tăng.'),
+           'Divide both sides by Chl:\n\n' r'$$a^{*}=\frac{a_{\varphi}}{\text{Chl}}=A\times\text{Chl}^{B-1}$$', 'Chia hai vế cho Chl:\n\n' r'$$a^{*}=\frac{a_{\varphi}}{\text{Chl}}=A\times\text{Chl}^{B-1}$$', kind='concept')]),
     S(33, ('The discretisation (package) effect', 'Hiệu ứng rời rạc (hiệu ứng gói)'),
-      'Equation (3): Q*_a(λ) = a_φ(λ)/a_sol(λ), the ratio of the absorption of the cells to the absorption of the same pigments dissolved in a solvent. It decreases from 1 (no package effect) to 0 (maximal package effect). '
-      'Equation (4): a_sol(λ) = Σ C_i a*_sol,i(λ), the sum over the pigments, each shifted to its in-vivo position. The top-right graph shows Q*_a(440) against the total chlorophyll: close to 1 at 0.03–0.1 and about 0.4 at 10–30 mg m⁻³. '
+      'Equation (3) is the ratio of the absorption of the cells to the absorption of the same pigments dissolved in a solvent:\n\n' r'$$Q^{*}_a(\lambda)=\frac{a_{\varphi}(\lambda)}{a_{sol}(\lambda)}$$' '\n\n' 'It decreases from 1 (no package effect) to 0 (maximal package effect). '
+      'Equation (4) is the sum over the pigments, each shifted to its in-vivo position:\n\n' r'$$a_{sol}(\lambda)=\sum_i C_i\,a^{*}_{sol,i}(\lambda)$$' '\n\n' 'The top-right graph shows Q*_a(440) against the total chlorophyll: close to 1 at 0.03–0.1 and about 0.4 at 10–30 mg m⁻³. '
       'The bottom-right graph shows the size index, from 1–3 µm (100 % picoplankton) at low Chl up to 10–30 µm and more (100 % microplankton) at high Chl.\n\n'
       'Message: the package effect grows with chlorophyll because the cells are larger.',
-      'Phương trình (3): Q*_a(λ) = a_φ(λ)/a_sol(λ), tỉ số hấp thụ của tế bào trên hấp thụ của cùng các sắc tố hòa tan trong dung môi. Nó giảm từ 1 (không có hiệu ứng gói) xuống 0 (hiệu ứng gói cực đại). '
-      'Phương trình (4): a_sol(λ) = Σ C_i a*_sol,i(λ), tổng trên các sắc tố, mỗi sắc tố dịch về vị trí trong cơ thể sống. Đồ thị phải trên cho Q*_a(440) theo tổng chlorophyll: gần 1 ở 0,03–0,1 và khoảng 0,4 ở 10–30 mg m⁻³. '
+      'Phương trình (3) là tỉ số hấp thụ của tế bào trên hấp thụ của cùng các sắc tố hòa tan trong dung môi:\n\n' r'$$Q^{*}_a(\lambda)=\frac{a_{\varphi}(\lambda)}{a_{sol}(\lambda)}$$' '\n\n' 'Nó giảm từ 1 (không có hiệu ứng gói) xuống 0 (hiệu ứng gói cực đại). '
+      'Phương trình (4) là tổng trên các sắc tố, mỗi sắc tố dịch về vị trí trong cơ thể sống:\n\n' r'$$a_{sol}(\lambda)=\sum_i C_i\,a^{*}_{sol,i}(\lambda)$$' '\n\n' 'Đồ thị phải trên cho Q*_a(440) theo tổng chlorophyll: gần 1 ở 0,03–0,1 và khoảng 0,4 ở 10–30 mg m⁻³. '
       'Đồ thị phải dưới cho chỉ số kích thước, từ 1–3 µm (100 % picoplankton) ở Chl thấp tới 10–30 µm trở lên (100 % microplankton) ở Chl cao.\n\n'
       'Thông điệp: hiệu ứng gói tăng theo chlorophyll vì tế bào lớn hơn.', v=3,
       why=('The package effect explains why a* is not a constant of the pigment, and it appears in most problems on phytoplankton absorption.',
            'Hiệu ứng gói giải thích vì sao a* không phải hằng số của sắc tố, và xuất hiện trong hầu hết bài toán về hấp thụ của thực vật phù du.'),
       eq=['package'],
-      ex=[E('A bloom has 10 mg m⁻³ of chlorophyll a. The specific absorption of all its pigments in solvent at 440 nm is taken as 0.07 m² mg⁻¹, the middle of the 0.05–0.09 scatter of the left panel of slide 34 (chlorophyll a alone is only about 0.03). With Q*_a(440) = 0.4 (slide 33), find a_φ(440) and the specific absorption of the cells.',
-            'Một đợt nở hoa có 10 mg m⁻³ chlorophyll a. Hấp thụ riêng của mọi sắc tố trong dung môi ở 440 nm lấy bằng 0,07 m² mg⁻¹, giữa khoảng phân tán 0,05–0,09 của ô trái slide 34 (riêng chlorophyll a chỉ khoảng 0,03). Với Q*_a(440) = 0,4 (slide 33), tìm a_φ(440) và hấp thụ riêng của tế bào.',
-            r'a_{sol}=10\times0.07=0.70,\qquad a_\varphi=0.4\times0.70=0.28\ \text{m}^{-1},\qquad a^{*}_\varphi=0.028\ \text{m}^{2}\,\text{mg}^{-1}',
-            'a_sol = Σ C a* = 10 × 0.07 = 0.70 m⁻¹. Then a_φ = Q* × a_sol = 0.4 × 0.70 = 0.28 m⁻¹ and a*_φ = 0.28 / 10 = 0.028 m² mg⁻¹. Slide 32 shows about 0.01–0.02 at this chlorophyll, so the result is the same order, within a factor of 2, which is the accuracy allowed by values read from three different figures (about ±30 % each). The example shows how the package effect brings the solvent value of 0.07 down to the cell value.',
-            'a_sol = Σ C a* = 10 × 0,07 = 0,70 m⁻¹. Rồi a_φ = Q* × a_sol = 0,4 × 0,70 = 0,28 m⁻¹ và a*_φ = 0,28 / 10 = 0,028 m² mg⁻¹. Slide 32 cho khoảng 0,01–0,02 ở chlorophyll này, nên kết quả cùng bậc, trong hệ số 2, là độ chính xác cho phép của các giá trị đọc từ ba hình khác nhau (khoảng ±30 % mỗi giá trị). Ví dụ cho thấy hiệu ứng gói kéo giá trị trong dung môi 0,07 xuống giá trị của tế bào.',
+      ex=[E('A bloom has 10 mg m⁻³ of chlorophyll a. The specific absorption of all its pigments in solvent at 440 nm is taken as 0.07 m² mg⁻¹, the middle of the 0.05–0.09 scatter of the left panel of slide 34 (chlorophyll a alone is only about 0.03). With the package factor of slide 33,\n\n' r'$$Q^{*}_a(440)=0.4$$' '\n\n' 'find a_φ(440) and the specific absorption of the cells.',
+            'Một đợt nở hoa có 10 mg m⁻³ chlorophyll a. Hấp thụ riêng của mọi sắc tố trong dung môi ở 440 nm lấy bằng 0,07 m² mg⁻¹, giữa khoảng phân tán 0,05–0,09 của ô trái slide 34 (riêng chlorophyll a chỉ khoảng 0,03). Với hệ số gói của slide 33,\n\n' r'$$Q^{*}_a(440)=0.4$$' '\n\n' 'tìm a_φ(440) và hấp thụ riêng của tế bào.',
+            r'\begin{aligned}a_{sol}&=10\times0.07=0.70\,\mathrm{m^{-1}}\\ a_{\varphi}&=0.4\times0.70=0.28\,\mathrm{m^{-1}}\\ a^{*}_{\varphi}&=\frac{0.28}{10}=0.028\,\mathrm{m^{2}\,mg^{-1}}\end{aligned}',
+            'The absorption in solvent, then that of the cells, then the specific absorption of the cells, are\n\n' r'$$\begin{aligned}a_{sol}&=\sum C\,a^{*}=10\times0.07=0.70\,\mathrm{m^{-1}}\\ a_{\varphi}&=Q^{*}_a\times a_{sol}=0.4\times0.70=0.28\,\mathrm{m^{-1}}\\ a^{*}_{\varphi}&=\frac{0.28}{10}=0.028\,\mathrm{m^{2}\,mg^{-1}}\end{aligned}$$' '\n\n' 'Slide 32 shows about 0.01–0.02 at this chlorophyll, so the result is the same order, within a factor of 2, which is the accuracy allowed by values read from three different figures (about ±30 % each). The example shows how the package effect brings the solvent value of 0.07 down to the cell value.',
+            'Hấp thụ trong dung môi, rồi hấp thụ của tế bào, rồi hấp thụ riêng của tế bào, là\n\n' r'$$\begin{aligned}a_{sol}&=\sum C\,a^{*}=10\times0.07=0.70\,\mathrm{m^{-1}}\\ a_{\varphi}&=Q^{*}_a\times a_{sol}=0.4\times0.70=0.28\,\mathrm{m^{-1}}\\ a^{*}_{\varphi}&=\frac{0.28}{10}=0.028\,\mathrm{m^{2}\,mg^{-1}}\end{aligned}$$' '\n\n' 'Slide 32 cho khoảng 0,01–0,02 ở chlorophyll này, nên kết quả cùng bậc, trong hệ số 2, là độ chính xác cho phép của các giá trị đọc từ ba hình khác nhau (khoảng ±30 % mỗi giá trị). Ví dụ cho thấy hiệu ứng gói kéo giá trị trong dung môi 0,07 xuống giá trị của tế bào.',
             chk=['close(10*0.07, 0.70, 1e-9)', 'close(0.4*0.70, 0.28, 1e-9)', 'close(0.28/10, 0.028, 1e-9)']),
-         E('For homogeneous spheres the sphere formula Q* = (3/2ρ)[1 + 2e^−ρ/ρ + 2(e^−ρ − 1)/ρ²] (Morel and Bricaud, 1981; not on the slide) depends on ρ = a_cell d, the product of the cell absorption and the diameter. Compute Q* for ρ = 0.1, 1 and 5.',
-           'Với các quả cầu đồng nhất, công thức cầu Q* = (3/2ρ)[1 + 2e^−ρ/ρ + 2(e^−ρ − 1)/ρ²] (Morel và Bricaud, 1981; không có trên slide) phụ thuộc ρ = a_cell d, tích của hấp thụ tế bào và đường kính. Tính Q* cho ρ = 0,1; 1 và 5.',
+         E('For homogeneous spheres the sphere formula (Morel and Bricaud, 1981; not on the slide) is\n\n' r'$$Q^{*}=\frac{3}{2\rho}\left[1+\frac{2e^{-\rho}}{\rho}+\frac{2\left(e^{-\rho}-1\right)}{\rho^{2}}\right]$$' '\n\n' 'It depends on the product of the cell absorption and the diameter,\n\n' r'$$\rho=a_{cell}\,d$$' '\n\n' 'Compute Q* for the three values\n\n' r'$$\rho=0.1,\qquad\rho=1,\qquad\rho=5$$',
+           'Với các quả cầu đồng nhất, công thức cầu (Morel và Bricaud, 1981; không có trên slide) là\n\n' r'$$Q^{*}=\frac{3}{2\rho}\left[1+\frac{2e^{-\rho}}{\rho}+\frac{2\left(e^{-\rho}-1\right)}{\rho^{2}}\right]$$' '\n\n' 'Nó phụ thuộc tích của hấp thụ tế bào và đường kính,\n\n' r'$$\rho=a_{cell}\,d$$' '\n\n' 'Tính Q* cho ba giá trị\n\n' r'$$\rho=0.1,\qquad\rho=1,\qquad\rho=5$$',
            r'Q^{*}(0.1)=0.963,\qquad Q^{*}(1)=0.707,\qquad Q^{*}(5)=0.277',
-           'Evaluate the formula: for ρ = 0.1 the bracket is 1 + 2(0.9048)/0.1 + 2(0.9048 − 1)/0.01 = 1 + 18.097 − 19.033 = 0.0642 (the terms nearly cancel, so keep many digits) and the prefactor 3/(2ρ) is 15, giving 0.963. For ρ = 1 the value is 0.707 and for ρ = 5 it is 0.277. A larger cell or a stronger absorber (larger ρ) means a lower Q*: the same as the trend with Chl of slide 33.',
-           'Tính công thức: với ρ = 0,1 ngoặc là 1 + 2(0,9048)/0,1 + 2(0,9048 − 1)/0,01 = 1 + 18,097 − 19,033 = 0,0642 (các số hạng gần triệt tiêu nhau nên phải giữ nhiều chữ số) và thừa số 3/(2ρ) là 15, cho 0,963. Với ρ = 1 giá trị là 0,707 và với ρ = 5 là 0,277. Tế bào lớn hơn hay chất hấp thụ mạnh hơn (ρ lớn hơn) cho Q* thấp hơn: cùng xu hướng theo Chl của slide 33.',
+           'Evaluate the formula, starting with the smallest value (the terms of the bracket nearly cancel, so keep many digits):\n\n' r'$$\rho=0.1:\qquad 1+\frac{2(0.9048)}{0.1}+\frac{2(0.9048-1)}{0.01}=1+18.097-19.033=0.0642$$' '\n\n' 'The prefactor and the result are\n\n' r'$$\frac{3}{2\rho}=15,\qquad Q^{*}=15\times0.0642=0.963$$' '\n\n' 'The same formula gives, for the two other values,\n\n' r'$$Q^{*}(1)=0.707,\qquad Q^{*}(5)=0.277$$' '\n\n' 'A larger cell or a stronger absorber (larger ρ) means a lower Q*: the same as the trend with Chl of slide 33.',
+           'Tính công thức, bắt đầu với giá trị nhỏ nhất (các số hạng của ngoặc gần triệt tiêu nhau nên phải giữ nhiều chữ số):\n\n' r'$$\rho=0.1:\qquad 1+\frac{2(0.9048)}{0.1}+\frac{2(0.9048-1)}{0.01}=1+18.097-19.033=0.0642$$' '\n\n' 'Thừa số đứng trước và kết quả là\n\n' r'$$\frac{3}{2\rho}=15,\qquad Q^{*}=15\times0.0642=0.963$$' '\n\n' 'Cùng công thức cho hai giá trị còn lại\n\n' r'$$Q^{*}(1)=0.707,\qquad Q^{*}(5)=0.277$$' '\n\n' 'Tế bào lớn hơn hay chất hấp thụ mạnh hơn (ρ lớn hơn) cho Q* thấp hơn: cùng xu hướng theo Chl của slide 33.',
            chk=['close((3/(2*0.1))*(1+2*exp(-0.1)/0.1+2*(exp(-0.1)-1)/0.01), 0.963, 0.001)', 'close((3/2)*(1+2*exp(-1)+2*(exp(-1)-1)), 0.707, 0.001)', 'close((3/10)*(1+2*exp(-5)/5+2*(exp(-5)-1)/25), 0.277, 0.001)'])]),
     S(34, ('Pigment composition and photoadaptation', 'Thành phần sắc tố và thích nghi ánh sáng'),
-      'The slide separates two other sources of variability. Left: a*_pigm(λ) = Σ C_i a*_sol,i(λ) at 440 nm, plotted against the total chlorophyll a; the values scatter between about 0.05 and 0.09 m² mg⁻¹, and an arrow marks the level of chlorophyll a alone (about 0.03). The pigment composition changes the value moderately, much less than the package effect. '
+      'The slide separates two other sources of variability. Left: the absorption computed from the pigment composition,\n\n' r'$$a^{*}_{pigm}(\lambda)=\sum_i C_i\,a^{*}_{sol,i}(\lambda)$$' '\n\n' 'at 440 nm, plotted against the total chlorophyll a; the values scatter between about 0.05 and 0.09 m² mg⁻¹, and an arrow marks the level of chlorophyll a alone (about 0.03). The pigment composition changes the value moderately, much less than the package effect. '
       'Right: "Photoadaptation", four spectra of a*_φ(λ) from 350 to 750 nm; the "High light" spectrum is the lowest (about 0.014 at 440 nm against about 0.035 for the top curve). Cells acclimated to high light absorb less per unit of chlorophyll. Values are read from the graph.',
-      'Slide tách hai nguồn biến thiên khác. Trái: a*_pigm(λ) = Σ C_i a*_sol,i(λ) ở 440 nm, vẽ theo tổng chlorophyll a; các giá trị phân tán giữa khoảng 0,05 và 0,09 m² mg⁻¹, và một mũi tên đánh dấu mức của riêng chlorophyll a (khoảng 0,03). Thành phần sắc tố làm đổi giá trị vừa phải, ít hơn nhiều so với hiệu ứng gói. '
+      'Slide tách hai nguồn biến thiên khác. Trái: hấp thụ tính từ thành phần sắc tố,\n\n' r'$$a^{*}_{pigm}(\lambda)=\sum_i C_i\,a^{*}_{sol,i}(\lambda)$$' '\n\n' 'ở 440 nm, vẽ theo tổng chlorophyll a; các giá trị phân tán giữa khoảng 0,05 và 0,09 m² mg⁻¹, và một mũi tên đánh dấu mức của riêng chlorophyll a (khoảng 0,03). Thành phần sắc tố làm đổi giá trị vừa phải, ít hơn nhiều so với hiệu ứng gói. '
       'Phải: “Thích nghi ánh sáng”, bốn phổ a*_φ(λ) từ 350 tới 750 nm; phổ “High light” thấp nhất (khoảng 0,014 ở 440 nm so với khoảng 0,035 của đường cao nhất). Tế bào thích nghi với ánh sáng mạnh hấp thụ ít hơn trên mỗi đơn vị chlorophyll. Các giá trị đọc từ đồ thị.', v=3,
       ex=[E('By what factor does photoadaptation change a*_φ(440) between the top curve (about 0.035) and the "High light" curve (about 0.014)?',
             'Thích nghi ánh sáng làm đổi a*_φ(440) bao nhiêu lần giữa đường cao nhất (khoảng 0,035) và đường “High light” (khoảng 0,014)?',
@@ -131,15 +131,15 @@ SLIDES = [
            'Titles of the three parts of slides 33–34.', 'Tiêu đề của ba phần ở slide 33–34.', kind='concept')]),
     S(35, ('Absorption by non-algal particles', 'Hấp thụ của hạt không phải tảo'),
       'Non-algal particles (NAP) come from detritus, heterotrophic bacteria and mineral particles; their absorption can be used to follow degradation processes. It is generally measured on filters with the technique of Kishino et al. (1985). '
-      'The spectrum increases exponentially from long to short wavelengths; on average the slope is S = 0.011 nm⁻¹ (Roesler et al., 1989; Bricaud et al., 1998).',
+      'The spectrum increases exponentially from long to short wavelengths; on average the slope S is 0.011 nm⁻¹ (Roesler et al., 1989; Bricaud et al., 1998).',
       'Hạt không phải tảo (NAP) đến từ mảnh vụn hữu cơ, vi khuẩn dị dưỡng và hạt khoáng; hấp thụ của chúng có thể dùng để theo dõi các quá trình phân hủy. Nó thường được đo trên màng lọc bằng kỹ thuật của Kishino và cs. (1985). '
-      'Phổ tăng theo hàm mũ từ bước sóng dài tới ngắn; trung bình độ dốc là S = 0,011 nm⁻¹ (Roesler và cs., 1989; Bricaud và cs., 1998).', v=3,
+      'Phổ tăng theo hàm mũ từ bước sóng dài tới ngắn; trung bình độ dốc S là 0,011 nm⁻¹ (Roesler và cs., 1989; Bricaud và cs., 1998).', v=3,
       eq=['expabs'],
-      ex=[E('A filter measurement gives a_nap(412) = 0.050 m⁻¹. With the mean slope S = 0.011 nm⁻¹ find a_nap(443).',
-            'Một phép đo trên màng lọc cho a_nap(412) = 0,050 m⁻¹. Với độ dốc trung bình S = 0,011 nm⁻¹ tìm a_nap(443).',
-            r'a_{nap}(443)=0.050\,e^{-0.011\times31}=0.050\times0.711=0.0355\ \text{m}^{-1}',
-            'The exponent is 0.011 × 31 = 0.341 and e^−0.341 = 0.7111, so 0.0355 m⁻¹: the absorption decreases by 29 % over 31 nm.',
-            'Số mũ là 0,011 × 31 = 0,341 và e^−0,341 = 0,7111, nên 0,0355 m⁻¹: hấp thụ giảm 29 % trên 31 nm.',
+      ex=[E('A filter measurement and the mean slope give\n\n' r'$$\begin{aligned}a_{nap}(412)&=0.050\,\mathrm{m^{-1}}\\ S&=0.011\,\mathrm{nm^{-1}}\end{aligned}$$' '\n\n' 'Find a_nap(443).',
+            'Một phép đo trên màng lọc và độ dốc trung bình cho\n\n' r'$$\begin{aligned}a_{nap}(412)&=0.050\,\mathrm{m^{-1}}\\ S&=0.011\,\mathrm{nm^{-1}}\end{aligned}$$' '\n\n' 'Tìm a_nap(443).',
+            r'a_{nap}(443)=0.050\,e^{-0.011\times31}=0.050\times0.711=0.0355\,\mathrm{m^{-1}}',
+            'The exponent, its exponential and the result are\n\n' r'$$\begin{aligned}0.011\times31&=0.341\\ e^{-0.341}&=0.7111\\ a_{nap}(443)&=0.050\,e^{-0.341}=0.0355\,\mathrm{m^{-1}}\end{aligned}$$' '\n\n' 'The absorption decreases by 29 % over 31 nm.',
+            'Số mũ, hàm mũ của nó và kết quả là\n\n' r'$$\begin{aligned}0.011\times31&=0.341\\ e^{-0.341}&=0.7111\\ a_{nap}(443)&=0.050\,e^{-0.341}=0.0355\,\mathrm{m^{-1}}\end{aligned}$$' '\n\n' 'Hấp thụ giảm 29 % trên 31 nm.',
             chk=['close(0.050*exp(-0.011*31), 0.0356, 0.0001)']),
          E('Why is the spectrum of a_nap monotonic (exponential), without the chlorophyll peaks?',
            'Vì sao phổ a_nap đơn điệu (hàm mũ), không có các đỉnh chlorophyll?',
@@ -166,9 +166,9 @@ SLIDES = [
       'Chú thích nhấn mạnh rằng ngay trong một vùng (Kongsfjord, hai đợt) hình dạng phổ ICE cũng khác nhau: biến thiên đáng kể trong cùng một vùng.', v=3,
       ex=[E('The mineral absorption is about 0.3 m² g⁻¹ at 300 nm and nearly zero above 600 nm. For a suspended mineral mass of 2 g m⁻³, what is the absorption at 300 nm?',
             'Hấp thụ của khoáng khoảng 0,3 m² g⁻¹ ở 300 nm và gần bằng không trên 600 nm. Với khối lượng khoáng lơ lửng 2 g m⁻³, hấp thụ ở 300 nm là bao nhiêu?',
-            r'a_{m}(300)=a^{*}_m\times M=0.3\times2=0.6\ \text{m}^{-1}',
-            'The mass-specific absorption (m² g⁻¹) times the mass concentration (g m⁻³) gives m⁻¹: 0.3 × 2 = 0.6 m⁻¹ (order of magnitude, because 0.3 is read from the graph).',
-            'Hấp thụ riêng theo khối lượng (m² g⁻¹) nhân nồng độ khối lượng (g m⁻³) cho m⁻¹: 0,3 × 2 = 0,6 m⁻¹ (bậc độ lớn, vì 0,3 đọc từ đồ thị).',
+            r'a_{m}(300)=a^{*}_m\,M=0.3\times2=0.6\,\mathrm{m^{-1}}',
+            'The mass-specific absorption (m² g⁻¹) times the mass concentration (g m⁻³) gives m⁻¹:\n\n' r'$$0.3\times2=0.6\,\mathrm{m^{-1}}$$' '\n\n' 'This is an order of magnitude, because 0.3 is read from the graph.',
+            'Hấp thụ riêng theo khối lượng (m² g⁻¹) nhân nồng độ khối lượng (g m⁻³) cho m⁻¹:\n\n' r'$$0.3\times2=0.6\,\mathrm{m^{-1}}$$' '\n\n' 'Đây là bậc độ lớn, vì 0,3 đọc từ đồ thị.',
             chk='close(0.3*2, 0.6, 1e-9)'),
          E('What does the shoulder of the AUS spectrum up to 500 nm suggest?',
            'Vai của phổ AUS tới 500 nm gợi ý điều gì?',
@@ -176,24 +176,26 @@ SLIDES = [
             'Một khoáng giàu oxit sắt: slide 38 cho thấy hàm lượng sắt giải thích phần lớn biến thiên của hấp thụ khoáng.'),
            'Link with the next slide.', 'Liên hệ với slide kế tiếp.', kind='concept')]),
     S(38, ('Mineral absorption and iron content', 'Hấp thụ của khoáng và hàm lượng sắt'),
-      'Babin and Stramski (2004), continued. Left: the same spectra. Right: three scatter plots of the mass-specific absorption a*_m at 300, 400 and 500 nm against the iron content [Fe] in per cent (0 to 30 %), each with a straight-line fit: '
-      'a*(300) = 0.033 [Fe] + 0.052 (R² = 0.88); a*(400) = 0.031 [Fe] − 0.043 (R² = 0.84); a*(500) = 0.017 [Fe] − 0.036 (R² = 0.59).\n\n'
+      'Babin and Stramski (2004), continued. Left: the same spectra. Right: three scatter plots of the mass-specific absorption a*_m at 300, 400 and 500 nm against the iron content [Fe] in per cent (0 to 30 %), each with a straight-line fit:\n\n'
+      r'$$\begin{aligned}a^{*}(300)&=0.033\,[\mathrm{Fe}]+0.052&&(R^{2}=0.88)\\ a^{*}(400)&=0.031\,[\mathrm{Fe}]-0.043&&(R^{2}=0.84)\\ a^{*}(500)&=0.017\,[\mathrm{Fe}]-0.036&&(R^{2}=0.59)\end{aligned}$$'
+      '\n\n'
       'Message: iron explains most of the variability of mineral absorption in the UV and blue, and less at 500 nm.',
-      'Babin và Stramski (2004), tiếp theo. Trái: các phổ như trước. Phải: ba biểu đồ phân tán của hấp thụ riêng theo khối lượng a*_m ở 300, 400 và 500 nm theo hàm lượng sắt [Fe] tính bằng phần trăm (0 tới 30 %), mỗi biểu đồ có một đường thẳng khớp: '
-      'a*(300) = 0,033 [Fe] + 0,052 (R² = 0,88); a*(400) = 0,031 [Fe] − 0,043 (R² = 0,84); a*(500) = 0,017 [Fe] − 0,036 (R² = 0,59).\n\n'
+      'Babin và Stramski (2004), tiếp theo. Trái: các phổ như trước. Phải: ba biểu đồ phân tán của hấp thụ riêng theo khối lượng a*_m ở 300, 400 và 500 nm theo hàm lượng sắt [Fe] tính bằng phần trăm (0 tới 30 %), mỗi biểu đồ có một đường thẳng khớp:\n\n'
+      r'$$\begin{aligned}a^{*}(300)&=0.033\,[\mathrm{Fe}]+0.052&&(R^{2}=0.88)\\ a^{*}(400)&=0.031\,[\mathrm{Fe}]-0.043&&(R^{2}=0.84)\\ a^{*}(500)&=0.017\,[\mathrm{Fe}]-0.036&&(R^{2}=0.59)\end{aligned}$$'
+      '\n\n'
       'Thông điệp: sắt giải thích phần lớn biến thiên của hấp thụ khoáng ở UV và vùng lam, và ít hơn ở 500 nm.', v=3,
       eq=['nap_fe'],
       ex=[E('For minerals with 10 % iron, compute a*_m at 300, 400 and 500 nm from the three fits.',
             'Với khoáng chứa 10 % sắt, tính a*_m ở 300, 400 và 500 nm từ ba phép khớp.',
-            r'a^{*}_m(300)=0.382,\qquad a^{*}_m(400)=0.267,\qquad a^{*}_m(500)=0.134\ \text{m}^{2}\,\text{g}^{-1}',
-            '0.033 × 10 + 0.052 = 0.382; 0.031 × 10 − 0.043 = 0.267; 0.017 × 10 − 0.036 = 0.134 m² g⁻¹. The ratios 300/400 = 1.43 and 400/500 = 2.0 show that a mineral rich in iron absorbs much more in the blue than in the green.',
-            '0,033 × 10 + 0,052 = 0,382; 0,031 × 10 − 0,043 = 0,267; 0,017 × 10 − 0,036 = 0,134 m² g⁻¹. Các tỉ số 300/400 = 1,43 và 400/500 = 2,0 cho thấy khoáng giàu sắt hấp thụ ở vùng lam nhiều hơn hẳn vùng lục.',
+            r'\begin{aligned}a^{*}_m(300)&=0.382\,\mathrm{m^{2}\,g^{-1}}\\ a^{*}_m(400)&=0.267\,\mathrm{m^{2}\,g^{-1}}\\ a^{*}_m(500)&=0.134\,\mathrm{m^{2}\,g^{-1}}\end{aligned}',
+            'With 10 % of iron in each fit:\n\n' r'$$\begin{aligned}a^{*}_m(300)&=0.033\times10+0.052=0.382\,\mathrm{m^{2}\,g^{-1}}\\ a^{*}_m(400)&=0.031\times10-0.043=0.267\,\mathrm{m^{2}\,g^{-1}}\\ a^{*}_m(500)&=0.017\times10-0.036=0.134\,\mathrm{m^{2}\,g^{-1}}\end{aligned}$$' '\n\n' 'The ratios between neighbouring wavelengths are\n\n' r'$$\frac{a^{*}_m(300)}{a^{*}_m(400)}=1.43,\qquad\frac{a^{*}_m(400)}{a^{*}_m(500)}=2.0$$' '\n\n' 'They show that a mineral rich in iron absorbs much more in the blue than in the green.',
+            'Với 10 % sắt trong mỗi phép khớp:\n\n' r'$$\begin{aligned}a^{*}_m(300)&=0.033\times10+0.052=0.382\,\mathrm{m^{2}\,g^{-1}}\\ a^{*}_m(400)&=0.031\times10-0.043=0.267\,\mathrm{m^{2}\,g^{-1}}\\ a^{*}_m(500)&=0.017\times10-0.036=0.134\,\mathrm{m^{2}\,g^{-1}}\end{aligned}$$' '\n\n' 'Các tỉ số giữa các bước sóng kề nhau là\n\n' r'$$\frac{a^{*}_m(300)}{a^{*}_m(400)}=1.43,\qquad\frac{a^{*}_m(400)}{a^{*}_m(500)}=2.0$$' '\n\n' 'Chúng cho thấy khoáng giàu sắt hấp thụ ở vùng lam nhiều hơn hẳn vùng lục.',
             chk=['close(0.033*10+0.052, 0.382, 1e-9)', 'close(0.031*10-0.043, 0.267, 1e-9)', 'close(0.017*10-0.036, 0.134, 1e-9)']),
          E('The 400-nm fit has a negative intercept. At which iron content does the fit give zero absorption, and what does it say about the fit?',
            'Phép khớp ở 400 nm có hệ số chặn âm. Ở hàm lượng sắt nào phép khớp cho hấp thụ bằng không, và điều này nói gì về phép khớp?',
-           r'[\mathrm{Fe}]=\frac{0.043}{0.031}=1.39\ \%',
-           'Setting 0.031 [Fe] − 0.043 = 0 gives [Fe] = 1.39 %. Below this value the fit would predict a negative absorption, which is not physical: the straight line is valid only in the range of the data, and the fit is not to be extrapolated to very low iron.',
-           'Đặt 0,031 [Fe] − 0,043 = 0 cho [Fe] = 1,39 %. Dưới giá trị này phép khớp dự đoán hấp thụ âm, không có ý nghĩa vật lý: đường thẳng chỉ đúng trong khoảng dữ liệu, và không được ngoại suy tới hàm lượng sắt rất thấp.',
+           r'[\mathrm{Fe}]=\frac{0.043}{0.031}=1.39\,\%',
+           'Setting the 400-nm fit to zero gives\n\n' r'$$0.031\,[\mathrm{Fe}]-0.043=0\quad\Rightarrow\quad[\mathrm{Fe}]=\frac{0.043}{0.031}=1.39\,\%$$' '\n\n' 'Below this value the fit would predict a negative absorption, which is not physical: the straight line is valid only in the range of the data, and the fit is not to be extrapolated to very low iron.',
+           'Đặt phép khớp ở 400 nm bằng không cho\n\n' r'$$0.031\,[\mathrm{Fe}]-0.043=0\quad\Rightarrow\quad[\mathrm{Fe}]=\frac{0.043}{0.031}=1.39\,\%$$' '\n\n' 'Dưới giá trị này phép khớp dự đoán hấp thụ âm, không có ý nghĩa vật lý: đường thẳng chỉ đúng trong khoảng dữ liệu, và không được ngoại suy tới hàm lượng sắt rất thấp.',
            chk=['close(0.043/0.031, 1.387, 0.001)'])]),
     S(39, ('Coloured water at a river mouth', 'Nước có màu ở cửa sông'),
       'An aerial photograph of a river mouth where dark, tea-coloured water rich in coloured dissolved organic matter meets the green and turquoise coastal water. The slide is an illustration: CDOM can be seen with the naked eye.',
@@ -213,19 +215,19 @@ SLIDES = [
             'Think of the beaker analogy.', 'Nghĩ tới phép so sánh với cốc.', kind='concept')]),
     S(41, ('Absorption by CDOM', 'Hấp thụ của CDOM'),
       'Absorption by coloured dissolved organic matter, a_ds (or a_ys, or a_cdom), concerns matter with a diameter below 0.2 µm. Its origin is terrigenous or produced locally, mainly by degradation of detrital particulate matter, and it is also affected by photo-oxidation. '
-      'The slide says there are no robust relationships with chlorophyll (or a_phy) except locally, and that the spectral behaviour is the same as for a_nap. A high slope S′ means CDOM dominated by fulvic acid (marine origin); a low S′ means it is dominated by humic acid (terrestrial). The average is S′ = 0.014 nm⁻¹ (Bricaud et al., 1981). '
-      'The formula is a_ds(λ) = a_ds(λ₀) exp[−S′ (λ − λ₀)]. A recent study showed that a_ds can also be modelled as a power law λ^−6.92 (Twardowski et al., 2004).',
+      'The slide says there are no robust relationships with chlorophyll (or a_phy) except locally, and that the spectral behaviour is the same as for a_nap. A high slope S′ means CDOM dominated by fulvic acid (marine origin); a low S′ means it is dominated by humic acid (terrestrial). The average value of S′ is 0.014 nm⁻¹ (Bricaud et al., 1981). '
+      'The formula is\n\n' r'$$a_{ds}(\lambda)=a_{ds}(\lambda_0)\,\exp\!\left[-S^{\prime}(\lambda-\lambda_0)\right]$$' '\n\n' 'A recent study (Twardowski et al., 2004) showed that a_ds can also be modelled as a power law:\n\n' r'$$a_{ds}(\lambda)\propto\lambda^{-6.92}$$',
       'Hấp thụ của chất hữu cơ hòa tan có màu, a_ds (hay a_ys, hay a_cdom), liên quan tới vật chất có đường kính dưới 0,2 µm. Nguồn gốc của nó là từ lục địa hoặc sinh ra tại chỗ, chủ yếu do phân hủy chất vụn dạng hạt, và cũng chịu ảnh hưởng của quang oxy hóa. '
-      'Slide nói không có quan hệ vững chắc với chlorophyll (hay a_phy) trừ cục bộ, và ứng xử phổ giống như a_nap. S′ cao nghĩa là CDOM bị chi phối bởi axit fulvic (nguồn biển); S′ thấp nghĩa là bị chi phối bởi axit humic (lục địa). Giá trị trung bình là S′ = 0,014 nm⁻¹ (Bricaud và cs., 1981). '
-      'Công thức là a_ds(λ) = a_ds(λ₀) exp[−S′ (λ − λ₀)]. Một nghiên cứu gần đây cho thấy a_ds cũng có thể được mô hình hóa bằng luật lũy thừa λ^−6,92 (Twardowski và cs., 2004).', v=3,
+      'Slide nói không có quan hệ vững chắc với chlorophyll (hay a_phy) trừ cục bộ, và ứng xử phổ giống như a_nap. S′ cao nghĩa là CDOM bị chi phối bởi axit fulvic (nguồn biển); S′ thấp nghĩa là bị chi phối bởi axit humic (lục địa). Giá trị trung bình của S′ là 0,014 nm⁻¹ (Bricaud và cs., 1981). '
+      'Công thức là\n\n' r'$$a_{ds}(\lambda)=a_{ds}(\lambda_0)\,\exp\!\left[-S^{\prime}(\lambda-\lambda_0)\right]$$' '\n\n' 'Một nghiên cứu gần đây (Twardowski và cs., 2004) cho thấy a_ds cũng có thể được mô hình hóa bằng luật lũy thừa:\n\n' r'$$a_{ds}(\lambda)\propto\lambda^{-6.92}$$', v=3,
       why=('CDOM is the third absorber of the additivity sum; the exponential law with its slope S′ is the most used formula of this part.',
            'CDOM là chất hấp thụ thứ ba của tổng cộng tính; luật hàm mũ với độ dốc S′ là công thức dùng nhiều nhất của phần này.'),
       eq=['expabs', 'cdom_twar'],
-      ex=[E('With S′ = 0.014 nm⁻¹ and a_cdom(412) = 0.100 m⁻¹ find a_cdom(443). Then find the value from the power law λ^−6.92 for comparison.',
-            'Với S′ = 0,014 nm⁻¹ và a_cdom(412) = 0,100 m⁻¹ tìm a_cdom(443). Rồi tìm giá trị theo luật lũy thừa λ^−6,92 để so sánh.',
-            r'a(443)=0.100\,e^{-0.014\times31}=0.0648\ \text{m}^{-1};\qquad 0.100\left(\frac{443}{412}\right)^{-6.92}=0.0605\ \text{m}^{-1}',
-            'Exponential: 0.014 × 31 = 0.434, e^−0.434 = 0.6479, so 0.0648 m⁻¹. Power law: (443/412)^−6.92 = 0.6053, so 0.0605 m⁻¹. The two models differ by 7 % over this short interval, which is why both are accepted.',
-            'Hàm mũ: 0,014 × 31 = 0,434, e^−0,434 = 0,6479, nên 0,0648 m⁻¹. Luật lũy thừa: (443/412)^−6,92 = 0,6053, nên 0,0605 m⁻¹. Hai mô hình khác nhau 7 % trên khoảng ngắn này, vì thế cả hai đều được chấp nhận.',
+      ex=[E('Given\n\n' r'$$\begin{aligned}S^{\prime}&=0.014\,\mathrm{nm^{-1}}\\ a_{cdom}(412)&=0.100\,\mathrm{m^{-1}}\end{aligned}$$' '\n\n' 'find a_cdom(443). Then find the value from the power law\n\n' r'$$a(\lambda)\propto\lambda^{-6.92}$$' '\n\n' 'for comparison.',
+            'Với\n\n' r'$$\begin{aligned}S^{\prime}&=0.014\,\mathrm{nm^{-1}}\\ a_{cdom}(412)&=0.100\,\mathrm{m^{-1}}\end{aligned}$$' '\n\n' 'tìm a_cdom(443). Rồi tìm giá trị theo luật lũy thừa\n\n' r'$$a(\lambda)\propto\lambda^{-6.92}$$' '\n\n' 'để so sánh.',
+            r'\begin{aligned}a_{cdom}(443)&=0.100\,e^{-0.014\times31}=0.0648\,\mathrm{m^{-1}}\\ a_{cdom}(443)&=0.100\left(\frac{443}{412}\right)^{-6.92}=0.0605\,\mathrm{m^{-1}}\end{aligned}',
+            'Exponential model:\n\n' r'$$\begin{aligned}0.014\times31&=0.434,\qquad e^{-0.434}=0.6479\\ a_{cdom}(443)&=0.100\times0.6479=0.0648\,\mathrm{m^{-1}}\end{aligned}$$' '\n\n' 'Power law:\n\n' r'$$\begin{aligned}\left(\frac{443}{412}\right)^{-6.92}&=0.6053\\ a_{cdom}(443)&=0.100\times0.6053=0.0605\,\mathrm{m^{-1}}\end{aligned}$$' '\n\n' 'The two models differ by 7 % over this short interval, which is why both are accepted.',
+            'Mô hình hàm mũ:\n\n' r'$$\begin{aligned}0.014\times31&=0.434,\qquad e^{-0.434}=0.6479\\ a_{cdom}(443)&=0.100\times0.6479=0.0648\,\mathrm{m^{-1}}\end{aligned}$$' '\n\n' 'Luật lũy thừa:\n\n' r'$$\begin{aligned}\left(\frac{443}{412}\right)^{-6.92}&=0.6053\\ a_{cdom}(443)&=0.100\times0.6053=0.0605\,\mathrm{m^{-1}}\end{aligned}$$' '\n\n' 'Hai mô hình khác nhau 7 % trên khoảng ngắn này, vì thế cả hai đều được chấp nhận.',
             chk=['close(0.100*exp(-0.014*31), 0.0648, 0.0001)', 'close(0.100*(443/412)**-6.92, 0.0605, 0.0001)']),
          E('What does a high S′ versus a low S′ tell about the origin of the CDOM?',
            'S′ cao so với S′ thấp nói gì về nguồn gốc của CDOM?',
@@ -234,31 +236,31 @@ SLIDES = [
            'Two lines of the slide.', 'Hai dòng của slide.', kind='concept')]),
     S(42, ('Spectral slope of CDOM: values and variability', 'Độ dốc phổ của CDOM: giá trị và biến thiên'),
       'Left: Table 1 of Twardowski et al. (2004), the spectral slope values (nm⁻¹) from many references and places, typically 0.013 to 0.025, with the spectral range, the range of a_g(412) and the precision. '
-      'Examples read on the table: Kattegat–Skagerrak 0.0234 ± 0.0036 (n = 1305), Gulf of Mexico 0.017 ± 0.002, Danish fjords 0.0194, and the "globally representative" value of Schwarz et al. (2002), 0.01725 ± 0.0034 (n = 877). '
+      'Examples read on the table: Kattegat–Skagerrak 0.0234 ± 0.0036 (1305 samples), Gulf of Mexico 0.017 ± 0.002, Danish fjords 0.0194, and the "globally representative" value of Schwarz et al. (2002), 0.01725 ± 0.0034 (877 samples). '
       'Right: a scatter plot (Loisel et al., 2009) of the slope against a_cdom(443) from 0 to 0.8 m⁻¹ with a decreasing curve: the slope is about 0.033 near zero absorption and about 0.015–0.02 for a_cdom of 0.3–0.8 m⁻¹. The label of the y axis is cut off on the slide; we read it as the slope of CDOM.\n\n'
       'Message: the slope is not constant; it tends to decrease when the CDOM absorption increases.',
       'Trái: Bảng 1 của Twardowski và cs. (2004), các giá trị độ dốc phổ (nm⁻¹) từ nhiều tài liệu và địa điểm, thường 0,013 tới 0,025, kèm khoảng phổ, khoảng a_g(412) và độ chính xác. '
-      'Ví dụ đọc trên bảng: Kattegat–Skagerrak 0,0234 ± 0,0036 (n = 1305), vịnh Mexico 0,017 ± 0,002, các vịnh hẹp Đan Mạch 0,0194, và giá trị “đại diện toàn cầu” của Schwarz và cs. (2002), 0,01725 ± 0,0034 (n = 877). '
+      'Ví dụ đọc trên bảng: Kattegat–Skagerrak 0,0234 ± 0,0036 (1305 mẫu), vịnh Mexico 0,017 ± 0,002, các vịnh hẹp Đan Mạch 0,0194, và giá trị “đại diện toàn cầu” của Schwarz và cs. (2002), 0,01725 ± 0,0034 (877 mẫu). '
       'Phải: biểu đồ phân tán (Loisel và cs., 2009) của độ dốc theo a_cdom(443) từ 0 tới 0,8 m⁻¹ với một đường cong giảm: độ dốc khoảng 0,033 gần hấp thụ bằng không và khoảng 0,015–0,02 với a_cdom từ 0,3–0,8 m⁻¹. Nhãn trục y bị cắt trên slide; ta đọc nó là độ dốc của CDOM.\n\n'
       'Thông điệp: độ dốc không hằng; nó có xu hướng giảm khi hấp thụ của CDOM tăng.', v=3,
-      ex=[E('Compute the ratio a_cdom(350)/a_cdom(440) for S′ = 0.014 nm⁻¹ and for S′ = 0.0234 nm⁻¹ (Kattegat–Skagerrak).',
-            'Tính tỉ số a_cdom(350)/a_cdom(440) cho S′ = 0,014 nm⁻¹ và cho S′ = 0,0234 nm⁻¹ (Kattegat–Skagerrak).',
-            r'e^{0.014\times90}=3.53,\qquad e^{0.0234\times90}=8.22',
-            'The ratio is exp[S′ (440 − 350)] = exp(90 S′). For 0.014: e^1.26 = 3.525; for 0.0234: e^2.106 = 8.215. The steeper the slope, the more the UV rises compared with the blue: the ratio is a quick index of the slope.',
-            'Tỉ số là exp[S′ (440 − 350)] = exp(90 S′). Với 0,014: e^1,26 = 3,525; với 0,0234: e^2,106 = 8,215. Độ dốc càng lớn thì UV tăng so với vùng lam càng nhiều: tỉ số là chỉ số nhanh của độ dốc.',
+      ex=[E('Compute the ratio\n\n' r'$$\frac{a_{cdom}(350)}{a_{cdom}(440)}$$' '\n\n' 'for the two slopes below (the second is the one of Kattegat–Skagerrak).\n\n' r'$$S^{\prime}=0.014\,\mathrm{nm^{-1}}\qquad\text{and}\qquad S^{\prime}=0.0234\,\mathrm{nm^{-1}}$$',
+            'Tính tỉ số\n\n' r'$$\frac{a_{cdom}(350)}{a_{cdom}(440)}$$' '\n\n' 'cho hai độ dốc dưới đây (độ dốc thứ hai là của Kattegat–Skagerrak).\n\n' r'$$S^{\prime}=0.014\,\mathrm{nm^{-1}}\qquad\text{and}\qquad S^{\prime}=0.0234\,\mathrm{nm^{-1}}$$',
+            r'\begin{aligned}\frac{a_{cdom}(350)}{a_{cdom}(440)}&=e^{0.014\times90}=3.53\\ \frac{a_{cdom}(350)}{a_{cdom}(440)}&=e^{0.0234\times90}=8.22\end{aligned}',
+            'The ratio is\n\n' r'$$\frac{a_{cdom}(350)}{a_{cdom}(440)}=\exp\!\left[S^{\prime}(440-350)\right]=\exp\!\left(90\,S^{\prime}\right)$$' '\n\n' 'For the two slopes:\n\n' r'$$\begin{aligned}S^{\prime}=0.014&:\quad e^{1.26}=3.525\\ S^{\prime}=0.0234&:\quad e^{2.106}=8.215\end{aligned}$$' '\n\n' 'The steeper the slope, the more the UV rises compared with the blue: the ratio is a quick index of the slope.',
+            'Tỉ số là\n\n' r'$$\frac{a_{cdom}(350)}{a_{cdom}(440)}=\exp\!\left[S^{\prime}(440-350)\right]=\exp\!\left(90\,S^{\prime}\right)$$' '\n\n' 'Với hai độ dốc:\n\n' r'$$\begin{aligned}S^{\prime}=0.014&:\quad e^{1.26}=3.525\\ S^{\prime}=0.0234&:\quad e^{2.106}=8.215\end{aligned}$$' '\n\n' 'Độ dốc càng lớn thì UV tăng so với vùng lam càng nhiều: tỉ số là chỉ số nhanh của độ dốc.',
             chk=['close(exp(0.014*90), 3.525, 0.001)', 'close(exp(0.0234*90), 8.215, 0.001)']),
-         E('What error would you make on a_cdom(350) if you extrapolate from 440 nm with S′ = 0.014 while the true slope is 0.0234? (True value taken as reference.)',
-           'Bạn mắc sai số nào với a_cdom(350) nếu ngoại suy từ 440 nm với S′ = 0,014 trong khi độ dốc thật là 0,0234? (Lấy giá trị thật làm chuẩn.)',
-           r'\frac{3.525}{8.215}=0.43\ (\text{an underestimate of }57\ \%)',
-           'The predicted factor from 440 to 350 is 3.525 against a true 8.215: the extrapolated value is 0.429 of the true one, a 57 % underestimate. Using a mean slope is dangerous when the true slope varies, as the right panel shows.',
-           'Thừa số dự đoán từ 440 tới 350 là 3,525 so với thật 8,215: giá trị ngoại suy bằng 0,429 giá trị thật, thấp hơn 57 %. Dùng độ dốc trung bình là nguy hiểm khi độ dốc thật biến thiên, như ô phải cho thấy.',
+         E('What error would you make on a_cdom(350) if you extrapolate from 440 nm with the slope S′ equal to 0.014 nm⁻¹ while the true slope is 0.0234 nm⁻¹? (True value taken as reference.)',
+           'Bạn mắc sai số nào với a_cdom(350) nếu ngoại suy từ 440 nm với độ dốc S′ bằng 0,014 nm⁻¹ trong khi độ dốc thật là 0,0234 nm⁻¹? (Lấy giá trị thật làm chuẩn.)',
+           r'\frac{3.525}{8.215}=0.43\quad(\text{an underestimate of }57\,\%)',
+           'The predicted factor from 440 to 350 is 3.525 against a true 8.215, so the extrapolated value relative to the true one is\n\n' r'$$\frac{e^{0.014\times90}}{e^{0.0234\times90}}=\frac{3.525}{8.215}=0.429$$' '\n\n' 'That is a 57 % underestimate. Using a mean slope is dangerous when the true slope varies, as the right panel shows.',
+           'Thừa số dự đoán từ 440 tới 350 là 3,525 so với thật 8,215, nên tỉ số giữa giá trị ngoại suy và giá trị thật là\n\n' r'$$\frac{e^{0.014\times90}}{e^{0.0234\times90}}=\frac{3.525}{8.215}=0.429$$' '\n\n' 'Tức là thấp hơn 57 %. Dùng độ dốc trung bình là nguy hiểm khi độ dốc thật biến thiên, như ô phải cho thấy.',
            chk=['close(exp(0.014*90)/exp(0.0234*90), 0.429, 0.001)'])]),
     S(43, ('Coloured detrital matter a_cdm', 'Chất vụn có màu a_cdm'),
       'Coloured detrital matter a_cdm: because their spectral shapes are similar, a_cdom and a_nap are gathered into a_cdm for algorithm applications. At global scale a_cdm is dominated at 90 % by CDOM (Siegel et al., 2002).',
       'Chất vụn có màu a_cdm: vì hình dạng phổ giống nhau, a_cdom và a_nap được gộp thành a_cdm cho các ứng dụng thuật toán. Ở quy mô toàn cầu a_cdm bị chi phối 90 % bởi CDOM (Siegel và cs., 2002).', v=3,
-      ex=[E('A satellite algorithm retrieves a_cdm(443) = 0.020 m⁻¹. Using the 90 % global share of CDOM, estimate a_cdom(443) and a_nap(443).',
-            'Một thuật toán vệ tinh tìm được a_cdm(443) = 0,020 m⁻¹. Dùng tỉ lệ 90 % của CDOM ở quy mô toàn cầu, ước lượng a_cdom(443) và a_nap(443).',
-            r'a_{cdom}=0.9\times0.020=0.018\ \text{m}^{-1},\qquad a_{nap}=0.002\ \text{m}^{-1}',
+      ex=[E('A satellite algorithm retrieves a value of 0.020 m⁻¹ for a_cdm(443). Using the 90 % global share of CDOM, estimate a_cdom(443) and a_nap(443).',
+            'Một thuật toán vệ tinh tìm được a_cdm(443) bằng 0,020 m⁻¹. Dùng tỉ lệ 90 % của CDOM ở quy mô toàn cầu, ước lượng a_cdom(443) và a_nap(443).',
+            r'\begin{aligned}a_{cdom}&=0.9\times0.020=0.018\,\mathrm{m^{-1}}\\ a_{nap}&=0.020-0.018=0.002\,\mathrm{m^{-1}}\end{aligned}',
             'The share of 90 % is a global average; in a coastal area with many minerals the share of NAP can be much larger, so the split is only an order-of-magnitude estimate.',
             'Tỉ lệ 90 % là trung bình toàn cầu; ở vùng ven bờ nhiều khoáng thì tỉ lệ NAP có thể lớn hơn nhiều, nên cách tách chỉ là ước lượng bậc độ lớn.',
             chk=['close(0.9*0.020, 0.018, 1e-9)', 'close(0.020-0.018, 0.002, 1e-9)']),
