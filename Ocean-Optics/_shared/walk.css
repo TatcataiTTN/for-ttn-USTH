@@ -15,6 +15,7 @@ h1 .l-en+.l-vi::before,.card b .l-en+.l-vi::before,.l-sep+.l-vi::before{content:
 .lgrid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:16px;align-items:start}
 .lpic{display:block;position:sticky;top:84px;cursor:zoom-in}
 .lpic img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:6px;background:#fff}
+.lpic .cred{display:block;margin-top:4px;font-size:.78rem;color:var(--muted)}
 .lpic.nopic{cursor:default;border:2px dashed var(--border);border-radius:8px;padding:18px;color:var(--muted);text-align:center;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:6px}
 .lpic.nopic b{font-size:1.2rem;color:var(--text)}
 .ltext{min-width:0}

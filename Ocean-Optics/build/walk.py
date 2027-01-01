@@ -2,8 +2,9 @@
 """Lecture walkthrough pages: the lecturers' slides one by one with a bilingual teaching script, a value level, the slide's equations and exercises.
 Lecture files live in build/lectures/<id>.py. This module checks them (every slide once, every exercise check true, no inline formula) and writes
 walk/<id>.html, walk/exercises.html, walk/formulas.html and the cards of the hub (lecture-slides.html).
-Images: the full-size pictures of the slides (site/assets/images/walk/) exist only on the local copy; the public build shows only the pages already
-published with credit in the gallery (lecture2) and a placeholder for the others, so the lecturers' decks are not republished as a whole."""
+Images: the full-size pictures of the slides (site/assets/images/walk/<deck>/NNN.webp) are shown in the local AND in the public build, each with its credit
+("Lecture slide N", file name). Decision of the project owner (ULTIMATE_PROMPT.md, section 0bis, 2027-01-01): these decks are exam material released for study use, like the other projects of the same hub.
+If a picture is missing the page falls back to a gallery image or to a placeholder."""
 import importlib, os, sys, html
 from lib import *
 import eqs, eqs_course2
@@ -14,15 +15,26 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lec
 
 DECKS = {
     'rsi': ('Introduction to remote sensing: principles and applications (H. Loisel)', 'Introduction à la télédétection · RS intro', 50),
+    'mo': ('Marine Optics (H. Loisel, LOG; UBATUBA)', 'Marine Optics', 120),
     'iop': ('Link between IOPs and AOPs (course slides, UBATUBA)', 'IOP–AOP', 24),
     'bio': ('Bio-optical models (course slides)', 'Bio-optical', 18),
 }
+CREDIT = {'rsi': 'RSintro.pdf', 'iop': 'IOPvsAOP-UBATUBA', 'bio': 'Bioopticalmodels', 'mo': 'Optique-marine-English-UBATUBA.ppt'}
+LESSON_OF = {'mo1': 'ma', 'mo2': 'mb', 'mo3': 'mc', 'mo4': 'md', 'mo5': 'me', 'mo6': 'mf', 'mo7': 'mh', 'mo8': 'mh'}
 # id, deck, first slide, last slide, module id of the lesson page, English title, Vietnamese title, chapter
 CATALOGUE = [
     ('rs1', 'rsi', 1, 10, 'Physics of remote sensing', 'Vật lý của viễn thám', 'Part I · RS intro pages 1–10'),
     ('rs2', 'rsi', 11, 18, 'Orbits and sensors', 'Quỹ đạo và cảm biến', 'Part I · RS intro pages 11–18'),
     ('rs3', 'rsi', 19, 32, 'Ocean colour from space', 'Màu đại dương từ vũ trụ', 'Part I · RS intro pages 19–32'),
     ('rs4', 'rsi', 33, 50, 'Polarisation and altimetry', 'Phân cực và đo cao vệ tinh', 'Part I · RS intro pages 33–50'),
+    ('mo1', 'mo', 1, 19, 'Why marine optics, and the inherent optical properties', 'Vì sao cần quang học biển, và các tính chất quang học nội tại', 'Part II · Marine Optics slides 1–19'),
+    ('mo2', 'mo', 20, 27, 'Pure sea water', 'Nước biển tinh khiết', 'Part II · Marine Optics slides 20–27'),
+    ('mo3', 'mo', 28, 45, 'Absorption by phytoplankton, particles and CDOM', 'Hấp thụ bởi thực vật phù du, hạt và CDOM', 'Part II · Marine Optics slides 28–45'),
+    ('mo4', 'mo', 46, 58, 'Scattering by particles', 'Tán xạ bởi hạt', 'Part II · Marine Optics slides 46–58'),
+    ('mo5', 'mo', 59, 71, 'Measuring the IOPs, and IOPs versus biogeochemistry (1)', 'Đo IOP, và IOP với sinh địa hóa (1)', 'Part II · Marine Optics slides 59–71'),
+    ('mo6', 'mo', 72, 84, 'IOPs versus biogeochemistry (2): absorption, fluorescence, diel cycles', 'IOP với sinh địa hóa (2): hấp thụ, huỳnh quang, chu kỳ ngày đêm', 'Part II · Marine Optics slides 72–84'),
+    ('mo7', 'mo', 85, 104, 'New platforms: ships, profiling floats and gliders', 'Nền tảng mới: tàu, phao profiling và glider', 'Part II · Marine Optics slides 85–104'),
+    ('mo8', 'mo', 105, 120, 'Gliders in practice, Argo and BGC-Argo', 'Glider trong thực tế, Argo và BGC-Argo', 'Part II · Marine Optics slides 105–120'),
     ('lt1', 'iop', 1, 15, 'Light field and apparent optical properties', 'Trường ánh sáng và tính chất quang học biểu kiến', 'Part III · IOP–AOP slides 1–15'),
     ('lt2', 'iop', 16, 24, 'Reflectance and the link with the IOPs', 'Hệ số phản xạ và mối liên hệ với IOP', 'Part III · IOP–AOP slides 16–24'),
     ('bo1', 'bio', 1, 13, 'Bio-optical algorithms', 'Thuật toán quang sinh học', 'Part IV · Bio-optical slides 1–13'),
@@ -60,8 +72,8 @@ def load(lid):
 
 
 def pic(deck, n):
-    """(url relative to a page in walk/, 'full' | 'gallery') or None."""
-    if not PUBLIC and os.path.exists(os.path.join(ROOT, 'assets', 'images', 'walk', deck, '%03d.webp' % n)):
+    """url relative to a page in walk/ (full-size picture, else a gallery picture) or None."""
+    if os.path.exists(os.path.join(ROOT, 'assets', 'images', 'walk', deck, '%03d.webp' % n)):
         return '../assets/images/walk/%s/%03d.webp' % (deck, n)
     if (deck, n) in L2.PAGE_TITLE and os.path.exists(os.path.join(ROOT, 'assets', 'images', 'lecture2', deck, 'full', 'p%02d.jpg' % n)):
         return '../assets/images/lecture2/%s/full/p%02d.jpg' % (deck, n)
@@ -100,7 +112,7 @@ def exercise_html(n, k, e, idp=''):
 def slide_card(lid, deck, s):
     n = s['n']; en, vi = s['t']; src = pic(deck, n)
     if src:
-        left = ('<a class="lpic" href="%s" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="%s" alt="%s"></a>' % (src, src, esc('Slide %d: %s' % (n, en))))
+        left = ('<a class="lpic" href="%s" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="%s" alt="%s"><span class="cred">Lecture slide %d · %s · © its authors</span></a>' % (src, src, esc('Slide %d: %s' % (n, en)), n, CREDIT[deck]))
     else:
         left = ('<div class="lpic nopic"><b>%s %d</b><span>%s</span></div>' % (bi('Slide', 'Slide'), n, bi('This picture is not shown on the public site because the slides belong to their authors. Open page %d of the lecturers’ file; the script on the right still follows it.' % n,
                                                                                          'Ảnh này không đăng trên bản công khai vì slide thuộc về tác giả. Hãy mở trang %d trong file của giảng viên; lời giảng bên phải vẫn đi theo slide đó.' % n)))
@@ -130,7 +142,7 @@ def lecture_page(lid, deck, first, last, title, chapter, mod, prev, nxt):
     nav = ''
     if prev: nav += '<a class="btn alt" href="%s.html">◀ %s</a> ' % (prev, LABELS[prev])
     if nxt: nav += '<a class="btn alt" href="%s.html">%s ▶</a>' % (nxt, LABELS[nxt])
-    lesson = '../lessons/%s/index.html' % MODSLUG[lid]
+    lesson = '../lessons/%s/index.html' % MODSLUG[LESSON_OF.get(lid, lid)]
     body = ('<p class="crumbs"><a href="../index.html">Home</a> › <a href="../lecture-slides.html">Lectures</a> › %s</p><h1>%s</h1>%s'
             '<div class="callout"><b>%s:</b> %s · %d %s.<br><b>%s:</b> <a href="%s">%s</a> · <a href="exercises.html#%s">%s</a> · <a href="formulas.html#%s">%s</a></div>'
             '<div class="legend"><span class="lvl v3">★★★ %s</span> <span class="lvl v2">★★ %s</span> <span class="lvl v1">★ %s</span> <span class="muted">· %d %s · %d %s</span></div>'

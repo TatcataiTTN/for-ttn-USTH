@@ -23,8 +23,8 @@ SLIDES = [
       'nhiệt độ mặt biển dùng hồng ngoại nhiệt từ 3,5 đến 20 micromet, còn độ cao mặt biển dùng vi sóng: băng Ku ở 13,6 GHz và băng C ở 5,3 GHz.\n\n'
       'Quy tắc đằng sau bảng này: ánh sáng khả kiến và cận hồng ngoại cho ta ánh sáng mặt trời phản xạ, hồng ngoại nhiệt cho ta nhiệt mà chính bề mặt phát ra, và vi sóng cho ta tiếng vọng của radar. '
       'Chỉ vào thanh màu: vùng khả kiến chỉ là một dải hẹp từ 400 đến 700 nm.', v=2,
-      why=('Exam questions ask you to match an application with its range and to say what is measured there (reflected, emitted or echo).',
-           'Đề thi thường yêu cầu nối ứng dụng với dải phổ và nói đại lượng đo được ở đó là phản xạ, phát xạ hay tiếng vọng.'),
+      why=('It links each application to its spectral range and to what is measured there (reflected, emitted or echo).',
+           'Nó nối mỗi ứng dụng với dải phổ và với đại lượng đo được ở đó: phản xạ, phát xạ hay tiếng vọng.'),
       ex=[E('Convert the two altimeter frequencies of the slide into wavelengths: the Ku band at 13.6 GHz and the C band at 5.3 GHz. Use c = 2.998 × 10⁸ m/s.',
             'Đổi hai tần số của máy đo cao trên slide sang bước sóng: băng Ku 13,6 GHz và băng C 5,3 GHz. Dùng c = 2,998 × 10⁸ m/s.',
             r'\lambda_{Ku}=\frac{c}{f}=2.20\ \text{cm},\qquad \lambda_{C}=5.66\ \text{cm}',

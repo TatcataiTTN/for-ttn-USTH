@@ -126,8 +126,8 @@ SLIDES = [
       'Ô hồng: phương trình truyền bức xạ, liên hệ IOP với các biến bức xạ. Ô đỏ: các biến bức xạ, độ chói và độ rọi, mô tả ánh sáng. '
       'Ô xanh lục: các tính chất quang học biểu kiến, phụ thuộc cả IOP và phân bố độ chói.\n\n'
       'Chữ bên trái đọc theo cùng thứ tự: IOP định nghĩa nước; cần điều kiện biên để giải; phương trình liên hệ IOP với ánh sáng; biến bức xạ mô tả ánh sáng; AOP phụ thuộc cả hai.', v=3,
-      why=('Exam questions often ask which quantities belong to which box; the arrows tell what can be computed from what.',
-           'Đề thi thường hỏi đại lượng nào thuộc ô nào; các mũi tên cho biết tính được đại lượng nào từ đại lượng nào.'),
+      why=('The boxes separate the IOPs, the AOPs and the light field; the arrows tell what can be computed from what.',
+           'Các ô tách IOP, AOP và trường ánh sáng; các mũi tên cho biết tính được đại lượng nào từ đại lượng nào.'),
       ex=[E('Put in order the five boxes of the grand scheme, from what describes the water to what is measured in the light.',
             'Sắp xếp năm ô của sơ đồ tổng thể theo thứ tự từ cái mô tả nước đến cái được đo trong ánh sáng.',
             ('IOPs, boundary conditions, radiative transfer equation, radiometric variables, apparent optical properties.',

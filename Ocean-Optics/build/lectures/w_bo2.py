@@ -71,8 +71,8 @@ SLIDES = [
       'Các giá trị chúng tôi đọc trong biểu mẫu, như hiển thị: ít nhất 50 phần trăm điểm ảnh hợp lệ trong ô, góc thiên đỉnh Mặt Trời tối đa 75 độ, góc thiên đỉnh vệ tinh tối đa 60 độ, chênh lệch thời gian tối đa 3 giờ, hệ số biến thiên tối đa 0,15, '
       'chênh lệch giữa độ rọi đo và độ rọi mô hình tối đa 20 phần trăm, tốc độ gió tối đa 35 m/s. '
       'Bảng ở trên bên phải liệt kê các cờ: LAND, HIGLINT, HILT, STRAYLIGHT, CLDICE, ATMFAIL, LOWLW, NAVFAIL và NAVWARN, mỗi cờ cho biết vì sao một điểm ảnh không đáng tin.', v=3,
-      why=('Quoting the matchup limits and explaining five flags is a typical exam answer.',
-           'Nêu các giới hạn matchup và giải thích năm cờ là một câu trả lời điển hình trong thi.'),
+      why=('Quoting the matchup limits and explaining five flags shows that you know how a satellite product is validated.',
+           'Nêu các giới hạn matchup và giải thích năm cờ cho thấy bạn biết một sản phẩm vệ tinh được kiểm định thế nào.'),
       ex=[E('A ship measured chlorophyll at 10:15. Which satellite overpasses are acceptable if the time difference must not exceed 3 hours?',
             'Một tàu đo chlorophyll lúc 10:15. Những lượt vệ tinh bay qua nào chấp nhận được nếu chênh lệch thời gian không được vượt quá 3 giờ?',
             r'07{:}15\ \text{to}\ 13{:}15',

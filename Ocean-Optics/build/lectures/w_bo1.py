@@ -152,8 +152,8 @@ SLIDES = [
       'Phải: quan hệ OC4 phiên bản 4 giữa chlorophyll và tỉ số băng cực đại, cực đại của các hệ số phản xạ vùng lam ở 443, 490 và 510 nm chia cho hệ số phản xạ ở 555 nm. '
       'Tỉ số lớn (về phía 10) ở nước trong và nhỏ (gần 1) ở nước giàu sinh khối, và thang màu cho tần suất tương đối của 2804 điểm.\n\n'
       'Vì băng 555 nm nằm gần điểm bản lề, chia cho nó triệt tiêu sai số chung và giữ lại thay đổi do chlorophyll.', v=3,
-      why=('OC4 is the algorithm used for the standard chlorophyll product of several sensors; it is asked in every exam.',
-           'OC4 là thuật toán dùng cho sản phẩm chlorophyll chuẩn của nhiều cảm biến; nó có trong mọi kỳ thi.'),
+      why=('OC4 is the algorithm used for the standard chlorophyll product of several sensors; it is the reference band-ratio algorithm that the later slides build on.',
+           'OC4 là thuật toán dùng cho sản phẩm chlorophyll chuẩn của nhiều cảm biến; đây là thuật toán tỉ số băng tham chiếu mà các slide sau dựa vào.'),
       eq=['oc4'],
       ex=[E('Use the SeaWiFS OC4 polynomial (a0 = 0.32814, a1 = −3.20725, a2 = 3.22969, a3 = −1.36769, a4 = −0.81739) for a maximum band ratio of 5.',
             'Dùng đa thức OC4 của SeaWiFS (a0 = 0,32814, a1 = −3,20725, a2 = 3,22969, a3 = −1,36769, a4 = −0,81739) cho tỉ số băng cực đại bằng 5.',

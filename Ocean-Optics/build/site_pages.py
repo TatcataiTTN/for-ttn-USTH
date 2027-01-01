@@ -46,7 +46,7 @@ def exam_sets(all_items, nsets=12, per=15):
             if not progressed:       # banks exhausted: wrap around so every set has 15 questions
                 ptr = {k: 0 for k in by}
         rng.shuffle(pick)
-        sets.append([dict(q=p['q'], opts=p['opts'], correct=p['correct'], explain=p['explain'], src=f"{p['mod'].upper()} · {p['src']}") for p in pick])
+        sets.append([dict(q=p['q'], opts=p['opts'], correct=p['correct'], explain=p['explain'], tier=p['tier'], src=f"{p['mod'].upper()} · {p['src']}") for p in pick])
     return sets
 
 def _paper_html(pp):
@@ -145,9 +145,9 @@ def resources_page():
         "<h2>Practical Session 1 (Excel model)</h2><ul>\n<li><b>Source:</b> the handout <i>Ocean Color exercises: what drives the R<sub>rs</sub> variability?</i>, its Annex A and the workbook <code>MORS-OCMODEL-v2_TD.xls</code> (README: version 2.1, 12 Feb 2007, K. Ruddick, MUMM/RBINS, HYPERTEACH project, ECOMAMA). Those files are <b>not republished</b> here.</li>\n<li>The web simulator is our own re-implementation of the model written from Annex A and the workbook formulas; it uses the workbook's tabulated a<sub>w</sub> (Buiteveld et al. 1994) and A, B (Bricaud et al. 1995) values. It reproduces the workbook's CALCULATIONS sheet and the four sample spectra to 10⁻¹⁴ (Python) and the JavaScript version to 10⁻⁹ (<code>tests/test_hyperteach.js</code>). The model's README says it must not be used to retrieve constituents from real data.</li>\n<li>Part 2 numbers (sensitivity, multispectral and S<sub>CDOM</sub> experiments) are <b>our own Monte-Carlo computations</b> (2 % and 5 % multiplicative noise), not results given by the handout. The sample answers (counters) are those stored in the workbook (SampleRRS!B3:F5) and were also found independently by an exhaustive search of the slider grid.</li></ul>\n")
     body = f'''<p class="crumbs"><a href="index.html">Home</a> › Sources and limits</p><h1>Sources, checks and limits</h1>
 <h2>Sources</h2><ul>
-<li><b>Lecture:</b> <i>Marine Optics</i>, Hubert Loisel, Laboratoire d’Océanologie et de Géosciences (LOG), file “Optique-marine-English-UBATUBA”, 120 slides. Slide figures shown here are small selected pages with credit to the lecturer; each slide also credits its original authors (Bricaud, Babin, Snyder, Boss, Claustre…).</li>
+<li><b>Lecture:</b> <i>Marine Optics</i>, Hubert Loisel, Laboratoire d’Océanologie et de Géosciences (LOG), file “Optique-marine-English-UBATUBA”, 120 slides. The <a href="lecture-slides.html">lecture walkthrough</a> shows every page of the deck as study material, each with the credit “Lecture slide N” to the lecturer; each slide also credits its original authors (Bricaud, Babin, Snyder, Boss, Claustre…). The slides remain the property of their authors.</li>
 <li><b>Lecture:</b> <i>Introduction to remote sensing: principles and applications</i> (file author: Loisel), 50 pages: modules RS1–RS4.</li>
-<li><b>Slides:</b> <i>Link between IOPs and AOPs</i>, 24 slides (modules L1, L2), and <i>Bio-optical models</i>, 18 slides (modules BO1, BO2; the file metadata lists Vincent Vantrepotte as author). Selected pages are shown small, with credit.</li>
+<li><b>Slides:</b> <i>Link between IOPs and AOPs</i>, 24 slides (modules L1, L2), and <i>Bio-optical models</i>, 18 slides (modules BO1, BO2; the file metadata lists Vincent Vantrepotte as author). Every page is shown in the lecture walkthrough as study material, with credit; the slides remain the property of their authors.</li>
 <li><b>Film:</b> <i>The Science of Ocean Colour</i>, five parts, directed and filmed by Roland Doerffer (Geesthacht, 2011), supported by SPICOSA (module V). Not reproduced: the film’s notice allows showing it only as a whole for non-commercial purposes. Summaries are our own, from an automatic transcription.</li>
 <li><b>Papers:</b> O’Reilly, J. E. and Werdell, P. J. (2019), <i>Remote Sensing of Environment</i> 229, 32–47, <a href="https://doi.org/10.1016/j.rse.2019.04.021">doi:10.1016/j.rse.2019.04.021</a> (OC coefficients, Table 6); Gohin, Druon and Lampert (2002), <i>International Journal of Remote Sensing</i> 23, 1639–1661 (the other OC5).</li>
 <li><b>Textbook:</b> <a href="https://oceanopticsbook.info/">Ocean Optics Web Book</a>, footer: “2020 Creative Commons Attribution license” (CC BY 2.0). We cite page titles and URLs and <b>do not copy its images</b>; all curves on this site are our own computations.</li>
@@ -211,7 +211,7 @@ def index_page(stats):
 <li>Numbers were recomputed in Python with two independent methods ({d["n_ok"]}/{d["n_checks"]} cross-checks passed); simple models (Mie spheres, package sphere) are illustrations, not data.</li>
 <li>Values read from graphs are approximate and labelled; module G is textbook-only; the film summaries come from an automatic transcription.</li>
 <li>Sources differ in a few places (RTE factor 2π, pure-water values, reflectance constants, a missing sign in a slide); see <a href="resources.html">Sources and limits</a>.</li>
-<li>Progress is saved in your browser only. Slide images belong to their authors; the textbook is CC BY 2.0 and its images are not copied.</li></ul>
+<li>Progress is saved in your browser only. Slide images belong to their authors and are shown page by page, with credit, as study material; the textbook is CC BY 2.0 and its images are not copied.</li></ul>
 {audit}'''
     write('index.html', page('Home', body, 0, desc='Ocean Optics self-study site for USTH', scripts=['theme.js']))
 
@@ -224,7 +224,7 @@ def lecture_gallery_page():
     cells = ''.join(f'<figure class="ph" data-g="{g}"><a href="assets/images/lecture/full/p{p:03d}.jpg" target="_blank" rel="noopener"><img src="assets/images/lecture/thumb/p{p:03d}.jpg" loading="lazy" alt="{esc(t)}"></a><figcaption><b>Slide {p}</b> {esc(t)}</figcaption></figure>' for p, g, t in LP.P)
     import walk as WK
     body = f'''<p class="crumbs"><a href="index.html">Home</a> › Lectures</p><h1>Lectures</h1>{WK.hub_html()}<h2 id="gallery">Gallery: selected pages ({len(LP.P) + len(L2.P)})</h2>
-<p class="lead">Selected pages of the course slides: “Marine Optics” (H. Loisel, LOG) grouped by topic, then “Introduction to remote sensing”, “Link between IOPs and AOPs” and “Bio-optical models”. Click a page to enlarge. Descriptions are ours; the original figures belong to their authors.</p>
+<p class="lead">Selected pages of the course slides, as a quick gallery (every page is in the walkthrough above): “Marine Optics” (H. Loisel, LOG) grouped by topic, then “Introduction to remote sensing”, “Link between IOPs and AOPs” and “Bio-optical models”. Click a page to enlarge. Descriptions are ours; the original figures belong to their authors.</p>
 <div class="row">{chips} {chips2}</div><div class="phgrid" id="gal">{cells}{cells2}</div>
 <script>(function(){{var b=document.querySelectorAll('[data-g]');[].forEach.call(document.querySelectorAll('button[data-g]'),function(x){{x.onclick=function(){{var g=x.getAttribute('data-g');[].forEach.call(document.querySelectorAll('figure.ph'),function(f){{f.style.display=(g==='all'||f.getAttribute('data-g')===g)?'':'none'}})}}}})}})();</script>'''
     write('lecture-slides.html', page('Lectures', body, 0, desc='Lecture walkthrough and selected lecture slides', scripts=['theme.js'], extra_head='<link rel="stylesheet" href="_shared/walk.css">'))

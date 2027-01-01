@@ -5,6 +5,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from hx import esc, callout as hx_callout, table as hx_table, ul as hx_ul, ex, formula, code
 from deck_helpers import slide, tbl, callout, tblock, cols as qcols, apply_usth_theme, deck_html
 import eqs
+import tiers as TR
 from eqs import E as EQ, Es as EQS_, KL, Ks, Krows, sci
 from deck_components import img, card, cards, ul as dul, cols as dcols, table as dtable, matrix, CHIP, pipeline_svg
 
@@ -56,7 +57,7 @@ SRCLAB = {'p0': 'Course synthesis', 'mg': 'Textbook (oceanopticsbook.info)',
           'rs1': 'Lecture: Introduction to remote sensing (Loisel)', 'rs2': 'Lecture: Introduction to remote sensing (Loisel)', 'rs3': 'Lecture: Introduction to remote sensing (Loisel)', 'rs4': 'Lecture: Introduction to remote sensing (Loisel)',
           'lt1': 'Slides: Link between IOPs and AOPs', 'lt2': 'Slides: Link between IOPs and AOPs', 'bo1': 'Slides: Bio-optical models', 'bo2': 'Slides: Bio-optical models', 'vf': 'Film: The Science of Ocean Colour (R. Doerffer)'}
 LABELS = {'p0': 'Start here', 'rs1': 'Module RS1', 'rs2': 'Module RS2', 'rs3': 'Module RS3', 'rs4': 'Module RS4', 'ma': 'Module A', 'mb': 'Module B', 'mc': 'Module C', 'md': 'Module D', 'me': 'Module E', 'mf': 'Module F',
-          'lt1': 'Module L1', 'lt2': 'Module L2', 'mg': 'Module G', 'bo1': 'Module BO1', 'bo2': 'Module BO2', 'vf': 'Module V', 'mh': 'Module H'}
+          'lt1': 'Module L1', 'lt2': 'Module L2', 'mg': 'Module G', 'bo1': 'Module BO1', 'bo2': 'Module BO2', 'vf': 'Module V', 'mh': 'Module H', 'mo1': 'Lecture M1', 'mo2': 'Lecture M2', 'mo3': 'Lecture M3', 'mo4': 'Lecture M4', 'mo5': 'Lecture M5', 'mo6': 'Lecture M6', 'mo7': 'Lecture M7', 'mo8': 'Lecture M8'}
 NAV = ([('Home', '{r}index.html'), ('Start here', '{r}lessons/start-here/index.html')] + ([] if PUBLIC else [('Practical 1', '{r}practical1.html')]) +
        [('Calculators', '{r}calculators.html'), ('Mock exams', '{r}exam.html'), ('Formulas', '{r}reference.html'), ('Lectures', '{r}lecture-slides.html'), ('Sources & limits', '{r}resources.html')])
 FOOT = ('<p><b>Sources:</b> course material of the USTH Ocean Optics course (lectures <i>Introduction to remote sensing</i> and <i>Marine Optics</i> by Hubert Loisel; slides <i>Link between IOPs and AOPs</i> and <i>Bio-optical models</i>; '
@@ -123,8 +124,8 @@ def write_bank(mid, slug, title, B, status):
     items = []
     for i, it in enumerate(B.items):
         items.append(dict(id=f'{mid}-{i+1:03d}', q=it['q'], opts=it['opts'], correct=it['correct'], explain=it['explain'],
-                          level=it['level'], topic=it['topic'], origin=it['origin'], src=it['src']))
-    essays = [dict(id=f'{mid}-E{i+1:02d}', q=e['q'], sol=e['sol'], level=e['level'], topic=e['topic'], origin=e['origin'], src=e['src'])
+                          level=it['level'], topic=it['topic'], origin=it['origin'], src=it['src'], tier=TR.tier_of(f'{mid}-{i+1:03d}', it['src'])))
+    essays = [dict(id=f'{mid}-E{i+1:02d}', q=e['q'], sol=e['sol'], level=e['level'], topic=e['topic'], origin=e['origin'], src=e['src'], tier=TR.tier_of(f'{mid}-E{i+1:02d}', e['src']))
               for i, e in enumerate(B.essays)]
     data = dict(module=mid, items=items, essays=essays)
     body = (f'<p class="crumbs"><a href="../../index.html">Home</a> › <a href="index.html">{esc(title)}</a> › Question bank</p>'
@@ -242,7 +243,15 @@ def lecture_strip(mid):
                 f'<a href="../../lecture-slides.html">browse all selected pages</a>. The figures belong to their authors.</p><div class="phgrid">{cells}</div>')
     pages = LP.MODPAGES.get(mid)
     if not pages: return ''
+    import walk as _W
+    mo = [c for c in ({'ma': ['mo1'], 'mb': ['mo2'], 'mc': ['mo3'], 'md': ['mo4'], 'me': ['mo5'], 'mf': ['mo5', 'mo6'], 'mh': ['mo7', 'mo8']}.get(mid) or [])
+          if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lectures', f'w_{c}.py'))]
+    wk = ''
+    if mo:
+        links = ' '.join(f'<a class="btn" href="../../walk/{c}.html">{LABELS[c]} · {esc(next(x[4] for x in _W.CATALOGUE if x[0] == c))}</a>' for c in mo)
+        wk = ('<div class="callout good"><b class="t">Walk through every slide of this module</b>The lecturer’s slides one by one with what to say in English and Vietnamese, the slide’s equations and exercises with computed answers: '
+              + links + '</div>')
     T = {p: t for p, g, t in LP.P}
     cells = ''.join(f'<figure class="ph"><a href="../../assets/images/lecture/full/p{p:03d}.jpg" target="_blank" rel="noopener"><img src="../../assets/images/lecture/thumb/p{p:03d}.jpg" loading="lazy" alt="{esc(T[p])}"></a><figcaption><b>p.{p}</b> {esc(T[p])}</figcaption></figure>' for p in pages if p in T)
-    return ('<h2 id="lecpages">Lecture slides for this module (Loisel, Marine Optics)</h2><p style="font-size:.88rem;color:var(--muted)">'
+    return (wk + '<h2 id="lecpages">Lecture slides for this module (Loisel, Marine Optics)</h2><p style="font-size:.88rem;color:var(--muted)">'
             f'{len(pages)} slides of the lecture “Marine Optics” (H. Loisel, LOG). Numbers refer to the slide number in the file. Click a page to enlarge; <a href="../../lecture-slides.html">browse all pages</a>.</p><div class="phgrid">{cells}</div>')

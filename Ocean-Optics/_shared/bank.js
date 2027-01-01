@@ -3,20 +3,22 @@
 var root=document.getElementById('bank');if(!root)return;
 var D=JSON.parse(document.getElementById('bank-data').textContent);
 var KEY='bank:'+D.module;
-var state={ans:{},ess:{},level:'all',topic:'all',origin:'all',tab:'mcq',page:0,onlyWrong:false,order:D.items.map(function(_,i){return i}),size:15};
+var state={ans:{},ess:{},level:'all',topic:'all',origin:'all',tier:'all',tab:'mcq',page:0,onlyWrong:false,order:D.items.map(function(_,i){return i}),size:15};
 try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){state.ans=s.ans||{};state.ess=s.ess||{}}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({ans:state.ans,ess:state.ess}))}catch(e){}}
 var topics=[];D.items.forEach(function(i){if(topics.indexOf(i.topic)<0)topics.push(i.topic)});
 function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!==undefined)e.textContent=txt;return e}
 function stats(){var n=D.items.length,a=0,c=0;D.items.forEach(function(it){var v=state.ans[it.id];if(v!==undefined){a++;if(v===it.correct)c++}});return {n:n,a:a,c:c}}
 function filtered(){return state.order.map(function(i){return D.items[i]}).filter(function(it){
-  if(state.origin!=='all'&&it.origin!==state.origin)return false;if(state.level!=='all'&&String(it.level)!==state.level)return false;if(state.topic!=='all'&&it.topic!==state.topic)return false;
+  if(state.origin!=='all'&&it.origin!==state.origin)return false;if(state.tier!=='all'&&String(it.tier)!==state.tier)return false;if(state.level!=='all'&&String(it.level)!==state.level)return false;if(state.topic!=='all'&&it.topic!==state.topic)return false;
   if(state.onlyWrong){var v=state.ans[it.id];return v!==undefined&&v!==it.correct}return true})}
 function render(){
   root.innerHTML='';var st=stats();
   var top=el('div','sim');top.innerHTML='<div class="simh">Controls</div>';
   var row=el('div','row');
   function sel(lbl,opts,val,cb){var l=el('label');l.appendChild(document.createTextNode(lbl+' '));var s=el('select');opts.forEach(function(o){var op=el('option',null,o[1]);op.value=o[0];if(o[0]===val)op.selected=true;s.appendChild(op)});s.onchange=function(){cb(s.value)};l.appendChild(s);row.appendChild(l)}
+  var TN={1:'Priority 1 · from the slides',2:'Priority 2 · from the textbook',3:'Priority 3 · generated'};
+  sel('Priority:',[['all','All']].concat([1,2,3].map(function(k){return [String(k),TN[k]+' ('+D.items.filter(function(i){return i.tier===k}).length+')']})),state.tier,function(v){state.tier=v;state.page=0;render()});
   sel('Source:',[['all','All'],['goc','Original, from the study guide ('+D.items.filter(function(i){return i.origin==='goc'}).length+')'],['bo_sung','Added ('+D.items.filter(function(i){return i.origin!=='goc'}).length+')']],state.origin,function(v){state.origin=v;state.page=0;render()});
   sel('Level:',[['all','All'],['1','Basic (1)'],['2','Medium (2)'],['3','Hard (3)']],state.level,function(v){state.level=v;state.page=0;render()});
   sel('Topic:',[['all','All ('+D.items.length+')']].concat(topics.map(function(t){return [t,t+' ('+D.items.filter(function(i){return i.topic===t}).length+')']})),state.topic,function(v){state.topic=v;state.page=0;render()});
@@ -37,7 +39,7 @@ function renderMcq(){
   root.appendChild(el('p','lead','Showing '+list.length+' questions — page '+(state.page+1)+'/'+pages));
   list.slice(state.page*state.size,(state.page+1)*state.size).forEach(function(it){
     var box=el('div','qitem');box.id=it.id;
-    var head=el('div');head.innerHTML='<span class="tag">'+it.id+'</span><span class="tag">'+it.topic+'</span><span class="tag'+(it.level===3?' exam':'')+'">level '+it.level+'</span>';box.appendChild(head);var sr=el('div',null,(it.origin==='goc'?'📎 Original · ':'➕ ')+it.src);sr.style.fontSize='.78rem';sr.style.color='var(--muted)';box.appendChild(sr);
+    var head=el('div');head.innerHTML='<span class="tag">'+it.id+'</span><span class="tag tier'+it.tier+'">P'+it.tier+'</span><span class="tag">'+it.topic+'</span><span class="tag'+(it.level===3?' exam':'')+'">level '+it.level+'</span>';box.appendChild(head);var sr=el('div',null,(it.origin==='goc'?'📎 Original · ':'➕ ')+it.src);sr.style.fontSize='.78rem';sr.style.color='var(--muted)';box.appendChild(sr);
     var t=el('div','qtxt');t.textContent=it.q;t.style.marginTop='6px';t.style.fontWeight='600';box.appendChild(t);
     var ex=el('div','explain');var chosen=state.ans[it.id];
     function showResult(c){
@@ -57,10 +59,10 @@ function renderMcq(){
 }
 function refreshStats(){var st=stats();var p=root.querySelector('.quiz-score');if(p)p.textContent='Progress: answered '+st.a+'/'+st.n+' · correct '+st.c+' · wrong '+(st.a-st.c)+(st.a?' · accuracy '+Math.round(100*st.c/st.a)+'%':'')}
 function renderEss(){
-  var list=D.essays.filter(function(e){return (state.origin==='all'||e.origin===state.origin)&&(state.level==='all'||String(e.level)===state.level)&&(state.topic==='all'||e.topic===state.topic)});
+  var list=D.essays.filter(function(e){return (state.tier==='all'||String(e.tier)===state.tier)&&(state.origin==='all'||e.origin===state.origin)&&(state.level==='all'||String(e.level)===state.level)&&(state.topic==='all'||e.topic===state.topic)});
   root.appendChild(el('p','lead','Essay: draft your own answer first, then press "Show solution" to compare. Mark the ones you can do to track progress.'));
   list.forEach(function(e){
-    var box=el('div','qitem');var head=el('div');head.innerHTML='<span class="tag">'+e.id+'</span><span class="tag">'+e.topic+'</span><span class="tag'+(e.level===3?' exam':'')+'">level '+e.level+'</span>';box.appendChild(head);var sr=el('div',null,(e.origin==='goc'?'📎 Original · ':'➕ ')+e.src);sr.style.fontSize='.78rem';sr.style.color='var(--muted)';box.appendChild(sr);
+    var box=el('div','qitem');var head=el('div');head.innerHTML='<span class="tag">'+e.id+'</span><span class="tag tier'+e.tier+'">P'+e.tier+'</span><span class="tag">'+e.topic+'</span><span class="tag'+(e.level===3?' exam':'')+'">level '+e.level+'</span>';box.appendChild(head);var sr=el('div',null,(e.origin==='goc'?'📎 Original · ':'➕ ')+e.src);sr.style.fontSize='.78rem';sr.style.color='var(--muted)';box.appendChild(sr);
     var t=el('div','qtxt');t.textContent=e.q;t.style.fontWeight='600';t.style.marginTop='6px';box.appendChild(t);
     var sol=el('div','explain');sol.textContent=e.sol;box.appendChild(sol);
     var sb=el('button','btn alt','👁 Show solution');sb.type='button';sb.onclick=function(){sol.classList.toggle('show');sb.textContent=sol.classList.contains('show')?'🙈 Hide solution':'👁 Show solution'};

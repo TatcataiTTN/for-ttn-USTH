@@ -28,6 +28,62 @@
    "eq_blocks": 4,
    "checked": 7
   },
+  "mo1": {
+   "slides": 19,
+   "exercises": 28,
+   "equations": 4,
+   "eq_blocks": 4,
+   "checked": 8
+  },
+  "mo2": {
+   "slides": 8,
+   "exercises": 16,
+   "equations": 3,
+   "eq_blocks": 3,
+   "checked": 13
+  },
+  "mo3": {
+   "slides": 18,
+   "exercises": 33,
+   "equations": 4,
+   "eq_blocks": 5,
+   "checked": 15
+  },
+  "mo4": {
+   "slides": 13,
+   "exercises": 20,
+   "equations": 3,
+   "eq_blocks": 3,
+   "checked": 16
+  },
+  "mo5": {
+   "slides": 13,
+   "exercises": 27,
+   "equations": 6,
+   "eq_blocks": 6,
+   "checked": 21
+  },
+  "mo6": {
+   "slides": 13,
+   "exercises": 22,
+   "equations": 2,
+   "eq_blocks": 2,
+   "checked": 13
+  },
+  "mo7": {
+   "slides": 20,
+   "exercises": 19,
+   "equations": 0,
+   "eq_blocks": 0,
+   "checked": 7
+  },
+  "mo8": {
+   "slides": 16,
+   "exercises": 21,
+   "equations": 0,
+   "eq_blocks": 0,
+   "checked": 11
+  },
   "lt1": {
    "slides": 15,
    "exercises": 17,
@@ -57,7 +113,7 @@
    "checked": 5
   }
  },
- "exercises": 108,
- "checked": 52,
+ "exercises": 294,
+ "checked": 156,
  "public": true
 }

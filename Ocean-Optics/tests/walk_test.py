@@ -26,6 +26,8 @@ for lid, c in ST['lectures'].items():
     ck('raw $ ' + lid, '$' not in js("return document.querySelector('main').innerText"))
     ck('kx rendered ' + lid, js("return [].filter.call(document.querySelectorAll('.kx'),function(e){return !e.querySelector('.katex')}).length") == 0)
     js("[].forEach.call(document.images,function(i){i.loading='eager'})"); time.sleep(1.2)
+    ck('every slide shows its picture ' + lid, len(d.find_elements(By.CSS_SELECTOR, '.lslide a.lpic img')) == c['slides'] and not d.find_elements(By.CSS_SELECTOR, '.lpic.nopic'), len(d.find_elements(By.CSS_SELECTOR, '.lslide a.lpic img')))
+    ck('slide credit ' + lid, len(d.find_elements(By.CSS_SELECTOR, '.lslide .lpic .cred')) == c['slides'])
     ck('images ' + lid, js("return [].filter.call(document.images,function(i){return i.complete&&i.naturalWidth===0}).length") == 0)
     ck('console ' + lid, not logs(), logs()[:1])
     ck('overflow ' + lid, js("return document.documentElement.scrollWidth<=window.innerWidth+2"))

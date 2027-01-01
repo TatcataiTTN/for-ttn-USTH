@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-import importlib, sys, os, json, collections
+import importlib
+import tiers as TR, sys, os, json, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import *
 from qcore import rebalance, balance_positions, pad_wrong_en
@@ -14,7 +15,7 @@ for mid in mods:
     balance_positions(B.items, seed=(sum(map(ord, mid))) * 17 + 3)
     st = finish(mod, slides, B, 'Multiple-choice questions have explanations and a source; essay questions have model answers. All questions were written for this site (no original exam questions existed).')
     stats.append(dict(slides=len(slides), mcq=len(B.items), ess=len(B.essays)))
-    for it in B.items: all_items.append(dict(it, mod=mid))
+    for k_, it in enumerate(B.items): all_items.append(dict(it, mod=mid, tier=TR.tier_of(f'{mid}-{k_+1:03d}', it['src'])))
     report[mid] = dict(slides=len(slides), mcq=len(B.items), essays=len(B.essays), rebalanced=rb, audit=st)
     print(mid, 'slides', len(slides), 'mcq', len(B.items), 'essay', len(B.essays), 'audit', st)
 rk = collections.Counter(); ps = collections.Counter()
