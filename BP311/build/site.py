@@ -282,6 +282,8 @@ def lecture_page(root, lec, slides, textbook=None):
                  "Bạn có thể đổi ngôn ngữ bằng các nút ở góc dưới bên phải. Khi bạn bấm vào một slide, nó mở toàn màn hình; "
                  "bạn dùng phím mũi tên để chuyển slide, phím F để bật hoặc tắt toàn màn hình và phím Esc để đóng. "
                  "Nếu có câu hỏi giáo trình phù hợp với một slide, bạn sẽ thấy câu đó ngay dưới slide, kèm tên sách trích dẫn.</p>")
+            + f'<p class="pdflink"><a class="btn" href="../assets/pdf/BP311-{lec}-lecture-script.pdf">'
+              f'{bi("Download the printable PDF (slides with explanations)", "Tải bản PDF để in (slide kèm lời giảng)")}</a></p>'
             + f'<div class="legend">{legend}</div>'
             + f'<details class="toc"><summary>{bi(f"Table of contents ({total} slides)", f"Mục lục ({total} slide)")}</summary>'
               f'<div class="tocgrid">{toc}</div></details>'
